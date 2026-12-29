@@ -111,9 +111,16 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes down many years in order | thread |
 | asks who changed a record, and when | history |
 | wants to read again what the app said while they were away | old-notes |
+| names a person or an order in the middle of a message | at-name |
+| writes a longer text with headings, lists and links, or pastes one from a mail | text-editor |
+| goes through things beside each other, some in view | picture-row |
+| reads on a large screen or on paper, and goes on with the phone | qr-code |
+| goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
 | begins the usual new thing from any place of a long page on a phone | floating-button |
+| gives one day: types it, or picks it from a month | date |
+| looks for a day that suits, and sees which ones are free | month |
 | takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -284,7 +291,9 @@ Ask the question. The first answer is the part at the left.
 | number-field, field | Is one more or one less a likely answer? | number-field: "Guests, 4" | field: a phone, a post code, a year of birth |
 | number-field, field-extras | Does a person press to get the number? | number-field: a minus and a plus | field-extras: typed, with its unit in the line |
 | number-field, slider | Does the exact number matter? | number-field | slider: about the right amount |
-| date-range, field | Are there two days, a first and a last? | date-range: one calendar for both | field: round one native date input |
+| date-range, date | Are there two days, a first and a last? | date-range: one calendar for both | date: one field, and one press |
+| date, month | Is it one field of many? | date: the month waits behind a button | month: the day is the main thing, and it is open |
+| date, field | Is what one gives a day? | date | field: any other value |
 | range-slider, slider | Is there a least and a most? | range-slider: two thumbs that do not cross | slider: one amount |
 | range-slider, number-field | Is about right enough? | range-slider | number-field: two of them, for exact numbers |
 | range-slider, facets | Is it an amount, from this to that? | range-slider | facets: answers that are on or off |
@@ -321,6 +330,16 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| text-editor, field | Does the text need headings, lists or links? | text-editor: a report, a guide | field: a few sentences, or one line |
+| text-editor, comments | Is it one text, or what some people said? | text-editor: one text | comments: who said it, and when |
+| qr-code, copy | On which device does the person need it? | qr-code: on the phone | copy: on this one |
+| picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
+| picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |
+| at-name, combobox | Is there a text round the name? | at-name: a message for somebody | combobox: the name is the whole answer |
+| at-name, tag-field | Is there a text round the names? | at-name: a message for some people | tag-field: a line of names and nothing else |
+| foot-bar, side-nav | Are there five places or less, on a phone? | foot-bar | side-nav: more places, in groups, or a wide window |
+| foot-bar, tabs | Does it go to another page? | foot-bar | tabs: another part of the same page |
+| foot-bar, floating-button | Is it a place or an act? | foot-bar: a place | floating-button: the one act |
 | any-colour, choice | Are there a few colours, and no other one is right? | choice: all are in sight | any-colour: each colour there is |
 | stars, radio | Is it more or less of one thing? | stars: from poor to very good | radio: answers with no order |
 | stars, slider | Are five steps enough? | stars | slider: ten, or a hundred |
@@ -380,7 +399,6 @@ Ask the question. The first answer is the part at the left.
 
 | A person | Take | |
 |---|---|---|
-| picks a date | native:input[type=date] | |
 | picks a colour | native:input[type=color] | |
 | picks one of some named values, and it waits for the bar | none | the queued switch knows only on and off |
 | looks for a command by typing | none | a few commands behind a button are a menu |

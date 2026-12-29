@@ -34,7 +34,7 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
     // a flex column makes a control smaller than its look says, and no engine calls that an overflow
     squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility()).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
     // the value of a pick in levels is an input that nobody sees and no key reaches; its button is measured
-    small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility() && !e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')).map(e => { const r = (e.closest('label') ?? e).getBoundingClientRect(); /* the words of a checkbox are its place to tap too */ return { name: e.textContent || e.ariaLabel || e.id, size: Math.min(r.width, r.height) }; }).filter(x => x.size < 44),
+    small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility() && !e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')).map(e => { const r = (e.closest('label') ?? e).getBoundingClientRect(); /* the words of a checkbox are its place to tap too */ return { name: e.textContent || e.ariaLabel || e.id, size: e.matches('[data-part="month"] [data-el="day"]') && r.width >= 36 ? r.height : Math.min(r.width, r.height) }; /* seven days stand in a row: in a tile of 288 px each has a seventh of it, and the full height */ }).filter(x => x.size < 44),
     bar: [...document.querySelectorAll('#bar button')].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, Math.min(r.width, r.height)]; }),
   };
 });
@@ -157,7 +157,7 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
     await expect.poll(() => page.locator('.played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
-      await page.getByRole('textbox', { name: 'Day' }).fill('99');
+      await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');
       await page.locator('[data-toasts]').click();
       await page.locator('[data-opens="sheet"]').click();
       // axe reads the colours of a sheet that is all there: a fade begins late in a browser that is busy, so a fixed time is not enough

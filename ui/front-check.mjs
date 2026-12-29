@@ -44,15 +44,16 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, 'qr-code': 430, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour', 'large-picture']; // a native dialog that lies over the page
-const LAYERS = [...MODALS, 'toast', 'several-notes', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'small-question', 'own-columns', 'time-field', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'floating-button'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
+const LAYERS = [...MODALS, 'toast', 'several-notes', 'drawer', 'reader', 'menu', 'popover', 'tooltip', 'combobox', 'multiselect', 'top-bar', 'side-nav', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'help-button', 'split-button', 'date-range', 'date', 'small-question', 'own-columns', 'time-field', 'pick-in-levels', 'product-menu', 'machine-mark', 'old-notes', 'any-colour', 'at-name', 'text-editor', 'floating-button'], PICKS = ['combobox', 'multiselect'], ROOMY = 760; // px: where the bar at the top, or the way back up, has room for all of it
 /** What a look of this repo does not draw yet, in one place: { look: ['menu', 'tabs.more', '*.dense'] }. A look from outside is on no list: it leaves out what it leaves out. */
 const UNDRAWN = JSON.parse(readFileSync(join(LIB, 'undrawn.json'), 'utf8')).looks, DENSE = /\[data-size="dense"\]/;
 const OPEN_HIGH = { reader: 460, drawer: 440, form: 760 }; // the list of the steps stands in the bar, that of the errors over the fields: the tile grows with it
 const BESIDE_TILES = [[320, 288], [360, 328], [390, 358], [1000, 360], [1920, 595]], WIDTH = 342;
+const CAMERA = 7; // : 1, the squares of a QR code against their ground
 // a layout of a part, with markup of its own; and what is an instrument: its drawing is in <look>/instruments/, with a style sheet of its own
 const FORMS = { 'slider-ticks': 'slider', halo: 'breath-ring' }, PLAYED = ['bands', 'breath-ring', 'halo'];
 const partOf = name => FORMS[name] ?? name, placeOf = name => PLAYED.includes(name) ? 'instruments' : 'parts';
@@ -95,7 +96,10 @@ const HANDLED = {
   'floating-button': 'closed open opening closing rest hover focus pressed dense|small', 'two-lists': 'rest hover focus pressed ticked off dense|new|nothing in it|none found',
   comments: 'rest hover focus pressed dense|none|answering|changing|on its way|failed|going|not gone|gone|new', 'large-picture': 'closed open rest hover focus pressed dense|near|turned|at an end|on its way|failed',
   'machine-mark': 'closed open opening closing rest hover focus pressed dense|small', 'old-notes': 'closed open opening closing rest hover focus pressed dense|new|seen|nothing yet',
+  month: 'rest hover focus pressed picked today off dense|not free', date: 'closed open opening closing rest hover focus pressed empty disabled picked today off dense|not valid|read only|not free',
   'any-colour': 'closed open opening closing rest hover focus pressed empty disabled chosen dense|not valid|read only', stars: 'rest hover focus pressed empty chosen disabled dense|shown|small|no score',
+  'text-editor': 'closed open opening closing rest hover focus pressed empty on off disabled dense|not all fits|refused|picture left out|not valid|read only',
+  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -271,7 +275,7 @@ const FACES = /@(?:font-face|property)\b[^{]*\{[^{}]*\}\s*/g; // these do nothin
 const SITE = 'http://front.test';
 
 /** The layouts of the parts that a part is made of. */
-const MADE_OF = { 'floating-button': [], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
+const MADE_OF = { date: ['month.css'], 'floating-button': [], 'foot-bar': ['count.css'], 'text-editor': ['toolbar.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 function pageOf(front, part) {
@@ -667,6 +671,13 @@ async function look(tab, job) {
     for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
     await contrast(now, area, state); await snap(); await tab.load(front, part, mode);
   }
+  if (part === 'text-editor') { // a paste with a picture: the line that says so
+    const state = 'picture left out', line = await tab.do('editorIs', state), now = await tab.do('words');
+    if (!now.some(w => line.startsWith(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+    for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+    await contrast(now, area, state); if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+    await snap(); await tab.load(front, part, mode);
+  }
   if (part === 'any-colour') { // no colour is told from white
     const one = grow(await tab.do('colourIs', '#ffffff'), 0), white = await tab.shot(one); await tab.do('colourIs', '');
     if (changed(await tab.shot(one), white, whole(one)) < 24) say('state', 'no colour looks as white', { state: 'empty', element: 'opener' });
@@ -776,6 +787,25 @@ async function look(tab, job) {
       const full = await tab.do('spaceBar', 1, small), clip = grow(full, 0), most = await tab.shot(clip), half = await tab.do('spaceBar', .5, small) && await tab.shot(clip), r = change(half, most, whole(clip), SIGN_AREA);
       if (changed(half, most, whole(clip)) < DRAWN) say('state', 'half of it looks as nearly all of it', { state: `good${size}`, element: 'bar', box: full });
       else if (r < SHAPE - ROUND) say('contrast', `what is used has ${said(r)}:1 against what is left, not ${SHAPE}:1`, { state: `good${size}`, element: 'bar', box: full });
+      await tab.load(front, part, mode);
+    }
+  }
+  if (part === 'picture-row') { // the piece of the line that is in view, beside the same place with the rest of the line alone
+    const line = await tab.do('rowLine'), one = grow(line, 0), there = await tab.shot(one), gone = await tab.do('rowLine', false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA);
+    if (r < SHAPE - ROUND) say('contrast', `the piece of the line that is in view has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: line });
+    await tab.load(front, part, mode);
+  }
+  if (part === 'qr-code') { // the squares: a camera wants dark ones on a light ground, in both modes. And what stands in their place
+    const { dark, light } = await tab.do('codeInks'), r = (light + .05) / (dark + .05);
+    if (r < CAMERA - ROUND) say('contrast', `the dark squares have ${said(r)}:1 against their ground, not ${CAMERA}:1, or they are the light ones`, { state: 'rest', element: 'code' });
+    for (const state of ['waits', 'old', 'read', 'too long']) {
+      const line = await tab.do('codeIs', state), now = await tab.do('words');
+      if (!now.some(w => line.startsWith(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+      await contrast(now, area, state);
+      for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
+      if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
       await tab.load(front, part, mode);
     }
   }
@@ -953,7 +983,14 @@ async function look(tab, job) {
           await snap();
         }
       }
-      if (PICKS.includes(part)) for (const [ask, state] of [['wait', 'waits'], ['none', 'none found']]) { // the words under the list
+      if (part === 'text-editor') { // an address that is none
+        const state = 'refused', line = await tab.do('editorIs', state), now = await tab.do('words'), at = await tab.do('layer');
+        if (!now.some(w => line.startsWith(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });
+        for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+        await contrast(now, grow(at.box, 0), state); if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
+        await snap();
+      }
+      if (PICKS.includes(part) || part === 'at-name') for (const [ask, state] of [['wait', 'waits'], ['none', 'none found']]) { // the words under the list
         await tab.do(ask, true);
         const now = await tab.do('words'), at = await tab.do('layer'), line = await tab.do('line', ask);
         if (!now.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });

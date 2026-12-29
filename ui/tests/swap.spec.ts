@@ -235,7 +235,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     await page.getByRole('tab', { name: 'Week' }).click();
     await page.locator('summary').nth(1).click();
     await page.locator('#grid [data-part="pager"]').getByRole('button', { name: 'Page after' }).click();
-    await page.getByRole('textbox', { name: 'Day' }).fill('99');
+    await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');
     // the note has no end here: on a slow machine 28 looks take longer than its time
     await page.locator('#grid [data-part="toast"]').evaluate(e => { (e as HTMLElement).dataset.time = '0'; });
     await page.locator('#grid [data-toasts="saved"]').click(); // a form and a value to edit have a Save too
@@ -248,8 +248,8 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
       expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true]);
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
-      await expect(page.getByRole('textbox', { name: 'Day' })).toHaveValue('99');
-      await expect(page.getByRole('textbox', { name: 'Day' })).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
+      await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');
       await expect(page.locator('#grid [data-cell="toast"] [data-el="note"]')).toBeVisible();
       await expect(page.locator('#saved')).toContainText('Saved to Friday');
     }
@@ -310,7 +310,7 @@ test('the keys 1 to n are the looks, but not while a person types', async ({ pag
   expect(now(page)).toBe('ram');
   await page.keyboard.press('0');
   expect(now(page)).toBe('ram');
-  const day = page.getByRole('textbox', { name: 'Day' });
+  const day = page.getByRole('textbox', { name: 'Day', exact: true });
   await day.fill('');
   await page.keyboard.press('1');
   expect(now(page)).toBe('ram');

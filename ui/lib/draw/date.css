@@ -1,0 +1,9 @@
+/* The default drawing of a date: the box of a field (field.css) with the key of a calendar at its end. Under it the month, in a box with one line round it, as the one of date-range. */
+[data-part="date"] > [data-el="input"] { font-variant-numeric: tabular-nums; } [data-part="date"] > [data-el="opener"] { --sign: var(--a-sign-calendar); } [data-part="date"] > [data-el="opener"]::before { width: 18px; height: 18px; transform: scale(calc(1 - .2 * var(--a-dense))); }
+/* the box stands after it, so it is not the last one: the corner of the field again */
+[data-part="date"] > [data-el="opener"] { border-start-end-radius: max(0px, var(--a-corner-field) - 1.5px); border-end-end-radius: max(0px, var(--a-corner-field) - 1.5px); }
+[data-part="date"]:not(:has(> [data-el="input"]:disabled)) > [data-el="opener"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off-field); }
+[data-part="date"] > [data-el="box"] { box-sizing: border-box; width: max-content; padding: 0; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; }
+[data-part="date"] > [data-el="box"]:popover-open { opacity: 1; } @starting-style { [data-part="date"] > [data-el="box"]:popover-open { opacity: 0; } }
+[data-part="date"] > [data-el="box"] > [data-part="month"] { width: calc(7 * var(--day)); max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { [data-part="date"] > [data-el="box"] { transition: none; } }

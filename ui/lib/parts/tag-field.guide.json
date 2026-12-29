@@ -46,6 +46,6 @@
     "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
     "no person has tested it with a screen reader"
   ],
-  "related": ["multiselect", "tag", "combobox", "choice", "form"],
+  "related": ["multiselect", "tag", "combobox", "choice", "form", "at-name"],
   "status": { "state": "progress", "since": "c52dec53", "reviewed": null }
 }

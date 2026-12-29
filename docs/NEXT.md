@@ -9,6 +9,56 @@
 - For who compares with `same.mjs`: `pick-in-levels` with the views 8 and 9 in one call can stop at a line that is not there. One call for each of the two goes through.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Text editor (2026-12-29, step AR-18.41):** the component `text-editor`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.41. Built on AR-18.39. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-41.jpg`, `desktop-41.jpg` and `themes-41.jpg`, and the merge.
+- Backlog: "- " and "1. " at the beginning of a line make a list, and `**` makes bold.
+- Backlog: a key or a tool that puts an item one level in. Tab cannot, for it leaves the text.
+- Backlog: words that one drags to another place in the text. Today nothing can be dragged out of it.
+- Backlog: a paste in a page with the rule `require-trusted-types-for 'script'`. The browser refuses to read HTML there, so nothing comes in.
+- Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
+- Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from.
+- Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
+
+**A QR code (2026-12-29, step AR-18.42):** the component `qr-code`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.42. Built on AR-18.40. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-42.jpg`, `desktop-42.jpg` and `themes-42.jpg`, one try with a real phone on `docs/plans/ar-18/phone-code.html`, and the merge.
+- Not seen: a real phone, a real Safari and Firefox, a code on paper, a screen reader. WebKit runs the new tests in the nightly run.
+- Backlog: letters and numbers in fewer bits (the modes of the standard for numbers and for capitals). An address in small letters gains nothing from them.
+- Backlog: a small picture in the middle. It covers a part of the code, so it needs level H and a larger code.
+- Backlog: a button that saves the code as a file, for a poster. `pathOf()` gives the path for it.
+- Backlog: the watermark, the other half of the line in `docs/plans/ar-17/README.md`. No case has it.
+- Backlog, a find: `.agent/profile.toml` stands in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+
+**A picture row (2026-12-29, step AR-18.40):** the component `picture-row`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.40. Built on AR-18.39. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-40.jpg`, `desktop-40.jpg` and `themes-40.jpg`, and the merge.
+- It holds AR-18.17 and AR-18.39 too, and their drawings follow the forms of AR-21.4 now.
+- Backlog: in portfolio the days of the week in `month` and `date` are the heads of a table, heavy and in capitals, and in `date-range` they are light, as AR-21.4 drew them. One of the two should follow.
+- Backlog: an event when a finger or a wheel brings other pictures into view, for an app that loads more as one goes on. No case has it.
+- Backlog: a mouse that drags the row. It has the buttons and the wheel today.
+- Backlog, a find: `.agent/profile.toml` and the rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**A name with @, and a foot bar (2026-12-29, step AR-18.39):** the components `at-name` and `foot-bar`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.39. Built on AR-18.38 and AR-18.17. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-39.jpg`, `desktop-39.jpg` and `themes-39.jpg`, and the merge.
+- Backlog: a button that writes the sign, for one who does not find `@` on a phone.
+- Backlog: `at-name` in the field of `comments`. The two were not tried together.
+- Backlog: a named person drawn in another way in the text while one writes. A native text area cannot do it.
+- Backlog: a place "More" in `foot-bar`, with a menu for the rest, and a second press on the open place that goes to the top of the page.
+- Backlog, a find: a test that takes a component with `take.py` reads the last commit and not the working folder, so `lib-base.spec.ts` is red for a new component until it is committed.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Month, and date (2026-12-29, step AR-18.17):** the components `month` and `date`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.17. Built on AR-18.38. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-17.jpg`, `desktop-17.jpg` and `themes-17.jpg`, the new sentences in the guides (in the pull request, "The words"), and the merge.
+- Backlog: `date-range` with the part `month` in its box. Today it shares the code of the days (`calendar.js`), and has the markup and the drawing of its own. The change touches its contract, its markup, its tests and the drawing that AR-21.4 makes, and an app must copy the markup again.
+- Backlog, a find: a `date-range` that is moved in the page while its box is open says that it is open still, and a copy of one opens the box of the first. `date` has the repair.
+- Backlog: numbers of the weeks, a list of years, and events on the days of a month. No case has them.
+- Backlog, a find: `docs/plans/ds-2/which.md` still sends a person who picks a colour to the input of the browser, and says that nothing is there for a command that one types. `any-colour` and `commands` are there.
+- The rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the ten of tables (2026-12-29, step AR-21.5):** `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-5.jpg`, `phone-5.jpg`, `middle-5.jpg` and `desktop-5.jpg`, and the merge.
 - For AR-21.7: the wait in a work table and below a row (`waiting`) is drawn in `ui/lib/draw/work-table.css`, with the fault and "again". When `waiting` comes into the base, that part can go.

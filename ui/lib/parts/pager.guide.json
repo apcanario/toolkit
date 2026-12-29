@@ -46,6 +46,6 @@
     "the pictures on the buttons are of the theme, and are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["tabs", "slider", "pagination"],
+  "related": ["tabs", "slider", "pagination", "picture-row"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

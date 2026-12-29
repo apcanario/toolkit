@@ -438,6 +438,39 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a new old note is told by its colour alone', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="fresh"] { display: none; } [data-part="old-notes"] [data-el="note"]:not([data-new]) { color: color-mix(in srgb, var(--fg) 99%, var(--red)); }']], ['state / old-notes / seen']],
   ['weak words of an old note', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="about"] { color: var(--line); }']], ['contrast / old-notes / open']],
   ['nobody reads that there are no old notes', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="none"] { display: none; }']], ['state / old-notes / nothing yet']],
+  ['a text editor', ['text-editor'], [], []],
+  ['text editor: a tool that is on looks as the others', ['text-editor'], [['theme.css', null, '[data-part="text-editor"] [data-el="tool"][aria-pressed="true"]:not(:active, :hover) { --fill: transparent !important; } [data-part="text-editor"] [data-el="tool"][aria-pressed="true"]::after { display: none; }']], ['state / text-editor / on']],
+  ['text editor: nobody reads that a picture was left out', ['text-editor'], [['theme.css', null, '[data-part="text-editor"] > [data-el="lost"]:not([hidden]) { display: none; }']], ['state / text-editor / picture left out']],
+  ['text editor: nobody reads that the address is none', ['text-editor'], [['theme.css', null, '[data-part="text-editor"] [data-el="refused"]:not([hidden]) { display: none; }']], ['state / text-editor / refused']],
+  ['text editor: no focus mark round the text', ['text-editor'], [['theme.css', null, '[data-part="text-editor"] > [data-el="area"]:focus-visible { outline: none; }']], ['focus / text-editor / dense, focus', 'focus / text-editor / focus']],
+  ['a QR code', ['qr-code'], [], []],
+  ['QR code: light squares on a dark ground', ['qr-code'], [['theme.css', null, ':root { --a-code: var(--a-ground); --a-code-ground: var(--a-ink); }']], ['contrast / qr-code / rest']],
+  ['QR code: nothing says that it is old', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="old"] { display: none; }']], ['state / qr-code / old']],
+  ['QR code: the button for a new one is too small for a finger', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="again"] { min-height: 30px; }']], ['hit size / qr-code / old']],
+  ['QR code: a hidden link shows', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="link"][hidden] { display: inline-flex !important; }']], ['state / qr-code / waits', 'state / qr-code / old', 'state / qr-code / read']],
+  ['a picture row', ['picture-row'], [], []],
+  ['picture row: a button at its end looks as the other', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / picture-row / at an end']],
+  ['picture row: no focus mark on a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / picture-row / dense, focus', 'focus / picture-row / focus']],
+  ['picture row: weak words under a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="more"] { color: var(--line); }']], ['contrast / picture-row / as it opens']],
+  ['picture row: buttons that are too small for a finger', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"] { width: 30px; min-width: 0; }']], ['hit size / picture-row']],
+  ['picture row: the piece in view is as weak as the rest of the line', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="line"]::before { background: var(--line); }']], ['contrast / picture-row / rest']],
+  ['picture row: a picture that is cut at the side', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="list"] { --many: 2.4; }']], ['fit / picture-row / at 1920 px', 'fit / picture-row / at 320, 360, 390, 1000 px', 'fit / picture-row / dense']],
+  ['a name with @, and a foot bar', ['at-name', 'foot-bar'], [], []],
+  ['at name: the marked name looks as the others', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="option"][data-now]:not(:active, :hover) { background: none; } [data-part="at-name"] [data-el="option"][data-now]::before { display: none; } [data-part="at-name"] [data-el="option"]:not(:active, :hover) > [data-el="more"] { color: var(--a-quiet) !important; }']], ['state / at-name / marked']],
+  ['at name: nothing says that nobody was found', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="none"] { display: none; }']], ['state / at-name / none found']],
+  ['at name: weak words beside a name', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="option"] > [data-el="more"] { color: var(--line) !important; }']], ['contrast / at-name / open', 'contrast / at-name / pressed']],
+  ['at name: a name that is too low for a finger', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="option"] { min-height: 30px; }']], ['hit size / at-name / open', 'state / at-name / dense, open']],
+  ['foot bar: the open place is told by its colour alone', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"][aria-current]:not(:active, :hover) { font-weight: var(--a-weight); color: color-mix(in srgb, var(--a-quiet) 97%, var(--red)); } [data-part="foot-bar"] [data-el="link"][aria-current]::before { display: none; } [data-part="foot-bar"] [data-el="link"][aria-current] svg { stroke-width: 1.2 !important; }']], ['state / foot-bar / current']],
+  ['foot bar: no focus mark', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / foot-bar / current, focus', 'focus / foot-bar / dense, focus', 'focus / foot-bar / focus']],
+  ['foot bar: words that are cut', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"] > [data-el="words"] { width: 30px; overflow: hidden; white-space: nowrap; }']], ['fit / foot-bar / at 320, 360, 390, 1000, 1920 px', 'fit / foot-bar / dense']],
+  ['a month, and a date', ['month', 'date'], [], []],
+  ['a month: the picked day looks as the others', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="picked"]:not(:active, :hover) { background: none; color: var(--fg); }']], ['state / month / picked']],
+  ['a month: a day that is not free looks as a free one', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="taken"] { color: var(--fg); text-decoration: none; }']], ['state / month / not free']],
+  ['a month: today looks as each other day', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][aria-current]::after { background: none; }']], ['state / month / today']],
+  ['a month: days that are too small for a finger', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"] { height: 40px; }']], ['hit size / month']],
+  ['a month: nobody sees which day has the focus', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"]:focus-visible { outline: none; box-shadow: none; }']], ['focus / month / dense, focus', 'focus / month / focus']],
+  ['a date: the button does not say that its box is open', ['date'], [['theme.css', null, '[data-part="date"] > [data-el="opener"][aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / date / open']],
+  ['a date: nobody sees that its button has the focus', ['date'], [['theme.css', null, '[data-part="date"] > [data-el="opener"]:focus-visible { outline: none; }']], ['focus / date / dense, focus', 'focus / date / focus']],
   ['any colour, and stars', ['any-colour', 'stars'], [], []],
   ['any colour: no focus mark on the area', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] [data-el="area"]:focus-visible { outline: 1px solid var(--fg); outline-offset: 0; }']], ['focus / any-colour / dense, open, focus', 'focus / any-colour / focus']],
   ['any colour: no colour looks as white', ['any-colour'], [['theme.css', null, '[data-part="any-colour"][data-none] > [data-el="opener"]::before { background: white; }']], ['state / any-colour / empty']],
@@ -660,14 +693,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 113 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 120 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 113]);
+  expect([said.faults, said.parts.length]).toEqual([[], 120]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

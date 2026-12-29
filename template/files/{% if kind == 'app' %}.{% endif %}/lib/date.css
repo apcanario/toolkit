@@ -1,0 +1,6 @@
+/* The layout of a date, one for all looks: the input takes the room that the button at its end leaves. hang.css has the place of the box, month.css the days in it. */
+:where([data-part="date"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="date"] > [data-el="input"]) { box-sizing: border-box; flex: 1; width: 100%; min-width: 0; }
+:where([data-part="date"] > [data-el="opener"]) { flex: none; }
+/* the sign of the browser would open a second calendar */
+[data-part="date"] > [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
