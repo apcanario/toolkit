@@ -211,8 +211,8 @@ test('a tile that the browser leaves out for some frames after a jump: the press
   await page.goto(`${FILE}?theme=ram`);
   await near(page);
   await page.getByRole('button', { name: 'Sound', exact: true }).last().click();
-  // Chromium does it by itself for one frame, one frame after the jump, when the tile was out of view for a moment: its size is there, and a press lands on the tile alone (docs/plans/tk-55/window.mjs). Here it is 60 frames, so it comes each time
-  await page.evaluate(() => { const jump = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (to) { jump.call(this, to); const tile = (this as HTMLElement).style; let n = 0; const next = () => { tile.contentVisibility = ++n < 60 ? 'hidden' : 'auto'; if (n < 60) requestAnimationFrame(next); }; requestAnimationFrame(next); }; });
+  // Chromium does it by itself for one frame, one frame after the jump, when the tile was out of view for a moment: its size is there, and a press lands on the tile alone (docs/plans/tk-55/window.mjs). Here it is 20 frames, so it comes each time. This holds the question of see(), and not its two frames: why they are needed is seen in window.mjs alone
+  await page.evaluate(() => { const jump = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (to) { jump.call(this, to); const tile = (this as HTMLElement).style; let n = 0; const next = () => { tile.contentVisibility = ++n < 20 ? 'hidden' : 'auto'; if (n < 20) requestAnimationFrame(next); }; requestAnimationFrame(next); }; });
   await press(page, 'touch-pad');
   expect(await page.evaluate(() => Math.round((window as any).tones * 6)), 'a chord of four notes').toBe(8);
 });

@@ -1171,6 +1171,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TK-55: the frame in which a pad was not there
 - **Changed:** nothing that a person sees. The test of the sound waits until a finger reaches the pad.
 - **Decision:** the repair is in the test. Lost: to change the tile on the board, which would cost each change of look time, for one frame that nobody can hit.
-- **Numbers:** one frame after a jump 25 of 25 presses with a real mouse were silent, and none after no frame, two or three (`docs/plans/tk-55/window.mjs`). @@
+- **Numbers:** one frame after a jump 25 of 25 presses with a real mouse were silent, and none after no frame, two or three (`docs/plans/tk-55/window.mjs`). 100 runs of the test with the CPU 4 times slower are green, which says little alone: before the repair 1 press in 229 was silent.
 - **Went wrong:** the first probe said that the tile is there at once after a jump, which is true, and the right cause was nearly thrown away. Only the log of one silent press, 1 in 229 rounds, showed that the tile goes away again one frame later.
 - **Picture:** none.

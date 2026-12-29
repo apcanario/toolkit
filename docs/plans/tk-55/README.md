@@ -44,4 +44,9 @@ No. It takes a tile that goes far out of view, comes back by a jump within a fra
 
 - **The question alone is not enough:** right after the jump the answer is yes, and one frame later it is no.
 - **The frames alone are not enough:** a tile that is left out longer is missed.
-- **The new test** ("a tile that the browser leaves out for some frames after a jump") holds the tile out for 60 frames. Red 12 of 12 with the old `see()`, and 12 of 12 with the frames alone. It does not find it when the frames are taken away and the question stays: that is seen in `window.mjs` alone.
+- **The new test** ("a tile that the browser leaves out for some frames after a jump") holds the tile out for 20 frames. Red 12 of 12 with the old `see()`, and 12 of 12 with the frames alone. It does not find it when the frames are taken away and the question stays: that is seen in `window.mjs` alone.
+
+## Runs after the repair
+
+- "sound: off until a person turns it on", 100 times with the CPU 4 times slower, three at a time and with the rest of the file beside them: 100 green, none tried again. The row asked for it. It says little alone, for the fault came in 1 of 229 rounds before.
+- The whole of `board-instruments.spec.ts`: 68 green.

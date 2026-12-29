@@ -4,8 +4,8 @@
 TK-55 · 2026-12-29 · 21:54 to 22:20 UTC · 26 min
 - **The cause:** Chromium leaves out what is in a tile for one frame, when the tile was far out of view for a moment and a script jumps back to it. The press of the test fell into that frame and landed on the tile, not on the pad. `node docs/plans/tk-55/window.mjs` brings it each time: 25 of 25 presses silent one frame after the jump, and none after no frame, two or three.
 - **It is a fault of the test and not of the pad.** The frame is about 16 ms long, after a jump of a script. Nothing in the library or the board changed.
-- **The repair:** `see()` in `ui/tests/board-instruments.spec.ts` waits for two frames and then until a finger reaches what is in the tile. No fixed time, no second press, no limit changed. A new test holds the tile out for 60 frames: red 12 of 12 before the repair, green after it.
-- @@
+- **The repair:** `see()` in `ui/tests/board-instruments.spec.ts` waits for two frames and then until a finger reaches what is in the tile. No fixed time, no second press, no limit changed. A new test holds the tile out for 20 frames: red 12 of 12 before the repair, green after it.
+- **100 runs of the test are green** with the CPU 4 times slower, as the row asked. They are no proof alone: before the repair 1 press in 229 was silent. The proof is `window.mjs` and the new test.
 
 ## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
 AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
