@@ -1514,7 +1514,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="month"] > [data-el="top"] > button):where(:not([class])) { flex: none; display: grid; place-items: center; width: var(--a-hit); height: var(--a-hit); border-radius: min(var(--a-corner-control), 14px); }
 :root:root :where([data-part="month"] > [data-el="top"] > button):where(:not([class]))::before { content: ""; width: 9px; height: 16px; background: currentColor; clip-path: var(--a-sign-back); }
 :root:root :where([data-part="month"] > [data-el="top"] > [data-el="after"]:dir(ltr)):where(:not([class]))::before, :root:root :where([data-part="month"] > [data-el="top"] > [data-el="before"]:dir(rtl)):where(:not([class]))::before { rotate: 180deg; }
-:root:root :where([data-part="month"] [data-el="days"]):where(:not([class])) { margin: 0; border: 0; background: none; }
+:root:root :where([data-part="month"] [data-el="days"]):where(:not([class])) { margin: 0; border: 0; border-collapse: collapse; background: none; }
 :root:root :where([data-part="month"] [data-el="days"] :is(th, td)):where(:not([class])) { padding: 0; border: 0; background: none; }
 :root:root :where([data-part="month"] [data-el="weekday"]):where(:not([class])) { height: calc(32px - 6px * var(--a-dense)); color: var(--a-quiet); font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: var(--a-track-label); text-align: center; text-transform: var(--a-case-label); }
 :root:root :where([data-part="month"] [data-el="day"]):where(:not([class])) { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
