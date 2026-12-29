@@ -2,7 +2,7 @@
 // One native dialog in both places: show() beside the page, showModal() over it. What it does over the page is of the sheet.
 // The W3C has no pattern for a panel that leaves the page in use. Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ for the focus. The rule: parts/side-panel.json.
 //   import './side-panel.js'; import { mount } from './core.js'; mount(document);
-import { all, define, give, isControlled, named, partOf, send, set } from './core.js';
+import { all, define, give, holdTop, isControlled, named, partOf, send, set } from './core.js';
 import { back, begin, drawnAgain, isModal, modal, openerOf, openersOf, stopsIn } from './sheet.js';
 
 const PART = 'side-panel', PANEL = `[data-part="${PART}"]`;
@@ -39,6 +39,7 @@ function turn(el, root) {
   if (body) body.scrollTop = top; // Chromium keeps it by itself
   // the focus was in the page, which waits now: it goes into the panel
   if (at && (el.contains(at) || !isModal(el))) at.focus({ preventScroll: true }); else enter(el);
+  if (body) holdTop(body, top);
 }
 /** Open it, for a person who pressed `opener`, or for your own code. */
 export function show(el, opener) {
