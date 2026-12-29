@@ -44,3 +44,5 @@
 [data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]:not(:active) { --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
 /* layout: the orange begins at the margin of the page, and not the words on it */
 [data-part="many-tabs"] > [data-part="tabs"] { margin-inline-start: 0; }
+/* as large as the words of its bar: three tabs stand in the row of a small tile with room to spare, and do not just fit */
+[data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"]) { --a-size: calc(15px - 1px * var(--a-dense)); }

@@ -2273,6 +2273,7 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 :root:root:root :where([data-part="list-to-select"]):where(:not([class])) { --a-size: calc(16px - 2px * var(--a-dense)); }
 :root:root:root :where([data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]:not(:active)):where(:not([class])) { --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
 :root:root:root :where([data-part="many-tabs"] > [data-part="tabs"]):where(:not([class])) { margin-inline-start: 0; }
+:root:root:root :where([data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"])):where(:not([class])) { --a-size: calc(15px - 1px * var(--a-dense)); }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.4 var(--sans); }

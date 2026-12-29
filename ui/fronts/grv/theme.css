@@ -105,3 +105,5 @@
 [data-part="pick-in-levels"] [data-el="option"][aria-selected="true"]::before { content: none; }
 /* a command that is off and marked: on the soft ground its weak ink cannot be read by night */
 [data-part="commands"] [data-el="option"][aria-disabled="true"][data-now] { color: color-mix(in srgb, var(--ink) 62%, var(--key)); }
+/* layout: on the smallest phone the words keep 8 px to the side of their key, and the name gives that room */
+@media (max-width: 340px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
