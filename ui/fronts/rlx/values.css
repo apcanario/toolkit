@@ -1,0 +1,10 @@
+/* rlx over the base, from values alone: letters of square points, dark outlines of 3 px, and coral on a pale sky. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--sky-top); --a-ink: var(--on-body); --a-over: var(--foam); --a-line: color-mix(in srgb, var(--on-body) 26%, var(--sky-top)); --a-edge: var(--on-body); --a-hair: 3px; --a-control-line: 3px; --a-field-line: 3px; --a-mark-line: 3px; --a-thumb-line: 3px; --a-way-high: 3px; --a-drop-line: 3px; --a-corner-thumb: 0px;
+  --a-accent: var(--brick-3); --a-on-accent: var(--on-body); --a-edge-main: var(--on-body); --a-full: var(--on-body); --a-on-full: var(--foam); --a-mark: var(--on-body); --a-mark-main: var(--on-body); --a-focus: var(--on-body); --a-fault: var(--brick-3); --a-on-fault: var(--on-body);
+  --a-font: var(--font); --a-size: calc(23px - 4px * var(--a-dense)); --a-size-search: calc(23px - 4px * var(--a-dense)); --a-size-small: calc(20px - 2px * var(--a-dense)); --a-size-control: calc(23px - 4px * var(--a-dense)); --a-size-field: calc(23px - 4px * var(--a-dense)); --a-size-name: calc(23px - 4px * var(--a-dense)); --a-size-head: calc(46px - 14px * var(--a-dense)); --a-size-title: calc(30px - 6px * var(--a-dense)); --a-size-number: calc(55px - 18px * var(--a-dense));
+  --a-weight-control: 400; --a-weight-head: 400; --a-weight-number: 400; --a-track-head: 0; --a-track-number: 0; --a-leading-head: 1; --a-leading-control: 1; --a-inset: 12px; --a-fast: 0s;
+}
+[data-mode="dark"] {
+  --a-ground: var(--sky-top); --a-over: color-mix(in srgb, var(--foam) 9%, var(--sky-top)); --a-ink: var(--foam); --a-line: color-mix(in srgb, var(--foam) 28%, var(--sky-top)); --a-edge: var(--foam); --a-full: var(--foam); --a-on-full: var(--on-body); --a-mark: var(--foam); --a-focus: var(--foam);
+}

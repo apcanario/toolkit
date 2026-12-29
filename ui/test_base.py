@@ -11,6 +11,7 @@ import take  # noqa: E402
 
 DRAW = UI / "lib" / "draw"
 THEMES = sorted(UI.glob("*/*/theme.css"))
+VALUES = sorted(UI.glob("*/*/values.css"))     # a look that gives names and no drawing
 PARTS = [f.stem for f in sorted(DRAW.glob("*.css")) if f.stem != "names"]
 # where a thing stands and how large it is. A sign that a look draws in ::before or ::after is a drawing and is free
 LAYOUT = re.compile(r"display|position|float|order|inset(-.+)?|top|right|bottom|left|z-index|flex(-.+)?|grid(-.+)?|gap|(row|column)-gap|(place|align|justify)-.+|(min-|max-)?(width|height|inline-size|block-size)|aspect-ratio|margin(-.+)?|padding(-.+)?|overflow(-[xy])?|box-sizing|contain(er)?(-.+)?|columns?|vertical-align|zoom|scale|translate|transform")
@@ -87,6 +88,44 @@ class Themes(unittest.TestCase):
         waits = json.loads((UI / "lib/undrawn.json").read_text("utf-8"))["looks"]
         for f in THEMES:
             self.assertEqual(sorted(set(PARTS) & set(waits.get(f.parent.name, []))), [], f.parent.name)
+
+
+class Values(unittest.TestCase):
+    """A theme from values alone: names of the base, by day and by night, each from the tokens of the look."""
+    @staticmethod
+    def wrong(css: str, own: set[str]) -> list[str]:
+        there, out = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}, []
+        for head, body in take.rules(css):
+            if (name := bare(head).strip()) not in (":root", '[data-mode="dark"]', '[data-mode="light"]') or body is None:
+                out.append(f"a rule for {name}")
+            else:
+                out += [f"no name: {p}" for p, _ in pairs(body) if p not in there] + [f"no token: {n}" for n in re.findall(r"var\((--[\w-]+)", body) if n not in own | there]
+        return out + [f"a colour of its own: {c}" for c in COLOUR.findall(bare(css))]
+
+    def test_ten_themes_are_values_and_nothing_else(self):
+        self.assertEqual(len(VALUES), 10)
+        for f in VALUES:
+            with self.subTest(theme=f.parent.name):
+                self.assertEqual(self.wrong(f.read_text("utf-8"), set(re.findall(r"(--[\w-]+):", (f.parent / "design/tokens.css").read_text("utf-8")))), [])
+                self.assertFalse((f.parent / "theme.css").exists(), "one of the two")
+
+    def test_the_check_finds_a_drawing(self):
+        for css in ('[data-part="tag"] { color: red; }', ":root { --a-inc: 1; }", ":root { --a-ink: var(--none); }", ":root { --a-ink: #123456; }", ":root { padding: 0; }", '@media print { :root { --a-ink: var(--fg); } }'):
+            self.assertEqual(len(self.wrong(css, {"--fg"})), 1, css)
+        self.assertEqual(self.wrong(':root { --a-ink: var(--fg); } [data-mode="dark"] { --a-line: var(--a-ink); }', {"--fg"}), [])
+
+    def test_take_gives_such_a_look_the_parts_of_the_base_and_leaves_its_own(self):
+        class Here:
+            name, there = "here", {f"ui/{p.relative_to(UI).as_posix()}" for d in ("lib", "concepts", "fronts") for p in (UI / d).rglob("*") if p.is_file()}
+            read = staticmethod(lambda n: (UI.parent / n).read_bytes())
+        for f in VALUES:
+            got = take.look_of(f.parent.name, ["dial", "form", "tabs"], Here)          # an instrument, one of the base, one that the look draws by hand
+            css = got["look/look.css"].decode()
+            with self.subTest(theme=f.parent.name):
+                self.assertNotIn(b"data-cell", got["look/markup/form.html"])
+                self.assertIn(b'data-cell="tabs"', got["look/markup/tabs.html"])
+                self.assertIn(b'data-cell="dial"', got["look/markup/dial.html"])
+                self.assertIn(take.weighed(re.sub(r"var\(--(?!a-)", "var(--theme-", f.read_text("utf-8")), theme=True), css)
 
 
 class Base(unittest.TestCase):

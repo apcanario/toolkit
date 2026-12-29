@@ -265,7 +265,7 @@ Two more forms of `design/gallery.json`:
 - An app that has both modes: `"other": {"$set": "<its set>"}` takes the app's own second mode; a name beside `$set` is the gallery's. Nobody copies the mode by hand.
 - An app with no token file: `source.file` is its CSS. `app.tokens.json` is then what `tokens/extract.py` makes of it, and each value that the CSS writes as a literal is in `add`, its reason beginning with the file that holds it.
 
-**The base: one markup for each part, and a look that is one file.** Since AR-21.2. A part that has a file in `draw/` is drawn in each look that has a `theme.css`: rcl, esc, portfolio and grv today. The plan: `docs/plans/ar-21/README.md`.
+**The base: one markup for each part, and a look that is one file.** Since AR-21.2. A part that has a file in `draw/` is drawn in each look that has a `theme.css`: rcl, esc, portfolio and grv today. Ten more have a `values.css`: names alone, which `take.py` gives to an app; the board and the front check do not know them yet. The plan: `docs/plans/ar-21/README.md`.
 
 | What | Where | Rule |
 |---|---|---|
@@ -274,6 +274,7 @@ Two more forms of `design/gallery.json`:
 | the default drawing and each state | `draw/<part>.css` | made of the names `--a-...`: no colour, no letters in px. Spaces too, for they are numbers times `--a-unit` |
 | the names | `draw/names.css` | each with a value for a look that says nothing. `ui/test_base.py`: each name is used |
 | a look | `<look>/theme.css` | `:root { --a-ink: var(--fg); ... }`, and rules only for what no name can say. No layout: `/* layout: why */` before a rule that must |
+| a look from values alone | `<look>/values.css` | names in `:root` and `[data-mode="…"]`, each made of the tokens of the look, and no rule for a part. `take.py` reads it where there is no `theme.css`. `ui/tests/lib-example.spec.ts` holds the example app (`ui/example/`) in each of the 14 |
 | the place on the board | `ui/gallery/board_places.css` | the box round a part there. An app does not get it |
 
 - **Write plain selectors.** `weighed()` in `ui/take.py` gives each rule of the base the weight of `:root:root :where(...)`, and one of a look `:root:root:root :where(...)`. So in one file the later line wins, a look wins over the base, and `* { padding: 0 }` or `button:focus-visible { ... }` of a page wins over neither.
