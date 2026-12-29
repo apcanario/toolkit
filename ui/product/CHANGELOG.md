@@ -72,6 +72,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
+- **`thread`:** the list got a little shorter while a person scrolled, and the scroll bar moved. A year holds its real height before it is drawn.
 - **`combobox`, `multiselect` and `tag-field` in `rcl`, dense:** the field stayed large while the others got small. And the list had a second line inside its box.
 - **`history` in `rcl`:** a line that begins with a name had it at its end, as in "paid 240.00Mill Bakery". Copy the markup again.
 - **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.

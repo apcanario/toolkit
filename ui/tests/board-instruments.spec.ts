@@ -365,6 +365,26 @@ test('in the frame of a change of look the browser works out the years in view a
   await thread.locator('[data-open]').last().evaluate((e: HTMLElement) => e.focus({ preventScroll: true }));
   expect((await change('rcl')).now.filter(r => r.includes('hidden')), 'with the focus in it').toEqual([]);
 });
+for (const width of [390, 1440]) test(`a year of the thread is held as high as it is drawn, in each look, also dense, at ${width} px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto(`${FILE}?theme=rcl&mode=dark`);
+  const thread = page.locator('.played [data-cell="thread"]');
+  for (const look of LOOKS) for (const size of ['', 'dense']) {
+    const wrong = await thread.evaluate(async (cell, { look, size }) => {
+      const host = (cell.getRootNode() as ShadowRoot).host as HTMLElement, high = (r: HTMLElement, style: object) => { Object.assign(r.style, style); const { height } = r.getBoundingClientRect(); r.style.containIntrinsicSize = r.style.contentVisibility = ''; return height; };
+      if (size) host.dataset.size = size; else delete host.dataset.size;
+      // the years come when the tile is near, what is in a tile out of view has no height, and the page above can still grow after a scroll: it is brought into view until its years are drawn
+      let rows: HTMLElement[] = [];
+      for (let i = 0; i < 100 && !rows[0]?.checkVisibility({ contentVisibilityAuto: true } as any); i++) { host.parentElement!.scrollIntoView({ block: 'center' }); await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); rows = [...cell.querySelectorAll<HTMLElement>('[data-el="years"] > li')]; }
+      const on = document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!; if (on.ariaChecked !== 'true') on.click();
+      // without `auto`: what the browser remembers of a year that was seen does not count here
+      const held = rows.map(r => high(r, { containIntrinsicSize: getComputedStyle(r).containIntrinsicBlockSize.replace('auto ', ''), contentVisibility: 'hidden' })), drawn = rows.map(r => high(r, { contentVisibility: 'visible' }));
+      if (!rows.length || drawn.some(high => high < 90)) return ['the tile is not drawn'];
+      return rows.flatMap((r, i) => held[i] === drawn[i] ? [] : [`${r.dataset.year ?? 'silence'}: ${held[i]}, drawn ${drawn[i]}`]);
+    }, { look, size });
+    expect.soft(wrong, `${look} ${size}`).toEqual([]);
+  }
+});
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {

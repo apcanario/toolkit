@@ -1,5 +1,8 @@
 # Next
 
+**A year of the thread that is not drawn holds its real height (2026-12-29, step TK-45, a repair):** the list got 16 px lower with each small year that came near, and a test of the board came and went for it. No version.
+- **Waits for Pedro:** the merge.
+
 **A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
 - **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.
@@ -70,7 +73,9 @@
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
 
 **The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
-- **Waits for Pedro:** may a year of the thread have 8 small points at the most, and not 16? Then the worst look has 130 ms on the machine here, and not 144. On GitHub it is not measured: there the worst was 159, before the last repair. It is `MOONS` in `thread.js`, and it changes the drawing of a full year. And the merge.
+- On a normal runner of GitHub each look takes 104 to 124 ms, in one run of the last code. If it must be less: the small points round the discs are the largest cost that is left (`docs/plans/tk-45/README.md`).
+- **For a component with `contain-intrinsic-size`:** the held height is the one that it is drawn with, or the list moves while a person scrolls. One property for both, as `--thread-high`.
+- Backlog: a year that an app opens before it was in view holds the height of a closed one until it comes near.
 - **To compare two builds** use `docs/plans/tk-45/builds.mjs` and not two runs of the test: runners differ by more than a repair does.
 - **For a component with rows that are `content-visibility: auto`:** in a frame that lays all out anew the browser needs a second round for them, and takes many more than one sees. `data-view` in `thread.js` is the way out.
 - Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — TK-45, a repair: a year that is not drawn holds its real height (no version)
+TK-45 · 2026-12-29 · 15:24 to 15:52 UTC · 28 min
+- **The list of `thread` gets no shorter while a person scrolls.** A year that was not drawn yet was held at 128 px and drawn at 112, so the list lost 16 px with each small year that came near, and the scroll bar moved. It holds the height that it is drawn with now, a full year too (`--thread-high` in `ui/lib/instruments/thread.css`), in each look, also dense.
+- This is why the test "in the frame of a change of look the browser works out the years in view alone, and nothing moves" came and went on GitHub. The test did not change. It was green 30 times of 30 with eight tests at once on 4 processors, and 30 of 30 with late frames.
+- An open year that was never in view still holds the height of a closed one until it comes near.
+
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min
 - Four pull requests that were done come to main in one. AR-21.8 (#196) and AR-23.3 (#198) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
@@ -87,7 +93,7 @@ TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 TK-45 · 2026-12-29 · 09:56 to 13:23 UTC · 207 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
 - **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
-- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. Not reached: 140 in each look on a normal runner (up to 159 on GitHub). What is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
+- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. On a normal runner of GitHub 104 to 124 ms in each look, in one run of the last code; the largest cost that is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
 - No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
 
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)
