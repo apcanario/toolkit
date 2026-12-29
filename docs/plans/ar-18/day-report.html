@@ -1132,7 +1132,8 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="app-message"] [data-el="title"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="message-to-close"] [data-el="title"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="progress"], [data-part="waiting"], [data-part="grey-forms"]) > [data-el="said"] > [data-el="failed"]) { font-weight: 700; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="waiting"][data-area] > [data-el="said"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="used-space"]:not([data-small], [data-is="none"]) > [data-el="value"]) { font-weight: 900; font-stretch: 70%; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="used-space"]) { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-head: calc(28px - 6px * var(--a-dense)); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="used-space"]) { --a-size: calc(16px - 2px * var(--a-dense)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="used-space"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="waiting"]) { --a-size-head: calc(28px - 6px * var(--a-dense)); }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;

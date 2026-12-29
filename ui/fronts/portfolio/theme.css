@@ -61,5 +61,5 @@
 @media (forced-colors: none) { [data-part="progress"] > [data-el="bar"], [data-part="grey-forms"] > [data-el="forms"] { --a-mark: var(--orange); } }
 [data-part="app-message"] [data-el="title"], [data-part="message-to-close"] [data-el="title"], :is([data-part="progress"], [data-part="waiting"], [data-part="grey-forms"]) > [data-el="said"] > [data-el="failed"] { font-weight: 700; }
 [data-part="waiting"][data-area] > [data-el="said"], [data-part="used-space"]:not([data-small], [data-is="none"]) > [data-el="value"] { font-weight: 900; font-stretch: 70%; }
-/* four spaces and a small one stand in the tile of a phone, in another language too */
-[data-part="used-space"] { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-head: calc(28px - 6px * var(--a-dense)); }
+/* four spaces and a small one, and two waits, stand in the tile of a phone, in another language too */
+[data-part="used-space"] { --a-size: calc(16px - 2px * var(--a-dense)); } [data-part="used-space"], [data-part="waiting"] { --a-size-head: calc(28px - 6px * var(--a-dense)); }

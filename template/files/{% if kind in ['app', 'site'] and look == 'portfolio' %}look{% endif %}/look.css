@@ -2935,7 +2935,8 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 }
 :root:root:root :where([data-part="app-message"] [data-el="title"]):where(:not([class])), :root:root:root :where([data-part="message-to-close"] [data-el="title"]):where(:not([class])), :root:root:root :where(:is([data-part="progress"], [data-part="waiting"], [data-part="grey-forms"]) > [data-el="said"] > [data-el="failed"]):where(:not([class])) { font-weight: 700; }
 :root:root:root :where([data-part="waiting"][data-area] > [data-el="said"]):where(:not([class])), :root:root:root :where([data-part="used-space"]:not([data-small], [data-is="none"]) > [data-el="value"]):where(:not([class])) { font-weight: 900; font-stretch: 70%; }
-:root:root:root :where([data-part="used-space"]):where(:not([class])) { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-head: calc(28px - 6px * var(--a-dense)); }
+:root:root:root :where([data-part="used-space"]):where(:not([class])) { --a-size: calc(16px - 2px * var(--a-dense)); }
+:root:root:root :where([data-part="used-space"]):where(:not([class])), :root:root:root :where([data-part="waiting"]):where(:not([class])) { --a-size-head: calc(28px - 6px * var(--a-dense)); }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.4 var(--sans); }
