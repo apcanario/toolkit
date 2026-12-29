@@ -1,14 +1,14 @@
 # Changelog
 
 ## 2026-12-29 — TK-51: three tests of the site that came and went (no version)
-TK-51 · 2026-12-29 · 16:31 to @@READY@@
+TK-51 · 2026-12-29 · 16:31 to 17:25 UTC · 54 min
 - **Two faults of the page, repaired.**
   - The example of `tiles` went to its panel at the moment it opened, when the panel was 0 px high. It grew to 150 px after that and ended 76 px under the window, in 17 of 17 runs. It goes there after the motion now.
   - An example that was ready before the script of its page said its height to nobody, and stayed cut off at its foot: 7 of 96 runs on a busy machine, 170 px where 195 were needed. It says it once more when the page hears (`ui/docs/try.js`). A new test holds the script of the page back, and was red 8 of 8 before.
 - **"drawer: the live one plays in its tile":** the drawer does not move the page. The test pressed "Close" in the last pixel of the slide, and Playwright tried again and scrolled the page itself first: 472 px, the same number as in job 162626041855. It waits for the end of the slide now. A second cause: an example over it that loads late makes the page 90 px lower.
 - **"bloom: a swipe that begins on the live part":** the page had 109 px to go under the place where the finger began. The two examples over it get 8 and 48 px lower when they load, and 109 less 48 is the 61 that was seen; the test asks for more than 100. The examples are loaded first now, and the finger has 209 px.
 - **"an example that brings something into view itself":** it was right to be red. It was green when it looked in the middle of the motion. It asks now when all stands still.
-- Each of them is green 40 of 40 with 16 at a time, and red with a planted fault, 16 of 16. No limit and no time to wait is longer.
+- Each of them is green 40 of 40 with 16 at a time, and red 16 of 16 with a planted fault: the site that does not put the page back when the drawer opens, and a page that moves while the drawer closes; a part that swallows the finger; the old example of `tiles`, and one that goes nowhere. The test of the drawer looks after the close too now. No limit and no time to wait is longer.
 
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min

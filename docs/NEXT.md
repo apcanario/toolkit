@@ -6,7 +6,7 @@
 - **For a test that presses something:** `click()` of Playwright tries again at a button that still moves, or that something covers, and before that it scrolls the page itself, to the foot, the middle and the head in turn. `DEBUG=pw:api` says "element is not stable". Wait for the end of the motion first (`getAnimations()`, `finished`).
 - **For a test under the examples of a page:** `examplesHere()` in `ui/tests/lib-docs.spec.ts`. A frame with `loading="lazy"` that is not loaded says `complete` too, for it holds an empty page.
 - **For a check that waits until something is true:** ask when all stands still (`stands()`), or a moment on the way makes it green.
-- Backlog, a find: each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. One build for all would do.
+- Backlog, a find: each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. It stands in a `beforeAll` with a limit of 30 s, and with 16 workers on four cores one build took 30 s: then any test of this file is red. One build for all would do.
 
 **A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
@@ -31,7 +31,7 @@
 - Backlog: links that can be pressed and words that can be marked on the work.
 - Backlog: more than one page under each other on one stage, of which those that one sees are drawn.
 - Backlog: a turn by 90 degrees, as `large-picture` has it.
-- Backlog, a find: `bloom: a swipe that begins on the live part` in `ui/tests/lib-docs.spec.ts` is red now and then, on the commit before this row too. The page ends 61 to 109 px under the place where the test begins, and it asks for 100.
+- Backlog, a find: `bloom: a swipe that begins on the live part` in `ui/tests/lib-docs.spec.ts` is red now and then, on the commit before this row too. The page ends 61 to 109 px under the place where the test begins, and it asks for 100. (Done: TK-51.)
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run, but for the one that counts elements, which only Chromium tells.
 
@@ -153,7 +153,7 @@
 - **A component that waits with its drawing until a person comes near,** as `chart`, stands in `WAIT` of `ui/tests/other-width.ts`. Without it the tests of the board at each width are red, and the component is right.
 - **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
 - Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
-- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine. (Done: TK-51.)
 
 **Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-44.jpg`, `desktop-44.jpg` and `themes-44.jpg`, and the merge.
@@ -201,7 +201,7 @@
 - Backlog: a paste in a page with the rule `require-trusted-types-for 'script'`. The browser refuses to read HTML there, so nothing comes in.
 - Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
 - Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
-- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from.
+- Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from. (Done: TK-51.)
 - Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
@@ -426,7 +426,7 @@
 - Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again.
 - Backlog: the themes to take draw ten ticks on a slider, whatever `data-ticks` says; the contract asks for a mark for each step.
 - Backlog, older than this step: many components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
-- Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for.
+- Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for. (Done: TK-51.)
 - Not seen: an agent of another maker, a chat that can write no files, a real phone.
 
 **Several notes, and grey forms (2026-12-28, step AR-18.29):** the parts `several-notes` and `grey-forms`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.29. No version.
@@ -604,7 +604,7 @@
 - **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
 - **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
 - **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
-- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page.
+- **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page. (Done: TK-51.)
 - Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
 
 **Right click, and a field with extras (2026-12-28, step AR-18.14):** the parts `right-click` and `field-extras`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.14. No version.
@@ -800,7 +800,7 @@
 - 19 of the 66 parts are not on the board; as before, the documentation has them.
 - Not seen: a real Safari, and Firefox. When WebKit says "ResizeObserver loop", `board-instruments.spec.ts` names the parts that got a new size just before.
 - An app with `sphere-swap` takes it again: with a new size its balls get their places one frame later.
-- Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it.
+- Older than this step: "an example that brings something into view itself" (`lib-docs.spec.ts`) was red in 1 of 3 runs on the commit before it. (Done: TK-51.)
 
 **The library as a product, armory (2026-12-25, step DS-5):** `ui/product/`; how to publish and what was checked: `docs/plans/ds-5/README.md`. `ui-v0.1.0` is out, 0.2.0 with all 15 looks has its date and text (`docs/plans/ds-5/release-0.2.0.md`); its tag comes after the merge.
 - **After a change of wado, rcl or grv:** the build of armory stops when a place that `ui/product/looks.json` names is another one.
