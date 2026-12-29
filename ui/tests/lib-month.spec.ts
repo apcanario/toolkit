@@ -79,6 +79,16 @@ test('an app that draws the days again as it hears one: the focus is on that day
   await start(page, HTML, { app: `${again} root.addEventListener('change', () => again());` }); await day(page, '2026-12-16').focus(); await keys(page, ['ArrowRight', '2026-12-17']); await page.keyboard.press('Enter'); await expect.poll(() => at(page)).toBe('2026-12-17'); await keys(page, ['ArrowRight', '2026-12-18']);
   await page.mouse.click(600, 700); await page.evaluate(() => new Promise(done => setTimeout(done, 30))); await page.evaluate(() => (window as any).again()); await page.evaluate(() => new Promise(done => setTimeout(done, 30))); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
 });
+for (const event of ['partchange', 'change']) test(`an app that draws the whole month again at ${event}: the focus is on the day that the new one has`, async ({ page }) => {
+  await start(page, HTML.replace('name="visit"', 'name="visit" id="visit"'), { app: `root.addEventListener('${event}', e => { const value = e.detail?.value ?? e.target.value, el = one('[data-part="month"]'), now = el.cloneNode(true); now.querySelector('input').value = value; el.replaceWith(now); });` });
+  await day(page, '2026-12-16').focus(); await keys(page, ['ArrowRight', '2026-12-17'], ['Enter', '2026-12-17'], ['ArrowRight', '2026-12-18']); expect(await value(page)).toBe('2026-12-17');
+});
+test('a reset goes back to the month of the value, also when one had only looked at others', async ({ page }) => {
+  await start(page); await page.locator('[data-el="after"]').click(); await page.locator('#reset').click(); await expect(title(page)).toHaveText('December 2026');
+});
+test('a min that hid the picked day and goes back: that day is in view again', async ({ page }) => {
+  await start(page); await write(page, "input.min = '2027-02-01'"); await expect(title(page)).toHaveText('February 2027'); await write(page, "input.min = '2026-01-01'"); await expect(title(page)).toHaveText('December 2026');
+});
 test('off, with a fieldset too, and read only: nobody takes a day; read only one still looks at other months', async ({ page }) => {
   await start(page, `<form><fieldset id="all" disabled>${bare('month')}</fieldset></form>`); await expect(day(page, '2026-12-21')).toHaveAttribute('aria-disabled', 'true'); await expect(page.locator('[data-el="after"]')).toHaveAttribute('aria-disabled', 'true'); await expect(day(page, '2026-12-21')).not.toHaveAttribute('data-is');
   await page.locator('#all').evaluate(e => { (e as HTMLFieldSetElement).disabled = false; }); await expect(day(page, '2026-12-21')).toHaveAttribute('aria-disabled', 'false'); await expect(page.locator('[data-el="after"]')).toHaveAttribute('aria-disabled', 'false');

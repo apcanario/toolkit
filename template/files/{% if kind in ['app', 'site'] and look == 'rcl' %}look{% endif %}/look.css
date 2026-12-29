@@ -1986,6 +1986,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where([data-part="several-notes"] [data-el="close"]):where(:not([class]))::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
 :root:root:root :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible):where(:not([class])) { outline-color: var(--red); }
 :where(:root, [data-mode], [data-size]) { --a-mark-chosen: var(--dot); }
+:root:root:root :where([data-part="month"] [data-el="title"]):where(:not([class])) { font-weight: calc(300 + 100 * var(--a-dense)); }
 @media (hover: hover) {
 :root:root:root :where([data-part="date"]:hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"])))):where(:not([class])) { box-shadow: 0 1px 0 var(--fg); }
 }

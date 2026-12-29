@@ -4,7 +4,7 @@
   "source": "The line \"Month to pick from\" of docs/plans/ar-17/README.md, and the date picker dialog and the grid of WAI-ARIA. No app has it yet",
   "elements": {
     "month": "any element round all of it; it is the part, and it is heard as a group. aria-label says what the day is for; with none it has the name of the month",
-    "input": "in it: a native input type=\"date\" with a name, hidden and an aria-label. It has the value, min and max, and goes with the form. No required on it: the browser cannot show a field that nobody sees. In a `date` there is none here, for the one of the date has the value",
+    "input": "in it: a native input type=\"date\" with a name, hidden and an aria-label. It has the value, min and max, and goes with the form. An id on it, or on the part, gives the focus back when the app draws the part again as it hears a day. No required on it: the browser cannot show a field that nobody sees. In a `date` there is none here, for the one of the date has the value",
     "top": "round the next three",
     "before": "a native button with type=\"button\" and a name, for the month before",
     "title": "the library writes the month and the year in it. aria-live=\"polite\" makes a change heard",

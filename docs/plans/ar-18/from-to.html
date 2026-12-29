@@ -1304,9 +1304,10 @@ const plusMonths = (day, n) => {
 };
 /** 1 is Monday and 7 is Sunday. */
 const weekdayOf = day => dateOf(day).getUTCDay() || 7;
-const within = (day, least, most) => day < (least || FIRST) ? least : day > (most || LAST) ? most : day;
+/** The day, or the nearest one from least to most. A year of five digits, which a browser takes from a keyboard, comes after all others. */
+const within = (typed, least, most) => { const day = typed.length > LAST.length ? LAST : typed; return day < (least || FIRST) ? least : day > (most || LAST) ? most : day; };
 /** Is a day not free? text: days, and numbers of the week, as "7 2026-12-25": each Sunday, and that day. */
-const offOf = text => { const off = new Set((text ?? '').split(/[\s,]+/)); return day => off.has(day) || off.has(String(weekdayOf(day))); };
+const offOf = text => { const off = new Set((text ?? '').split(/[\s,]+/)); return day => day.length === LAST.length && (off.has(day) || off.has(String(weekdayOf(day)))); };
 const heads = table => all(table, '[data-el="weekday"]');
 /** The day that the first column has. */
 const firstOf = table => +heads(table)[0]?.dataset.day || 1;
@@ -1326,13 +1327,14 @@ const atEnd = (day, way, least, most) => { const now = day.slice(0, 7), next = p
 /** Write the month of `at` into the table and its title. from, to: the days that are picked, or ''. one: there is one day to pick, `from`. taken(day): is it not free? still: none of them can be picked now. */
 function draw(table, title, { at, from = '', to = '', least = '', most = '', one: single = false, taken = _ => false, still = false }) {
   const { months = '', title: head = '{month} {year}', name = '{weekday} {day} {month} {year}', from: one = '{date}', to: two = '{date}', both = one, picked = '{date}', today: now = '{date}' } = table.dataset;
-  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, end = dateOf(start), before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+  end.setUTCMonth(end.getUTCMonth() + 1, 0);
   const week = heads(table).map(th => th.getAttribute('abbr') || th.textContent.trim());
   give(table, 'role', 'grid');
   if (!single) give(table, 'aria-multiselectable', true);
   say(title, fill(head, { month, year }));
   all(table, '[data-el="day"]').forEach((button, i) => {
-    const day = plusDays(start, i - before), out = day.slice(0, 7) !== at.slice(0, 7), cell = button.closest('td');
+    const day = plusDays(start, i - before), out = i < before || i - before >= end.getUTCDate(), cell = button.closest('td');
     if (button.hidden !== out) button.hidden = out;
     if (out) { for (const name of ['data-is', 'aria-current', 'autofocus']) button.removeAttribute(name); set(button, 'tabindex', -1); cell?.removeAttribute('aria-selected'); return; }
     const range = !from || single ? '' : day === from ? day === to ? 'both' : 'from' : day === to ? 'to' : day > from && day < to ? 'in' : '';

@@ -1734,7 +1734,7 @@ To press: `one-day.html`, one file (`build-17.py`). A repair shop asks for the d
 ```
 cd ui && npx playwright test lib-month.spec lib-date.spec lib-date-range
 cd ui && npx playwright test front-check -g "a month|a date"
-node docs/plans/ar-18/faults-17.mjs                             # 32 planted faults of the library, each is found
+node docs/plans/ar-18/faults-17.mjs                             # 41 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

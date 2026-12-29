@@ -862,8 +862,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.17: a month, and a date
 - **Changed:** `month`, the days of one month to pick one from; and `date`, one day that is typed or picked from that same month. One markup, four themes.
 - **Decision:** the value stays in a native date input, also where nobody sees one, so the form and the reset are the browser's. Lost: a value of our own. `date-range` keeps its markup, for its new drawing waits for its merge. What is not free is struck out, and what is out of reach is only faint.
-- **Numbers:** 32 planted faults in the code (`docs/plans/ar-18/faults-17.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. The keys and the days are the 60 lines of `ui/lib/calendar.js` that `date-range` had already.
-- **Went wrong:** 82 % of the styles of the month were the same in rcl and in portfolio, and the check calls more than 80 % one look. The title got the letters of the titles of each theme, and portfolio its full line under the names of the days. Four planted faults were not found: two showed code that did nothing, and it went out; two showed a test that was missing.
+- **Numbers:** 41 planted faults in the code (`docs/plans/ar-18/faults-17.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. The keys and the days are the 60 lines of `ui/lib/calendar.js` that `date-range` had already.
+- **Went wrong:** 82 % of the styles of the month were the same in rcl and in portfolio, and the check calls more than 80 % one look. The title got the letters of the titles of each theme, and portfolio its full line under the names of the days. Four planted faults were not found: two showed code that did nothing, and it went out; two showed a test that was missing. A fresh reviewer found two real ones: the box stayed open when an app drew the days again as it heard the day, and a year of five digits, which a browser takes, threw an error and left the box empty.
 - **Picture:** `docs/plans/ar-18/phone-17.jpg`, `docs/plans/ar-18/desktop-17.jpg`, `docs/plans/ar-18/themes-17.jpg`
 
 ### AR-18.38: any colour, and stars

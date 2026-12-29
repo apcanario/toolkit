@@ -293,6 +293,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="close"])::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible) { outline-color: var(--red); }
 [data-cell]:has(> [data-place]) { --a-mark-chosen: var(--dot); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="title"]) { font-weight: calc(300 + 100 * var(--a-dense)); }
 @media (hover: hover) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="date"]:hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"])))) { box-shadow: 0 1px 0 var(--fg); }
 }

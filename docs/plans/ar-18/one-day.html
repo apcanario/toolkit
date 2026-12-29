@@ -288,6 +288,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="close"])::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible) { outline-color: var(--red); }
 [data-cell]:has(> [data-place]) { --a-mark-chosen: var(--dot); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="title"]) { font-weight: calc(300 + 100 * var(--a-dense)); }
 @media (hover: hover) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="date"]:hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"])))) { box-shadow: 0 1px 0 var(--fg); }
 }
@@ -1550,9 +1551,10 @@ const plusMonths = (day, n) => {
 };
 /** 1 is Monday and 7 is Sunday. */
 const weekdayOf = day => dateOf(day).getUTCDay() || 7;
-const within = (day, least, most) => day < (least || FIRST) ? least : day > (most || LAST) ? most : day;
+/** The day, or the nearest one from least to most. A year of five digits, which a browser takes from a keyboard, comes after all others. */
+const within = (typed, least, most) => { const day = typed.length > LAST.length ? LAST : typed; return day < (least || FIRST) ? least : day > (most || LAST) ? most : day; };
 /** Is a day not free? text: days, and numbers of the week, as "7 2026-12-25": each Sunday, and that day. */
-const offOf = text => { const off = new Set((text ?? '').split(/[\s,]+/)); return day => off.has(day) || off.has(String(weekdayOf(day))); };
+const offOf = text => { const off = new Set((text ?? '').split(/[\s,]+/)); return day => day.length === LAST.length && (off.has(day) || off.has(String(weekdayOf(day)))); };
 const heads = table => all(table, '[data-el="weekday"]');
 /** The day that the first column has. */
 const firstOf = table => +heads(table)[0]?.dataset.day || 1;
@@ -1572,13 +1574,14 @@ const atEnd = (day, way, least, most) => { const now = day.slice(0, 7), next = p
 /** Write the month of `at` into the table and its title. from, to: the days that are picked, or ''. one: there is one day to pick, `from`. taken(day): is it not free? still: none of them can be picked now. */
 function draw(table, title, { at, from = '', to = '', least = '', most = '', one: single = false, taken = _ => false, still = false }) {
   const { months = '', title: head = '{month} {year}', name = '{weekday} {day} {month} {year}', from: one = '{date}', to: two = '{date}', both = one, picked = '{date}', today: now = '{date}' } = table.dataset;
-  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, end = dateOf(start), before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+  end.setUTCMonth(end.getUTCMonth() + 1, 0);
   const week = heads(table).map(th => th.getAttribute('abbr') || th.textContent.trim());
   give(table, 'role', 'grid');
   if (!single) give(table, 'aria-multiselectable', true);
   say(title, fill(head, { month, year }));
   all(table, '[data-el="day"]').forEach((button, i) => {
-    const day = plusDays(start, i - before), out = day.slice(0, 7) !== at.slice(0, 7), cell = button.closest('td');
+    const day = plusDays(start, i - before), out = i < before || i - before >= end.getUTCDate(), cell = button.closest('td');
     if (button.hidden !== out) button.hidden = out;
     if (out) { for (const name of ['data-is', 'aria-current', 'autofocus']) button.removeAttribute(name); set(button, 'tabindex', -1); cell?.removeAttribute('aria-selected'); return; }
     const range = !from || single ? '' : day === from ? day === to ? 'both' : 'from' : day === to ? 'to' : day > from && day < to ? 'in' : '';
@@ -1618,12 +1621,12 @@ const $month = (() => {
 // Month: the days of one month to pick one from. The value, min and max are those of a native date input: its own, which nobody sees, or that of the `date` round it. So it goes with the form, and a reset brings it back.
 // Here: which month is in view, and one press that takes a day. The days, their names and their keys are of calendar.js, and date-range has the same.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ and https://www.w3.org/WAI/ARIA/apg/patterns/grid/ . The rule: parts/month.json.
-const { define, give, idOf, isControlled, isOff, named, partOf, send, set, within } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } = $core;
 const calendar = $calendar;
 const { outside, withSets } = $entry;
 
 const PART = 'month', MINE = `[data-part="${PART}"]`, DAY = '[data-el="day"]';
-const views = new WeakMap(); // part -> { at: the day that Tab reaches, and its month is in view; value: the one that was drawn; on: the button of the day that has the focus }
+const views = new WeakMap(); // part -> { at: the day that Tab reaches, and its month is in view; want: the same, before min and max; value: the one that was drawn; on: the button of the day that has the focus }
 /** The `date` round it, if there is one: then the value is of that one. */
 const ownerOf = el => el.closest('[data-part="date"]') ?? el;
 const inputOf = el => named(el, 'input') ?? named(ownerOf(el), 'input');
@@ -1639,8 +1642,8 @@ function show(el, anew = false) {
   if (!input || !table) return;
   const { value, min: least, max: most } = input, was = views.get(el), view = was ?? { on: null };
   // another value, from a person or from the app: its month comes into view
-  if (!was || anew || value !== was.value) view.at = value || anew || !was ? value || calendar.today() : was.at;
-  Object.assign(view, { at: calendar.within(view.at, least, most), value });
+  if (!was || anew || value !== was.value) view.want = value || (anew || !was ? calendar.today() : was.at);
+  Object.assign(view, { at: calendar.within(view.want, least, most), value });
   views.set(el, view);
   calendar.draw(table, named(el, 'title'), { at: view.at, from: value, least, most, one: true, taken: offOf(el), still: !can(input) });
   for (const [name, way] of [['before', -1], ['after', 1]]) { const button = named(el, name); if (button) set(button, 'aria-disabled', input.matches(':disabled') || calendar.atEnd(view.at, way, least, most)); }
@@ -1653,16 +1656,22 @@ function go(el, day) {
   const view = views.get(el), { min, max } = inputOf(el), at = calendar.within(day, min, max), month = at.slice(0, 7);
   if (month !== view.at.slice(0, 7) && !send(el, { month }) && !isControlled(el)) return;
   if (!el.isConnected || views.get(el) !== view) return;
-  view.at = at;
+  view.want = at;
   show(el);
 }
 function pick(el, day, root) {
   const input = inputOf(el), { id } = input;
-  if (!can(input) || input.value === day || !send(el, { value: day }) || isControlled(ownerOf(el))) return;
-  input.value = day;
-  show(el);
-  // the browser says nothing of what a script writes: the field, the form and the app hear it as if it was typed
-  for (const type of ['input', 'change']) (input.isConnected ? input : id && root.getElementById(id))?.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  if (!can(input) || input.value === day) return;
+  const goes = send(el, { value: day }) && !isControlled(ownerOf(el));
+  if (goes && el.isConnected) {
+    input.value = day;
+    show(el);
+    // the browser says nothing of what a script writes: the field, the form and the app hear it as if it was typed
+    for (const type of ['input', 'change']) (input.isConnected ? input : id && root.getElementById(id))?.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+  }
+  // the app drew the month again, and the focus went with the old one: the id of the input, or of the part, says which one is new
+  const now = !el.isConnected && ((id && root.getElementById(id))?.closest(MINE) ?? (el.id && root.getElementById(el.id)));
+  if (now && nowhere(root)) { show(now, true); stopOf(now)?.focus({ preventScroll: true }); }
 }
 const sets = withSets(MINE, el => { if (!isControlled(el)) show(el); });
 
@@ -1680,8 +1689,8 @@ define(PART, {
   // with data-controlled the app writes the value, and the days are drawn here all the same
   opens(el) { for (const part of within(el, MINE)) if (isControlled(part)) show(part); },
   on: {
-    // what is in the form, core.js brings in line itself
-    reset({ target }) { setTimeout(() => { for (const el of outside(target, MINE)) show(el, true); }); },
+    // the month of the value comes back into view too, when a person had only looked at others
+    reset({ target }) { setTimeout(() => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) show(el, true); }); },
     focusin(e) { const view = views.get(partOf(e, PART)); if (view) view.on = e.target.closest(DAY); },
     // to nowhere, with a press on the page: a day that the app draws later takes no focus. When the day itself went, sync() was here before this
     focusout(e, root) { const view = views.get(partOf(e, PART)), day = e.target; if (view) setTimeout(() => { if (view.on === day && root.activeElement !== day) view.on = null; }); },
@@ -1689,7 +1698,7 @@ define(PART, {
       const el = partOf(e, PART), button = el && views.has(el) && !e.defaultPrevented && e.target.closest(`[data-el="before"], [data-el="after"], ${DAY}`);
       if (!button || isOff(button)) return;
       if (button.dataset.el !== 'day') return go(el, calendar.plusMonths(views.get(el).at, button.dataset.el === 'after' ? 1 : -1));
-      views.get(el).at = button.value;
+      views.get(el).want = button.value;
       pick(el, button.value, root);
       if (el.isConnected) show(el);
     },
@@ -1711,13 +1720,13 @@ const $date = (() => {
 // Date: one day, typed into a native date input or taken from a `month` in a box beside it. The value, min, max and required are the browser's own, so it goes with the form, and one who types needs no box.
 // Here: the box, and a typed day that is not free. The days are of month.js, the place of the box is of hang.js, label, hint and error of field.js.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ . The rule: parts/date.json.
-const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, partOf, set, sync, within } = $core;
 const { outside, withSets } = $entry;
 const { hide, isOpen, listens, show } = $hang;
 const month = $month;
 
 const PART = 'date', MINE = `[data-part="${PART}"]`, BOX = `${MINE} > [data-el="box"]`, DAY = '[data-el="day"]', STEPS = { ArrowDown: 'Alt', F4: '', ' ': '' };
-const open = new WeakSet(); // the parts whose box is open, from the word that it opens on
+const open = new WeakMap(); // part -> its box, from the word that it opens on; up: it was open
 const came = new WeakMap(); // part -> the input whose key opened the box
 const heard = new WeakSet(), ours = new WeakMap(); // ours: the input -> the words of the error that was written here
 const partOfBox = box => box.matches?.(BOX) ? box.parentElement : null;
@@ -1730,19 +1739,24 @@ const shared = listens(BOX, box => !can(inputOf(partOfBox(box))));
 /** A day that is not free is wrong for the browser too when it was typed, so no form goes out with it. An error that the app wrote stays. */
 function rule(el) {
   const input = inputOf(el), days = monthOf(el);
-  if (!input || input.validity.customError && input.validationMessage !== ours.get(input)) return;
+  // one that is off keeps its error and has no words for it
+  if (!input || input.validity.customError && (input.matches(':disabled') ? !ours.has(input) : input.validationMessage !== ours.get(input))) return;
   const words = input.value && days && month.isTaken(days, input.value) ? el.closest('[data-part="field"]')?.querySelector('[data-el="error"]')?.textContent.trim() || input.value : '';
   if (words !== (ours.get(input) ?? '')) input.setCustomValidity(words);
   if (words) ours.set(input, words); else ours.delete(input);
 }
+const pressed = new WeakMap(); // a click on a day -> its part: an app that draws the days again as it hears the day takes the button out of it
 /** Before the field looks at it: is the day right? */
-const listen = el => { if (heard.has(el)) return; heard.add(el); for (const type of ['input', 'change', 'invalid']) el.addEventListener(type, e => { if (e.target === inputOf(el)) rule(el); }, true); };
+const listen = el => { if (heard.has(el)) return; heard.add(el); for (const type of ['input', 'change', 'invalid']) el.addEventListener(type, e => { if (e.target === inputOf(el)) rule(el); }, true); el.addEventListener('click', e => { const day = e.target.closest?.(DAY); if (day && !isOff(day)) pressed.set(e, el); }, true); };
 // a fieldset that goes off says no event, and takes all that is in it along
 const sets = withSets(MINE, el => { if (!isControlled(el)) state(el); });
 function state(el) {
   const box = named(el, 'box'), button = named(el, 'opener'), on = can(inputOf(el));
   if (!box || !button) return;
   if (!on && isOpen(box)) hide(box);
+  // drawn again or moved while it was open: the browser closes it and says nothing
+  const last = open.get(el);
+  if (last && (last.box !== box || last.up && !isOpen(box))) { open.delete(el); came.delete(el); }
   // and not isOpen(): this can run between the word that it opens and the opening
   set(button, 'aria-expanded', open.has(el));
   set(button, 'aria-disabled', !on);
@@ -1752,10 +1766,13 @@ define(PART, {
   sync(el, root) {
     const box = named(el, 'box'), button = named(el, 'opener');
     if (!box || !button) return;
-    if (!root.getElementById(button.getAttribute('popovertarget'))) set(button, 'popovertarget', idOf(box, root));
+    // a copy of a field has the id of the first one: it gets its own
+    if (box.id && root.getElementById(box.id) !== box) box.removeAttribute('id');
+    set(button, 'popovertarget', idOf(box, root));
     give(button, 'aria-haspopup', 'dialog');
     give(box, 'role', 'dialog');
     sets(el);
+    rule(el);
     state(el);
   },
   // with data-controlled too: a day that is not free does not go out
@@ -1770,7 +1787,10 @@ define(PART, {
       if (!el || e.defaultPrevented) return;
       if (e.newState !== 'open') return void open.delete(el);
       if (isOpen(e.target)) return;
-      open.add(el);
+      const now = { box: e.target, up: false };
+      open.set(el, now);
+      // the browser opens it right after this. Is it closed by then, the part was moved in the same moment
+      setTimeout(() => { now.up = true; if (open.get(el) === now && !isOpen(now.box)) sync(el); });
       came.delete(el);
       const days = monthOf(el);
       if (!days) return;
@@ -1790,7 +1810,7 @@ define(PART, {
     focusin(e) { const el = partOf(e, PART); if (el && !open.has(el) && e.target === came.get(el)) came.delete(el); },
     click(e, root) {
       shared.click(e, root);
-      const day = !e.defaultPrevented && e.target.closest?.(DAY), el = day && !isOff(day) && partOf(e, PART), box = el && named(el, 'box');
+      const el = !e.defaultPrevented && pressed.get(e), box = el && named(el, 'box');
       if (!box) return;
       // month.js was here before this and wrote the day; the one that it had already closes the box too
       if (isOpen(box)) hide(box);

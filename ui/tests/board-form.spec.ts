@@ -31,7 +31,7 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
         for (const e of cell.querySelectorAll('input, textarea, button, select')) {
           // the words of a checkbox are its place too; a table scrolls in its own box
           const r = (e.closest('label') ?? e).getBoundingClientRect();
-          if (e.closest('table')) continue;
+          if (e.closest('table') || e.matches('[data-part="month"] > [data-el="input"][hidden]')) continue; // the value of a month is in an input that nobody sees: its days are the buttons
           // what is in a closed box has no place, and so has a part that waits for its drawing in this look
           if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
