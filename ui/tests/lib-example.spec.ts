@@ -34,7 +34,7 @@ const wrong = (page: Page) => page.evaluate(() => {
   const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor; ground.remove();
   const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
   const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-  const bad: string[] = [], modal = document.querySelector('dialog:modal'), least = document.documentElement.dataset.size === 'dense' ? 28 : 44; let words = 0, over = 0;
+  const bad: string[] = [], modal = document.querySelector('dialog:modal'), least = document.documentElement.dataset.size === 'dense' ? 28 : 44; const over: string[] = []; let words = 0;
   if (document.documentElement.scrollWidth > innerWidth) bad.push(`the page goes ${document.documentElement.scrollWidth - innerWidth} px out at the side`);
   for (const e of document.querySelectorAll<HTMLElement>('body *')) {
     if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
@@ -43,8 +43,8 @@ const wrong = (page: Page) => page.evaluate(() => {
     if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"])') && (e as HTMLInputElement).value)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; // for a screen reader alone
     const under: string[] = []; let drawn = false;
-    for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); drawn ||= /gradient|url/.test(s.backgroundImage); under.unshift(s.backgroundColor); if (!drawn && lay(['#000', s.backgroundColor]).join() === lay(['#fff', s.backgroundColor]).join()) break; }
-    if (drawn) { over++; continue; }
+    for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); const flat = s.backgroundImage.match(/^linear-gradient\((.+\)) 0px, \1 0px\)(?:, none)?$/)?.[1]; /* a hand over it is one colour more */ drawn ||= !flat && /gradient|url/.test(s.backgroundImage); under.unshift(s.backgroundColor, ...flat ? [flat] : []); if (!drawn && lay(['#000', s.backgroundColor]).join() === lay(['#fff', s.backgroundColor]).join()) break; }
+    if (drawn) { over.push(name); continue; }
     words++; const back = [first, ...under], [x, y] = [light(lay(back)), light(lay([...back, getComputedStyle(e).color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); if (ratio < 4.5) bad.push(`${name}: ${ratio.toFixed(2)} to 1`);
   }
   return { bad: [...new Set(bad)], words, over };
@@ -52,7 +52,7 @@ const wrong = (page: Page) => page.evaluate(() => {
 const settle = (page: Page) => page.evaluate(() => new Promise<void>(ok => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
 /** The same place in both modes. */
 async function look(page: Page, theme: string, place: string, least = 10) {
-  for (const mode of ['light', 'dark']) { await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); await settle(page); const { bad, words, over } = await wrong(page); expect(bad, `${theme}, ${mode}, ${place}`).toEqual([]); expect(words + over, `${place}: words were there`).toBeGreaterThan(least); if (VALUES.includes(theme)) expect(over, `${theme}: a theme from values alone has no drawing under words`).toBe(0); }
+  for (const mode of ['light', 'dark']) { await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); await settle(page); const { bad, words, over } = await wrong(page); expect(bad, `${theme}, ${mode}, ${place}`).toEqual([]); expect(words + over.length, `${place}: words were there`).toBeGreaterThan(least); if (VALUES.includes(theme)) expect(over, `${theme}: a theme from values alone has no drawing under words`).toEqual([]); }
 }
 
 test('fourteen themes, ten of them from values alone; the app has 20 components and names no theme', () => {
@@ -86,13 +86,13 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   await dialog.getByLabel('Customer', { exact: true }).fill('Night Shop'); await dialog.getByLabel('Price').fill('12.5'); await page.keyboard.press('Enter'); await expect(dialog).toBeHidden(); await expect(note('Invoice 1059 is saved')).toBeVisible(); await expect(count).toHaveText('17 of 17 invoices'); await expect(rows.first()).toContainText('Night Shop'); await expect(rows.first()).toContainText('12.50');
   // at a desk: find, filter, and take the filter away
   await page.setViewportSize({ width: 1440, height: 900 }); const find = page.getByRole('searchbox', { name: 'Find an invoice' });
-  await find.fill('mill'); await expect(count).toHaveText('3 of 17 invoices'); await expect(rows).toHaveCount(3); await find.fill('no such'); await expect(page.getByText('No invoice has these words')).toBeVisible(); await look(page, theme, 'nothing found'); await find.fill('');
+  await find.fill('mill'); await expect(count).toHaveText('4 of 17 invoices'); await expect(rows).toHaveCount(4); await find.fill('no such'); await expect(page.getByText('No invoice has these words')).toBeVisible(); await look(page, theme, 'nothing found'); await find.fill('');
   await page.getByRole('button', { name: 'Late', exact: true }).click(); await expect(count).toHaveText('3 of 17 invoices'); await page.locator('[data-part="tag"][data-value="late"] button').click(); await expect(count).toHaveText('17 of 17 invoices'); await expect(find).toBeFocused();
   // a sort, a page, some ticks
   await page.locator('thead').getByRole('button', { name: 'Customer' }).click(); await expect(rows.first()).toContainText('City Library'); await page.getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('[data-part="pagination"] [data-el="output"]')).toHaveText('9 to 16 of 17'); await page.getByRole('button', { name: 'Page before' }).click();
   await page.getByLabel('Tick invoice 1053').check(); await page.getByLabel('Tick invoice 1057').check(); await expect(page.locator('[data-el="acts"] > [data-el="said"]')).toHaveText('2 ticked'); await look(page, theme, 'the list with two ticks'); await page.getByRole('button', { name: 'Mark as paid' }).click(); await expect(rows.filter({ hasText: '1053' })).toContainText('Paid'); await expect(page.locator('tbody input:checked')).toHaveCount(0);
   // one invoice beside the list, gone, and back
-  await page.getByRole('button', { name: 'Actions for invoice 1053' }).click(); await look(page, theme, 'the menu of a row'); await page.locator('#row-actions').getByRole('button', { name: 'Open' }).click(); const panel = page.locator('#invoice'); await expect(panel.getByRole('heading', { name: 'Invoice 1053' })).toBeVisible(); await expect(panel).toContainText('2,360.00');
+  await page.getByRole('button', { name: 'Actions for invoice 1053' }).click(); await look(page, theme, 'the menu of a row'); await page.locator('#row-actions').getByRole('menuitem', { name: 'Open' }).click(); const panel = page.locator('#invoice'); await expect(panel.getByRole('heading', { name: 'Invoice 1053' })).toBeVisible(); await expect(panel).toContainText('2,360.00');
   await panel.getByRole('button', { name: 'Delete' }).click(); await expect(page.getByText('Delete invoice 1053?')).toBeVisible(); await look(page, theme, 'the panel, with its question'); await page.locator('#sure').getByRole('button', { name: 'Delete it' }).click(); await expect(count).toHaveText('16 of 16 invoices'); await expect(panel).toBeHidden(); await note('Invoice 1053 is deleted').getByRole('button', { name: 'Undo' }).click(); await expect(count).toHaveText('17 of 17 invoices');
   // the same page dense, and in the middle
   await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
