@@ -1,5 +1,15 @@
 # Next
 
+**The base, the ten of tables (2026-12-29, step AR-21.5):** `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-5.jpg`, `phone-5.jpg`, `middle-5.jpg` and `desktop-5.jpg`, and the merge.
+- Next: AR-21.6, the 13 of the frame.
+- For AR-21.7: the wait in a work table and below a row (`waiting`) is drawn in `ui/lib/draw/work-table.css`, with the fault and "again". When `waiting` comes into the base, that part can go.
+- For AR-22: `table` alone is still drawn by hand in each look. Its cells, its head and its signs of a sort are in `ui/lib/draw/work-table.css` already.
+- For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.
+- Backlog: words that one presses with no line round them (`whole`, `again`, `clear`, `all-off`, "Columns") are drawn in three files. A kind of `button` for them would make it one. It touches the button in each look, so it belongs to AR-22.
+- Backlog, a find: at 1440 px in portfolio the arrow of a row of `table-in-levels` still touches the left edge. That component is not of this row. In `open-rows` the arrow stands in the middle of its cell and touches nothing.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-4.jpg`, `phone-4.jpg` and `desktop-4.jpg`, and the merge.
 - Next: AR-21.5, the ten of tables.
@@ -10,6 +20,7 @@
 - Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click` and `several-notes`: their `li` has no margin and no padding of its own in `ui/lib/draw/`. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.
 - Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.

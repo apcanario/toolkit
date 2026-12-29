@@ -852,6 +852,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 121 components in 15 looks, taken with 0.4.0 and updated: 0 files gone, 0 markups changed, 13 of 15 style sheets the same (`CHANGELOG.md`).
 - **Went wrong:** the first text said "Nothing breaks", as in 0.4.0, and again a fresh reviewer read a script and found one: a repair of `message.js` frees a button that an app with progress in its message wants busy. The first trial of the update said that no file at all had changed. It had compared 0.4.0 with itself, for `take.py` in a clone takes the files of the commit and not of the folder. Two repairs that a user sees stood in no line of the changelog of the library.
 
+### AR-21.5: the ten of tables
+- **Changed:** work table, pick rows, act on many, table bar, open rows, own columns, cells to edit, huge table, pagination and history have one markup and a default drawing in the four themes.
+- **Decision:** in grv a table is a dark window, for it tells something, and what one presses stays a key. Lost: rows on light keys, as `table-in-levels` has them, for a table of 500 rows would be 500 keys. In portfolio the head that sorts is full orange, as in the app. A table scrolls by itself in a place with a height; before, the tile of rcl did that, and an app had to find out.
+- **Numbers:** lines of the theme file: rcl @@L1@@, esc @@L2@@, portfolio @@L3@@, grv @@L4@@. Lines of `ui/fronts/rcl/desk.css` that are not blank: 458 before, @@DESKNOW@@ now. The pictures of rcl before and after: @@PAIRS@@ pairs, @@DIFF@@ differ for five reasons, named in `CHANGELOG.md`; with those put back and without forced colours @@OLD@@ (`docs/plans/ar-21/same.mjs`, `OLD=1`).
+- **Went wrong:** @@WRONG@@
+- **Picture:** `docs/plans/ar-21/before-5.jpg`, `docs/plans/ar-21/phone-5.jpg`, `docs/plans/ar-21/desktop-5.jpg`
+
 ### AR-21.4: the thirteen of forms, and the five that each theme drew by hand
 - **Changed:** form, combobox, multiselect, tag field, number field, field with extras, switch in a form, two-end slider, date range, time field, upload, edit in place and form in steps have one markup and a default drawing. So have field, select, checkbox, radio and search, which four themes had drawn by hand, each with other boxes.
 - **Decision:** one file draws all that asks for something, and the parts bring it. Lost: a drawing for each part alone, where a select and a field beside each other had two heights. And the field with one large number, a showpiece of the board in each theme, went away for the field that an app has.
