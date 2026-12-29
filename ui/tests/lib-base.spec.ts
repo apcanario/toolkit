@@ -145,10 +145,14 @@ test('with forced colours the open place of a foot bar has its line, and the mar
 });
 
 test('a decoder reads a QR code in each theme, by day, by night, dense and with forced colours', async ({ page }) => {
-  for (const theme of THEMES) for (const mode of ['light', 'dark', 'forced']) {
-    await page.emulateMedia({ forcedColors: mode === 'forced' ? 'active' : 'none' }); await app(page, theme, { mode: mode === 'forced' ? 'dark' : mode, size: mode === 'dark' ? 'dense' : '' });
-    const png = (await page.locator('#qr-code').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
-    expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu'); await page.unrouteAll();
+  for (const theme of THEMES) {
+    await page.emulateMedia({ forcedColors: 'none' }); await app(page, theme, { body: `<section id="qr-code">${markup(taken(theme), 'qr-code')}</section>` });
+    for (const mode of ['light', 'dark', 'forced']) {
+      await page.evaluate(m => { document.documentElement.dataset.mode = m === 'light' ? m : 'dark'; document.documentElement.dataset.size = m === 'dark' ? 'dense' : ''; }, mode); if (mode === 'forced') await page.emulateMedia({ forcedColors: 'active' });
+      const png = (await page.locator('#qr-code').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
+      expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu');
+    }
+    await page.unrouteAll();
   }
 });
 

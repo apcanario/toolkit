@@ -9,7 +9,7 @@
 @media (hover: hover) { [data-part="qr-code"] [data-el="link"]:hover { text-decoration-thickness: 2px; } }
 [data-part="qr-code"] [data-el="link"]:active { text-decoration: underline 2px var(--a-mark); }
 [data-part="qr-code"]:focus-visible, [data-part="qr-code"] [data-el="link"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
-[data-part="qr-code"] [data-el="said"] > p { margin: 0; padding: 0 calc(16 * var(--a-unit)); }
+[data-part="qr-code"] [data-el="said"] > p { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0 calc(16 * var(--a-unit)); }
 [data-part="qr-code"] [data-el="said"] > p::before { content: ""; display: block; width: 16px; height: 16px; margin: 0 auto calc(8 * var(--a-unit)); background: var(--a-mark); clip-path: var(--a-sign-work); }
 [data-part="qr-code"] [data-el="said"] > [data-el="old"]::before { clip-path: var(--a-sign-none); } [data-part="qr-code"] [data-el="said"] > [data-el="read"]::before { clip-path: var(--a-sign-good); } [data-part="qr-code"] [data-el="said"] > [data-el="long"]::before { clip-path: var(--a-sign-info); }
 @media (forced-colors: active) { [data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden])), [data-part="qr-code"] [data-el="code"] { forced-color-adjust: none; } [data-part="qr-code"] [data-el="said"] > p::before { forced-color-adjust: none; background: CanvasText; } }
