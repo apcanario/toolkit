@@ -1,8 +1,10 @@
-<div class="tile d-tile"><button data-el="opener" class="btn d-summon"><kbd data-el="keys" class="d-press"></kbd></button></div>
-<dialog data-el="commands" class="d-ask d-quick"><div data-el="head" class="d-probe"><label data-el="label" class="k"></label><input data-el="input" class="q d-wish"><button data-el="close" class="d-x"></button></div>
-  <div data-el="list" class="d-lots">
-    <div data-el="group" class="d-lot"><p data-el="name" class="k"></p><button data-el="option" class="d-do"><span data-el="word"></span><kbd data-el="keys" class="d-press"></kbd></button></div>
-    <div data-el="group" class="d-lot"><p data-el="name" class="k"></p><button data-el="option" class="d-do"><span data-el="word"></span><kbd data-el="keys" class="d-press"></kbd></button><button data-el="option" class="d-do"><span data-el="word"></span><kbd data-el="keys" class="d-press"></kbd></button><button data-el="option" class="d-do"><span data-el="word"></span><span data-el="why" class="d-press"></span></button></div>
-    <div data-el="group" class="d-lot"><p data-el="name" class="k"></p><a data-el="option" class="d-do"><span data-el="word"></span></a><a data-el="option" class="d-do"><span data-el="word"></span></a></div>
-  </div>
-  <div data-el="said" class="d-sumline"><p data-el="wait"></p><p data-el="none"></p><p data-el="found"></p></div></dialog>
+<button type="button" data-part="button" data-el="opener" data-opens="commands">Commands <kbd data-el="keys">Ctrl K</kbd></button>
+<dialog data-part="commands" data-el="commands" id="commands" data-key="k">
+<div data-el="head"><label data-el="label" for="command">Find a command or a page</label><input data-el="input" id="command" type="text"><button type="button" data-el="close" aria-label="Close"></button></div>
+<div data-el="list">
+<div data-el="group" data-recent><p data-el="name">Used last</p><button type="button" data-el="option" value="invoice"><span data-el="word">New invoice</span> <kbd data-el="keys">Ctrl I</kbd></button></div>
+<div data-el="group"><p data-el="name">Do</p><button type="button" data-el="option" value="order" data-words="add create"><span data-el="word">New order</span> <kbd data-el="keys">Ctrl O</kbd></button><button type="button" data-el="option" value="invoice" data-words="add create bill"><span data-el="word">New invoice</span> <kbd data-el="keys">Ctrl I</kbd></button><button type="button" data-el="option" value="send" aria-disabled="true"><span data-el="word">Send the invoice</span> <span data-el="why">No invoice is open</span></button></div>
+<div data-el="group"><p data-el="name">Go to</p><a data-el="option" href="#orders"><span data-el="word">Orders</span></a><a data-el="option" href="#customers"><span data-el="word">Customers</span></a></div>
+</div>
+<div data-el="said"><p data-el="wait" hidden>Looking for customers</p><p data-el="none" hidden>Nothing has these words</p><p data-el="found" data-one="{count} found" data-text="{count} found"></p></div>
+</dialog>

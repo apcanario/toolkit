@@ -3,12 +3,22 @@
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
-- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. The longest are those of `pick-rows`: 21 to 25 s here. When one passes 30 s it is red: fewer tabs for `LONG`, or less in the case.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. There is none today: the longest are those of `pick-rows`, 18 s here. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
 - **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
 - Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went.
 - Tried, and not taken: 12 tabs for all (53 % once, but a planted flash was missed and the longest runs pass 30 s on GitHub); a tab that is used again for the next run (3 %); pictures of the whole window in the place of a piece (more work).
+
+**The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-6.jpg`, `phone-6.jpg`, `desktop-6.jpg`, `open-6.jpg` and `tables-6.jpg`, and the merge.
+- Next: AR-21.7, the seven that say how it goes.
+- For AR-21.8: `docs/plans/ar-21/frame.mjs` puts a page together from eleven of these with `take.py`, and with `TABLE=1` the tables too. The example app can begin there.
+- Backlog, a find: an app with `p { text-transform: uppercase }` changes the hint and the error of a `field`: they have no `text-transform` of their own in `ui/lib/draw/field.css`.
+- Backlog, a find: with one level at a time `pick-in-levels` keeps the line at the side of a level that has none beside it. rcl had it before.
+- Backlog, a find: the test "one part in all looks: a list at 390 px" of `board.spec.ts` goes through all components in one go and may take 120 s. Alone it takes 78 s, on GitHub 72, and with four tests beside it on one machine it was over. With each new component it takes longer; by halves, as `swap-layout.spec.ts`, it would have room.
+- For who compares with `same.mjs`: `pick-in-levels` with the views 8 and 9 in one call can stop at a line that is not there. One call for each of the two goes through.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Text editor (2026-12-29, step AR-18.41):** the component `text-editor`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.41. Built on AR-18.39. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-41.jpg`, `desktop-41.jpg` and `themes-41.jpg`, and the merge.
@@ -62,7 +72,6 @@
 
 **The base, the ten of tables (2026-12-29, step AR-21.5):** `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-5.jpg`, `phone-5.jpg`, `middle-5.jpg` and `desktop-5.jpg`, and the merge.
-- Next: AR-21.6, the 13 of the frame.
 - For AR-21.7: the wait in a work table and below a row (`waiting`) is drawn in `ui/lib/draw/work-table.css`, with the fault and "again". When `waiting` comes into the base, that part can go.
 - For AR-22: `table` alone is still drawn by hand in each look. Its cells, its head and its signs of a sort are in `ui/lib/draw/work-table.css` already.
 - For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.

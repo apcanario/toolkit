@@ -18,9 +18,9 @@ button { min-width: 44px; min-height: 44px; }
 <nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb"><ol data-el="path"><li data-el="step"><a data-el="link" href="#invoices">Invoices</a></li><li data-el="step"><a data-el="link" href="#mill">Mill Bakery</a></li></ol></nav>
 <div data-el="words"><h1 data-el="title" tabindex="-1">Invoice 1042</h1><span data-part="state" data-el="state" data-kind="fault">Late</span><p data-el="about">1,240 €, due on 14 December</p></div>
 <div data-el="actions">
-<button type="button" data-part="button" data-el="main" value="pay">Record payment</button>
+<button type="button" data-part="button" data-el="main" data-kind="main" value="pay">Record payment</button>
 <div data-el="fold" id="i-more"><button type="button" data-part="button" data-el="action" value="edit">Edit</button><button type="button" data-part="button" data-el="action" value="remind">Send a reminder</button><button type="button" data-part="button" data-el="action" value="copy">Make a copy</button></div>
-<button type="button" data-el="open" popovertarget="i-more" aria-expanded="false" data-away>More</button>
+<button type="button" data-part="button" data-el="open" popovertarget="i-more" aria-expanded="false" data-away>More</button>
 </div>
 </header>
 <p role="status"></p>
