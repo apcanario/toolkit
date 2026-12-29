@@ -107,9 +107,9 @@ test('a page of 6,000 words: a step of a hand asks a few elements and no word, p
   expect(await page.locator('article span').first().evaluate(e => ['--picture-x', '--picture-zoom'].map(n => getComputedStyle(e).getPropertyValue(n))), 'no name goes down').toEqual(['', '']);
   await page.mouse.move(x, y); await page.mouse.down(); expect(await page.evaluate(() => ['[data-el="view"]', 'article'].map(s => getComputedStyle((window as any).one(s)).cursor)), 'nor the closed hand').toEqual(['grabbing', 'default']); await page.mouse.up();
 });
-test('the zoom stands one time in the library, and three components take it', () => {
+test('the zoom stands one time in the library, and those that come nearer take it', () => {
   const lib = new URL('../lib/', import.meta.url), all = readdirSync(lib).filter(f => f.endsWith('.js')).map(f => [f, readFileSync(new URL(f, lib), 'utf8')]);
-  expect(all.filter(([, text]) => text.includes("from './zoom.js'")).map(([f]) => f)).toEqual(['compare.js', 'large-picture.js', 'stage.js']); for (const own of ['Math.exp(', 'export const STEPS', 'two.far']) expect(all.filter(([, text]) => text.includes(own)).map(([f]) => f), own).toEqual(['zoom.js']);
+  expect(all.filter(([, text]) => text.includes("from './zoom.js'")).map(([f]) => f)).toEqual(['compare.js', 'handles.js', 'large-picture.js', 'stage.js']); for (const own of ['Math.exp(', 'export const STEPS', 'two.far']) expect(all.filter(([, text]) => text.includes(own)).map(([f]) => f), own).toEqual(['zoom.js']);
 });
 test('with no script the work is there and scrolls; axe finds nothing: whole, near and at an end', async ({ page, browser }) => {
   await open(page, `<main><h1>House</h1>${PART}</main>`, { css: CSS }); for (const act of [async () => {}, () => press(page, 'Larger'), () => put(page, { zoom: 8, x: 0, y: 0 })]) { await act(); expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]); }
