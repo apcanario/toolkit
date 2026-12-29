@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
+import { steady } from './steady';
 import { drawn } from './drawn';
 
 const NAMES = Array.from({ length: 500 }, (_, i) => `${['Harbour', 'North', 'Évora', 'Mill', 'Garden'][i % 5]} ${['School', 'Bakery', 'Press', 'Clinic'][i % 4]} ${i + 1}`);
@@ -134,13 +135,19 @@ test('data-controlled: the app writes, and the library writes nothing but the en
 });
 test('500 answers: a letter, and all of them picked at once, take less than 100 ms on a machine four times slower', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
-  await open(page, part(NAMES)); await field(page).focus(); await keys(page, 'ArrowDown'); await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const [letter, all] = await page.evaluate(async () => {
-    const input = (window as any).one('#customers') as HTMLInputElement, time = async (go: () => void) => { const from = performance.now(); go(); await null; document.body.offsetHeight; return performance.now() - from; }, took: number[] = [];
-    for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) took.push(await time(() => { input.value = text; input.dispatchEvent(new Event('input', { bubbles: true })); }));
-    return [Math.max(...took), await time(() => (window as any).one('[data-el="all"]').click())];
-  });
-  console.log(`500 answers, processor 4 times slower: a letter ${letter.toFixed(1)} ms at the most, all picked ${all.toFixed(1)} ms`); expect(await values(page)).toHaveLength(500); expect(letter).toBeLessThan(100); expect(all).toBeLessThan(100);
+  await open(page, part(NAMES)); await field(page).focus(); await keys(page, 'ArrowDown');
+  // eight letters, and as the ninth act all of them at once. Each round begins with a list that is new to the library, and with none picked: the first letter costs the most
+  const { slow, said } = await steady(page, 100, rounds => page.evaluate(async rounds => {
+    const one = (window as any).one, input = one('#customers') as HTMLInputElement, list = one('[data-el="list"]') as HTMLElement, fresh = list.innerHTML, time = async (go: () => void) => { const from = performance.now(); go(); await null; document.body.offsetHeight; return performance.now() - from; }, all: number[][] = [];
+    for (let round = 0; round < rounds; round++) {
+      one('[data-el="clear"]').click(); list.innerHTML = fresh; await new Promise(done => setTimeout(done)); document.body.offsetHeight;
+      const took: number[] = [];
+      for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) took.push(await time(() => { input.value = text; input.dispatchEvent(new Event('input', { bubbles: true })); }));
+      all.push([...took, await time(() => one('[data-el="all"]').click())]);
+    }
+    return all;
+  }, rounds), 4);
+  console.log(`500 answers, processor 4 times slower, eight letters and all picked; ${said}`); expect(await values(page)).toHaveLength(500); expect(slow, said).toEqual([]);
 });
 test('with no script it is a field, the list is not in the page, and the values of the start go out', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await open(page, bare('multiselect'), { script: false }); await expect(page.getByLabel('Towns', { exact: true })).toBeVisible(); await expect(page.getByText('Braga')).not.toBeVisible(); await expect(page.locator('textarea')).toHaveValue('fao\nopo'); await page.context().close();

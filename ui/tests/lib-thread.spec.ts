@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
+import { steady } from './steady';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -122,8 +123,8 @@ test('a hundred years and 5,000 things: only what is open is in the page, and it
   expect(await page.locator('[data-year]').count()).toBe(100);
   const closed = await nodes(); expect(closed).toBeLessThan(1400);
   expect(await days(page)).toHaveLength(0);
-  const took = await w(page, "(() => { const t = performance.now(); thread.fill(part, DATA); part.offsetHeight; return performance.now() - t; })()");
-  expect(took).toBeLessThan(400);
+  const { slow, said } = await steady(page, 400, rounds => w(page, `Array.from({ length: ${rounds} }, () => { const t = performance.now(); thread.fill(part, DATA); part.offsetHeight; return [performance.now() - t]; })`));
+  expect(slow, said).toEqual([]);
   await w(page, 'thread.open(part, 2026)');
   expect(await days(page)).toHaveLength(50);
   await w(page, 'thread.open(part, 2026, false)');

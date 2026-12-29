@@ -46,7 +46,7 @@ export const FAULTS = [
   { spec: TAGS, name: "Backspace stops at one that is off", file: "tag-field.js", from: "tags.filter(tag => !isOff(buttonOf(tag))).at(-1)", to: "tags.at(-1)", test: "one that is off stays" },
   { spec: TAGS, name: "a tag that is off does not say so", file: "tag-field.js", from: "off || held.has(value)", to: "false", test: "one that is off stays" },
   { spec: TAGS, name: "the no of the app at the tag is not heard", file: "tag.js", from: "if (go && holder)", to: "if (holder)", test: "the app says no" },
-  { spec: TAGS, name: "outside its form the tags are not reset", file: "multiselect.js", from: "out.forEach(sync);", to: "", test: "a reset brings the first tags" },
+  { spec: TAGS, name: "outside its form the tags are not reset", file: "multiselect.js", from: "unasked(el); worldOf(el).used = undefined; sync(el);", to: "unasked(el);", test: "a reset brings the first tags" },
   { spec: TAGS, name: "the app draws the state, and the library writes it", file: "tag-field.js", from: "isControlled(el) || !fieldOf(el) || isControlled(fieldOf(el))", to: "!fieldOf(el)", test: "the app draws the state" },
   { spec: TAGS, name: "an empty list of tags stays in the page", file: "tag-field.js", from: "  hideIt(named(el, 'tags'), !all(el, TAG).some(tag => !tag.hidden));\n", to: "", test: "all by key: type, pick" },
   { spec: TAGS, name: "what goes on again is not heard", file: "tag-field.js", from: "      tell(el);\n      const tags", to: "      const tags", test: "a fieldset that goes on" },

@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
+import { steady } from './steady';
 import { drawn, drawnAfter } from './drawn';
 
 const line = (n: number, more = '') => `<tr><td data-tick><input type="checkbox" value="${n}" aria-label="Tick ${n}"${more}></td><th scope="row">Customer ${n}</th><td>${n}</td>${[3, 5, 7].map(i => `<td data-number>${n * i % 97}</td>`).join('')}<td data-act><button type="button" value="${n}" aria-label="Actions for ${n}"></button></td></tr>`;
@@ -156,7 +157,9 @@ test('the line alone: the app has the number, and hears what was pressed; a lang
 });
 test('500 rows: one stop, and a tick of all in less than a second', async ({ page }) => {
   await open(page, list(lines(1, 500)), { css: CSS, app }); expect(await page.locator('#rows [data-tick] [tabindex="0"]').count()).toBe(1);
-  const ms = await page.evaluate(async () => { const from = performance.now(); (window as any).one('#lead').click(); await new Promise(done => requestAnimationFrame(() => setTimeout(done))); return performance.now() - from; }); expect((await is(page)).says).toBe('500 orders ticked'); expect(ms).toBeLessThan(1000);
+  // each round ticks all of them, and takes the ticks away before it
+  const { slow, said } = await steady(page, 1000, rounds => page.evaluate(async rounds => { const { one } = window as any, lead = one('#lead') as HTMLInputElement, shown = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), all: number[][] = []; for (let i = 0; i < rounds; i++) { if (lead.checked) { lead.click(); await shown(); } const from = performance.now(); lead.click(); await shown(); all.push([performance.now() - from]); } return all; }, rounds));
+  expect((await is(page)).says).toBe('500 orders ticked'); expect(slow, said).toEqual([]);
 });
 test('axe finds nothing: none ticked, some, all of the list, and the menu open; and the line alone', async ({ page }) => {
   const clean = async (what: string) => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => `${what}: ${v.id}`)).toEqual([]);
