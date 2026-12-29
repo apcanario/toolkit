@@ -1,5 +1,6 @@
 /* The default drawing of a comparison: a line of the ink with a thin edge of the ground at both sides, so one sees it on each picture, and a flat grip on it with two arrows. No shade and no word on the picture. */
 [data-part="compare"] { gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --compare-line: 4px; --compare-grip: var(--a-hit); }
+[data-part="compare"] [data-el="line"] { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; } /* nobody sees it: a page has rules for each input */
 [data-part="compare"] > [data-el="names"] { gap: calc(12 * var(--a-unit)); }
 [data-part="compare"] > [data-el="stage"] { border: var(--a-hair) solid var(--a-line); background: var(--a-over); } [data-part="compare"] [data-el="second"] { background: var(--a-over); }
 [data-part="compare"] > [data-el="stage"]::before { background: linear-gradient(var(--a-ink) 0 0) 50% 0 / 2px 100% no-repeat var(--a-over); }
