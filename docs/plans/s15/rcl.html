@@ -2581,7 +2581,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-part="link"]) { color: var(--a-link); text-decoration: underline var(--a-link-line); text-underline-offset: 4px; }
 [data-cell]:has(> [data-place]) :where([data-part="link"]:is(:visited, [data-visited])) { color: var(--a-link-seen); }
 [data-cell]:has(> [data-place]) :where([data-part="link"][data-visited]) { text-decoration-style: dotted; text-decoration-thickness: 2px; }
-[data-cell]:has(> [data-place]) :where([data-el="group"]:has(> [data-part="link"])) { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-el="group"]:has(> [data-part="link"])) { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; margin: 0; overflow-wrap: anywhere; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-el="group"]:has(> [data-part="link"]) > p) { margin: 0 0 4px; line-height: calc(1.75 - .25 * var(--a-dense)); }
 [data-cell]:has(> [data-place]) :where([data-el="group"]:has(> [data-part="link"]) > [data-part="link"]) { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--a-hit); overflow-wrap: anywhere; }
 [data-cell]:has(> [data-place]) :where([data-part="link"][rel~="external"])::after { content: ""; flex: none; display: inline-block; width: 12px; height: 12px; background: currentColor; clip-path: var(--a-sign-out); }
@@ -4227,7 +4227,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-place][data-place="reader"]) { padding: 0; align-content: start; overflow: auto; }
 [data-cell]:has(> [data-place]) :where([data-place]:is([data-place="theme"], [data-place="halo"], [data-place="drawer"])) { place-content: center; }
 [data-cell]:has(> [data-place]) :where([data-place="drawer"]) { contain: layout; justify-content: start; }
-[data-cell]:has(> [data-place]) :where([data-place="halo"] > [data-part]) { width: 120px; }
+[data-cell]:has(> [data-place]) :where([data-place="halo"] > [data-part]) { width: 162px; }
 [data-cell]:has(> [data-place]) :where([data-place][data-place="breath-ring"]) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 14px; }</style><style data-begin>:host, *, *::before, *::after { transition: none !important; }</style><div data-board><section data-board-group="actions" ><div data-board-name><slot name="name-actions"></slot></div><div data-board-tiles><div data-item="button" data-board-wide><div data-cell="button">
 
 

@@ -56,8 +56,8 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   // the picture or the letters, and a count that is heard in full
   await expect(page.locator('#person [data-part="person"]').nth(1)).toHaveAttribute('data-is', 'letters');
   await expect(page.locator('#count').getByRole('button', { name: 'Orders 128 new' })).toBeVisible();
-  // the same words to the app
-  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]))).toEqual(['tag', 'cut-words', 'cut-words']);
+  // the same words to the app. The contents speak too: they say which place is in view, as the page scrolls
+  expect(await page.evaluate(() => (window as any).told.map((t: string[]) => t[0]).filter((n: string) => n !== 'contents'))).toEqual(['tag', 'cut-words', 'cut-words']);
   // a hand on a button is seen, and a press too
   const act = page.locator('#record-facts').getByRole('button'), look = () => act.evaluate(b => { const s = getComputedStyle(b); return s.backgroundImage + s.backgroundColor + s.color; });
   await act.scrollIntoViewIfNeeded(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.mouse.move(0, 0); const rest = await look(); await act.hover(); const over = await look(); await page.mouse.down(); const down = await look(); await page.mouse.up();
