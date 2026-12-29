@@ -291,6 +291,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible) { outline: none; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible)::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: var(--preview-come, none); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"]) { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) {
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: none; }
+}
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="view"]) { border: 1px solid; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="broken"])::before { forced-color-adjust: none; }
@@ -793,6 +798,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible) { outline: none; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible)::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: var(--preview-come, none); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"]) { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) {
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: none; }
+}
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="view"]) { border: 1px solid; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="broken"])::before { forced-color-adjust: none; }
@@ -1224,6 +1234,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible) { outline: none; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible)::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: var(--preview-come, none); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"]) { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) {
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: none; }
+}
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="view"]) { border: 1px solid; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="broken"])::before { forced-color-adjust: none; }
@@ -1676,6 +1691,11 @@
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:active) { background: var(--a-full); color: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible) { outline: none; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible)::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: var(--preview-come, none); }
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"]) { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) {
+[data-cell]:has(> [data-place]) :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]) { transition: none; }
+}
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="view"]) { border: 1px solid; }
 [data-cell]:has(> [data-place]) :where([data-part="file-preview"] [data-el="broken"])::before { forced-color-adjust: none; }

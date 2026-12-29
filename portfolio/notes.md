@@ -1131,6 +1131,14 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
 
+### AR-23.9: a theme sets how three parts move
+- **Changed:** `doors`, `compare` and `file-preview` take the kind, the time and the curve of their movement from one name each. The base looks and moves as before.
+- **Decision:** one name that is a whole CSS transition, as two newer parts had it. Lost: a name for the kind, one for the time and one for the curve.
+- **Decision:** `file-preview` still does not move by itself. Lost: a fade for all themes, for the movement of the base stays.
+- **Numbers:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
+- **Went wrong:** the first drawing of the picture that comes also moved it when it went, out of sight. A picture that came soon after had 50 of its 600 ms. The test with the trial theme found it. And the code of `doors` waited for the doors alone: with a theme that moves what is in them, the name that was pressed ended 600 px over the window.
+- **Picture:** none, for no pixel changed.
+
 ### TK-53: the checks hold their times
 - **Changed:** nothing that a person sees. The tests of the board run three at a time, half of the faults planted in the desktop parts moved to another job, and the documentation site is built one time for a run.
 - **Decision:** to use the machine that is there before a test is cut. Lost: to give two long tests fewer tiles, for nothing else would see what they see; and more machines, which cost more in each run.
