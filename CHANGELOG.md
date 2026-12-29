@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — TR-2: a train of three, TK-45, TK-47 and AR-23.1 (no version)
+TR-2 · 2026-12-29 · 12:34 to 13:13 UTC · 39 min
+- Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
+
 ## Unreleased — TK-45: a change of look with the thread in view (no version)
 TK-45 · 2026-12-29 · 09:56 to 12:15 UTC · 139 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
