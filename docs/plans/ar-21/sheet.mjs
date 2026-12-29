@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, names, looks, wide = 358, size = ''] = process.argv.slice(2), parts = names.split(','), HIGH = { tag: 130, state: 190, 'nothing-here': 240, count: 170, 'large-number': 430, 'record-facts': 484, person: 340, menu: 450, popover: 330, tooltip: 210, 'cut-words': 300, 'right-click': 380, 'help-button': 330, 'small-question': 370, dialog: 640, 'side-panel': 420, 'several-notes': 330, toolbar: 110, 'split-button': 340, 'button-group': 110, 'table-in-levels': 540, 'filter-rules': 700, comments: 1040, 'large-picture': 290, 'machine-mark': 270, 'old-notes': 96 };
+const [out, names, looks, wide = 358, size = ''] = process.argv.slice(2), parts = names.split(','), HIGH = { tag: 130, state: 190, 'nothing-here': 240, count: 170, 'large-number': 430, 'record-facts': 484, person: 340, menu: 450, popover: 330, tooltip: 210, 'cut-words': 300, 'right-click': 380, 'help-button': 330, 'small-question': 370, dialog: 640, 'side-panel': 420, 'several-notes': 330, toolbar: 110, 'split-button': 340, 'button-group': 110, 'table-in-levels': 540, 'filter-rules': 700, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96 };
 const d = JSON.parse(execFileSync('python3', ['-c', `
 import sys, json; sys.path.insert(0, 'ui/gallery')
 import board_build as b
