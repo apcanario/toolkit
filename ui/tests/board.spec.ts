@@ -227,7 +227,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
   const dress = (p: Page) => p.locator('#grid').evaluate(host => {
     // a chart is drawn from its table by the script: what it writes into these four is empty in a page with no script. lib-chart.spec.ts holds what is in them
     const drawn = '[data-part="chart"] :is([data-el="at"], [data-el="key"], [data-el="from"], [data-el="plot"])';
-    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches(drawn) ? [] e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
+    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches(drawn) || e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
     return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
