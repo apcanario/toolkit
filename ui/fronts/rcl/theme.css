@@ -96,7 +96,7 @@
 [data-part="progress"] > [data-el="said"] > [data-el="failed"]::before, [data-part="waiting"] > [data-el="said"] > [data-el="failed"]::before, [data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 /* AR-22.1: what each theme drew by hand before. The letters are thin where one reads, the point is the red one, and what is done has a full ring */
 :is([data-part="tick-row"], [data-part="long-press"]) { --a-row-high: calc(54px - 22px * var(--a-dense)); }
-:root { --a-weight-lead: 300; --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, var(--fg) 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
+:root { --a-weight-lead: calc(300 + 100 * var(--a-dense)); --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, var(--fg) 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
 [data-part="drawer"], [data-part="reader"] > [data-el="step"] { --a-size-read: calc(17px - 3px * var(--a-dense)); } [data-part="hidden-controls"] { --a-size-large: calc(31px - 9px * var(--a-dense)); }
 /* layout: two short lines, clear of the smallest ring and its frame */
 [data-part="breath-ring"] > [data-el="text"] { max-width: 12ch; }

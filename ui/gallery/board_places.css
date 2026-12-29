@@ -50,5 +50,5 @@
 [data-place][data-place="contents"] { grid-template: minmax(0, 1fr) / minmax(104px, 2fr) 3fr; align-content: stretch; gap: 14px; } [data-place="contents"] > [data-part] { align-self: start; }
 [data-place]:is([data-place="hidden-controls"], [data-place="table"], [data-place="bands"]) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; } [data-place][data-place="table"] { padding: 0; } [data-place="table"] > [data-part]:focus-visible { outline: 0; } [data-place="table"]:has(> :focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: calc(2px - 2px * var(--a-dense)); border: 3px solid var(--a-focus); border-radius: inherit; pointer-events: none; }
 [data-place][data-place="reader"] { padding: 0; align-content: start; overflow: auto; }
-[data-place]:is([data-place="theme"], [data-place="halo"], [data-place="drawer"]) { place-content: center; } [data-place="drawer"] { contain: layout; justify-content: start; } [data-place="halo"] > [data-part] { width: 162px; }
+[data-place]:is([data-place="theme"], [data-place="halo"]) { place-content: center; } [data-place][data-place="drawer"] { padding: 12px; } [data-place="halo"] > [data-part] { width: 162px; }
 [data-place][data-place="breath-ring"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 14px; }

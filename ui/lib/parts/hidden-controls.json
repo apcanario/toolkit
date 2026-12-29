@@ -3,7 +3,7 @@
   "group": "layout",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: arm(), see(), and the listener of pointerdown in init(); style.css: body.see.hush",
   "elements": { "hidden-controls": "the surface: an element that holds the controls and all that a touch can reach, often the body; it is the part. data-armed: the app turned it on. data-after: seconds with no finger on it and no key after which the controls go; none: they stay until a touch on a free place", "keep": "optional, and no data-el: data-keep on a place that is played or read and is no native control (an instrument, a sheet, its scrim). A touch on it never sends the controls away" },
-  "states": { "off": "no data-armed: the part does nothing", "shown": "data-armed", "hidden": "data-armed and data-hidden: the controls are away" },
+  "states": { "off": "no data-armed: the part does nothing", "shown": "data-armed", "hidden": "data-armed and data-hidden: the controls are away", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
   "keys": { "any key but one with Control, Alt or Meta, a function key and a key of the machine (volume, media)": "while the controls are away: it brings them back, and the focus goes back to the control that had it. Enter, Space, Escape and Tab do nothing else then. While they are shown: the seconds begin again" },
   "events": { "partchange": "{ hidden, by } before the change, in the task of the touch or of the timer; preventDefault() keeps it as it is. by: touch, key, or time (data-after). After a no to `time` the app is asked again after the same seconds" },
   "calls": { "stay(part)": "the seconds begin again now: when something of the app ends that held the controls" },
