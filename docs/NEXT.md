@@ -1,5 +1,18 @@
 # Next
 
+**A new component starts its own checks (2026-12-29, step TK-43):** `ui/each/<name>.json` in the place of the shared lists; `ui/lib/README.md`, "A new component". No version.
+- **Waits for Pedro:** the limit of 20 minutes again, when three runs of main are under the numbers in the pull request.
+- **An open slice with lines in the old lists** goes on as it is: they work. To move one to its file: `qr-code` is the example, and no line may stay in a list, or the check and the board say so.
+- **A new test that opens the board** takes `WHOLE` or `FEW` of `ui/tests/looks.ts`, or `openLook()` of `ui/tests/board-site.ts` for a page of one look.
+- **To try a pull request here:** commit first, then `TOUCHED_BASE=HEAD~1 npx playwright test ...`; some tests take the parts from a commit.
+- **A site that takes the board** (the portfolio) takes `ui/gallery/board_each.py` and the folder `ui/each/` too.
+- Not taken: a server for the pages of the front check in the place of the browser's own channel. It looked like a third of the work of Node, and the time was the same (18 s and 18 s, 37 s of processor).
+- Backlog, a find: at 320 px the words of the first look move a little when the letters come (0.027, and 0.01 is the limit at the other widths). The test holds it at 0.03 there.
+- Backlog, a find: in the view of one part in all looks a high component is cut: 520 px of `chart` in a tile of 280, 346 of `qr-code`. The key `one` in its file, or a line in `page.css`, gives it its height.
+- Backlog, a find: a change of the width of the whole board takes 0.7 s in a look of the base, and nearly all of it is the browser working out styles again, about 100 times: each component that measures itself makes it do so.
+- Backlog, a find: the page that stood still in axe with the sheet open (TK-31) came once here, `wado` on a full machine: the script of the page did not answer in 4 s, it got no frame, and a second page of the same browser got one in 9 ms. So the page hangs, and not the browser.
+- Backlog, a find: `lib-side-nav.spec.ts`, "by key", was red 2 of 5 times on a busy machine, also on main.
+
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.
@@ -22,7 +35,6 @@
 - Not taken, on purpose: a third worker for `board`. The parts were a sixth shorter, and two tests that measure a time or wait for a scroll were red.
 - **A component that waits with its drawing until a person comes near,** as `chart`, stands in `WAIT` of `ui/tests/other-width.ts`. Without it the tests of the board at each width are red, and the component is right.
 - **"run it again" in a job of `board`:** it could not fetch the base of the pull request. Run that job again.
-- Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
 
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
