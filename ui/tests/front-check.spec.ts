@@ -436,6 +436,15 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a new old note is told by its colour alone', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="fresh"] { display: none; } [data-part="old-notes"] [data-el="note"]:not([data-new]) { color: color-mix(in srgb, var(--fg) 99%, var(--red)); }']], ['state / old-notes / seen']],
   ['weak words of an old note', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="about"] { color: var(--line); }']], ['contrast / old-notes / open']],
   ['nobody reads that there are no old notes', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="none"] { display: none; }']], ['state / old-notes / nothing yet']],
+  ['any colour, and stars', ['any-colour', 'stars'], [], []],
+  ['any colour: no focus mark on the area', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] [data-el="area"]:focus-visible { outline: 1px solid var(--fg); outline-offset: 0; }']], ['focus / any-colour / dense, open, focus', 'focus / any-colour / focus']],
+  ['any colour: no colour looks as white', ['any-colour'], [['theme.css', null, '[data-part="any-colour"][data-none] > [data-el="opener"]::before { background: white; }']], ['state / any-colour / empty']],
+  ['any colour: the button does not say that its box is open', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] > [data-el="opener"][aria-expanded="true"]:not(:active) { background: var(--bg); color: var(--fg); } [data-part="any-colour"] > [data-el="opener"]::after { rotate: 0deg !important; }']], ['state / any-colour / open']],
+  ['any colour: the ready one that is chosen looks as the others', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] [data-el="option"][aria-checked="true"]:not(:active, :hover) { background: none; color: var(--fg); }']], ['state / any-colour / chosen']],
+  ['stars: a full one is told by its colour alone', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="item"]:not(:active)::before { clip-path: var(--a-sign-star) !important; } [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active)::before { background: color-mix(in srgb, var(--fg) 92%, var(--red)); }']], ['state / stars / empty']],
+  ['stars: too small for a finger', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="item"] { width: 32px; height: 32px; }']], ['hit size / stars']],
+  ['stars: nobody sees which one has the focus', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="item"]:has(> :focus-visible) { outline: none; }']], ['focus / stars / chosen, focus', 'focus / stars / dense, focus', 'focus / stars / focus']],
+  ['stars: weak words under them', ['stars'], [['theme.css', null, '[data-part="stars"] [data-el="says"] { color: var(--line); }']], ['contrast / stars / as it opens', 'contrast / stars / empty']],
   ['a list of commands, and a tour', ['commands', 'tour'], [], []],
   ['the marked command is told by its colour alone', ['commands'], [['desk.css', null, '.d-do.d-do[data-now] { background: none; color: var(--red); } .d-do.d-do[data-now]::before { content: none; } .d-do.d-do[data-now] > .d-press { color: var(--mut); }']], ['contrast / commands / counted', 'contrast / commands / marked', 'contrast / commands / open', 'state / commands / marked']],
   ['a command that is off looks as one that is on', ['commands'], [['desk.css', null, '.d-do.d-do[aria-disabled="true"] { color: var(--fg); }']], ['state / commands / off']],
@@ -626,14 +635,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 109 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 111 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 109]);
+  expect([said.faults, said.parts.length]).toEqual([[], 111]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

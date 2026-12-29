@@ -59,6 +59,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["list-to-select", "radio", "tag", "switch", "tabs", "slider", "step-grid"],
+  "related": ["list-to-select", "radio", "tag", "switch", "tabs", "slider", "step-grid", "any-colour"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

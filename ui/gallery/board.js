@@ -57,6 +57,8 @@ import './comments.js';
 import './large-picture.js';
 import './machine-mark.js';
 import './old-notes.js';
+import './any-colour.js';
+import './stars.js';
 import './two-panes.js';
 import './small-question.js';
 import './open-rows.js';

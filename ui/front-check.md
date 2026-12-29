@@ -126,6 +126,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **A machine mark, and old notes** are drawn there too, by the base in each theme with a `theme.css`. Both are looked at closed and open. A new note must be told from one that was seen with no colour, and with no notes the words that say so must be there.
 
+**Any colour, and stars** are drawn there too, by the base in each theme with a `theme.css`. Any colour is looked at closed and open, with no colour beside white, and with a code that is none. In the stars a full one must be told from an empty one with no colour, both where one gives them and in a score. A star that is full because a later one is chosen is not looked at alone.
+
 **A list of commands, and a tour** are drawn there too. The list is opened: a command is looked at marked and not marked, and must be told with no colour; then with answers on their way, with none and with some found. The tour is looked at from its second step on: the thing that it speaks of must look as before, and the line round it needs 3:1.
 
 **An error page, and a used space** are drawn there too. The page is looked at in each of its three kinds: each has a sign, and no two have one form with no colour. After a try that did not work its other words are seen. A used space is looked at large and small, always at the same number: good, nearly full, full, over the limit and not known each look different with no colour, and what is used has 3:1 against what is left. The name and the line of a small one are heard and not seen, as the contract says, so the check does not look for them on the picture.

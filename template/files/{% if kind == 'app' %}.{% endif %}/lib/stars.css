@@ -1,0 +1,12 @@
+/* The layout of the stars, one for all looks: the question, the five in a row with no gap, so a finger never falls between two, and under them the words of the one that is chosen and the way back. The radio lies over all of its star. Shown: the score, and who gave it. No colour, no size: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="stars"]) { min-width: 0; margin: 0; padding: 0; }
+:where([data-part="stars"] [data-el="row"]) { display: flex; width: max-content; }
+:where([data-part="stars"] [data-el="item"]) { position: relative; display: grid; place-items: center; flex: none; }
+[data-part="stars"] [data-el="box"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; -webkit-appearance: none; appearance: none; }
+/* heard and not seen: the name of each star, and what stands beside a short number */
+[data-part="stars"] [data-el="words"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where([data-part="stars"] [data-el="line"]) { display: flex; align-items: center; justify-content: space-between; }
+:where([data-part="stars"] [data-el="says"]) { min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="stars"] [data-el="clear"]) { flex: none; }
+:where([data-part="stars"][data-kind="shown"]) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="stars"] [data-el="score"]) { position: relative; display: inline-flex; align-items: center; }

@@ -101,6 +101,55 @@
    }
   },
   {
+   "part": "any-colour",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "partly",
+     "by": "ui/tests/lib-any-colour.spec.ts",
+     "test": [
+      "the box opens, Tab goes to the area, the hue, one ready colour, the code; Escape gives the focus back",
+      "the area by key: one percent, ten with Shift and with Page, the ends; it says both numbers, and the form hears each step"
+     ],
+     "say": "not pressed by a test: the ready colours: a press takes one and the box stays; by key one stop, and an arrow goes on and takes it; the ready colours: a press takes one and the box stays; by key one stop, and an arrow goes on and takes it; the ready colours: a press takes one and the box stays; by key one stop, and an arrow goes on and takes it"
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-any-colour.spec.ts",
+     "test": "axe finds nothing: closed, open, and with a code that is none",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
    "part": "app-message",
    "kind": "part",
    "cells": {
@@ -3569,6 +3618,54 @@
      "state": "partly",
      "by": "ui/tests/lib-split-button.spec.ts",
      "test": "axe finds nothing: closed, open, and busy",
+     "say": "on the bare part, with no look"
+    },
+    "person": {
+     "state": "none",
+     "say": "not tested"
+    }
+   }
+  },
+  {
+   "part": "stars",
+   "kind": "part",
+   "cells": {
+    "contrast": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "contrast",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "focus": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "focus",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "size": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "hit size",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "motion": {
+     "state": "partly",
+     "by": "ui/front-check.mjs",
+     "test": "motion",
+     "say": "only in the looks that draw it: ui/lib/undrawn.json has the others"
+    },
+    "keys": {
+     "state": "held",
+     "by": "ui/tests/lib-stars.spec.ts",
+     "test": [
+      "one stop at the chosen star, the arrows give more and less, and the words follow",
+      "taken back by key: no star, the words say so, the button goes, the focus is on the first star, and the form hears it"
+     ]
+    },
+    "wcag": {
+     "state": "partly",
+     "by": "ui/tests/lib-stars.spec.ts",
+     "test": "axe finds nothing: with stars, and with none",
      "say": "on the bare part, with no look"
     },
     "person": {

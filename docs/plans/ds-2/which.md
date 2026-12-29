@@ -111,6 +111,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes down many years in order | thread |
 | asks who changed a record, and when | history |
 | wants to read again what the app said while they were away | old-notes |
+| picks a colour that nobody could foresee, or types its code | any-colour |
+| says how good a thing was, or reads what others said of it | stars |
 | sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
@@ -317,6 +319,9 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| any-colour, choice | Are there a few colours, and no other one is right? | choice: all are in sight | any-colour: each colour there is |
+| stars, radio | Is it more or less of one thing? | stars: from poor to very good | radio: answers with no order |
+| stars, slider | Are five steps enough? | stars | slider: ten, or a hundred |
 | old-notes, history | Is it of one record? | history: it stands at the record, for all who see it | old-notes: what the app told this person |
 | old-notes, several-notes | Does it lie over the page by itself? | several-notes: it comes, and can be taken back | old-notes: a person opens it, to read |
 | several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |
