@@ -12,6 +12,7 @@ import './lib/history.js';
 import './lib/small-question.js';
 import './lib/dialog.js';
 import './lib/form.js';
+import './lib/field.js';
 import './lib/switch-field.js';
 import { mount, sync } from './lib/core.js';
 import { pick } from './lib/pick-rows.js';

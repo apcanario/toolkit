@@ -1,0 +1,105 @@
+// The example app (ui/example/) in each theme that the base draws: one page, one script, and the same hands on it. Only what take.py puts into lib/look/ is another one.
+// The app alone, and not the board: one page for each theme, which changes its mode, its size and its width. take.py reads a commit: a change in ui/ is here after `git commit`.
+import { expect, test, type Page } from '@playwright/test';
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { promisify } from 'node:util';
+
+const UI = new URL('../', import.meta.url).pathname, APP = join(UI, 'example'), KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2' };
+const html = readFileSync(join(APP, 'index.html'), 'utf8');
+/** The names in the first command of ui/example/README.md: what a person takes is what is tested. */
+const TAKEN = readFileSync(join(APP, 'README.md'), 'utf8').match(/take\.py ([\w -]+?) --look/)![1].split(' ');
+const themes = (file: string) => ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, file))));
+const DRAWN = themes('theme.css'), VALUES = themes('values.css'), THEMES = [...DRAWN, ...VALUES], made = new Map<string, Promise<string>>();
+const taken = (theme: string) => made.get(theme) ?? made.set(theme, (async () => { const to = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, '--look', theme, '--into', to]); return to; })()).get(theme)!;
+test.afterAll(async () => { for (const to of made.values()) rmSync(await to, { recursive: true }); made.clear(); });
+
+async function open(page: Page, theme: string, more = '') {
+  const lib = await taken(theme), errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.route('http://example.test/**', r => {
+    const path = new URL(r.request().url()).pathname.slice(1) || 'index.html', file = path.startsWith('lib/') ? join(lib, path.slice(4)) : join(APP, path);
+    if (path === 'favicon.ico') return r.fulfill({ status: 204 });
+    if (!existsSync(file)) { errors.push(`no ${path}`); return r.fulfill({ status: 404 }); }
+    return r.fulfill({ contentType: KIND[extname(file)] ?? 'text/plain', body: Buffer.concat([readFileSync(file), Buffer.from(path === 'app.css' ? more : '')]) });
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('http://example.test/'); await page.waitForLoadState('load'); await page.evaluate(() => document.fonts.ready.then(() => null));
+  return errors;
+}
+
+/** What is wrong with what stands on the page now: words under 4.5 to 1, a target that is too small, and a page that goes out at the side. `over`: words over a drawing of the theme, which a sum of colours cannot judge. */
+const wrong = (page: Page) => page.evaluate(() => {
+  const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor; ground.remove();
+  const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const bad: string[] = [], modal = document.querySelector('dialog:modal'), least = document.documentElement.dataset.size === 'dense' ? 28 : 44; let words = 0, over = 0;
+  if (document.documentElement.scrollWidth > innerWidth) bad.push(`the page goes ${document.documentElement.scrollWidth - innerWidth} px out at the side`);
+  for (const e of document.querySelectorAll<HTMLElement>('body *')) {
+    if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
+    const name = `${e.closest('[data-part]')?.getAttribute('data-part') ?? 'page'} ${e.dataset.el ?? e.localName} "${(e.textContent!.trim() || (e as HTMLInputElement).value || '').slice(0, 20)}"`;
+    if (e.matches('button, a[href]')) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
+    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"])') && (e as HTMLInputElement).value)) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; // for a screen reader alone
+    const under: string[] = []; let drawn = false;
+    for (let n: HTMLElement | null = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); drawn ||= /gradient|url/.test(s.backgroundImage); under.unshift(s.backgroundColor); if (!drawn && lay(['#000', s.backgroundColor]).join() === lay(['#fff', s.backgroundColor]).join()) break; }
+    if (drawn) { over++; continue; }
+    words++; const back = [first, ...under], [x, y] = [light(lay(back)), light(lay([...back, getComputedStyle(e).color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); if (ratio < 4.5) bad.push(`${name}: ${ratio.toFixed(2)} to 1`);
+  }
+  return { bad: [...new Set(bad)], words, over };
+});
+const settle = (page: Page) => page.evaluate(() => new Promise<void>(ok => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
+/** The same place in both modes. */
+async function look(page: Page, theme: string, place: string, least = 10) {
+  for (const mode of ['light', 'dark']) { await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); await settle(page); const { bad, words, over } = await wrong(page); expect(bad, `${theme}, ${mode}, ${place}`).toEqual([]); expect(words + over, `${place}: words were there`).toBeGreaterThan(least); if (VALUES.includes(theme)) expect(over, `${theme}: a theme from values alone has no drawing under words`).toBe(0); }
+}
+
+test('fourteen themes, ten of them from values alone; the app has 20 components and names no theme', () => {
+  expect([DRAWN.length, VALUES.length]).toEqual([4, 10]);
+  const base = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')), parts = [...html.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]);
+  expect(TAKEN.filter(p => p !== 'field')).toHaveLength(20); // `field` is what the form is made of
+  for (const p of TAKEN) { expect(base, p).toContain(p); expect(parts, p).toContain(p); }
+  expect([...new Set(parts)].filter(p => !base.includes(p)), 'a part that the base does not draw').toEqual(['table']); // it stands in work-table, whose drawing it has
+  const whole = ['index.html', 'app.css', 'app.js'].map(f => readFileSync(join(APP, f), 'utf8')).join('\n');
+  expect(whole).not.toMatch(/ class="(?!body"|list"|stack")/); expect(whole).not.toMatch(/data-cell/);
+  for (const theme of THEMES) expect(whole.toLowerCase(), theme).not.toMatch(new RegExp(`\\b${theme}\\b`));
+});
+
+test('another theme changes lib/look/ alone', async () => {
+  const sums = async (theme: string) => { const lib = await taken(theme); return readdirSync(lib, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(lib.length + 1)).filter(f => !f.startsWith('look/') && f !== 'lock.json').sort().map(f => `${f} ${createHash('sha256').update(readFileSync(join(lib, f))).digest('hex')}`); };
+  const [first, ...rest] = await Promise.all(THEMES.map(sums)); expect(first.length).toBeGreaterThan(80);
+  for (const [i, one] of rest.entries()) expect(one, THEMES[i + 1]).toEqual(first);
+  // and the drawings are not one drawing: no two themes give the same names
+  const names = THEMES.map(t => readFileSync(join(UI, existsSync(join(UI, 'fronts', t)) ? 'fronts' : 'concepts', t, VALUES.includes(t) ? 'values.css' : 'theme.css'), 'utf8').replace(/\/\*.*?\*\//gs, '')); expect(new Set(names).size).toBe(THEMES.length);
+});
+
+for (const theme of THEMES) test(`${theme}: the app works and can be read, by day and by night`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); const errors = await open(page, theme), rows = page.locator('tbody tr:visible'), count = page.locator('[data-el="lower"] > [data-el="count"]'), note = (words: string) => page.locator('#news [data-el="note"]:visible').filter({ hasText: words });
+  expect(await page.evaluate(() => { const f = getComputedStyle(document.body).fontFamily.split(',')[0].replaceAll('"', ''); return [...document.fonts].some(one => one.family.replaceAll('"', '') === f && one.status === 'loaded'); }), 'the face of the theme is there').toBe(true);
+  await expect(rows).toHaveCount(8); await look(page, theme, 'the list on a phone');
+  // the menu on a phone, by key
+  const menu = page.getByRole('button', { name: 'Menu' }); await menu.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#main-menu')).toBeVisible(); await look(page, theme, 'the menu on a phone'); await page.keyboard.press('Escape'); await expect(page.locator('#main-menu')).toBeHidden(); await expect(menu).toBeFocused();
+  // a form that is wrong is not sent; then it is right
+  await page.getByRole('button', { name: 'New invoice' }).click(); const dialog = page.locator('#new-invoice'); await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog.locator('[data-el="errors"]')).toBeFocused(); await expect(dialog.getByText('Write the name', { exact: true })).toBeVisible(); await look(page, theme, 'the form, wrong', 8);
+  await dialog.getByLabel('Customer', { exact: true }).fill('Night Shop'); await dialog.getByLabel('Price').fill('12.5'); await page.keyboard.press('Enter'); await expect(dialog).toBeHidden(); await expect(note('Invoice 1059 is saved')).toBeVisible(); await expect(count).toHaveText('17 of 17 invoices'); await expect(rows.first()).toContainText('Night Shop'); await expect(rows.first()).toContainText('12.50');
+  // at a desk: find, filter, and take the filter away
+  await page.setViewportSize({ width: 1440, height: 900 }); const find = page.getByRole('searchbox', { name: 'Find an invoice' });
+  await find.fill('mill'); await expect(count).toHaveText('3 of 17 invoices'); await expect(rows).toHaveCount(3); await find.fill('no such'); await expect(page.getByText('No invoice has these words')).toBeVisible(); await look(page, theme, 'nothing found'); await find.fill('');
+  await page.getByRole('button', { name: 'Late', exact: true }).click(); await expect(count).toHaveText('3 of 17 invoices'); await page.locator('[data-part="tag"][data-value="late"] button').click(); await expect(count).toHaveText('17 of 17 invoices'); await expect(find).toBeFocused();
+  // a sort, a page, some ticks
+  await page.locator('thead').getByRole('button', { name: 'Customer' }).click(); await expect(rows.first()).toContainText('City Library'); await page.getByRole('button', { name: 'Page after' }).click(); await expect(page.locator('[data-part="pagination"] [data-el="output"]')).toHaveText('9 to 16 of 17'); await page.getByRole('button', { name: 'Page before' }).click();
+  await page.getByLabel('Tick invoice 1053').check(); await page.getByLabel('Tick invoice 1057').check(); await expect(page.locator('[data-el="acts"] > [data-el="said"]')).toHaveText('2 ticked'); await look(page, theme, 'the list with two ticks'); await page.getByRole('button', { name: 'Mark as paid' }).click(); await expect(rows.filter({ hasText: '1053' })).toContainText('Paid'); await expect(page.locator('tbody input:checked')).toHaveCount(0);
+  // one invoice beside the list, gone, and back
+  await page.getByRole('button', { name: 'Actions for invoice 1053' }).click(); await look(page, theme, 'the menu of a row'); await page.locator('#row-actions').getByRole('button', { name: 'Open' }).click(); const panel = page.locator('#invoice'); await expect(panel.getByRole('heading', { name: 'Invoice 1053' })).toBeVisible(); await expect(panel).toContainText('2,360.00');
+  await panel.getByRole('button', { name: 'Delete' }).click(); await expect(page.getByText('Delete invoice 1053?')).toBeVisible(); await look(page, theme, 'the panel, with its question'); await page.locator('#sure').getByRole('button', { name: 'Delete it' }).click(); await expect(count).toHaveText('16 of 16 invoices'); await expect(panel).toBeHidden(); await note('Invoice 1053 is deleted').getByRole('button', { name: 'Undo' }).click(); await expect(count).toHaveText('17 of 17 invoices');
+  // the same page dense, and in the middle
+  await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
+  expect(errors).toEqual([]);
+});
+
+test('a theme that nobody can read, and one that goes out at the side, are found', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await open(page, 'minimal', ':root, [data-mode], [data-size] { --a-quiet: #aaa; --a-hit: 30px } [data-part="page-head"] { min-width: 420px }');
+  const { bad } = await wrong(page); for (const what of [/to 1$/, /by \d+ px$/, /out at the side$/]) expect(bad.some(b => what.test(b)), String(what)).toBe(true);
+});
