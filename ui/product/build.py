@@ -294,7 +294,7 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         # the list for take.py, in the form of ui/files.py, over the files as they are here
         files = module(src / "ui/files.py", "product_files")
         listed = {n: hashlib.sha256((tree / n).read_bytes()).hexdigest() for n in sorted(there) if files.WANTED.fullmatch(n) or OF_APPS.fullmatch(n)}
-        (tree / "ui/files.json").write_text(json.dumps({"form": 1, "repo": repo, "tag": words["tag"], "commit": commit, "files": listed}, indent=1) + "\n", "utf-8")
+        (tree / "ui/files.json").write_text(json.dumps({"form": 2, "repo": repo, "tag": words["tag"], "commit": commit, "files": listed}, indent=1) + "\n", "utf-8")
 
         public = set(json.loads((src / "ui/guide-known.json").read_text("utf-8"))["repos"]) | {SOURCE.split("/")[1], name}
         if bad := faults(tree, public):

@@ -59,7 +59,7 @@
     "with less motion the picture is at its new size at once"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "before the script runs the link opens the file as a page",
     "the keys are letters and signs of one press: they work only while the window is open",
     "a turn is not kept: the next time the picture is as it was",

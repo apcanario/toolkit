@@ -62,7 +62,7 @@
     "the focus is never lost: after a rule went it is on the next one"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
     "\"and\" stands in a group and \"or\" between groups. \"A or B, and C\" has to be written as two groups, with C in both",
     "the sentence has the order thing, test, value. A language that says it in another order needs its own sentence",
     "one value for each rule: \"between 10 and 20\" is two rules",

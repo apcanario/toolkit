@@ -6,8 +6,9 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
-- **Many components need their markup in your page again, one time:** 88 in `rcl`, 25 in each other theme, none in `rstr`. `python3 take.py --tag ui-v0.6.0 --into lib` updates the files and names each new markup. Your script stays as it is, unless it asks for a class of the theme.
-- **`rcl`: the markup of 20 components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person`, `cut-words`, `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. After an update copy them into your page again; `take.py` names the files. They look as before, but for `side-panel`, under Fixed. Five more things for these 20:
+- **Get the new `take.py` first:** `curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.6.0/ui/take.py`. The one of 0.5.0 stops at this version and changes nothing. With a clone or a download, take the new folder.
+- **Many components need their markup in your page again, one time:** 88 in `rcl`, 25 in each other theme, none in `rstr`. `python3 take.py --tag ui-v0.6.0 --into lib` updates the files and names each markup that is another one. Your script stays as it is, unless it asks for a class of the theme.
+- **`rcl`: the markup of 20 components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person`, `cut-words`, `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. After an update copy them into your page again; `take.py` names the files. They look as before, but for `side-panel`, under Fixed, and without the box round them: its ground, its height and its place in the middle are yours to give. A few `person` beside each other need a box of yours that sets them apart. Five more things for these 20:
   - They stand in no `<div data-cell>`. One inside the box of another component, as a person in a cell of a table, needs `data-place` on itself or on a box round it.
   - A colour is changed with a name that begins with `--a-`: `:root, [data-mode], [data-size] { --a-accent: teal }`. `[data-cell] { --red: teal }` does not reach them.
   - A button says what it is: `data-kind="main"` for the one that goes on, `data-kind="danger"` for the one that costs something, `data-kind="quiet"` for less than the rest. Before, that was a class.
@@ -26,12 +27,12 @@ What is new for a person who uses the library, the newest version first. The for
 - **`field`, `select`, `checkbox`, `radio` and `search` have new markup in `rcl`, `esc`, `portfolio` and `grv`,** with no class and no box round the input. Copy them again. What you see too:
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
-- **20 more components have one markup in 14 themes,** all but `rstr`: `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, the slider with ticks, `table`, `theme`, `tick-row`, `wide`, `bands`, `breath-ring` and its small form. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Until then:
-  - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
-  - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
+- **20 more components have one markup in 14 themes,** all but `rstr`: `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, the slider with ticks, `table`, `theme`, `tick-row`, `wide`, `bands`, `breath-ring` and its small form. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files.
+  - Until you copy it: in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is; in `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
   - A colour of the new markup is changed with a name that begins with `--a-`, and not on `[data-cell]`.
   - A `breath-ring` fills a box of yours that says `container-type: size`, and has a height. The small form is as large as its outer line now, and not as its ring.
-- **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes,** when you take them alone.
+- **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes.** Your old markup stays as it is there too.
+- **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or take the components with `--look none` and keep your CSS.
 - Nothing else breaks since 0.5.0.
 
 ### Added
@@ -72,6 +73,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- **With no theme, or in `rstr`, some components stand in another way:** `progress` has its bar under its words, as wide as there is room, the button of `own-columns` stands at the end of its line, `waiting` is a row, and a table in a box with a height of its own scrolls in it. These rules have no weight, so a class of yours wins.
 - **`thread` is quicker when its theme changes:** the browser works out the years in view in one go. Copy `thread.js` and `thread.css` together. A row has a new attribute, `data-view`, which is `in` or `out`.
 - `toolbar` measures its row one time and not for each tool, and not again for a second sync in the same moment. What is in the row and what is in the menu is the same.
 - **The check for a look of your own is faster:** `ui/front-check.mjs` finds the same faults in about half of the time.
@@ -84,15 +86,14 @@ What is new for a person who uses the library, the newest version first. The for
 - **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.
 - **`own-columns` in `rcl`:** the word on the button "Columns" went away under the mouse while its box was open.
 - **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
-- **From right to left in Safari** an arrow key went the wrong way in `slider`, `range-slider`, `stars`, `radio` and `chart`. Now it goes to its own side in each browser.
+- **From right to left in Safari** an arrow key went the wrong way in `slider`, `range-slider` and `radio`. Now it goes to its own side in each browser.
 - **A table straight in a `<dialog>` in Safari** had no height, so no row was seen: `work-table`, `pick-rows`, `open-rows`, `own-columns`, `cells-to-edit` and `huge-table`.
-- **The place and the focus in Safari:** `table-in-levels` left a cell with the focus under the names, `side-panel` forgot how far it was scrolled when the window got wider, a table moved when a button in its head got the focus, `cut-words` did not open for a link with the focus, and `list-to-select` and `move-by-hand` lost the focus with its row.
-- **`text-editor` in Safari:** Backspace takes the first line out of a heading or a list, and words that were copied in Safari bring plain spaces.
+- **The place and the focus in Safari:** `side-panel` forgot how far it was scrolled when the window got wider, a table moved when a button in its head got the focus, `cut-words` did not open for a link with the focus, and `list-to-select` and `move-by-hand` lost the focus with its row.
 - **`number-field` in Safari:** one less in an empty field begins at the least, as in the other browsers.
-- **`chart` and `button-group` in Safari** say no error in the console at a new size.
+- **`button-group` in Safari** says no error in the console at a new size.
 - **The example of `tiles` goes to its panel when that is open.** It went there while the panel had no height yet, so on a phone the panel stayed under the edge of the screen. If you copied it, copy its script again.
 - **On the site** an example that was ready before its page stayed cut off at its foot.
-- **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `at-name` kept the old pick, `combobox` could lose the new words, `upload` had the old file back, and `text-editor` undid the reset. An error that came right after it went away. On a slow machine a person could meet it too.
+- **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `combobox` could lose the new words, `upload` had the old file back, and an error that came right after it went away. `multiselect` did not ask your app again, and a step of `form-steps` went back. On a slow machine a person could meet it too.
 
 ## [0.5.0] - 2026-12-28
 
