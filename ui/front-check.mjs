@@ -759,6 +759,7 @@ async function look(tab, job) {
       if (greyed(await tab.shot(clip), still) < DRAWN) say('state', 'with no colour a file over the full place looks as none', { state: 'one fills the place, dragging over', element: 'area', box: place });
       await contrast(await tab.do('words'), area, `${state}, dragging over`); await tab.do('uploadIs', state, false);
     }
+    if (!first) asked(state); // the scene is there by night too, and nobody walks through it
     if (first) await states(state, state === 'saves' ? ['save', 'save-all'] : ['input', 'remove']); // by night, and for the focus in the dense size, these buttons are those of the rows and of each other part
     if (first) { await tab.do('dense', true); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `dense, ${state}`, element: f.name, box: f.box }); for (const f of await tab.do('hits')) say('hit size', f.reason, { state: `dense, ${state}`, element: f.name, box: f.box }); await tab.do('dense', false); }
     await tab.do('size', wide, tall); area = tileClip; await tab.load(front, part, mode);

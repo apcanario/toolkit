@@ -72,6 +72,8 @@ No drawing changed: 240 pairs of pictures of the tile, all looks, light and dark
 
 ## What is not reached: 140 in each look
 
+**Since then (2026-12-29, step TR-4):** the last code of TK-45 ran one time on GitHub, on a runner of 1.00 (job 162532699683): 104 to 124 ms in all 15 looks, so under 140. It is one run. What stands below was written before it.
+
 On GitHub, a runner 1.03 times slower, before the rule had a sheet of its own: 127 to 159 ms, with eight looks over 140 (main on its last run 144 in the middle and 180 at worst). Here, with that sheet: 126 in the middle, 144 at worst.
 
 What is left is the small points round the discs: 42 in view, 84 elements, each with a motion of its own. In turns, thread alone:

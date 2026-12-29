@@ -3,8 +3,9 @@
 ## 2026-12-29 — TR-4: a train of four, AR-21.8, TR-3 (TK-48 and TK-35), AR-23.2 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to READY UTC · DURATION
 - Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
-- **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`.
+- **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
 - **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
+- **TK-45 has reached its aim,** in the one run of its last code on GitHub: 104 to 124 ms in all 15 looks, where 140 was asked. Its own words, written before that run, say that it is not reached.
 
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
 AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min

@@ -647,6 +647,11 @@ test('a scene that a part does not have is told, and does not leave out a walk i
   const { faults } = await check([RCL], { parts: ['tag'], jobs: 1, browser, modes: ['light'], siblings: false, scenes: ['rest', 'over there'] });
   expect(faults.map((f: any) => f.reason)).toEqual(['the part has no scene "over there": rest, dense']);
 });
+
+test('the scenes of an upload are known by day and by night, though its buttons are walked through by day alone', async ({ browser }) => {
+  const { faults } = await check([RCL], { parts: ['upload'], jobs: 2, browser, siblings: false, scenes: ['saves', 'fills'] });
+  expect(faults.filter(f => f.rule === 'script')).toEqual([]);
+});
 test('desk: a name of a table in levels that does not turn with the page is found', async ({ browser }, info) => {
   const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] caption { width: 100cqi; text-align: left; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
   expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"Costs of this year" stays at the left');
