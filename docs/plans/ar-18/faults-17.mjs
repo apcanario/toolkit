@@ -47,7 +47,7 @@ export const FAULTS = [
   { name: "the end of the last month is filled up", in: DATE, file: "calendar.js", from: "i < before || i - before >= end.getUTCDate()", to: "day.slice(0, 7) !== at.slice(0, 7)", test: "a year of five digits" },
   { name: "a moved part says that it is open", in: DATE, file: "date.js", from: "last.up && !isOpen(box)", to: "false", test: "moved in the page" },
   { name: "a copy opens the box of the first one", in: DATE, file: "date.js", from: "box.removeAttribute('id');", to: "0;", test: "a copy of the field" },
-  { name: "an old error stays when the field was off", in: DATE, file: "date.js", from: "(input.matches(':disabled') ? !ours.has(input) : input.validationMessage !== ours.get(input))", to: "input.validationMessage !== ours.get(input)", test: "a wrong day, then off" },
+  { name: "an old error stays when the field was off", in: DATE, file: "date.js", from: "    rule(el);\n    state(el);", to: "    state(el);", test: "a wrong day, then off" },
   { name: "the focus is lost with the old month", in: MONTH, file: "month.js", from: "if (now && nowhere(root)) {", to: "if (false) {", test: "draws the whole month again" },
   { name: "a reset leaves the month that one looked at", in: MONTH, file: "month.js", from: "[...all(target, MINE), ...outside(target, MINE)]", to: "outside(target, MINE)", test: "a reset goes back" },
   { name: "a min that goes back leaves the picked day out of view", in: MONTH, file: "month.js", from: "calendar.within(view.want, least, most), value", to: "view.want = calendar.within(view.want, least, most), value", test: "a min that hid" },

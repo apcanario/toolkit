@@ -1739,8 +1739,7 @@ const shared = listens(BOX, box => !can(inputOf(partOfBox(box))));
 /** A day that is not free is wrong for the browser too when it was typed, so no form goes out with it. An error that the app wrote stays. */
 function rule(el) {
   const input = inputOf(el), days = monthOf(el);
-  // one that is off keeps its error and has no words for it
-  if (!input || input.validity.customError && (input.matches(':disabled') ? !ours.has(input) : input.validationMessage !== ours.get(input))) return;
+  if (!input || input.validity.customError && input.validationMessage !== ours.get(input)) return;
   const words = input.value && days && month.isTaken(days, input.value) ? el.closest('[data-part="field"]')?.querySelector('[data-el="error"]')?.textContent.trim() || input.value : '';
   if (words !== (ours.get(input) ?? '')) input.setCustomValidity(words);
   if (words) ours.set(input, words); else ours.delete(input);
