@@ -1,5 +1,13 @@
 # Next
 
+**The tests of `ui`, `drift` and `release` in half of the time (2026-12-29, step TK-54):** `docs/plans/tk-54/README.md` has the causes and the cuts. No version.
+- **Waits for Pedro:** the merge.
+- **To decide, for Pedro:** a limit and a second try for the step "Install media kit dependencies" (ffmpeg) in `ci.yml`. It took 14.6 minutes in run 52595103996, where it takes 30 s. The file is guarded.
+- **For a new test of the documentation site that needs a copy of `ui/`:** a function that changes the copy goes into `COPIES` of `ui/test_docs.py`, and `self.copies()["<name>"]` gives its site and its faults. A build in the test itself costs 10 s alone.
+- **For work that can go side by side in a Python test:** `done([...])` of `ui/side_by_side.py`. Each piece writes in a folder of its own.
+- **How fast the machine of this job was:** the 45 tests of `drift` say it, 2.3 s on a fast one and 3.9 on a slow one.
+- **`ui/docs/check.py` keeps what it has read,** by the whole text of a page. Nobody may change a `Page` after it is made.
+
 **The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. Five runs in a row of the last code are green, three of them in the second measure of the judge. On a normal runner of GitHub the four looks have 118 to 132 ms. There is little room on the noisy machine of the session: a series before had one red of five, with grv at 204. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
@@ -16,7 +24,6 @@
 - **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
 - **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
 - **For more time in `board`, if it is needed:** six machines, about 9 minutes each in the place of 13. It is a change of `ci.yml` and needs a yes of Pedro.
-- Backlog, a find: `units (ui drift release)` took 11 to 25 minutes on 29 December and is often the longest job of all. It has no budget, and nobody looked for the cause.
 - Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
 - Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
 - Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.

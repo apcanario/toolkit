@@ -51,7 +51,7 @@ class Server(http.server.BaseHTTPRequestHandler):
 
 @lru_cache(None)
 def mirror() -> Path:
-    """The files of the tag ONE, as `files.py --mirror` writes them: two thousand runs of git, so they are made one time, and each class has a copy that it can change."""
+    """The files of the tag ONE, as `files.py --mirror` writes them: some 1,800 runs of git, so they are made one time, and each class has a copy that it can change."""
     tmp = tempfile.TemporaryDirectory()
     unittest.addModuleCleanup(tmp.cleanup)
     with contextlib.redirect_stdout(io.StringIO()):

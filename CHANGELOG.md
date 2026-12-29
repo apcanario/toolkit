@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — TK-54: the tests of `ui`, `drift` and `release` do no work two times (no version)
+TK-54 · 2026-12-29 · 20:58 to READY_AT
+- **One test was half of the job.** For each of 51 planted faults in the documentation site, `ui/docs/check.py` read all 495 pages again, where one file was another one. It reads each text one time now, and says the same: old and new compared over 64 planted sites, line for line.
+- **What needs nothing of each other runs side by side** (`ui/side_by_side.py`): the eight sites that `ui/test_docs.py` builds, its planted faults, and the four of `release/pwa.mjs`. Each has a folder of its own.
+- **Made one time and not for each test:** the version that the server of `ui/test_take_tag.py` gives, the first commit of the repositories in `ui/touched.test.mjs`, a file out of git, what a look does not draw.
+- **GITHUB_LINE**
+- **One planted fault is new,** for a link that is lost while the name stays: a mistake of this row was seen by none of the others.
+- **No test, fault or limit is left out or wider,** and nothing in `.github` changed. A component more costs about 1 s of one processor.
+- **The 25 and 37 minutes of the job were not its tests:** the step that installs ffmpeg took 14.6 minutes, and the fetch of the code 27. The second has a limit since TK-52, the first has none.
+
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
 TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min
 - **`chart` takes about 70 ms less of a change of look at CPU 6x:** between the four looks that draw it, in turns on one machine, 258 ms before and 182 now in the middle. The limit is 200, as before. The picture is the same: 210 pictures as markup, 70 of them and 16 pairs of the tile dot by dot.
