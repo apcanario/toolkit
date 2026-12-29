@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "menu", "tooltip", "top-bar", "side-nav", "breadcrumbs")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 SIGNS = {
     "Menu": "M3 3.5h14v13H3zM8 3.5v13", "Today": "M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5", "Invoices": "M5 2.5h10v15H5zM8 7h4M8 10h4", "Customers": "M10 3a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 10 3zM3.5 17v-4.5h13V17",
     "Goods": "M3 6.5 10 3l7 3.5v7L10 17l-7-3.5zM3 6.5l7 3.5 7-3.5M10 10v7", "Reports": "M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6", "Settings": "M3 6h14M3 14h14M7 3.5v5M13 11.5v5",

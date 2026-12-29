@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "table", "menu", "waiting", "work-table", "toolbar", "act-on-many", "pick-rows", "pagination")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 COLUMNS = (("Customer", ""), ("Number", ""), ("For what", "long"), ("Day", ""), ("Town", ""), ("Pieces", "number"), ("Sum", "number"))
 TOOLS = (("remind", "Remind"), ("paid", "Mark as paid"), ("file", "Take as a file"), ("void", "Make void"))
 choice = lambda name, label, items: f'<div data-part="choice" data-el="choice" class="sizes" id="{name}" aria-label="{label}">{"".join(f"<button type=\"button\" data-el=\"item\" class=\"btn\" value=\"{v}\">{w}</button>" for v, w in items)}</div>'

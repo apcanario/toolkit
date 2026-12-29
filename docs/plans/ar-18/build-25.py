@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "said", "history")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 # the name, the number, its unit, the way and if it is bad, the words
 NUMBERS = (("Sales", "12,480", "€", "up", False, "8 % more than in November"), ("Late invoices", "7", "", "up", True, "3 more than in November"), ("Orders sent back", "4", "", "down", False, "2 fewer than in November"),
            ("Time until paid", "19", "days", "same", False, "The same as in November"), ("New customers", "3", "", "down", True, "5 fewer than in November"), ("Orders from the shop", "", "", "", False, "The shop opens in January"))

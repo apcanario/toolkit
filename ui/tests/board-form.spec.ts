@@ -1,5 +1,6 @@
 // The plain fields and buttons of the switchboard, and the parts of a form: they stand in the groups of their parts (board_build.py, groups()). How they are drawn is judged by ui/front-check.mjs.
 // First: python3 ui/gallery/board_build.py --one-file --files
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { DESK, FORM as TILES, LOOKS, MODES } from './looks';
 import { allDressed, drawn, drawnAfter } from './drawn';
@@ -53,6 +54,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.closest('[data-part="edit-in-place"] [hidden], [data-part="upload"] [data-el="row"][hidden]') || e.matches('[data-part="upload"] [data-el="again"][hidden]')) continue;
           // the fields of the steps where one is not: one step is there at a time
           if (e.closest('[data-part="form-steps"] [data-el="page"][hidden]')) continue;
+          // the buttons that move a bar come with a bar in the hand. The front check measures them there
+          if (e.closest('[data-part="plan"] [data-el="tools"][hidden]')) continue;
           // nothing here, and the button after a bad end: the work table shows them in their state
           if (e.closest('[data-part="work-table"] [hidden]')) continue;
           // the box that carries "all of the list", which nobody sees, and its button, which comes when the whole page is ticked
@@ -234,11 +237,11 @@ test('the search counts what it finds', async ({ page }) => {
 
 test('the parts of a desktop app: a look that does not draw one says so in its tile, in the view of one part too; one that does opens it, and a change of look keeps the size of the page', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
-  await page.goto(`${FILE}?theme=esc`); await allDressed(page);
+  await page.goto(`${FILE}?theme=ram`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-app-message', 'undrawn-error-page', 'undrawn-grey-forms', 'undrawn-message-to-close', 'undrawn-progress', 'undrawn-used-space', 'undrawn-waiting']);
-  await expect(page.locator('#grid [data-item="message-to-close"] button').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
+  expect((await seen()).sort()).toEqual((JSON.parse(readFileSync(new URL('../lib/undrawn.json', import.meta.url), 'utf8')).looks.ram as string[]).filter(n => !n.startsWith('*')).map(n => `undrawn-${n}`).sort());
+  await expect(page.locator('#grid [data-item="message-to-close"] button').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="select"] select').first()).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);

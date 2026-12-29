@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "sheet", "dialog", "side-panel")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 NAMES = ("Mill Bakery", "North Garage", "Lake School", "Green Pharmacy", "Harbour Hotel", "Old Print Shop", "River Dairy", "Station Books")
 choice = lambda name, label, items: f'<div data-part="choice" data-el="list" class="sizes" id="{name}" aria-label="{label}">{"".join(f"<button type=\"button\" data-el=\"item\" class=\"btn\" value=\"{v}\">{w}</button>" for v, w in items)}</div>'
 CROSS = '<button type="button" data-el="close" class="d-x" aria-label="Close"></button>'

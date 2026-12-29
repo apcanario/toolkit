@@ -35,7 +35,7 @@
     "with less motion all of it stands still"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "when more or fewer things come than there are grey forms, what is below them moves: ask for as many as there are forms",
     "a text that breaks into more lines than its grey form is higher than it",
     "the content is hidden until the app says that it is there, so a focus that the app sets in it before that is lost",

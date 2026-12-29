@@ -69,7 +69,6 @@ typography:
     fontSize: "26px"
 spacing:
   edge: "12px"
-  hit: "44px"
 motion:
   touch:
     duration: "120ms"
@@ -83,7 +82,7 @@ components:
   button:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   card-meta:
     textColor: "{colors.light.mut}"
@@ -106,7 +105,7 @@ components:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
   pager-step:
-    height: "{spacing.hit}"
+    height: "44px"
   pager-output:
     textColor: "{colors.light.fg}"
     typography: "{typography.t-mono}"
@@ -114,14 +113,14 @@ components:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
   sheet-opener:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   sheet:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
     typography: "{typography.t-text}"
   sheet-close:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   sheet-label:
     textColor: "{colors.light.mut}"
@@ -131,7 +130,7 @@ components:
   sheet-next:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   slider-label:
     textColor: "{colors.light.mut}"
@@ -147,7 +146,7 @@ components:
   toast-opener:
     backgroundColor: "{colors.light.fg}"
     textColor: "{colors.light.bg}"
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   toast-note:
     backgroundColor: "{colors.light.bg}"
@@ -156,10 +155,10 @@ components:
   toast-text:
     typography: "{typography.t-mono}"
   toast-action:
-    height: "{spacing.hit}"
+    height: "44px"
     typography: "{typography.t-mono}"
   toast-close:
-    height: "{spacing.hit}"
+    height: "44px"
 ---
 
 # rcl
@@ -191,8 +190,8 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.35`, `w-text t-text/1.4`, `300 t-head/1.1`.
-- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.2`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.45`, `400 16px/1.4`, `w-text t-row/1.3`.
+- `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1`, `400 t-mono/1.3`, `400 t-mono/1.6`.
 
 Weights:
 
@@ -207,6 +206,7 @@ A part takes the width of the place that your page gives it. The order of the pa
 Other lengths:
 
 - `hair`: `1px`
+- `hit`: `44px`
 
 ## Elevation & Depth
 
@@ -270,7 +270,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
 - **cells-to-edit**: A table in which one types as in a sheet: go to a cell, write, and go on to the next one.
-- **chart**: Numbers of a table as lines: a person sees how they went, and reads each one.
+- **chart**: Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
@@ -329,6 +329,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **pick-in-levels**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
+- **plan**: Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.

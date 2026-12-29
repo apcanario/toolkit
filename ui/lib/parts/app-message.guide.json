@@ -67,7 +67,7 @@
     "in a low window, or with the page made very large, it goes away with the page and leaves the room to it"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "a browser knows only if there is a network, and not if your server answers",
     "while a dialog is open the strip lies behind it, and a screen reader may not say it: put a message-to-close into the dialog",
     "how many more wait behind the first one is not shown",

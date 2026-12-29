@@ -9,6 +9,17 @@
 - Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
+**A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg`, `desktop-46.jpg` and `themes-46.jpg`, and the merge.
+- Backlog: lines from one piece of work to the next, and a warning when one begins before the one it needs is done.
+- Backlog: days that a person makes wider (day, week, month), for a long plan on a phone.
+- Backlog: hours, for a plan of one day. And days that are not worked, as a weekend.
+- Backlog: more than one bar in a row, for a plan with a row for each person.
+- Backlog, a find: on the board a change of look with `chart` in view takes about 245 ms at CPU 6x in rcl, portfolio and grv, corrected as in `ui/tests/swap-judge.ts`, where the limit is 200. No test has that tile in view. `plan` in view takes 158 to 174 ms. It read how wide its words are four times in one frame, and reads them one time now (`scale()` in `ui/lib/plan.js`); `chart` can do the same.
+- Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.
@@ -17,6 +28,24 @@
 - For who measures: `node docs/plans/tk-44/frame.mjs picked-card 6` says what the frame of each look does. With each new part of the base look at "styles" there.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: Safari and Firefox. The empty layer in the cut is for Chromium; WebKit runs the tests in the nightly run.
+
+**The base, the seven that say how it goes (2026-12-29, step AR-21.7):** `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space` have one markup in rcl, esc, portfolio and grv. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-21/before-7.jpg`, `phone-7.jpg` and `desktop-7.jpg`, and the merge.
+- Next: AR-21.8, the example app. `GOES=1 node docs/plans/ar-21/frame.mjs` puts a page together from these seven.
+- Backlog, a find: in rcl by day the red mark of the focus on a button of a message that a hand is over has 2.9 to 1. rcl had it before.
+- Backlog, a find: one word of more than about 20 letters is cut in a button of rcl at 320 px, for its words do not wrap (`--a-wrap-control: nowrap`).
+- Backlog, a find: in grv by day a thin dark arc shows at the two round corners of a warning, less than 1 px.
+- Backlog, a find, for TK-44: the change of look with `picked-card` in view was 176 to 194 ms for esc before this row, of 200. The seven tiles that esc, portfolio and grv draw now cost about 7 % more styles (25 -> 26.5 ms with no slowed CPU, the middle of 33 changes); their rules are 0.7 ms of it, the rest is that seven more parts are live. What would win more than that: each rule of the base on the board begins with `[data-cell]:has(> [data-place])` (`CELLED` in `ui/take.py` and `ui/gallery/board_base.py`). Without `:has()` it is 21.4 ms. A mark on the cell beside it, in one `:is()`, wins nothing: the `:has()` has to go. The board, the front check and the pages of the docs read that sheet, so it is a row of its own.
+- Backlog, a find: `top-bar` folds one frame after the window got narrower, and for that frame it stands 86 px out at the side (grv, dense, 1440 to 390 px).
+- `ui/test_desk.py` has loops over `desk.css` that no look has today. With AR-22 they can go.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Charts: points (2026-12-29, step AR-18.45):** the component `chart` with `data-kind="points"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.45. Built on AR-18.44. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-45.jpg`, `desktop-45.jpg` and `themes-45.jpg`, and the merge.
+- Next: AR-18.46, a plan with bars over time, is built beside it.
+- Backlog: the name of one point beside it in the plot, for the one that stands apart.
+- Backlog: a mouse on a point of two rows says over the plot that there are two. Today it reads the first, and the arrows reach the other.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **A reset, and the tests of time (2026-12-29, step TK-41):** `afterReset()` in `ui/lib/core.js`, and `ui/tests/steady.ts`. No version.
 - **A part that keeps something of its own** lets go of it with `afterReset(e, run)` in its listener of `reset`, and not with a `setTimeout`; its case goes into `ui/tests/lib-reset.spec.ts`.
@@ -34,6 +63,14 @@
 - Backlog, a find: a new component starts all, for it stands in `ui/front-check.mjs`, `board.json` and `undrawn.json`. A file for each component in the place of these lists would make its pull request as short as that of a repair.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is still red now and then on a busy machine.
 
+**Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-44.jpg`, `desktop-44.jpg` and `themes-44.jpg`, and the merge.
+- Backlog: the sum over a pile, and the number at the end of a bar that lies. Today the words over the plot and the table have them.
+- Backlog: one row that is loud among quiet ones, as this month beside the others.
+- Backlog, a find: in the table of a chart on a page from right to left, a minus stands behind its number. The words of the axis and over the plot are repaired.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` stop, for they read a markup in `ui/fronts/esc/markup/` that is not there any more. No test runs them. Their pages are as they were.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
@@ -47,7 +84,7 @@
 
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-43.jpg`, `desktop-43.jpg` and `themes-43.jpg`, and the merge.
-- Next: AR-18.44 bars, AR-18.45 points, AR-18.46 a plan with bars over time.
+- Next: AR-18.44 bars, AR-18.45 points.
 - Backlog: a line that a press on its name hides, a line for a goal, and a range that is good or bad.
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.

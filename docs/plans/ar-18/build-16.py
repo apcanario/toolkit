@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "form", "tag", "multiselect", "tag-field")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 STOPS = [(n.lower().replace(" ", "-"), n) for n in ("Bridge Street", "Garden Museum", "Harbour School", "Mill Bakery", "North Clinic", "River Workshop", "Station Theatre", "West Library")]
 PICKED = ("harbour-school", "mill-bakery")
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))

@@ -1,13 +1,13 @@
 // What front.js of rstr throws (ui/fronts/rstr/front.js) never reaches a word: 200 seeds, the board and the instruments, light and dark. The rest of rstr: board-rstr.spec.ts.
 // First: python3 ui/gallery/board_build.py --one-file --files
 import { expect, test, type Page } from '@playwright/test';
-import { drawnAfter } from './drawn';
+import { drawnAfter, fontsHere } from './drawn';
 
 test.describe.configure({ timeout: 90_000 });
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); });
-const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`${FILE}?theme=rstr&mode=${mode}${more}`); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(e => { if (!f.family.includes('stand-in')) throw e; /* a font of the machine, local(): it can be away, and WebKit says so as an error */ })))); };
+const open = async (page: Page, more = '', mode = 'dark') => { await page.goto(`${FILE}?theme=rstr&mode=${mode}${more}`); await fontsHere(page); };
 // Each word lies on the machine. So its contrast, that the front check measures, is the one of each seed: in the box of a word no pixel changes with the seed.
 for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments, 1 of 6', 'instruments, 2 of 6', 'instruments, 3 of 6', 'instruments, 4 of 6', 'instruments, 5 of 6', 'instruments, 6 of 6'] as const) test(`${mode}, ${part}: over 200 seeds no pixel changes in the box of a word`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: part === 'board' ? 1500 : 6200 });

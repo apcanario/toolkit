@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { DESK, FORM, LOOKS, MODES, PARTS, drawnNew } from './looks';
 import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, judgeRounds, type Again } from './swap-judge';
+import { fontsHere } from './drawn';
 
 // eight looks in two modes: a test that opens each of them takes up to 30 s on a slow machine
 test.describe.configure({ timeout: 90_000 });
@@ -37,7 +38,7 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   const load = async () => {
     await page.goto(`${FILE}?theme=esc&mode=dark`);
     // the real fonts, all of them, are in the page before the first run
-    expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
+    expect(await page.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(e => { if (!f.family.includes('stand-in')) throw e; }))); return [...document.fonts].filter(f => f.status === 'loaded').length; })).toBeGreaterThanOrEqual(5);
     // the page first draws each other look one time out of sight (board.js, warm): the runs begin when that is over
     await page.waitForFunction(() => (window as any).warmed === true);
   };
@@ -89,7 +90,7 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
   const { SWAP_PLANT, SWAP_STALL, SWAP_RATE = 6 } = process.env;
   const open = async (planted: boolean) => {
     await page.goto(`${FILE}?theme=esc&mode=dark`);
-    await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+    await fontsHere(page);
     await page.waitForTimeout(1500); // the looks are drawn one time out of sight
     if (SWAP_PLANT && planted) await plant(page, +SWAP_PLANT);
   };
@@ -195,7 +196,7 @@ test('in the frame of a change the board wears the drawings of what is in view a
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: 'reduce' }); // nothing may be on its way in one of the two measures
   await page.goto(`${FILE}?theme=esc&mode=light`);
-  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await fontsHere(page);
   const said = await page.evaluate(async () => {
     const root = document.getElementById('grid')!.shadowRoot!, based = ['esc', 'portfolio', 'rcl', 'grv'], wrong: string[] = [], seen = new Set<string>(), rules: number[][] = [];
     // after the library, the frame of the board and what the look draws by hand
@@ -286,7 +287,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
 }
 
 // the nodes of the markup. The drawing of a chart is no markup: another look has other letters, and then the script draws it again
-const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]))';
+const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]), [data-part="plan"] [data-el="tick"])'; // and the days over a plan: how many have room is a matter of the letters. Its bars stay
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`the state of each other part stays, on the same nodes: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
@@ -308,7 +309,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false]); // the two disclosures, and the table of a chart
+      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false, false]); // the two disclosures, the table of a chart, and the list of a plan
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');
@@ -410,7 +411,7 @@ test('what is drawn for the gallery is known to us (app.toml), and no word on th
 test('the tile of the toast answers when its note opens, in each look', async ({ page }) => {
   for (const look of LOOKS) {
     await page.goto(`${FILE}?theme=${look}`);
-    await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+    await fontsHere(page);
     // all but the button, which has a hover and a focus of its own
     const paint = () => page.locator('[data-cell="toast"]').evaluate(cell => [...cell.querySelectorAll('*:not([data-el="toast"], [data-el="toast"] *, [data-el="opener"])')].map(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p || null); return [s.fill, s.stroke, s.backgroundColor, s.borderColor, s.opacity, s.transform, s.translate, s.rotate, s.scale, s.left].join(); }).join()).join());
     const rest = await paint();
