@@ -42,7 +42,8 @@
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
 
 **The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
-- **Waits for Pedro:** the merge. Built on TK-44.
+- **Waits for Pedro:** may a year of the thread have 8 small points at the most, and not 16? Then the worst look has 130 ms on the machine here, and not 144. On GitHub it is not measured: there the worst was 159, before the last repair. It is `MOONS` in `thread.js`, and it changes the drawing of a full year. And the merge.
+- **To compare two builds** use `docs/plans/tk-45/builds.mjs` and not two runs of the test: runners differ by more than a repair does.
 - **For a component with rows that are `content-visibility: auto`:** in a frame that lays all out anew the browser needs a second round for them, and takes many more than one sees. `data-view` in `thread.js` is the way out.
 - Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.
 - Backlog, a find: `node docs/plans/i7/faults.mjs` says "THE TESTS DID NOT RUN" for each fault. `playwright.config.ts` writes a line of `touched.mjs` before the report that the script reads. One fault by hand works: `FAULT=45 npx playwright test lib-thread`.

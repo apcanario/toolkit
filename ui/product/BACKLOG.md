@@ -19,7 +19,7 @@ What stands between this version and version 1.
 - In Chromium, when `trail-reader` goes back to a page that was left at its end, the first stroke of a finger there can be lost: the page round the reader moves with the second one.
 - In Safari before 26.2 the line under a word is not drawn in most themes. This is what the data of MDN says. It was not tried.
 - Safari's engine says "ResizeObserver loop completed with undelivered notifications" now and then, when the page shows the sphere in all looks at once. The cause is not known, and nothing wrong was seen on the screen.
-- A change of theme with the sphere or the radar in view takes about 0.2 seconds on a slow phone. It should be less.
+- A change of theme with the sphere, the radar or the thread in view takes about 0.2 seconds on a slow phone. It should be less.
 - The typeface files of `eightbit` and `tube` carry a mark that says "for viewing and printing only". The mark is wrong: their licence is MIT. It comes from the tool that wrote the files.
 
 ## Components

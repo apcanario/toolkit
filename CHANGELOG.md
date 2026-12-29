@@ -51,10 +51,10 @@ TR-2 · 2026-12-29 · 12:34 to 13:28 UTC · 54 min
 - Three pull requests that were done and green come to main in one. Nothing new is built, and their entries are below as they were.
 
 ## Unreleased — TK-45: a change of look with the thread in view (no version)
-TK-45 · 2026-12-29 · 09:56 to 12:15 UTC · 139 min
+TK-45 · 2026-12-29 · 09:56 to 13:23 UTC · 207 min
 - **The years of a thread are worked out in one round and not in two.** A row says if it is in view (`data-view`), and is then `content-visibility: visible`; the others are `auto` as before (`ui/lib/instruments/thread.js`, `thread.css`). Copy both files together.
 - **The board leaves the years out of view out** in the frame of a change, and takes them back in the task after it (`ui/gallery/board_instruments.js`).
-- 360 to 545 elements for one change and not 594 to 742. At the speed of a normal runner the middle of five runs is 99 to 131 ms for each look (a single run had up to 165 in one look or another), and five runs in a row were green at 1.32 to 1.61 times slower. The limit of 200, the cap and the fixed work are the same.
+- 360 to 545 elements for one change and not 594 to 742, and about 126 ms and not 160 in the middle look, main and this in turns on one machine. Five runs in a row were green at 1.51 to 1.62 times slower, one look in one of them only at the second measure. Not reached: 140 in each look on a normal runner (up to 159 on GitHub). What is left is the small points round the discs. The limit of 200, the cap and the fixed work are the same.
 - No drawing changed. The cause with its measures: `docs/plans/tk-45/README.md`.
 
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)
