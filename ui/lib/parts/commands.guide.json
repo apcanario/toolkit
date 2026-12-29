@@ -75,7 +75,7 @@
     "one that is off can be reached, and its reason is heard"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "in a shadow root its key is heard while the focus is in that root. For an app that is one, listen in the page and call show()",
     "the browser has a use for some keys: a page can take Ctrl+K, and not Ctrl+N or Ctrl+T",
     "all commands are in the page: up to some hundreds. For thousands of records let the app find them",

@@ -1,5 +1,5 @@
 <button type="button" data-part="button" data-el="opener" data-opens="round" id="show-round">Tour</button>
-<button type="button" data-part="button" data-el="thing" id="new-order">New order</button>
+<button type="button" data-part="button" data-el="thing" data-kind="main" id="new-order">New order</button>
 <dialog data-part="tour" data-el="tour" id="round">
 <div data-el="head"><p data-el="count" data-text="{at} of {all}"></p><button type="button" data-el="close" aria-label="End the tour"></button></div>
 <div data-el="steps">
@@ -7,5 +7,5 @@
 <div data-el="step" data-about="new-order" hidden><h2 data-el="heading">An order begins here</h2><p data-el="text">It is saved as you write, so you can leave it half done.</p></div>
 <div data-el="step" data-about="show-round" hidden><h2 data-el="heading">See this again</h2><p data-el="text">The tour stays behind this button.</p></div>
 </div>
-<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward">Next</button><button type="button" data-part="button" data-el="done" hidden>Done</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward" data-kind="main">Next</button><button type="button" data-part="button" data-el="done" data-kind="main" hidden>Done</button></div>
 </dialog>

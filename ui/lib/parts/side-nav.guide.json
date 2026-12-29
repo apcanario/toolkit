@@ -37,7 +37,7 @@
     "over the page the focus goes into it, and back to its button"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one level of groups: no group in a group",
     "a finger sees no words in the rail: on a tablet it needs pictures that people know, or it begins in full",
     "before the script runs it stands in the page in full, on a phone over the content",
