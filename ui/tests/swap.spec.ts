@@ -248,7 +248,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true]);
+      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false]); // the two disclosures, and the table of a chart
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');
