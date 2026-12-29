@@ -1518,6 +1518,14 @@ svg { display: block; pointer-events: none; }
 :root:root:root :where([data-part="menu"]):where(:not([class])), :root:root:root :where([data-part="popover"]):where(:not([class])), :root:root:root :where([data-part="small-question"]):where(:not([class])), :root:root:root :where([data-part="help-button"] > [data-el="box"]):where(:not([class])), :root:root:root :where([data-part="dialog"]):where(:not([class])), :root:root:root :where([data-part="side-panel"]):where(:not([class])), :root:root:root :where([data-part="several-notes"] > [data-el="box"]):where(:not([class])) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 :root:root:root :where([data-part="several-notes"] :is([data-el="action"], [data-el="rest"])):where(:not([class])) { font-weight: var(--control-weight); }
 :root:root:root :where([data-part="button-group"]):where(:not([class])) { --a-size-control: 14px; }
+:root:root:root :where([data-part="foot-bar"]):where(:not([class])) { background: linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2)))); }
+:root:root:root :where([data-part="foot-bar"] [data-el="link"]):where(:not([class])) { isolation: isolate; font-weight: var(--control-weight); }
+:root:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"], :active)):where(:not([class]))::before { z-index: -1; inset: 5px 6px; height: auto; border-radius: var(--radius); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
+:root:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"], :active) > [data-el="mark"] > svg):where(:not([class])) { color: var(--accent); }
+:root:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:active):where(:not([class]))::before { background: none; }
+@media (forced-colors: active) {
+:root:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"])):where(:not([class]))::before { background: none; box-shadow: none; border: 2px solid Highlight; }
+}
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }
