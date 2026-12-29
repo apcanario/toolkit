@@ -132,13 +132,13 @@
 /* layout: on the smallest phone the words keep 8 px to the side of their key, and the name gives that room */
 @media (max-width: 340px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
 /* AR-21.7: how it goes. What the app tells stands in a window: a message, a bar and what waits. What went wrong is orange there, for red is record; more than there is room for has the hatched frame of the app */
-:root { --a-fault: var(--orange); --a-on-fault: var(--on); }
-[data-part="message-to-close"] > [data-el="message"] { --a-over: var(--win); --a-ink: var(--wtx); --a-line: var(--wline); --a-focus: var(--wtx); } [data-part="message-to-close"] > [data-el="message"]:is([data-kind="fault"], [data-kind="warning"]) { --rule: var(--wmut); }
-[data-part="app-message"] > [data-el="message"]:is([data-kind="info"], [data-kind="success"]) { --under: var(--key); }
+:root { --a-fault: var(--orange); --a-on-fault: var(--on); --a-used: var(--teal); --a-used-over: repeating-linear-gradient(-45deg, var(--orange) 0 5px, var(--win) 5px 10px); }
+[data-part="message-to-close"] > [data-el="message"] { --a-over: var(--win); --a-ink: var(--wtx); --a-line: var(--wline); --a-focus: var(--wtx); }
+[data-part="app-message"] > [data-el="message"]:is([data-kind="info"], [data-kind="success"]) { --a-over: var(--key); }
 :is([data-part="message-to-close"], [data-part="app-message"]) [data-el="action"] { text-transform: var(--a-case-control); }
 @media (forced-colors: none) {
   [data-part="progress"] > [data-el="bar"] { background-color: var(--win); --a-quiet: color-mix(in srgb, var(--wtx) 45%, var(--win)); --a-mark: var(--orange); }
-  [data-part="waiting"] > [data-el="sign"] { --a-mark: var(--orange); --a-quiet: color-mix(in srgb, var(--wtx) 45%, var(--win)); background-color: var(--win); box-shadow: 0 0 0 calc(var(--s) / 2) var(--win); /* layout: the window stands round the lamps */ margin: calc(var(--s) / 2); }
-  [data-part="used-space"] > [data-el="bar"] { --used: var(--teal); border-radius: 4px; overflow: hidden; background: var(--win); -webkit-mask: none; mask: none; } [data-part="used-space"][data-is="none"] > [data-el="bar"] { background: none; box-shadow: inset 0 0 0 2px var(--mut); }
-  [data-part="used-space"][data-is="near"] > [data-el="bar"] { background: repeating-linear-gradient(-45deg, var(--yellow) 0 3px, var(--win) 3px 7px); } [data-part="used-space"][data-is="full"] > [data-el="bar"] { --used: var(--orange); } [data-part="used-space"][data-is="over"] > [data-el="bar"] { --used: repeating-linear-gradient(-45deg, var(--orange) 0 5px, var(--win) 5px 10px); }
+  [data-part="waiting"] > [data-el="sign"] { --a-mark: var(--orange); --a-quiet: color-mix(in srgb, var(--wtx) 45%, var(--win)); background-color: var(--win); } /* layout: the window stands round the lamps */ [data-part="waiting"] > [data-el="sign"] { margin: 4px; box-shadow: 0 0 0 4px var(--win); } /* layout: the same, larger */ [data-part="waiting"][data-area] > [data-el="sign"] { margin: 8px; box-shadow: 0 0 0 8px var(--win); }
+  /* layout: the light ends where the window ends */ [data-part="used-space"] > [data-el="bar"] { border-radius: 4px; overflow: hidden; background: var(--win); -webkit-mask: none; mask: none; } [data-part="used-space"][data-is="none"] > [data-el="bar"] { background: none; box-shadow: inset 0 0 0 2px var(--mut); }
+  [data-part="used-space"][data-is="near"] > [data-el="bar"] { background: repeating-linear-gradient(-45deg, var(--yellow) 0 3px, var(--win) 3px 7px); }
 }

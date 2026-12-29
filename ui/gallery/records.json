@@ -9,7 +9,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 75.2,
+   "kB": 75.1,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,7 +37,7 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 100.5,
+   "kB": 100.4,
    "fonts_kB": 36.9
   },
   "portfolio": {
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 82.1,
+   "kB": 82.2,
    "fonts_kB": 60.1
   },
   "minimal": {
