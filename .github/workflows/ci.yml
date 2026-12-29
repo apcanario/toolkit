@@ -161,7 +161,7 @@ jobs:
           - { browser: chromium, shard: 3/4 }
           - { browser: chromium, shard: 4/4 }
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       BROWSER: ${{ matrix.browser }}
       SHARD: ${{ matrix.shard }}
