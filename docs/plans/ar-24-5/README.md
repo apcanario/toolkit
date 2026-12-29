@@ -6,7 +6,7 @@ In the high contrast of Windows (forced colours) the system paints all grounds, 
 
 Each component of the library, with its forms and its data, on one page as `take.py` gives it to an app, in rcl, esc, portfolio and grv. `node ui/forced.mjs [theme ...]` measures it, `ui/forced.test.mjs` holds it.
 
-- **On, chosen, open, off, focus, wrong, and the control at rest.** Each state is put on all controls that take it, first in the colours of the theme and then with forced colours. A state that changes the first picture must change the second, by its ink and not by a word that moves. About 2,170 states in each theme.
+- **On, chosen, open, off, focus, wrong, and the control at rest.** Each state is put on all controls that take it, first in the colours of the theme and then with forced colours. A state that changes the first picture must change the second, by its ink and not by a word that moves. The system has a light and a dark set of colours, and most of Windows' own are dark: in the light one each state is put on a control that is off, in the dark one on a control that is chosen. For the focus only a line counts that stands off from its ground. About 3,650 questions in each theme.
 - **Words at 200 %,** at 390 px. All sizes of letters are doubled, and the lines told in px with them. Said is what is cut, what goes out of its box and what stands on other words, and did not at 100 %.
 
 ## What was found
@@ -31,7 +31,7 @@ These numbers are of the first measure. The last one asks for more (what is open
 |---|---|
 | `ui/lib/forced.css`, new | One rule for each state, by names and never by a class, so it holds for each theme and also after AR-22. `take.py` puts it last in `look.css`. The board does not take it: it keeps the colours of the themes on purpose |
 | `<look>/forced.css`, new, in the four | Only the signs that one theme draws with a class of its own. Each goes when the base draws that component |
-| `ui/lib/draw/` | the handle of `move-by-hand`, the empty field of `tag-field` |
+| `ui/lib/draw/` | the handle of `move-by-hand`, the empty field of `tag-field`, today in `month` and `date-range`, the focus of `range-slider` |
 | Heights that could not grow | `count`, `month`, `date-range`, `many-tabs`, `sphere`, `sphere-swap`, `thread`, `film`: a least height in the place of a height. `date-range` puts the last day under the first one when both do not fit. `wide`, `nothing-here` and the names of `step-grid` take the width or the lines that they need |
 
 `!important` stands in `ui/lib/forced.css`, for the drawing by hand of a theme has more weight than the base, and here the person has the last word.
@@ -40,21 +40,25 @@ These numbers are of the first measure. The last one asks for more (what is open
 
 The components of the base have none. The 45 that the themes still draw by hand stand in one (`[data-cell]` in `take.py`; the instruments in one of 380 px). It was tried to let it grow: the tiles in it have a fixed size of their own, so only `gallery` and `tiles` grew, and those looked different at 100 %. So it stays, and goes with AR-22.2, .3 and .4, component by component.
 
-**Cut at 200 % until then,** in one theme or more: `button` (portfolio), `card`, `danger`, `dial`, `disclosure`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `row`, `slider`, `tabs`, `tiles`, `toast`, `trail-reader` (esc). `node ui/forced.mjs` lists them as "by hand". The test lets them pass while the theme draws them by hand, and not one day longer: a component of the base with a word that is cut is red.
+**Cut at 200 % until then,** in one theme or more: `button` (portfolio), `card`, `danger`, `dial`, `disclosure`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `row`, `slider`, `tabs`, `tiles`, `toast`, `trail-reader` (esc). The list, by theme and element, is `ui/forced-cut.json`. A line counts only while the theme draws that component by hand, so a new cut is red, and so is one in the base.
 
 ## The same as before
 
-With no forced colours and text at 100 %, `main` beside this: SAMENUMBERS
+With no forced colours and text at 100 %, `main` beside this: each form in the four themes, 390 px (light, and dark and dense) and 1040 px (light): 1,920 pairs of pictures. All are the same to the last dot but for four, in the pictures of 1040 px: `film` in portfolio, `page-strip`, `number-drag` and `number-field` in esc. None of them came again when it was run a second time, and `main` beside itself does the same now and then. The seven whose layout changed were run apart with `main` beside `main` as the measure: 0 dots. Narrower than 236 px of its own, `date-range` has two lines now, where the years were cut before.
+
+## What the review found
+
+A control that was chosen and had the focus showed no focus: its line got the colour of the page. In the dark colours of the system the focus of four controls and the mark of today were in the dark ink of the theme, on black. The check was green, for it asked each state over a control that is off, and in the light colours alone. It asks both now, with a planted fault for each.
 
 ## What the check costs
 
-It runs in the job `units (ui drift release)` and not on the board. COSTS
+It runs in the job `units (ui drift release)` and not on the board. Here it takes about 90 s of the clock on four processors: 73 s for the four themes side by side, 17 s for the eight planted faults. GITHUBTIME
 
-It opens one page for each theme, with all components. One component more is about one part in 160 of it: about 0.3 s of one processor for each theme.
+It opens one page for each theme, with all components. One component more is about one part in 160 of it: about 0.4 s for each theme, and the four go side by side.
 
 ## Not seen
 
-- A real Windows with its high contrast, and a real Firefox or Edge. Chromium played it, with its light set of colours.
+- A real Windows with its high contrast, and a real Firefox or Edge. Chromium played it, with its light and its dark set of colours.
 - WebKit has no forced colours.
 - Words at 200 % at other widths than 390 px.
 
