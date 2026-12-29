@@ -24,7 +24,7 @@ The command that shows them: `webkitgtk/setup.sh`, and then the test by its file
 | `lib-text-editor:37` | T | `new InputEvent()` has no `dataTransfer` in WebKit | the test gives it one |
 | `lib-date-range:137` | T | The field has no sign of a calendar in WebKit, so there is nothing to take away | not narrower, there |
 | `lib-docs:156`, drawer | T | IntersectionObserver says that a fixed box in a tile with `contain` is not in view. It is: `elementFromPoint` finds it | asked with `elementFromPoint`, in each browser |
-| `lib-front-seeds:12` (14), `board-text` | T | A stand-in is a font of the machine, `local()`. It was not there, and WebKit refuses all of `Promise.all` | such a one may be away |
+| `lib-front-seeds:12` (14), `board-text` (17), `board-rstr` (7), `swap-layout:47` | T | A stand-in is a font of the machine, `local()`. It was not there, and WebKit refuses all of `Promise.all` | such a one may be away: `fontsHere()` in `drawn.ts` |
 | `lib-small-question:106` | T | After a click WebKit goes from another place with Tab | the focus is put there |
 | `lib-pagination:77`, six in `lib-base` | T | WebKit has no forced colours | left out, with the reason |
 | `lib-text-editor:133`, `:166`, `lib-used-space:44`, `:50` | T | A keyboard of a phone, a finger and the accessibility tree come from Chromium's own door | left out, with the reason, as in the files beside them |
@@ -57,4 +57,4 @@ Playwright cut them by the number of tests. All of the board stood in the first 
 
 `webkitgtk/setup.sh` makes a copy of the repo in which `@playwright/test` opens a window of WebKitGTK (Ubuntu) under Xvfb. Playwright speaks to it with `webkit.connectOverCDP()`, made for the web view of a phone. `app.py` gives it a size, and keys and a mouse that the browser takes as real.
 
-It cannot do: a file chooser, no network, another language, forced colours, `webkit.launch()` in a test (`board-eightbit`). It says another thing than the run on GitHub in `lib-large-number:23` and in `board-form:16`, where its letters are others.
+It cannot do: a file chooser, no network, a page with no script, the way back, a picture at the size of CSS, another language, forced colours, `webkit.launch()` in a test (`board-eightbit`). It says another thing than the run on GitHub in `lib-large-number:23` and in `board-form:16`, where its letters are others.
