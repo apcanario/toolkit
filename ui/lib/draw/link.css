@@ -5,6 +5,6 @@
 [data-el="group"]:has(> [data-part="link"]) > [data-part="link"] { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--a-hit); overflow-wrap: anywhere; }
 [data-part="link"][rel~="external"]::after { content: ""; flex: none; display: inline-block; width: 12px; height: 12px; background: currentColor; clip-path: var(--a-sign-out); } [data-part="link"][rel~="external"]:not([data-el="group"]:has(> [data-part="link"]) > *)::after { margin-inline-start: 6px; }
 @media (hover: hover) { [data-part="link"]:hover:not(:active) { text-decoration-thickness: calc(2 * var(--a-link-line)); } }
-[data-part="link"]:active { background: var(--a-soft); text-decoration-thickness: 3px; }
+[data-part="link"]:active { background: var(--a-soft); color: var(--a-ink); text-decoration-thickness: 3px; }
 [data-part="link"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 0; } [data-el="group"]:has(> [data-part="link"]) > [data-part="link"]:focus-visible { outline-offset: 3px; }
 @media (forced-colors: active) { [data-part="link"][rel~="external"]::after { forced-color-adjust: none; background: LinkText; } }
