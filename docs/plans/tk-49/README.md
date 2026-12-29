@@ -57,7 +57,7 @@ Before main with AR-22.1 (the CSS of the same four looks) was taken in: five run
 
 The machine is shared and was not quiet: in run 3 one look had 1050, 182 and 333 ms. `thread`, which this step does not touch, had 119 to 196 here in the same hour, and 104 to 124 on GitHub (TK-45). Before this series, earlier states of the code and of the order of the test were red now and then: one of five, two times. In the last of them grv alone was high, for it came after an esc that still drew its chart late; the test puts two looks before it now that are not timed.
 
-With that main in it, five runs more: four green and one red. In the red one grv had 204 in the second measure, and 189 to 197 in the runs that did not stall; the three others 145 to 192. The highest looks have little room on this machine. What GitHub says is in the pull request.
+With that main in it, five runs more: four green and one red. In the red one grv had 204 in the second measure, and 189 to 197 in the runs that did not stall; the three others 145 to 192. The highest looks have little room on this machine. Then main with AR-23.9 came in, which does not touch the chart, and the last code ran five times in a row: all green, two at once and three in the second measure of the judge. There the four looks had 168 to 191, and in the runs with one measure 165 to 184. What GitHub says is in the pull request.
 
 Builds in turns on one page each, at the same rate (`builds.mjs`), the middle of seven rounds, ms, the middle of all twelve ways between the four looks: main 258, with points 1 to 3 197, with all five 182.
 

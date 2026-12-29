@@ -1,12 +1,12 @@
 # Changelog
 
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
-TK-49 · 2026-12-29 · 18:12 to READY
+TK-49 · 2026-12-29 · 18:12 to 20:15 UTC · 2 h 3 min
 - **`chart` takes about 70 ms less of a change of look at CPU 6x:** between the four looks that draw it, in turns on one machine, 258 ms before and 182 now in the middle. The limit is 200, as before. The picture is the same: 210 pictures as markup, 70 of them and 16 pairs of the tile dot by dot.
 - **The cause:** the chart measured its words one by one, with something new in the page between two of them, so the browser worked out styles and layout 9 times and more in one change. It put each mark into the page by itself, and it had a closed table laid out to ask if it scrolls. Now 3 rounds are left: the new look, the words, the picture (`docs/plans/tk-49/README.md`).
 - **It was in all four looks that draw a chart,** and not in two. After a look with no chart, the chart comes one frame later, and no test held that time.
 - **`ui/tests/swap.spec.ts` asks it of the chart too,** each of the four looks straight after another one of them, and in each run it finds a slow chart that is planted. `ui/tests/lib-chart.spec.ts` counts the rounds, with no clock. Nine more planted faults, each found.
-- **There is not much room.** On the machine of this session, which was not quiet, five runs of five were green before main with AR-22.1 was taken in, and four of five after it.
+- **There is not much room.** On the machine of this session, which was not quiet, five runs in a row of the last code were green, three of them only in the second measure of the judge, for one of three times was a stall. A series before it had one red of five, with grv at 204.
 
 ## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
 AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
