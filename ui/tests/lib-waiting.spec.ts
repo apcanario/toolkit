@@ -32,7 +32,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await is(page, 'done'); await expect(line(page, 'done')).toBeVisible(); await expect(line(page, 'start')).toBeHidden(); expect(await heard(page)).toEqual(['Job begins', 'Job is there']);
   });
   test('waiting: after a second the sign and the words; the end is heard and not seen; what loads is busy from the first moment', async ({ page }) => {
-    await open(page, `${WAIT(' data-region="list"')}<ul id="list" aria-label="List"></ul>`, { shadow, app: EAR }); await page.waitForTimeout(150); await page.clock.install();
+    await open(page, `${WAIT(' data-region="list"')}<ul id="list" aria-label="List"></ul>`, { shadow, app: EAR }); await page.waitForTimeout(150); await page.clock.install(); await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000); // or the clock of the machine goes on beside it, and on a busy one the 900 ms are a second
     const list = page.locator('#list'), sign = line(page, 'sign');
     await is(page, 'work'); await expect(list).toHaveAttribute('aria-busy', 'true'); await page.clock.runFor(900); await expect(sign).toBeHidden(); await expect(line(page, 'start')).toBeHidden();
     // what an app writes in the time of the wait does not begin it anew

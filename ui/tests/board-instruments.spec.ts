@@ -358,7 +358,7 @@ test('in the frame of a change of look the browser works out the years in view a
     const box = cell.querySelector('[data-el="years"]')!, high = box.scrollHeight;
     for (let i = 0; i < 10; i++) { await new Promise(done => requestAnimationFrame(() => setTimeout(done))); if (box.scrollHeight !== high) return false; }
     return cell.querySelectorAll('[data-view="in"]').length === 4 && !(cell.querySelector('[data-year]') as HTMLElement).matches('[data-view="in"]');
-  })).toBe(true);
+  }), process.env.UI_WEBKIT ? { timeout: 15_000 } : {}).toBe(true); // ten frames that stand still, and more than once: in WebKit on GitHub that took longer than 5 s
   const { now, before, during, after, later } = await change('minimal');
   expect([...new Set(now)].sort()).toEqual(['in visible', 'out hidden']);
   expect(now.filter(r => r === 'in visible')).toHaveLength(4);

@@ -488,19 +488,29 @@ test('a key that goes on, or opens the search of the browser, finds each tile ri
   }
 });
 
-test('a tile far down keeps its words, its place in a list and its focus order over a change of look and of mode', async ({ page }) => {
+test('a tile far down keeps its words, its place in a list and its focus order over a change of look and of mode', async ({ page, browserName }) => {
   await page.goto(`${FILE}?theme=esc&mode=light`);
   await REST(page);
   // how many pages have room under a table is measured when it comes near, so those are not counted
   // what a search, a screen reader and Tab go by: the words that are shown, the names and roles, and the controls that can have the focus
   const reach = () => page.locator('#grid').evaluate(host => { const root = host.shadowRoot!, shown = (e: Element) => (e as any).checkVisibility({ visibilityProperty: true }); return { found: window.find('Used space', false, false, true), tiles: [...root.querySelectorAll('[data-cell]')].filter(c => [...c.children].some(shown)).length, stops: [...root.querySelectorAll<HTMLElement>('button, input, select, textarea, summary, a[href], [tabindex="0"]')].filter(e => shown(e) && !e.matches(':disabled, [data-part="pagination"] *')).length }; });
-  // a list that scrolls, in the last tile that has one
-  const place = await page.locator('#grid').evaluateHandle(host => { const e = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell] *')].filter(e => e.scrollHeight > e.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(e).overflowY)).at(-1)!; e.scrollTop = 20; return e; });
-  const was = await reach();
+  // each table that scrolls, down and to the side: it is scrolled while a person sees it
+  const place = await page.locator('#grid').evaluateHandle(async host => {
+    const all: HTMLElement[] = [], frames = async () => { for (let i = 0; i < 3; i++) await new Promise(done => requestAnimationFrame(() => setTimeout(done))); };
+    for (const name of ['table', 'work-table', 'pick-rows', 'own-columns', 'cells-to-edit', 'huge-table']) {
+      const cell = host.shadowRoot!.querySelector(`[data-cell="${name}"]`); if (!cell) continue;
+      cell.scrollIntoView({ block: 'center' }); await frames();
+      const e = [...cell.querySelectorAll<HTMLElement>('*')].find(e => (e.scrollHeight > e.clientHeight + 20 || e.scrollWidth > e.clientWidth + 20) && /auto|scroll/.test(getComputedStyle(e).overflow)); if (e) { e.scrollTo(12, 12); all.push(e); }
+    }
+    await frames(); scrollTo(0, 0); await frames(); return all;
+  }), places = () => place.evaluate(all => all.map(e => [e.closest<HTMLElement>('[data-cell]')!.dataset.cell, Math.round(e.scrollLeft), Math.round(e.scrollTop)].join(' ')));
+  const was = await reach(), stood = await places(); expect(stood.filter(p => !/ 0 0$/.test(p)).length, 'tables that are scrolled').toBeGreaterThan(REACHED ? 0 : 3);
   expect(was.tiles).toBeGreaterThan(80); expect(was.stops).toBeGreaterThan(300);
   await page.locator('#mode').evaluate((e: HTMLElement) => e.click()); await REST(page);
-  expect(await place.evaluate(e => e.scrollTop), 'the place in a list').toBe(20);
+  expect(await places(), 'the place in each table, in the other mode').toEqual(stood);
   expect(await reach(), 'the other mode').toEqual(was);
   await swapTo(page, 'rcl'); await REST(page); await swapTo(page, 'esc'); await REST(page);
+  // in rcl some of them have room for all, and Chromium takes the place away there itself
+  if (browserName === 'webkit') expect(await places(), 'the place in each table, there and back').toEqual(stood);
   expect(await reach(), 'there and back').toEqual(was);
 });

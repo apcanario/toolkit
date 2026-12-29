@@ -212,7 +212,8 @@ const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () 
 // ---- the cells
 // moveBefore keeps the focus, the state and the place of a list in a node that moves; Safari does not have it. There the place is known from the event: to ask for it would work out the styles for each tile
 const ATOMIC = 'moveBefore' in Element.prototype, places = new WeakMap(), rolled = ({ target }) => { if (target.dataset?.el) places.set(target, [target.scrollLeft, target.scrollTop]); };
-const roll = one => { for (const el of Object.values(one.live).flat()) { const at = places.get(el); if (at?.some(Boolean)) el.scrollTo({ left: at[0], top: at[1], behavior: 'instant' }); } };
+// the read is needed: what stands in a tile that `content-visibility` leaves out scrolls nowhere before it is laid out
+const roll = one => { for (const el of Object.values(one.live).flat()) { const at = places.get(el); if (at?.some(Boolean) && el.scrollWidth) el.scrollTo({ left: at[0], top: at[1], behavior: 'instant' }); } };
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
 const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
@@ -278,7 +279,7 @@ function overtake(list) {
   const undressed = list.filter(one => late.delete(one));
   for (const one of undressed) dress(one, now.theme);
   for (const one of list) { asleep.delete(one); one.cell.style.contentVisibility = ''; delete one.cell.dataset.boardSleeps; }
-  if (SLEEPS) for (const one of undressed) roll(one);
+  if (SLEEPS) for (const one of list) roll(one);
   if (!undressed.length) return;
   scripts.get(grid)?.();
   scripts.set(grid, starts(grid, now.theme));

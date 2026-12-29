@@ -201,7 +201,7 @@ test('an example whose style sheet comes late gets its height, and no browser sa
   await page.goto(`${SITE}parts/link.html`);
   for (const frame of await page.locator('.example iframe').all()) {
     await frame.scrollIntoViewIfNeeded();
-    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
+    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body?.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
   }
   // what the page and its frames said is read after each test
 });

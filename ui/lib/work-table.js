@@ -89,9 +89,13 @@ function watch(el) {
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) measure(one); waits.clear(); });
   });
   const heads = named(el, 'grid')?.tHead?.rows[0]?.cells ?? [];
-  for (const one of [named(el, 'table'), heads[0], heads[1], heads[2], heads[heads.length - 1]]) if (one && !seen.has(one)) { seen.add(one); sizes.observe(one); }
+  const box = named(el, 'table');
+  if (box && !places.has(box)) { const note = () => { places.set(box, box.scrollLeft); }; note(); box.addEventListener('scroll', note, { passive: true }); box.addEventListener('keydown', note, true); }
+  for (const one of [box, heads[0], heads[1], heads[2], heads[heads.length - 1]]) if (one && !seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
+/** How far a table is scrolled to the side, as it was before something in it got the focus. */
+const places = new WeakMap();
 define(PART, {
   // how much stays is measured with data-controlled too: that is no state
   strokes(el) { watch(el); },
@@ -104,10 +108,10 @@ define(PART, {
       if (e.target.matches('thead :focus-visible')) holdTop(named(el, 'table'));
       // a browser leaves what is in view in part where it is, half under a column that stays. Only by key: under a mouse that presses nothing moves
       if (e.target.closest('table') && e.target.matches(':focus-visible')) {
-        // a column that stays is in view, and Safari scrolls to the side for it all the same: with this call, or in a moment, as it does for a head
-        const box = named(el, 'table'), { position, insetInlineStart, insetInlineEnd } = getComputedStyle(e.target.closest('th, td') ?? e.target), stays = position === 'sticky' && (insetInlineStart !== 'auto' || insetInlineEnd !== 'auto'), was = box.scrollLeft;
+        // a column that stays is in view, and Safari scrolls to the side for it all the same: before it says focusin, or in a moment, as it does for a head
+        const box = named(el, 'table'), { position, insetInlineStart, insetInlineEnd } = getComputedStyle(e.target.closest('th, td') ?? e.target), stays = position === 'sticky' && (insetInlineStart !== 'auto' || insetInlineEnd !== 'auto'), was = places.get(box) ?? box.scrollLeft;
         e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        if (stays) { const back = () => { if (box.scrollLeft !== was) box.scrollLeft = was; }; back(); setTimeout(() => setTimeout(back)); }
+        if (stays) { const back = () => { if (box.scrollLeft !== was) box.scrollLeft = was; }; back(); setTimeout(() => setTimeout(back)); requestAnimationFrame(() => setTimeout(back)); }
       }
       // from the tick of a row Tab goes to the button of the same row
       const w = worldOf(el), next = act ?? e.target.closest('[data-tick]')?.parentElement.querySelector(ACT);

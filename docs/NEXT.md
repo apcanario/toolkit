@@ -10,6 +10,7 @@
 - Backlog: an app with many components on one page has the same cost in Safari, for `content-visibility` does not leave out styles there. What the board does could be a small engine.
 - Backlog: `pagination` shows all pages while it has no box, and puts the ones without room away when it comes into view. No one sees that.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- A known limit in Safari: in the 1.5 to 4 s in which the tiles wake after a change, a search opened from a menu or on an iPhone, and the swipe of a screen reader, send no key, and find no tile that still sleeps.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.

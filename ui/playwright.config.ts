@@ -32,7 +32,7 @@ export default defineConfig({
   testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },
-    // WebKit on a runner has no graphics card: tests that go through all looks take it 30 to 80 s (docs/plans/tk-50/README.md), so a test may take longer there. One question waits as long as in Chromium
-    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, timeout: 90_000, use: { browserName: 'webkit' as const } }] : [],
+    // WebKit on a runner has no graphics card: tests that go through all looks take it 30 to 80 s (docs/plans/tk-50/README.md), so a test may take longer there. One question waits 10 s: a cold board on a busy runner has its look after more than 5
+    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, timeout: 90_000, expect: { timeout: 10_000 }, use: { browserName: 'webkit' as const } }] : [],
   ],
 });
