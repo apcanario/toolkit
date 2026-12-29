@@ -2,7 +2,7 @@
 
 The test: `ui/tests/swap.spec.ts`, "with the thread in view a change of look at CPU 6x stays under 200 ms too". It was red on each runner of GitHub that is 1.36 to 1.38 times slower (247, 208 and 258 ms after the correction), and at 135 to 183 on a normal one.
 
-The commands, after `python3 ui/gallery/board_build.py --one-file` (for the cause in the commit before this step, 47e7b081, for here the repair is in): `cause.mjs` (one thing of the tile different, the variants in turns on one page) `builds.mjs` (builds of the board against each other, in turns) and `same.mjs` (two builds of the tile, pixel by pixel).
+The commands, after `python3 ui/gallery/board_build.py --one-file` (for the cause in the commit before this step, 47e7b081, for here the repair is in): `cause.mjs` (one thing of the tile different, the variants in turns on one page), `builds.mjs` (builds of the board against each other, in turns) and `same.mjs` (two builds of the tile, pixel by pixel).
 
 ## The cause
 
@@ -28,7 +28,7 @@ So most of it was the years that nobody sees; the round itself is the smaller pa
 ## The repair
 
 1. `thread.js` writes on each row if it is in view (`data-view`), and `thread.css` makes those `content-visibility: visible`, with the containment that `auto` has. The others are `auto` as before: an app with a hundred years pays for what is near, and find in page and a screen reader reach each year.
-2. The board leaves the years out of view out in the frame of a change (`AT_ONCE` in `board_instruments.js`), and gives them back in the task after it. Not while the focus is in the list, and not before the rows are told.
+2. The board leaves the years out of view out in the frame of a change (`YEARS` in `board_instruments.js`), and gives them back in the task after it. Not while the focus is in the list, and not before the rows are told.
 3. The rule stands in a sheet of its own, for the root of the thread alone: on all roots it cost the thread 6 to 10 ms more. The sheets of that frame go away one task later. It went just before `board.js` reads the colour of the page, and the read worked out the tiles again: 78 elements and 4 to 5 ms at CPU 1x, now 42 and 1.
 
 The years that are near and out of view are worked out in the next frame, and no more in that of the change. That work is not gone.
@@ -48,8 +48,8 @@ What does not depend on the machine, for one change (elements worked out, in how
 
 The test, corrected by its own judge, five runs in a row, all green, none with a second measure:
 
-- **Normal speed:** the middle of the five runs is 99 to 131 ms for each look. So 140 holds for the middle of five runs and not for each single run: in five runs here the worst look had 155, 138, 158, 155 and 136, and in five of the reviewer 130, 163, 134, 165 and 164, each time another look. The commit before had 173 at worst in two runs of the reviewer.
-- **1.32 to 1.61 times slower:** 102 to 193 ms. The commit before was red in the same minutes: 182 to 265 in its second measure.
+- **Normal speed,** before the rule had a sheet of its own: the middle of the five runs is 99 to 131 ms for each look. So 140 holds for the middle of five runs and not for each single run: in five runs here the worst look had 155, 138, 158, 155 and 136, and in five of the reviewer 130, 163, 134, 165 and 164, each time another look. The commit before had 173 at worst in two runs of the reviewer.
+- **1.32 to 1.61 times slower,** the same code: 102 to 193 ms. The commit before was red in the same minutes: 182 to 265 in its second measure.
 - **The same again with the last code,** 1.51 to 1.62 times slower: five of five green, 104 to 179 ms, but for one look in one run (grv 214, and under the limit in the second measure of the judge).
 - **A planted slow look** (`SWAP_PLANT=1500000`) is found: rlx 404 at 1.13, 409 and 419 at 1.47. No other look is red.
 
