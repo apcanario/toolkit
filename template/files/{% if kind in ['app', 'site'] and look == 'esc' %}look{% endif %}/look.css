@@ -4104,7 +4104,7 @@ svg { display: block; pointer-events: none; }
 :root:root:root :where(:is([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"], [data-part="tiles"] > [data-el="tile"], [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"])):hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: none; border-color: var(--fg); }
 }
 :root:root:root :where(:is([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"], [data-part="tiles"] > [data-el="tile"], [data-part="disclosure"]:not([data-el="answer"]) > :is([data-el="summary"], [data-el="head"]), [data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"]):active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: none; --fill: var(--surface-sunk); --on-fill: var(--fg); box-shadow: var(--shadow-pressed); }
-:root:root:root :where([data-part="switch"]):where(:not([class])) { --a-row: transparent; --a-row-edge: 0px; --a-row-raise: none; --a-row-pad: 4px; }
+:root:root:root :where([data-part="switch"]):where(:not([class])) { --a-row: transparent; --a-row-edge: 0px; --a-row-raise: none; --a-row-pad: 8px; }
 :root:root:root :where([data-part="switch"]:active:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --fill: var(--surface-sunk); --on-fill: var(--fg); box-shadow: var(--shadow-pressed); }
 @media (forced-colors: none) {
 :root:root:root :where([data-part="switch"]):where(:not([class]))::after { background: var(--slider-track); box-shadow: var(--slider-track-shadow); }
@@ -4126,6 +4126,10 @@ svg { display: block; pointer-events: none; }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"])):where(:not([class])), :root:root:root :where([data-part="toast"] > [data-el="note"]):where(:not([class])) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c3) 20%, var(--b2))); border-color: var(--line); }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"]) > [data-el="body"]):where(:not([class])) { border-top-color: transparent; }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"]) > [data-el="heading"]):where(:not([class])) { font-style: italic; }
+@media (min-width: 720px) {
+:root:root:root :where([data-part="toast"] > [data-el="note"]):where(:not([class])) { left: auto; right: 32px; }
+:root:root:root :where([data-part="toast"] > [data-el="note"]:dir(rtl)):where(:not([class])) { left: 32px; right: auto; }
+}
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--b1); color: var(--fg); font: 400 var(--text-m)/1.4 var(--font); }

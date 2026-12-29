@@ -4142,6 +4142,10 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root:root :where([data-part="gallery"] > [data-part="choice"] > [data-el="item"][aria-checked="true"]:not(:active)):where(:not([class])) { box-shadow: inset 0 0 0 4px var(--orange); }
 :root:root:root :where([data-part="gallery"] > [data-part="choice"] > [data-el="item"]):where(:not([class])) { padding: 5px; }
 :root:root:root :where([data-part="toast"] > [data-el="note"] > [data-kind="quiet"]:not(:active)):where(:not([class])) { --on-fill: var(--wtx); }
+@media (min-width: 720px) {
+:root:root:root :where([data-part="toast"] > [data-el="note"]):where(:not([class])) { left: auto; right: 32px; }
+:root:root:root :where([data-part="toast"] > [data-el="note"]:dir(rtl)):where(:not([class])) { left: 32px; right: auto; }
+}
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--body); color: var(--ink); font: 500 14px/1.3 var(--sans); }
