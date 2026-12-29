@@ -22,7 +22,7 @@ function drawLine(el) {
   if (el.style.getPropertyValue('--compare-at') !== String(at)) el.style.setProperty('--compare-at', at);
   const words = (el.dataset.text ?? '{first} {n} %, {second} {m} %').replace(/\{(\w+)\}/g, (all, name) => ({ first: wordsOf(named(el, 'first-name')), second: wordsOf(named(el, 'second-name')), n, m: 100 - n })[name] ?? all);
   set(input, 'aria-valuetext', words);
-  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') set(button, 'aria-pressed', is); }
+  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', isOff(input)); } }
 }
 /** The pictures at their size and in their place, and what the buttons can still do. The room is no state, so it runs with data-controlled too. */
 function draw(el) {
@@ -72,7 +72,7 @@ function listen(el, stage) {
   hands(stage, {
     wheel: e => e.ctrlKey || e.metaKey, // the wheel alone scrolls the page
     to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y),
-    by: (x, y) => { what = null; move(el, x, y); },
+    by(x, y) { if (what === 'line') { el.removeAttribute('data-held'); put(el, partOfLine(inputOf(el)), true); } what = null; move(el, x, y); }, // a second finger ends the drag of the line, and the app hears so
     down() { what = null; was = inputOf(el)?.value; },
     one(e, now, last, from) {
       const x = now.x - from.x, y = now.y - from.y;

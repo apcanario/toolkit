@@ -36,6 +36,7 @@ NEEDS = "needs JavaScript"
 SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
 DESK = "desk.css"  # the parts of a desktop app: a look can be without one, and then ui/lib/undrawn.json says so
 FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
+PIECE = re.compile(r"(/\*part:[\w -]*\*/)")  # in the CSS of the base: from here on it is the drawing of these parts, or of all. In the frame of a change of look board.js wears what is in view alone (piecesOf)
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
 SOUNDS = {"handpan", "touch-pad", "dial", "step-grid", "radar", "bloom", "strip"}  # the parts that the board gives a sound (board_instruments.js): their groups have the switch
@@ -88,6 +89,11 @@ class Board:
 def small(css: str) -> str:
     """No comments and no line indents: the page carries them for nobody."""
     return re.sub(r"\n\s*", "\n", re.sub(r"/\*.*?\*/", "", css, flags=re.S)).strip()
+
+
+def small_pieces(css: str) -> str:
+    """The same, with the marks of the pieces."""
+    return "".join(s if PIECE.fullmatch(s) else f"\n{small(s)}\n" for s in PIECE.split(css)).strip()
 
 
 def tokens_css(front: Path, check: bool) -> str:
@@ -179,6 +185,28 @@ def read_played(front: Path, names: list) -> dict:
     return {n: {"html": html(n), "css": small("\n".join(for_document(f.read_text("utf-8"))[1] for f in [*(own / f"{c}.css" for c in held[n]), sheets[n]])), "js": js(n)} for n in held}
 
 
+def serves(name: str, css: str) -> list:
+    """The parts that a file of draw/ has a rule for: its own, and each one that a rule names which can match with the own one away. A rule that names no part is for all, and then there is no name."""
+    def selectors(css):
+        for head, body in board_base.rules(css):
+            head = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+            if body is not None and head.startswith(("@media", "@container", "@supports")):
+                yield from selectors(body)
+            elif body is not None and not head.startswith("@"):
+                yield from re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", head)
+    parts = {name}
+    for one in selectors(css):
+        outer = one
+        while (less := re.sub(r"\([^()]*\)", "", outer)) != outer:  # what stands in :is(), :not() or :has() can be one of several, or away
+            outer = less
+        if f'[data-part="{name}"]' not in outer:
+            named = re.findall(r'\[data-part="([\w-]+)"\]', one)
+            if not named:
+                return []
+            parts.update(named)
+    return sorted(parts)
+
+
 def based(front: Path, names=None) -> tuple[dict, str]:
     """({part: its markup}, the CSS) of the parts that the base draws in a look that has a theme.css: one markup for all looks, that of the library (ui/lib/draw/). names: those that are asked for."""
     if not (front / "theme.css").exists():
@@ -193,7 +221,10 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     if not parts:
         return {}, ""
     nested = [p for p in there if any(f'data-part="{p}"' in bare[q] for q in parts)]
-    css = board_base.base_of(str(front.resolve()), sorted({*(p for p in parts if p in there), *nested}), read, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
+    used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css")
+    # what base_of() of board_base.py puts together, with a mark before each piece
+    css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
+    css += "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
     return {p: board_base.stamp(p, bare[p]) for p in parts}, css
 
 
@@ -228,7 +259,7 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     markup |= new
     if base:
         css[1:] = ["\n".join([*css[1:], base])]
-    styles, faces = with_stand_ins(f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)))
+    styles, faces = with_stand_ins(f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small_pieces, css[1:])]), small("".join(faces)))
     return Look(front.name, app["name"], front, app, styles, faces, markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
 
 

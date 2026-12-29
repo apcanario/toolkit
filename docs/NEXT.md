@@ -10,6 +10,15 @@
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
+**The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
+- **Waits for Pedro:** the merge.
+- **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.
+- Backlog, a find: when the pause is over the board dresses all that waits, a hundred tiles, in one go: 2 s at CPU 6x, and a tap in that time waits. In pieces, some tiles for each frame, it would not.
+- Backlog, a find: `board_compare.js`, one part in all looks, gives each root the whole sheet of the base. With `inFrame()` it would have the piece of its part alone.
+- For who measures: `node docs/plans/tk-44/frame.mjs picked-card 6` says what the frame of each look does. With each new part of the base look at "styles" there.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: Safari and Firefox. The empty layer in the cut is for Chromium; WebKit runs the tests in the nightly run.
+
 **A reset, and the tests of time (2026-12-29, step TK-41):** `afterReset()` in `ui/lib/core.js`, and `ui/tests/steady.ts`. No version.
 - **A part that keeps something of its own** lets go of it with `afterReset(e, run)` in its listener of `reset`, and not with a `setTimeout`; its case goes into `ui/tests/lib-reset.spec.ts`.
 - **A new test of time** takes `steady(page, limit, open, acts, brake)`, and not one number.

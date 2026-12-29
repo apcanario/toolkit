@@ -21,11 +21,11 @@
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 [data-part="doors"] { box-sizing: border-box; display: flex; align-items: stretch; container-type: inline-size; min-width: 0; --door-strip: var(--a-hit, 44px); --door-wide: calc(100cqi - (var(--doors-many, 3) - 1) * var(--door-strip)); }
 [data-part="doors"] > [data-el="door"] { box-sizing: border-box; position: relative; flex: 0 1 var(--door-strip); min-width: 0; min-height: 0; overflow: clip; display: grid; grid-template: minmax(var(--door-strip), auto) minmax(0, 1fr) / minmax(0, 1fr); }
-[data-part="doors"] > [data-el="door"]:has(> [data-el="head"] [aria-expanded="true"]) { flex-grow: 1; }
+[data-part="doors"] > [data-el="door"]:has(> [data-el="head"] [aria-expanded="true"]) { flex-grow: 1000; } 
 [data-part="doors"] > [data-el="door"][hidden] { display: none; }
-:where([data-part="doors"] > [data-el="door"] > [data-el="head"]) { grid-area: 1 / 1; position: relative; z-index: 1; margin: 0; padding: 0; min-width: 0; }
-:where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"]) { box-sizing: border-box; display: flex; align-items: center; width: 100%; margin: 0; text-align: start; }
-[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"] { min-width: 0; min-height: var(--door-strip); } 
+[data-part="doors"] > [data-el="door"] > [data-el="head"] { box-sizing: border-box; grid-area: 1 / 1; position: relative; z-index: 1; margin: 0; padding: 0; min-width: 0; }
+:where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"]) { box-sizing: border-box; display: flex; align-items: center; width: 100%; text-align: start; }
+[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"] { margin: 0; min-width: 0; min-height: var(--door-strip); overflow-wrap: anywhere; }
 [data-part="doors"]:not([data-under]) > [data-el="door"]:has(> [data-el="head"] [aria-expanded="false"]) > [data-el="head"] { grid-area: 1 / 1 / 3 / 2; display: flex; width: var(--door-strip); } 
 [data-part="doors"]:not([data-under]) > [data-el="door"] > [data-el="head"] > [aria-expanded="false"] { width: var(--door-strip); writing-mode: vertical-rl; white-space: nowrap; }
 [data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="true"] { width: var(--door-wide); cursor: default; }
@@ -38,7 +38,7 @@
 [data-part="doors"][data-under] > [data-el="door"] > [data-el="body"][inert] { padding-block: 0; }
 @media (scripting: none) {
 [data-part="doors"] { display: block; --door-wide: 100%; } [data-part="doors"] > [data-el="door"] { grid-template-rows: auto auto; }
-[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"][aria-expanded] { width: 100%; height: auto; writing-mode: horizontal-tb; } [data-part="doors"]:not([data-under]) > [data-el="door"] > [data-el="head"] { grid-area: 1 / 1 !important; }
+[data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"][aria-expanded] { width: 100%; height: auto; writing-mode: horizontal-tb; } [data-part="doors"]:not([data-under]) > [data-el="door"] > [data-el="head"] { grid-area: 1 / 1 !important; width: auto !important; }
 }
 :where([data-part="compare"]) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 :where([data-part="compare"] > [data-el="names"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } :where([data-part="compare"] > [data-el="names"] > *) { justify-self: start; overflow-wrap: anywhere; } :where([data-part="compare"] > [data-el="names"] > :last-child) { justify-self: end; text-align: end; }
@@ -47,15 +47,15 @@
 [data-part="compare"] [data-el="first"], [data-part="compare"] [data-el="second"] { box-sizing: border-box; grid-area: 1 / 1; min-width: 0; min-height: 0; margin: 0; overflow: hidden; pointer-events: none; }
 [data-part="compare"] [data-el="second"] { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--compare-at, .5) * 100%)); }
 [data-part="compare"]:dir(rtl) [data-el="second"] { clip-path: inset(0 calc(var(--compare-at, .5) * 100%) 0 0); }
-[data-part="compare"] :is([data-el="first"], [data-el="second"]) > * { box-sizing: border-box; display: block; width: 100%; max-width: none; height: auto; max-height: var(--compare-high, 80vh); margin: 0; object-fit: contain; translate: var(--picture-x, 0) var(--picture-y, 0); scale: var(--picture-zoom, 1); -webkit-user-drag: none; }
-[data-part="compare"] [data-el="second"] > * { height: 100%; max-height: none; }
+[data-part="compare"] :is([data-el="first"], [data-el="second"]) > :not(picture), [data-part="compare"] :is([data-el="first"], [data-el="second"]) > picture > img { box-sizing: border-box; display: block; width: 100%; max-width: none; height: auto; max-height: var(--compare-high, 80vh); margin: 0; object-fit: contain; translate: var(--picture-x, 0) var(--picture-y, 0); scale: var(--picture-zoom, 1); -webkit-user-drag: none; }
+[data-part="compare"] [data-el="second"] > :not(picture), [data-part="compare"] [data-el="second"] > picture > img { height: 100%; max-height: none; }
 [data-part="compare"] [data-el="line"] { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0; opacity: 0; appearance: none; -webkit-appearance: none; pointer-events: none; }
 [data-part="compare"] > [data-el="stage"]::before, [data-part="compare"] > [data-el="stage"]::after { content: ""; position: absolute; box-sizing: border-box; z-index: 1; pointer-events: none; }
 [data-part="compare"] > [data-el="stage"]::before { inset-block: 0; inset-inline-start: calc(var(--compare-at, .5) * 100% - var(--compare-line, 2px) / 2); width: var(--compare-line, 2px); }
 [data-part="compare"] > [data-el="stage"]::after { top: calc(50% - var(--compare-grip, 44px) / 2); inset-inline-start: clamp(0px, calc(var(--compare-at, .5) * 100% - var(--compare-grip, 44px) / 2), calc(100% - var(--compare-grip, 44px))); width: var(--compare-grip, 44px); height: var(--compare-grip, 44px); }
 :where([data-part="compare"] > [data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; } :where([data-part="compare"] > [data-el="foot"] > *) { display: flex; align-items: center; } [data-part="compare"] [data-el="moves"][hidden] { display: none; } :where([data-part="compare"] [data-el="moves"]) { direction: ltr; } 
 :where([data-part="compare"] [data-el="size"]) { min-width: 4em; text-align: center; white-space: nowrap; }
-@media (scripting: none) { [data-part="compare"] > [data-el="stage"] { display: block; } [data-part="compare"] > [data-el="stage"]::before, [data-part="compare"] > [data-el="stage"]::after { content: none; } [data-part="compare"] [data-el="second"] { position: static; clip-path: none !important; } [data-part="compare"] [data-el="second"] > * { height: auto; } [data-part="compare"] [data-el="line"], [data-part="compare"] > [data-el="foot"] { display: none !important; } }</style>
+@media (scripting: none) { [data-part="compare"] > [data-el="stage"] { display: block; } [data-part="compare"] > [data-el="stage"]::before, [data-part="compare"] > [data-el="stage"]::after { content: none; } [data-part="compare"] [data-el="second"] { position: static; clip-path: none !important; } [data-part="compare"] [data-el="second"] > :not(picture), [data-part="compare"] [data-el="second"] > picture > img { height: auto; } [data-part="compare"] [data-el="line"], [data-part="compare"] > [data-el="foot"] { display: none !important; } }</style>
 <style data-look="rcl" media="all">:host {
 --bg: #efeee9;
 --fg: #101014;
@@ -216,14 +216,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="left"])::before { rotate: 180deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="up"])::before { rotate: -90deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="down"])::before { rotate: 90deg; }
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"]) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
 @media (prefers-reduced-motion: reduce) {
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"]) > *) { transition: none !important; }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: none !important; }
 }
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::before, [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-full: Highlight; --a-on-full: HighlightText; --a-focus: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: calc(var(--a-fast) * 2) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: min(var(--a-fast) * 2, 400ms) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"]) { transition: flex-grow var(--slide), grid-template-rows var(--slide); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] + [data-el="door"])::before { content: ""; position: absolute; z-index: 2; pointer-events: none; inset-block: 0; inset-inline-start: 0; width: var(--a-hair); background: var(--a-line); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] > [data-el="head"]) { background: var(--a-over); }
@@ -595,14 +595,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="left"])::before { rotate: 180deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="up"])::before { rotate: -90deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="down"])::before { rotate: 90deg; }
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"]) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
 @media (prefers-reduced-motion: reduce) {
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"]) > *) { transition: none !important; }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: none !important; }
 }
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::before, [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-full: Highlight; --a-on-full: HighlightText; --a-focus: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: calc(var(--a-fast) * 2) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: min(var(--a-fast) * 2, 400ms) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"]) { transition: flex-grow var(--slide), grid-template-rows var(--slide); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] + [data-el="door"])::before { content: ""; position: absolute; z-index: 2; pointer-events: none; inset-block: 0; inset-inline-start: 0; width: var(--a-hair); background: var(--a-line); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] > [data-el="head"]) { background: var(--a-over); }
@@ -851,14 +851,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="left"])::before { rotate: 180deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="up"])::before { rotate: -90deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="down"])::before { rotate: 90deg; }
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"]) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
 @media (prefers-reduced-motion: reduce) {
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"]) > *) { transition: none !important; }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: none !important; }
 }
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::before, [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-full: Highlight; --a-on-full: HighlightText; --a-focus: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: calc(var(--a-fast) * 2) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: min(var(--a-fast) * 2, 400ms) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"]) { transition: flex-grow var(--slide), grid-template-rows var(--slide); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] + [data-el="door"])::before { content: ""; position: absolute; z-index: 2; pointer-events: none; inset-block: 0; inset-inline-start: 0; width: var(--a-hair); background: var(--a-line); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] > [data-el="head"]) { background: var(--a-over); }
@@ -1122,14 +1122,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="left"])::before { rotate: 180deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="up"])::before { rotate: -90deg; }
 [data-cell]:has(> [data-place]) :where([data-part="compare"] [data-sign="down"])::before { rotate: 90deg; }
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"]) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
 @media (prefers-reduced-motion: reduce) {
-[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"]) > *) { transition: none !important; }
+[data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *) { transition: none !important; }
 }
 @media (forced-colors: active) {
 [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::before, [data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="stage"])::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-full: Highlight; --a-on-full: HighlightText; --a-focus: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: calc(var(--a-fast) * 2) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="doors"]) { --slide: min(var(--a-fast) * 2, 400ms) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"]) { transition: flex-grow var(--slide), grid-template-rows var(--slide); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] + [data-el="door"])::before { content: ""; position: absolute; z-index: 2; pointer-events: none; inset-block: 0; inset-inline-start: 0; width: var(--a-hair); background: var(--a-line); }
 [data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] > [data-el="head"]) { background: var(--a-over); }
@@ -1342,7 +1342,7 @@ h2 { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-title)/1.25 var(-
 <section data-el="door"><h3 data-el="head"><button type="button" data-el="name" aria-expanded="false">Sell</button></h3>
 <div data-el="body"><p>The door opens at seven. What is left at noon goes to the kitchen.</p></div></section>
 </div></section><section><h2>The front, before and after</h2><div data-part="compare" data-el="compare" id="front" aria-label="The house at the corner">
-<div data-el="names"><button type="button" data-part="button" data-kind="quiet" data-el="first-name">Before</button><button type="button" data-part="button" data-kind="quiet" data-el="second-name">After</button></div>
+<div data-el="names"><button type="button" data-part="button" data-kind="quiet" data-controlled data-el="first-name">Before</button><button type="button" data-part="button" data-kind="quiet" data-controlled data-el="second-name">After</button></div>
 <div data-el="stage"><div data-el="first"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 80 60'%3E%3Cpath fill='%23d5d3cd' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%238f8b83' d='M0 54h80v6h-80z'/%3E%3Cpath fill='%23b9b3a6' d='M14 10h52v44h-52z'/%3E%3Cpath fill='%236f6a60' d='M12 7h56v3h-56z'/%3E%3Cpath fill='%238a8376' d='M20 15h6v9h-6zM37 15h6v9h-6zM20 29h6v9h-6zM37 29h6v9h-6z'/%3E%3Cpath fill='%23a49d8f' d='M54 15h6v9h-6zM54 29h6v9h-6z'/%3E%3Cpath fill='%237a7367' d='M20 43h10v11h-10zM37 43h23v7h-23z'/%3E%3C/svg%3E" alt="The front of the house in 2019: grey, with walls where windows were" width="800" height="600"></div><div data-el="second"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 80 60'%3E%3Cpath fill='%23d5d3cd' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%238f8b83' d='M0 54h80v6h-80z'/%3E%3Cpath fill='%23f1efe9' d='M14 10h52v44h-52z'/%3E%3Cpath fill='%231b1b1b' d='M12 7h56v3h-56z'/%3E%3Cpath fill='%232f4a5c' d='M20 15h6v9h-6zM37 15h6v9h-6zM54 15h6v9h-6zM20 29h6v9h-6zM37 29h6v9h-6zM54 29h6v9h-6z'/%3E%3Cpath fill='%23d9480f' d='M17 40h46v3h-46z'/%3E%3Cpath fill='%231b1b1b' d='M20 43h10v11h-10z'/%3E%3Cpath fill='%232f4a5c' d='M34 43h26v9h-26z'/%3E%3C/svg%3E" alt="The same front in 2026: white, with nine openings and an orange roof over the shop" width="320" height="240"></div><input type="range" data-el="line" min="0" max="100" value="50" aria-label="How much of each one sees"></div>
 <div data-el="foot"><div><button type="button" data-part="button" data-el="less" data-sign="minus" aria-label="Smaller"></button><output data-el="size" data-text="{n} %">100 %</output><button type="button" data-part="button" data-el="more" data-sign="plus" aria-label="Larger"></button></div><div data-el="moves" role="group" aria-label="Move the picture" hidden><button type="button" data-part="button" data-el="left" data-sign="left" aria-label="To the left"></button><button type="button" data-part="button" data-el="up" data-sign="up" aria-label="Up"></button><button type="button" data-part="button" data-el="down" data-sign="down" aria-label="Down"></button><button type="button" data-part="button" data-el="right" data-sign="right" aria-label="To the right"></button></div></div>
 </div></section></div><div class="old"><section><h2>Two wings</h2><dl><dt>Street side</dt><dd>The shop and its two windows. Bread comes out at seven, and the door stays open until noon.</dd><dt>Yard side</dt><dd>The kitchen, with two ovens and one long table. Flour comes in here, once a week.</dd></dl></section><section><h2>Three floors</h2><dl><dt>Ground</dt><dd>The shop, open to the street on two sides. Bread comes out at seven.</dd><dt>First floor</dt><dd>Four rooms to rent, each with a window to the yard. The stairs are at the back.</dd><dt>Roof</dt><dd>Herbs in boxes, and the water for them. Nobody goes up in the wind.</dd></dl></section><section><h2>Five steps of a day</h2><dl><dt>Mix</dt><dd>Flour, water and salt go together at ten in the evening.</dd><dt>Rest</dt><dd>The dough stands for seven hours, cold and covered. Nobody has to be there.</dd><dt>Shape</dt><dd>Forty loaves, all by hand, on the long table.</dd><dt>Bake</dt><dd>Both ovens, forty minutes. The first loaves are for the hotel.</dd><dt>Sell</dt><dd>The door opens at seven. What is left at noon goes to the kitchen.</dd></dl></section><section><h2>The front, before and after</h2><div class="pair"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 80 60'%3E%3Cpath fill='%23d5d3cd' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%238f8b83' d='M0 54h80v6h-80z'/%3E%3Cpath fill='%23b9b3a6' d='M14 10h52v44h-52z'/%3E%3Cpath fill='%236f6a60' d='M12 7h56v3h-56z'/%3E%3Cpath fill='%238a8376' d='M20 15h6v9h-6zM37 15h6v9h-6zM20 29h6v9h-6zM37 29h6v9h-6z'/%3E%3Cpath fill='%23a49d8f' d='M54 15h6v9h-6zM54 29h6v9h-6z'/%3E%3Cpath fill='%237a7367' d='M20 43h10v11h-10zM37 43h23v7h-23z'/%3E%3C/svg%3E" alt="The front of the house in 2019: grey, with walls where windows were" width="800" height="600"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 80 60'%3E%3Cpath fill='%23d5d3cd' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%238f8b83' d='M0 54h80v6h-80z'/%3E%3Cpath fill='%23f1efe9' d='M14 10h52v44h-52z'/%3E%3Cpath fill='%231b1b1b' d='M12 7h56v3h-56z'/%3E%3Cpath fill='%232f4a5c' d='M20 15h6v9h-6zM37 15h6v9h-6zM54 15h6v9h-6zM20 29h6v9h-6zM37 29h6v9h-6zM54 29h6v9h-6z'/%3E%3Cpath fill='%23d9480f' d='M17 40h46v3h-46z'/%3E%3Cpath fill='%231b1b1b' d='M20 43h10v11h-10z'/%3E%3Cpath fill='%232f4a5c' d='M34 43h26v9h-26z'/%3E%3C/svg%3E" alt="The same front in 2026: white, with nine openings and an orange roof over the shop" width="320" height="240"></div></section></div></main></div></template></div>
@@ -1662,8 +1662,10 @@ function draw(el, root, to) {
 /** Under each other the one that closes can stand over the one that opens, and pulls its name up and out of the window. When the slide is over the name is brought back; one that is in view stays where it is. */
 function keep(el, name) {
   if (!el.hasAttribute('data-under')) return;
-  const slides = doorsOf(el).flatMap(door => door.getAnimations());
-  Promise.allSettled(slides.map(one => one.finished)).then(() => { if (name.isConnected && name.getAttribute('aria-expanded') === 'true') name.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  const slides = doorsOf(el).flatMap(door => door.getAnimations()), over = new AbortController(), left = new AbortController();
+  // a person who goes on in the meantime is not pulled back
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => left.abort(), { capture: true, passive: true, signal: over.signal });
+  Promise.allSettled(slides.map(one => one.finished)).then(() => { over.abort(); if (!left.signal.aborted && name.isConnected && name.getAttribute('aria-expanded') === 'true') name.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
 }
 /** Open this door: for your own code, and no event comes. */
 function show(el, door) { draw(el, el.getRootNode(), door); }
@@ -1719,7 +1721,7 @@ function drawLine(el) {
   if (el.style.getPropertyValue('--compare-at') !== String(at)) el.style.setProperty('--compare-at', at);
   const words = (el.dataset.text ?? '{first} {n} %, {second} {m} %').replace(/\{(\w+)\}/g, (all, name) => ({ first: wordsOf(named(el, 'first-name')), second: wordsOf(named(el, 'second-name')), n, m: 100 - n })[name] ?? all);
   set(input, 'aria-valuetext', words);
-  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') set(button, 'aria-pressed', is); }
+  for (const [name, is] of Object.entries(whole)) { const button = named(el, `${name}-name`); if (button?.localName === 'button') { set(button, 'aria-pressed', is); set(button, 'aria-disabled', isOff(input)); } }
 }
 /** The pictures at their size and in their place, and what the buttons can still do. The room is no state, so it runs with data-controlled too. */
 function draw(el) {
@@ -1769,7 +1771,7 @@ function listen(el, stage) {
   hands(stage, {
     wheel: e => e.ctrlKey || e.metaKey, // the wheel alone scrolls the page
     to: (by, x, y) => zoomTo(el, viewOf(el).zoom * by, x, y),
-    by: (x, y) => { what = null; move(el, x, y); },
+    by(x, y) { if (what === 'line') { el.removeAttribute('data-held'); put(el, partOfLine(inputOf(el)), true); } what = null; move(el, x, y); }, // a second finger ends the drag of the line, and the app hears so
     down() { what = null; was = inputOf(el)?.value; },
     one(e, now, last, from) {
       const x = now.x - from.x, y = now.y - from.y;

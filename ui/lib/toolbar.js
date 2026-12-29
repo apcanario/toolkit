@@ -36,6 +36,16 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
+/** The same for a row of which some go away, from one measure of all of it: nothing in the row shrinks (toolbar.css). */
+function counted(el) {
+  const s = getComputedStyle(el), px = (of, name) => parseFloat(of[name]) || 0, room = el.getBoundingClientRect().width - ['borderLeftWidth', 'paddingLeft', 'borderRightWidth', 'paddingRight'].reduce((n, name) => n + px(s, name), 0), gap = px(s, 'columnGap');
+  const all = [...el.children].filter(one => !one.hasAttribute('popover') && one.getClientRects().length).map(one => { const own = getComputedStyle(one); return { one, out: /absolute|fixed/.test(own.position), wide: one.getBoundingClientRect().width, before: px(own, 'marginInlineStart'), after: px(own, 'marginInlineEnd') }; }).filter(one => !one.out);
+  return away => {
+    let at = 0, end = 0;
+    for (const { one, wide, before, after } of all) if (!away.has(one)) { at += (at ? gap : 0) + before + wide; end = Math.max(end, at); at += after; }
+    return end > room + .5;
+  };
+}
 /** What an item says is what its tool says. */
 function same(el, menu = menuOf(el)) {
   if (menu) for (const [tool, item] of pairs(el, menu)) {
@@ -43,25 +53,38 @@ function same(el, menu = menuOf(el)) {
     if (tool.hasAttribute('aria-pressed')) set(item, 'aria-checked', tool.getAttribute('aria-pressed'));
   }
 }
+const fitted = new WeakMap(); // row -> what it was when it was fitted. For this task alone: how large a tool in the menu would be, with its sign, nobody can read while it has no box
+/** All that a fit goes by, to read and not to write: the markup, the room, and where each thing stands. One that has no box now is as wide as its words and its letters say. */
+function lying(el, row, menu) {
+  const all = getComputedStyle(el), { left, width } = el.getBoundingClientRect(), say = (one, s) => [s.font, s.letterSpacing, s.padding, s.borderWidth, s.margin, s.width, s.minWidth, s.textTransform].join();
+  return [el.outerHTML, el.contains(menu) ? '' : menu.outerHTML, width.toFixed(2), say(el, all), all.gap, all.direction, ...row.map(one => { const r = one.getBoundingClientRect(); return r.width ? `${(r.left - left).toFixed(2)} ${r.width.toFixed(2)}` : say(one, getComputedStyle(one)); })].join('\n');
+}
 /** Which tools are in the row. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const menu = menuOf(el), more = named(el, 'more');
   if (isControlled(el)) return;
   if (!menu || !el.getClientRects().length) return stop(el);
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
-  const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), row = inRow(el, `${STOP}, ${LINE}`), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
-  const there = one => !isAway(one) && one.getClientRects().length > 0, off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
+  const row = inRow(el, `${STOP}, ${LINE}`);
+  // the part round the row syncs it, and then the library does, in one task: the second time there is nothing to do
+  if (fitted.has(el) && fitted.get(el) === lying(el, row, menu)) return;
+  const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
+  const off = (one, on) => { if (one.hidden !== on) one.hidden = on; };
   // an item with no tool in the row is always in the menu, so its button is always there
   const always = inMenu(menu, ITEM).some(item => ![...pair.values()].includes(item) && !item.hidden);
-  for (const tool of tools) put(tool, false);
+  // all of it is there for one measure. From here on it is counted, and written one time
+  for (const one of row) put(one, false);
+  const over = row.every(one => one.parentElement === el) ? counted(el) : away => { for (const one of row) put(one, away.has(one)); return isOver(el); };
+  const boxes = new Set(row.filter(one => one.getClientRects().length)), away = new Set(), there = one => !away.has(one) && boxes.has(one), tidy = () => lines(row.filter(one => one !== more), there, (one, on) => { if (on) away.add(one); else away.delete(one); });
   tidy();
-  // first with no button for the rest. It takes no room, and is not taken away: it can have the focus
-  const position = more.style.position;
-  if (!always) more.style.position = 'absolute';
-  const whole = !always && !isOver(el);
-  more.style.position = position;
-  put(more, whole);
-  if (!whole) for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
+  // first with no button for the rest
+  if (!always) away.add(more);
+  const whole = !always && !over(away);
+  if (!whole) {
+    away.delete(more);
+    for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!over(away)) break; away.add(tool); tidy(); }
+  }
+  for (const one of row) put(one, away.has(one));
   const changed = tools.some((tool, i) => isAway(tool) !== was[i]);
   // what is in an open menu changes under the hand: it closes
   if (changed && isOpen(menu)) hide(menu);
@@ -71,6 +94,8 @@ function fit(el) {
   // the tool that had the focus is in the menu now, or the button of the menu went: the focus stays in the row
   const now = root.activeElement;
   if (held && (!now || !el.contains(now) || now.closest(`[${AWAY}]`) || now.closest('[popover]:not(:popover-open)'))) (isAway(more) ? free(el).filter(one => one !== more).at(-1) : more)?.focus({ preventScroll: true });
+  if (!fitted.has(el)) setTimeout(() => fitted.delete(el));
+  fitted.set(el, lying(el, row, menu));
 }
 /** What a key can reach. The app may hide a tool with `hidden` or with a style; in a row that nobody sees now nothing is said of the styles. */
 const free = el => { const shown = el.getClientRects().length > 0; return inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled && (!shown || one.getClientRects().length > 0)); };
