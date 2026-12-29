@@ -1,8 +1,9 @@
 # Next
 
 **A train of three (2026-12-29, step TR-6):** TR-5, AR-23.6 and AR-23.5 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
-- **For the next train:** AR-22.1 (#202) and TK-51. At 17:00 UTC #202 had red checks of its own: `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more) and `front`. With this train it meets three new components in the shared lists, and in `ui/make/build.py` and `ui/test_base.py` git finds a conflict with TR-5.
+- **For the next train:** AR-22.1 (#202) and TK-51. At 17:00 UTC #202 had red checks of its own: `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more) and `front` (63 faults). Its `board` 2/4 is red for the drawer in `lib-docs.spec.ts:156`, as in #203; that is not of the row, and TK-51 is to repair it. With this train it meets three new components in the shared lists, and of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py` and `ui/test_base.py`.
 - `undo`, `page-strip` and `signature` can go to files of their own, `ui/each/<name>.json`, as their blocks say. It is a small row: the lines leave the shared lists.
+- **Do not run every `docs/plans/*/*.py` with `--check`:** `docs/plans/ds-5/prove.py` takes the word as the name of a folder and writes 64 MB into `./--check`.
 - A find: the block of `undo` below begins with "Stage", the name of another component. It is the block of AR-23.6.
 
 **Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
