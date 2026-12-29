@@ -39,7 +39,7 @@ LAYOUTS = ["lib.css", "drawer.css", "reader.css", "wide.css", "copy.css"]
 
 def dressed(folder: Path, part: str) -> str:
     line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
-    return board.board_still.dress(line(UI / "lib" / "parts" / f"{part}.html"), board.drawn_by(folder, [part])[0][part])
+    return board.in_cell(part, board.board_still.dress(line(UI / "lib" / "parts" / f"{part}.html"), board.drawn_by(folder, [part])[0][part]))
 
 
 def look(path: str) -> dict:

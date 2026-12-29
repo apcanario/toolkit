@@ -236,6 +236,11 @@ def drawn_by(front: Path, names: list) -> tuple[dict, str]:
     return {n: new[n] if n in new else re.sub(r"\s*\n\s*", "", by_hand(n).read_text("utf-8")) for n in names}, small(css)
 
 
+def in_cell(part: str, html: str) -> str:
+    """The dressed markup as it stands on a page with no board: what the base draws needs the cell round it, for its rules begin there."""
+    return f'<div data-cell="{part}" style="display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);height:100%">{html}</div>' if "data-place=" in html else html
+
+
 def tiles_of(ui: Path) -> dict:
     """The tiles of the group "Form" that are no part of their own: board_form.html."""
     path = ui / "gallery" / "board_form.html"

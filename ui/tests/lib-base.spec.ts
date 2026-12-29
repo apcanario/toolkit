@@ -8,19 +8,23 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 
 const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => !['names', 'button', 'field'].includes(p)).sort();
+/** The file with the one markup: of a standard part, or of an instrument. */
+const own = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!;
+/** The names for take.py. A drawing can be of a form, as halo of breath-ring: the form comes with its part. */
+const NAMES = [...new Set(PARTS.map(p => existsSync(own(p).replace('.html', '.json')) ? p : readFileSync(own(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
 const FORMS = ['field', 'select', 'search', 'combobox', 'multiselect', 'tag-field', 'number-field', 'field-extras', 'time-field', 'date-range', 'switch-field', 'range-slider', 'checkbox', 'radio', 'upload', 'edit-in-place', 'form', 'form-steps'];
 const FRAME = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'commands', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels', 'tour']; // AR-21.6
 const GOES = ['progress', 'waiting', 'grey-forms', 'message-to-close', 'app-message', 'error-page', 'used-space']; // AR-21.7
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const made = new Map<string, string>();
-const taken = (theme: string, parts = PARTS) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
+const taken = (theme: string, parts = NAMES) => made.get(theme + parts) ?? (made.set(theme + parts, (() => { const to = mkdtempSync(join(tmpdir(), 'base-')); execFileSync('python3', [join(UI, 'take.py'), ...parts, '--look', theme, '--into', to], { stdio: 'pipe' }); return to; })()), made.get(theme + parts)!);
 test.afterAll(() => { for (const to of made.values()) rmSync(to, { recursive: true }); made.clear(); }); // a worker can come back to this file after it
 const markup = (to: string, part: string) => readFileSync(join(to, 'look/markup', `${part}.html`), 'utf8');
 
 /** The page of an app. `look` stands in one place of it, in the address of the style sheet. */
 async function app(page: Page, look: string, { css = '', body = '', mode = 'light', size = '' } = {}) {
-  const to = taken(look), scripts = PARTS.filter(p => existsSync(join(to, `${p}.js`)));
+  const to = taken(look), scripts = NAMES.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(to, `${p}.js`)));
   const html = `<!doctype html><html lang="en" data-mode="${mode}"${size && ` data-size="${size}"`}><meta charset="utf-8"><title>app</title><link rel="stylesheet" href="/look/look.css"><style>body { margin: 0; padding: 16px; background: var(--a-page) } section { margin-block-end: 24px } ${css}</style>${body || PARTS.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('')}
     <script type="module">${scripts.map(p => `import './${p}.js';`).join('')} import { mount } from './core.js'; window.told = []; document.addEventListener('partchange', e => told.push([e.target.dataset.part, Object.keys(e.detail).sort().join()])); mount(document); window.ready = true;</script></html>`;
   await page.route('http://base.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: html }); const f = join(to, path); return existsSync(f) ? r.fulfill({ contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) }) : r.fulfill({ status: 404 }); });
@@ -29,7 +33,7 @@ async function app(page: Page, look: string, { css = '', body = '', mode = 'ligh
 
 test('one markup: that of the library, the same in each theme, with no class', () => {
   expect(THEMES.length).toBeGreaterThanOrEqual(4);
-  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').trim() + '\n');
+  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(own(part), 'utf8').trim() + '\n');
 });
 
 for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}, ${mode}: the parts work and stand right at 390, 1024 and 1440 px, large and dense`, async ({ page }) => {

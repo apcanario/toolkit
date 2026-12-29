@@ -41,7 +41,7 @@ MODULES = ["core", "slider", "tick-row", "grouped-list", "edit-list", "long-pres
 def dressed(folder: Path, part: str) -> str:
     kind = "instruments" if part in PLAYED else "parts"
     line = lambda f: re.sub(r"\s*\n\s*", "", f.read_text("utf-8"))
-    return board.board_still.dress(line(UI / "lib" / kind / f"{part}.html"), board.drawn_by(folder, [part])[0][part])
+    return board.in_cell(part, board.board_still.dress(line(UI / "lib" / kind / f"{part}.html"), board.drawn_by(folder, [part])[0][part]))
 
 
 def look(path: str) -> dict:
