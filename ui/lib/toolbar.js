@@ -53,11 +53,11 @@ function same(el, menu = menuOf(el)) {
     if (tool.hasAttribute('aria-pressed')) set(item, 'aria-checked', tool.getAttribute('aria-pressed'));
   }
 }
-const fitted = new WeakMap(); // row -> what it was when it was fitted
+const fitted = new WeakMap(); // row -> what it was when it was fitted. For this task alone: how large a tool in the menu would be, with its sign, nobody can read while it has no box
 /** All that a fit goes by, to read and not to write: the markup, the room, and where each thing stands. One that has no box now is as wide as its words and its letters say. */
-function lying(el, row) {
-  const all = getComputedStyle(el), { left, width } = el.getBoundingClientRect(), say = (one, s) => [s.font, s.letterSpacing, s.padding, s.borderWidth, s.margin].join();
-  return [el.outerHTML, width.toFixed(2), say(el, all), all.gap, all.direction, ...row.map(one => { const r = one.getBoundingClientRect(); return r.width ? `${(r.left - left).toFixed(2)} ${r.width.toFixed(2)}` : say(one, getComputedStyle(one)); })].join('\n');
+function lying(el, row, menu) {
+  const all = getComputedStyle(el), { left, width } = el.getBoundingClientRect(), say = (one, s) => [s.font, s.letterSpacing, s.padding, s.borderWidth, s.margin, s.width, s.minWidth, s.textTransform].join();
+  return [el.outerHTML, el.contains(menu) ? '' : menu.outerHTML, width.toFixed(2), say(el, all), all.gap, all.direction, ...row.map(one => { const r = one.getBoundingClientRect(); return r.width ? `${(r.left - left).toFixed(2)} ${r.width.toFixed(2)}` : say(one, getComputedStyle(one)); })].join('\n');
 }
 /** Which tools are in the row. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
@@ -66,8 +66,8 @@ function fit(el) {
   if (!menu || !el.getClientRects().length) return stop(el);
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const row = inRow(el, `${STOP}, ${LINE}`);
-  // the part round the row syncs it, the library syncs it, and its new size does: in a change of look one fit of each three was needed, and each makes the browser work out the styles and the places five times
-  if (fitted.get(el) === lying(el, row)) return;
+  // the part round the row syncs it, and then the library does, in one task: the second time there is nothing to do
+  if (fitted.has(el) && fitted.get(el) === lying(el, row, menu)) return;
   const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
   const off = (one, on) => { if (one.hidden !== on) one.hidden = on; };
   // an item with no tool in the row is always in the menu, so its button is always there
@@ -94,7 +94,8 @@ function fit(el) {
   // the tool that had the focus is in the menu now, or the button of the menu went: the focus stays in the row
   const now = root.activeElement;
   if (held && (!now || !el.contains(now) || now.closest(`[${AWAY}]`) || now.closest('[popover]:not(:popover-open)'))) (isAway(more) ? free(el).filter(one => one !== more).at(-1) : more)?.focus({ preventScroll: true });
-  fitted.set(el, lying(el, row));
+  if (!fitted.has(el)) setTimeout(() => fitted.delete(el));
+  fitted.set(el, lying(el, row, menu));
 }
 /** What a key can reach. The app may hide a tool with `hidden` or with a style; in a row that nobody sees now nothing is said of the styles. */
 const free = el => { const shown = el.getClientRects().length > 0; return inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled && (!shown || one.getClientRects().length > 0)); };
