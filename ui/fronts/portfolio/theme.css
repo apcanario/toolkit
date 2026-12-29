@@ -10,10 +10,6 @@
 [data-part="cut-words"] { line-height: 1.35; }
 /* two facts stand beside each other on a phone of 390 px: a column needs 9.5 of these letters, and 16.5 px was 8 px too much */
 [data-part="record-facts"] { --a-size: calc(16px - 2px * var(--a-dense)); }
-/* AR-18.38: the stars that a person gives stand on the orange, as what is counted */
-[data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
-/* layout: the orange begins at the margin, where the words begin */
-[data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
 /* AR-21.4: what one fills in */
 :root {
   --a-size-label: 12px; --a-weight-label: 700; --a-case-label: uppercase; --a-track-label: .06em; --a-ink-label: var(--ink); --a-font-hint: var(--sans); --a-weight-name: 700;
@@ -31,6 +27,10 @@
 [data-part="time-field"] > [data-el="input"] { font-weight: 700; }
 /* the tile of the board stands between two bands */
 [data-cell] > [data-place]::before { border-width: var(--band-rule) 0; }
+/* AR-18.38: the stars that a person gives stand on the orange, as what is counted */
+[data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
+/* layout: the orange begins at the margin, where the words begin */
+[data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
 /* AR-21.5: the heads of a table are its labels, narrow and in capitals. Orange is what is on: the head that sorts and the page that is open */
 [data-part="work-table"] thead :is(th, td) { font: 700 12.5px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; border-bottom-width: var(--band-rule); } [data-part="work-table"] thead th > button { letter-spacing: inherit; text-transform: inherit; }
 [data-part="work-table"] thead [aria-sort] > button:not(:active) { background: var(--orange); color: var(--on-orange); text-decoration: none; --a-focus: var(--on-orange); }

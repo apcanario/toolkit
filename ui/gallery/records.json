@@ -37,7 +37,7 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 89.6,
+   "kB": 90.2,
    "fonts_kB": 36.9
   },
   "portfolio": {
@@ -45,7 +45,7 @@
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 173.1,
+   "kB": 172.7,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -70,13 +70,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "cpu": 6,
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 87,
-  "worst": 408,
+  "median": 73,
+  "worst": 136,
   "limit": 200
  }
 }

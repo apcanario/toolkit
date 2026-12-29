@@ -8,7 +8,6 @@
 - For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.
 - Backlog: words that one presses with no line round them (`whole`, `again`, `clear`, `all-off`, "Columns") are drawn in three files. A kind of `button` for them would make it one. It touches the button in each look, so it belongs to AR-22.
 - Backlog, a find: at 1440 px in portfolio the arrow of a row of `table-in-levels` still touches the left edge. That component is not of this row. In `open-rows` the arrow stands in the middle of its cell and touches nothing.
-- Backlog, a find: in grv by day the words "Answer", "Change" and "Take away" of `comments` are 1.28 to 1 in a dark window: in a popover since AR-18.35, and below an open row too. The rule "what brings its own ground into a window" in `ui/fronts/grv/theme.css` should leave them out, as it does a quiet button.
 - Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -19,7 +18,7 @@
 - Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
 - Backlog: the free line under a field is 20 px, and an error in the letters of rcl needs 23. So a form moves by 3 px when one comes. rcl had it before.
 - Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two.
-- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click` and `several-notes`: their `li` has no margin and no padding of its own in `ui/lib/draw/`. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
+- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click`, `several-notes` and `two-lists`: their `li` has no margin and no padding, and in `two-lists` no colour, of its own in `ui/lib/draw/`. A rule for the width of each `input` makes the hue of `any-colour` narrower. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
 **Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
@@ -61,6 +60,7 @@
 - Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
 - Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
 - Backlog, a find: since AR-21.3 the page `docs/plans/ar-18/levels-rules.html` has no drawing, for the base in a shadow root asks for a `[data-cell]` round the `[data-place]`. In `build-36.py` the root has `data-cell="page"`; `build-34.py` needs the same.
+- Backlog, a find: "no cell moves while the looks change in one page" (`ui/tests/board.spec.ts:134`) can be red on a slow machine, on `main` too. On GitHub it had 0.0107 one time (run 52417751884, job 162145962361); the limit is 0.01. By hand, on `main` at 9915cfd1, 1 of 82 loads of the site of many files had 0.0122, with the CPU 2 to 6 times slower. What moves is the links in the head of the board and words in the first tiles, when their letters come in after the first picture. A way out: letters that stand in with the same width (`size-adjust`), or the letters of the head asked for first. The limit was not changed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.

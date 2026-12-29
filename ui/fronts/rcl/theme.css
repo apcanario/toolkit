@@ -38,9 +38,6 @@
 @media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active) { --fill: transparent; --on-fill: var(--fg); } }
 /* and the large picture: thin words over one line, and the frame of what one sees is the red of the point */
 [data-part="large-picture"] [data-el="seen"] { background: transparent; }
-/* a field is one line, and a hand makes it stronger downwards */
-[data-part="field"] > [data-el="input"] { --a-off: .36; } [data-part="field"] > [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); }
-@media (hover: hover) { [data-part="field"] > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"]) { box-shadow: 0 1px 0 var(--fg); } }
 /* what one reads in a dialog and in a panel stays as large in the dense size, and what one writes there */
 [data-part="dialog"], [data-part="side-panel"] { --a-size: 16px; } [data-part="dialog"] [data-part="field"] { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
 :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"] { line-height: 1.1; letter-spacing: -.02em; }

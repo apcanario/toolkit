@@ -2101,8 +2101,6 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 :root:root:root :where([data-part="count"]:not([data-quiet]):has(> [data-el="number"])):where(:not([class])) { background: var(--orange); color: var(--on-orange); font-weight: 700; }
 :root:root:root :where([data-part="cut-words"]):where(:not([class])) { line-height: 1.35; }
 :root:root:root :where([data-part="record-facts"]):where(:not([class])) { --a-size: calc(16px - 2px * var(--a-dense)); }
-:root:root:root :where([data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active))):where(:not([class])) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
-:root:root:root :where([data-part="stars"] [data-el="row"]):where(:not([class])) { margin-inline-start: 0; }
 :where(:root, [data-mode], [data-size]) {
   --a-size-label: 12px; --a-weight-label: 700; --a-case-label: uppercase; --a-track-label: .06em; --a-ink-label: var(--ink); --a-font-hint: var(--sans); --a-weight-name: 700;
   --a-field-line: var(--row-rule); --a-size-field: calc(17px - 3px * var(--a-dense)); --a-field-wrong: var(--orange); --a-on-field-wrong: var(--on-orange); --a-drop-line: var(--row-rule); --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); --a-chosen-over: var(--orange); --a-mark-line: 2px; --a-step: var(--orange);
@@ -2117,6 +2115,8 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 }
 :root:root:root :where([data-part="time-field"] > [data-el="input"]):where(:not([class])) { font-weight: 700; }
 :root:root:root :where([data-cell] > [data-place]):where(:not([class]))::before { border-width: var(--band-rule) 0; }
+:root:root:root :where([data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active))):where(:not([class])) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
+:root:root:root :where([data-part="stars"] [data-el="row"]):where(:not([class])) { margin-inline-start: 0; }
 :root:root:root :where([data-part="work-table"] thead :is(th, td)):where(:not([class])) { font: 700 12.5px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; border-bottom-width: var(--band-rule); }
 :root:root:root :where([data-part="work-table"] thead th > button):where(:not([class])) { letter-spacing: inherit; text-transform: inherit; }
 :root:root:root :where([data-part="work-table"] thead [aria-sort] > button:not(:active)):where(:not([class])) { background: var(--orange); color: var(--on-orange); text-decoration: none; --a-focus: var(--on-orange); }

@@ -2386,11 +2386,6 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where([data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active)):where(:not([class])) { --fill: transparent; --on-fill: var(--fg); }
 }
 :root:root:root :where([data-part="large-picture"] [data-el="seen"]):where(:not([class])) { background: transparent; }
-:root:root:root :where([data-part="field"] > [data-el="input"]):where(:not([class])) { --a-off: .36; }
-:root:root:root :where([data-part="field"] > [data-el="input"][aria-invalid="true"]):where(:not([class])) { box-shadow: inset 0 -1px var(--red); }
-@media (hover: hover) {
-:root:root:root :where([data-part="field"] > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"])):where(:not([class])) { box-shadow: 0 1px 0 var(--fg); }
-}
 :root:root:root :where([data-part="dialog"]):where(:not([class])), :root:root:root :where([data-part="side-panel"]):where(:not([class])) { --a-size: 16px; }
 :root:root:root :where([data-part="dialog"] [data-part="field"]):where(:not([class])) { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
 :root:root:root :where(:is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"]):where(:not([class])) { line-height: 1.1; letter-spacing: -.02em; }

@@ -24,7 +24,7 @@ AR-21.5 · 2026-12-29 · 00:02 to 01:50 UTC · 108 min (about 30 min of it a wai
 - **The pages of the older rows** (`docs/plans/ar-18/`) keep the old drawing in `table-by-hand.css` there.
 
 ## 2026-12-28 — AR-21.4: the thirteen of forms, and with them field, select, checkbox, radio and search (no version)
-AR-21.4 · 2026-12-28 · 22:30 to 00:55 UTC (29 December) · 2 h 25 min (in it about 35 min of wait for checks)
+AR-21.4 · 2026-12-28 · 22:30 to 02:23 UTC (29 December) · 3 h 53 min (in it about 1 h 50 min of wait for checks and for the rows before it)
 - **One markup in rcl, esc, portfolio and grv** for `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`. Until now rcl alone drew them.
 - **`field`, `select`, `checkbox`, `radio` and `search` too:** each of the four themes drew them by hand, with boxes of its own round the elements. That markup is gone in the four, and the CSS that only it used. The 11 other themes draw them as before.
 - **What asks for something is drawn one time,** in `ui/lib/draw/field.css`: the name, the box, the line under it, and a button in the box. A select and a field beside each other have one height now.
@@ -44,7 +44,7 @@ AR-21.4 · 2026-12-28 · 22:30 to 00:55 UTC (29 December) · 2 h 25 min (in it a
   - `multiselect`: one or two pixels of a letter differ by 1 of 255;
   - with forced colours the signs, the ticks, the points and the thumbs have the colours of the system;
   - the arrow "try again" of `upload` differs in 5 pixels at its edge, by at most 5 of 255.
-- **What is wrong can be read in each theme,** and what stands in a window too. portfolio fills a wrong value with its orange, and the units, the tags and the signs in the box go with it now. In grv a value to edit and a wrong place for files were dark on dark, or light on light, in a box that opens. A new test measures all of these in the four themes, right and wrong, on the page, in a box and in the head of a panel.
+- **What is wrong can be read in each theme,** and what stands in a window too. portfolio fills a wrong value with its orange, and the units, the tags and the signs in the box go with it now. In grv a value to edit and a wrong place for files were dark on dark, or light on light, in a box that opens. A new test measures all of these in the four themes, right and wrong, on the page, in a box and in the head of a panel. It reads `any-colour`, `two-lists` and `comments` too, which came at the same time, and found two of them dark on dark or light on light in a window of grv.
 - **An app with rules of its own for `label`, `li` and `input`** does not move or change them. The test knows these rules now.
 - **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`). The tile of such a part takes two colours as the tiles beside it do; a test on GitHub found it darker, with words at 4.1 to 1. The sweep of random kits (`ui/make/sweep.mjs`) missed a line at the lower edge of a box, one row under what it measured, and sees it now: 200 kits, no fault.
 - **The board, the documentation, the template and each `DESIGN.md`** draw them from the base. Two faults came out on the way and are repaired: the view of one component in all themes, and the page of `field` on the site, had none of its drawing.
@@ -80,7 +80,7 @@ AR-18.35 · 2026-12-28 · 22:30 to 00:17 UTC (29 December) · 1 h 47 min (55 min
 - To press, with a switch for the four themes: `docs/plans/ar-18/talk-pictures.html`. No version, no tag.
 
 ## 2026-12-28 — AR-18.36: machine mark, and old notes (no version)
-AR-18.36 · 2026-12-28 · 23:00 to 00:11 UTC (29 December) · 1 h 11 min (in it 19 min of wait for the checks)
+AR-18.36 · 2026-12-28 · 23:00 to 00:57 UTC (29 December) · 1 h 57 min (in it 52 min of wait for the checks)
 - **`machine-mark`:** says that a machine wrote these words, or worked out this value. A strip of points stands along the words, and a button with an M of the same points opens from what it was made, when, and how wrong it can be. For one value in a line there is a small one, the sign alone.
 - **`old-notes`:** what the app has told, to read again, in a box at a button. The button says how many are new. A note is new until a person had it in view and the box closed; one further down stays new. It can keep what a toast or `several-notes` says, and what is taken back there goes from here too.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is one rule for rcl: the number on a button that a hand fills is the other way round. The 11 others and the starter say "not drawn yet".
