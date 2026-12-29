@@ -114,8 +114,10 @@ test('axe finds nothing, in each state of both parts', async ({ page }) => {
 });
 test('progress gives its share as a number, --at: from the bar alone, from words, with another max, at the end; with no known end there is none', async ({ page }) => {
   await open(page, BAR); const part = page.locator('#part'), at = () => part.evaluate(e => (e as HTMLElement).style.getPropertyValue('--at')), bar = (code: string) => page.locator('progress').evaluate((e, code) => new Function('bar', code)(e), code);
-  expect(await at()).toBe('0'); await bar('bar.value = 3'); await expect.poll(at).toBe('0.25'); await bar('bar.max = 6'); await expect.poll(at).toBe('0.5'); await bar("bar.removeAttribute('value')"); await expect.poll(at).toBe(''); await part.evaluate(e => { (e as HTMLElement).dataset.is = 'done'; }); await expect.poll(at).toBe('1');
+  expect(await at()).toBe('0'); await bar('bar.value = 3'); await expect.poll(at).toBe('0.25'); await bar('bar.max = 6'); await expect.poll(at).toBe('0.5'); await bar("bar.removeAttribute('value')"); await expect.poll(at).toBe('initial'); await part.evaluate(e => { (e as HTMLElement).dataset.is = 'done'; }); await expect.poll(at).toBe('1');
   // the element is another one: it is looked at too
   await part.evaluate(e => { const old = e.querySelector('progress')!, now = old.cloneNode() as HTMLProgressElement; now.value = 3; old.replaceWith(now); (e as HTMLElement).dataset.is = 'work'; }); await expect.poll(at).toBe('0.5'); await bar('bar.value = 1.5'); await expect.poll(at).toBe('0.25');
   await page.unrouteAll(); await open(page, BAR.replace('id="part"', 'id="part" data-controlled')); await bar('bar.value = 3'); await page.waitForTimeout(30); expect(await at()).toBe('');
+  // a part that is the app's from now on; and an --at of what stands round it does not come down
+  await page.unrouteAll(); await open(page, `<div style="--at: 40">${BAR}</div>`); await bar("bar.removeAttribute('value')"); await expect.poll(() => part.evaluate(e => getComputedStyle(e).getPropertyValue('--at'))).toBe(''); await part.evaluate(e => { e.setAttribute('data-controlled', ''); (e as HTMLElement).style.setProperty('--at', '0.99'); }); await bar('bar.value = 3'); await page.waitForTimeout(30); expect(await at()).toBe('0.99');
 });

@@ -44,4 +44,4 @@ Step AR-23.2, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **All of it is asked for.** `data-paste`, `data-progress`, the two buttons and the preview are new attributes and elements. A page that has none of them has the same picture as before, pixel by pixel.
 - **A paste belongs to the one who writes:** in a text field it stays a paste, and what is behind an open dialog takes nothing.
 - **Saving is one function that gives a promise.** `saves(part, one, all)`: with `one` alone "Save all" goes one after the other, and one that fails does not stop the others. With `all` they go in one call, as for a zip.
-- **The share is `--at` on the component,** the name that `slider` has. With no known end there is none, so a drawing says its own value for that.
+- **The share is `--at` on the component,** the name that `slider` has. With no known end it is `initial`, so a drawing says its own value for that, and one of a slider round it does not come down.

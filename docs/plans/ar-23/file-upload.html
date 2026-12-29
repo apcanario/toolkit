@@ -1523,6 +1523,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]:checked) { background: var(--teal); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"][aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--red); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="save"]) { --a-edge: var(--a-ink); }
 @media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="bar"]) { background: var(--win); --a-quiet: var(--wmut); --a-mark: var(--orange); }
 }
@@ -1916,6 +1917,9 @@ function stateOf(el, picture) {
   return !picture.complete ? 'waits' : picture.naturalWidth > 0 ? 'picture' : 'broken';
 }
 function sync(el) {
+  const was = given.get(el);
+  // it was taken out of the page and is there again: the address of its picture went with it
+  if (was?.gone && el.isConnected) { was.gone = false; if (typeof was.picture !== 'string' && was.picture) named(el, 'picture').src = was.url = URL.createObjectURL(was.picture); }
   const kind = named(el, 'kind'), text = el.dataset.letters ?? kindOf(named(el, 'name')?.textContent ?? ''), is = stateOf(el, named(el, 'picture'));
   if (kind && (named(el, 'name') || el.dataset.letters)) write(kind, text);
   set(el, 'data-is', is);
@@ -1947,13 +1951,15 @@ function lift(el) {
 }
 
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, gone: free, on: { load: came, error: came } });
+/** The browser need not keep the picture of a tile that nobody sees; the file stays with the tile. */
+const gone = el => { const was = given.get(el); if (was) { if (was.url) URL.revokeObjectURL(was.url); was.url = ''; was.gone = true; } };
+define(PART, { sync, gone, on: { load: came, error: came } });
 return { number, sizeOf, kindOf, show, lift };
 })();
 const $progress = (() => {
 // Progress: how far a longer job is, with the native element. The app writes how far it is and what became of it; the library says the start and the end, and no step. It gives the share to the look as a number, --at (0 to 1) on the part, as `slider` does.
 // Read on 2026-12-27: WAI-ARIA 1.2 (progressbar, status), WCAG 2.2 (4.1.3, status messages). The rule: parts/progress.json.
-const { define, give, idOf, named, set } = $core;
+const { define, give, idOf, isControlled, named, set } = $core;
 const { isOf, say } = $said;
 
 const full = new WeakSet(), unknown = new WeakSet(), told = new WeakSet(); // filled at the end; with no value before that; its words are of the library
@@ -1961,10 +1967,10 @@ const seen = new WeakSet(); // the bars that are looked at
 /** --at: how much of it is done, as a number for a drawing of its own, a ring or a line at the edge. With no known end there is none, so the drawing has a value for that: var(--at, 0). */
 function share(el, bar) {
   const at = bar.position;
-  if (at < 0) el.style.removeProperty('--at'); else if (el.style.getPropertyValue('--at') !== String(at)) el.style.setProperty('--at', at);
+  if (at < 0) el.style.setProperty('--at', 'initial'); /* a slider or two panes round it have an --at too, and it would come down */ else if (el.style.getPropertyValue('--at') !== String(at)) el.style.setProperty('--at', at);
 }
 // an app may write the bar and nothing else, and core.js does not hear a value. It hears max
-const looks = new MutationObserver(all => { for (const { target } of all) { const el = target.closest('[data-part="progress"]'); if (el && named(el, 'bar') === target) share(el, target); } });
+const looks = new MutationObserver(all => { for (const { target } of all) { const el = target.closest('[data-part="progress"]'); if (el && !isControlled(el) && named(el, 'bar') === target) share(el, target); } });
 
 define('progress', {
   sync(el, root) {
@@ -2000,7 +2006,7 @@ const { anew } = $said;
 
 const PART = 'upload', MINE = `[data-part="${PART}"]`;
 const held = new WeakMap(); // row -> { file: null for one that the app wrote in the page, row, why: '' or why it did not get in, tried: it was sent more than one time }
-const heard = new WeakSet(), busy = new WeakSet(); // busy: "Save all" is at work
+const heard = new WeakSet(), busy = new Map(); // part -> { again }: "Save all" is at work; again: it was asked for one more time
 const savers = new WeakMap(), runs = new WeakMap(); // part -> the functions of the app; item -> its run of them: { left: the items that are still in it, off }
 /** The progress of a row: in it, or anywhere in the page with the id that the row names. */
 const jobOf = row => row.querySelector('[data-part="progress"]') ?? (row.dataset.progress && row.getRootNode().getElementById?.(row.dataset.progress) || null);
@@ -2156,7 +2162,9 @@ function stop(item) { const run = runs.get(item); if (!run) return; runs.delete(
 async function run(items, how) {
   const one = { left: new Set(items), off: new AbortController() }, mineOf = () => [...one.left].filter(item => runs.get(item) === one && isAt(item) === 'work');
   for (const item of items) { if (isAt(item) === 'failed') item.tried = true; runs.set(item, one); went(item, 0); }
-  let is; try { is = await how(share => { for (const item of mineOf()) went(item, share); }, one.off.signal) !== false; } catch { is = false; }
+  // an app that does not look at the signal must not hold up the others: with nobody left in the run it is over
+  const over = new Promise(done => one.off.signal.addEventListener('abort', done, { once: true }));
+  let is; try { is = await Promise.race([how(share => { for (const item of mineOf()) went(item, share); }, one.off.signal), over]) !== false; } catch { is = false; }
   for (const item of mineOf()) if (is) arrived(item); else failed(item);
   for (const item of one.left) if (runs.get(item) === one) runs.delete(item);
 }
@@ -2165,16 +2173,22 @@ async function save(el, items, every) {
   // with no function the app does it in its listener, and calls went() itself
   if (!items.length || !send(el, { what: 'save', items }) || !savers.has(el)) return;
   if (!every) return void saveOne(el, items[0]);
-  const { all } = savers.get(el);
-  busy.add(el);
+  const { all } = savers.get(el), now = { again: false };
+  busy.set(el, now);
   // one after the other: what was taken away or sent in the meantime is left out
   if (all) await run(items, (share, signal) => all(items, share, signal)); else for (const item of items) if (mine(item) && unsaved(el).includes(item)) await saveOne(el, item);
   busy.delete(el); foot(el);
+  // the app asked while it was at work: what came in since then, and not what has just failed
+  if (now.again) save(el, unsaved(el).filter(item => !items.includes(item)), true);
 }
 /** The app says how files are saved: sent to a server, or written on the device. one(item, share, signal) takes one file, all(items, share, signal) all of them in one go; with one of the two the other button uses it too. Each gives a promise: false or an error is a bad end. share(0.4) says how far it is, for all that are in the call; signal is aborted when nobody waits for it any more. */
 function saves(el, one, all = null) { savers.set(el, { one, all }); if (!isControlled(el)) foot(el); }
-/** Saves all that is not saved, as a press on "Save all" does. */
-const saveAll = el => busy.has(el) ? undefined : save(el, unsaved(el), true);
+/** Saves all that is not saved, as a press on "Save all" does. While it is at work: what came in since then follows. */
+function saveAll(el) {
+  if (busy.has(el)) { busy.get(el).again = true; return; }
+  // with data-controlled the rows are the app's: it hears which of them stand there and are not saved
+  save(el, isControlled(el) ? rowsOf(el).filter(row => !row.hidden && !row.hasAttribute('data-refused') && ['', 'failed'].includes(jobOf(row).dataset.is ?? '')).map(row => itemAt(el, row)) : unsaved(el), true);
+}
 
 /** One that failed is in the form again, so the field can be right again. */
 const settle = item => { const el = partFor(item); if (keep(el)) judge(named(el, 'field'), false); };

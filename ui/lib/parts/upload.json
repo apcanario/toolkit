@@ -33,7 +33,7 @@
     "data-wrong-type": "on the part: the words at a file that `accept` does not take",
     "data-too-large": "on the part: the words at a file that is larger than data-most",
     "data-failed": "on the part: the words at a file that did not arrive",
-    "data-paste": "on the part, optional: files can be pasted. With no value while the focus is in the part; with \"page\" from anywhere in the page where nobody writes, and not from behind an open dialog",
+    "data-paste": "on the part, optional: files can be pasted. With no value while the focus is in the part; with \"page\" from anywhere in the page where nobody writes, and not from behind an open dialog. In a shadow root it is heard only while the focus is in it",
     "data-progress": "on a row, optional: the id of its progress, when that stands outside of the row",
     "data-text": "on full: \"There is room for 3 files. Left out: {count}\""
   },
@@ -70,8 +70,8 @@
     "arrived(item)": "it is there",
     "failed(item, why)": "it did not arrive. why: words for this one, or those of data-failed. All three give false when the file is not in the list any more",
     "itemsOf(part)": "the items of the rows, in the order of the page",
-    "saves(part, one, all)": "the app says how files are saved, on a server or on the device. one(item, share, signal) takes one, all(items, share, signal) takes them all in one go; with one of the two both buttons use it. Each gives a promise: false or an error is a bad end. share(0.4) says how far it is, and signal is aborted when the files are taken away",
-    "saveAll(part)": "as a press on save-all",
+    "saves(part, one, all)": "the app says how files are saved, on a server or on the device. one(item, share, signal) takes one, all(items, share, signal) takes them all in one go; with one of the two both buttons use it. Each gives a promise: false or an error is a bad end. share(0.4) says how far it is, and signal is aborted when the files are taken away, and the others go on also when the function does not look at it. A save goes on when the part leaves the page",
+    "saveAll(part)": "as a press on save-all. Called while it is at work, it goes on with what came in since then",
     "sync(part)": "the app calls it after it writes the files of the input in code"
   },
   "keys": {
@@ -89,7 +89,7 @@
     "data-over on the area",
     "aria-labelledby on again, save and remove, aria-disabled on them and on save-all, aria-busy on save-all"
   ],
-  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone; replaces is empty, and left does not know which rows the app has filled",
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With save, remove and again the item has the row alone; save-all sends those that are not hidden, not refused, and not on their way or there; replaces is empty, and left does not know which rows the app has filled",
   "front_draws": [
     "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
     "a file that is over it, in more than its colour",

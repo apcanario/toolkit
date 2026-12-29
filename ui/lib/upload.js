@@ -10,7 +10,7 @@ import { anew } from './said.js';
 
 const PART = 'upload', MINE = `[data-part="${PART}"]`;
 const held = new WeakMap(); // row -> { file: null for one that the app wrote in the page, row, why: '' or why it did not get in, tried: it was sent more than one time }
-const heard = new WeakSet(), busy = new WeakSet(); // busy: "Save all" is at work
+const heard = new WeakSet(), busy = new Map(); // part -> { again }: "Save all" is at work; again: it was asked for one more time
 const savers = new WeakMap(), runs = new WeakMap(); // part -> the functions of the app; item -> its run of them: { left: the items that are still in it, off }
 /** The progress of a row: in it, or anywhere in the page with the id that the row names. */
 const jobOf = row => row.querySelector('[data-part="progress"]') ?? (row.dataset.progress && row.getRootNode().getElementById?.(row.dataset.progress) || null);
@@ -166,7 +166,9 @@ function stop(item) { const run = runs.get(item); if (!run) return; runs.delete(
 async function run(items, how) {
   const one = { left: new Set(items), off: new AbortController() }, mineOf = () => [...one.left].filter(item => runs.get(item) === one && isAt(item) === 'work');
   for (const item of items) { if (isAt(item) === 'failed') item.tried = true; runs.set(item, one); went(item, 0); }
-  let is; try { is = await how(share => { for (const item of mineOf()) went(item, share); }, one.off.signal) !== false; } catch { is = false; }
+  // an app that does not look at the signal must not hold up the others: with nobody left in the run it is over
+  const over = new Promise(done => one.off.signal.addEventListener('abort', done, { once: true }));
+  let is; try { is = await Promise.race([how(share => { for (const item of mineOf()) went(item, share); }, one.off.signal), over]) !== false; } catch { is = false; }
   for (const item of mineOf()) if (is) arrived(item); else failed(item);
   for (const item of one.left) if (runs.get(item) === one) runs.delete(item);
 }
@@ -175,16 +177,22 @@ async function save(el, items, every) {
   // with no function the app does it in its listener, and calls went() itself
   if (!items.length || !send(el, { what: 'save', items }) || !savers.has(el)) return;
   if (!every) return void saveOne(el, items[0]);
-  const { all } = savers.get(el);
-  busy.add(el);
+  const { all } = savers.get(el), now = { again: false };
+  busy.set(el, now);
   // one after the other: what was taken away or sent in the meantime is left out
   if (all) await run(items, (share, signal) => all(items, share, signal)); else for (const item of items) if (mine(item) && unsaved(el).includes(item)) await saveOne(el, item);
   busy.delete(el); foot(el);
+  // the app asked while it was at work: what came in since then, and not what has just failed
+  if (now.again) save(el, unsaved(el).filter(item => !items.includes(item)), true);
 }
 /** The app says how files are saved: sent to a server, or written on the device. one(item, share, signal) takes one file, all(items, share, signal) all of them in one go; with one of the two the other button uses it too. Each gives a promise: false or an error is a bad end. share(0.4) says how far it is, for all that are in the call; signal is aborted when nobody waits for it any more. */
 export function saves(el, one, all = null) { savers.set(el, { one, all }); if (!isControlled(el)) foot(el); }
-/** Saves all that is not saved, as a press on "Save all" does. */
-export const saveAll = el => busy.has(el) ? undefined : save(el, unsaved(el), true);
+/** Saves all that is not saved, as a press on "Save all" does. While it is at work: what came in since then follows. */
+export function saveAll(el) {
+  if (busy.has(el)) { busy.get(el).again = true; return; }
+  // with data-controlled the rows are the app's: it hears which of them stand there and are not saved
+  save(el, isControlled(el) ? rowsOf(el).filter(row => !row.hidden && !row.hasAttribute('data-refused') && ['', 'failed'].includes(jobOf(row).dataset.is ?? '')).map(row => itemAt(el, row)) : unsaved(el), true);
+}
 
 /** One that failed is in the form again, so the field can be right again. */
 const settle = item => { const el = partFor(item); if (keep(el)) judge(named(el, 'field'), false); };

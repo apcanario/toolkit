@@ -22,7 +22,7 @@ export const FAULTS = [
   { name: "the picture is no target", in: 'lib-file-preview', file: "file-preview.css", from: "position: absolute; z-index: 1; inset: 0;", to: "position: absolute; inset: 0;", test: "a name that is a link" },
   { name: "the name alone is the target", in: 'lib-file-preview', file: "file-preview.css", from: "::after { content: \"\";", to: "::after { content: none;", test: "a name that is a link" },
   { name: "the browser keeps each picture", in: 'lib-file-preview', file: "file-preview.js", from: "if (was?.url) URL.revokeObjectURL(was.url); ", to: "", test: "a file of the app" },
-  { name: "a tile that goes keeps its picture", in: 'lib-file-preview', file: "file-preview.js", from: "gone: free, ", to: "", test: "a file of the app" },
+  { name: "a tile that goes keeps its picture", in: 'lib-file-preview', file: "file-preview.js", from: "sync, gone, on", to: "sync, on", test: "a file of the app" },
   { name: "the first page of the app is not taken", in: 'lib-file-preview', file: "file-preview.js", from: "image.src = url || picture;", to: "image.src = url;", test: "a file of the app" },
   { name: "the picture of before stays", in: 'lib-file-preview', file: "file-preview.js", from: "else image?.removeAttribute('src');\n  sync(el);", to: "sync(el);", test: "a file of the app" },
   { name: "broken for ever", in: 'lib-file-preview', file: "file-preview.js", from: "el.removeAttribute('data-broken');\n", to: "\n", test: "a file of the app" },
@@ -37,7 +37,7 @@ export const FAULTS = [
   { name: "a long name goes out of the tile", in: 'lib-file-preview', file: "file-preview.css", from: "justify-self: start; max-width: 100%; overflow-wrap: anywhere; unicode-bidi: plaintext; }", to: "justify-self: start; unicode-bidi: plaintext; }", test: "from right to left" },
   { name: "the look gets no share", in: 'lib-waiting', file: "progress.js", from: "      share(el, bar);\n", to: "", test: "gives its share as a number" },
   { name: "the bar alone changes, and nobody hears it", in: 'lib-waiting', file: "progress.js", from: "attributeFilter: ['value']", to: "attributeFilter: ['title']", test: "gives its share as a number" },
-  { name: "an unknown end has a share", in: 'lib-waiting', file: "progress.js", from: "if (at < 0) el.style.removeProperty('--at'); else if", to: "if", test: "gives its share as a number" },
+  { name: "an unknown end has a share", in: 'lib-waiting', file: "progress.js", from: "if (at < 0) el.style.setProperty('--at', 'initial'); /* a slider or two panes round it have an --at too, and it would come down */ else if", to: "if", test: "gives its share as a number" },
   { name: "the tile stays empty", in: 'lib-upload', file: "upload.js", from: "  if (preview) show(preview, file);\n", to: "", test: "one file fills the place" },
   { name: "the tile keeps its file", in: 'lib-upload', file: "upload.js", from: "  if (preview) show(preview, null);\n", to: "  0;\n", test: "one file fills the place" },
   { name: "a press on the picture does nothing", in: 'lib-upload', file: "upload.css", from: "min-width: 0; pointer-events: none; }", to: "min-width: 0; }", test: "one file fills the place" },
@@ -65,7 +65,7 @@ export const FAULTS = [
   { name: "a second try does not call the function", in: 'lib-upload', file: "upload.js", from: "if (savers.has(el)) saveOne(el, item); else went(item, 0);", to: "went(item, 0);", test: "save each one, by key" },
   { name: "the share of the app is not shown", in: 'lib-upload', file: "upload.js", from: "for (const item of mineOf()) went(item, share);", to: "", test: "save each one, by key" },
   { name: "an error is a good end", in: 'lib-upload', file: "upload.js", from: "catch { is = false; }", to: "catch { is = true; }", test: "save each one, by key" },
-  { name: "false is a good end", in: 'lib-upload', file: "upload.js", from: "one.off.signal) !== false;", to: "one.off.signal), true;", test: "save all: one after the other" },
+  { name: "false is a good end", in: 'lib-upload', file: "upload.js", from: "over]) !== false;", to: "over]), true;", test: "save all: one after the other" },
   { name: "Save all can be pressed two times", in: 'lib-upload', file: "upload.js", from: "busy.has(el) || !unsaved(el).length", to: "!unsaved(el).length", test: "save all: one after the other" },
   { name: "Save all sends what was taken away", in: 'lib-upload', file: "upload.js", from: "if (mine(item) && unsaved(el).includes(item)) await", to: "await", test: "save all: one after the other" },
   { name: "Save all leaves out what failed", in: 'lib-upload', file: "upload.js", from: "['', 'failed'].includes(isAt(item))", to: "[''].includes(isAt(item))", test: "save all: one after the other" },
@@ -77,7 +77,14 @@ export const FAULTS = [
   { name: "a reset does not stop it", in: 'lib-upload', file: "upload.js", from: "if (item.file) { stop(item); empty(item.row); } const full", to: "if (item.file) { empty(item.row); } const full", test: "with a function for all" },
   { name: "the end of the first run ends the second one", in: 'lib-upload', file: "upload.js", from: "filter(item => runs.get(item) === one && isAt", to: "filter(item => isAt", test: "the app settles a file itself" },
   { name: "the app cannot say no to a save", in: 'lib-upload', file: "upload.js", from: "!send(el, { what: 'save', items }) ||", to: "(send(el, { what: 'save', items }), false) ||", test: "the app settles a file itself" },
-  { name: "another file over it, and the first one goes on", in: 'lib-upload', file: "upload.js", from: "if (quiet || send(el, detail)) for (const item of swap) stop(item); else {", to: "if (!(quiet || send(el, detail))) {", test: "one that fills the place saves too" }
+  { name: "another file over it, and the first one goes on", in: 'lib-upload', file: "upload.js", from: "if (quiet || send(el, detail)) for (const item of swap) stop(item); else {", to: "if (!(quiet || send(el, detail))) {", test: "one that fills the place saves too" },
+  { name: "a taken file holds up the others", in: 'lib-upload', file: "upload.js", from: "one.off.signal), over]) !== false", to: "one.off.signal)]) !== false", test: "does not look at the signal" },
+  { name: "what came in is left out", in: 'lib-upload', file: "upload.js", from: "busy.get(el).again = true;", to: "", test: "asks for all while it is at work" },
+  { name: "what failed goes again and again", in: 'lib-upload', file: "upload.js", from: "unsaved(el).filter(item => !items.includes(item))", to: "unsaved(el)", test: "asks for all while it is at work" },
+  { name: "Save all is dead when the app draws", in: 'lib-upload', file: "upload.js", from: "save(el, isControlled(el) ?", to: "save(el, false ?", test: "data-controlled: the app hears" },
+  { name: "an --at of what is round it comes down", in: 'lib-waiting', file: "progress.js", from: "setProperty('--at', 'initial')", to: "removeProperty('--at')", test: "gives its share as a number" },
+  { name: "the app draws the bar, and the library writes", in: 'lib-waiting', file: "progress.js", from: "el && !isControlled(el) && named", to: "el && named", test: "gives its share as a number" },
+  { name: "a tile that is put back is empty", in: 'lib-file-preview', file: "file-preview.js", from: "if (was?.gone && el.isConnected)", to: "if (false)", test: "taken out and put back" }
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

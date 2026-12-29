@@ -27,6 +27,9 @@ function stateOf(el, picture) {
   return !picture.complete ? 'waits' : picture.naturalWidth > 0 ? 'picture' : 'broken';
 }
 function sync(el) {
+  const was = given.get(el);
+  // it was taken out of the page and is there again: the address of its picture went with it
+  if (was?.gone && el.isConnected) { was.gone = false; if (typeof was.picture !== 'string' && was.picture) named(el, 'picture').src = was.url = URL.createObjectURL(was.picture); }
   const kind = named(el, 'kind'), text = el.dataset.letters ?? kindOf(named(el, 'name')?.textContent ?? ''), is = stateOf(el, named(el, 'picture'));
   if (kind && (named(el, 'name') || el.dataset.letters)) write(kind, text);
   set(el, 'data-is', is);
@@ -58,4 +61,6 @@ export function lift(el) {
 }
 
 const came = e => { const el = e.target.dataset?.el === 'picture' && partOf(e, PART); if (el && !isControlled(el)) sync(el); };
-define(PART, { sync, gone: free, on: { load: came, error: came } });
+/** The browser need not keep the picture of a tile that nobody sees; the file stays with the tile. */
+const gone = el => { const was = given.get(el); if (was) { if (was.url) URL.revokeObjectURL(was.url); was.url = ''; was.gone = true; } };
+define(PART, { sync, gone, on: { load: came, error: came } });

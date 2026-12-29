@@ -45,6 +45,10 @@ test('a file of the app: its name, its size and its picture; a first page that t
   await call(page, `show(el, new File(['x'], 'scan.png', { type: 'image/png' }))`); await is(page, 'broken', 'Cannot be shown'); await call(page, `el.dataset.broken = ''; show(el, null)`); await expect(part(page)).toHaveAttribute('data-is', 'none'); expect(await words()).toEqual(['', '', '']); expect(await kept()).toBe(0);
   await call(page, `show(el, new File([w.svg], 'boat.svg', { type: 'image/svg+xml' })); el.remove()`); await expect.poll(kept, 'the tile is gone').toBe(0);
 });
+test('a tile that is taken out and put back has its picture again', async ({ page }) => {
+  await open(page, TILE(), { css: CSS }); await call(page, `show(el, new File([decodeURIComponent('${GREEN.slice(19)}')], 'boat.svg', { type: 'image/svg+xml' })); w.tile = el`); await is(page, 'picture'); const src = () => page.locator('#img').getAttribute('src'), was = await src();
+  await call(page, `w.home = el.parentNode; el.remove()`); await page.waitForTimeout(30); await page.evaluate(() => { const w = window as any; w.home.append(w.tile); }); await expect.poll(src).not.toBe(was); await is(page, 'picture'); await call(page, `const back = lift(el); show(el, new File(['x'], 'a.zip')); back()`); await is(page, 'picture');
+});
 test('lift() puts the file of before there again, one of the page too', async ({ page }) => {
   await open(page, TILE(`src="${GREEN}"`), { css: CSS }); await call(page, `w.back = lift(el); show(el, new File(['x'], 'a.zip'))`); await is(page, 'none', 'No picture'); await call(page, 'w.back()'); await is(page, 'picture'); await expect(part(page).locator('[data-el="name"]')).toHaveText('may.pdf'); await expect(part(page).locator('[data-el="size"]')).toHaveText('2 MB');
   await call(page, `show(el, new File(['x'], 'b.pdf'), new Blob([decodeURIComponent('${GREEN.slice(19)}')], { type: 'image/svg+xml' })); w.back = lift(el); show(el, null); w.back()`); await is(page, 'picture'); await expect(part(page).locator('[data-el="name"]')).toHaveText('b.pdf');

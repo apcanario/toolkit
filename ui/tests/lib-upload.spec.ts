@@ -234,6 +234,19 @@ test('one that is outside: Remove takes a press of a finger in the place, and a 
 test('files that are there already, and one can save: only what is new has the button', async ({ page }) => {
   await open(page, `<form id="f">${bare('upload').replaceAll('<button type="button" data-el="again"', '<button type="button" data-el="save" aria-label="Save" hidden>Save</button><button type="button" data-el="again"')}</form>`, { app: ONE_BY_ONE }); await expect(page.locator('[data-el="save"]:visible')).toHaveCount(0); await input(page).setInputFiles([file('a.pdf')]); await expect(page.getByRole('button', { name: 'Save a.pdf' })).toBeVisible(); await expect(page.locator('[data-el="save"]:visible')).toHaveCount(1);
 });
+test('an app that does not look at the signal: the file on its way is taken away and the others go on; after a reset the button is free', async ({ page }) => {
+  await open(page, SAVES, { app: ONE_BY_ONE }); const all = page.getByRole('button', { name: 'Save all' }); await input(page).setInputFiles([file('a.pdf'), file('b.pdf')]); await all.click(); await page.getByRole('button', { name: 'Remove a.pdf' }).click(); await expect.poll(() => order(page)).toEqual(['a.pdf', 'b.pdf']); await end(page, 'a.pdf', 'no', new Error('late')); expect(await states(page)).toEqual(['work']);
+  await page.locator('#reset').click(); await expect(rows(page)).toHaveCount(0); await expect(all).not.toHaveAttribute('aria-busy'); await input(page).setInputFiles([file('c.pdf')]); await expect(all).toHaveAttribute('aria-disabled', 'false'); await all.click(); expect((await order(page)).at(-1)).toBe('c.pdf');
+});
+test('the app asks for all while it is at work: what came in follows, and what has just failed does not go again', async ({ page }) => {
+  for (const app of [ONE_BY_ONE, `${SAVER} lib.upload.saves(one('[data-part="upload"]'), null, (items, share, signal) => hold(items.map(i => i.file.name).join('+'), share, signal));`]) {
+    await open(page, SAVES, { app }); const ask = () => page.evaluate(() => { const w = window as any; w.lib.upload.saveAll(w.one('[data-part="upload"]')); }); await input(page).setInputFiles([file('a.pdf')]); await ask(); await input(page).setInputFiles([file('b.pdf')]); await ask(); expect(await order(page)).toEqual(['a.pdf']);
+    await end(page, 'a.pdf', 'yes', false); expect(await order(page)).toEqual(['a.pdf', 'b.pdf']); await end(page, 'b.pdf', 'yes'); expect(await states(page)).toEqual(['failed', 'done']); expect(await order(page)).toHaveLength(2); await page.unrouteAll();
+  }
+});
+test('data-controlled: the app hears "Save" and "Save all" with the rows that are not saved', async ({ page }) => {
+  await open(page, `<form id="f">${bare('upload').replace('data-el="upload"', 'data-el="upload" data-controlled').replace('</ul>', '</ul><button type="button" data-el="save-all">Save all</button>')}</form>`, { app: APP }); await page.getByRole('button', { name: 'Save all' }).click(); expect(await heard(page), 'one is there, one is on its way, one failed').toEqual(['save one of the page']); expect(await states(page)).toEqual(['done', 'work', 'failed']);
+});
 test('axe finds nothing: a file in the place, on its way and failed, and files to save', async ({ page }) => {
   const clean = async (say: string) => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => v.id), say).toEqual([]);
   await open(page, `<main><h1>Cover</h1>${FILLS}</main>`, { app: APP }); await clean('empty'); await input(page).setInputFiles([svg()]); await call(page, 'went', 'boat.svg', .4); await clean('on its way'); await call(page, 'failed', 'boat.svg'); await clean('failed'); await page.unrouteAll();
