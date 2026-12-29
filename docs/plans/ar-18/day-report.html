@@ -219,17 +219,19 @@
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] em) { color: inherit; font-style: italic; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] a) { color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] *)::highlight(text-editor) { background-color: var(--a-soft-more); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]) { gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"])::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; clip-path: var(--a-sign-info); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="box"]) { width: min(22rem, 100vw - 16px); padding: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="asks"]) { display: block; margin: 0 0 max(var(--a-field-air), 6px); padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-width: 0; min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:hover:not(:focus-visible, [aria-invalid="true"])) { box-shadow: inset 0 -2px 0 var(--a-field-edge); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"][aria-invalid="true"]) { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:focus-visible) { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]) { gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"])::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="answers"]) { display: flex; flex-wrap: wrap; gap: calc(8 * var(--a-unit)); margin-top: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
 @media (forced-colors: active) {
@@ -577,17 +579,19 @@
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] em) { color: inherit; font-style: italic; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] a) { color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] *)::highlight(text-editor) { background-color: var(--a-soft-more); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]) { gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"])::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; clip-path: var(--a-sign-info); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="box"]) { width: min(22rem, 100vw - 16px); padding: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="asks"]) { display: block; margin: 0 0 max(var(--a-field-air), 6px); padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-width: 0; min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:hover:not(:focus-visible, [aria-invalid="true"])) { box-shadow: inset 0 -2px 0 var(--a-field-edge); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"][aria-invalid="true"]) { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:focus-visible) { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]) { gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"])::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="answers"]) { display: flex; flex-wrap: wrap; gap: calc(8 * var(--a-unit)); margin-top: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
 @media (forced-colors: active) {
@@ -820,17 +824,19 @@
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] em) { color: inherit; font-style: italic; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] a) { color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] *)::highlight(text-editor) { background-color: var(--a-soft-more); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]) { gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"])::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; clip-path: var(--a-sign-info); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="box"]) { width: min(22rem, 100vw - 16px); padding: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="asks"]) { display: block; margin: 0 0 max(var(--a-field-air), 6px); padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-width: 0; min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:hover:not(:focus-visible, [aria-invalid="true"])) { box-shadow: inset 0 -2px 0 var(--a-field-edge); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"][aria-invalid="true"]) { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:focus-visible) { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]) { gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"])::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="answers"]) { display: flex; flex-wrap: wrap; gap: calc(8 * var(--a-unit)); margin-top: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
 @media (forced-colors: active) {
@@ -1087,17 +1093,19 @@
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] em) { color: inherit; font-style: italic; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="area"] a) { color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] *)::highlight(text-editor) { background-color: var(--a-soft-more); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"]) { gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="lost"])::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; clip-path: var(--a-sign-info); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] > [data-el="box"]) { width: min(22rem, 100vw - 16px); padding: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="asks"]) { display: block; margin: 0 0 max(var(--a-field-air), 6px); padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]) { min-width: 0; min-height: var(--a-hit); margin: 0; padding: 0 max(var(--a-field-pad), 8px); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:hover:not(:focus-visible, [aria-invalid="true"])) { box-shadow: inset 0 -2px 0 var(--a-field-edge); }
 }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"][aria-invalid="true"]) { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="address"]:focus-visible) { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
-[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]:not([hidden])) { display: flex; }
+[data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"]) { gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="refused"])::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 [data-cell]:has(> [data-place]) :where([data-part="text-editor"] [data-el="answers"]) { display: flex; flex-wrap: wrap; gap: calc(8 * var(--a-unit)); margin-top: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
 @media (forced-colors: active) {
@@ -1619,6 +1627,11 @@ const NONE = new Set('script style template noscript noembed noframes head title
 const PICTURES = new Set('img picture video audio iframe object embed canvas'.split(' '));
 const BLOCKS = new Set('p div section article main header footer nav aside blockquote pre address figure figcaption details summary form fieldset legend table caption thead tbody tfoot tr dl dt dd hr center body html'.split(' '));
 
+// a form has its fields as names of its own: with a field "childNodes" in it, form.childNodes is that field. So each thing is asked of the browser itself, and not of the node
+const ask = (kind, name) => { const { get } = Object.getOwnPropertyDescriptor(kind.prototype, name); return node => get.call(node); };
+const kidsOf = ask(Node, 'childNodes'), typeOf = ask(Node, 'nodeType'), wordsOf = ask(Node, 'textContent'), nextOf = ask(Node, 'nextSibling'), nameOf = ask(Element, 'localName'), spaceOf = ask(Element, 'namespaceURI'), styleOf = ask(HTMLElement, 'style');
+const attr = (node, name) => Element.prototype.getAttribute.call(node, name);
+
 /** A whole address that may stand in a link, or ''. Each other kind, as javascript: or data:, is none, and so is one that is only right on the page where it was copied. */
 function address(text) {
   let url;
@@ -1661,7 +1674,7 @@ function fix(blocks) {
 }
 
 /** Nodes -> { blocks, points, lost }. The nodes may be anything, and nothing in them is changed.
-    foreign: it was copied somewhere: spaces as a browser shows them, bold and italic that a style says, no empty paragraphs. saved: the same, and an empty paragraph stays. With neither the nodes are those of draw(), and each letter counts.
+    foreign: it was copied somewhere: spaces as a browser shows them, bold and italic that a style says, no empty paragraphs. saved: the same, but an empty paragraph stays, and so do spaces that are not the lines of a file. With neither the nodes are those of draw(), and each letter counts.
     points: [[node, offset]] -> the same places in the text. lost: there was a picture or a film. */
 function read(root, { foreign = false, saved = false, points = [] } = {}) {
   const blocks = [], found = points.map(() => null), squeeze = foreign || saved;
@@ -1673,45 +1686,51 @@ function read(root, { foreign = false, saved = false, points = [] } = {}) {
     let text = node.data;
     if (squeeze) {
       text = text.replace(/[\0-\x08\x0b\x0e-\x1f\x7f]/g, '');
-      if (!ctx.pre) { text = text.replace(/[ \t\r\n\f]+/g, ' '); if (!now || !now.size || /[ \n]/.test(now.end)) text = text.replace(/^ /, ''); }
+      if (!ctx.pre) {
+        const lines = foreign ? /[ \t\r\n\f]+/g : /[ ]*[\t\r\n\f][ \t\r\n\f]*/g, first = !now?.size, loose = foreign || !ctx.own || /^[ ]*[\t\r\n\f]/.test(text);
+        text = text.replace(lines, ' ');
+        if (loose && (first || /[ \n]/.test(now.end))) text = text.replace(/^ +/, '');
+        if (now) now.loose = false;
+        if (text && (foreign || /[\t\r\n\f][ ]*$/.test(node.data))) { add(text, ctx); now.loose = true; return; }
+      }
     } else points.forEach(([one, at], i) => { if (one === node) { if (now || text) { if (!now) open(ctx.type, ctx.list); found[i] = { at: blocks.length - 1, n: now.size + Math.min(at, text.length) }; } else if (!early.includes(i)) early.push(i); } });
     if (text) add(text, ctx);
   };
-  const inside = (el, ctx) => { let k = 0; for (const node of el.childNodes) { mark(el, k++); walk(node, ctx); } mark(el, k); };
+  const inside = (el, ctx) => { let k = 0; for (const node of kidsOf(el)) { mark(el, k++); walk(node, ctx); } mark(el, k); };
   /** A block of its own. One with nothing in it is a line that a person left free, but not in what was copied. */
   const block = (el, ctx) => { now = null; const had = blocks.length; inside(el, ctx); if (blocks.length === had && !foreign) open(ctx.type, ctx.list); now = null; };
   function walk(node, ctx) {
-    if (node.nodeType === 3) return words(node, ctx);
-    if (node.nodeType !== 1) return;
-    const tag = node.localName, is = node.namespaceURI === HTML;
-    if (PICTURES.has(tag) && node.getAttribute('width') !== '1') lost = true;
+    if (typeOf(node) === 3) return words(node, ctx);
+    if (typeOf(node) !== 1) return;
+    const tag = nameOf(node), is = spaceOf(node) === HTML;
+    if (PICTURES.has(tag) && attr(node, 'width') !== '1') lost = true;
     if (!is || NONE.has(tag)) return;
-    const raw = squeeze ? node.getAttribute('style') ?? '' : '', style = raw ? node.style : null;
+    const raw = squeeze ? attr(node, 'style') ?? '' : '', style = raw ? styleOf(node) : null;
     // what nobody saw where it was copied does not come in unseen. mso-list: the sign that Word sets before an item
-    if (squeeze && node.hasAttribute('hidden') || style && (style.display === 'none' || style.visibility === 'hidden' || /mso-list:\s*ignore/i.test(raw))) return;
-    if (tag === 'br') { if (/Apple-interchange-newline/.test(node.className)) return; return add('\n', ctx); }
+    if (squeeze && attr(node, 'hidden') !== null || style && (style.display === 'none' || style.visibility === 'hidden' || /mso-list:\s*ignore/i.test(raw))) return;
+    if (tag === 'br') { if (/Apple-interchange-newline/.test(attr(node, 'class') ?? '')) return; return add('\n', ctx); }
     const next = { ...ctx, pre: ctx.pre || tag === 'pre' };
     if (tag === 'b' || tag === 'strong') next.b = true;
     if (tag === 'i' || tag === 'em') next.i = true;
     if (style?.fontWeight) next.b = /^(bold|bolder|[6-9]\d\d)$/.test(style.fontWeight);
     if (style?.fontStyle) next.i = /^(italic|oblique)/.test(style.fontStyle);
-    if (tag === 'a' && node.hasAttribute('href')) next.href = address(node.getAttribute('href'));
+    if (tag === 'a' && attr(node, 'href') !== null) next.href = address(attr(node, 'href'));
     if (tag === 'ul' || tag === 'ol') { now = null; if (ctx.item) ctx.item.block = null; inside(node, { ...next, type: 'li', list: [...ctx.list, tag], item: null }); now = null; if (ctx.item) ctx.item.block = null; return; }
     const word = foreign && /mso-list:\s*l\d+\s+level(\d)/i.exec(raw);
     if (tag === 'li' || word) {
-      const kind = word ? /^\W*\w{1,4}[.)]/.test(node.textContent.trim()) ? 'ol' : 'ul' : '';
+      const kind = word ? /^\W*\w{1,4}[.)]/.test(wordsOf(node).trim()) ? 'ol' : 'ul' : '';
       const list = word ? Array(+word[1]).fill(kind) : ctx.list.length ? ctx.list : ['ul'];
-      return block(node, { ...next, type: 'li', list, item: { block: null } });
+      return block(node, { ...next, own: true, type: 'li', list, item: { block: null } });
     }
     const head = /^h[1-6]$/.test(tag);
     if (!head && !BLOCKS.has(tag)) return /^t[dh]$/.test(tag) ? (now?.size && add(' ', ctx), inside(node, next)) : inside(node, next);
     // two paragraphs in one item are one item of two lines
-    if (ctx.item) { if (ctx.item.block && now === ctx.item.block && now.size && now.end !== '\n') add('\n', ctx); if (ctx.item.block) now = ctx.item.block; inside(node, next); if (now?.size && now.end !== '\n' && node.nextSibling) add('\n', ctx); return; }
-    block(node, head ? { ...next, type: 'h' } : { ...next, type: ctx.type === 'h' ? 'h' : 'p' });
+    if (ctx.item) { if (ctx.item.block && now === ctx.item.block && now.size && now.end !== '\n') add('\n', ctx); if (ctx.item.block) now = ctx.item.block; inside(node, next); if (now?.size && now.end !== '\n' && nextOf(node)) add('\n', ctx); return; }
+    block(node, head ? { ...next, own: true, type: 'h' } : { ...next, own: ctx.own || tag === 'p', type: ctx.type === 'h' ? 'h' : 'p' });
   }
   inside(root, { type: 'p', list: [], item: null });
   for (const one of blocks) {
-    if (squeeze) { const text = textOf(one); one.runs = cut(one.runs, 0, text.replace(foreign ? /\s+$/ : /[ ]+$/, '').length); }
+    if (squeeze) { const text = textOf(one); if (foreign || one.loose) one.runs = cut(one.runs, 0, text.replace(foreign ? /\s+$/ : / +$/, '').length); }
     // the last new line of a block has no line of its own: it only keeps the block open
     else if (one.end === '\n') one.runs = cut(one.runs, 0, one.size - 1);
     if (saved && textOf(one).endsWith('\n')) one.runs = cut(one.runs, 0, lengthOf(one) - 1);
@@ -1721,7 +1740,7 @@ function read(root, { foreign = false, saved = false, points = [] } = {}) {
   return { blocks: whole, points: found.map(one => one ? { at: one.at, n: Math.min(one.n, lengthOf(whole[one.at])) } : last), lost };
 }
 /** The text of a string of HTML. It is read in a document of its own, where no script runs and nothing is fetched. */
-const readHtml = (html, more) => read(new DOMParser().parseFromString(html, 'text/html').body, more);
+const readHtml = (html, more) => { const page = new DOMParser().parseFromString(html, 'text/html'); return read(Document.prototype.querySelector.call(page, 'body') ?? document.createDocumentFragment(), more); };
 /** The text of plain words: an empty line begins a new paragraph. */
 const readWords = words => fix(words.replace(/\r\n?/g, '\n').replace(/[\0-\x08\x0b\x0e-\x1f\x7f]/g, '').split(/\n{2,}/).filter(Boolean).map(text => ({ type: 'p', list: [], runs: [{ text: text.replace(/^\n|\n$/g, '') }] })).filter(textOf));
 
@@ -2061,7 +2080,7 @@ const $text_editor = (() => {
 // Text editor: a field in which a person writes with headings, lists, bold, italic and links, with the tools in a bar over it. In a `field`: label, hint and error are of field.js, the bar is the part `toolbar`.
 // The value is that of a native textarea that nobody sees: clean HTML, so it goes with the form, can be `required`, and comes back with a reset. What stands in it is read as data and drawn anew (rich-text.js), so no foreign code gets into the page: not by a paste, not by a drop, and not by a text that was saved long ago.
 // The letters are typed by the browser. All else is done here on the data, so it is the same in each browser, and the way back takes back each step. Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ and https://www.w3.org/TR/input-events-2/ . The rule: parts/text-editor.json.
-const { all, define, give, idOf, isOff, named, partOf, send, set } = $core;
+const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } = $core;
 const { judge, outside, withSets } = $entry;
 const { hide, isOpen, listens, show } = $hang;
 const { address, draw, htmlOfBlocks, isEmpty, lengthOf, lettersOf, linkAt, mark, placeIn, read, readHtml, readWords, replace, runAt, split, stepOut, textOf, turnInto, typedAddress } = $rich_text;
@@ -2076,6 +2095,9 @@ const hideIt = (one, off) => { if (one && one.hidden !== off) one.hidden = off; 
 const shared = listens(BOX, box => !can(box.closest(MINE)));
 const same = (a, b) => a.at === b.at && a.n === b.n, order = (a, b) => a.at - b.at || a.n - b.n;
 const holds = el => { const area = areaOf(el); return !!area && area.getRootNode().activeElement === area; };
+
+/** One who marks a whole line gets the beginning of the next one with it, which nobody sees: for a tool the mark ends at the line. */
+const trimmed = now => now.to.n || now.to.at === now.from.at ? now : { ...now, to: { at: now.to.at - 1, n: lengthOf(now.blocks[now.to.at - 1]) } };
 
 /** What is marked in the area: [[node, offset], [node, offset]] in the order of the page, or null. In a shadow root each browser has its own way to say it. */
 function marked(area) {
@@ -2131,7 +2153,7 @@ function carry(el, { blocks }, html) {
 }
 /** What each tool says for the place where one writes. */
 function tell(el, now = look(el)) {
-  const bar = toolbarOf(el), w = worldOf(el), { blocks, from, to } = now;
+  const bar = toolbarOf(el), w = worldOf(el), { blocks, from, to } = trimmed(now);
   if (!bar) return;
   // before a person was in it no place is theirs, and no tool is on
   if (!w.went) { for (const tool of all(bar, '[data-el="tool"]')) { if (tool.hasAttribute('aria-pressed')) set(tool, 'aria-pressed', false); if (/^(un|re)do$/.test(tool.value)) set(tool, 'aria-disabled', true); } return; }
@@ -2173,6 +2195,8 @@ function load(el) {
 /** The browser typed something: the area is read, and drawn again where it is not as it should be. */
 function typed(el, kind, data) {
   const w = worldOf(el), now = look(el), start = w.start;
+  // cut, and nothing is left: the list goes too
+  if (kind === 'deleteByCut' && now.blocks.length === 1 && !lengthOf(now.blocks[0])) now.blocks = stepOut(now.blocks, 0);
   w.start = null;
   // the new letters get what was chosen for them, and one after a link is no part of it
   if (start?.look && start.at.at === now.to.at && now.to.n > start.at.n) for (const [key, value] of Object.entries(start.look)) now.blocks = mark(now.blocks, start.at, now.to, key, value);
@@ -2192,14 +2216,16 @@ function begin(el, now) {
 function add(el, now, blocks) { const { blocks: all, to } = replace(now.blocks, now.from, now.to, blocks); change(el, { blocks: all, from: to, to }); }
 /** What came with a paste or a drop. Of its HTML only the words and the nine tags are taken; with none it is plain words. */
 function come(el, data, now) {
-  const html = data.getData('text/html'), words = data.getData('text/plain'), files = [...data.files ?? []], got = html ? readHtml(html, { foreign: true }) : { blocks: readWords(words), lost: false };
-  const lost = got.lost || files.length > 0 && !words, url = !/\s/.test(words.trim()) && /^https?:/i.test(words.trim()) ? address(words) : '', empty = isEmpty(got.blocks);
+  const html = data.getData('text/html'), words = data.getData('text/plain'), files = [...data.files ?? []], got = html ? readHtml(html, { foreign: true }) : { blocks: [], lost: false };
+  // with no word in the HTML, as of a button, the plain words are what was copied. One space is a word too
+  if (isEmpty(got.blocks) && !got.lost) got.blocks = words.trim() ? readWords(words) : /^[ \u00a0]+$/.test(words) ? [{ type: 'p', list: [], runs: [{ text: ' ' }] }] : [];
+  const lost = got.lost || files.length > 0 && !words, url = !/\s/.test(words.trim()) && /^https?:/i.test(words.trim()) ? address(words) : '', empty = !got.blocks.some(lengthOf);
+  if (url && !html) got.blocks = [{ type: 'p', list: [], runs: [{ text: words.trim(), href: url }] }];
   if (empty && !lost || !send(el, { html: htmlOfBlocks(got.blocks, levelOf(el)), lost, files })) return;
   // a space at the end of some copied words is one of them. In HTML a space there says nothing
   if (html && got.blocks.length === 1 && got.blocks[0].type === 'p' && !empty) { const { runs } = got.blocks[0]; if (/^[ \u00a0]\S/.test(words)) runs.unshift({ text: ' ' }); if (/\S[ \u00a0]$/.test(words)) runs.push({ text: ' ' }); }
   // an address on words that are marked makes a link of them
   if (url && !same(now.from, now.to)) change(el, { ...now, blocks: mark(now.blocks, now.from, now.to, 'href', url) });
-  else if (url && !html) add(el, now, [{ type: 'p', list: [], runs: [{ text: words.trim(), href: url }] }]);
   else if (!empty) add(el, now, got.blocks);
   hideIt(named(el, 'lost'), !lost);
 }
@@ -2214,8 +2240,8 @@ function step(el, back) {
 }
 /** What a tool does, by its value. */
 function act(el, name) {
-  if (!can(el)) return;
-  const w = worldOf(el), now = look(el), { blocks, from, to } = now, look_ = LOOK[name], kind = KIND[name];
+  if (!can(el) || isControlled(el)) return;
+  const w = worldOf(el), now = trimmed(look(el)), { blocks, from, to } = now, look_ = LOOK[name], kind = KIND[name];
   if (w.now) Object.assign(w.now, { from, to });
   if (name === 'undo' || name === 'redo') return step(el, name === 'undo');
   if (name === 'link') return ask(el, now);
@@ -2260,6 +2286,7 @@ function link(el, away) {
 function before(el, e) {
   const w = worldOf(el), type = e.inputType, now = look(el), { blocks, from, to } = now, one = same(from, to), mine = !w.composing && e.cancelable;
   if (w.now && !w.composing) Object.assign(w.now, { from, to });
+  if (isControlled(el)) { if (/^insertFrom/.test(type)) e.preventDefault(); return; }
   if (type.startsWith('format')) { e.preventDefault(); const name = { formatBold: 'bold', formatItalic: 'italic' }[type]; if (name) act(el, name); return; }
   if (type === 'historyUndo' || type === 'historyRedo') { e.preventDefault(); return step(el, type === 'historyUndo'); }
   // a keyboard that puts in a picture or a piece of a page, with no paste
@@ -2342,16 +2369,19 @@ define(PART, {
     sets(el);
     mirror(el);
     if (w.composing) return;
-    if (input.value !== w.value || !w.now) load(el); else { const now = look(el); paint(el, now); tell(el, now); }
+    // the app drew the area anew, and it is empty as in the markup: the text is still here
+    const lost = w.area !== area || !area.childNodes.length;
+    w.area = area;
+    if (input.value !== w.value || !w.now) load(el); else if (lost) paint(el, w.now); else { const now = look(el); paint(el, now); tell(el, now); }
   },
   gone(el) { if (writes === el) writes = null; },
   on: {
     ...shared,
     beforeinput(e) { const el = inArea(e); if (el && !e.defaultPrevented) before(el, e); },
-    input(e) { const el = inArea(e); if (!el || worldOf(el).quiet || worldOf(el).composing || e.isComposing) return; hideIt(named(el, 'lost'), true); typed(el, e.inputType, e.data); },
+    input(e) { const el = inArea(e); if (!el || isControlled(el) || worldOf(el).quiet || worldOf(el).composing || e.isComposing) return; hideIt(named(el, 'lost'), true); typed(el, e.inputType, e.data); },
     // letters that are put together, as in Japanese or on a phone: nothing is drawn under the hand
-    compositionstart(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = true; },
-    compositionend(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = false; typed(el, 'insertCompositionText'); },
+    compositionstart(e) { const el = inArea(e); if (!el || isControlled(el)) return; worldOf(el).composing = true; },
+    compositionend(e) { const el = inArea(e); if (!el || isControlled(el)) return; worldOf(el).composing = false; typed(el, 'insertCompositionText'); },
     paste(e) { const el = inArea(e); if (!el || e.defaultPrevented || !e.clipboardData) return; e.preventDefault(); if (can(el)) come(el, e.clipboardData, look(el)); },
     dragstart(e) { if (inArea(e)) e.preventDefault(); },
     dragover(e) { const el = inArea(e); if (el && can(el) && !e.defaultPrevented) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } },
@@ -2365,6 +2395,7 @@ define(PART, {
     },
     keydown(e, root) {
       const el = partOf(e, PART), area = el && areaOf(el), key = e.key.toLowerCase();
+      if (el) worldOf(el).finger = false;
       if (!el || e.defaultPrevented || e.isComposing) return;
       // Enter in the address is its answer, and sends no form
       if (e.target === named(el, 'address')) { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) link(el); } return; }
@@ -2380,6 +2411,7 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), one = el && e.target.closest('button');
+      if (el) worldOf(el).finger = false;
       if (!one || e.defaultPrevented || isOff(one)) return;
       const w = worldOf(el), hand = w.hand; w.hand = false;
       if (one === named(el, 'put')) return link(el);
@@ -2402,10 +2434,12 @@ define(PART, {
       // back in the text, by key: the caret is where it was
       if (!w.finger && w.from) choose(el, w.from, w.to);
     },
-    pointerdown(e) { const el = inArea(e); if (el) { worldOf(el).finger = true; setTimeout(() => { worldOf(el).finger = false; }); } },
+    // the focus of a finger comes when it goes up. Until then, and until a key, the caret is where the hand puts it
+    pointerdown(e) { const el = inArea(e); if (el) worldOf(el).finger = true; },
+    pointercancel(e) { const el = inArea(e); if (el) worldOf(el).finger = false; },
     focusout(e, root) {
       shared.focusout(e, root);
-      const el = inArea(e);
+      const el = partOf(e, PART);
       if (!el || !worldOf(el).dirty || el.contains(e.relatedTarget)) return;
       // the person left it: as a native field says it
       worldOf(el).dirty = false;

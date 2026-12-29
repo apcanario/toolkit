@@ -12,10 +12,10 @@
     "area": "an empty element: what one sees and writes in. aria-placeholder, optional: words for an empty one",
     "lost": "optional: words for a paste that had a picture, with hidden in the markup",
     "box": "optional, needed with the tool link: a native popover with a name (aria-label), for the address",
-    "address": "with a box. In it: a native input with an id and with no name, so it does not go out with the form",
-    "refused": "with a box. In it: words for an address that is none, with hidden in the markup",
-    "put": "with a box. In it: the button that sets the link",
-    "remove": "with a box. In it: the button that takes a link away and leaves its words, with hidden in the markup"
+    "address": "optional, needed with a box, and in it: a native input with an id and with no name, so it does not go out with the form",
+    "refused": "optional, needed with a box, and in it: words for an address that is none, with hidden in the markup",
+    "put": "optional, needed with a box, and in it: the button that sets the link",
+    "remove": "optional, needed with a box, and in it: the button that takes a link away and leaves its words, with hidden in the markup"
   },
   "takes": {
     "data-heading": "on the part: the level of its headings, 2 to 6. With none it is 3",

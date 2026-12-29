@@ -1719,7 +1719,7 @@ To press: `day-report.html`, one file (`build-41.py`). The report of a day in a 
 ```
 cd ui && npx playwright test lib-text-editor
 cd ui && npx playwright test front-check -g "text editor"
-node docs/plans/ar-18/faults-41.mjs                             # 42 planted faults of the library, each is found
+node docs/plans/ar-18/faults-41.mjs                             # 50 planted faults of the library, each is found
 ```
 
 # AR-18.39: a name with @, and a foot bar

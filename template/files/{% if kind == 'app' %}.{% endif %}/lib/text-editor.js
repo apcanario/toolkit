@@ -1,7 +1,7 @@
 // Text editor: a field in which a person writes with headings, lists, bold, italic and links, with the tools in a bar over it. In a `field`: label, hint and error are of field.js, the bar is the part `toolbar`.
 // The value is that of a native textarea that nobody sees: clean HTML, so it goes with the form, can be `required`, and comes back with a reset. What stands in it is read as data and drawn anew (rich-text.js), so no foreign code gets into the page: not by a paste, not by a drop, and not by a text that was saved long ago.
 // The letters are typed by the browser. All else is done here on the data, so it is the same in each browser, and the way back takes back each step. Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ and https://www.w3.org/TR/input-events-2/ . The rule: parts/text-editor.json.
-import { all, define, give, idOf, isOff, named, partOf, send, set } from './core.js';
+import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { judge, outside, withSets } from './entry.js';
 import { hide, isOpen, listens, show } from './hang.js';
 import './button.js';
@@ -18,6 +18,9 @@ const hideIt = (one, off) => { if (one && one.hidden !== off) one.hidden = off; 
 const shared = listens(BOX, box => !can(box.closest(MINE)));
 const same = (a, b) => a.at === b.at && a.n === b.n, order = (a, b) => a.at - b.at || a.n - b.n;
 const holds = el => { const area = areaOf(el); return !!area && area.getRootNode().activeElement === area; };
+
+/** One who marks a whole line gets the beginning of the next one with it, which nobody sees: for a tool the mark ends at the line. */
+const trimmed = now => now.to.n || now.to.at === now.from.at ? now : { ...now, to: { at: now.to.at - 1, n: lengthOf(now.blocks[now.to.at - 1]) } };
 
 /** What is marked in the area: [[node, offset], [node, offset]] in the order of the page, or null. In a shadow root each browser has its own way to say it. */
 function marked(area) {
@@ -73,7 +76,7 @@ function carry(el, { blocks }, html) {
 }
 /** What each tool says for the place where one writes. */
 function tell(el, now = look(el)) {
-  const bar = toolbarOf(el), w = worldOf(el), { blocks, from, to } = now;
+  const bar = toolbarOf(el), w = worldOf(el), { blocks, from, to } = trimmed(now);
   if (!bar) return;
   // before a person was in it no place is theirs, and no tool is on
   if (!w.went) { for (const tool of all(bar, '[data-el="tool"]')) { if (tool.hasAttribute('aria-pressed')) set(tool, 'aria-pressed', false); if (/^(un|re)do$/.test(tool.value)) set(tool, 'aria-disabled', true); } return; }
@@ -115,6 +118,8 @@ function load(el) {
 /** The browser typed something: the area is read, and drawn again where it is not as it should be. */
 function typed(el, kind, data) {
   const w = worldOf(el), now = look(el), start = w.start;
+  // cut, and nothing is left: the list goes too
+  if (kind === 'deleteByCut' && now.blocks.length === 1 && !lengthOf(now.blocks[0])) now.blocks = stepOut(now.blocks, 0);
   w.start = null;
   // the new letters get what was chosen for them, and one after a link is no part of it
   if (start?.look && start.at.at === now.to.at && now.to.n > start.at.n) for (const [key, value] of Object.entries(start.look)) now.blocks = mark(now.blocks, start.at, now.to, key, value);
@@ -134,14 +139,16 @@ function begin(el, now) {
 function add(el, now, blocks) { const { blocks: all, to } = replace(now.blocks, now.from, now.to, blocks); change(el, { blocks: all, from: to, to }); }
 /** What came with a paste or a drop. Of its HTML only the words and the nine tags are taken; with none it is plain words. */
 function come(el, data, now) {
-  const html = data.getData('text/html'), words = data.getData('text/plain'), files = [...data.files ?? []], got = html ? readHtml(html, { foreign: true }) : { blocks: readWords(words), lost: false };
-  const lost = got.lost || files.length > 0 && !words, url = !/\s/.test(words.trim()) && /^https?:/i.test(words.trim()) ? address(words) : '', empty = isEmpty(got.blocks);
+  const html = data.getData('text/html'), words = data.getData('text/plain'), files = [...data.files ?? []], got = html ? readHtml(html, { foreign: true }) : { blocks: [], lost: false };
+  // with no word in the HTML, as of a button, the plain words are what was copied. One space is a word too
+  if (isEmpty(got.blocks) && !got.lost) got.blocks = words.trim() ? readWords(words) : /^[ \u00a0]+$/.test(words) ? [{ type: 'p', list: [], runs: [{ text: ' ' }] }] : [];
+  const lost = got.lost || files.length > 0 && !words, url = !/\s/.test(words.trim()) && /^https?:/i.test(words.trim()) ? address(words) : '', empty = !got.blocks.some(lengthOf);
+  if (url && !html) got.blocks = [{ type: 'p', list: [], runs: [{ text: words.trim(), href: url }] }];
   if (empty && !lost || !send(el, { html: htmlOfBlocks(got.blocks, levelOf(el)), lost, files })) return;
   // a space at the end of some copied words is one of them. In HTML a space there says nothing
   if (html && got.blocks.length === 1 && got.blocks[0].type === 'p' && !empty) { const { runs } = got.blocks[0]; if (/^[ \u00a0]\S/.test(words)) runs.unshift({ text: ' ' }); if (/\S[ \u00a0]$/.test(words)) runs.push({ text: ' ' }); }
   // an address on words that are marked makes a link of them
   if (url && !same(now.from, now.to)) change(el, { ...now, blocks: mark(now.blocks, now.from, now.to, 'href', url) });
-  else if (url && !html) add(el, now, [{ type: 'p', list: [], runs: [{ text: words.trim(), href: url }] }]);
   else if (!empty) add(el, now, got.blocks);
   hideIt(named(el, 'lost'), !lost);
 }
@@ -156,8 +163,8 @@ function step(el, back) {
 }
 /** What a tool does, by its value. */
 function act(el, name) {
-  if (!can(el)) return;
-  const w = worldOf(el), now = look(el), { blocks, from, to } = now, look_ = LOOK[name], kind = KIND[name];
+  if (!can(el) || isControlled(el)) return;
+  const w = worldOf(el), now = trimmed(look(el)), { blocks, from, to } = now, look_ = LOOK[name], kind = KIND[name];
   if (w.now) Object.assign(w.now, { from, to });
   if (name === 'undo' || name === 'redo') return step(el, name === 'undo');
   if (name === 'link') return ask(el, now);
@@ -202,6 +209,7 @@ function link(el, away) {
 function before(el, e) {
   const w = worldOf(el), type = e.inputType, now = look(el), { blocks, from, to } = now, one = same(from, to), mine = !w.composing && e.cancelable;
   if (w.now && !w.composing) Object.assign(w.now, { from, to });
+  if (isControlled(el)) { if (/^insertFrom/.test(type)) e.preventDefault(); return; }
   if (type.startsWith('format')) { e.preventDefault(); const name = { formatBold: 'bold', formatItalic: 'italic' }[type]; if (name) act(el, name); return; }
   if (type === 'historyUndo' || type === 'historyRedo') { e.preventDefault(); return step(el, type === 'historyUndo'); }
   // a keyboard that puts in a picture or a piece of a page, with no paste
@@ -284,16 +292,19 @@ define(PART, {
     sets(el);
     mirror(el);
     if (w.composing) return;
-    if (input.value !== w.value || !w.now) load(el); else { const now = look(el); paint(el, now); tell(el, now); }
+    // the app drew the area anew, and it is empty as in the markup: the text is still here
+    const lost = w.area !== area || !area.childNodes.length;
+    w.area = area;
+    if (input.value !== w.value || !w.now) load(el); else if (lost) paint(el, w.now); else { const now = look(el); paint(el, now); tell(el, now); }
   },
   gone(el) { if (writes === el) writes = null; },
   on: {
     ...shared,
     beforeinput(e) { const el = inArea(e); if (el && !e.defaultPrevented) before(el, e); },
-    input(e) { const el = inArea(e); if (!el || worldOf(el).quiet || worldOf(el).composing || e.isComposing) return; hideIt(named(el, 'lost'), true); typed(el, e.inputType, e.data); },
+    input(e) { const el = inArea(e); if (!el || isControlled(el) || worldOf(el).quiet || worldOf(el).composing || e.isComposing) return; hideIt(named(el, 'lost'), true); typed(el, e.inputType, e.data); },
     // letters that are put together, as in Japanese or on a phone: nothing is drawn under the hand
-    compositionstart(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = true; },
-    compositionend(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = false; typed(el, 'insertCompositionText'); },
+    compositionstart(e) { const el = inArea(e); if (!el || isControlled(el)) return; worldOf(el).composing = true; },
+    compositionend(e) { const el = inArea(e); if (!el || isControlled(el)) return; worldOf(el).composing = false; typed(el, 'insertCompositionText'); },
     paste(e) { const el = inArea(e); if (!el || e.defaultPrevented || !e.clipboardData) return; e.preventDefault(); if (can(el)) come(el, e.clipboardData, look(el)); },
     dragstart(e) { if (inArea(e)) e.preventDefault(); },
     dragover(e) { const el = inArea(e); if (el && can(el) && !e.defaultPrevented) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } },
@@ -307,6 +318,7 @@ define(PART, {
     },
     keydown(e, root) {
       const el = partOf(e, PART), area = el && areaOf(el), key = e.key.toLowerCase();
+      if (el) worldOf(el).finger = false;
       if (!el || e.defaultPrevented || e.isComposing) return;
       // Enter in the address is its answer, and sends no form
       if (e.target === named(el, 'address')) { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) link(el); } return; }
@@ -322,6 +334,7 @@ define(PART, {
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), one = el && e.target.closest('button');
+      if (el) worldOf(el).finger = false;
       if (!one || e.defaultPrevented || isOff(one)) return;
       const w = worldOf(el), hand = w.hand; w.hand = false;
       if (one === named(el, 'put')) return link(el);
@@ -344,10 +357,12 @@ define(PART, {
       // back in the text, by key: the caret is where it was
       if (!w.finger && w.from) choose(el, w.from, w.to);
     },
-    pointerdown(e) { const el = inArea(e); if (el) { worldOf(el).finger = true; setTimeout(() => { worldOf(el).finger = false; }); } },
+    // the focus of a finger comes when it goes up. Until then, and until a key, the caret is where the hand puts it
+    pointerdown(e) { const el = inArea(e); if (el) worldOf(el).finger = true; },
+    pointercancel(e) { const el = inArea(e); if (el) worldOf(el).finger = false; },
     focusout(e, root) {
       shared.focusout(e, root);
-      const el = inArea(e);
+      const el = partOf(e, PART);
       if (!el || !worldOf(el).dirty || el.contains(e.relatedTarget)) return;
       // the person left it: as a native field says it
       worldOf(el).dirty = false;
