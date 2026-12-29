@@ -5,6 +5,7 @@ TR-4 · 2026-12-29 · 14:13 to 15:03 UTC · 50 min
 - Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
 - **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
 - **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
+- AR-23.3 (`stage`) came into main while this one was tested. Main is taken in, and the generated files are made again.
 - **TK-45 has reached its aim,** in the one run of its last code on GitHub: 104 to 124 ms in all 15 looks, where 140 was asked. Its own words, written before that run, say that it is not reached.
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
