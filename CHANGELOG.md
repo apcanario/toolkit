@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-53: the checks hold their times (no version)
-TIME LINE
+TK-53 · 2026-12-29 · 18:46 to 20:22 UTC · 1 h 36 min
 - **The check of 13 looks is one run, and was 14 tests.** Each of them opened all looks after it again, only to be compared, up to 78 visits. `node ui/front-check.mjs --apart` opens each look one time, `esc` one time more for its pieces, and compares all pairs. It runs in the job `units (design)` (`design/test_looks.py`), which ended after 5 minutes, and no more in `board`.
 - **The planted faults left `board`,** and `ui` gave half of its own away: they run in the job `design`, which ended after 3 minutes (`verify/tests/front-check.spec.ts`). The list of the faults in the parts of a desktop app is a file of its own now, `ui/tests/front-check/desk.ts`, and each second line runs in the other job.
 - **The documentation site is built one time for a run,** and was built by each worker (`ui/tests/docs-site.ts`).
