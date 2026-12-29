@@ -6,6 +6,8 @@
 - Backlog, a find: in rcl by day the red mark of the focus on a button of a message that a hand is over has 2.9 to 1. rcl had it before.
 - Backlog, a find: one word of more than about 20 letters is cut in a button of rcl at 320 px, for its words do not wrap (`--a-wrap-control: nowrap`).
 - Backlog, a find: in grv by day a thin dark arc shows at the two round corners of a warning, less than 1 px.
+- Backlog, a find, for TK-44: the change of look with `picked-card` in view was 176 to 194 ms for esc before this row, of 200. The seven tiles that esc, portfolio and grv draw now cost about 7 % more styles (25 -> 26.5 ms with no slowed CPU, the middle of 33 changes); their rules are 0.7 ms of it, the rest is that seven more parts are live. What would win more than that: each rule of the base on the board begins with `[data-cell]:has(> [data-place])` (`CELLED` in `ui/take.py` and `ui/gallery/board_base.py`). Without `:has()` it is 21.4 ms. A mark on the cell beside it, in one `:is()`, wins nothing: the `:has()` has to go. The board, the front check and the pages of the docs read that sheet, so it is a row of its own.
+- Backlog, a find: `top-bar` folds one frame after the window got narrower, and for that frame it stands 86 px out at the side (grv, dense, 1440 to 390 px).
 - `ui/test_desk.py` has loops over `desk.css` that no look has today. With AR-22 they can go.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 

@@ -36,7 +36,7 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   await page.setViewportSize({ width: 390, height: 900 });
   await app(page, theme, { mode });
   for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
+    await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); }, size); // a top-bar folds one frame after the window got narrower
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width} ${size}: nothing goes out at the side`).toBeLessThanOrEqual(0);
     const small = await page.evaluate(least => [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least).map(b => b.outerHTML.slice(0, 80)), size ? 24 : 44);
     expect(small, `${width} ${size}: a target is large enough`).toEqual([]);
