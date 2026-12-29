@@ -9,6 +9,26 @@ AR-18.41 · 2026-12-29 · 02:34 to 03:43 UTC · 69 min
 - **`take.py`** keeps a rule for `::highlight(name)`; before, the browser dropped it. **The front check** knows the editor.
 - To press, with a switch for the four themes: `docs/plans/ar-18/day-report.html`. No version, no tag.
 
+## 2026-12-29 — AR-18.42: a QR code (no version)
+AR-18.42 · 2026-12-29 · 03:17 to 05:09 UTC · 112 min
+- **`qr-code`:** the address of a link, or a short text, as a code that the camera of a phone reads. The same link stands beside it, so nobody needs a camera. The code is made in the page: no request, and nobody else sees the text.
+- **Four things that it says in the place of the code:** it is on its way, it is too old (with a button for a new one), a phone has read it, and the text is too long. The place keeps its size, and the focus is never lost.
+- **Made to be read:** dark on light by night too, four squares of free ground round it, and each square a whole number of pixels, 3 or more.
+- **Proved with no phone:** the squares are the same as those of another encoder in all 20 sizes and four levels (`ui/qr-code.test.mjs`). ZXing or jsQR read each of 864 pictures of the drawn component: four themes, light and dark, large and dense, from 1 to 666 bytes, straight, turned, blurred, small, from the side, and as a poor photo (`docs/plans/ar-18/read-42.py`). No real phone was here.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
+- **The front check** knows it, and asks for 7:1 between the squares and their ground, the dark ones on the light. No limit changed.
+- **One new tool for the tests:** `jsqr` 1.4.0 (Apache-2.0), a decoder. Nothing of it goes to a page or an app.
+- To press, with a switch for the four themes: `docs/plans/ar-18/phone-code.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.40: a picture row (no version)
+AR-18.40 · 2026-12-29 · 02:34 to 03:06 UTC · 32 min
+- **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.
+- **By key and by button:** the arrows go to the next picture, Home and End to the ends, and two buttons go on by as many as are in view. The focus stays on the button, also at the end. A line and a few words say which ones are in view, and a screen reader hears it one time, when the row stands still.
+- **It never moves by itself.** When all of them fit, the buttons are not there.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
+- **The front check** knows it, and measures the line. It leaves out a picture that is wholly beside what is in view, and finds one that is cut. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/picture-row.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
 AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
 - **`at-name`:** while a person writes, `@` opens a list of people under the field, and another sign, as `#`, a list of things. The letters make it shorter, the first name is marked, and Enter or Tab puts it into the text. The form gets the text, and beside it the values of those who are named. The names are in the markup, or the app finds them.

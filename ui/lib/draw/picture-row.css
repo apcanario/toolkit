@@ -1,0 +1,25 @@
+/* The default drawing of a row of pictures: flat pictures on one grid, a name and one quiet line under each, and at the foot a thin line of which the piece in view is thick and has the colour of the theme. A hand gives the picture an edge and the name a line. */
+[data-part="picture-row"] { margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-transform: none; --row-gap: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="picture-row"] > [data-el="head"] { gap: 0 calc(16 * var(--a-unit)); margin: 0 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-part="picture-row"] [data-el="heading"] { padding: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="picture-row"] [data-el="all"] { display: inline-flex; align-items: center; min-height: var(--a-hit); color: inherit; font: inherit; text-decoration: underline 1px; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+/* the 4 px of the layout again, for a page that has none on all elements: the mark of the focus needs them */
+[data-part="picture-row"] > [data-el="list"] { margin: -4px; padding: 4px; }
+[data-part="picture-row"] [data-el="link"] { color: inherit; font: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+[data-part="picture-row"] [data-el="item"] { padding: 0; }
+[data-part="picture-row"] [data-el="item"] img { box-sizing: border-box; border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 10px); background: var(--a-soft); color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.35 var(--a-font); }
+[data-part="picture-row"] [data-el="name"] { margin-block-start: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); font-weight: var(--a-weight-control); }
+[data-part="picture-row"] [data-el="more"] { margin-block-start: calc(2 * var(--a-unit)); color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { [data-part="picture-row"] [data-el="link"]:hover img { border-color: var(--a-ink); } [data-part="picture-row"] [data-el="link"]:hover [data-el="name"] { text-decoration: underline 1px; text-underline-offset: 4px; } [data-part="picture-row"] [data-el="all"]:hover { text-decoration-thickness: 2px; } }
+[data-part="picture-row"] [data-el="link"]:active img { border-color: var(--a-mark); outline: 1px solid var(--a-mark); outline-offset: -2px; } [data-part="picture-row"] [data-el="link"]:active [data-el="name"] { text-decoration: underline 2px var(--a-mark); text-underline-offset: 4px; }
+[data-part="picture-row"] [data-el="all"]:active { text-decoration: underline 2px var(--a-mark); }
+[data-part="picture-row"] :is([data-el="link"], [data-el="all"], [data-el="list"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; } [data-part="picture-row"] > [data-el="list"]:focus-visible { outline-offset: -2px; }
+[data-part="picture-row"] > [data-el="foot"] { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); margin: calc((16 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; }
+/* the piece in view is thick and the rest is thin: so one tells them apart with no colour too */
+[data-part="picture-row"] [data-el="line"] { background: linear-gradient(var(--a-line) 0 0) center / 100% 1px no-repeat; } [data-part="picture-row"] [data-el="line"]::before { background: var(--a-mark); }
+[data-part="picture-row"] [data-el="at"] { padding: 0; color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="picture-row"] > [data-el="foot"] > [data-part="button"] { width: var(--a-hit); padding: 0; --sign: var(--a-sign-next); }
+/* at an end it is weak and not seen through, for it can have the focus, and that mark must be whole */
+[data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="picture-row"] [data-sign="before"]:dir(ltr)::before, [data-part="picture-row"] [data-sign="after"]:dir(rtl)::before { scale: -1 1; }
+@media (forced-colors: active) { [data-part="picture-row"] [data-el="line"] { forced-color-adjust: none; background: linear-gradient(CanvasText 0 0) center / 100% 1px no-repeat; } [data-part="picture-row"] [data-el="line"]::before { background: Highlight; } }

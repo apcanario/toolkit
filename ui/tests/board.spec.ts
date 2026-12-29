@@ -426,7 +426,7 @@ test('one part in all looks: the way back of the browser closes it, a switch goe
 test('one part in all looks: the way back goes to the same place, by each way and after a reload', async ({ page }) => {
   for (const way of ['Escape', 'All parts', 'back', 'reload']) {
     await page.goto(FILE);
-    const name = page.getByRole('button', { name: 'Row in all looks' });
+    const name = page.getByRole('button', { name: 'Row in all looks', exact: true });
     await page.evaluate(() => scrollTo(0, 520));
     // the tile is far down now, and WebKit does not bring it with scrollIntoViewIfNeeded(): then the tap would scroll, after the place was asked for
     await name.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));

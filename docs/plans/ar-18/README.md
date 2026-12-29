@@ -1722,6 +1722,115 @@ cd ui && npx playwright test front-check -g "text editor"
 node docs/plans/ar-18/faults-41.mjs                             # 50 planted faults of the library, each is found
 ```
 
+# AR-18.42: a QR code
+
+To press: `phone-code.html`, one file (`build-42.py`). Four codes in a bakery: the menu, an order whose code gets too old, a network, and a long address, with a switch for the four themes that the base draws. The address picks: `phone-code.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&is=old&stay=1` (what each does: the head of `build-42.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the codes, a longer text, too old, on its way, a new one, read, too long, and dense, light and dark. `pictures-42.mjs` stops when a square is no whole number of pixels, when other words stand in the place of the code, and when a letter is under 14 px | `phone-42.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-42.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-42.jpg` |
+
+## What was taken from where
+
+| Source | What it decided |
+|---|---|
+| The line "QR code, watermark" of `docs/plans/ar-17/README.md`, which read Ant Design | The states: there, on its way, too old with a button, read. A text name, and the same link as text beside it |
+| ISO/IEC 18004, from memory: no page of it was read here | The tables, the repair, the masks. So the result was compared with another encoder, segno, square by square |
+
+## Decided
+
+- **The code says what the link says.** The library reads the address of the link, so the two are never different. A text that is no address stands in `data-text`.
+- **Own code, 100 lines, and no package.** The library has no package today. Lost: one that is ready, which an app would have to load.
+- **Always dark on light, by night too.** Lost: light squares on the dark ground of the theme, which looks calmer. Some cameras do not read that.
+- **White, and not the paper of the theme.** It is the ground with the most contrast. A theme can change it with `--a-code-ground`; the front check asks for 7:1.
+- **Each square is a whole number of pixels,** and the rest of the place is free ground. So codes beside each other are equally wide, and no line is blurred. Lost: a code that fills its place to the edge.
+- **3 px or more for each square.** A long text makes the place wider, up to 666 bytes. Longer ones get words in place of a code that no phone can read.
+- **An old code leaves the page.** Lost: a grey code under the words, which a camera can still read.
+- **When it is too old, the link goes too.** It leads to the same place, which holds no longer.
+- **The library does not know that a phone has read it.** Only the app can know, and writes `data-is="read"`.
+
+## Left out, with its reason
+
+- A picture in the middle: it covers a part of the code. In the backlog (`docs/NEXT.md`).
+- The watermark: another component, and no case has it.
+
+## What reads it
+
+`read-42.py`, on 2026-12-29: 864 pictures of the drawn component, 18 for each cell. How many each decoder read:
+
+| ZXing, jsQR, OpenCV | menu, 24 bytes | one letter | network, 31 | other letters, 52 | long, 280 | longest, 666 |
+|---|---|---|---|---|---|---|
+| as it is | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| turned by 7 | 18, 18, 16 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 8 | 18, 18, 0 |
+| turned by 45 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 16 | 18, 18, 18 |
+| turned by 180 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| blurred | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 0 |
+| from the side | 18, 18, 18 | 18, 0, 18 | 18, 18, 18 | 18, 18, 18 | 18, 18, 18 | 18, 0, 0 |
+| small, 2 dots a square | 18, 18, 14 | 18, 16, 0 | 18, 18, 0 | 16, 15, 0 | 18, 12, 0 | 18, 7, 0 |
+| a poor photo | 18, 13, 18 | 18, 8, 18 | 18, 16, 18 | 18, 16, 18 | 18, 16, 6 | 18, 14, 0 |
+
+ZXing or jsQR read each picture, and nobody read a wrong text. The gaps of jsQR and OpenCV are with few squares on one side, and very fine ones on the other.
+
+## Checks
+
+```
+node --test ui/qr-code.test.mjs                                 # 164 codes beside those of segno
+cd ui && npx playwright test lib-qr-code
+cd ui && npx playwright test front-check -g "QR code"
+node docs/plans/ar-18/faults-42.mjs                             # 38 planted faults of the library, each is found
+python3 docs/plans/ar-18/read-42.py                             # its packages: the head of the file
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.40: a picture row
+
+To press: `picture-row.html`, one file (`build-40.py`). A tent in a shop, what goes with it, and pictures of a trip that nobody can press, with a switch for the four themes that the base draws. The address picks: `picture-row.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&on=1&few=1` (what each does: the head of `build-40.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: at the beginning, one step on, at the end, by key, one at a time, all of them fit, from right to left, at 320 px and dense, light and dark. `pictures-40.mjs` stops when the words under the row are others, when a picture is cut at its side, and when a letter is under 14 px | `phone-40.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-40.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-40.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Carousel of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) | A group with a name, native buttons, and a press that does not move the focus, so one can press again. A name does not say "carousel" |
+| [Carousels, a tutorial of the W3C](https://www.w3.org/WAI/tutorials/carousels/functionality/) | What is in view now is said in a polite live region after a press |
+| [WCAG 2.2, 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Nobody must drag: the buttons do all of it |
+| [Fluent 2, carousel](https://fluent2.microsoft.design/components/web/react/core/carousel/usage) | One that moves by itself needs a way to stop it. This one does not move |
+| [Ant Design, carousel](https://ant.design/components/carousel/) | Arrows and points are settings there. Here the buttons are always there when something is left |
+| Material 3, carousel | Its page has no words without its script. What the plan took from it stands in `docs/plans/ar-17/README.md`: the arrows between the items, and a link that shows all |
+
+## Decided
+
+- **Only whole pictures.** The row begins and ends at the edges of the page. Lost: a piece of the next one, which breaks the grid. The line, the words and the buttons say that there is more.
+- **A list, and not slides.** All items are always there for a screen reader, the Tab key and a page with no script. So no `aria-roledescription`: "carousel" would promise that the others are hidden.
+- **It never moves by itself.** Lost: the turning row of the plan, with a button to stop it. It takes the words away while one reads, and no case needs it.
+- **The piece of the line that is in view is thick, and the rest is thin.** Lost: a line of one thickness with the orange of portfolio and grv, which had 2.6:1 and 1.8:1 by day.
+- **A line, and not points.** Seven points for seven pictures are small to press, and twenty have no room. The line shows how much there is and where one is.
+- **The buttons go on by all that is in view,** the arrows by one. Lost: the buttons by one, with five presses for five pictures.
+- **No way round at the end.** The button is off there and keeps the focus.
+- **It is said one time, when the row stands still,** and only after a button or a key. A finger or a wheel says nothing, and an arrow on a link says nothing, for the link is heard itself.
+- **An arrow goes nowhere when the app keeps the row.** Else the focus would be on something that nobody sees.
+
+## Left out, with its reason
+
+- Small pictures to pick from, with one large: `gallery` does that.
+- An event for each scroll of a finger, and a mouse that drags. In the backlog (`docs/NEXT.md`).
+
+## Checks
+
+```
+cd ui && npx playwright test lib-picture-row
+cd ui && npx playwright test front-check -g "picture row"
+node docs/plans/ar-18/faults-40.mjs                             # 54 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.39: a name with @, and a foot bar
 
 To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with a switch for the four themes that the base draws. The address picks: `name-foot.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&text=Ask%20%40mi&at=orders` (what each does: the head of `build-39.py`).

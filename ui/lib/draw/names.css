@@ -50,3 +50,5 @@
 }
 /* AR-18.17, month and date: these names stand apart, for this row only. What one has chosen, and a point on it; a chevron of 9 by 16, and a calendar on a square of 18 */
 :root { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+/* AR-18.42, a QR code: these names stand apart, for this row only. Dark on light by night too: a camera can fail to read light squares on a dark ground */
+:root { --a-code: #101014; --a-code-ground: #fff; }
