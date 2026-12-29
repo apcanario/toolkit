@@ -76,7 +76,7 @@ test('how the steps fold: all but the first and the last two, the number in the 
   const line = (n: number, more: string) => page.evaluate(`(() => { const el = lib.breadcrumbs.make({ name: 'x', steps: Array.from({ length: ${n} }, (_, i) => ({ words: 's' + (i + 1), href: '#' + i })), ${more} }); return [[...el.firstChild.children].map(li => li.querySelector('ol') ? '(' + [...li.querySelectorAll('li')].map(x => x.textContent).join(' ') + ')' : li.textContent).join(' '), el.querySelector('button')?.ariaLabel ?? null]; })()`);
   const between = `between: { one: '{count} step', other: '{count} steps' }`;
   expect(await line(4, `here: 'now', ${between}`)).toEqual(['s1 (s2 s3) s4 now', '2 steps']); expect(await line(3, `here: 'now', ${between}`)).toEqual(['s1 (s2) s3 now', '1 step']); expect(await line(2, `here: 'now', ${between}`)).toEqual(['s1 s2 now', null]);
-  expect(await line(4, between)).toEqual(['s1 (s2) s3 s4', '1 step']); expect(await line(3, between)).toEqual(['s1 s2 s3', null]); expect(await line(5, `here: 'now'`)).toEqual(['s1 s2 s3 s4 s5 now', null]); expect(await line(1, between)).toEqual(['s1', null]);
+  expect(await line(4, between)).toEqual(['s1 (s2) s3 s4', '1 step']); expect(await line(3, between)).toEqual(['s1 s2 s3', null]); expect(await line(5, `here: 'now'`)).toEqual(['s1 s2 s3 s4 s5 now', null]); expect(await line(4, `here: 'now', between: ' '`)).toEqual(['s1 s2 s3 s4 now', null]); expect(await line(1, between)).toEqual(['s1', null]);
 });
 test('a word that a person needs and that is not there is an error with its name, and an empty list of answers is none', async ({ page }) => {
   await open(page, EMPTY);

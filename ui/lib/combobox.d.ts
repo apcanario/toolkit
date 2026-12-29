@@ -10,7 +10,7 @@ export type ComboboxDetail = OneOf<
 declare module './core.js' {
   interface Parts { 'combobox': { element: HTMLElement, detail: ComboboxDetail } }
 }
-/** make(words): the field with its list from words and answers, with this markup, for you to put into the page: label, name (of the value in a form), options and none. An option is its words, or {words, value, off}. Optional: open, the name of the button; value, that of an answer in options; hint; error; required; id, of the input. Each word goes in as text, never as HTML. For answers that a server finds write the markup by hand */
+/** make(words): the field with its list from words and answers, with this markup, for you to put into the page: label, name (of the value in a form), options and none. An option is its words, or {words, value, off}; with no value, or a blank one, the words are the value. Optional: open, the name of the button; value, that of an answer in options; hint; error; required; id, of the input. Each word goes in as text, never as HTML. For answers that a server finds write the markup by hand */
 export declare const make: (words: ComboboxWords) => HTMLElement;
 /** open(el): open the list in code. False: the field is off */
 export declare const open: (el: Element) => boolean;

@@ -1923,7 +1923,7 @@ function fit(el) {
 function make({ name, steps, here, between }) {
   needs(PART, { name, steps }, 'name', 'steps');
   const step = (...in_) => node('li', { 'data-el': 'step' }, ...in_), link = one => { needs(PART, one, 'words'); return step(node('a', { 'data-el': 'link', href: address(one.href) }, one.words)); };
-  const last = has(here) ? 1 : 2, middle = between == null ? [] : steps.slice(1, -last), after = steps.slice(1 + middle.length), line = steps.slice(0, 1).map(link);
+  const last = has(here) ? 1 : 2, middle = !has(between) ? [] : steps.slice(1, -last), after = steps.slice(1 + middle.length), line = steps.slice(0, 1).map(link);
   if (middle.length) {
     const box = node('ol', { 'data-el': 'fold' }, middle.map(link)), forms = typeof between === 'object' ? between : { other: between };
     // the form for the number: plural.js reads it from attributes

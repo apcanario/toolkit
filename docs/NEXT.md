@@ -1,7 +1,7 @@
 # Next
 
 **A component writes its own markup (2026-12-29, step AR-24.2):** `make(words)` of `dialog`, `combobox` and `breadcrumbs`. How a page uses it: `ui/docs/pages/first-component.md`, "With no markup at all". No version.
-- **Waits for Pedro:** the merge, after that of AR-24.1.
+- **Waits for Pedro:** the merge.
 - **After AR-22.2: the links between a tab and its panel.** `tabs` gets its one markup there. Then `make()` of `tabs`, from a list of names and what is in each panel, writes the ids that tie the two.
 - **For one component more:** `make()` in its script with `node()` of `ui/lib/markup.js`, its words in `calls` and `types.names` of the contract, `node ui/types.mjs`, and a line in `BY_HAND` and `MADE` of `ui/tests/lib-own-markup.spec.ts`. An address goes through `address()`. A component from which a page would only save one or two lines does not need it.
 - **For AR-24.3 (React):** `DialogWords`, `ComboboxWords` and `BreadcrumbsWords` are the types to build on. `make()` gives an element and not JSX, and reads its words one time.
