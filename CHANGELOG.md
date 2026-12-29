@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased — TK-43: a new component starts its own checks (no version)
-@@TIME@@
+TK-43 · 2026-12-29 · 09:23 to 15:12 UTC · 5 h 49 min
 - **A new component changes no shared list.** What the board, the check, the site and the tests ask of each component stands in `ui/each/<name>.json`, and before in a line in each of ten lists. `qr-code` is the first one. A line in an old list still works, and starts all; the log says so and names the file. How to add one: `ui/lib/README.md`, "A new component".
 - **A pull request that adds a component** runs its tests, the check of it in each look, its page of the site, and one pass of the shared tests over a board with its tile and a few others. Also a guide alone starts its page and no more, and the tests of some components together (the pads, the steps, the book) are left out when nothing reaches them.
 - **The file of a component can take nothing away from another one:** a selector in it that could match elsewhere is an error. The review found that hole.
