@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TR-3: a train of two, TK-48 and TK-35, on top of TR-2 (no version)
-TR-3 · 2026-12-29 · 13:28 to 14:00 UTC · 32 min
+TR-3 · 2026-12-29 · 13:28 to 14:09 UTC · 41 min
 - Two repairs of the front check that were done come to main in one. Nothing new is built, and their entries are below as they were.
 
 ## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
