@@ -34,6 +34,8 @@ function watch(el) {
     document.fonts?.addEventListener('loadingdone', later);
     // for the page itself, and not <body> and <html> with the others: when the page gets lower Safari tells of these a round after what is in them, and says so as an error
     addEventListener('resize', later);
+    const page = new MutationObserver(later);
+    for (const one of [document.documentElement, document.body]) page.observe(one, { attributes: true, attributeFilter: ['class', 'style'] });
   }
   const old = live.get(el) ?? [], now = [...placesOf(el), ...buttonsOf(el)];
   live.set(el, now);

@@ -29,7 +29,7 @@ The command that shows them: `webkitgtk/setup.sh`, and then the test by its file
 | `lib-pagination:77`, six in `lib-base` | T | WebKit has no forced colours | left out, with the reason |
 | `lib-text-editor:133`, `:166`, `lib-used-space:44`, `:50` | T | A keyboard of a phone, a finger and the accessibility tree come from Chromium's own door | left out, with the reason, as in the files beside them |
 | `board-instruments:645` | L | The board was busy for 10 s, its timer "too late" came in that stall, and it showed another look than the one in its address, though that one was there | a timer that is late itself waits once more (`within()` in `board.js`) |
-| `board-instruments:659` | L | `button-group` watches all that it stands in. When the page gets lower WebKit tells of `<html>` and `<body>` a round after what is in them, and says so as an error | it hears the window, and not these two |
+| `board-instruments:659` | L | `button-group` watches all that it stands in. When the page gets lower WebKit tells of `<html>` and `<body>` a round after what is in them, and says so as an error | it hears the window, and a new `class` or `style` of these two |
 | `board-form:212` | T | The fade was asked for by a second question. With 1 s for a frame it was over by then | asked in the frames after the press |
 | `board-form:162`, `:185`, `board-instruments:133` | | The board took too long: see below | |
 
