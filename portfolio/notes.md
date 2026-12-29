@@ -942,7 +942,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TK-38: the tests of the front check run side by side
 - **Changed:** how the tests of the front check wait. Each makes the same run as before.
 - **Decision:** runs side by side in each worker, long and short ones apart, the instruments with the load they had, and a run as one step for the test runner. Lost: 12 tabs for all, which was faster and missed a planted fault; and a tab that is used again, for 3 %.
-- **Numbers:** 570 tests on four processors, two pairs: 680 and 604 s before, 402 and 426 s after, 65 %. On GitHub 617 s before and 492 s after, one run each. The aim was 60 %.
+- **Numbers:** 570 tests on four processors, 680 and 604 s before, 449 s after. With the long ones side by side too it was 402 to 426 s, and they came to 27 s of their 30 on GitHub. There 617 s before and 498 s after, one run each. The aim was 60 %.
 - **Went wrong:** the first good number, 53 %, did not hold. On GitHub a flash of 0.4 s was over before the crowded check looked, and the longest runs passed their 30 s. And the machine itself was up to a sixth faster or slower from one run to the next, so single runs had led the choice of what to try.
 - **Picture:** none, for nothing that a person sees changed.
 

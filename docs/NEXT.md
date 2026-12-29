@@ -13,7 +13,7 @@
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
-- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. The longest are those of `pick-rows`: 21 to 25 s here. When one passes 30 s it is red: fewer tabs for `LONG`, or less in the case.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. There is none today: the longest are those of `pick-rows`, 18 s here. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
 - **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.

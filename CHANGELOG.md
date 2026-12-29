@@ -13,9 +13,9 @@ TK-40 · 2026-12-29 · 06:52 to 07:57 UTC · 1 h 5 min
 - **No part, look, state, width, rule or limit is left out on main.**
 
 ## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
-TK-38 · 2026-12-29 · 05:18 to 07:45 UTC · 147 min
-- **The step "The front check finds one planted fault per rule" takes about two thirds of its time:** 402 and 426 s, and 680 and 604 s before, on one machine with 4 processors (65 %). On GitHub 8 min 12 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
-- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now the runs of a group go on side by side (`ui/tests/front-check/side-by-side.ts`): 12 tabs in all for the short ones, 8 for the long ones.
+TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
+- **The step "The front check finds one planted fault per rule" takes about 70 % of its time:** 449 s, and 604 and 680 s before, on one machine with 4 processors. On GitHub 8 min 18 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
+- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now the runs of a group go on side by side (`ui/tests/front-check/side-by-side.ts`): 12 tabs in all for the short ones. The long ones keep one tab in each worker: beside others they passed the 30 s of a test on GitHub.
 - **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
 - **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
 - **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
