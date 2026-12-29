@@ -35,7 +35,7 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 | `tile`, `one`, `place` | px of its tile on the board, and in the view of one part in all looks, when that is not the usual one; declarations for its place in the tile |
 | `by_script`, `away` | selectors: what its script draws, so a page with no script lacks it; controls that have no box until they are used; each with `[data-part="<name>"]` |
 | `search`, `access` | the words that other kits have for it; `{ "file": its test, "wcag": the test with axe, "keys": { key of the contract: name of a test } }` |
-| `planted` | the faults that the check must find in it, as those in `DESK` of `ui/tests/front-check.spec.ts` |
+| `planted` | the faults that the check must find in it, as those in `DESK` of `ui/tests/front-check/desk.ts` |
 
 A new shared helper beside it (as `scale.js`) is free too, as long as only new or changed components take it. Then the pull request runs its tests, the check of it in each look, its page, and one pass of the shared tests over a board with this tile and a few others. A line in one of the old lists still works; it starts all, and the log says so. To see it: `TOUCHED_BASE=origin/main node ui/touched.mjs`.
 

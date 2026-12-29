@@ -1,12 +1,32 @@
 # Changelog
 
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
-TK-49 · 2026-12-29 · 18:12 to 20:15 UTC · 2 h 3 min
+TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min
 - **`chart` takes about 70 ms less of a change of look at CPU 6x:** between the four looks that draw it, in turns on one machine, 258 ms before and 182 now in the middle. The limit is 200, as before. The picture is the same: 210 pictures as markup, 70 of them and 16 pairs of the tile dot by dot.
 - **The cause:** the chart measured its words one by one, with something new in the page between two of them, so the browser worked out styles and layout 9 times and more in one change. It put each mark into the page by itself, and it had a closed table laid out to ask if it scrolls. Now 3 rounds are left: the new look, the words, the picture (`docs/plans/tk-49/README.md`).
 - **It was in all four looks that draw a chart,** and not in two. After a look with no chart, the chart comes one frame later, and no test held that time.
 - **`ui/tests/swap.spec.ts` asks it of the chart too,** each of the four looks straight after another one of them, and in each run it finds a slow chart that is planted. `ui/tests/lib-chart.spec.ts` counts the rounds, with no clock. Nine more planted faults, each found.
-- **There is not much room.** On the machine of this session, which was not quiet, five runs in a row of the last code were green, three of them only in the second measure of the judge, for one of three times was a stall. A series before it had one red of five, with grv at 204.
+- **On a normal runner of GitHub** the four looks have 118 to 132 ms (job 162780463919). On the machine of this session, which was not quiet, five runs in a row of the last code were green, three of them only in the second measure of the judge, for one of three times was a stall. A series before it had one red of five, with grv at 204.
+
+## 2026-12-29 — TK-53: the checks hold their times (no version)
+TK-53 · 2026-12-29 · 18:46 to 20:39 UTC · 1 h 53 min
+- **The check of 13 looks is one run, and was 14 tests.** Each of them opened all looks after it again, only to be compared, up to 78 visits. `node ui/front-check.mjs --apart` opens each look one time, `esc` one time more for its pieces, and compares all pairs. It runs in the job `units (design)` (`design/test_looks.py`), which ended after 5 minutes, and no more in `board`.
+- **The planted faults left `board`,** and `ui` gave half of its own away: they run in the job `design`, which ended after 3 minutes (`verify/tests/front-check.spec.ts`). The list of the faults in the parts of a desktop app is a file of its own now, `ui/tests/front-check/desk.ts`, and each second line runs in the other job.
+- **The documentation site is built one time for a run,** and was built by each worker (`ui/tests/docs-site.ts`).
+- **The four parts of `board` are cut by the times of five runs,** for each file the one in the middle (`node ui/times.mjs --write <run> <run> ...`). One run is one machine for each part, and they differ by 1.5 times.
+- **Tried and taken back:** three tests at a time in `board`. Here they gained 30 %, on GitHub almost nothing, and two tests ran into their limit.
+- **No test, fault, width, look or limit is left out or wider.** The tests that open the whole board are not cut: for the two that were looked at, nothing else sees what they would no longer see (`docs/plans/tk-53/README.md`). They still grow with each component.
+- The minutes on GitHub are in the pull request.
+
+## 2026-12-29 — AR-24: what it costs to begin with armory, beside Carbon and Material, and the plan (no version)
+AR-24 · 2026-12-29 · 19:51 to 20:11 UTC · 20 min
+- **A plan alone:** `docs/plans/ar-24/README.md`. No component, no script and no test changed.
+- **Eleven fresh agents** put a button, tabs, a dialog and a theme into an app and then changed the theme: armory 0.5.0 in plain HTML, React, Vue, Svelte and an app that exists, Carbon in three of these, MUI in two, Material Web in one. The numbers: `tries.json`; what they were told and the check: `brief.md`, `accept.mjs`.
+- **To put it in:** 3 to 8 steps with armory, against 3 in React and 4 in the app that exists with MUI. The lines by hand are near: 74 to 95, against 58 to 105.
+- **To change the theme:** 2 to 6 steps against 1 to 2, for `button`, `sheet` and `tabs` have another markup in each theme.
+- **`dialog` was used in none of the five tries:** in 0.5.0 one theme draws it. On `main` all but `rstr` do.
+- **Weight in the same React app:** 7.6 kB for the three, MUI 73.8 kB, Carbon 52.1 kB with the styles in use and 147.7 kB with all.
+- **The order:** publish `main`; `button` and `sheet`, then `tabs`, of AR-22; the page takes the theme; and an npm package after that. The rows AR-24.1 to .19 are corrected or new, each with its "done means".
 
 ## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
 AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
