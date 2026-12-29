@@ -6,6 +6,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
+- **TypeScript with `allowJs`:** the components have types now, so `tsc` can mark a line that it let through before, as a function with one value too few. Take `allowJs` out if you had it for the library alone.
 - **`rcl`: the markup of 20 components has no classes any more:** `state`, `tag`, `count`, `large-number`, `record-facts`, `nothing-here`, `person`, `cut-words`, `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. After an update copy them into your page again; `take.py` names the files. They look as before, but for `side-panel`, under Fixed. Five more things for these 20:
   - They stand in no `<div data-cell>`. One inside the box of another component, as a person in a cell of a table, needs `data-place` on itself or on a box round it.
   - A colour is changed with a name that begins with `--a-`: `:root, [data-mode], [data-size] { --a-accent: teal }`. `[data-cell] { --red: teal }` does not reach them.
@@ -35,6 +36,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
 - **One markup in 14 themes.** `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` have the components of the base too, from their values alone: their colours, typefaces, sizes, lines and corners, and no drawing of their own. Take them with `take.py --look <theme>`; the pages here do not show them live yet. Only `rstr` is without them.
 - **`ui/example/`,** an app of 20 components. Another theme is one command, and no line of the app changes.
 - **One markup for each theme.** The 20 components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.

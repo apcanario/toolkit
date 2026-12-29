@@ -1,9 +1,9 @@
 // Made by ui/types.mjs from instruments/filter-rail.json. Do not edit.
-import type { OneOf, Role } from '../core.js';
-export type RailItem = { id: string, name: string, role?: Role, count?: number, state?: 'full' | 'ring' | 'dashed' | 'hole', ways?: [string, string] };
+import type { OneOf, Id, Role } from '../core.js';
+export type RailItem = { id: Id, name: string, role?: Role, count?: number, state?: 'full' | 'ring' | 'dashed' | 'hole', ways?: [string, string] };
 export type RailSection = { id: string, name: string, kind?: 'order', items: RailItem[] };
-export type RailOrder = { id: string | null, way: 0 | 1 };
-export type RailSet = { [section: string]: string[] | RailOrder };
+export type RailOrder = { id: Id | null, way: 0 | 1 };
+export type RailSet = { [section: string]: Id[] | RailOrder };
 export type RailWords = { rail: string, count: string, every: string, all: string, none: string, which: string };
 /** before the change; preventDefault() keeps it from the screen. { phase: "set", section, set }: set is the whole of what is on, in all sections, whatever was tapped. The app puts it on its data and stores it */
 export type FilterRailDetail = OneOf<

@@ -1,5 +1,17 @@
 # Next
 
+**Types for TypeScript (2026-12-29, step AR-24.1):** each component has a `.d.ts` beside its script, made from its contract by `node ui/types.mjs`. No version.
+- **Waits for Pedro:** the merge.
+- **After a change of `events` or `calls` in a contract,** change its `types` too and run `node ui/types.mjs`. `node ui/check.mjs` names each line that is missing. A new component needs the same.
+- **Two open branches that change contracts** can both be right and be red together: run `node ui/types.mjs` after the merge.
+- **For AR-24.4 (npm):** the `.d.ts` files stand beside the scripts, so a package has them with no more work.
+- **For AR-24.3 (React):** `PartDetail<'tabs'>` and `PartElement<'tabs'>` of `core.d.ts` are the types to build on.
+- Backlog, a find: the check knows the names that the code sends when they stand in the call of `send`. It does not see the kind of a value, and not a detail that is made in another file, as in `message.js`. A test that listens to what the browser tests really send would hold both.
+- Backlog, a find: `error-page` sends `message` in its detail, and its contract does not say so.
+- Backlog, a find: the ball that a look of `sphere` gets has no types of its own names. Only who draws a look needs them.
+- Backlog, a find: `ui/breaking.mjs` does not tell an app when the functions of a contract (`calls`) or its `types` change.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
 **The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. Five runs in a row of the last code are green, three of them in the second measure of the judge. On a normal runner of GitHub the four looks have 118 to 132 ms. There is little room on the noisy machine of the session: a series before had one red of five, with grv at 204. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.

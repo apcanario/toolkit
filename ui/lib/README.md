@@ -7,6 +7,7 @@ python3 ui/gallery/front_tokens.py                        # the tokens of each l
 python3 ui/gallery/board_build.py --one-file --files      # ui/gallery/out/switchboard.html, no request; and out/site/, a look loads on touch
 cd ui && npx playwright test swap board lib               # UI_WEBKIT=1: in WebKit too
 cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a swap: alone, or the other tests are in the number
+node ui/types.mjs                                         # the types of TypeScript (<name>.d.ts) from the contracts, after each change of `events`, `calls` or `types` in one
 node ui/times.mjs                                         # where the time of the jobs goes: the newest run of main beside the one 12 before it
 TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request with your changes looks at, what it leaves out, and why
 ```
@@ -16,6 +17,7 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 | File | What it is |
 |---|---|
 | `ui/lib/<name>.js`, `<name>.css`, `parts/<name>.json`, `.html`, `.guide.json`, `.<an example>.html` | what it does, its layout, its contract, its markup, its guide |
+| `ui/lib/<name>.d.ts` | its types for TypeScript. `node ui/types.mjs` writes it from `types` in the contract, never a hand: the shapes of `detail` (`partchange`), the parts in it whose events come through (`of`), what a listener may write (`listener`), the functions that a page calls (`calls`), shapes with a name (`names`), the kind of its element (`element`). `node ui/check.mjs` is red when the words of the contract, its types, the code and the file differ |
 | `ui/lib/draw/<name>.css` | how the base draws it. Each rule begins with `[data-part="<name>"]`, or it could reach another component |
 | `ui/each/<name>.json` | what the board, the check, the site and the tests ask of each component. Before it was a line in ten shared lists |
 | `ui/each/<name>.check.mjs`, `<name>.page.js` | only when the check asks more of it than of all: `export default async ({ tab, say, snap, … }) => {}` in Node, and `export default ({ cell, settled, … }) => ({ name: () => {} })` in the browser, for `tab.do('name')` |

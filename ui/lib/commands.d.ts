@@ -2,7 +2,7 @@
 import type { OneOf } from './core.js';
 /** {open: true, item} before it opens and {open: false} before it closes; preventDefault() keeps it as it is. When a command is chosen: first {open: false, value}, then the list closes and the focus goes back, and then {value, item}: now the app runs it. So a command can open a dialog or move the focus. For a link, preventDefault() at {value, item} keeps the browser from following it. With data-asks: {text, signal}, when it opens and 200 ms after the last letter */
 export type CommandsDetail = OneOf<
-  | { open: true, item: HTMLElement }
+  | { open: true, item: HTMLElement | null }
   | { open: false, value?: string }
   | { value: string, item: HTMLElement }
   | { text: string, signal: AbortSignal }

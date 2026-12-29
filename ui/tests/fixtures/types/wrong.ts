@@ -4,6 +4,7 @@ import { show } from './lib/chart.js';
 import './lib/edit-list.js';
 import { putt } from './lib/handles.js'; // wrong: the name of a function
 import './lib/tabs.js';
+import './lib/tabz.js'; // wrong: the name of a file
 import './lib/theme.js';
 import { fill } from './lib/instruments/thread.js';
 

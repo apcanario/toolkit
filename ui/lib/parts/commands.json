@@ -60,7 +60,7 @@
   },
   "types": {
     "element": "HTMLDialogElement",
-    "partchange": ["{ open: true, item: HTMLElement }", "{ open: false, value?: string }", "{ value: string, item: HTMLElement }", "{ text: string, signal: AbortSignal }"],
+    "partchange": ["{ open: true, item: HTMLElement | null }", "{ open: false, value?: string }", "{ value: string, item: HTMLElement }", "{ text: string, signal: AbortSignal }"],
     "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "hide": "(el: HTMLDialogElement) => void" }
   },
   "keys": {
