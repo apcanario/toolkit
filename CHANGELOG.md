@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-22.1: twenty shared components get the one markup (no version)
-AR-22.1 · 2026-12-29 · 14:47 to 16:39 UTC · 1 h 52 min
+AR-22.1 · 2026-12-29 · 14:47 to 17:17 UTC · 2 h 30 min
 - **20 components that each theme drew by hand** have one markup, and their layout and default drawing in the base (`ui/lib/draw/`): `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`, and the instruments `bands`, `breath-ring` and `halo`. In rcl, esc, portfolio and grv only the character of the theme is left, in `theme.css`.
 - **The row says 22.** `scenes` and `strip` are in that 22 and also in the 8 instruments that it says not to touch. They wait for the last part.
 - **The way for all shared ones:** `take.py`, the board, the front check, the template, the documentation and "Make your kit" take a shared component from the base, an instrument and a form of a part too. The ten themes from values alone give the one markup as well, for these 20 and for `field`, `select`, `checkbox`, `radio` and `search` taken alone. Old markup in a `[data-cell]` keeps its drawing in the ten.
