@@ -15,10 +15,14 @@ AR-21.4 · 2026-12-28 · 22:30 to @END@
   - `time-field`: the time stands under its name. It stood 8 px further in;
   - from right to left, the red point of an error has its 7 px on the side of the words;
   - `switch-field`: a wrong one keeps its red line under the mouse. A black line came over it;
+  - `search`, `combobox`, `multiselect`, `tag-field` and `field-extras` that are read only have the broken line of a field that is read only. In the old drawing `search` had it, and the others looked as if one could write in them;
+  - `search` that is off: its cross is as quiet as its lens;
   - `upload`: with a file over it, the place stays full under the mouse too. It turned grey there, with its words in the colour of the page, and nobody could read them;
   - `multiselect`: one or two pixels of a letter differ by 1 of 255;
   - with forced colours the signs, the ticks, the points and the thumbs have the colours of the system;
   - the arrow "try again" of `upload` differs in 5 pixels at its edge, by at most 5 of 255.
+- **What is wrong can be read in each theme,** and what stands in a window too. portfolio fills a wrong value with its orange, and the units, the tags and the signs in the box go with it now. In grv a value to edit and a wrong place for files were dark on dark, or light on light, in a box that opens. A new test measures all of these in the four themes, right and wrong, on the page, in a box and in the head of a panel.
+- **An app with rules of its own for `label`, `li` and `input`** does not move or change them. The test knows these rules now.
 - **"Make your kit" has the base too:** it takes five of these. A kit of the four themes has the one markup, in the same box as its other components (`ui/test_make.py`, rule for rule as `take.py`).
 - **The board, the documentation, the template and each `DESIGN.md`** draw them from the base. Two faults came out on the way and are repaired: the view of one component in all themes, and the page of `field` on the site, had none of its drawing.
 - **The front check** looked for a sign that lies on the words of a field among the elements beside it. In the one markup the name and the hint stand there too, so it asks now if they are on the same line, and it measures a sign that is painted in `::before` or `::after`. The faults that a test plants in the eighteen stand in `theme.css` now, with the same results. No limit changed.

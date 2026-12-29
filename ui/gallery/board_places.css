@@ -19,5 +19,5 @@
 /* the part has the margin itself, so it is as wide in the dense size and its open list stays open */
 [data-place][data-place="form-steps"] { padding: 0; } [data-place="form-steps"] > [data-part] { padding: calc(16px - 4px * var(--a-dense)); }
 @container (max-width: 340px) { [data-place]:is([data-place="checkbox"], [data-place="radio"]) { padding-block: 10px; } }
-/* the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
-@media (prefers-reduced-motion: reduce) { [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }
+/* on the board alone, the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
+@media (prefers-reduced-motion: reduce) { [data-board-tiles] [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }

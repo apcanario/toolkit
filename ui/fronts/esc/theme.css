@@ -24,8 +24,8 @@
 /* the glass of the sheet, for a list that opens too */
 :is([data-part="combobox"], [data-part="multiselect"], [data-part="date-range"], [data-part="time-field"]) > [data-el="box"], [data-part="form-steps"] [data-el="fold"][popover] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 /* what is on is lit and not sunk, and the knob is the one of the slider */
-:is([data-part="checkbox"] [data-el="box"]:is(:checked, :indeterminate), [data-part="radio"] [data-el="box"]:checked) { border-color: var(--lit); background: var(--lit); color: var(--on-lit); }
-[data-part="switch-field"] [data-el="input"]::before { background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
+@media (forced-colors: none) { :is([data-part="checkbox"] [data-el="box"]:is(:checked, :indeterminate), [data-part="radio"] [data-el="box"]:checked) { border-color: var(--lit); background: var(--lit); color: var(--on-lit); }
+[data-part="switch-field"] [data-el="input"]::before { background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); } }
 [data-part="edit-in-place"] [data-el="save"]:active:not([aria-disabled="true"]) { box-shadow: var(--shadow-pressed); }
 [data-part="form"] [data-mended] > [data-el="to"] { color: var(--a-quiet); }
 /* a hand over a day, on the glass and in the dark, leaves its number 4.5 to 1 */
