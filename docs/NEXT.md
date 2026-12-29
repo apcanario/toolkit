@@ -7,7 +7,7 @@
 - Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
 - Backlog: the free line under a field is 20 px, and an error in the letters of rcl needs 23. So a form moves by 3 px when one comes. rcl had it before.
 - Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two.
-- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click` and `several-notes`: their `li` has no margin and no padding of its own in `ui/lib/draw/`. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
+- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click`, `several-notes` and `two-lists`: their `li` has no margin and no padding, and in `two-lists` no colour, of its own in `ui/lib/draw/`. A rule for the width of each `input` makes the hue of `any-colour` narrower. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
 

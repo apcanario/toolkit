@@ -135,7 +135,7 @@ const far = (a: string, b: string) => { const [x, y] = [a, b].map(c => c.match(/
 // what is wrong can have a ground of its own, and a box that opens too: the words and the signs go with it
 for (const theme of THEMES) test(`${theme}: what one fills in can be read, right and wrong, on the page, in a box that opens and in the head of a panel`, async ({ page }) => {
   const HOSTS = { page: (h: string) => h, box: (h: string) => `<div data-part="popover" popover="manual" style="position: static; display: block; opacity: 1; width: 340px">${h}</div>`, head: (h: string) => `<div data-part="side-panel" style="position: static; display: block; opacity: 1; width: 340px"><div data-el="head" style="display: block">${h}</div></div>` };
-  const body = Object.entries(HOSTS).map(([host, round]) => ['right', 'wrong'].map(is => FORMS.map(p => `<section data-host="${host}" data-was="${is}" data-p="${p}">${round(readFileSync(join(UI, 'lib/parts', `${p}.html`), 'utf8'))}</section>`).join('')).join('')).join('');
+  const body = Object.entries(HOSTS).map(([host, round]) => ['right', 'wrong'].map(is => [...FORMS, 'any-colour', 'two-lists', 'comments'].map(p => `<section data-host="${host}" data-was="${is}" data-p="${p}">${round(readFileSync(join(UI, 'lib/parts', `${p}.html`), 'utf8'))}</section>`).join('')).join('')).join('');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const mode of ['light', 'dark']) {
     await app(page, theme, { body, mode });
@@ -154,7 +154,7 @@ for (const theme of THEMES) test(`${theme}: what one fills in can be read, right
       const weak: string[] = [];
       for (const e of document.querySelectorAll<HTMLElement>('section :is([data-part], [data-el])')) {
         if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="told"], :disabled, [aria-disabled="true"]') || e.closest('label')?.querySelector(':disabled')) continue;
-        const at = e.closest<HTMLElement>('section')!.dataset, name = `${at.host} ${at.was} ${at.p} ${e.dataset.el ?? e.dataset.part}`, look = (what: string, colour: string, ground: string[], least: number) => { const [x, y] = [light(lay(ground)), light(lay([...ground, colour]))].sort((p, q) => q - p), r = (x + .05) / (y + .05); if (r < least) weak.push(`${name}${what} ${r.toFixed(2)}`); };
+        const at = e.closest<HTMLElement>('section[data-host]')!.dataset, name = `${at.host} ${at.was} ${at.p} ${e.dataset.el ?? e.dataset.part}`, look = (what: string, colour: string, ground: string[], least: number) => { const [x, y] = [light(lay(ground)), light(lay([...ground, colour]))].sort((p, q) => q - p), r = (x + .05) / (y + .05); if (r < least) weak.push(`${name}${what} ${r.toFixed(2)}`); };
         if ([...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) || e.matches('select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])') && (e as HTMLInputElement).value) look('', getComputedStyle(e).color, under(e), 4.5);
         for (const pseudo of ['::before', '::after']) { const s = getComputedStyle(e, pseudo); if (!['none', 'normal'].includes(s.content) && s.clipPath !== 'none' && +s.opacity > .5) look(pseudo, s.backgroundColor, under(e.matches('[data-part="select"], [data-part="search"]') ? e.querySelector('[data-el="input"]')! : e).concat(pseudo === '::after' && e.matches('[data-el="option"]') ? getComputedStyle(e, '::before').backgroundColor : []), 3); } // a tick lies on its square
       }
