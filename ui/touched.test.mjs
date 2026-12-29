@@ -131,6 +131,8 @@ test('a job that cannot fetch the base says that it stands alone, and a part of 
 test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
   assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['b', 'a'], 2), [10, 100]);
   assert.deepEqual(weights({ a: [10, 300], b: [10, 100] }, ['a', 'b', 'c'], 4).map(Math.round), [3, 3, 3, 11]);
+  // the first part has 100 s beside these, so it gets fewer of them
+  assert.deepEqual(weights({ a: [10, 100], b: [100, 100] }, ['a', 'b'], 2, 100), [5, 105]);
   const log = '2026-12-29T06:32:19.2Z   ✓  808 [chromium] › tests/lib-a.spec.ts:1:3 › words (with these) (1.5s)\n  -  809 [chromium] › tests/lib-a.spec.ts:2:3 › left out\n  ✓   1 tests/b.spec.ts:1:1 › c (500ms)\n';
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
 });

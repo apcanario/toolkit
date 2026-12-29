@@ -24,7 +24,7 @@ function fit(el) {
 }
 let sizes, frame = 0;
 /** All that it stands in. The nearest one can be as wide as the group, and then only one farther out knows of more room. */
-const placesOf = el => { const out = []; for (let one = el; (one = one.parentElement ?? one.getRootNode().host);) out.push(one); return out; };
+const placesOf = el => { const out = []; for (let one = el; (one = one.parentElement ?? one.getRootNode().host) && !(one === document.body && out.length) && one !== document.documentElement;) out.push(one); return out; };
 /** The place decides and not the group: under each other it is narrow, and would never hear that there is room again. */
 function watch(el) {
   // in the next frame, for a new size inside this answer would be a second one, and the browser says so as an error
@@ -32,6 +32,10 @@ function watch(el) {
     const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { for (const one of live.keys()) if (one.isConnected) fit(one); }); };
     sizes = new ResizeObserver(records => { let on = false; for (const { target, contentRect: { width } } of records) if (widths.get(target) !== width) { widths.set(target, width); on = true; } if (on) later(); });
     document.fonts?.addEventListener('loadingdone', later);
+    // for the page itself, and not <body> and <html> with the others: when the page gets lower Safari tells of these a round after what is in them, and says so as an error
+    addEventListener('resize', later);
+    const page = new MutationObserver(later);
+    for (const one of [document.documentElement, document.body]) page.observe(one, { attributes: true, attributeFilter: ['class', 'style'] });
   }
   const old = live.get(el) ?? [], now = [...placesOf(el), ...buttonsOf(el)];
   live.set(el, now);

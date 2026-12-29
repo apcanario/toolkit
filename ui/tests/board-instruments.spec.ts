@@ -9,7 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
 
-test.describe.configure({ timeout: 90_000 });
+// in WebKit with no graphics card a change of look takes 1 to 2 s, and some of these go through all of them
+test.describe.configure({ timeout: process.env.UI_WEBKIT ? 240_000 : 90_000 });
 const OUT = new URL('../gallery/out/', import.meta.url), FILE = new URL('switchboard.html', OUT).href;
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const NAMES = ['D3', 'A3', 'B♭3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4'];
@@ -350,7 +351,12 @@ test('in the frame of a change of look the browser works out the years in view a
     await new Promise<void>(done => requestAnimationFrame(() => setTimeout(() => setTimeout(done))));
     return { now, before, during, after: place(), later: rows() };
   }, look);
-  await expect.poll(() => thread.evaluate(cell => cell.querySelectorAll('[data-view="in"]').length === 4 && !(cell.querySelector('[data-year]') as HTMLElement).matches('[data-view="in"]'))).toBe(true);
+  // a year that was never drawn has a guessed height, and its real one some frames after it is told that it is near: that is the scroll and no change of look. So the list stands still first, for ten frames and by no clock
+  await expect.poll(() => thread.evaluate(async cell => {
+    const box = cell.querySelector('[data-el="years"]')!, high = box.scrollHeight;
+    for (let i = 0; i < 10; i++) { await new Promise(done => requestAnimationFrame(() => setTimeout(done))); if (box.scrollHeight !== high) return false; }
+    return cell.querySelectorAll('[data-view="in"]').length === 4 && !(cell.querySelector('[data-year]') as HTMLElement).matches('[data-view="in"]');
+  })).toBe(true);
   const { now, before, during, after, later } = await change('minimal');
   expect([...new Set(now)].sort()).toEqual(['in visible', 'out hidden']);
   expect(now.filter(r => r === 'in visible')).toHaveLength(4);

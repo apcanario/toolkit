@@ -2,6 +2,7 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { LOOKS } from './looks';
+import { fontsHere } from './drawn';
 
 const PAGE = 'file://' + fileURLToPath(new URL('../../docs/plans/i10/book.html', import.meta.url));
 const KINDS = ['glossary', 'picture-dictionary', 'film', 'language'], HALVES = [0, 4, 8, 11].map((from, i, all) => LOOKS.slice(from, all[i + 1])), NTH = ['first', 'second', 'third', 'fourth'];
@@ -14,7 +15,7 @@ async function open(page: Page, { width = 390, height = 844, mode = 'light' as '
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
   await page.goto(PAGE);
-  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await fontsHere(page);
 }
 /** What a person did before the picture: a search with a mark and groups that are off; the large view; a film that plays. */
 const STATES: Record<string, (at: Locator) => Promise<unknown>> = {

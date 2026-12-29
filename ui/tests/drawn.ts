@@ -11,3 +11,5 @@ export const paintedWhole = async (page: Page) => {
   await page.evaluate(() => new Promise<void>(done => { const all = document.documentElement.style; all.display = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { all.display = ''; done(); })); }));
   await drawn(page);
 };
+/** All fonts of the page are loaded. A stand-in is a font of the machine, local(): it can be away, and WebKit says so as an error. Then nothing is missing, for the page takes the next one. */
+export const fontsHere = async (page: Page) => { await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(e => { if (!f.family.includes('stand-in')) throw e; })))); };
