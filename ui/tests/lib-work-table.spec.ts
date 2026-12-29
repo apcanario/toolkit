@@ -105,6 +105,15 @@ test('long words are cut, and one button shows all of them whole; a name and a n
   expect(await cut()).toEqual([true, true, true]); await expect(whole).toHaveAttribute('aria-pressed', 'false'); await whole.click(); await drawn(page); await expect(whole).toHaveAttribute('aria-pressed', 'true'); expect(await cut()).toEqual([]);
   expect(await told(page)).toEqual([{ of: 'work', whole: true }]); await page.evaluate(() => { (window as any).no = (d: any) => 'whole' in d; }); await whole.click(); await drawn(page); expect(await cut()).toEqual([]);
 });
+for (const dir of ['', 'rtl']) test(`a place to the side that the app sets just before or just after a focus stays${dir && ', from right to left'}`, async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'a limit in Safari, that lib/work-table.js names: it cannot be told from the scroll of the browser itself');
+  await open(page, table(lines(40, 14), { more: ' data-fixed="2"', columns: 14 }), { css: CSS, dir });
+  for (const order of ['before', 'after']) {
+    await page.evaluate(() => { const w = window as any; w.one('#box').scrollLeft = 0; document.querySelector<HTMLElement>('body')!.focus(); (document.activeElement as HTMLElement)?.blur(); }); await drawnAfter(page, 60);
+    await page.evaluate(([order, x]) => { const w = window as any, go = () => { w.one('#box').scrollLeft = x; }; if (order === 'before') go(); w.one('thead button').focus(); if (order === 'after') go(); }, [order, dir ? -200 : 200] as const); await drawnAfter(page, 100);
+    expect(await page.locator('#box').evaluate(e => Math.abs(e.scrollLeft)), order).toBe(200);
+  }
+});
 for (const dir of ['', 'rtl']) test(`two columns stay, and the buttons at the end; nothing with the focus lies under them${dir && ', from right to left'}`, async ({ page }) => {
   await open(page, table(lines(40, 14), { more: ' data-fixed="2"', columns: 14 }), { css: CSS, dir }); await drawn(page);
   /** From the side where a line begins: where a cell of the third row starts and ends, in the box. */

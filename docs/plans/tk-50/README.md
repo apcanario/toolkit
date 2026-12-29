@@ -58,7 +58,7 @@ After TK-46 the night was still red for more than time. Handles, stage, signatur
 | Test | | Cause | Repair |
 |---|---|---|---|
 | `lib-handles`, hidden and shown | L, in each browser | hidden, written and shown again before a picture came: no observer of a size hears of it, and the box lay outside the work | `put()` looks once more in the next frame |
-| `lib-work-table`, two columns stay | L | WebKit scrolls to the side for a cell that stays, and before it says `focusin` | the part notes the place at a scroll and at a key, and puts it back for a cell that stays |
+| `lib-work-table`, two columns stay | L | WebKit scrolls to the side for a cell that stays, and before it says `focusin` | the part notes the place at a scroll and at a key, and puts it back for a cell that stays, in Safari alone. A place that an app sets in the same moment as the focus cannot be told from it there |
 | `lib-docs`, axe on `parts/handpan` | L | a row of the menu lay 23.5 px over the name of its group, for WebKit scrolls by whole px. axe asks for 24 | 6 px of the row go under the name, and not 4: 2 px to spare on both sides |
 | by finger, in `handles`, `stage`, `signature`, `compare`, `doors`, `page-strip` | T | the finger of these tests came from Chromium's own door | `ui/tests/finger.ts`: in WebKit the page gets the events of a finger, and the test scrolls by the rules of the browser (`touch-action`, `preventDefault`). None is left out |
 | `lib-number-field`, with a finger | T | Playwright's tap in WebKit has no pointer events of a finger | `tap()` of `lib-bare.ts` |
@@ -83,4 +83,4 @@ Each part has 20 minutes. On 29 December the same tests took a part 17 minutes i
 
 ## The limits of the tests
 
-A question of `expect` waits 10 s in WebKit, and TK-46 gave it 15. It cannot go back to the 5 of Chromium: with three workers a cold board needs more until its look is on (run 52607465133). The tests of the instruments have 90 s again, and had 240. `lib-front-seeds` takes 200 pictures of a high page, 30 to 80 s and once more than 90, and has 180 in WebKit. The limit of a test stays 90 s: tests that go through all looks take 30 to 78 s on GitHub (`lib-steps:344`, `lib-reading:118`, `lib-handbook:110`, `lib-sphere:542`, `board:133`, `lib-book:115`).
+A question of `expect` waits 10 s in WebKit, and TK-46 gave it 15. It cannot go back to the 5 of Chromium: with three workers a cold board needs more until its look is on (run 52607465133). One question, about ten frames that stand still (`board-instruments:343`), keeps the 15 s in WebKit. The tests of the instruments have 90 s again, and had 240. `lib-front-seeds` takes 200 pictures of a high page, 30 to 80 s and once more than 90, and has 180 in WebKit. The limit of a test stays 90 s: tests that go through all looks take 30 to 78 s on GitHub (`lib-steps:344`, `lib-reading:118`, `lib-handbook:110`, `lib-sphere:542`, `board:133`, `lib-book:115`).
