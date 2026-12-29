@@ -62,7 +62,7 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
         else:
             each = []
             for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
-                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+)?", one.strip(), re.S).groups()
+                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+(?:\([\w-]+\))?)?", one.strip(), re.S).groups()
                 each.append(f"{before}:where({sel}){apart if page else ''}{tail or ''}")
             out += f"{', '.join(each)} {{{body}}}\n"
     return out

@@ -1,0 +1,11 @@
+/* The layout of a text editor, one for all looks: the bar over the text, and the text, which scrolls by itself, so the bar is always in reach. No colour, no gap: a look gives them, and the greatest height of the text with --editor-high. The place of the box: hang.css. :where() has no weight, so one class of a look wins. */
+:where([data-part="text-editor"]) { display: block; position: relative; min-width: 0; }
+/* each space counts, and a long address stays in its line. pre-wrap: else the browser would type a space that does not break */
+:where([data-part="text-editor"] > [data-el="area"]) { box-sizing: border-box; display: block; min-width: 0; min-height: 8em; max-height: var(--editor-high, 24em); overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; tab-size: 4; }
+:where([data-part="text-editor"] > [data-el="area"] > *) { margin-block: 0; }
+:where([data-part="text-editor"] [data-el="address"]) { box-sizing: border-box; display: block; width: 100%; min-width: 0; }
+:where([data-part="text-editor"] [data-el="answers"]) { display: flex; flex-wrap: wrap; }
+/* what a person has to see when nothing is there yet */
+:where([data-part="text-editor"] > [data-el="area"][data-empty][aria-placeholder] > :first-child)::before { content: attr(aria-placeholder); float: inline-start; height: 0; pointer-events: none; }
+/* the value: never seen. It has a box, for the browser leads the focus to one that is missing. Its words are not laid out: with a long text each letter would wait for that */
+[data-part="text-editor"] > [data-el="input"] { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); resize: none; white-space: pre; content-visibility: hidden; pointer-events: none; }

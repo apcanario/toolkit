@@ -58,6 +58,7 @@ import './large-picture.js';
 import './machine-mark.js';
 import './old-notes.js';
 import './at-name.js';
+import './text-editor.js';
 import './foot-bar.js';
 import './any-colour.js';
 import './month.js';

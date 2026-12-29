@@ -73,7 +73,8 @@
     "field",
     "combobox",
     "tag-field",
-    "comments"
+    "comments",
+    "text-editor"
   ],
   "status": {
     "state": "progress",

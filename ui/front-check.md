@@ -130,6 +130,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **Month, and date** are drawn there too, by the base in each theme with a `theme.css`. In both the picked day, today and a day that is not free must each be told from the others. A date is looked at closed and open. In a place of 358 px a day has 44 px; in a narrower one it has a seventh of the room, and only its height is held to 44.
 
+**A text editor** is drawn there too, by the base in each theme with a `theme.css`. It is looked at closed and with the box for a link open, with a wrong address, and after a paste whose picture was left out.
+
 **Any colour, and stars** are drawn there too, by the base in each theme with a `theme.css`. Any colour is looked at closed and open, with no colour beside white, and with a code that is none. In the stars a full one must be told from an empty one with no colour, both where one gives them and in a score. A star that is full because a later one is chosen is not looked at alone.
 
 **A floating button, and two lists** are drawn there too, by the base. The button is looked at closed, with its menu, and small: then it is a square with its sign, and never less than a finger needs. The two lists are looked at with ticks, with nothing in one of them, with a search that finds nothing, and with one that went over just now, which must be told with no colour.
