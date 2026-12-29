@@ -8,14 +8,14 @@
 
 ## What the base holds
 
-- **88 components:** their markup, their layout, a default drawing and each state, light and dark, large and dense, right to left, forced colours.
+- **90 components:** their markup, their layout, a default drawing and each state, light and dark, large and dense, right to left, forced colours.
 - **163 names.** A theme gives those that it wants. The ten themes from values alone give 25 to 44, in 0.8 to 1.8 kB, with no rule for any component. `ui/test_base.py` lets no rule in.
 
 ## What a theme still draws by hand
 
 | Theme | Names | Rules of its own | kB |
 |---|---|---|---|
-| rcl | 47 | 68 | 14.3 |
+| rcl | 47 | 70 | 14.7 |
 | esc | 63 | 45 | 11.8 |
 | portfolio | 51 | 37 | 9.3 |
 | grv | 58 | 105 | 31.5 |
@@ -41,7 +41,7 @@
 - **The ten are not on the board, and the front check does not hold them.** It takes 13.5 minutes for four looks, of 30. A run in a copy, with `dialog`, `pagination`, `record-facts` and `top-bar`, found these, still open:
   - `record-facts`: a title beside its button does not wrap. In rlx it goes 33 px out at each width; in minimal and eightbit at 320 px.
   - `top-bar`: the name of the page is cut at 320 px in academy, rdr and wado. In eightbit it has no room at all in a tile of the board.
-- **The other 59 components in the ten themes** were not looked at one by one. They have the names, and nobody saw them.
+- **The other 61 components in the ten themes** were not looked at one by one. They have the names, and nobody saw them.
 - **Eight drawings of the base write a size of letters themselves,** as 19 px in `top-bar`. A face that needs large letters, as that of rlx, is small there.
 - **Words over a gradient** are not measured by the test of the app (esc, and a few in the other three). The front check measures them on the board.
 - **A client who begins with nothing.** The ten had tokens already. How long a stranger needs for a theme was not measured.

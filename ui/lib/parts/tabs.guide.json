@@ -13,7 +13,8 @@
     { "say": "the views are steps that come in an order", "instead": "pager", "why": "tabs say that any order is right" },
     { "say": "one block opens and closes", "instead": "disclosure", "why": "tabs always show one panel" },
     { "say": "the names do not fit in one row at 320 px", "instead": "many-tabs", "why": "this component has no way to scroll or fold a row, so words are cut; that one puts the rest into a menu" },
-    { "say": "the names are headings of one long page", "instead": "contents", "why": "all of the text stays there, and the list goes along with the scroll" }
+    { "say": "the names are headings of one long page", "instead": "contents", "why": "all of the text stays there, and the list goes along with the scroll" },
+    { "say": "the row of them says something, as rooms or floors, and one should see what stands before and after the open one", "instead": "doors", "why": "each panel opens beside its own name, and the others stay in view as strips" }
   ],
   "app_gives": [
     "a name for the group (aria-label)",

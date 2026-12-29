@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/compare.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } [data-part="compare"] { gap: 8px; max-width: 640px; } button { min-width: 44px; min-height: 44px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-pressed="true"] { background: #161616; color: #fff; } button[aria-disabled="true"] { border-color: #767676; color: #767676; } button:focus-visible { outline: 2px solid #161616; outline-offset: 2px; } [data-el="stage"] { background: #fff; } [data-el="stage"]::before { background: #161616; box-shadow: 0 0 0 1px #fff; } [data-el="stage"]::after { border: 1px solid #161616; background: linear-gradient(#161616 0 0) 50% 50% / 2px 40% no-repeat #fff; } [data-el="stage"]:has(> :focus-visible)::after { outline: 3px solid #161616; outline-offset: 2px; } [data-el="second"] { background: #fff; } [data-el="foot"] > * { gap: 4px; } button[data-sign]::before { content: attr(data-char); }</style>
+
+<main>
+<div data-part="compare" data-el="compare" aria-label="Two houses">
+<div data-el="names"><button type="button" data-part="button" data-controlled data-el="first-name">Mill Street</button><button type="button" data-part="button" data-controlled data-el="second-name">Harbour Street</button></div>
+<div data-el="stage"><div data-el="first"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 80 60'%3E%3Cpath fill='%23d5d3cd' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%238f8b83' d='M0 54h80v6h-80z'/%3E%3Cpath fill='%23b9b3a6' d='M14 10h52v44h-52z'/%3E%3Cpath fill='%236f6a60' d='M12 7h56v3h-56z'/%3E%3Cpath fill='%238a8376' d='M20 15h6v9h-6zM37 15h6v9h-6zM20 29h6v9h-6zM37 29h6v9h-6z'/%3E%3Cpath fill='%23a49d8f' d='M54 15h6v9h-6zM54 29h6v9h-6z'/%3E%3Cpath fill='%237a7367' d='M20 43h10v11h-10zM37 43h23v7h-23z'/%3E%3C/svg%3E" alt="The front of the house in 2019: grey, with walls where windows were" width="800" height="600"></div><div data-el="second"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 80 60'%3E%3Cpath fill='%23dbe4e8' d='M0 0h80v60h-80z'/%3E%3Cpath fill='%2341525b' d='M30 14h44v46h-44zM8 30h22v30h-22z'/%3E%3Cpath fill='%23f1efe9' d='M36 20h12v8h-12zM56 20h12v8h-12zM12 38h8v8h-8z'/%3E%3C/svg%3E" alt="Another house, in another street" width="320" height="240"></div><input type="range" data-el="line" min="0" max="100" value="50" aria-label="How much of each one sees"></div>
+<div data-el="foot"><div><button type="button" data-part="button" data-el="less" data-sign="minus" data-char="−" aria-label="Smaller"></button><output data-el="size" data-text="{n} %">100 %</output><button type="button" data-part="button" data-el="more" data-sign="plus" data-char="+" aria-label="Larger"></button></div><div data-el="moves" role="group" aria-label="Move the picture" hidden><button type="button" data-part="button" data-el="left" data-sign="left" data-char="←" aria-label="To the left"></button><button type="button" data-part="button" data-el="up" data-sign="up" data-char="↑" aria-label="Up"></button><button type="button" data-part="button" data-el="down" data-sign="down" data-char="↓" aria-label="Down"></button><button type="button" data-part="button" data-el="right" data-sign="right" data-char="→" aria-label="To the right"></button></div></div>
+</div>
+</main>
+
+<script type="module">
+import './lib/compare.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

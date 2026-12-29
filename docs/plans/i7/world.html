@@ -132,6 +132,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -530,6 +531,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -930,6 +932,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -1217,6 +1220,7 @@ background: var(--ground);
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -1507,6 +1511,7 @@ background: var(--ground);
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -1887,6 +1892,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -2269,6 +2275,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -2648,6 +2655,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -3030,6 +3038,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -3383,6 +3392,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -3739,6 +3749,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -4000,6 +4011,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -4263,6 +4275,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -4670,6 +4683,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -5080,6 +5094,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -5371,6 +5386,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -5665,6 +5681,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -5988,6 +6005,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -6314,6 +6332,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -6549,6 +6568,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -6786,6 +6806,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -6986,6 +7007,7 @@ h2, h3 { font: inherit; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -7188,6 +7210,7 @@ h2, h3 { font: inherit; }
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -7384,6 +7407,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -7583,6 +7607,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -7860,6 +7885,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -8141,6 +8167,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -8351,6 +8378,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -8565,6 +8593,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -8782,6 +8811,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 [data-part="thread"] [data-el="turn"] { box-sizing: border-box; flex: none; min-width: 44px; height: 44px; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] > [data-el="years"] { position: relative; box-sizing: border-box; min-height: 0; margin: 0; padding: 12px 12px 32px; overflow: hidden auto; overscroll-behavior: auto; list-style: none; --thread-side: clamp(84px, 32cqw, 240px); --thread-x: 20px; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; contain-intrinsic-size: auto 112px; }
+[data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 [data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(96px, 2 * var(--thread-r) + 34px); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
@@ -10088,7 +10118,7 @@ function draw(w) {
   const turn = named(part, 'turn');
   if (turn) set(turn, 'aria-pressed', w.order === 'start');
   rove(w);
-  for (const r of rows) if (r.dataset.year) eyes.observe(r);
+  for (const r of rows) { views.observe(r); if (r.dataset.year) eyes.observe(r); }
 }
 function gap(w, from, to) {
   const li = make('li', { gap: from }), span = make('span', {}, plural(w, w.words.gap, to - from + 1, { from, to }));
@@ -10146,6 +10176,9 @@ const eyes = new IntersectionObserver(list => { for (const { target, isIntersect
   if (isIntersecting) { w.seen.add(+target.dataset.year); target.dataset.seen = ''; }
   moons(w, target, isIntersecting);
 } }, { rootMargin: '0px 0px -24px 0px' });
+
+/** Each row says if it is in view (data-view: in, out), for thread.css and for an app that shows another look: a silence too, and to the edge of the box itself. Until the browser has told it, it says nothing. */
+const views = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) target.dataset.view = isIntersecting ? 'in' : 'out'; });
 
 // ---- what is open, what is chosen ----
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('thread: fill() comes first'); return w; };

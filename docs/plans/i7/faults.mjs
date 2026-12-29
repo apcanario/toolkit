@@ -49,6 +49,7 @@ export const FAULTS = [
   { name: 'a name that went never comes back', file: S, from: 'if (now - gone < long) return waits = true;', to: 'return waits = true;' },
   { name: 'a name reads as that of another mark', file: S, from: 'Math.max(marks[k + 3], own + clear)', to: 'marks[k + 3]' },
   { name: 'a line goes through a name with no ground', file: S, from: 'if (!w.open) return false;', to: 'return false;' },
+  { name: 'a row does not say if it is in view', file: T, from: 'views.observe(r); ', to: '' },
   { name: 'the name of what is chosen blinks on its way', file: S, from: '? w.flight.part < ARRIVED :', to: '? false :' },
 ];
 
