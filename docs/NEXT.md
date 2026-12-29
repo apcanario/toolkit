@@ -1,5 +1,14 @@
 # Next
 
+**Stage (2026-12-29, step AR-23.6):** the component `undo`, the steps of a whole tool back and forward, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-23/README.md`, "Undo". No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-6.jpg`, `desktop-6.jpg` and `themes-6.jpg`, and the merge.
+- It stands in the shared lists. When #200 (TK-43) is in main its lines there can go into one file, `ui/each/undo.json`.
+- Backlog: `undo` in a `toolbar`. Today a tool there calls `back()` and `forward()`.
+- Backlog: small steps of one kind as one step, such as ten presses of an arrow.
+- Backlog: the list of the steps, to go back more than one at once.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real Mac (its keys are tested with another name of the machine), a screen reader.
+
 **A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
@@ -52,7 +61,7 @@
 - Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
-**Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
+**The stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
 - **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.
 - **`stage` is a component and an engine too** (`engines/stage/`, a canvas with its frames). `take.py stage` brings the component, and the engine with `--engines`. Backlog: another name for the engine, with the next version.

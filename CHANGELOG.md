@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.6: undo, the steps of a whole tool (no version)
+AR-23.6 · 2026-12-29 · 16:00 to 16:41 UTC · 41 min
+- **`undo`:** steps back and forward by two buttons and by Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). The app calls `did(part, { words, back, forward })` for each thing that a person did, and the component holds the order. `back()`, `forward()`, `clear()` and `stepsOf()` are for the app.
+- **In a field the keys take back the typing,** outside it the step of the tool. No key goes on to the browser there, for Chrome would take back the typing in a field that was left.
+- **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
+- **A limit:** 100 steps, or `data-most`. The oldest go.
+- A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of their code changed.
+- 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
+
 ## 2026-12-29 — TR-5: a train of four, TR-4, the repair of TK-45, AR-23.4 and TK-43 (no version)
 TR-5 · 2026-12-29 · 15:59 to 16:50 UTC · 51 min
 - Four pull requests that were done come to main in one; TR-4 (#199) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

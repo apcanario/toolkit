@@ -301,6 +301,12 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['chart: a foot that is not 0 looks as 0', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-broken] { stroke-dasharray: none; stroke-width: 1px; }']], ['state / chart / scale not from 0'], undefined, ['rest']],
   ['chart: no focus mark on the plot', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="hand"]:focus-visible { outline: none; } [data-part="chart"] svg [data-el="cross"] { opacity: 0; }']], ['focus / chart / dense, focus', 'focus / chart / focus', 'state / chart / a row is read']],
   ['chart: weak words at the axis', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="tick"] { color: var(--line); }']], ['contrast / chart / as it opens', 'contrast / chart / points along a scale', 'contrast / chart / rows with no place', 'contrast / chart / scale not from 0']],
+  // step AR-23.6
+  ['undo', ['undo'], [], []],
+  ['undo: a button with no step left looks as the other', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"][aria-disabled="true"] { border-style: solid; --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / undo / at an end']],
+  ['undo: no focus mark', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"]:focus-visible { outline: none; }']], ['focus / undo / dense, focus', 'focus / undo / focus']],
+  ['undo: weak words of what went back', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-el="said"] { color: var(--line); }']], ['contrast / undo / as it opens']],
+  ['undo: buttons that are too small for a finger', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"] { min-height: calc(30px - 4px * var(--a-dense)); }']], ['hit size / undo']],
   // step AR-23.2
   ['a file preview, and an upload that is filled and saves', ['file-preview', 'upload'], [], []],
   ['file preview: broken looks as no picture', ['file-preview'], [['theme.css', null, '[data-part="file-preview"][data-is="broken"] [data-el="kind"] { clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); } [data-part="file-preview"] [data-el="broken"] { visibility: hidden; }']], ['state / file-preview / broken']],

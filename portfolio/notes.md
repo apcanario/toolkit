@@ -1095,3 +1095,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 25 files with a conflict in the merge of TK-43, many of them in a list that is one line of many words. Put together word by word, 10 places in 7 files were left for a person.
 - **Went wrong:** TK-43 had moved the wait for the letters to a new file while TK-46 repaired it in the old one. git showed a conflict in the old file only, and with the new one taken as it was the repair would have been lost, in a test that is red in WebKit alone. A list of all lines that each branch had added found it. Two style sheets of the board were taken for generated files, and a count of the names in each file found that.
 - **Picture:** none of its own.
+
+### AR-23.6: undo, the steps of a whole tool
+- **Changed:** `undo`, two buttons and the keys, for the steps of a whole tool. Before, three components had a last step of their own, and nothing held one order for all.
+- **Decision:** the app gives two functions and a few words for each step; lost: a picture of the whole work after each one. In a field the keys stay the browser's, also when no typing is left; lost: the step of the tool then, for one key would do two things. The sentence is seen and not only heard, and has its room from the beginning.
+- **Numbers:** 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look, each found; 100 steps as the limit. No rule in a theme.
+- **Went wrong:** four of the first 44 planted faults were not found, and each time the test was too weak: one measured the page at a width where nothing had to go under the buttons. A fresh reviewer found one error: an app that gives one object for two steps got them back in the wrong order. And the page moved by a row when it was dense, which the text said it never did. Chrome has one list of the typing for all fields of a page, so a key outside a field changes one that nobody looks at; a test found it.
+- **Picture:** `docs/plans/ar-23/phone-6.jpg`, `docs/plans/ar-23/desktop-6.jpg`, `docs/plans/ar-23/themes-6.jpg`
