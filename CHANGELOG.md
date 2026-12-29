@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
-AR-18.43 · 2026-12-29 · 03:49 to 06:50 UTC · 181 min
+AR-18.43 · 2026-12-29 · 03:49 to 07:32 UTC · 223 min
 - **`chart`:** the numbers of a table as lines. The native table stands in the component, closed under the picture, and is the only place of the numbers. With no script it is there, open.
 - **Honest:** an empty cell is a gap in the line. The scale begins at 0; where that would make all lines flat it begins later, says so in words beside the unit, and its foot is a broken line. Rows with a date stand where the date is.
 - **Right with no colour:** each line has a stroke, a point and a name of its own, and the main one is thick. The front check measures it.
