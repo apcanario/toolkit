@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""What one component more costs the tests of the documentation: a copy of ui/ as it is, and one with 20 components more, each built one time and checked two times.
+"""What one component more costs the tests of the documentation: a copy of ui/ as it is, and one with 80 components more, each built one time and checked five times.
 
     python3 docs/plans/tk-54/growth.py        about a minute
 
-The second check is what a planted fault costs: 51 of them, and 8 builds and 7 first checks, are in ui/test_docs.py. Seconds of one processor.
+A check again is what a planted fault costs, the fastest of four: 52 of them, 9 builds and 7 first checks are in ui/test_docs.py. Seconds of one processor, on a machine that does nothing else.
 """
 import sys
 import tempfile
@@ -15,7 +15,7 @@ sys.path.insert(0, str(UI))
 import side_by_side  # noqa: E402
 import test_docs  # noqa: E402
 
-MORE, FAULTS, BUILDS, FIRST = 20, 51, 9, 7
+MORE, FAULTS, BUILDS, FIRST = 80, 52, 9, 7
 
 
 def costs(more: int) -> list:
@@ -25,15 +25,16 @@ def costs(more: int) -> list:
             for f in (ui / "lib" / "parts").glob("fit.*"):
                 f.with_name(f.name.replace("fit", f"more-{n}", 1)).write_text(f.read_text("utf-8").replace('"fit"', f'"more-{n}"').replace("fit.", f"more-{n}."), "utf-8")
             (ui / "lib" / f"more-{n}.js").write_text((ui / "lib" / "fit.js").read_text("utf-8"), "utf-8")
-        said = [time.process_time()]
-        for work in (lambda: test_docs.build.write_site(ui, Path(tmp) / "site"), lambda: test_docs.check.faults(Path(tmp) / "site", ui), lambda: test_docs.check.faults(Path(tmp) / "site", ui)):
+        def seconds(work) -> float:
+            at = time.process_time()
             work()
-            said.append(time.process_time())
-        return [b - a for a, b in zip(said, said[1:])]
+            return time.process_time() - at
+        check = lambda: test_docs.check.faults(Path(tmp) / "site", ui)
+        return [seconds(lambda: test_docs.build.write_site(ui, Path(tmp) / "site")), seconds(check), min(seconds(check) for _ in range(4))]
 
 
 if __name__ == "__main__":
-    now, then = side_by_side.done([lambda: costs(0), lambda: costs(MORE)])
+    now, then = side_by_side.done([lambda: costs(0), lambda: costs(MORE)], at_once=1)
     for name, a, b in zip(("a build", "a first check", "a check again"), now, then):
         print(f"{name}: {a:.2f} s now, {b:.2f} s with {MORE} components more")
     each = [(b - a) / MORE for a, b in zip(now, then)]
