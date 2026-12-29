@@ -6,7 +6,7 @@ The commands, after `python3 ui/gallery/board_build.py --one-file`: `count.mjs` 
 
 ## Is it so, and where
 
-Yes, in five runs of five, and in portfolio and rcl alone. The machine here is 1.33 to 1.46 times slower than a normal runner at CPU 6x, so the runs were made at `SWAP_RATE=4.2`, which is 1.00 to 1.05 of one. The middle of three rounds, ms:
+Yes, in five runs of five, and in portfolio and rcl alone, in the first order of the test. The machine here is 1.33 to 1.46 times slower than a normal runner at CPU 6x, so the runs were made at `SWAP_RATE=4.2`, which is 1.00 to 1.05 of one. The middle of three rounds, ms:
 
 | run | portfolio | rcl | grv | esc | the eleven others, at most |
 |---|---|---|---|---|---|
