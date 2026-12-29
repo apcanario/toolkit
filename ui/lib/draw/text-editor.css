@@ -19,7 +19,7 @@
 [data-part="text-editor"] > [data-el="area"] strong { color: inherit; font-weight: 700; } [data-part="text-editor"] > [data-el="area"] em { color: inherit; font-style: italic; }
 [data-part="text-editor"] > [data-el="area"] a { color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 3px; }
 [data-part="text-editor"] *::highlight(text-editor) { background-color: var(--a-soft-more); }
-[data-part="text-editor"] > [data-el="lost"]:not([hidden]) { display: flex; gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-part="text-editor"] > [data-el="lost"]:not([hidden]) { display: flex; } [data-part="text-editor"] > [data-el="lost"] { gap: 8px; margin: 0; padding: calc((8 - 3 * var(--a-dense)) * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-part="text-editor"] > [data-el="lost"]::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; clip-path: var(--a-sign-info); }
 /* the box for the address */
 [data-part="text-editor"] > [data-el="box"] { width: min(22rem, 100vw - 16px); padding: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
@@ -28,7 +28,7 @@
 @media (hover: hover) { [data-part="text-editor"] [data-el="address"]:hover:not(:focus-visible, [aria-invalid="true"]) { box-shadow: inset 0 -2px 0 var(--a-field-edge); } }
 [data-part="text-editor"] [data-el="address"][aria-invalid="true"] { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
 [data-part="text-editor"] [data-el="address"]:focus-visible { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
-[data-part="text-editor"] [data-el="refused"]:not([hidden]) { display: flex; gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-part="text-editor"] [data-el="refused"]:not([hidden]) { display: flex; } [data-part="text-editor"] [data-el="refused"] { gap: 7px; margin: 0; padding: calc(6 * var(--a-unit)) 0 0; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
 [data-part="text-editor"] [data-el="refused"]::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
 [data-part="text-editor"] [data-el="answers"] { display: flex; flex-wrap: wrap; gap: calc(8 * var(--a-unit)); margin-top: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
 @media (forced-colors: active) { [data-part="text-editor"] :is([data-el="refused"], [data-el="lost"])::before { forced-color-adjust: none; background: CanvasText; } }

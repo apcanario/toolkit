@@ -28,7 +28,7 @@ const FOREIGN = [
   '<p style="background: url(http://desk.test/spy.png); position: fixed; inset: 0; z-index: 9">ok</p>', '<a href="javascript:window.hacked = 1">ok</a>', '<a href=" jav&#x09;ascript:window.hacked = 1">ok</a>', '<a href="JaVaScRiPt&colon;window.hacked=1">ok</a>', '<a href="&#1;javascript:window.hacked = 1">ok</a>', '<a href="data:text/html,<script>window.hacked = 1</script>">ok</a>', '<a href="vbscript:x">ok</a>', '<a href="blob:http://desk.test/1">ok</a>', '<a href="file:///etc/hosts">ok</a>', '<a href="/logout">ok</a>', '<a href="//desk.test/logout">ok</a>', '<a href="https://">ok</a>',
   '<form action="http://desk.test/spy"><input name="password" value="1"><button formaction="javascript:window.hacked = 1">no</button>ok</form>', '<div data-part="toast" data-el="input" id="report" class="x" name="form" slot="a" part="b" is="c" contenteditable="false">ok</div>', '<x-foreign onclick="hacked = 1">ok</x-foreign>',
   '<math><mtext><table><mglyph><style><!--</style><img title="--&gt;&lt;img src=1 onerror=window.hacked=1&gt;"></table></mtext></math>ok', '<noscript><p title="</noscript><img src=x onerror=window.hacked=1>"></noscript>ok', '<template><img src=x onerror="window.hacked = 1"></template>ok', '<xmp><img src=x onerror="window.hacked = 1"></xmp>ok', '<textarea><img src=x onerror="window.hacked = 1"></textarea>ok', '<select><option>no</option></select>ok', '<video src="http://desk.test/spy.mp4" autoplay onerror="window.hacked = 1"><source src="http://desk.test/spy.mp4" onerror="window.hacked = 1"></video>ok',
-  '<!--[if gte mso 9]><script>window.hacked = 1</script><![endif]-->ok', '<details open ontoggle="window.hacked = 1">ok</details>', '<marquee onstart="window.hacked = 1">ok</marquee>', '<span hidden>no</span><span style="display: none">no</span>ok',
+  '<!--[if gte mso 9]><script>window.hacked = 1</script><![endif]-->ok', '<details open ontoggle="window.hacked = 1">ok</details>', '<marquee onstart="window.hacked = 1">ok</marquee>', ...['childNodes', 'nodeType', 'localName', 'namespaceURI', 'hasAttribute', 'getAttribute', 'style', 'textContent', 'nextSibling'].map(name => `<form><input name="${name}"><p>ok</p></form>`), '<form name="body"></form><img name="querySelector">ok', '<span hidden>no</span><span style="display: none">no</span>ok',
 ];
 /** Each tag and each attribute that is there: nine tags, and an address on a link. */
 const ALLOWED = /^<\/?(p|h3|ul|ol|li|strong|em|br)>$|^<\/a>$|^<a href="(https?:\/\/|mailto:|tel:)[^"<>]*">$/;
@@ -139,6 +139,33 @@ test('what a screen reader hears, and axe finds nothing: at rest, with the box o
 });
 test('a long text scrolls in its box, the bar stays, and the caret is in view', async ({ page }) => {
   await start(page); for (let i = 0; i < 40; i++) await page.keyboard.press('Enter'); await page.keyboard.type('end'); const [a, last, bar] = [await area(page).boundingBox(), await area(page).locator('p').last().boundingBox(), await page.locator('[data-el="toolbar"]').boundingBox()]; expect(last!.y + last!.height).toBeLessThanOrEqual(a!.y + a!.height + 1); expect(last!.y).toBeGreaterThan(a!.y); expect(bar!.y).toBeLessThan(a!.y); expect(await area(page).evaluate(e => e.scrollHeight > e.clientHeight)).toBe(true);
+});
+test('an app that draws the area anew, or another area, takes no word away', async ({ page }) => {
+  await start(page); await page.keyboard.type('abc'); await area(page).evaluate(e => e.replaceChildren()); await expect.poll(() => inner(page)).toBe('<p>abc</p>'); await page.keyboard.press('End'); await page.keyboard.type('d'); expect(await value(page)).toBe('<p>abcd</p>');
+  await area(page).evaluate(e => { const other = document.createElement('div'); other.dataset.el = 'area'; e.replaceWith(other); }); await expect.poll(() => inner(page)).toBe('<p>abcd</p>'); expect(await value(page)).toBe('<p>abcd</p>');
+});
+test('one who leaves through the bar: the app hears change, and the error shows', async ({ page }) => {
+  await start(page, `${HTML}<button id="last">Last</button>`, { app: "window.heard = 0; root.querySelector('#report').addEventListener('change', () => heard++);" }); await page.keyboard.type('a'); await page.keyboard.press('Backspace'); await page.keyboard.press('Shift+Tab'); expect(await page.evaluate(() => (window as any).heard), 'the bar is of the part').toBe(0); await page.keyboard.press('Shift+Tab'); expect(await at(page)).toBe('before'); expect(await page.evaluate(() => (window as any).heard)).toBe(1); await expect(page.locator('[data-el="error"]')).toBeVisible();
+});
+test('a whole line that is marked is that line alone, though the browser ends it in the next one', async ({ page }) => {
+  await start(page, has('<p>one line</p><p>two line</p>')); await area(page).evaluate(e => getSelection()!.setBaseAndExtent(e.children[0].firstChild!, 0, e.children[1], 0)); await tool(page, 'heading').click(); expect(await inner(page)).toBe('<h3>one line</h3><p>two line</p>'); expect(await on(page)).toEqual(['heading']);
+});
+test('spaces stay when a text is saved and comes back, and those of a file do not count', async ({ page }) => {
+  await start(page); await page.keyboard.type(' a  b '); const saved = await value(page); expect(saved).toBe('<p> a  b </p>'); const load = (html: string) => page.evaluate(html => { const w = window as any; w.one('#report').value = ''; w.sync(w.one('[data-part="text-editor"]')); w.one('#report').value = html; w.sync(w.one('[data-part="text-editor"]')); }, html);
+  await load(saved); expect(await value(page)).toBe(saved); await load('\n  <p>\n    a\n    b\n  </p>  \n <ul>\n  <li>c</li>\n </ul>\n'); expect(await value(page)).toBe('<p>a b</p><ul><li>c</li></ul>');
+});
+test('with data-controlled the library leaves the text alone, and still takes no paste', async ({ page }) => {
+  await start(page, HTML.replace('data-part="text-editor"', 'data-part="text-editor" data-controlled').replace('<div data-el="area"></div>', '<div data-el="area" contenteditable="true"><p class="mine">own</p></div>')); await area(page).focus(); await page.keyboard.type('Z'); await page.keyboard.press('Control+k'); expect(await inner(page)).toBe('<p class="mine">Zown</p>'); expect(await value(page)).toBe(''); expect(await paste(page, '<img src=x>')).toBe(true); expect(await inner(page)).toBe('<p class="mine">Zown</p>');
+});
+test('a paste of a button brings its plain words, one of a space brings the space, and cutting all of a list leaves no sign', async ({ page }) => {
+  await start(page); await paste(page, '<button>Save</button>', 'Save'); await paste(page, '', ' '); await page.keyboard.type('x'); expect(await inner(page)).toBe('<p>Save x</p>'); await tool(page, 'bullets').click(); await page.keyboard.press('Control+a'); await page.keyboard.press('Control+x'); expect(await inner(page)).toBe('<p><br></p>');
+  await told(page); await paste(page, '', 'https://mill.example'); expect((await told(page))[0].html, 'the app hears what goes in').toBe('<p><a href="https://mill.example/">https://mill.example</a></p>');
+});
+test.describe('by finger', () => {
+  test.use({ hasTouch: true });
+  test('a tap in a text that was scrolled stays where it is', async ({ page }) => {
+    await start(page, has(Array.from({ length: 80 }, (_, i) => `<p>Line ${i}</p>`).join(''))); await page.locator('#before').focus(); await area(page).evaluate(e => { e.scrollTop = 900; }); const r = (await area(page).boundingBox())!; const c = await page.context().newCDPSession(page); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x + 20, y: r.y + 60 }] }); await page.waitForTimeout(80); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await expect.poll(() => at(page)).toBe('area'); await page.waitForTimeout(100); expect(await area(page).evaluate(e => e.scrollTop)).toBe(900);
+  });
 });
 test('a text of 1,000 lines: a letter takes less than 40 ms more than in the browser alone', async ({ page }) => {
   const lines = Array.from({ length: 1000 }, (_, i) => `<p>Line ${i} with <strong>some</strong> words</p>`).join('');

@@ -10,6 +10,11 @@ const NONE = new Set('script style template noscript noembed noframes head title
 const PICTURES = new Set('img picture video audio iframe object embed canvas'.split(' '));
 const BLOCKS = new Set('p div section article main header footer nav aside blockquote pre address figure figcaption details summary form fieldset legend table caption thead tbody tfoot tr dl dt dd hr center body html'.split(' '));
 
+// a form has its fields as names of its own: with a field "childNodes" in it, form.childNodes is that field. So each thing is asked of the browser itself, and not of the node
+const ask = (kind, name) => { const { get } = Object.getOwnPropertyDescriptor(kind.prototype, name); return node => get.call(node); };
+const kidsOf = ask(Node, 'childNodes'), typeOf = ask(Node, 'nodeType'), wordsOf = ask(Node, 'textContent'), nextOf = ask(Node, 'nextSibling'), nameOf = ask(Element, 'localName'), spaceOf = ask(Element, 'namespaceURI'), styleOf = ask(HTMLElement, 'style');
+const attr = (node, name) => Element.prototype.getAttribute.call(node, name);
+
 /** A whole address that may stand in a link, or ''. Each other kind, as javascript: or data:, is none, and so is one that is only right on the page where it was copied. */
 export function address(text) {
   let url;
@@ -52,7 +57,7 @@ function fix(blocks) {
 }
 
 /** Nodes -> { blocks, points, lost }. The nodes may be anything, and nothing in them is changed.
-    foreign: it was copied somewhere: spaces as a browser shows them, bold and italic that a style says, no empty paragraphs. saved: the same, and an empty paragraph stays. With neither the nodes are those of draw(), and each letter counts.
+    foreign: it was copied somewhere: spaces as a browser shows them, bold and italic that a style says, no empty paragraphs. saved: the same, but an empty paragraph stays, and so do spaces that are not the lines of a file. With neither the nodes are those of draw(), and each letter counts.
     points: [[node, offset]] -> the same places in the text. lost: there was a picture or a film. */
 export function read(root, { foreign = false, saved = false, points = [] } = {}) {
   const blocks = [], found = points.map(() => null), squeeze = foreign || saved;
@@ -64,45 +69,51 @@ export function read(root, { foreign = false, saved = false, points = [] } = {})
     let text = node.data;
     if (squeeze) {
       text = text.replace(/[\0-\x08\x0b\x0e-\x1f\x7f]/g, '');
-      if (!ctx.pre) { text = text.replace(/[ \t\r\n\f]+/g, ' '); if (!now || !now.size || /[ \n]/.test(now.end)) text = text.replace(/^ /, ''); }
+      if (!ctx.pre) {
+        const lines = foreign ? /[ \t\r\n\f]+/g : /[ ]*[\t\r\n\f][ \t\r\n\f]*/g, first = !now?.size, loose = foreign || !ctx.own || /^[ ]*[\t\r\n\f]/.test(text);
+        text = text.replace(lines, ' ');
+        if (loose && (first || /[ \n]/.test(now.end))) text = text.replace(/^ +/, '');
+        if (now) now.loose = false;
+        if (text && (foreign || /[\t\r\n\f][ ]*$/.test(node.data))) { add(text, ctx); now.loose = true; return; }
+      }
     } else points.forEach(([one, at], i) => { if (one === node) { if (now || text) { if (!now) open(ctx.type, ctx.list); found[i] = { at: blocks.length - 1, n: now.size + Math.min(at, text.length) }; } else if (!early.includes(i)) early.push(i); } });
     if (text) add(text, ctx);
   };
-  const inside = (el, ctx) => { let k = 0; for (const node of el.childNodes) { mark(el, k++); walk(node, ctx); } mark(el, k); };
+  const inside = (el, ctx) => { let k = 0; for (const node of kidsOf(el)) { mark(el, k++); walk(node, ctx); } mark(el, k); };
   /** A block of its own. One with nothing in it is a line that a person left free, but not in what was copied. */
   const block = (el, ctx) => { now = null; const had = blocks.length; inside(el, ctx); if (blocks.length === had && !foreign) open(ctx.type, ctx.list); now = null; };
   function walk(node, ctx) {
-    if (node.nodeType === 3) return words(node, ctx);
-    if (node.nodeType !== 1) return;
-    const tag = node.localName, is = node.namespaceURI === HTML;
-    if (PICTURES.has(tag) && node.getAttribute('width') !== '1') lost = true;
+    if (typeOf(node) === 3) return words(node, ctx);
+    if (typeOf(node) !== 1) return;
+    const tag = nameOf(node), is = spaceOf(node) === HTML;
+    if (PICTURES.has(tag) && attr(node, 'width') !== '1') lost = true;
     if (!is || NONE.has(tag)) return;
-    const raw = squeeze ? node.getAttribute('style') ?? '' : '', style = raw ? node.style : null;
+    const raw = squeeze ? attr(node, 'style') ?? '' : '', style = raw ? styleOf(node) : null;
     // what nobody saw where it was copied does not come in unseen. mso-list: the sign that Word sets before an item
-    if (squeeze && node.hasAttribute('hidden') || style && (style.display === 'none' || style.visibility === 'hidden' || /mso-list:\s*ignore/i.test(raw))) return;
-    if (tag === 'br') { if (/Apple-interchange-newline/.test(node.className)) return; return add('\n', ctx); }
+    if (squeeze && attr(node, 'hidden') !== null || style && (style.display === 'none' || style.visibility === 'hidden' || /mso-list:\s*ignore/i.test(raw))) return;
+    if (tag === 'br') { if (/Apple-interchange-newline/.test(attr(node, 'class') ?? '')) return; return add('\n', ctx); }
     const next = { ...ctx, pre: ctx.pre || tag === 'pre' };
     if (tag === 'b' || tag === 'strong') next.b = true;
     if (tag === 'i' || tag === 'em') next.i = true;
     if (style?.fontWeight) next.b = /^(bold|bolder|[6-9]\d\d)$/.test(style.fontWeight);
     if (style?.fontStyle) next.i = /^(italic|oblique)/.test(style.fontStyle);
-    if (tag === 'a' && node.hasAttribute('href')) next.href = address(node.getAttribute('href'));
+    if (tag === 'a' && attr(node, 'href') !== null) next.href = address(attr(node, 'href'));
     if (tag === 'ul' || tag === 'ol') { now = null; if (ctx.item) ctx.item.block = null; inside(node, { ...next, type: 'li', list: [...ctx.list, tag], item: null }); now = null; if (ctx.item) ctx.item.block = null; return; }
     const word = foreign && /mso-list:\s*l\d+\s+level(\d)/i.exec(raw);
     if (tag === 'li' || word) {
-      const kind = word ? /^\W*\w{1,4}[.)]/.test(node.textContent.trim()) ? 'ol' : 'ul' : '';
+      const kind = word ? /^\W*\w{1,4}[.)]/.test(wordsOf(node).trim()) ? 'ol' : 'ul' : '';
       const list = word ? Array(+word[1]).fill(kind) : ctx.list.length ? ctx.list : ['ul'];
-      return block(node, { ...next, type: 'li', list, item: { block: null } });
+      return block(node, { ...next, own: true, type: 'li', list, item: { block: null } });
     }
     const head = /^h[1-6]$/.test(tag);
     if (!head && !BLOCKS.has(tag)) return /^t[dh]$/.test(tag) ? (now?.size && add(' ', ctx), inside(node, next)) : inside(node, next);
     // two paragraphs in one item are one item of two lines
-    if (ctx.item) { if (ctx.item.block && now === ctx.item.block && now.size && now.end !== '\n') add('\n', ctx); if (ctx.item.block) now = ctx.item.block; inside(node, next); if (now?.size && now.end !== '\n' && node.nextSibling) add('\n', ctx); return; }
-    block(node, head ? { ...next, type: 'h' } : { ...next, type: ctx.type === 'h' ? 'h' : 'p' });
+    if (ctx.item) { if (ctx.item.block && now === ctx.item.block && now.size && now.end !== '\n') add('\n', ctx); if (ctx.item.block) now = ctx.item.block; inside(node, next); if (now?.size && now.end !== '\n' && nextOf(node)) add('\n', ctx); return; }
+    block(node, head ? { ...next, own: true, type: 'h' } : { ...next, own: ctx.own || tag === 'p', type: ctx.type === 'h' ? 'h' : 'p' });
   }
   inside(root, { type: 'p', list: [], item: null });
   for (const one of blocks) {
-    if (squeeze) { const text = textOf(one); one.runs = cut(one.runs, 0, text.replace(foreign ? /\s+$/ : /[ ]+$/, '').length); }
+    if (squeeze) { const text = textOf(one); if (foreign || one.loose) one.runs = cut(one.runs, 0, text.replace(foreign ? /\s+$/ : / +$/, '').length); }
     // the last new line of a block has no line of its own: it only keeps the block open
     else if (one.end === '\n') one.runs = cut(one.runs, 0, one.size - 1);
     if (saved && textOf(one).endsWith('\n')) one.runs = cut(one.runs, 0, lengthOf(one) - 1);
@@ -112,7 +123,7 @@ export function read(root, { foreign = false, saved = false, points = [] } = {})
   return { blocks: whole, points: found.map(one => one ? { at: one.at, n: Math.min(one.n, lengthOf(whole[one.at])) } : last), lost };
 }
 /** The text of a string of HTML. It is read in a document of its own, where no script runs and nothing is fetched. */
-export const readHtml = (html, more) => read(new DOMParser().parseFromString(html, 'text/html').body, more);
+export const readHtml = (html, more) => { const page = new DOMParser().parseFromString(html, 'text/html'); return read(Document.prototype.querySelector.call(page, 'body') ?? document.createDocumentFragment(), more); };
 /** The text of plain words: an empty line begins a new paragraph. */
 export const readWords = words => fix(words.replace(/\r\n?/g, '\n').replace(/[\0-\x08\x0b\x0e-\x1f\x7f]/g, '').split(/\n{2,}/).filter(Boolean).map(text => ({ type: 'p', list: [], runs: [{ text: text.replace(/^\n|\n$/g, '') }] })).filter(textOf));
 

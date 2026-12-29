@@ -12,16 +12,16 @@
     "area": "an empty element: what one sees and writes in. aria-placeholder, optional: words for an empty one",
     "lost": "optional: words for a paste that had a picture, with hidden in the markup",
     "box": "optional, needed with the tool link: a native popover with a name (aria-label), for the address",
-    "address": "in the box: a native input with an id and with no name, so it does not go out with the form",
-    "refused": "in the box: words for an address that is none, with hidden in the markup",
-    "put": "in the box: the button that sets the link",
-    "remove": "in the box: the button that takes a link away and leaves its words, with hidden in the markup"
+    "address": "with a box. In it: a native input with an id and with no name, so it does not go out with the form",
+    "refused": "with a box. In it: words for an address that is none, with hidden in the markup",
+    "put": "with a box. In it: the button that sets the link",
+    "remove": "with a box. In it: the button that takes a link away and leaves its words, with hidden in the markup"
   },
   "takes": {
     "data-heading": "on the part: the level of its headings, 2 to 6. With none it is 3",
     "--editor-high": "the greatest height of the area; then it scrolls"
   },
-  "text": "paragraphs, one level of headings, lists with signs or numbers, also in each other, bold, italic, links and new lines. As HTML: p, h3, ul, ol, li, strong, em, br and a, and no attribute but href. An address is http, https, mailto or tel. An empty text is \"\"",
+  "text": "paragraphs, one level of headings, lists with signs or numbers, also in each other when they were pasted or saved so, bold, italic, links and new lines. As HTML: p, h3, ul, ol, li, strong, em, br and a, and no attribute but href. An address is http, https, mailto or tel. An empty text is \"\"",
   "clean": "the text is read as data and drawn anew from that, with new nodes: at a paste, at a drop, at a keyboard that puts in more than letters, and when the app writes the value. What is not in `text` goes: its words stay, but for scripts, styles, frames, fields and what was hidden where it was copied. Nothing is fetched. The server cleans it a second time, for a request can come from anywhere",
   "layout": "text-editor.css, toolbar.css and hang.css: the bar over the area, which scrolls by itself",
   "states": {
@@ -45,7 +45,7 @@
   "events": {
     "input": "at the area, for each change. The value is read with htmlOf(). The address in the box says input too, so listen at the area",
     "change": "at the input, when the person leaves the part and the text is another one",
-    "partchange": "{html, lost, files}, before a paste or a drop goes in: html is clean already, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
+    "partchange": "{html, lost, files}, before a paste or a drop goes in: html is what goes in, and clean, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
     "sync(part)": "the app calls it after it writes the value of the input in code"
   },
   "calls": {
@@ -73,7 +73,7 @@
     "role dialog on the box, role alert on refused, role status on lost; hidden on refused, remove and lost; aria-invalid and aria-describedby on the address",
     "what hang.js sets on the box: left, top, data-hangs"
   ],
-  "controlled": "with data-controlled on the part the library puts no value of the app into the area, and takes no paste. What a person types stays the browser's. An app that wants an editor of its own takes this one out",
+  "controlled": "with data-controlled on the part the library puts no value of the app into the area, writes no value, and takes no paste. What a person types stays the browser's, and no tool does a thing. An app that wants an editor of its own takes this one out",
   "front_draws": [
     "what `field` asks for, and the bar and the area as one field",
     "in the area: a heading, a paragraph, both lists with their signs, bold, italic and a link, each told from the others",

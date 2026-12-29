@@ -19,7 +19,7 @@ export const FAULTS = [
   { name: "the browser drops it too", file: "text-editor.js", from: "      e.preventDefault();\n      const area = areaOf(el), { blocks, points: [at] }", to: "      areaOf(el).innerHTML = e.dataTransfer.getData('text/html');\n      const area = areaOf(el), { blocks, points: [at] }", test: "a drop brings" },
   { name: "a keyboard puts in what it wants", file: "text-editor.js", from: "if (/^insertFrom(Paste|Drop|Yank)|^insertLink$/.test(type)) { e.preventDefault();", to: "if (/^insertFrom(Paste|Drop|Yank)|^insertLink$/.test(type)) {", test: "a keyboard that" },
   { name: "a saved text goes in as it is", file: "text-editor.js", from: "{ blocks } = readHtml(inputOf(el).value, { saved: true });", to: "{ blocks } = (areaOf(el).innerHTML = inputOf(el).value, readHtml(inputOf(el).value, { saved: true }));", test: "a saved text brings" },
-  { name: "words that were hidden come in", file: "rich-text.js", from: "node.hasAttribute('hidden') || style &&", to: "style &&", test: "a paste brings" },
+  { name: "words that were hidden come in", file: "rich-text.js", from: "attr(node, 'hidden') !== null || style &&", to: "style &&", test: "a paste brings" },
   { name: "the browser pastes beside it", file: "text-editor.js", from: "if (!el || e.defaultPrevented || !e.clipboardData) return; e.preventDefault();", to: "if (!el || e.defaultPrevented || !e.clipboardData) return;", test: "a real copy" },
   { name: "bold of a style is lost", file: "rich-text.js", from: "if (style?.fontWeight)", to: "if (false)", test: "what a paste keeps" },
   { name: "the sign of an item in Word is a word", file: "rich-text.js", from: "|| /mso-list:\\s*ignore/i.test(raw)", to: "", test: "what a paste keeps" },
@@ -52,6 +52,14 @@ export const FAULTS = [
   { name: "the text has no name", file: "text-editor.js", from: "give(area, 'aria-labelledby', idOf(label, root));", to: "{}", test: "what a screen reader" },
   { name: "the caret goes out of view", file: "text-editor.js", from: "  reveal(area, to);\n}", to: "}", test: "a long text" },
   { name: "each letter waits for a value that nobody sees", file: "text-editor.css", from: "white-space: pre; content-visibility: hidden;", to: "", test: "1,000 lines" },
+  { name: "a field in a form crashes the reader", file: "rich-text.js", from: "for (const node of kidsOf(el))", to: "for (const node of el.childNodes)", test: "a paste brings" },
+  { name: "an area that the app drew anew is an empty text", file: "text-editor.js", from: "else if (lost) paint(el, w.now);", to: "", test: "draws the area anew" },
+  { name: "one leaves through the bar and nobody hears it", file: "text-editor.js", from: "const el = partOf(e, PART);\n      if (!el || !worldOf(el).dirty", to: "const el = inArea(e);\n      if (!el || !worldOf(el).dirty", test: "leaves through the bar" },
+  { name: "the next line gets the look too", file: "text-editor.js", from: "now = trimmed(look(el))", to: "now = look(el)", test: "a whole line" },
+  { name: "two spaces come back as one", file: "rich-text.js", from: "foreign ? /[ \\t\\r\\n\\f]+/g :", to: "true ? /[ \\t\\r\\n\\f]+/g :", test: "spaces stay" },
+  { name: "the text of an app is drawn anew", file: "text-editor.js", from: "!el || isControlled(el) || worldOf(el).quiet", to: "!el || worldOf(el).quiet", test: "with data-controlled" },
+  { name: "a list stays when all of it is cut", file: "text-editor.js", from: "if (kind === 'deleteByCut' &&", to: "if (false &&", test: "a paste of a button" },
+  { name: "a tap goes to the old caret", file: "text-editor.js", from: "if (el) worldOf(el).finger = true; }", to: "}", test: "a tap in a text" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
