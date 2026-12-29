@@ -33,6 +33,29 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     await wide(page, 600); expect(await parts(page), 'there is room again').toEqual({ row: ALL, menu: [], out: [] });
     for (const [px, row] of [[260, ['New', 'Grid', '|', 'Undo', 'More']], [120, ['New', 'More']], [90, ['More']], [40, ['More']], [600, ALL]] as [number, string[]][]) { await wide(page, px); const now = await parts(page); expect(now.row, `${px} px`).toEqual(row); expect(new Set([...now.row, ...now.menu].filter(w => w !== '|' && w !== 'More')).size, 'no tool is lost').toBe(5); }
   });
+  test('when nothing changed the row is not measured again; a new word of a tool in the menu, a new width and other letters are seen', async ({ page }) => {
+    await open(page, box(), { shadow });
+    await wide(page, 230);
+    const small = { row: ['New', 'Grid', 'More'], menu: ['Undo', 'Redo', '|', 'Print'], out: [] };
+    expect(await parts(page)).toEqual(small);
+    // each step of a fit is a write, and the browser works out the styles and the places after each
+    const writes = (code = '') => page.evaluate(code => {
+      const bar = (window as any).one('[data-part="toolbar"]'); let n = 0;
+      const seen = new MutationObserver(() => {}); seen.observe(bar, { subtree: true, attributes: true });
+      new Function('bar', code)(bar); seen.takeRecords(); (window as any).sync(bar); n = seen.takeRecords().length; seen.disconnect(); return n;
+    }, code);
+    expect(await writes(), 'nothing changed').toBe(0);
+    expect(await writes(), 'nor now').toBe(0);
+    expect(await parts(page)).toEqual(small);
+    expect(await writes(`bar.querySelector('[value="undo"]').textContent = 'U'`), 'a word that nobody sees').toBeGreaterThan(0);
+    expect(await writes(`bar.parentElement.style.width = '600px'`)).toBeGreaterThan(0);
+    expect((await parts(page)).menu).toEqual([]);
+    expect(await writes(`bar.parentElement.style.width = '230px'`)).toBeGreaterThan(0);
+    expect(await writes(`const s = new CSSStyleSheet(); s.replaceSync('[data-part="toolbar"] { gap: 20px }'); bar.getRootNode().adoptedStyleSheets = [s]`), 'the row of another look').toBeGreaterThan(0);
+    expect(await writes(`bar.style.setProperty('letter-spacing', '0'); for (const e of bar.children) e.style.letterSpacing = '9px'`)).toBeGreaterThan(0);
+    await drawnAfter(page, 30);
+    expect((await parts(page)).out, 'other letters: nothing stands out').toEqual([]);
+  });
   test('one stop of the Tab key; the arrows go round, Home and End; a tool that is off is found; back in it is the tool of the last time', async ({ page }) => {
     await open(page, box(), { shadow });
     await page.locator('#before').focus(); await press(page, 'Tab', 'New'); await press(page, 'ArrowRight', 'Grid'); await press(page, 'ArrowRight', 'Undo'); await press(page, 'ArrowRight', 'Redo'); await press(page, 'ArrowRight', 'Print'); await press(page, 'ArrowRight', 'New'); await press(page, 'ArrowLeft', 'Print');

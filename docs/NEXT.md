@@ -1,5 +1,13 @@
 # Next
 
+**The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 89 to 120 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
+- **Waits for Pedro:** the merge.
+- Backlog, a find: when the pause is over the board dresses all that waits, a hundred tiles, in one go: 2 s at CPU 6x, and a tap in that time waits. In pieces, some tiles for each frame, it would not.
+- Backlog, a find: `board_compare.js`, one part in all looks, gives each root the whole sheet of the base. With `inFrame()` it would have the piece of its part alone.
+- For who measures: `node docs/plans/tk-44/frame.mjs picked-card 6` says what the frame of each look does. With each new part of the base look at "styles" there.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: Safari and Firefox. The empty layer in the cut is for Chromium; WebKit runs the tests in the nightly run.
+
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/before-6.jpg`, `phone-6.jpg`, `desktop-6.jpg`, `open-6.jpg` and `tables-6.jpg`, and the merge.
 - Next: AR-21.7, the seven that say how it goes.

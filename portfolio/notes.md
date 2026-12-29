@@ -945,3 +945,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 16 looks, 117 parts and tiles, two modes, four processors: 866 s before, 475 s after. The same 65 lines in the same order, and the same 5,415 comparisons of two looks. All planted faults of `ui/tests/front-check.spec.ts` and `front-check-outside.spec.ts` found.
 - **Went wrong:** the faster check called a line missing that comes 100 ms after its region: the old one had been slow enough to see it, and nobody knew that it had to wait. The first good number, 59 %, was wrong: the copy that was measured had no `portfolio` in it. A fresh reviewer found two faults that the 16 looks do not have: an address with a semicolon took the next rule of a look with it, and the answer of WebKit could stand for that of Chromium.
 - **Picture:** none, for nothing that a person sees changed.
+
+### TK-44: a change of look does not draw what waits
+- **Changed:** the board and the toolbar. A change of look in the four looks that the base draws takes 89 to 120 ms with the `picked-card` in view.
+- **Decision:** in the frame of a change the board wears the drawings of the parts that one sees, and the whole sheet a moment later. Lost: a sheet for each part all the time, which is a larger change of the board for the same frame; and to leave the names (`--a-...`) away from the tiles that wait, for 15 ms of 300.
+- **Numbers:** 133 to 176 ms before, on a normal runner; single changes of 1,759 to 2,028 ms on a slow one, and none now (`docs/plans/tk-44/README.md`). 748,476 questions of the browser for 429 elements in one frame before. The limit of 200 ms is the same.
+- **Went wrong:** the pause of 300 ms was made so that a change would be quick, and it began with the tap: on a slow machine it ended inside the change and made it ten times longer. The first form of the repair left the board with the drawings of one frame when two changes came close together; the new test that compares each part with both sheets found it.
+- **Picture:** none, for no drawing changed.

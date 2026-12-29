@@ -9,6 +9,7 @@ from pathlib import Path
 
 UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI / "gallery"))
+import board_base  # noqa: E402
 import board_build  # noqa: E402
 import board_foundations  # noqa: E402
 import board_still  # noqa: E402
@@ -185,6 +186,27 @@ class Begin(unittest.TestCase):
         look = next(iter(got.looks.values()))
         self.assertNotIn("data-begin", board_build.grid(got, look, "") + board_build.form(got, look, ""))
 
+
+class Pieces(unittest.TestCase):
+    """The base of a look is cut into the drawings of its parts, for the frame of a change (board.js, inFrame)."""
+
+    def test_the_pieces_together_are_the_base(self):
+        read = lambda name: (UI.parent / name).read_text("utf-8")
+        for name in ("esc", "rcl", "grv", "portfolio"):
+            css = board_build.based(UI / "fronts" / name)[1]
+            drawn = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (UI / "lib" / "draw").glob("*.css")])
+            whole = board_base.base_of(f"ui/fronts/{name}", drawn, read, page=False) + board_base.weighed((UI / "gallery" / "board_places.css").read_text("utf-8"), page=False)
+            self.assertEqual(board_build.PIECE.sub("", css), whole)
+            self.assertGreater(len(board_build.PIECE.findall(css)), 70)
+            self.assertEqual(board_build.PIECE.sub("", board_build.small_pieces(css)).split(), board_build.small(whole).split())
+
+    def test_whom_a_drawing_serves(self):
+        serves = board_build.serves
+        self.assertEqual(serves("tag", '[data-part="tag"] { a: b } @media (x) { [data-part="field"] > [data-part="tag"]:not([data-part="menu"] *) { a: b } }'), ["tag"])
+        self.assertEqual(serves("tag", ':is([data-part="tag"], [data-part="field"]) > b { a: b }'), ["field", "tag"], "one of several")
+        self.assertEqual(serves("tag", '[data-part="field"]:has(> [data-part="tag"]) { a: b }'), ["field", "tag"])
+        self.assertEqual(serves("tag", '[data-part="tag"] { a: b } @container (x) { b, [data-part="tag"] i { a: b } }'), [], "a rule that names no part is for all")
+        self.assertEqual(serves("tag", '/* [data-part="menu"] b { } */ [data-part="tag"] { a: b } @keyframes k { from { a: b } }'), ["tag"])
 
 if __name__ == "__main__":
     unittest.main()

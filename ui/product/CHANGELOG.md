@@ -52,6 +52,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
+- `toolbar` does not measure its row again when nothing in it changed, and measures one time when something did. What is in the row and what is in the menu is the same.
 - **The check for a look of your own is faster:** `ui/front-check.mjs` finds the same faults in about half of the time.
 
 ### Fixed
