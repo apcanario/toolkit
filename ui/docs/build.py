@@ -872,7 +872,7 @@ def ready(lib: Library, out: Path) -> None:
     take, source = script_module(lib.ui / "take.py", "docs_take"), Files(lib.ui)
     names = sorted(p.name for p in lib.parts)
     files = {"about": "For each component: `lib`, from try/lib/ to lib/; `look`, from ready/<theme>/ to lib/look/, when it is there; `markup`, ready/<theme>/markup/<name>.txt, for your page. For each theme: `files`, from ready/<theme>/ to lib/look/; `not_drawn`, the components that it does not draw.",
-             "components": {n: {"lib": [f for f in files_of(lib.lib, [n]) if f.endswith(".js")], "look": [], "markup": []} for n in names}, "themes": {}}
+             "components": {n: {"lib": [t for f in files_of(lib.lib, [n]) if f.endswith(".js") for t in (f, f"{f[:-3]}.d.ts") if (lib.lib / t).is_file()], "look": [], "markup": []} for n in names}, "themes": {}}
     for look in to_take(lib):
         drawn = {n.removeprefix("look/"): body for n, body in take.look_of(look, names, source).items()}
         flat = re.sub(r'^@import "\.\./([^"]+)";$', lambda m: (lib.lib / m[1]).read_text("utf-8"), drawn["look.css"].decode("utf-8"), flags=re.M)
@@ -882,7 +882,7 @@ def ready(lib: Library, out: Path) -> None:
             to = out / "ready" / look / re.sub(r"^(markup/.+)\.html$", r"\1.txt", name)  # as a text: what fetches a page for an agent often gives it the words of an HTML file alone
             to.parent.mkdir(parents=True, exist_ok=True)
             to.write_bytes(body)
-            form = Path(name).stem
+            form = Path(name.replace(".d.ts", ".js")).stem  # the types of a script go where it goes
             of = [form] if form in names else list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', drawn[f"markup/{form}.html"].decode()))) if f"markup/{form}.html" in drawn else []
             for part in (p for p in of if p in names):  # a form of a part stands with the part, and a fader with the dial and the meter
                 has = files["components"][part]["markup" if name.startswith("markup/") else "look"]
@@ -914,7 +914,7 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
     scripts(lib, out)
     looks(lib, out)
     for f in sorted(lib.lib.rglob("*")):
-        if f.suffix in (".js", ".css"):
+        if f.suffix in (".js", ".css") or f.name.endswith(".d.ts"):
             (out / "try" / "lib" / f.relative_to(lib.lib)).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, out / "try" / "lib" / f.relative_to(lib.lib))
 

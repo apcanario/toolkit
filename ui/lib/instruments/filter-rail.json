@@ -10,12 +10,12 @@
   "types": {
     "names": {
       "RailItem": "{ id: Id, name: string, role?: Role, count?: number, state?: 'full' | 'ring' | 'dashed' | 'hole', ways?: [string, string] }",
-      "RailSection": "{ id: string, name: string, kind?: 'order', items: RailItem[] }",
+      "RailSection": "{ id: Id, name: string, kind?: 'order', items: RailItem[] }",
       "RailOrder": "{ id: Id | null, way: 0 | 1 }",
       "RailSet": "{ [section: string]: Id[] | RailOrder }",
       "RailWords": "{ rail: string, count: string, every: string, all: string, none: string, which: string }"
     },
-    "partchange": ["{ phase: 'set', section: string, set: RailSet }"],
+    "partchange": ["{ phase: 'set', section: Id, set: RailSet }"],
     "calls": {
       "WORDS": "RailWords",
       "fill": "(part: Element, data: { sections: RailSection[], set?: RailSet, words?: Partial<RailWords> }) => void",
