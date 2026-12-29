@@ -42,13 +42,20 @@ export function namesIn(el) {
   }
   return found;
 }
-/** One value on each line, each one time. */
+/** One value on each line, each one time. What the app wrote there for names that it has not offered yet, as in a saved note, stays for as long as that text stands. */
 function carry(el) {
-  const carrier = carrierOf(el);
-  if (!carrier || isControlled(el)) return;
-  const text = [...new Set(namesIn(el).map(one => one.value))].join('\n');
+  const carrier = carrierOf(el), w = worldOf(el), now = inputOf(el).value, known = knownOf(el);
+  if (isControlled(el)) return;
+  // the note was sent: who was picked for it is not picked for the next one
+  if (!now) unpick(el);
+  if (!carrier) return;
+  if (carrier.value !== (w.carried ?? '')) w.given = { text: now.trim(), values: carrier.value.split('\n').filter(Boolean) };
+  const offered = new Set([...known.values()].flatMap(one => [...one.values])), kept = w.given?.text && now.includes(w.given.text) ? w.given.values.filter(value => !offered.has(value)) : [];
+  const text = [...new Set([...namesIn(el).map(one => one.value), ...kept])].join('\n');
+  w.carried = text;
   if (carrier.value !== text) carrier.value = text;
 }
+const unpick = el => { for (const one of knownOf(el).values()) one.picked = ''; };
 
 const ends = (text, words) => text.toLowerCase().startsWith(words.toLowerCase()) && text.length > words.length && !LETTER.test(text[words.length]);
 /** A whole name with a space after it is done, but for "Mill " where there is a "Mill Bakery" too: that one can still come, unless "Mill" was picked. */
@@ -221,6 +228,6 @@ define(PART, {
     focusout(e) { const el = partWith(e, 'input'); if (el && !boxOf(el).contains(e.relatedTarget)) close(el); },
     beforetoggle(e) { const el = partWith(e, 'box'); if (el && e.newState === 'closed') closed(el); },
     // the browser puts the first text back after it, and says no input
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) { close(el); carry(el); } }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) { close(el); unpick(el); carry(el); } }); },
   },
 });

@@ -6,7 +6,7 @@
     "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
     "at-name": "any element in the field, round the input, the box and the line that is heard; it is the part",
     "input": "a native textarea, or an input with type=\"text\", with an id and a name: the text goes out as one wrote it",
-    "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form",
+    "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form. What the app wrote there for a name that it has not offered stays for as long as that text stands",
     "box": "a native popover with popover=\"manual\", for the lists and the words under them",
     "list": "in the box: a ul with an aria-label, one for each sign",
     "option": "in a list: one answer, 0 to about 500, with data-value; with none its value is its words. aria-disabled=\"true\": it is there and cannot be picked",
@@ -20,7 +20,7 @@
   },
   "takes": {
     "data-sign": "on a list: the sign that opens it, one character such as \"#\". With none it is \"@\"",
-    "data-asks": "optional, on the part: the app finds the answers, as on a server. With none all of them are in the markup",
+    "data-asks": "optional, on the part: the app finds the answers, as on a server. With none all of them are in the markup. For a text that names somebody already, put their options into the list at the start: then they count as each other name",
     "data-side": "optional, on the box: \"over\", for a field at the foot of a chat. With none it is under the field, and over it when there is more room",
     "data-one, data-text": "on told: the words for one answer, and for {count} of them; data-few and so on as in `count`"
   },
@@ -60,7 +60,7 @@
     "ArrowLeft, ArrowRight, Home, End": "native, in the text. The list follows, and closes when one leaves the name",
     "Shift+Enter, Shift+Tab": "native, also with the list open"
   },
-  "rule": "a name is words in the text and nothing else, so a person can change it, copy it and take it away. It counts for as long as it stands there whole after its sign, with no regard to capitals: value and namesIn() are read from the text at each letter. A whole name that was typed and not picked counts too, but not when two have the same one. Words with a space that nobody has close the list, for they are a sentence. With maxlength a name that has no room is not put in",
+  "rule": "a name is words in the text and nothing else, so a person can change it, copy it and take it away. It counts for as long as it stands there whole after its sign, with no regard to capitals: value and namesIn() are read from the text at each letter. A whole name that was typed and not picked counts too, but not when two have the same one: then the one that was picked counts, until the text is empty or a reset comes. Words with a space that nobody has close the list, for they are a sentence. With maxlength a name that has no room is not put in",
   "sets": [
     "the text of the input, after a pick, and the value",
     "aria-autocomplete, aria-haspopup, aria-controls and aria-activedescendant on the input; autocomplete=\"off\" on both",

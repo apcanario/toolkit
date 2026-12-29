@@ -61,6 +61,8 @@ test('a name counts while it stands there whole', async ({ page }) => {
 test('two with one name: typed it is nobody, picked it is that one', async ({ page }) => {
   await open(page, HTML.replace('<li data-el="option" data-value="mill">', '<li data-el="option" data-value="front-2"><span data-el="name">Front Desk</span> <span data-el="more">Lisbon</span></li><li data-el="option" data-value="mill">'), { css: CSS }); await input(page).focus(); await input(page).fill('@Front Desk'); expect(await named(page)).toBe('');
   await input(page).fill(''); await page.keyboard.type('@lis'); await page.keyboard.press('Enter'); expect(await text(page)).toBe('@Front Desk '); expect(await named(page)).toBe('front-2');
+  await page.locator('#reset').click(); await expect.poll(() => named(page)).toBe(''); await input(page).fill('@Front Desk'); expect(await named(page), 'after a reset nobody is picked').toBe('');
+  await input(page).fill(''); await page.keyboard.type('@lis'); await page.keyboard.press('Enter'); expect(await named(page)).toBe('front-2'); await page.evaluate(() => { const w = window as any; w.one('#note').value = ''; w.sync(w.one('[data-part="at-name"]')); }); await input(page).fill('@Front Desk'); expect(await named(page), 'and after it was sent').toBe('');
 });
 test('by press: the focus stays in the text, and one that is off is not taken', async ({ page }) => {
   await open(page, HTML.replace('data-value="front"', 'data-value="front" aria-disabled="true"'), { css: CSS, app: "window.left = 0; root.querySelector('#note').addEventListener('blur', () => window.left++);" }); await input(page).focus(); await page.keyboard.type('@'); await expect(marked(page), 'the first that can be taken').toHaveText('Mill Bakery'); await page.getByText('Front Desk').click(); await expect(box(page)).toBeVisible(); expect(await text(page)).toBe('@');
@@ -93,6 +95,12 @@ test('the app finds the names: it is asked when one rests, an older question is 
 });
 test('names that the app offered before still count, and one that was picked too', async ({ page }) => {
   await open(page, HTML, { css: CSS }); await input(page).focus(); await page.keyboard.type('@pe'); await page.keyboard.press('Enter'); await page.evaluate(() => { (window as any).one('[data-sign="@"]').innerHTML = ''; }); await page.keyboard.type('and'); expect(await named(page)).toBe('pedro');
+});
+test('a saved note whose names the app has not offered yet: its values stay, also when one writes on, and go when the text is another one', async ({ page }) => {
+  const saved = HTML.replace('data-el="at-name"', 'data-el="at-name" data-asks').replace(/(<ul data-el="list" data-sign="@"[^>]*>).*?<\/ul>/s, '$1</ul>').replace('rows="3"></textarea>', 'rows="3">Ready. @Old Friend </textarea>').replace('name="named" hidden></textarea>', 'name="named" hidden>friend</textarea>');
+  await open(page, saved, { css: CSS }); expect(await named(page)).toBe('friend'); await input(page).focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('See you'); expect(await named(page)).toBe('friend'); await input(page).fill('Nobody'); expect(await named(page)).toBe('');
+  await page.locator('#reset').click(); await expect.poll(() => named(page)).toBe('friend');
+  await page.evaluate(() => { const w = window as any; w.one('#note').value = '@New Friend'; w.one('[data-el="value"]').value = 'new'; w.sync(w.one('[data-part="at-name"]')); }); expect(await named(page), 'the app loads another note').toBe('new');
 });
 test('a name that has no room is not cut: it is not put in, and the words say so', async ({ page }) => {
   await open(page, HTML.replace('rows="3"', 'rows="3" maxlength="10"').replace('<p data-el="none"', '<p data-el="full" hidden>No room for this name</p><p data-el="none"'), { css: CSS }); await input(page).focus(); await page.keyboard.type('@mi'); await page.keyboard.press('Enter'); await page.waitForTimeout(60); expect(await text(page)).toBe('@mi'); await expect(page.getByText('No room for this name')).toBeVisible();

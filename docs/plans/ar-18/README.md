@@ -1734,7 +1734,7 @@ To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with 
 ```
 cd ui && npx playwright test lib-at-name lib-foot-bar
 cd ui && npx playwright test front-check -g "at name|foot bar"
-node docs/plans/ar-18/faults-39.mjs                             # 60 planted faults of the library, each is found
+node docs/plans/ar-18/faults-39.mjs                             # 67 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
