@@ -623,7 +623,7 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['a sign that moves for a person who asked for less', ['waiting'], [['theme.css', null, '[data-part="waiting"] > [data-el="sign"] { animation: a-beat 1.2s steps(3) infinite !important; }']], ['motion / waiting / rest']],
   ['a small target for a finger, in a look that has a dense size', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }')], ['hit size / button']],
   ['a look that calls itself dense, to get by with a small target', ['button'], [css(null, '.keys > .btn.rep { min-height: 28px; height: 28px; }'), ['markup/button.html', 'class="tile keys"', 'class="tile keys" data-size="dense"']], ['hit size / button']],
-  ['a dense size in a part that has no such state', ['tick-row'], [['extra.css', null, `${DENSE}.x-tick { min-height: 30px; }`]], ['state / tick-row / dense']],
+  ['a dense size in a part that has no such state', ['breath-ring'], [['extra.css', null, `${DENSE}[data-part="breath-ring"] > [data-el="ring"] { height: 26px; }`]], ['state / breath-ring / dense']],
   ['a target under 24 px, dense', ['button'], [css(null, `${DENSE}.keys > .btn.rep { min-height: 20px; height: 20px; }`)], ['hit size / button / dense']],
   ['a target under 24 px, dense, in a tile of the board that is no part', ['form-buttons'], [css(null, `${DENSE}.form-keys > .btn { min-height: 20px; height: 20px; }`)], ['hit size / form-buttons / dense']],
   ['a dense size that is as high as the other', ['button'], [css(null, `${DENSE}{ --hit: 44px; } ${DENSE}.planet { width: 48px; height: 48px; }`)], ['state / button / dense']],
