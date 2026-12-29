@@ -52,3 +52,11 @@
 [data-place][data-place="reader"] { padding: 0; align-content: start; overflow: auto; }
 [data-place]:is([data-place="theme"], [data-place="halo"]) { place-content: center; } [data-place][data-place="drawer"] { padding: 12px; } [data-place="halo"] > [data-part] { width: 162px; }
 [data-place][data-place="breath-ring"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 14px; }
+/* AR-22.2, the components with ornaments. Rows go to the edge of a tile where the theme has no inset. In the small tile of a phone, 158 px wide, a button has less air at its sides */
+[data-place]:is([data-place="alert"], [data-place="button"], [data-place="choice"], [data-place="danger"], [data-place="disclosure"], [data-place="form-buttons"], [data-place="gallery"], [data-place="row"], [data-place="switch"], [data-place="tabs"], [data-place="tiles"]) { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+[data-place][data-place="button"], [data-place][data-place="form-buttons"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } [data-place="button"] > :is(:first-child, [data-sign]) { grid-column: 1 / -1; } [data-place="button"] > [data-sign] { justify-self: center; margin-top: 8px; }
+[data-place][data-place="choice"] { gap: 14px; } [data-place]:is([data-place="gallery"], [data-place="tiles"]) { align-content: start; overflow: auto; }
+[data-place]:is([data-place="disclosure"], [data-place="row"], [data-place="switch"]) { padding: min(12px, var(--a-inset)); } [data-place][data-place="disclosure"] { align-content: start; } [data-place][data-place="row"] { align-content: stretch; }
+[data-place]:is([data-place="sheet"], [data-place="toast"]) { place-content: center; }
+@container (max-width: 220px) { [data-place]:is([data-place="button"], [data-place="form-buttons"], [data-place="sheet"]) > [data-part="button"]:not([data-sign]) { padding-inline: 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } [data-place][data-place="tabs"] { padding-inline: 6px; } [data-place="tabs"] [data-el="tab"], [data-place="choice"] [data-el="item"] { padding-inline: 4px; letter-spacing: 0; } }
+@container (max-width: 340px) { [data-place][data-place="alert"] { padding-block: 8px; } }
