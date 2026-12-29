@@ -304,6 +304,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grey-forms**: The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
+- **handles**: A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - **history**: What happened to one thing, in the order of time: who did what, and when.

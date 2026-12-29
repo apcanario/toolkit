@@ -1,5 +1,16 @@
 # Next
 
+**A box with handles (2026-12-29, step AR-23.4):** the component `handles`, a thing on a `stage` that one places, sizes and turns; a crop frame is the same one. Drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-4.jpg`, `desktop-4.jpg` and `themes-4.jpg`, and the merge.
+- **What lies over the work of a stage** takes `over()` of `ui/lib/stage.js`: it hears where the work is, leaves room at its edge, and can take a hand. A second one does not listen to fingers itself.
+- Backlog: lines to which a box jumps, such as the middle of the page or the edge of another box.
+- Backlog: more than one box in the hand, and an order of boxes that lie on each other.
+- Backlog: words that one writes in the box itself.
+- Backlog, a find: the names over the fields have 12 px in portfolio and 13 in grv, in each form (`--a-size-label` in their `theme.css`). In `handles` they have 14 or more.
+- Backlog: a crop with a few forms to pick from (square, 4 to 3, as the page). Today the app says `put()` and `data-keep`.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
 - **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.

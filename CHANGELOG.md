@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.4: a box with handles (no version)
+AR-23.4 · 2026-12-29 · 14:47 to 15:00 UTC · 0 min
+- **`handles`:** a thing on a `stage` that a person moves, sizes and turns: a picture, a text, or, with `data-kind="crop"`, the frame that says what stays of a picture.
+- **Five numbers in and out,** in px of the work and in degrees: `boxOf()`, `put()`, five attributes, and `partchange` with the numbers of before. At each zoom the same place has the same numbers; a test drags at seven sizes, 100 to 800 %.
+- **A handle is 44 px to the finger at each zoom,** round a large box, a small one and in each corner of the work. A test presses round each of the nine, at four sizes and with five boxes.
+- **Nobody has to drag:** each number has a field with a minus and a plus, and a box with the focus goes by key: the arrows, with Shift the size, R turns it.
+- **`stage` got `over()`,** for what lies over the work: it leaves half a handle free round it, tells where it is, and gives a hand that comes down on it. Two fingers are the stage's, also when the first is on the box. A stage with no box is as before.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- 14 tests in `lib-handles.spec.ts`. None opens the board. 49 planted faults in the code (`docs/plans/ar-23/faults-4.mjs`) and 3 in the look. The front check asks for 3:1 of the line and the handles, on a dark work and on a light one.
+
 ## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
 AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
 - **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.

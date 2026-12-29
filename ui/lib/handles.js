@@ -133,7 +133,7 @@ function choose(box) {
 function takes(box, e) {
   if (!box.contains(e.target)) return null;
   const at = lies.get(box), from = boxOf(box), room = roomOf(box), grip = e.target.closest('[data-way], [data-el="turn"]'), way = grip?.dataset.way;
-  choose(box); box.focus({ preventScroll: true });
+  choose(box); box.focus(/** @type {any} */ ({ preventScroll: true, focusVisible: false })); // the mark of the focus is for who goes by key
   if (!grip) { const [a, b, c, d] = left(from, room); if (a + b < 1 && c + d < 1) return null; }
   const start = [e.clientX, e.clientY], { scale, view } = at, middle = [at.x + (from.x + from.wide / 2) * scale, at.y + (from.y + from.high / 2) * scale], angle = e => Math.atan2(e.clientY - middle[1], e.clientX - middle[0]) * 180 / Math.PI, first = angle(e);
   let moved = false, off = false;

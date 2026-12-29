@@ -1,7 +1,7 @@
 /* The layout of a box with handles, one for all looks: the stage, the numbers beside it or under it, the box over the work, and round the box eight handles and the one that turns it. The library writes the place, the size and the turn on the box itself. No colour: a look gives it.
    --handles-hit is how large a handle is to the hand, at each size of the work: 44 px, and what a look gives a mouse. */
 :where([data-part="handles"]) { display: flex; flex-wrap: wrap; align-items: start; min-width: 0; --handles-hit: 44px; }
-:where([data-part="handles"]) > :where([data-part="stage"]) { flex: 999 1 400px; } :where([data-part="handles"]) > :where([data-el="numbers"]) { flex: 1 1 180px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); min-width: 0; margin: 0; padding: 0; border: 0; }
+:where([data-part="handles"]) > :where([data-part="stage"]) { flex: 999 1 400px; } :where([data-part="handles"]) > :where([data-el="numbers"]) { flex: 1 1 180px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); align-items: end; min-width: 0; margin: 0; padding: 0; border: 0; }
 [data-part="handles"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* before the library has measured the work nobody sees where the box belongs */
 [data-part="handles"] [data-el="view"] > [data-el="box"] { position: absolute; left: 0; top: 0; place-self: start; box-sizing: border-box; visibility: hidden; cursor: move; } [data-part="handles"] [data-el="view"] > [data-el="box"][data-laid] { visibility: inherit; }
