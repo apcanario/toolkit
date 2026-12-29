@@ -52,8 +52,7 @@
     "not valid in more than its colour",
     "44 px or more high, 24 or more when dense",
     "the input itself as a plain field, for a page with no script",
-    "text at 4.5:1",
-    "no motion with prefers-reduced-motion"
+    "text at 4.5:1"
   ],
   "library_never": ["makes a cell", "sends the form", "reads a message: the browser offers the code", "says that a code is right"]
 }

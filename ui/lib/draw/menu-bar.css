@@ -6,3 +6,5 @@
 [data-part="menu-bar"] > [data-el="opener"]:is(:disabled, [aria-disabled="true"]) { color: var(--a-faint-over); cursor: default; }
 [data-part="menu-bar"] > [data-el="opener"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -3px; }
 @media (forced-colors: active) { [data-part="menu-bar"] > [data-el="opener"][aria-expanded="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; --a-focus: HighlightText; } [data-part="menu-bar"] > [data-el="opener"]:is(:disabled, [aria-disabled="true"]) { color: GrayText; } }
+/* in the third level one menu can lie over another. A theme whose ground is a picture has no ground in forced colours, and the words of both showed: so this one is stronger than the theme */
+@media (forced-colors: active) { [data-part="menu-bar"] [data-part="menu"] { background-color: Canvas !important; } }
