@@ -264,6 +264,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
+- **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
 - **app-message**: One strip over the whole app for a thing that touches everybody in it, such as "No network".
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
@@ -274,6 +275,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
+- **comments**: What people said about one thing, with the answers under it, and a field to say something.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
 - **copy**: A text with a button that puts all of it on the clipboard.
@@ -291,6 +293,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
@@ -301,9 +304,11 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **history**: What happened to one thing, in the order of time: who did what, and when.
 - **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
 - **large-number**: One number that matters, large, with its name and how it changed.
+- **large-picture**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
 - **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
 - **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
@@ -311,6 +316,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
+- **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
@@ -338,6 +344,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
 - **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.
@@ -357,6 +364,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
 - **tour**: Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
 - **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
+- **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
 - **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.

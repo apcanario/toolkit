@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"], [data-part="machine-mark"], [data-part="old-notes"], [data-part="any-colour"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="table"]) { overflow: auto; max-width: 100%; }
 :where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
 :where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
@@ -1295,7 +1295,7 @@ function say(el, after = 0, shown = _ => {}) {
 return { isOf, anew, hideIt, say };
 })();
 const $letters = (() => {
-// Letters: a person types the first letters of a name, and goes there. No part of its own: ui/take.py brings it with tree and list-to-select.
+// Letters: a person types the first letters of a name, and goes there. No part of its own: ui/take.py brings it with tree, list-to-select and two-lists.
 // "Type-ahead" of https://www.w3.org/WAI/ARIA/apg/patterns/listbox/ and treeview/, read on 2026-12-28.
 const SOON = 700; // ms: letters that come sooner are one word
 const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -1308,7 +1308,7 @@ function find(el, list, at, key, now, wordsOf) {
   const start = plain(text) + (/\S\s+$/.test(text) ? ' ' : '');
   return start && (has(text.length > 1 ? at : at + 1, start) ?? (new Set(start).size === 1 ? has(at + 1, start[0]) : null));
 }
-return { isTyping, find };
+return { plain, isTyping, find };
 })();
 const $plural = (() => {
 // Plural: the words of the app for a number. No part of its own: ui/take.py brings it with act-on-many and count.

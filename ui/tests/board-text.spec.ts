@@ -28,7 +28,7 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
         const el = node.parentElement!;
         if (!node.data.trim() || el.closest('dialog, [popover], style, table') || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
         // the name of a file in the line of its row, the words of a count, the name of a thing that shows a picture alone: they are for the ear, and for the eye something stands in their place
-        if (el.matches('[data-part="upload"] [data-el="of"], [data-part="count"] > [data-el="words"], [data-el="mark"]:has(> [data-part="count"]) > [data-el="name"]')) continue;
+        if (el.matches('[data-part="upload"] [data-el="of"], [data-part="count"] > [data-el="words"], [data-part="stars"] [data-el="words"], [data-el="mark"]:has(> [data-part="count"]) > [data-el="name"]')) continue;
         // the name of a face that stands alone is for the ear too
         if (el.closest('[data-part="person"][data-alone] [data-el="text"], [data-part="grey-forms"] > [data-el="said"] > :is([data-el="start"], [data-el="done"]), [data-part="used-space"][data-small] > [data-el="label"]')) continue;
         // a text that is cut on purpose, with a button for the rest: the front check opens it and asks for each word. The end of a name that is cut in the middle must be whole here too

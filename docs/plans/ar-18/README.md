@@ -1612,3 +1612,176 @@ cd ui && npx playwright test front-check -g "desk"
 node docs/plans/ar-18/faults-34.mjs                             # 47 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
+
+# AR-18.35: comments, and a large picture
+
+To press: `talk-pictures.html`, one file (`build-35.py`). One order of a bakery, its pictures and what was said about it, with a switch for the four themes that the base draws. The address picks: `talk-pictures.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&talk=none&write=fault&file=fault` (what each does: the head of `build-35.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the page, a picture whole, nearer and turned, an answer, a write and a file that did not come, and from right to left, light and dark. `pictures-35.mjs` stops when the words or the size that a picture is about are not there, and when a letter is under 14 px | `phone-35.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-35.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-35.jpg` |
+
+## What decided it
+
+The lines "Comment and answers" and "Large picture" of `docs/plans/ar-17/README.md`, with the pages that they name. No page was read again for this step. The keys are marked "(from memory)" there: Enter, Escape, the arrows and the focus are those of the pattern dialog that `sheet` follows. The keys for the size and the turn are of no pattern: +, -, 0 and R are what viewers of pictures have.
+
+## Decided
+
+- **The words stay in the field until the app has them.** Lost: the comment that stands there at once and is taken back later, for then a fault is far from the words.
+- **One level of answers.** An answer to an answer goes to the end of the thread. Lost: a step in for each, which has no room on a phone.
+- **After it went out the focus is on the new comment,** so one hears that it is there. A person who went on meanwhile stays where they are.
+- **One that has answers leaves a line,** "These words were taken away", or the answers would hang on nothing.
+- **Escape takes no word away.** It closes a field with nothing new in it; Cancel throws words away. And a comment does not go while somebody types under it.
+- **The buttons under a comment are words with a line,** and not boxes: what was said is what one reads.
+- **100 % is all of the picture in its place.** Lost: the size of the file, which nobody knows.
+- **The arrows bring the next picture, or go over this one when it is larger than its place.** Page Up and Page Down always bring another one.
+- **A small map says which piece one sees.** Lost: bars at the edge, which look as if the page scrolls.
+- **The small picture stands in when the large file does not come,** with words over it.
+- **It stands on `sheet`,** and each small picture is a link to its file: with no script it opens as a page.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-comments lib-large-picture
+cd ui && npx playwright test front-check -g "desk"
+node docs/plans/ar-18/faults-35.mjs                             # 76 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.36: machine mark, and old notes
+
+To press: `mark-notes.html`, one file (`build-36.py`). The week of a bakery, with a switch for the four themes that the base draws. The address picks: `mark-notes.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=notes&notes=none` (what each does: the head of `build-36.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the mark closed, open and small, the notes, many, none, one that is kept, and from right to left, light and dark. `pictures-36.mjs` stops when a box is not open or goes out of the window, when another number of new notes is in view, and when a letter is under 14 px | `phone-36.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-36.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-36.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Carbon, AI label](https://www.carbondesignsystem.com/building-blocks/core/components/ai-label/guidelines) | A button that opens the explanation and starts no other action; a small one for a line of text; the box stays until a person goes on. When a person writes over the value the mark goes |
+| [Carbon, notifications](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications) | The old notes are for what the notes over the page said, in the order of time, and a person can choose what they get |
+| [Disclosure of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Enter and Space, and `aria-expanded` on the button |
+
+## Decided
+
+- **The mark says it in words:** "Written by a machine". Lost: a sign with stars or a short word, which one must know already.
+- **A strip along the words,** so one sees where the machine's words end. Lost: a tint, which is a colour alone and is gone in print.
+- **The box says how wrong it can be,** and who checked it. That is what a person needs before they send it on.
+- **A note is new until it was in view and the box closed.** Lost: all of them seen as it opens, for then nobody finds the new ones; and a press on each, which is work.
+- **The day and the hour, and not "2 hours ago",** which is wrong an hour later. The library writes them in the language of the page.
+- **Taken back, it goes from the list too:** "Milk is off the list" is not true any more. One that was closed stays.
+- **The list says nothing aloud.** The note over the page did it, and two times is noise.
+
+## Left out, with its reason
+
+- Groups by source or by weight, and a search: no case has so many notes. In the backlog (`docs/NEXT.md`).
+- A button that empties the list: `data-most` keeps the last 50, and one press that takes all away has no way back.
+- "Plan with bars" of the same list: it is not in this row.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-machine-mark lib-old-notes
+cd ui && npx playwright test front-check -g "machine mark|old note"
+node docs/plans/ar-18/faults-36.mjs                             # 44 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.38: any colour, and stars
+
+To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, with a switch for the four themes that the base draws. The address picks: `paint-stars.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=1&paint=teal&stars=0` (what each does: the head of `build-38.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the box open and closed, by key, typed right and wrong, no colour, no stars, a hand on them, and from right to left, light and dark. `pictures-38.mjs` stops when a box is not open or goes out of the window, when the field has another colour or another number of stars is given, and when a letter is under 14 px | `phone-38.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-38.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-38.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Slider of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) | The arrows by one step, Page by more, Home and End. A slider has one value, and the area has two: the second one is said in `aria-valuetext` |
+| [Radio group of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), and its [rating](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/) | Stars are radios with a name each; one stop, and an arrow goes on and takes it. The same for the ready colours |
+| [React Spectrum, ColorField](https://react-spectrum.adobe.com/ColorField) | A field shows the hex code when nothing else is asked. The page of its area was refused by the network here |
+| [Ant Design, Rate](https://ant.design/components/rate/) | It takes the stars back with a second press on the same one, and offers half stars. Both are left out |
+
+## Decided
+
+- **The code stands in the page, and the box is an extra.** Lost: a box that has the code in it, for then one must open it to type.
+- **The value is `#rrggbb` in small letters,** as a native input of the type color sends it. "teal" is written as its code when one leaves the field, and not while one types.
+- **A press in the box is the colour at once, and Escape keeps it.** Lost: two buttons, "Take" and "Cancel", which are one more step for each try. A reset of the form brings the first one back.
+- **The point is a square with a line of the ink and one of the ground,** so it is seen on each colour. Flat, with no ring and no shade.
+- **Black and grey keep the hue** that a person picked. A code cannot say it, and the point would jump to red.
+- **Native radios for the stars,** so the keys, `required`, the reset and the value are of the browser.
+- **A button with words takes them back.** Lost: a second press on the same star, which nobody finds and which goes wrong by accident.
+- **The stars that a person gives have the loud colour of the theme, a score has the ink.** On a page with twenty scores twenty loud rows would shout.
+
+## Left out, with its reason
+
+- A colour that is seen through, a gradient, a colour from the screen: no case has them. In the backlog (`docs/NEXT.md`).
+- Half stars to give: a place of 22 px is too small for a finger.
+- The small pictures of the colours used before: the app knows them, and can put them among the ready ones.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-any-colour lib-stars
+cd ui && npx playwright test front-check -g "any colour|stars"
+node docs/plans/ar-18/faults-38.mjs                             # 52 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.37: floating button, and two lists
+
+To press: `main-lists.html`, one file (`build-37.py`). The orders of a bakery, and the columns of its invoice list, with a switch for the four themes that the base draws. The address picks: `main-lists.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&only=columns&open=1&down=300&lists=moved` (what each does: the head of `build-37.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the button, small and with its menu, the lists at rest, after a move, with a search that finds nothing, and from right to left, light and dark. `pictures-37.mjs` stops when the menu is not open or goes out of the window, when the button is not in its corner, and when a letter is under 14 px | `phone-37.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-37.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-37.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Listbox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) | Many picks with no key held: Space ticks, Shift goes on, Ctrl+A takes all |
+| [Its example with two lists](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Enter adds, Delete takes out, Alt with an arrow puts in order, and the focus stays in the list, on the next one that is there |
+
+The page of Material about its button gives no words without its script, so its line in `docs/plans/ar-17/README.md` was taken: the name says what it does, Tab reaches it early, it hides no focus, and on the web it is a button and a menu.
+
+## Decided
+
+- **The button is flat, with a gap in the colour of the page round it.** Lost: the shade that says "I float".
+- **It stands first in the markup.** Lost: last, where it would have room of its own at the end of the page, for then one comes to it after two hundred rows.
+- **The words go on the way down, and the sign stays.** Lost: a button that hides, for then nobody finds it, and the focus in it is lost.
+- **What has the focus is not under it:** the page gets `scroll-padding`, so the browser does it, with no script.
+- **With the menu open the plus is a cross,** and the focus goes to the first item, as in each menu here. Material keeps it on the button.
+- **Two lists of ticks, and not two native selects:** on a phone a native one shows no list.
+- **Plus and minus on the two buttons,** and arrows for the order alone. Lost: arrows to the sides, for on a phone the lists stand under each other, and arrows up and down would mean two things.
+- **What went over just now has the point of the theme.** It is the one loud thing in the lists.
+- **A tick stays while the search hides it,** and goes over with the others: one looks for "tax", ticks it, looks for "date", ticks it, and adds both.
+- **What goes back stands where it was,** and not at the end.
+- **While the right list has letters in its search, its order cannot be changed.** One does not see what it would go past.
+
+## Left out, with its reason
+
+- A button for all, and a drag between the lists: in the backlog (`docs/NEXT.md`).
+- A double click that moves one: on a phone two quick taps would do it by mistake.
+- Three sizes of the button: the size of the page (large, dense) gives two.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-floating-button lib-two-lists
+cd ui && npx playwright test front-check -g "floating|two lists|ticked item|went over|list is empty|item that is too low"
+node docs/plans/ar-18/faults-37.mjs                             # 55 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```

@@ -1,0 +1,86 @@
+{
+  "part": "comments",
+  "group": "lists",
+  "source": "docs/plans/ar-17/README.md, the line \"Comment and answers\". No app has it yet",
+  "elements": {
+    "comments": "any element with a name (aria-label or aria-labelledby); it is the part. data-gone: what stands in the place of words that went while answers to them are there. Not in another form: it has forms of its own",
+    "title": "optional: h2, the name of the list",
+    "none": "optional: a p with hidden. The library shows it while there is no comment",
+    "list": "an ol with role=\"list\": the comments, the oldest first",
+    "entry": "an li: one comment, and after it the answers",
+    "comment": "an article with data-value, its id in the app: who, when, the words and the buttons",
+    "head": "round by and when",
+    "by": "h3: who says it. The part person stands in it, with the role as its second line. In an answer aria-level is one more",
+    "when": "the day and the time, in a time element",
+    "edited": "optional, in when: a word with hidden. The library shows it after a change",
+    "only": "optional: a p that says who else can read this one",
+    "words": "a p with what was said, as text. Its line breaks stay",
+    "acts": "round the buttons",
+    "answer": "optional: a native button. Without it nobody can answer here",
+    "change": "optional: a native button, for the person's own words",
+    "remove": "optional: a native button, for the person's own words",
+    "answers": "an ol with role=\"list\" in each entry of list, with hidden while it is empty. One level: an answer to an answer goes to the end of the same thread",
+    "write": "a native form: label, field, send and said. One stands in the part, for a new comment",
+    "label": "the label of the field. In form: data-answer, with {name} for who is answered, and data-change",
+    "field": "a native textarea. maxlength on it works as always",
+    "foot": "round the buttons of a form",
+    "send": "a native submit button. In form: data-answer and data-change, its words for each of the two",
+    "cancel": "optional: in form, a native button that closes the field and throws its words away",
+    "said": "a p with role=\"status\" and two spans with hidden: start, it is on its way, and failed. In each write, and in each comment that has remove",
+    "start": "see said",
+    "failed": "see said",
+    "new": "a template with one entry, as a comment of the person who writes: name, picture, the word for now, all three buttons, no words",
+    "form": "a template with one write, for an answer and for a change"
+  },
+  "layout": "comments.css: the words stand under the name, the answers one step further in (--comments-in). In 480 px or less the words begin at the edge",
+  "states": {
+    "rest": "",
+    "hover": "a button or the field: :hover",
+    "focus": ":focus-visible, also on a comment that takes the focus after it was sent",
+    "pressed": "a button: :active",
+    "none": "none has no hidden",
+    "answering": "a write in a comment with data-for=\"answer\"",
+    "changing": "a write with data-for=\"change\" in the place of the words",
+    "on its way": "data-is=\"work\" on the write",
+    "failed": "data-is=\"failed\" on the write: the words are still in the field",
+    "going": "data-is=\"work\" on the comment",
+    "not gone": "data-is=\"failed\" on the comment",
+    "gone": "data-gone on the comment: its words went, and its answers are there",
+    "new": "data-new on the comment: it was written here just now",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{does, ...}. \"send\": {text}, a new comment. \"answer\": {text, value}, to the comment with this value. \"change\": {text, value}. \"remove\": {value}. Set e.detail.until to the promise of your write: until it ends the words stay in the field, and nothing goes away. It gives back the id of the new comment: without one the app cannot tell a later change of it. When it breaks or gives false, the words are still there and failed says so. With no promise it counts as done. \"open\" and \"close\": {form, value}, before a field under a comment opens or closes. preventDefault() stops each of them, and then your code does it"
+  },
+  "keys": {
+    "Tab": "native: each button, the field",
+    "Enter": "native: on a button it runs it, in the field it is a new line",
+    "Ctrl+Enter, Cmd+Enter": "in the field: sends",
+    "Escape": "in a field for an answer or a change: closes it when there is nothing new in it. With new words in it, or in the field for a new comment, nothing happens, also not to a dialog round it"
+  },
+  "rule": "after a comment or an answer went out, the focus is on it. After a change it is on the button that opened the field. After one went it is on the next comment, or the one before, or the one above, or in the field. A person who went on to another place meanwhile stays there. With new words in a field under a comment that one does not go: the focus is on that field. When the app drew the comments again meanwhile, they are found by data-value. Spaces alone are not sent: the browser says so in its own words",
+  "sets": [
+    "hidden on none, answers, edited, and on words and acts while they are changed",
+    "aria-labelledby and tabindex=\"-1\" on a comment, aria-labelledby on answer, aria-describedby on change and remove, for on a label that has none, and the ids for them",
+    "required on the field",
+    "data-is, aria-busy, aria-disabled and readonly while it is on its way",
+    "data-new, data-gone, and copies of the templates"
+  ],
+  "controlled": "the library sends partchange, and draws nothing: the app opens the fields, writes the comments and moves the focus",
+  "front_draws": [
+    "where one comment ends and the next begins, and which words are an answer",
+    "who, before the words, and the words as what one reads",
+    "a field with an edge of 3:1",
+    "that one of them is for some people only, with a sign and its words",
+    "that something did not go out, in more than colour",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "stores a comment, or a draft",
+    "writes HTML: words come in as text",
+    "asks if a person is sure before one goes",
+    "shows a comment that somebody else wrote meanwhile: the app puts its markup there"
+  ]
+}

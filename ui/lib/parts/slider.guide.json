@@ -55,6 +55,6 @@
     "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
     "no person has tested it with a screen reader"
   ],
-  "related": ["range-slider", "dial", "choice", "meter", "pager"],
+  "related": ["range-slider", "dial", "choice", "meter", "pager", "any-colour"],
   "status": { "state": "done", "since": "034ebda", "reviewed": null }
 }

@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/stars.css">
+<style>button, a { min-height: 44px; font: inherit; } a { display: inline-flex; align-items: center; } [data-el="item"] { width: 44px; height: 44px; } [data-el="item"]::before { content: "☆"; font-size: 28px; } [data-el="item"]:has(:checked)::before, [data-el="item"]:has(~ [data-el="item"] :checked)::before { content: "★"; } [data-el="item"]:has(:focus-visible) { outline: 2px solid; } [data-el="line"] { max-width: 280px; min-height: 44px; } [data-kind="shown"] { gap: 12px; }</style>
+
+<h2>Rye bread</h2>
+<div data-part="stars" data-el="stars" data-kind="shown" data-at="4.3"><span data-el="score">4.3 of 5</span><a data-el="votes" href="#opinions">128 opinions</a></div>
+<fieldset data-part="stars" data-el="stars">
+<legend data-el="label">How was the rye bread?</legend>
+<div data-el="row"><label data-el="item"><input data-el="box" type="radio" name="rye" value="1"><span data-el="words">1 star: poor</span></label><label data-el="item"><input data-el="box" type="radio" name="rye" value="2"><span data-el="words">2 stars: weak</span></label><label data-el="item"><input data-el="box" type="radio" name="rye" value="3"><span data-el="words">3 stars: fair</span></label><label data-el="item"><input data-el="box" type="radio" name="rye" value="4" checked><span data-el="words">4 stars: good</span></label><label data-el="item"><input data-el="box" type="radio" name="rye" value="5"><span data-el="words">5 stars: very good</span></label></div>
+<div data-el="line"><output data-el="says" data-none="No stars yet">4 stars: good</output><button type="button" data-part="button" data-kind="quiet" data-el="clear">Take back</button></div>
+</fieldset>
+
+<script type="module">
+import './lib/stars.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('fieldset').addEventListener('change', () => console.log('to keep:', document.querySelector('[name="rye"]:checked')?.value ?? 'none'));
+</script>

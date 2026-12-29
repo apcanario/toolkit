@@ -1,0 +1,53 @@
+{
+  "part": "old-notes",
+  "group": "feedback",
+  "source": "The line \"List of past notes\" of docs/plans/ar-17/README.md: in the order of time, and beside the notes that come over the page, is of Carbon. No app has it yet",
+  "elements": {
+    "old-notes": "any element that can hold a div; it is the part",
+    "opener": "a native button with data-part=\"button\", its words, and a count in it",
+    "count": "optional: a count (parts/count.json) in the button. The library writes its data-count: how many are new",
+    "box": "a native popover right after the button: the attribute popover, with no value",
+    "heading": "a native heading in the box: it names the box and the list",
+    "none": "words for a list with nothing in it",
+    "list": "a native ol with role=\"list\" and tabindex=\"0\", the newest on top. It scrolls by key too",
+    "note": "an li. data-new: nobody has seen it. data-value: what the app knows it by. data-kind: how a person should take it",
+    "text": "what it said, whole: a sentence that is right a week later too",
+    "about": "round the word for a new one and the time",
+    "fresh": "a span with the word \"New\". The library shows it on a note with data-new",
+    "when": "a native time with datetime, and the day with the hour in words",
+    "go": "optional, in a note: a native link to the thing",
+    "settings": "optional: a native link, last in the box: where a person says what they want to hear of",
+    "new": "a template with one empty note, for add() and data-takes. More can stand in it, and is the app's"
+  },
+  "takes": {
+    "data-takes": "optional: the ids of a toast or several-notes, with a space between: what they say is kept here. Taken back there, it goes from here",
+    "data-most": "optional: how many stay, 50 with none. The oldest go",
+    "data-kind": "on a note, optional: \"info\", \"work\", \"success\", \"warning\", \"fault\". Its words say it too",
+    "data-side": "optional, on the box: \"over\" or \"beside\"", "data-from": "optional, on the box: \"end\". It ends where the button ends, as at the end of a bar"
+  },
+  "layout": "old-notes.css: the heading and the link stay, and the list scrolls between them. hang.css: the box is fixed, as wide and as high as its room at the most",
+  "states": {
+    "rest": "", "hover": "opener, go and settings :hover", "focus": ":focus-visible", "pressed": ":active",
+    "closed": "box:not(:popover-open)", "open": "box:popover-open; at the button aria-expanded=\"true\"", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete",
+    "new": "note[data-new]", "seen": "a note with no data-new", "nothing yet": "none is there, and the list has hidden",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "at the box: {open: true}, and {open: false, seen} before it closes: the values of the new ones that were in view, and nothing for one with no value. Keep them, or they are new again the next day. preventDefault() stops the opening; a close cannot be stopped. At the part: {came: true, text, value}, before a note of data-takes is kept. e.detail.value can get a value there, for a toast gives none. preventDefault() leaves it out"
+  },
+  "calls": {
+    "add(el, text, {value, kind, when})": "one more, new, on top. when is a Date, now with none. Gives back its li, for a link of the app in it; null with data-controlled",
+    "drop(el, value)": "takes the notes with this value out: what they say is not true any more"
+  },
+  "keys": {
+    "Enter, Space": "native, on the button: opens and closes the box. The focus stays at the button",
+    "Tab": "native: from the button to the list, through its links, and on. When the focus leaves the box, it closes",
+    "ArrowDown, ArrowUp": "native, in the list: it scrolls",
+    "Escape": "closes the box, and nothing that is under it; the focus goes back to the button"
+  },
+  "rule": "a note is new until its middle was in view and the box closed. So the marks stand while a person reads, and one that is further down stays new. A link in a note closes the box and leads there. The list says nothing aloud: the note over the page did it. After data-new was changed in code: sync(el)",
+  "sets": ["aria-expanded, aria-haspopup and popovertarget on the button", "role dialog and the name on the box, an id on the box and the heading", "role list, a name and tabindex on the list", "hidden on none, list and fresh; data-count on the count; data-new goes when it was seen", "a copy of the template for a note that comes, with its words, its value, its kind and its time in the language of the page", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the box"],
+  "controlled": "data-controlled on the part and on the box: the app draws the notes and writes all of these. The library finds the place of the box, hears Escape, gives the focus back, and sends partchange",
+  "front_draws": ["the box: a ground, an edge that tells it from the page; no place, no greatest height and no overflow", "a new note told from one that was seen with no colour", "a sign for each kind, with a form of its own and 3:1", "the end of one note and the begin of the next", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["stores the notes: after a new load of the page the app writes them again", "opens the box by itself, or says a note aloud", "sorts the notes, or puts two that say the same into one"]
+}

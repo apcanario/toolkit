@@ -1,0 +1,61 @@
+{
+  "part": "floating-button",
+  "group": "actions",
+  "source": "docs/plans/ar-17/README.md, the line \"Floating button and its menu\". No app has it yet",
+  "elements": {
+    "floating-button": "a div; it is the part, and it has the place. In the markup it stands before the content of the page, so the Tab key reaches it early. Outside of what has a transform, for that would take its place away",
+    "button": "a native button with data-part=\"button\", data-kind=\"main\" and data-sign=\"plus\". With no menu it has no popovertarget, and its click is the app's",
+    "words": "optional: a span with the name of the action. Without it the button has an aria-label",
+    "menu": "optional: the part menu (parts/menu.json), right after the button: two to six ways to begin",
+    "item": "optional: with a menu, see parts/menu.json"
+  },
+  "takes": {
+    "data-shrinks": "optional: the words go while a person reads down, and come back on the way up",
+    "data-in": "optional: \"frame\". It stands at the foot of the box round it, and not of the window. The app gives that box a position",
+    "--floating-edge": "how far from both edges, 16px with none",
+    "--foot": "what the page keeps free at its foot, as a bar: the button stands over it"
+  },
+  "layout": "floating-button.css: fixed at the foot, at the end of the line, equally far from both edges. The page gets scroll-padding at its foot, so the browser scrolls what has the focus clear of the button; an own scroll-padding of the app wins. In a frame, and with the part in a shadow root, the app gives it to what scrolls there. On paper the button is not there",
+  "states": {
+    "rest": "",
+    "hover": "button:hover",
+    "focus": "button:focus-visible",
+    "pressed": "button:active",
+    "closed": "menu:not(:popover-open)",
+    "open": "menu:popover-open; at the button aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "small": "data-small on the part: the words are heard and not seen",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "of the menu: {open} before it opens or closes, and {value, on, item} when one was chosen (parts/menu.json). With no menu there is none: listen to the click of the button"
+  },
+  "keys": {
+    "Tab": "one stop, before the content",
+    "Enter, Space": "native: does the action, or opens the menu with the focus on its first item",
+    "ArrowDown, ArrowUp": "on the button: opens the menu, at the first or the last item. In the menu: the next, the one before",
+    "Escape": "closes the menu; the focus is on the button again"
+  },
+  "rule": "one for a page, for the one thing that most people come for. The words go after 8 px down, and come back after 8 px up and at the top of the page. They stay while the menu is open. What scrolls sideways, or in a box of its own, does not count",
+  "sets": [
+    "data-small on the part",
+    "what menu sets: roles, names, aria-expanded and the place of the menu"
+  ],
+  "controlled": "data-controlled on the part: the app writes data-small. The menu has its own",
+  "front_draws": [
+    "the button as the loudest thing of the page, with an opaque ground: words go past under it",
+    "an edge or a gap that tells it from what lies under it",
+    "the sign, with 3:1",
+    "a square with the sign alone when it is small",
+    "that its menu is open, with no colour",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "hides the button",
+    "makes room at the end of the page: the app does, or the last row lies under it",
+    "does the action"
+  ]
+}

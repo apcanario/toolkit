@@ -1,0 +1,39 @@
+<section data-part="comments" data-el="comments" aria-label="Comments on order 1042" data-gone="These words were taken away">
+<h2 data-el="title">Comments</h2>
+<p data-el="none" hidden>Nobody has said anything yet</p>
+<ol data-el="list" role="list">
+<li data-el="entry"><article data-el="comment" data-value="c1">
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">MB</span></span><span data-el="text"><span data-el="name">Mill Bakery</span><span data-el="more">Customer</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:12">24 December, 10:12</time><span data-el="edited" hidden>changed</span></span></div>
+<p data-el="words">Can the rye come before six? The oven is full from seven on.</p>
+<div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button></div>
+</article>
+<ol data-el="answers" role="list" aria-label="Answers">
+<li data-el="entry"><article data-el="comment" data-value="c2">
+<div data-el="head"><h3 data-el="by" aria-level="4"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T10:40">24 December, 10:40</time><span data-el="edited">changed</span></span></div>
+<p data-el="words">Yes. It leaves here at five.</p>
+<div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button><button type="button" data-part="button" data-el="change">Change</button><button type="button" data-part="button" data-el="remove">Take away</button></div>
+<p data-el="said" role="status"><span data-el="start" hidden>It goes away</span><span data-el="failed" hidden>It is still here: that did not work</span></p>
+</article></li>
+</ol></li>
+<li data-el="entry"><article data-el="comment" data-value="c3">
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">NS</span></span><span data-el="text"><span data-el="name">Night Shift</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time datetime="2026-12-24T21:05">24 December, 21:05</time><span data-el="edited" hidden>changed</span></span></div>
+<p data-el="only">Only the shop sees this</p>
+<p data-el="words">The back door is the one that opens at that hour.</p>
+<div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button></div>
+</article>
+<ol data-el="answers" role="list" aria-label="Answers" hidden></ol></li>
+</ol>
+<form data-el="write"><label data-el="label">Say something</label><textarea data-el="field" rows="3" autocomplete="off"></textarea>
+<div data-el="foot"><button data-part="button" data-kind="main" data-el="send">Add comment</button></div>
+<p data-el="said" role="status"><span data-el="start" hidden>On its way</span><span data-el="failed" hidden>It did not go out. Your words are still here</span></p></form>
+<template data-el="new"><li data-el="entry"><article data-el="comment">
+<div data-el="head"><h3 data-el="by"><span data-part="person" data-el="person"><span data-el="face" aria-hidden="true"><span data-el="letters">P</span></span><span data-el="text"><span data-el="name">Pedro</span><span data-el="more">The shop</span></span></span></h3><span data-el="when"><time>Just now</time><span data-el="edited" hidden>changed</span></span></div>
+<p data-el="words"></p>
+<div data-el="acts"><button type="button" data-part="button" data-el="answer">Answer</button><button type="button" data-part="button" data-el="change">Change</button><button type="button" data-part="button" data-el="remove">Take away</button></div>
+<p data-el="said" role="status"><span data-el="start" hidden>It goes away</span><span data-el="failed" hidden>It is still here: that did not work</span></p>
+</article>
+<ol data-el="answers" role="list" aria-label="Answers" hidden></ol></li></template>
+<template data-el="form"><form data-el="write"><label data-el="label" data-answer="Answer to {name}" data-change="Your words"></label><textarea data-el="field" rows="3" autocomplete="off"></textarea>
+<div data-el="foot"><button data-part="button" data-kind="main" data-el="send" data-answer="Answer" data-change="Save"></button><button type="button" data-part="button" data-el="cancel">Cancel</button></div>
+<p data-el="said" role="status"><span data-el="start" hidden>On its way</span><span data-el="failed" hidden>It did not go out. Your words are still here</span></p></form></template>
+</section>

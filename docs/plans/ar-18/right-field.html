@@ -11,7 +11,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"], [data-part="machine-mark"], [data-part="old-notes"], [data-part="any-colour"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="table"]) { overflow: auto; max-width: 100%; }
 :where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
 :where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
@@ -994,6 +994,17 @@ const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 
+/** A fieldset round a part that goes on or off says no event, and takes all that is in it along: again(part) is called for each part in it. Gives back what a part calls in its sync(). */
+function withSets(selector, again) {
+  const watched = new WeakSet();
+  return el => { for (let set = el.parentElement?.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) {
+    if (watched.has(set)) continue;
+    const here = set;
+    watched.add(here);
+    new MutationObserver(() => all(here, selector).forEach(again)).observe(here, { attributeFilter: ['disabled'] });
+  } };
+}
+
 // One input with a label, a hint and an error: field and select
 /** late: the person has left it, so an error may show. */
 const judge = (el, late) => {
@@ -1025,7 +1036,7 @@ const entry = name => ({
     reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { outside, judge, entry };
+return { outside, withSets, judge, entry };
 })();
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.

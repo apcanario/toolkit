@@ -49,6 +49,6 @@
     "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
     "no person has tested it with a screen reader, and this component needs it as much as the one that picks one"
   ],
-  "related": ["tag-field", "combobox", "checkbox", "tag", "form"],
+  "related": ["two-lists", "tag-field", "combobox", "checkbox", "tag", "form"],
   "status": { "state": "progress", "since": "be17e397", "reviewed": null }
 }

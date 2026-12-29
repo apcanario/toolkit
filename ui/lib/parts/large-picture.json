@@ -1,0 +1,95 @@
+{
+  "part": "large-picture",
+  "group": "reading",
+  "source": "docs/plans/ar-17/README.md, the line \"Large picture\", and the pattern dialog (modal) of WAI-ARIA. No app has it yet. It stands on the part sheet",
+  "elements": {
+    "large-picture": "any element; it is the part",
+    "pictures": "optional: a ul with role=\"list\" and a name, round the small ones. They can stand anywhere in the part",
+    "enlarge": "a native link to the large file, 1 or more, with one img in it and its alt. data-name: a name for the head, when the alt is too long for one",
+    "view": "a native dialog with data-part=\"sheet\": it takes the whole window",
+    "head": "round heading, at and close",
+    "heading": "h2: the name of the picture. It names the dialog",
+    "at": "a p, which one of how many: data-text, \"{n} of {all}\"",
+    "close": "a native button with a name",
+    "stage": "the place of the picture",
+    "picture": "an img with alt=\"\" and no src",
+    "said": "a p with role=\"status\" and two spans with hidden: start, it is on its way, and failed",
+    "start": "see said",
+    "failed": "see said",
+    "map": "optional: a box with aria-hidden=\"true\" and hidden, for the whole picture. The library shows it when only a piece is seen",
+    "seen": "in map: the piece that one sees",
+    "foot": "round three groups of buttons",
+    "before": "a native button with a name",
+    "after": "a native button with a name",
+    "less": "a native button with a name: smaller",
+    "size": "how large it is: data-text, \"{n} %\". 100 is all of the picture in view",
+    "more": "a native button with a name: larger",
+    "turn": "a native button with a name: a quarter to the right",
+    "told": "a p with role=\"status\" that is heard and not seen: data-picture with {name}, {n} and {all}, data-size with {n}, data-turned with {n}"
+  },
+  "layout": "large-picture.css: name on top, buttons at the foot, the picture in all the room between, never larger than its file until one comes nearer",
+  "states": {
+    "closed": "view:not([open])",
+    "open": "view:modal",
+    "rest": "",
+    "hover": "a small picture or a button: :hover",
+    "focus": ":focus-visible",
+    "pressed": ":active",
+    "near": "data-moves on the stage: a piece is seen, and map is there",
+    "turned": "--picture-turn on the picture; data-side on the stage when it lies on its side",
+    "at an end": "aria-disabled=\"true\" on before, after, less or more",
+    "on its way": "data-is=\"work\"",
+    "failed": "data-is=\"failed\": the small file stands in its place",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{open: true, value: the address of the file, item: the link}, before the window opens and before it goes to another picture; preventDefault() stops it. {open: false} when it is closed. A size and a turn send nothing"
+  },
+  "calls": {
+    "show(el, link)": "opens it with this picture, or goes to it. No event comes"
+  },
+  "keys": {
+    "Enter": "native, on a small picture: opens it. With Ctrl or Cmd the browser opens the file in a tab",
+    "+, -": "larger, smaller; = is + too",
+    "0": "all of the picture",
+    "R, Shift+R": "a quarter to the right, to the left",
+    "ArrowRight, ArrowLeft": "the next picture, the one before; from right to left the other way. When it is larger than its place: over the picture",
+    "ArrowUp, ArrowDown": "over the picture, when it is larger than its place",
+    "PageDown, PageUp": "the next picture, the one before, at each size",
+    "Home, End": "the first picture, the last one",
+    "Tab": "the buttons, and round",
+    "Escape": "closes it"
+  },
+  "gestures": {
+    "wheel": "nearer and further, at the mouse",
+    "drag": "over the picture",
+    "two fingers": "nearer, further and over it",
+    "two taps": "nearer at that place, and back to all of it",
+    "wipe": "one finger to the side over a whole picture: the next one"
+  },
+  "rule": "an app that draws the links again keeps their id or their address. Each picture begins whole and not turned. At the first and at the last one it stops. When it closes, the focus is on the small picture of the one that was seen last. While the large file is on its way nothing of the old one is seen",
+  "sets": [
+    "hidden on at, before, after and map",
+    "the words of heading, at, size and told",
+    "src and alt of picture",
+    "aria-disabled on the buttons, aria-haspopup on the links",
+    "data-is, data-side, data-moves, and the --picture-... of the picture and of the map",
+    "what the part sheet sets on the dialog"
+  ],
+  "controlled": "the app calls show() and closes the dialog. Size, turn and what is said of the file stay with the library",
+  "front_draws": [
+    "the small ones as something that opens, in more than a mouse over them",
+    "a ground over the whole page that nothing shines through",
+    "the map and the piece in it with 3:1",
+    "that the large file did not come, in more than colour",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion"
+  ],
+  "library_never": [
+    "loads a large file before somebody asks for it",
+    "saves a turned picture",
+    "makes a small file from a large one"
+  ]
+}

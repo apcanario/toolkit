@@ -1,0 +1,23 @@
+/* The layout of two lists, one for all looks: the lists beside each other and equally high, and the buttons between them. With no room they stand under each other, and the buttons are a row. Each list scrolls in its own box, so the page never grows.
+   --lists-high: how high a side is. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="two-lists"]) { container-type: inline-size; min-width: 0; --lists-high: 380px; }
+:where([data-part="two-lists"] > [data-el="lists"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+:where([data-part="two-lists"] :is([data-el="from"], [data-el="to"])) { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; height: var(--lists-high); }
+:where([data-part="two-lists"] :is([data-el="from"], [data-el="to"]) > *) { flex: none; }
+:where([data-part="two-lists"] [data-el="head"]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+:where([data-part="two-lists"] :is([data-el="name"], [data-el="none"], [data-el="nothing"], [data-el="said"])) { margin: 0; }
+:where([data-part="two-lists"] [data-el="search"]) { box-sizing: border-box; width: 100%; min-width: 0; }
+:where([data-part="two-lists"] [data-el="list"]) { flex: 1 1 0; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+:where([data-part="two-lists"] [data-el="item"]) { display: flex; align-items: center; cursor: default; user-select: none; -webkit-user-select: none; }
+:where([data-part="two-lists"] [data-el="item"] > [data-el="words"]) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="two-lists"] [data-el="ways"]) { display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
+:where([data-part="two-lists"] [data-el="order"]) { display: flex; }
+:where([data-part="two-lists"] [data-el="order"] > *) { flex: 1; }
+/* a number stays before its words, from right to left too */
+:where([data-part="two-lists"] :is([data-el="count"], [data-el="said"])) { unicode-bidi: plaintext; }
+/* a library's `display` is stronger than the attribute */
+:where([data-part="two-lists"]) [hidden] { display: none; }
+@container (max-width: 560px) {
+  :where([data-part="two-lists"] > [data-el="lists"]) { grid-template-columns: minmax(0, 1fr); }
+  :where([data-part="two-lists"] [data-el="ways"]) { flex-flow: row wrap; justify-content: start; }
+}

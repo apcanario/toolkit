@@ -1,0 +1,20 @@
+/* The layout of comments, one for all looks: who said it with the day at the end of the line, the words under the name, and the answers one step further in. With no room the words begin at the edge.
+   A look gives the steps: --comments-in for the words and the answers. No colour, no gap. :where() has no weight, so one class of a look wins. */
+:where([data-part="comments"]) { container-type: inline-size; min-width: 0; --comments-in: 56px; }
+:where([data-part="comments"] :is([data-el="list"], [data-el="answers"])) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="comments"] [data-el="answers"]) { position: relative; margin-inline-start: var(--comments-in); }
+:where([data-part="comments"] [data-el="head"]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+:where([data-part="comments"] [data-el="by"]) { margin: 0; min-width: 0; }
+:where([data-part="comments"] [data-el="when"]) { display: inline-flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="comments"] [data-el="comment"] > :not([data-el="head"])) { margin-inline-start: var(--comments-in); }
+/* the lines that a person made stay, and a long word breaks */
+:where([data-part="comments"] [data-el="words"]) { margin-block: 0; white-space: pre-line; overflow-wrap: anywhere; }
+:where([data-part="comments"] [data-el="acts"]) { display: flex; flex-wrap: wrap; }
+:where([data-part="comments"] [data-el="write"]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+:where([data-part="comments"] [data-el="field"]) { box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; }
+:where([data-part="comments"] [data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
+:where([data-part="comments"] [data-el="said"]) { margin-block: 0; }
+@container (max-width: 480px) {
+  :where([data-part="comments"] [data-el="comment"] > :not([data-el="head"])) { margin-inline-start: 0; }
+  :where([data-part="comments"] [data-el="answers"]) { margin-inline-start: 24px; }
+}

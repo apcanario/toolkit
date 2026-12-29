@@ -1,0 +1,30 @@
+/* The default drawing of a large picture: one ground over all of the page, a weak line over and under the picture, and nothing on it but the frame that says which piece one sees. The small ones have a plus, for they open. */
+[data-part="large-picture"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="large-picture"] > [data-el="pictures"] { gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(118px - 24px * var(--a-dense), 100%), 1fr)); }
+[data-part="large-picture"] [data-el="enlarge"] { position: relative; overflow: hidden; border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 10px); color: inherit; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+[data-part="large-picture"] [data-el="enlarge"]::before { content: ""; position: absolute; inset-block-end: 0; inset-inline-end: 0; width: 28px; height: 28px; background: var(--a-over); }
+[data-part="large-picture"] [data-el="enlarge"]::after { content: ""; position: absolute; inset-block-end: 6px; inset-inline-end: 6px; width: 16px; height: 16px; background: var(--a-ink); clip-path: var(--a-sign-plus); }
+@media (hover: hover) { [data-part="large-picture"] [data-el="enlarge"]:hover { border-color: var(--a-ink); } [data-part="large-picture"] [data-el="enlarge"]:hover::before { background: var(--a-full); } [data-part="large-picture"] [data-el="enlarge"]:hover::after { background: var(--a-on-full); } }
+[data-part="large-picture"] [data-el="enlarge"]:active { border-color: var(--a-mark); } [data-part="large-picture"] [data-el="enlarge"]:active::before { background: var(--a-mark); } [data-part="large-picture"] [data-el="enlarge"]:active::after { background: var(--a-ground); }
+[data-part="large-picture"] [data-el="enlarge"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+[data-part="large-picture"] > [data-el="view"] { padding: 0; border: 0; background: var(--a-page); color: var(--a-ink); font: inherit; }
+[data-part="large-picture"] > [data-el="view"]:focus { outline: none; } [data-part="large-picture"] > [data-el="view"]::backdrop { background: none; }
+[data-part="large-picture"] [data-el="head"] { gap: calc(16 * var(--a-unit)); padding: var(--gap) calc(16 * var(--a-unit)); border-bottom: var(--a-hair) solid var(--a-line); }
+[data-part="large-picture"] [data-el="heading"] { padding: 0; color: inherit; font: var(--a-weight-head) max(18px, var(--a-size-head) * .8)/1.2 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="large-picture"] :is([data-el="at"], [data-el="size"], [data-el="said"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="large-picture"] [data-el="size"] { min-width: calc(60 * var(--a-unit)); color: var(--a-ink); }
+[data-part="large-picture"] [data-el="foot"] { gap: calc(12 * var(--a-unit)); padding: var(--gap) calc(16 * var(--a-unit)); border-top: var(--a-hair) solid var(--a-line); } [data-part="large-picture"] [data-el="foot"] > * { gap: calc(4 * var(--a-unit)); }
+[data-part="large-picture"] [data-el="view"] [data-part="button"] { width: var(--a-hit); padding: 0; }
+/* at an end it is weak and not seen through, for it can have the focus, and that mark must be whole */
+[data-part="large-picture"] [data-el="view"] [data-part="button"][aria-disabled="true"] { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="large-picture"] [data-sign="plus"] { --sign: var(--a-sign-plus); } [data-part="large-picture"] [data-sign="minus"] { --sign: var(--a-sign-minus); } [data-part="large-picture"] [data-sign="turn"] { --sign: var(--a-sign-turn); } [data-part="large-picture"] :is([data-sign="before"], [data-sign="after"]) { --sign: var(--a-sign-next); }
+[data-part="large-picture"] [data-sign="before"]:dir(ltr)::before, [data-part="large-picture"] [data-sign="after"]:dir(rtl)::before { scale: -1 1; }
+[data-part="large-picture"] [data-el="stage"]:not(:active) > [data-el="picture"] { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+[data-part="large-picture"] [data-el="said"]:has(> :not([hidden])) { box-sizing: border-box; padding: calc(8 * var(--a-unit)) calc(12 * var(--a-unit)); background: var(--a-over); color: var(--a-ink); }
+[data-part="large-picture"][data-is="failed"] [data-el="said"] { margin-bottom: var(--gap); border: var(--a-hair) solid var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
+[data-part="large-picture"] [data-el="map"] { border: 1px solid var(--a-ink); background: var(--a-over); } [data-part="large-picture"] [data-el="seen"] { border: 2px solid var(--a-mark); background: color-mix(in srgb, var(--a-mark) 22%, transparent); }
+[data-part="large-picture"] > [data-el="view"] > [data-el="told"] { margin: -1px; padding: 0; color: inherit; }
+/* the smallest phone */
+@media (max-width: 359px) { [data-part="large-picture"] [data-el="foot"] { gap: 4px; padding-inline: 8px; } [data-part="large-picture"] [data-el="size"] { min-width: 44px; } }
+@media (prefers-reduced-motion: reduce) { [data-part="large-picture"] [data-el="stage"] > [data-el="picture"] { transition: none; } }
+@media (forced-colors: active) { [data-part="large-picture"] [data-el="enlarge"]::after { forced-color-adjust: none; background: CanvasText; } }

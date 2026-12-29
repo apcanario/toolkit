@@ -10,3 +10,7 @@
 [data-part="cut-words"] { line-height: 1.35; }
 /* two facts stand beside each other on a phone of 390 px: a column needs 9.5 of these letters, and 16.5 px was 8 px too much */
 [data-part="record-facts"] { --a-size: calc(16px - 2px * var(--a-dense)); }
+/* AR-18.38: the stars that a person gives stand on the orange, as what is counted */
+[data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
+/* layout: the orange begins at the margin, where the words begin */
+[data-part="stars"] [data-el="row"] { margin-inline-start: 0; }

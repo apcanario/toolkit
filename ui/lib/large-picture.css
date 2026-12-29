@@ -1,0 +1,25 @@
+/* The layout of a large picture, one for all looks: the small ones in rows, and over the page the name on top, the picture in all the room between, and the buttons at the foot in three groups.
+   No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="large-picture"] [data-el="pictures"]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(118px, 100%), 1fr)); margin: 0; padding: 0; list-style: none; }
+:where([data-part="large-picture"] [data-el="enlarge"]) { display: block; }
+:where([data-part="large-picture"] [data-el="enlarge"] > img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+[data-part="large-picture"] > [data-el="view"] { box-sizing: border-box; position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; overflow: hidden; }
+[data-part="large-picture"] > [data-el="view"][open] { display: grid; grid-template: "head" auto "stage" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); }
+:where([data-part="large-picture"] [data-el="head"]) { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+:where([data-part="large-picture"] [data-el="heading"]) { margin: 0; overflow-wrap: anywhere; }
+:where([data-part="large-picture"] [data-el="at"]) { margin: 0; white-space: nowrap; }
+:where([data-part="large-picture"] [data-el="foot"]) { grid-area: foot; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+:where([data-part="large-picture"] [data-el="foot"] > *) { display: flex; align-items: center; } :where([data-part="large-picture"] [data-el="foot"] > :last-child) { justify-self: end; }
+:where([data-part="large-picture"] [data-el="size"]) { min-width: 4em; text-align: center; white-space: nowrap; }
+/* the picture: as large as its place lets it be, and never larger than its file. --picture-zoom, --picture-turn, --x and --y come from the library */
+[data-part="large-picture"] [data-el="stage"] { grid-area: stage; position: relative; container-type: size; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+[data-part="large-picture"] [data-el="picture"] { grid-area: 1 / 1; width: auto; height: auto; max-width: 100cqw; max-height: 100cqh; translate: var(--picture-x, 0) var(--picture-y, 0); rotate: var(--picture-turn, 0deg); scale: var(--picture-zoom, 1); -webkit-user-drag: none; }
+[data-part="large-picture"] [data-side] > [data-el="picture"] { max-width: 100cqh; max-height: 100cqw; }
+[data-part="large-picture"][data-is="work"] [data-el="picture"] { visibility: hidden; }
+:where([data-part="large-picture"] [data-moves]) { cursor: grab; } :where([data-part="large-picture"] [data-moves]:active) { cursor: grabbing; }
+:where([data-part="large-picture"] [data-el="said"]) { grid-area: 1 / 1; z-index: 1; margin: 0; } :where([data-part="large-picture"][data-is="failed"] [data-el="said"]) { align-self: end; }
+/* where one is in it, when only a piece is seen */
+[data-part="large-picture"] [data-el="map"] { box-sizing: border-box; position: absolute; z-index: 1; inset-block-end: 12px; inset-inline-end: 12px; width: min(80px, 80px * var(--picture-shape, 1)); aspect-ratio: var(--picture-shape, 1); overflow: hidden; }
+[data-part="large-picture"] [data-el="seen"] { box-sizing: border-box; position: absolute; left: calc(var(--picture-left, 0) * 100%); top: calc(var(--picture-top, 0) * 100%); width: calc(var(--picture-wide, 1) * 100%); height: calc(var(--picture-high, 1) * 100%); }
+/* the line that is heard and not seen */
+:where([data-part="large-picture"] [data-el="told"]) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -56,9 +56,9 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
-// data-el="told" is heard and not seen
+// data-el="told" is heard and not seen, and an input of type hidden is never painted
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [type="hidden"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
   // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
@@ -132,6 +132,17 @@ test('with forced colours each sign is seen', async ({ page }) => {
     const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
       const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))')]; });
     for (const sign of signs) expect(sign, theme).not.toBe(ground); await page.unrouteAll();
+  }
+});
+
+test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of THEMES) {
+    await app(page, theme); await page.locator('#any-colour [data-el="opener"]').click(); const on = page.locator('#any-colour [aria-checked="true"]'), line = () => on.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); });
+    for (const el of ['area', 'hue']) expect(await page.locator(`#any-colour [data-el="${el}"]`).evaluate(e => { const s = getComputedStyle(e); return s.forcedColorAdjust + s.backgroundImage.includes('gradient'); }), `${theme} ${el}`).toBe('nonetrue');
+    await page.locator('#any-colour [data-el="area"]').focus(); await page.keyboard.press('ArrowUp'); expect(await page.locator('#any-colour [data-el="area"]').evaluate(e => getComputedStyle(e).outlineWidth), `${theme}: the focus on the area`).toBe('2px'); await page.keyboard.press('ArrowDown'); await page.locator('#any-colour [data-el="opener"]').focus();
+    const rest = await line(); expect(rest, theme).not.toBe(await page.locator('#any-colour [aria-checked="false"]').first().evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); }));
+    await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(on).toBeFocused(); const now = await line(); expect(now.startsWith('solid,2px,2px'), `${theme}: ${now}, at rest ${rest}`).toBe(true); expect(now).not.toBe(rest); await page.unrouteAll();
   }
 });
 

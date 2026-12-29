@@ -1,0 +1,10 @@
+/* The layout of the old notes, one for all looks: the heading stays, and the list scrolls under it. In a very low window it keeps the height of about one note, and the box scrolls. A note: its sign, its words, and under them the time and the link. No colour, no gap: a look gives them. The place of the box: hang.css. :where() has no weight, so one class of a look wins. */
+:where([data-part="old-notes"]) { display: inline-block; }
+:where([data-part="old-notes"]) > [data-el="box"]:popover-open { display: flex; flex-direction: column; }
+:where([data-part="old-notes"] > [data-el="box"] > *) { flex: none; margin: 0; }
+:where([data-part="old-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 3.5em; padding: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; list-style: none; }
+:where([data-part="old-notes"] [data-el="note"]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+:where([data-part="old-notes"] :is([data-el="text"], [data-el="about"])) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="old-notes"] [data-el="about"]) { display: flex; flex-wrap: wrap; align-items: center; }
+/* a day and an hour stay in the order in which they are written, from right to left too */
+:where([data-part="old-notes"] [data-el="when"]) { unicode-bidi: plaintext; }
