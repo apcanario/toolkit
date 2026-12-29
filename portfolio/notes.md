@@ -979,3 +979,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 9 of the 10 tests of `ui/tests/lib-reset.spec.ts` red before and all green after; the tenth holds what must not change. The test that began it and the two new ones for `at-name`: 150 of 150 green with the processor 4 times slower. The two lists of 500 answers, with other work beside them: 40 of 40 green, three of them only at the second look, and a planted slow list red in 40 of 40.
 - **Went wrong:** the test had been red one time and nobody could make it red again: 10 of 10 green with the old code, also 4 times slower. Only a test that writes in the same turn shows it each time. The first repair of `combobox` brought the first pick back over the words that came after the reset; the new test found it. The second one sent the first value beside words that were not its own, with no error, and a fresh reviewer found that. The first `steady.ts` took the middle of three rounds in one page and did not see what is slow only the first time; the reviewer planted that too.
 - **Picture:** none, for nothing that a person sees changed.
+
+### TK-47: two touch tests that came and went
+- **Changed:** two tests, and no component. The pinch and the finger that stops a page do the same on a slow machine as on a fast one.
+- **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.
+- **Numbers:** on a busy machine 5 of 30 red (the pinch) and 12 of 80 (the finger) before; after, @@AFTER@@ (`docs/plans/tk-47/README.md`). One pinch of the same eight moves on a page with no library: 1.984 times with no wait and 2.986 with a frame after each move; now 1.600 with any wait.
+- **Went wrong:** both tests blamed the library, "not the same as with no library" and "it only stops the page", and the fault was in the fingers of the test. The page alone, with no library, showed it in one minute.
+- **Picture:** none, for nothing that a person sees changed.
