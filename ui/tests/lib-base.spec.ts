@@ -135,6 +135,14 @@ test('with forced colours each sign is seen', async ({ page }) => {
   }
 });
 
+test('with forced colours the open place of a foot bar has its line, and the marked name of a text its ground', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of THEMES) {
+    await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
+    await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@'); const grounds = await page.locator('#at-name [data-sign="@"] [data-el="option"]').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(grounds[0], theme).not.toBe(grounds[1]); await page.unrouteAll();
+  }
+});
+
 test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   for (const theme of THEMES) {

@@ -111,6 +111,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes down many years in order | thread |
 | asks who changed a record, and when | history |
 | wants to read again what the app said while they were away | old-notes |
+| names a person or an order in the middle of a message | at-name |
+| goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
 | begins the usual new thing from any place of a long page on a phone | floating-button |
@@ -321,6 +323,11 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| at-name, combobox | Is there a text round the name? | at-name: a message for somebody | combobox: the name is the whole answer |
+| at-name, tag-field | Is there a text round the names? | at-name: a message for some people | tag-field: a line of names and nothing else |
+| foot-bar, side-nav | Are there five places or less, on a phone? | foot-bar | side-nav: more places, in groups, or a wide window |
+| foot-bar, tabs | Does it go to another page? | foot-bar | tabs: another part of the same page |
+| foot-bar, floating-button | Is it a place or an act? | foot-bar: a place | floating-button: the one act |
 | any-colour, choice | Are there a few colours, and no other one is right? | choice: all are in sight | any-colour: each colour there is |
 | stars, radio | Is it more or less of one thing? | stars: from poor to very good | radio: answers with no order |
 | stars, slider | Are five steps enough? | stars | slider: ten, or a hundred |

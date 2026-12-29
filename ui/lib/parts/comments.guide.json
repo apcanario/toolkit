@@ -75,7 +75,8 @@
     "person",
     "history",
     "edit-in-place",
-    "small-question"
+    "small-question",
+    "at-name"
   ],
   "status": {
     "state": "progress",

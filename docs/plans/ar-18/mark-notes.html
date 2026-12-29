@@ -19,7 +19,7 @@
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
-[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"], [data-part="machine-mark"], [data-part="old-notes"], [data-part="any-colour"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
+[data-part="popover"], [data-part="small-question"], [data-part="tour"], [data-part="cells-to-edit"] [data-el="error"][popover], [data-part="tooltip"], [data-part="menu"], :is([data-part="combobox"], [data-part="multiselect"]) [data-el="box"], :is([data-part="help-button"], [data-part="date-range"], [data-part="time-field"], [data-part="pick-in-levels"], [data-part="product-menu"], [data-part="machine-mark"], [data-part="old-notes"], [data-part="any-colour"], [data-part="at-name"]) [data-el="box"][popover], :is([data-part="top-bar"], [data-part="breadcrumbs"], [data-part="page-head"], [data-part="form-steps"]) [data-el="fold"][popover], [data-part="side-nav"] [data-el="body"][popover] { box-sizing: border-box; position: fixed; inset: auto; margin: 0; overflow: auto; overscroll-behavior: contain; max-width: var(--hang-wide, 100vw); max-height: var(--hang-high, 100vh); }
 :where([data-part="count"]) { display: inline-grid; place-items: center; flex: none; white-space: nowrap; vertical-align: middle; }
 :where([data-el="mark"]:has(> [data-part="count"])) { position: relative; display: inline-grid; flex: none; }
 :where([data-el="mark"] > [data-part="count"]) { position: absolute; bottom: 50%; inset-inline-start: 50%; }
@@ -820,7 +820,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="cut-words"]) { line-height: 1.35; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="record-facts"]) { --a-size: calc(16px - 2px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active))) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="row"]) { margin-inline-start: 0; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="row"]) { margin-inline-start: 0; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -1106,7 +1107,8 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place]) { border-radius: var(--r); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="table-in-levels"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"])) { --a-over: var(--key); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="table-in-levels"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"])) { --a-over: var(--key); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }</style>
 <style>[data-place="page"] { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(40px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--a-hit); padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over > p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks, .do { display: flex; flex-wrap: wrap; gap: 6px; }
 h2, h3 { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-head)/1.2 var(--a-font-head); } p { margin: 0; } .flat { margin: 0; padding: 0; list-style: none; border-top: var(--a-hair) solid var(--a-ink); } .flat li { display: flex; align-items: center; justify-content: space-between; min-height: var(--a-hit); border-bottom: var(--a-hair) solid var(--a-line); } .flat b { font-weight: var(--a-weight); } .flat span { font: 400 var(--a-size-small)/1 var(--a-font-data); } p.old { margin-top: 20px; }

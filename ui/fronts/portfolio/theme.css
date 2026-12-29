@@ -14,3 +14,5 @@
 [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
 /* layout: the orange begins at the margin, where the words begin */
 [data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
+/* AR-18.39: the place that is open, and the name that Enter takes, have the orange */
+[data-part="foot-bar"] [data-el="link"], [data-part="at-name"] > [data-el="box"] { --a-mark: var(--orange); }

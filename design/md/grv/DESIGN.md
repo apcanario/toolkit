@@ -337,6 +337,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
@@ -357,6 +358,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **foot-bar**: The three to five main places of an app, in a bar at the foot of a phone.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.

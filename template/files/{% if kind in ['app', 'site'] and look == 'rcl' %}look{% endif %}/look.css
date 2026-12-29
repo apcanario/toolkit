@@ -1138,6 +1138,37 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="any-colour"] [data-el="option"][aria-checked="true"]):where(:not([class])) { background: Highlight; color: HighlightText; }
 :root:root :where([data-part="any-colour"] :is([data-el="area"], [data-el="hue"], [data-el="option"]):focus-visible):where(:not([class])) { outline-color: Highlight; }
 }
+:root:root :where([data-part="at-name"]):where(:not([class])) { --pick-high: calc(5.5 * var(--a-hit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+:root:root :where([data-part="at-name"] > [data-el="input"]):where(:not([class])) { min-height: var(--a-hit); margin: 4px 0 0; padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) var(--a-field-pad); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); color: inherit; font: var(--a-weight-field) var(--a-size-field)/1.4 var(--a-font); letter-spacing: 0; text-transform: none; box-shadow: none; caret-color: var(--a-focus); -webkit-appearance: none; appearance: none; }
+:root:root :where([data-part="at-name"] > textarea):where(:not([class])) { resize: vertical; }
+:root:root :where([data-part="at-name"] > [data-el="input"]):where(:not([class]))::placeholder { color: var(--a-quiet); opacity: 1; }
+:root:root :where([data-part="at-name"] > [data-el="input"]:read-only:not(:disabled)):where(:not([class])) { border-style: dashed; }
+:root:root :where([data-part="at-name"] > [data-el="input"]:disabled):where(:not([class])) { opacity: var(--a-off); }
+@media (hover: hover) {
+:root:root :where([data-part="at-name"] > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"])):where(:not([class])) { box-shadow: inset 0 -2px 0 var(--a-field-edge); }
+}
+:root:root :where([data-part="at-name"] > [data-el="input"][aria-invalid="true"]):where(:not([class])) { border-color: var(--a-bad); box-shadow: inset 0 -2px 0 var(--a-bad); }
+:root:root :where([data-part="at-name"] > [data-el="input"]:focus-visible):where(:not([class])) { border-color: var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 0; }
+:root:root :where([data-part="at-name"] > [data-el="box"]):where(:not([class])) { padding: calc(4 * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: min(var(--a-corner-box), 14px); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: inherit; }
+:root:root :where([data-part="at-name"] [data-el="option"]):where(:not([class])) { box-sizing: border-box; position: relative; align-items: center; gap: 0 calc(16 * var(--a-unit)); min-height: var(--a-hit); padding: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) calc(12 * var(--a-unit)); border-radius: max(0px, min(var(--a-corner-box), 14px) - 4px); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="at-name"] [data-el="name"]):where(:not([class])) { font-weight: var(--a-weight-control); }
+:root:root :where([data-part="at-name"] [data-el="more"]):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+@media (hover: hover) {
+:root:root :where([data-part="at-name"] [data-el="option"]:hover:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-soft); }
+:root:root :where([data-part="at-name"] [data-el="option"]:hover:not([aria-disabled="true"]) > [data-el="more"]):where(:not([class])) { color: inherit; }
+}
+:root:root :where([data-part="at-name"] [data-el="option"][data-now]):where(:not([class])) { background: var(--a-soft-more); }
+:root:root :where([data-part="at-name"] [data-el="option"][data-now]:not([aria-disabled="true"]) > [data-el="more"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="at-name"] [data-el="option"][data-now]):where(:not([class]))::before { content: ""; position: absolute; inset-block: 6px; inset-inline-start: 0; width: 4px; background: var(--a-mark); }
+:root:root :where([data-part="at-name"] [data-el="option"]:active:not([aria-disabled="true"])):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="at-name"] [data-el="option"]:active:not([aria-disabled="true"]) > [data-el="more"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="at-name"] [data-el="option"][aria-disabled="true"]):where(:not([class])), :root:root :where([data-part="at-name"] [data-el="option"][aria-disabled="true"] > [data-el="more"]):where(:not([class])) { color: var(--a-faint-over); cursor: default; }
+:root:root :where([data-part="at-name"] [data-el="said"] > *):where(:not([class])) { margin: 0; padding: calc((10 - 5 * var(--a-dense)) * var(--a-unit)) calc(12 * var(--a-unit)); color: var(--a-quiet); font: inherit; }
+@media (forced-colors: active) {
+:root:root :where([data-part="at-name"] [data-el="option"][data-now]):where(:not([class])) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+:root:root :where([data-part="at-name"] [data-el="option"][data-now] > [data-el="more"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="at-name"] [data-el="option"][data-now]):where(:not([class]))::before { background: HighlightText; }
+}
 :root:root :where([data-part="button-group"]):where(:not([class])) { min-width: min(100%, 400px); border-radius: var(--a-corner-group); box-shadow: var(--a-raise); }
 :root:root :where([data-part="button-group"] > [data-el="button"]):where(:not([class])) { padding-inline: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); border-radius: 0; box-shadow: none; line-height: 1.2; }
 :root:root :where([data-part="button-group"] > [data-el="button"] + [data-el="button"]):where(:not([class])) { margin-inline-start: calc(-1 * var(--a-control-line)); }
@@ -1308,6 +1339,26 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 }
 @media (forced-colors: active) {
 :root:root :where([data-part="floating-button"] > [data-part="button"]):where(:not([class]))::before { background: ButtonText; }
+}
+:root:root :where([data-part="foot-bar"]):where(:not([class])) { margin: 0; border-block-start: var(--a-hair) solid var(--a-edge-box); background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.2 var(--a-font); }
+:root:root :where([data-part="foot-bar"] [data-el="link"]):where(:not([class])) { position: relative; gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); min-height: calc((64 - 20 * var(--a-dense)) * var(--a-unit)); padding: calc((13 - 5 * var(--a-dense)) * var(--a-unit)) calc(4 * var(--a-unit)) calc((8 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-quiet); font: inherit; letter-spacing: normal; text-decoration: none; text-transform: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+:root:root :where([data-part="foot-bar"] [data-el="mark"]):where(:not([class])) { display: inline-grid; flex: none; margin: 0; }
+:root:root :where([data-part="foot-bar"] [data-el="mark"] > svg):where(:not([class])) { width: calc(24px - 4px * var(--a-dense)); height: calc(24px - 4px * var(--a-dense)); fill: none; stroke: currentColor; stroke-width: 1.2; }
+:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"])):where(:not([class])) { color: var(--a-ink); font-weight: max(600, var(--a-weight-control)); }
+:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]) > [data-el="mark"] > svg):where(:not([class])) { stroke-width: 2; }
+:root:root :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"])):where(:not([class]))::before { content: ""; position: absolute; inset-block-start: calc(-1 * var(--a-hair)); inset-inline: 0; height: 4px; background: var(--a-mark); }
+@media (hover: hover) {
+:root:root :where([data-part="foot-bar"] [data-el="link"]:hover):where(:not([class])) { background: var(--a-soft); color: var(--a-ink); }
+}
+:root:root :where([data-part="foot-bar"] [data-el="link"]:active):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
+:root:root :where([data-part="foot-bar"] [data-el="link"]:active [data-part="count"]):where(:not([class])) { background: var(--a-on-full); color: var(--a-full); }
+:root:root :where([data-part="foot-bar"] [data-el="link"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: calc(-6px + 4px * var(--a-dense)); }
+@container (min-width: 600px) {
+:root:root :where([data-part="foot-bar"] [data-el="link"]):where(:not([class])) { gap: calc(12 * var(--a-unit)); font-size: var(--a-size); }
+:root:root :where([data-part="foot-bar"] [data-el="mark"]:has(> [data-part="count"])):where(:not([class])) { margin-inline-end: 16px; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-part="foot-bar"] [data-el="link"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
 }
 :root:root :where([data-part="help-button"]):where(:not([class])) { display: inline-block; vertical-align: middle; --ring: calc(24px - 4px * var(--a-dense)); --at: calc((var(--a-hit) - var(--ring)) / 2); }
 :root:root :where([data-part="help-button"] > [data-el="opener"]):where(:not([class])) { min-width: 0; border-radius: 0; box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--a-hit); height: var(--a-hit); padding: 0; margin: 0; border: 0; background: none; color: inherit; color: var(--a-ink); font: 400 var(--a-size-small)/1 var(--a-font-data); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
