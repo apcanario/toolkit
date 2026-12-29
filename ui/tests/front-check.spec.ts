@@ -231,7 +231,7 @@ const desk = async (browser: any, dir: string, changes: Change[], parts: string[
   return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn, ...more })).faults;
 };
 // the last of a line, where a run is long: the scenes whose controls are walked through (`scenes` in ../front-check.mjs), those that its fault needs. All else is looked at in each scene.
-// With no fault the two or three lines of a part have all of its scenes together: 'not' takes those that the others leave, so a new scene is in one of them
+// With no fault the two lines of a part have all of its scenes together: 'not' takes those that the others leave, so a new scene is in one of them
 const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['a page for a finger and a dense one', ['button', 'menu', 'popover'], [], []],
   ['a tooltip and a table for a finger, and dense', ['tooltip', 'table'], [], []],
@@ -254,8 +254,8 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['a button under the list that is too small', ['multiselect'], [['theme.css', null, '[data-part="multiselect"] [data-el="acts"] > button { min-height: 30px; }']], ['hit size / multiselect / open']],
   ['no sign that there is nothing to take away', ['multiselect'], [['theme.css', null, '[data-part="multiselect"] [data-el="acts"] > button[aria-disabled="true"] { color: inherit; text-decoration: underline var(--hair); }']], ['state / multiselect / off']],
   ['a weak number in the field', ['multiselect'], [['theme.css', null, '[data-part="multiselect"] > [data-el="count"] { color: #777; }']], ['contrast / multiselect / as it opens']],
-  ['no sign which page is the current one, in the row and in the box', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] [data-el="link"][aria-current]:not(:active) { background: none; } [data-part="top-bar"] [data-el="link"][aria-current]::after { content: none; }']], ['state / top-bar / current'], undefined, ['rest', 'open']],
-  ['the current page has no words while it is pressed', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] [data-el="link"][aria-current] { background: var(--soft); }']], ['contrast / top-bar / current, pressed'], undefined, ['rest', 'open']],
+  ['no sign which page is the current one, in the row and in the box', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] [data-el="link"][aria-current]:not(:active) { background: none; } [data-part="top-bar"] [data-el="link"][aria-current]::after { content: none; }']], ['state / top-bar / current'], undefined, ['all fits', 'open']],
+  ['the current page has no words while it is pressed', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] [data-el="link"][aria-current] { background: var(--soft); }']], ['contrast / top-bar / current, pressed'], undefined, ['all fits', 'open']],
   ['a page in the row that is too small', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] > [data-el="fold"]:not([popover]) > [data-el="link"] { min-height: 28px; }']], ['contrast / top-bar / current', 'contrast / top-bar / current, hover', 'contrast / top-bar / current, pressed', 'hit size / top-bar / all fits'], undefined, ['all fits']],
   ['weak words in the row alone', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] > [data-el="fold"]:not([popover]) > [data-el="link"] { color: #aaa; }']], ['contrast / top-bar / all fits', 'contrast / top-bar / dense', 'contrast / top-bar / dense, all fits', 'contrast / top-bar / rest'], undefined, ['rest', 'all fits', 'dense', 'dense, all fits']],
   ['a bar with no room for its pages', ['top-bar'], [['theme.css', null, '[data-part="top-bar"] > [data-el="fold"]:not([popover]) > [data-el="link"] { padding: 0 90px; }']], ['fit / top-bar / all fits'], undefined, ['rest']],
@@ -299,8 +299,7 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['a button of a row that is too small', ['work-table'], [['theme.css', null, '[data-el="grid"] td > button { width: 30px; height: 30px; }']], ['hit size / work-table', 'hit size / work-table / all fits', 'hit size / work-table / failed', 'hit size / work-table / on its way', 'hit size / work-table / whole words'], undefined, ['rest']],
   ['no sign which row has the open menu', ['work-table'], [['theme.css', null, '[data-el="grid"] td > button[aria-expanded="true"] { background: none; color: inherit; } [data-el="grid"] tbody tr > * { background: var(--bg) !important; }']], ['state / work-table / menu open'], undefined, ['rest']],
   ['no mark of the focus on a button of a row', ['work-table'], [['theme.css', null, '[data-el="grid"] button:focus-visible { outline: none; }']], ['focus / work-table / dense, all fits, focus', 'focus / work-table / dense, focus', 'focus / work-table / focus'], undefined, ['rest', 'dense', 'dense, all fits']],
-  ['a second column that never stays', ['work-table'], [['theme.css', null, '[data-el="grid"] tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits']],
-  // two tests: in one they needed 23 to 29 of its 30 s on GitHub
+  ['a second column that never stays', ['work-table'], [['theme.css', null, '[data-el="grid"] tbody th { min-width: 60cqi; max-width: none; }']], ['fit / work-table / all fits'], undefined, ['rest']],
   ['the ticks, for a finger, and dense', ['pick-rows'], [], [], undefined, ['rest', 'dense', 'none ticked', 'dense, none ticked']],
   ['the ticks, for a finger, and dense: the other scenes', ['pick-rows'], [], [], undefined, ['not', 'rest', 'dense', 'none ticked', 'dense, none ticked']],
   ['the line for many, for a finger, and dense', ['act-on-many'], [], [], undefined, ['rest', 'dense', 'none ticked', 'dense, none ticked']],
@@ -637,7 +636,7 @@ test('desk: a look of this repo that lacks a part is named, and is a fault when 
   expect((await look()).faults, 'a look from outside').toEqual([]);
 });
 
-const FINE: [string, string, Change[], string[]?][] = [
+const FINE: [string, string, Change[]][] = [
   ['the group "Form" in all four tiles', FORMED, tiles()],
   ['three pictures that say nothing', 'card,row,sheet,toast', FOUR.slice(0, 4)],
   ['a picture that says the value, and one that says the state, beside three that say nothing', 'slider,disclosure,card,row,sheet', [...FOUR.slice(0, 4), css(null, '.sl .pic { width: calc(var(--at) * 120px); } .d[open] ~ .pic { background: var(--mark); }'), hang('slider', '<label'), ['markup/disclosure.html', /<\/div>\s*$/, `${PIC}</div>`]]],
@@ -657,7 +656,7 @@ const FINE: [string, string, Change[], string[]?][] = [
   ['a drawer as high as the screen: its backdrop is at its side', 'sheet', [css('max-height: calc(100% - 24px); margin: auto;', 'height: 100%; max-height: none; margin: 0;')]],
   ['large words at 3:1', 'card', [css('.c { display: grid;', '.c h3 { font-size: 24px; color: #7a7f87; } .c { display: grid;')]],
 ];
-sideBySide(FINE, name => `no false alarm: ${name}`, async ([, parts, changes, scenes], browser, out) => check([copy(out, changes)], { parts: parts.split(','), jobs: 1, browser, scenes, modes: ['light'] }), (_, { faults }) => {
+sideBySide(FINE, name => `no false alarm: ${name}`, async ([, parts, changes], browser, out) => check([copy(out, changes)], { parts: parts.split(','), jobs: 1, browser, modes: ['light'] }), (_, { faults }) => {
   expect(faults.map(lineFor)).toEqual([]);
 });
 
