@@ -2,6 +2,9 @@
   "part": "row",
   "group": "lists",
   "elements": {"list": "ul or ol", "row": "li; it is the part. One that acts has one a or button in it", "name": "the words", "meta": "optional: a time or a count"},
+  "takes": {
+    "--row-move": "how the colours of a row that acts change, as a transition of background-color and color: of the look"
+  },
   "states": {"rest": "", "current": "[aria-current=\"true\"]", "when it holds an a or a button": "hover, focus, pressed and disabled as button",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {},
