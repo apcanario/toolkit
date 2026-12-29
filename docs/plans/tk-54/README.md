@@ -81,7 +81,7 @@ A copy that cannot be made makes the test of that copy red, with its own error, 
 - **Port:** the server of `pwa.mjs` and that of `test_take_tag.py` ask the system for a free one.
 - **Clock:** nothing here measures time. `pwa.mjs` waits up to 8 s for the worker of a page, as before.
 - **Memory:** each piece is a process of its own (fork); what it changes stays with it.
-- **Proof:** TEN_ROUNDS
+- **Proof:** `test_docs.py`, `test_take_tag.py` and `release/test_release.py` at the same time, ten times in a row, all green, 71 to 117 s a round. What the review changed after it is only how an error is told.
 
 ## What a component more costs
 

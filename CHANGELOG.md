@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-54: the tests of `ui`, `drift` and `release` do no work two times (no version)
-TK-54 · 2026-12-29 · 20:58 to READY_AT
+TK-54 · 2026-12-29 · 20:58 to 21:43 UTC · 45 min
 - **One test was half of the job.** For each of 51 planted faults in the documentation site, `ui/docs/check.py` read all 495 pages again, where one file was another one. It reads each text one time now, and says the same: old and new compared over 64 planted sites, line for line.
 - **What needs nothing of each other runs side by side** (`ui/side_by_side.py`): the eight sites that `ui/test_docs.py` builds, its planted faults, and the four of `release/pwa.mjs`. Each has a folder of its own.
 - **Made one time and not for each test:** the version that the server of `ui/test_take_tag.py` gives, the first commit of the repositories in `ui/touched.test.mjs`, a file out of git, what a look does not draw.
