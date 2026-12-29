@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
-AR-23.9 · 2026-12-29 · 18:12 to 18:27 UTC · 15 min
+AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
 - **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.
 - **`file-preview` had no movement, and has none now.** A theme that wants one gives `--preview-come`, and says from which opacity and size the picture comes: `--preview-from-ink`, `--preview-from-size`. Only the coming moves.
 - **`doors`:** under each other, the name that was pressed is brought back into the window also when a theme moves only what is in a door. Before, the code waited for the doors alone.
