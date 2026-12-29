@@ -115,6 +115,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | writes a longer text with headings, lists and links, or pastes one from a mail | text-editor |
 | goes through things beside each other, some in view | picture-row |
 | reads on a large screen or on paper, and goes on with the phone | qr-code |
+| looks into a few rooms, floors or steps one after the other, and sees the row of them | doors |
+| sees one thing before and after a change, from the same place | compare |
 | goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
@@ -336,6 +338,10 @@ Ask the question. The first answer is the part at the left.
 | chart, bloom | Are they numbers of the past, with a unit? | chart | bloom: values of this moment that go together to the next state |
 | text-editor, field | Does the text need headings, lists or links? | text-editor: a report, a guide | field: a few sentences, or one line |
 | text-editor, comments | Is it one text, or what some people said? | text-editor: one text | comments: who said it, and when |
+| doors, tabs | Does the row itself say something: what is before, what is after? | doors | tabs: names that lie, over one panel |
+| doors, disclosure | Is one always open? | doors | disclosure: none, one or more |
+| compare, gallery | Do two pictures lie on each other, point on point? | compare | gallery: one after the other |
+| compare, large-picture | Are there two states? | compare | large-picture: one picture, over the whole page |
 | qr-code, copy | On which device does the person need it? | qr-code: on the phone | copy: on this one |
 | picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
 | picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |

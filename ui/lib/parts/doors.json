@@ -1,0 +1,63 @@
+{
+  "part": "doors",
+  "group": "navigation",
+  "source": "docs/plans/ar-23/README.md, the line \"Doors\", and the pattern accordion of WAI-ARIA, in the form where one is always open. No app has it yet",
+  "elements": {
+    "doors": "any element; it is the part. It needs a width: it does not take that of its words",
+    "door": "two to about seven, children of it. With hidden it is not there",
+    "head": "a heading of the level that fits the page (h2 to h6), the first child of a door",
+    "name": "a native button in it, with one to three words. aria-expanded=\"true\" on the one that is open at the start",
+    "body": "the second child of a door: anything"
+  },
+  "takes": {
+    "data-value on a door": "what the app hears when it opens. With none its id, and else the words of its name",
+    "data-least on the part": "px: with less than that for the open door they lie under each other. 220 with none",
+    "--door-strip": "how wide a strip is. With none the size of a target: 44 px, 28 dense"
+  },
+  "layout": "doors.css: the open door has all the room that the strips leave. What is in a door is as wide as that from the beginning, closed too, so no word breaks anew while it slides, and all doors are as high as the highest one. The name of a strip goes down, as on the back of a book; that of the open door lies over its body. Under each other each is as high as what is in it",
+  "states": {
+    "closed": "name[aria-expanded=\"false\"]: a strip with its name, and inert on the body",
+    "open": "name[aria-expanded=\"true\"]",
+    "hover": "the name of a closed door: :hover",
+    "focus": "name:focus-visible",
+    "pressed": "the name of a closed door: :active",
+    "under each other": "[data-under] on the part",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{ value, item } on the part, before another door opens: its value and its element. preventDefault() keeps the one that is open. An app that draws the part again in its listener gives it an id: the focus goes on"
+  },
+  "calls": {
+    "show(el, door)": "opens this door in code, and sends nothing",
+    "sync(el)": "of core.js, after the app wrote aria-expanded, data-least or --door-strip itself"
+  },
+  "keys": {
+    "Tab": "native: each name is a stop, and what is in the open door",
+    "Enter, Space": "native: opens that door. On the one that is open they do nothing",
+    "ArrowRight, ArrowLeft": "beside each other: the focus goes to the next name, round at the end; from right to left the other way. Nothing opens",
+    "ArrowDown, ArrowUp": "under each other: the same",
+    "Home, End": "the first name, the last one"
+  },
+  "rule": "one is open, always and only one. A closed one keeps its name in view. The place on the page does not change: beside each other nothing round the part moves, and under each other the name that was pressed stays in the window",
+  "sets": [
+    "aria-expanded, aria-controls, aria-disabled on the open one, and an id on the names",
+    "role=\"region\", aria-labelledby, inert and an id on the bodies",
+    "data-under and --doors-many on the part"
+  ],
+  "controlled": "the app writes aria-expanded, and inert on the bodies of the closed ones. The library sends partchange, moves the focus with the arrows, and still writes data-under and --doors-many, for they are the room and no state",
+  "front_draws": [
+    "a strip that says it can be pressed, in more than its place",
+    "which one is open, in more than colour",
+    "a line between two doors",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1, that of the strips too",
+    "the slide of the width (flex-grow) and, under each other, of the height (grid-template-rows); none with prefers-reduced-motion"
+  ],
+  "library_never": [
+    "closes all of them",
+    "opens one because the focus or the mouse is on it",
+    "makes a node",
+    "keeps which one was open after the page is gone: the app does, with the event"
+  ]
+}

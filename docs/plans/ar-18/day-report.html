@@ -406,7 +406,9 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"])) { background: var(--soft); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]) { box-shadow: inset 0 -1px var(--red); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"]) { --a-off-field: .5; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"]) { --a-off-field: .5; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="true"])::before { border-radius: 50%; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="compare"] > [data-el="names"] > [aria-pressed="true"]) { --a-focus: var(--bg); }</style>
 <style data-look="esc" media="not all">:host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;
