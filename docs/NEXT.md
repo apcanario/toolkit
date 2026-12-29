@@ -6,6 +6,13 @@
 - Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.
 - Backlog, a find: `node docs/plans/i7/faults.mjs` says "THE TESTS DID NOT RUN" for each fault. `playwright.config.ts` writes a line of `touched.mjs` before the report that the script reads. One fault by hand works: `FAULT=45 npx playwright test lib-thread`.
 
+**Two touch tests that came and went (2026-12-29, step TK-47):** the pinch in `lib-steps.spec.ts` and the finger that stops a page in `lib-radar.spec.ts`. The cause of each: `docs/plans/tk-47/README.md`. No version, and no component changed.
+- **Waits for Pedro:** the merge.
+- **For a new test with a pinch:** let the page grow in the last move alone. After the page has grown, a finger of the test stands where the last frame says, not where the test says.
+- **For a new test with a throw:** give the events times of their own, and ask if the page still ran when the next finger came.
+- Backlog, a find: the scripts of the planted faults that read the JSON of Playwright (`docs/plans/lib-r/faults.mjs` and `i6/faults.mjs`, and others made like them) say "THE TESTS DID NOT RUN" for each fault since TK-40: `ui/playwright.config.ts` writes the line of `ui/touched.mjs` to the same output, before the JSON. To write it with `console.error` would do. Until then: `TOUCHED_ANSWER='{"all":true,"why":"planted faults"}'` before the command.
+- Not seen: WebKit. It has no door for these touches, and both tests leave it out, as before.
+
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - Backlog, a find: when the pause is over the board dresses all that waits, a hundred tiles, in one go: 2 s at CPU 6x, and a tap in that time waits. In pieces, some tiles for each frame, it would not.
@@ -48,7 +55,7 @@
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.
 - Backlog, a find: `docs/plans/ar-18/pictures-*.mjs` are the same 40 lines in each step, copied. One file with a list for each step would do.
-- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file.
+- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file (repaired: TK-47).
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
