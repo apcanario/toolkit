@@ -380,7 +380,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
         css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
-        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
+        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css"))) + forced(source)).encode()
         return out | fonts_of(home, source)
     css += CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(tokens))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
@@ -392,8 +392,15 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
-    out["look/look.css"] = css.encode()
+    if f"{home}/forced.css" in source.there:      # the signs of this theme alone, with forced colours. The board does not take it
+        css += begun(in_page(text(f"{home}/forced.css")), "div:where([data-cell])", known)
+    out["look/look.css"] = (css + forced(source)).encode()
     return out | fonts_of(home, source)
+
+
+def forced(source) -> str:
+    """The states with forced colours, one file for all components and themes: last in the sheet of a look. A tag from before it has none."""
+    return source.read(f"{PATH}/forced.css").decode("utf-8").replace("\r\n", "\n") if f"{PATH}/forced.css" in source.there else ""
 
 
 def fonts_of(home: str, source) -> dict[str, bytes]:

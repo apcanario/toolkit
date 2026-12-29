@@ -8,7 +8,7 @@
 [data-part="month"] > [data-el="top"] > [data-el="after"]:dir(ltr)::before, [data-part="month"] > [data-el="top"] > [data-el="before"]:dir(rtl)::before { rotate: 180deg; }
 [data-part="month"] [data-el="days"] { margin: 0; border: 0; border-collapse: collapse; background: none; } [data-part="month"] [data-el="days"] :is(th, td) { padding: 0; border: 0; background: none; }
 [data-part="month"] [data-el="weekday"] { height: calc(32px - 6px * var(--a-dense)); color: inherit; font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: normal; text-align: center; text-transform: none; }
-[data-part="month"] [data-el="day"] { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
+[data-part="month"] [data-el="day"] { position: relative; min-height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
 [data-part="month"] button[aria-disabled="true"] { color: var(--a-faint-over); cursor: default; } [data-part="month"] [data-el="day"][data-is="taken"] { text-decoration: line-through; }
 @media (hover: hover) { [data-part="month"] button:hover:not([aria-disabled="true"]) { background: var(--a-soft-more); } [data-part="month"] > [data-el="top"] > button:hover:not([aria-disabled="true"]) { background: var(--a-soft); } }
 [data-part="month"] [data-el="day"][data-is="picked"] { background: var(--a-chosen); color: var(--a-on-chosen); }

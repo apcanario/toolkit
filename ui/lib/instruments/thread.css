@@ -14,15 +14,16 @@
 /* the line: a piece in each row, so that it is as long as the thread is */
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
 /* a year: the whole row is the button */
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: grid; align-content: center; width: 100%; min-height: var(--thread-high); padding-block: 8px; touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
 /* the small points: each on its own round, --far from the edge of the disc */
 [data-part="thread"] [data-moon] { position: absolute; left: 50%; top: 50%; width: 0; height: 0; rotate: var(--at); animation: thread-round var(--turn) linear infinite; } @keyframes thread-round { from { rotate: var(--at); } to { rotate: calc(var(--at) + 360deg); } }
 [data-part="thread"] [data-moon] > i { position: absolute; box-sizing: border-box; left: calc(var(--thread-r) + var(--far) - 2.500px); top: -2.500px; width: 5px; height: 5px; }
-[data-part="thread"] [data-words] { position: absolute; left: calc(var(--thread-x) + var(--thread-side) + 50px); right: 2px; top: 50%; translate: 0 -50%; display: grid; gap: 1px; }
+[data-part="thread"] [data-words] { position: relative; margin-left: calc(var(--thread-x) + var(--thread-side) + 50px); margin-right: 2px; top: .5px; translate: 0 -.5px; display: grid; gap: 1px; }
 [data-part="thread"] [data-words] > * { min-width: 0; overflow: hidden; } [data-part="thread"] [data-top] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+/* the words stand in the middle of the row, and the row grows with them (large text). The half dot moves them as a shift of half their height did, so their letters are drawn as before */
 /* what is open: from nothing to its height */
 [data-part="thread"] [data-fold] { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 1.2s cubic-bezier(.3, .7, .2, 1); } [data-part="thread"] [data-unfolded] > [data-fold] { grid-template-rows: 1fr; }
 [data-part="thread"] [data-fold] > div { min-height: 0; overflow: hidden; padding-left: calc(var(--thread-x) + 18px); }

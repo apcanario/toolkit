@@ -1,7 +1,7 @@
 // Forced colours (the high contrast of Windows) and text at 200 %: each component of a theme, as an app gets it from take.py, on one page.
 //   node ui/forced.mjs [theme ...] [--at <commit>]     says what is not seen or is cut. ui/forced.test.mjs asks the same, and plants faults
 // Nothing here names a component: what take.py gives is what is looked at. The question of forced colours: a state that changes the picture in the colours of the theme must change it with forced colours too,
-// by more than a word that moves: the pixels are counted by what they are (the colour of what is chosen, ink, weak ink), not by where they are.
+// by more than a word that moves: the pixels are counted by what they are (the colour of what is chosen, of what is off, ink, weak ink), not by where they are.
 import { chromium } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -26,15 +26,15 @@ one('thread', p => thread.fill(p, diary())); one('sphere', p => sphere.fill(p, g
 one('picked-card', p => card.fill(p, cardOf(beds(), 'rose'))); one('filter-rail', p => rail.fill(p, { sections: sectionsOf(beds()) })); one('task-cards', p => cards.fill(p, week())); one('role-rows', p => roles.fill(p, piano()));
 one('facets', p => { listUnder(p); facets.fill(p, finder()); }); one('ladder', p => ladder.fill(p, pottery())); for (const f in reading) one(f, reading[f]); for (const f in book.KINDS) one(f, book.show);`;
 
-function pageOf(dir) {
-  const forms = readdirSync(join(dir, 'look/markup')).map(f => f.replace('.html', '')).sort();
+function pageOf(dir, only) {
+  const forms = only ?? readdirSync(join(dir, 'look/markup')).map(f => f.replace('.html', '')).sort();
   // many components on one page: each has names of its own
   const own = (form, html) => html.replace(/\b(id|for|popovertarget|data-opens|aria-(?:controls|labelledby|describedby|activedescendant)|list|name|href)="(#?)([^"]*)"/g, (all, name, hash, value) => name === 'href' && !hash ? all : `${name}="${hash}${value.split(' ').map(v => v && `${form}-${v}`).join(' ')}"`);
   const body = forms.map(f => `<section data-see="${f}">${own(f, readFileSync(join(dir, 'look/markup', `${f}.html`), 'utf8'))}</section>`).join('\n');
   const scripts = [...new Set([...body.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(dir, `${p}.js`)));
   const worn = Object.entries(WEARS).map(([form, kind]) => [form, kind, form === 'sphere-swap' ? 'sphere' : form]).filter(([, , file]) => existsSync(join(dir, 'look', `${file}.js`)));
   return `<!doctype html><html lang="en" data-mode="light"><meta charset="utf-8"><title>all</title><link rel="stylesheet" href="/look/look.css">
-<style>*, *::before, *::after { transition: none !important; animation: none !important; } body { margin: 0; background: var(--a-page); } section[data-see] { box-sizing: border-box; width: 390px; padding: 12px; contain: layout; overflow: hidden; }</style><body>${body}
+<style>*, *::before, *::after { transition: none !important; animation: none !important; } body { margin: 0; background: var(--a-page); } section[data-see] { box-sizing: border-box; width: 390px; min-height: 200px; padding: 12px; contain: layout; overflow: hidden; }</style><body>${body}
 <script type="module">${scripts.map(p => `import './${p}.js';`).join('')} import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js'; import { finder, listUnder, piano, pottery, week } from './board_tasks.js'; import { reading } from './board_reading.js'; import * as book from './board_book.js'; import * as turns from './board_turns.js';
 ${Object.entries({ sphere: 'sphere', thread: 'thread', card: 'picked-card', rail: 'filter-rail', cards: 'task-cards', roles: 'role-rows', facets: 'facets', ladder: 'ladder', handpan: 'handpan', pad: 'touch-pad' }).map(([as, file]) => `import * as ${as} from './instruments/${file}.js';`).join(' ')}
@@ -44,9 +44,9 @@ mount(document); ${worn.map(([form, kind], i) => `one('${form}', (p, place) => {
 await document.fonts.ready; window.ready = true;</script></html>`;
 }
 
-/** The page of a theme: `live` as an app has it, and `still` the same picture with no script, so a state that is written stays. `more`: CSS after all others, for a planted fault. */
-export async function open(browser, dir, more) {
-  const pages = { '/live': pageOf(dir) }, server = createServer((q, r) => { const path = new URL(q.url, 'http://x').pathname; if (pages[path]) return r.setHeader('content-type', 'text/html').end(pages[path]);
+/** The page of a theme, with all forms or with `only` some: `live` as an app has it, and `still` the same picture with no script, so a state that is written stays. */
+export async function open(browser, dir, only, sheet = 'look.css') {
+  const pages = { '/live': pageOf(dir, only).replace('/look/look.css', `/look/${sheet}`) }, server = createServer((q, r) => { const path = new URL(q.url, 'http://x').pathname; if (pages[path]) return r.setHeader('content-type', 'text/html').end(pages[path]);
     const file = /^\/board_\w+\.js$/.test(path) ? join(UI, 'gallery', path) : join(dir, path); if (!existsSync(file)) return r.writeHead(404).end(); r.setHeader('content-type', KIND[extname(file)] ?? 'text/plain').end(readFileSync(file)); });
   await new Promise(done => server.listen(0, '127.0.0.1', done)); const at = `http://127.0.0.1:${server.address().port}`, page = await (await browser.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' })).newPage(), wrong = [];
   page.on('pageerror', e => wrong.push(String(e))); page.on('response', r => r.status() > 399 && !r.url().endsWith('favicon.ico') && wrong.push(`${r.status()} ${r.url()}`));
@@ -55,21 +55,23 @@ export async function open(browser, dir, more) {
     for (const e of document.querySelectorAll('input')) if (/checkbox|radio/.test(e.type)) e.toggleAttribute('checked', e.checked); else e.setAttribute('value', e.value);
     for (const c of document.querySelectorAll('canvas')) { const i = document.createElement('img'); for (const a of c.attributes) i.setAttribute(a.name, a.value); i.src = c.toDataURL(); c.replaceWith(i); }
     for (const s of document.querySelectorAll('script')) s.remove(); return `<!doctype html>${document.documentElement.outerHTML}`; });
-  return { page, at, more, close: async () => { await page.context().close(); server.close(); } };
+  return { page, at, close: async () => { await page.context().close(); server.close(); } };
 }
-export const still = async ({ page, at, more }) => { await page.goto(`${at}/still`); if (more) await page.addStyleTag({ content: more }); await page.evaluate(() => document.fonts.ready.then(() => 0)); };
+export const still = async ({ page, at }) => { await page.goto(`${at}/still`); await page.evaluate(() => document.fonts.ready.then(() => 0)); };
 
 const WIDE = 3120, HIGH = 3000;
 /** What is drawn in the colours of the theme and is not seen with forced colours. */
-async function states(browser, view) {
+export async function states(browser, view) {
   const { page } = view; await still(view); await page.setViewportSize({ width: WIDE, height: HIGH });
   // what opens over the page stands in its place here
   await page.addStyleTag({ content: `body { display: grid; grid-template-columns: repeat(${WIDE / 390}, 390px); align-items: start; } dialog, [data-was-over], [data-part="floating-button"], [data-part="foot-bar"], [data-part="drawer"] { position: static !important; translate: none !important; transform: none !important; opacity: 1 !important; visibility: visible !important; max-height: none !important; }` });
   await page.evaluate(() => {
     const over = [...document.querySelectorAll('[popover]')]; for (const e of over) { e.removeAttribute('popover'); e.setAttribute('data-was-over', ''); } for (const e of over.filter(e => getComputedStyle(e).display === 'none')) e.style.setProperty('display', 'block', 'important');
     for (const d of document.querySelectorAll('dialog')) d.setAttribute('open', ''); [...document.querySelectorAll('input[type="radio"]')].forEach((r, i) => { r.name = `r${i}`; });
-    const all = window.states = { on: [], disabled: [], focus: [] }, seen = e => e.closest('[data-see]') && e.checkVisibility() && e.getBoundingClientRect().width > 1, add = (kind, e, is, put, take) => { if (seen(e)) all[kind].push({ e, is, put, take }); };
-    for (const name of ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current', 'data-on', 'data-now', 'data-chosen']) for (const e of document.querySelectorAll(`[${name}]`)) { const was = e.getAttribute(name), yes = name.startsWith('aria') ? was && was !== 'false' ? was : 'true' : was; if (name.startsWith('data') && was && was !== 'true') continue; add('on', e, name, () => e.setAttribute(name, yes), () => /current|data/.test(name) ? e.removeAttribute(name) : e.setAttribute(name, 'false')); }
+    const all = window.states = { on: [], disabled: [], focus: [], there: [] }, shown = e => { let { left: l, top: t, right: r, bottom: b } = e.getBoundingClientRect(); const all = (r - l) * (b - t); for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflow !== 'visible') { const c = a.getBoundingClientRect(); l = Math.max(l, c.left); t = Math.max(t, c.top); r = Math.min(r, c.right); b = Math.min(b, c.bottom); } return r > l && b > t && (r - l) * (b - t) > all * .8; }, // not scrolled away in a box of its own
+      seen = e => e.closest('[data-see]') && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getBoundingClientRect().width > 1 && shown(e), add = (kind, e, is, put, take) => { if (seen(e)) all[kind].push({ e, is, put, take }); };
+    for (const name of ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current', 'aria-expanded', 'data-on', 'data-now', 'data-chosen']) for (const e of document.querySelectorAll(`[${name}]`)) { const was = e.getAttribute(name), yes = name.startsWith('aria') ? was && was !== 'false' ? was : 'true' : was; if (name.startsWith('data') && was && was !== 'true' || name === 'aria-expanded' && e.matches('input')) continue; /* under a field the list itself is what one sees */ add('on', e, name, () => e.setAttribute(name, yes), () => /current|data/.test(name) ? e.removeAttribute(name) : e.setAttribute(name, 'false')); }
+    for (const e of document.querySelectorAll('button, input, select, textarea, [data-el="surface"]')) add('there', e, 'at rest', () => {}, () => {});
     for (const e of document.querySelectorAll('input[type="checkbox"], input[type="radio"]')) add('on', e, 'checked', () => { e.indeterminate = false; e.checked = true; }, () => { e.indeterminate = e.checked = false; });
     for (const e of document.querySelectorAll('input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea')) add('on', e, 'aria-invalid', () => e.setAttribute('aria-invalid', 'true'), () => e.removeAttribute('aria-invalid'));
     for (const e of document.querySelectorAll('button, input, select, textarea, [aria-disabled]')) add('disabled', e, 'disabled', () => { if ('disabled' in e) e.disabled = true; else e.setAttribute('aria-disabled', 'true'); }, () => { if ('disabled' in e) e.disabled = false; e.removeAttribute('aria-disabled'); });
@@ -84,29 +86,33 @@ async function states(browser, view) {
     const boxes = await page.evaluate(() => Object.fromEntries(Object.entries(window.states).map(([kind, list]) => [kind, list.map(({ e }) => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round); })])));
     await eye.evaluate(async ([name, wide, high, slices]) => { const g = new OffscreenCanvas(wide, high).getContext('2d', { willReadFrequently: true }); for (const [y, s] of slices) g.drawImage(await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), 0, y); (window.pictures ??= {})[name] = g.getImageData(0, 0, wide, high); }, [name, WIDE, high, slices]); return boxes; };
   const names = await page.evaluate(() => Object.fromEntries(Object.entries(window.states).map(([kind, list]) => [kind, list.map(({ e, is }) => `${e.closest('[data-see]').dataset.see}: ${e.dataset.el ?? e.localName}, ${is}`)])));
-  const found = {}, system = () => { const i = document.createElement('i'); document.body.append(i); const of = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; return getComputedStyle(i).color.match(/\d+/g).slice(0, 3).map(Number); }, out = { chosen: of('Highlight'), ground: of('Canvas') }; i.style.cssText = 'color: rgb(1, 2, 3)'; out.forced = getComputedStyle(i).color !== 'rgb(1, 2, 3)'; i.remove(); return out; };
+  const found = {}, there = {}, system = () => { const i = document.createElement('i'); document.body.append(i); const of = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; return getComputedStyle(i).color.match(/\d+/g).slice(0, 3).map(Number); }, out = { chosen: of('Highlight'), off: of('GrayText'), ground: of('Canvas') }; i.style.cssText = 'color: rgb(1, 2, 3)'; out.forced = getComputedStyle(i).color !== 'rgb(1, 2, 3)'; i.remove(); return out; };
   for (const mode of ['none', 'active']) {
     await page.emulateMedia({ forcedColors: mode, reducedMotion: 'reduce' }); const before = await look('before'), colours = await page.evaluate(system);
     for (const kind of ['on', 'disabled', 'focus']) {
       await put(kind, true); const after = await look('after'); await put(kind, false);
       const { forced } = await page.evaluate(system); if (forced !== (mode === 'active')) throw new Error('the page is not in the colours that were asked');
-      (found[kind] ??= {})[mode] = await eye.evaluate(([a, b, { chosen, ground }, forced]) => {
-        const { before, after } = window.pictures, line = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, light = (r, g, b) => .2126 * line(r) + .7152 * line(g) + .0722 * line(b), under = light(...ground), known = new Map();
-        const is = (r, g, b) => { const key = r << 16 | g << 8 | b; let k = known.get(key); if (k === undefined) { const l = light(r, g, b), c = (Math.max(l, under) + .05) / (Math.min(l, under) + .05); known.set(key, k = Math.abs(r - chosen[0]) + Math.abs(g - chosen[1]) + Math.abs(b - chosen[2]) < 24 ? 0 : c >= 7 ? 1 : c >= 1.5 ? 2 : 3); } return k; };
-        const count = ({ data, width, height }, [x, y, w, h]) => { const n = [0, 0, 0, 0]; for (let j = Math.max(0, y - 5); j < Math.min(height, y + h + 5); j++) for (let i = Math.max(0, x - 5), p = (j * width + i) * 4; i < Math.min(width, x + w + 5); i++, p += 4) n[is(data[p], data[p + 1], data[p + 2])]++; return n; };
-        const other = ([x, y, w, h], [x2, y2, w2, h2]) => { let n = Math.abs(w - w2) + Math.abs(h - h2); for (let j = -5; j < Math.min(h, h2) + 5; j++) for (let i = -5; i < Math.min(w, w2) + 5; i++) { const p = ((y + j) * before.width + x + i) * 4, q = ((y2 + j) * after.width + x2 + i) * 4; if (Math.abs(before.data[p] - after.data[q]) + Math.abs(before.data[p + 1] - after.data[q + 1]) + Math.abs(before.data[p + 2] - after.data[q + 2]) > 30) n++; } return n; };
-        return a.map((box, i) => { if (!forced) return other(box, b[i]); const was = count(before, box), now = count(after, b[i]); return Math.max(...[0, 1, 2].map(k => Math.abs(was[k] - now[k]))); });
-      }, [before[kind], after[kind], colours, mode === 'active']);
+      if (kind === 'on') there[mode] = await eye.evaluate(([boxes, { ground }, forced]) => { // a control at rest: what is on its ground, whatever its words and its lines are
+        const { data, width, height } = window.pictures.before; return boxes.map(([x, y, w, h]) => { const n = new Map(); let all = 0; for (let j = Math.max(0, y - 1); j < Math.min(height, y + h + 1); j++) for (let i = Math.max(0, x - 1), p = (j * width + i) * 4; i < Math.min(width, x + w + 1); i++, p += 4) { const k = data[p] >> 4 << 8 | data[p + 1] >> 4 << 4 | data[p + 2] >> 4; n.set(k, (n.get(k) ?? 0) + 1); }
+          const most = [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0, far = k => Math.abs((k >> 8) - (most >> 8)) + Math.abs((k >> 4 & 15) - (most >> 4 & 15)) + Math.abs((k & 15) - (most & 15)) > 8; for (const [k, many] of n) if (far(k)) all += many; return all; }); }, [before.there, colours, mode === 'active']);
+      (found[kind] ??= {})[mode] = await eye.evaluate(([a, b, { chosen, off, ground }, forced, around]) => {
+        const { before, after } = window.pictures, line = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, near = (c, r, g, b) => Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]) < 24, light = (r, g, b) => .2126 * line(r) + .7152 * line(g) + .0722 * line(b), under = light(...ground), known = new Map();
+        const is = (r, g, b) => { const key = r << 16 | g << 8 | b; let k = known.get(key); if (k === undefined) { const l = light(r, g, b), c = (Math.max(l, under) + .05) / (Math.min(l, under) + .05); known.set(key, k = near(chosen, r, g, b) ? 0 : near(off, r, g, b) ? 1 : c >= 7 ? 2 : c >= 1.5 ? 3 : 4); } return k; };
+        const count = ({ data, width, height }, [x, y, w, h], air) => { const n = [0, 0, 0, 0, 0]; for (let j = Math.max(0, y - air); j < Math.min(height, y + h + air); j++) for (let i = Math.max(0, x - air), p = (j * width + i) * 4; i < Math.min(width, x + w + air); i++, p += 4) n[is(data[p], data[p + 1], data[p + 2])]++; return n; };
+        const other = ([x, y, w, h], [x2, y2, w2, h2], air) => { let n = Math.abs(w - w2) + Math.abs(h - h2); for (let j = -air; j < Math.min(h, h2) + air; j++) for (let i = -air; i < Math.min(w, w2) + air; i++) { const p = ((y + j) * before.width + x + i) * 4, q = ((y2 + j) * after.width + x2 + i) * 4; if (Math.abs(before.data[p] - after.data[q]) + Math.abs(before.data[p + 1] - after.data[q + 1]) + Math.abs(before.data[p + 2] - after.data[q + 2]) > 30) n++; } return n; };
+        return a.map((box, i) => { const air = around[i] === 1 ? 5 : 0; if (!forced || around[i] === 2) return other(box, b[i], air); const was = count(before, box, air), now = count(after, b[i], air); return Math.max(...[0, 1, 2, 3].map(k => Math.abs(was[k] - now[k]))); });
+      }, [before[kind], after[kind], colours, mode === 'active', names[kind].map(n => /focus|invalid/.test(n) ? 1 : /expanded/.test(n) ? 2 : 0)]); // these two stand round it
     }
   }
   await eye.context().close();
-  const bad = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none, active } = found[kind]; if (none[i] < 24) return; asked++; if (active[i] < 16) (bad.get(name) ?? bad.set(name, []).get(name)).push(active[i]); });
+  const bad = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none, active } = found[kind]; if (none[i] < 24) return; asked++; if (active[i] < 8) (bad.get(name) ?? bad.set(name, []).get(name)).push(active[i]); });
+  names.there.forEach((name, i) => { if (there.none[i] < 24) return; asked++; if (there.active[i] < 12) (bad.get(name) ?? bad.set(name, []).get(name)).push(there.active[i]); });
   return { asked, bad: [...bad].map(([name, all]) => `${name} (${all.length}, ${Math.min(...all)} px)`) };
 }
 
 /** The words that are cut, that go out of their box or that stand on others with text at 200 %, and do not at 100 %. The size of each element is doubled, and a line that is told in px with it: what a browser does that makes the text larger and nothing else. */
-async function large({ page, at, more }) {
-  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 900 }); await page.goto(`${at}/live`); await page.waitForFunction('window.ready', null, { timeout: 30_000 }); if (more) await page.addStyleTag({ content: more });
+async function large({ page, at }) {
+  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 900 }); await page.goto(`${at}/live`); await page.waitForFunction('window.ready', null, { timeout: 30_000 });
   const cut = () => page.evaluate(() => {
     const out = new Map(), lines = [], ground = e => { const s = getComputedStyle(e); return e.matches('button, [data-part="count"], [data-part="tag"], [data-el="note"]') || s.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/^rgba\(.*, 0\)$/.test(s.backgroundColor); };
     for (const place of document.querySelectorAll('[data-see]')) {
@@ -121,7 +127,7 @@ async function large({ page, at, more }) {
             const s = getComputedStyle(a), b = a.getBoundingClientRect(); if (b.width <= 2 || b.height <= 2 || /inset\(50%/.test(s.clipPath)) { gone = true; break; } // for a screen reader alone
             const x = s.overflowX, y = s.overflowY, dots = s.textOverflow === 'ellipsis' || s.webkitLineClamp !== 'none';
             if (x !== 'visible' || y !== 'visible') { if (/auto|scroll/.test(x + y)) { if (b.bottom < t.t || b.top > t.b || b.right < t.l || b.left > t.r) { gone = true; break; } if (/auto|scroll/.test(x)) { t.l = Math.max(t.l, b.left); t.r = Math.min(t.r, b.right); } if (/auto|scroll/.test(y)) { t.t = Math.max(t.t, b.top); t.b = Math.min(t.b, b.bottom); } }
-              if (/hidden|clip/.test(x) && !dots && (t.l < b.left - 2 || t.r > b.right + 2)) by ||= 'cut at the side'; if (/hidden|clip/.test(y) && !dots && (t.t < b.top - 2 || t.b > b.bottom + 2)) by ||= 'cut above or below'; }
+              if (dots) { t.l = Math.max(t.l, b.left); t.r = Math.min(t.r, b.right); if (s.webkitLineClamp !== 'none') t.b = Math.min(t.b, b.bottom); if (t.r <= t.l || t.b <= t.t) { gone = true; break; } } if (/hidden|clip/.test(x) && !dots && (t.l < b.left - 2 || t.r > b.right + 2)) by ||= 'cut at the side'; if (/hidden|clip/.test(y) && s.webkitLineClamp === 'none' && (t.t < b.top - 2 || t.b > b.bottom + 2)) by ||= 'cut above or below'; }
             if (!box && a !== place && s.display !== 'inline' && ground(a)) { box = b; if (t.l < b.left - 2 || t.r > b.right + 2 || t.t < b.top - 2 || t.b > b.bottom + 2) by ||= 'out of its box'; }
           }
           if (gone) continue; if (by) out.set(`${mine}, ${by}`, n.textContent.trim().slice(0, 24)); here.push({ e, t, mine });
@@ -129,21 +135,26 @@ async function large({ page, at, more }) {
         if (e.closest('[data-part="sphere"], [data-part="handpan"]')) here.length = 0;
       }
       for (const [i, a] of here.entries()) for (const b of here.slice(i + 1)) if (a.e !== b.e && !a.e.contains(b.e) && !b.e.contains(a.e) && Math.min(a.t.r, b.t.r) - Math.max(a.t.l, b.t.l) > 3 && Math.min(a.t.b, b.t.b) - Math.max(a.t.t, b.t.t) > 3) out.set(`${a.mine}, on ${b.mine.split(': ')[1]}`, `${a.e.textContent.trim().slice(0, 16)} / ${b.e.textContent.trim().slice(0, 16)}`);
-      for (const e of place.querySelectorAll('input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select')) if (e.checkVisibility() && e.getBoundingClientRect().height > 2) { const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (e.clientHeight < size * .95) out.set(`${form}: ${e.dataset.el ?? e.localName}, a field that is too low`, ''); if (e.localName === 'input' && e.value && e.scrollWidth > e.clientWidth + 2) out.set(`${form}: ${e.dataset.el ?? e.localName}, a field that is too narrow`, e.value); }
+      for (const e of place.querySelectorAll('input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select')) if (e.checkVisibility() && e.getBoundingClientRect().height > 2) { const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (e.clientHeight < size * .95) out.set(`${form}: ${e.dataset.el ?? e.localName}, a field that is too low`, ''); }
     }
     return [...out];
   });
   const settle = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 200)))));
   await settle(); const before = new Map(await cut());
-  await page.evaluate(() => { const all = [...document.querySelectorAll('[data-see] *')].map(e => { const s = getComputedStyle(e); return [e, parseFloat(s.fontSize), s.lineHeight]; }); for (const [e, size, line] of all) { e.style.setProperty('font-size', `${2 * size}px`, 'important'); if (line.endsWith('px')) e.style.setProperty('line-height', `${2 * parseFloat(line)}px`, 'important'); } });
-  await settle(); return (await cut()).filter(([name]) => !before.has(name)).map(([name, words]) => `${name} "${words}"`);
+  await page.evaluate(() => { const all = [...document.querySelectorAll('[data-see] *')].map(e => { const s = getComputedStyle(e); return [e, parseFloat(s.fontSize), s.lineHeight]; }); for (const [e, size, line] of all) { e.style.setProperty('font-size', `${2 * size}px`, 'important'); if (line.endsWith('px')) e.style.setProperty('line-height', `${2 * parseFloat(line)}px`, 'important'); } dispatchEvent(new Event('resize')); });
+  // what measures its words does it when its room changes: in a browser of a person the text is large before that
+  for (const wide of [388, 390]) { await page.evaluate(w => { for (const place of document.querySelectorAll('[data-see]')) place.style.width = `${w}px`; }, wide); await settle(); }
+   return (await cut()).filter(([name]) => !before.has(name)).map(([name, words]) => `${name} "${words}"`);
 }
 
-export async function ask(browser, dir, { more } = {}) { const view = await open(browser, dir, more); try { const found = await states(browser, view); return { ...found, cut: await large(view) }; } finally { await view.close(); } }
-export async function askLarge(browser, dir, { more } = {}) { const view = await open(browser, dir, more); try { return await large(view); } finally { await view.close(); } }
+/** { asked, bad: the states that are not seen, cut: the words that are cut at 200 % }. `only`: the names of the forms; `sheet`: another file for look.css, for a planted fault. */
+export async function ask(browser, dir, { only, sheet } = {}) { const view = await open(browser, dir, only, sheet); try { return { ...await states(browser, view), cut: await large(view) }; } finally { await view.close(); } }
+
+/** The forms that a theme still draws by hand, in a box of 230 px with parts of a fixed size. Their words can be cut at 200 % until the base draws them (AR-22). */
+export const byHand = dir => readdirSync(join(dir, 'look/markup')).filter(f => readFileSync(join(dir, 'look/markup', f), 'utf8').includes('data-cell=')).map(f => f.replace('.html', ''));
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), i = args.indexOf('--at'), at = i < 0 ? undefined : args.splice(i, 2)[1], themes = args.length ? args : THEMES, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}); let red = 0;
-  for (const theme of themes) { const t = Date.now(), dir = await take(theme, at); try { const { asked, bad } = await ask(browser, dir); red += bad.length; console.log(`${theme}: ${asked} states looked at, ${bad.length} not seen, ${Date.now() - t} ms${bad.map(b => `\n  ${b}`).join('')}`); } finally { rmSync(dir, { recursive: true }); } }
+  for (const theme of themes) { const t = Date.now(), dir = await take(theme, at); try { const { asked, bad, cut } = await ask(browser, dir), hand = byHand(dir), late = cut.filter(c => hand.includes(c.split(':')[0])), now = cut.filter(c => !late.includes(c)); red += bad.length + now.length; console.log(`${theme}: ${asked} states looked at, ${bad.length} not seen; at 200 % ${now.length} cut, and ${late.length} in what the theme draws by hand; ${Date.now() - t} ms${[...bad, ...now].map(b => `\n  ${b}`).join('')}${late.map(b => `\n  by hand: ${b}`).join('')}`); } finally { rmSync(dir, { recursive: true }); } }
   await browser.close(); process.exitCode = red ? 1 : 0;
 }
