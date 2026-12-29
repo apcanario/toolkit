@@ -122,9 +122,9 @@ for (const theme of THEMES) test(`${theme}, tables: tick, open, edit, take a col
     // a tick is seen at its row, and the line for many says how many
     const row = '#pick-rows tbody tr:nth-child(2)', rest = await look(`${row} > th`), tick = await look(`${row} input`, '::before'); await page.locator(`${row} input`).check(); await page.mouse.move(0, 0);
     expect(await look(`${row} > th`), at).not.toBe(rest); expect(await look(`${row} input`, '::before'), at).not.toBe(tick); await expect(page.locator('#pick-rows [data-el="acts"] > [data-el="said"]')).toHaveText('3 ticked');
-    // what is below a row opens, and its arrow turns
+    // what is below a row opens, and its arrow turns. The part writes how wide its box is one frame after a change of it, so the test waits for that
     await page.locator('#open-rows [value="312"]').click(); await expect(page.getByText('The kiosk has no key')).toBeVisible(); await page.setViewportSize({ width: 390, height: 900 });
-    expect(await page.locator('#open-rows [data-inner]').first().evaluate(e => { const p = e.querySelector('p')!; return [p.scrollWidth - p.clientWidth, p.getBoundingClientRect().height > 30]; }), `${at}: what is below a row takes a second line on a phone, and nothing of it is cut`).toEqual([0, true]); await page.setViewportSize({ width: 1024, height: 900 });
+    await expect.poll(() => page.locator('#open-rows [data-inner]').first().evaluate(e => { const p = e.querySelector('p')!; return [p.scrollWidth - p.clientWidth, p.getBoundingClientRect().height > 30]; }), `${at}: what is below a row takes a second line on a phone, and nothing of it is cut`).toEqual([0, true]); await page.setViewportSize({ width: 1024, height: 900 });
     // two cells on, and Enter opens the field, which lies over the words of its cell with a ground of its own
     await page.locator('#cells-to-edit [data-row="rye"] > th').focus(); for (const key of ['ArrowRight', 'ArrowRight', 'Enter']) await page.keyboard.press(key); const field = page.locator('#cells-to-edit tbody input'); await expect(field).toBeFocused();
     expect(await field.evaluate(e => getComputedStyle(e).backgroundColor), at).not.toBe('rgba(0, 0, 0, 0)');
