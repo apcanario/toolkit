@@ -23,7 +23,7 @@
   ],
   "examples": [
     { "name": "the colour of a shop", "good": true, "markup": "any-colour.shop.html", "why": "the code can be typed and copied, the box is there for the eye, and the page shows the colour at each step" },
-    { "name": "a box with no code", "good": false, "markup": "any-colour.bad-hand.html", "why": "with a hand alone nobody hits the colour of the logo, and a person who sees no colours has no way in" }
+    { "name": "words that say nothing", "good": false, "markup": "any-colour.bad-names.html", "why": "\"Colour 3\" helps nobody who does not see it, no hint says how a code is written, and \"Not valid\" does not say what to do" }
   ],
   "access": [
     "all of it can be done by typing: nobody needs the box",
