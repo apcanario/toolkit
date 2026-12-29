@@ -460,6 +460,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['chart: a foot that is not 0 looks as 0', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-broken] { stroke-dasharray: none; stroke-width: 1px; }']], ['state / chart / scale not from 0']],
   ['chart: no focus mark on the plot', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="hand"]:focus-visible { outline: none; } [data-part="chart"] svg [data-el="cross"] { opacity: 0; }']], ['focus / chart / dense, focus', 'focus / chart / focus', 'state / chart / a row is read']],
   ['chart: weak words at the axis', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="tick"] { color: var(--line); }']], ['contrast / chart / as it opens', 'contrast / chart / points along a scale', 'contrast / chart / rows with no place', 'contrast / chart / scale not from 0']],
+  // step AR-23.6
+  ['undo', ['undo'], [], []],
+  ['undo: a button with no step left looks as the other', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / undo / at an end']],
+  ['undo: no focus mark', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"]:focus-visible { outline: none; }']], ['focus / undo / dense, focus', 'focus / undo / focus']],
+  ['undo: weak words of what went back', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-el="said"] { color: var(--line); }']], ['contrast / undo / as it opens']],
+  ['undo: buttons that are too small for a finger', ['undo'], [['theme.css', null, '[data-part="undo"] > [data-part="button"] { min-height: 30px; }']], ['hit size / undo']],
   // step AR-23.2
   ['a file preview, and an upload that is filled and saves', ['file-preview', 'upload'], [], []],
   ['file preview: broken looks as no picture', ['file-preview'], [['theme.css', null, '[data-part="file-preview"][data-is="broken"] [data-el="kind"] { clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); } [data-part="file-preview"] [data-el="broken"] { visibility: hidden; }']], ['state / file-preview / broken']],
@@ -723,14 +729,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 126 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 127 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 126]);
+  expect([said.faults, said.parts.length]).toEqual([[], 127]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

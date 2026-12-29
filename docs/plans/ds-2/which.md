@@ -68,6 +68,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | sees who did it or who has it, by a small picture or by letters | person |
 | reads the first lines of a long note, and all of it when it matters | cut-words |
 | takes back one of some things that were just done | several-notes |
+| makes a thing in many steps, and goes back over them and forward again | undo |
 | sees where the things will stand before they are there | grey-forms |
 | reads what went wrong with one thing in the page, tries again there, and closes it | message-to-close |
 | hears that something is so for the whole app, such as "No network" | app-message |
@@ -373,6 +374,9 @@ Ask the question. The first answer is the part at the left.
 | two-lists, own-columns | Is it about the columns of the table beside it? | own-columns: the table changes at once | two-lists: a choice that goes out with a form |
 | two-lists, move-by-hand | Can a thing also be left out? | two-lists | move-by-hand: the order alone, by drag too |
 | old-notes, history | Is it of one record? | history: it stands at the record, for all who see it | old-notes: what the app told this person |
+| undo, several-notes | Are the steps of one work, in an order? | undo: the last one goes back first | several-notes: each brings back its own thing, in any order |
+| undo, text-editor | Does a person only type? | text-editor: the browser takes back the typing | undo: all else that the tool does |
+| undo, history | Is it for later days, or for others? | history: it tells who did what | undo: it is gone with the page |
 | old-notes, several-notes | Does it lie over the page by itself? | several-notes: it comes, and can be taken back | old-notes: a person opens it, to read |
 | several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |
 | button-group, choice | Does one of them stay chosen? | choice | button-group: a press does something, and it is over |
