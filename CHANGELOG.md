@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.17: a month, and a date (no version)
-AR-18.17 · 2026-12-29 · 01:07 to TIME
+AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
 - **`month`:** the days of one month in the page, to pick one from. The arrows go through the days, a month and a year; Enter takes one. A day that is not free (`data-off`: a date, or a day of the week) is struck out: the arrows reach it, and nothing picks it. The app hears of another month before it comes, and can write which days of it are not free.
 - **`date`:** one day in a field, typed into the browser's own date input or picked from the same `month` in a box beside it. A day that is not free is held back when it is typed too.
 - **The words, and the first day of the week,** come from the app. The value is that of a native date input in both, so it goes with a form and a reset brings it back.
