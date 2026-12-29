@@ -111,6 +111,9 @@ function scale(el, v) {
   const now = named(box, 'today'), is = today >= v.axis.from && today < v.axis.to && !!plot.dataset.now;
   hideIt(now, !is);
   if (is) { put(now, plot.dataset.now); now.style.setProperty('--at', part(v.axis, today + .5)); now.toggleAttribute('data-late', x(today + .5) + now.offsetWidth > wide); }
+  // the same places as lines behind the bars: a row draws them where its bar can be, so none goes through a name
+  const line = (at, ink, w) => `linear-gradient(var(${ink}) 0 0) calc(${+(at * 100).toFixed(3)}% + ${+(at * w).toFixed(3)}px) 0 / ${w}px 100% no-repeat`;
+  plot.style.setProperty('--lines', [...is ? [line(part(v.axis, today + .5), '--now', 2)] : [], ...marks.map(m => line(+m.style.getPropertyValue('--at'), '--day', 1))].join(', '));
   if (v.tick !== marks[0]) { if (v.tick) sizes.unobserve(v.tick); v.tick = marks[0]; if (v.tick) sizes.observe(v.tick); }
   v.scale = told();
 }

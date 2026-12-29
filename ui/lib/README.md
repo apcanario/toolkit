@@ -274,7 +274,6 @@ Two more forms of `design/gallery.json`:
 | a look | `<look>/theme.css` | `:root { --a-ink: var(--fg); ... }`, and rules only for what no name can say. No layout: `/* layout: why */` before a rule that must |
 | the place on the board | `ui/gallery/board_places.css` | the box round a part there. An app does not get it |
 
-- **One that waits in a look with a `theme.css`** (`plan` today, drawn in rcl alone) stands in `undrawn.json` for that look, and `drawn_in()` leaves it out on the board, in `take.py`, in the kits and in the template. To draw it there: its name out of `undrawn.json`, out of `WAIT` in `ui/test_base.py` and out of `BEGAN` in `ui/test_undrawn.py`.
 - **Write plain selectors.** `weighed()` in `ui/take.py` gives each rule of the base the weight of `:root:root :where(...)`, and one of a look `:root:root:root :where(...)`. So in one file the later line wins, a look wins over the base, and `* { padding: 0 }` or `button:focus-visible { ... }` of a page wins over neither.
 - **A look that wants a part in other colours gives it other names:** `[data-part="button"][data-kind="main"] { --a-accent: ... }`. A property that it writes over stays that way in each state, for its rule is stronger than the states of the base.
 - **Dense** is a number: `calc((16 - 6 * var(--a-dense)) * var(--a-unit))` is 16 and 10. No rule for it.

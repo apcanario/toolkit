@@ -73,7 +73,7 @@ export const FAULTS = [
   { name: "the list stays open", in: PLAN, file: "plan.js", from: "facts.open = facts.hasAttribute('data-open');", to: "", test: "what a screen reader hears" },
   { name: "a copy has the bars of the first", in: PLAN, file: "plan.js", from: "all(plot, '[data-el=\"bar\"]').forEach(b => b.remove()); }", to: "}", test: "a listener in another part" },
   { name: "a bar begins at the edge", in: PLAN, file: "plan.css", from: "inset-inline-start: calc(var(--from, 0) * 100%); width", to: "inset-inline-start: 0; width", test: "days of the list: a phone" },
-  { name: "the scale begins at the names", in: PLAN, file: "plan.css", from: "inset-inline: var(--side) 0; container", to: "inset-inline: 0; container", test: "days of the list: a wide page" },
+  { name: "the scale begins at the names", in: PLAN, file: "plan.css", from: "inset-inline: var(--side) 0; pointer", to: "inset-inline: 0; pointer", test: "days of the list: a wide page" },
   { name: "a press on a button empties the hand", in: PLAN, file: "plan.js", from: "e.target.closest('[data-el=\"bar\"], [data-el=\"tools\"]')) e.preventDefault();", to: "false) e.preventDefault();", test: "gives a button no focus" },
   { name: "back to the last move and not to what was kept", in: PLAN, file: "plan.js", from: "w = { base: was,", to: "w = { base: { from, to },", test: "writes that fail" },
   { name: "the first answer decides", in: PLAN, file: "plan.js", from: "w.all.findLast(o => !o.no)?.days ?? w.base", to: "w.base", test: "writes that fail" },
@@ -86,6 +86,9 @@ export const FAULTS = [
   { name: "days that the app wrote meanwhile are lost", in: PLAN, file: "plan.js", from: "if (!w || !alike(w.now, was))", to: "if (!w)", test: "an answer that never" },
   { name: "a hand that is emptied says nothing", in: PLAN, file: "plan.js", from: "if (lost !== null && workOf(el, lost)) say", to: "if (false) say", test: "takes the work away" },
   { name: "the finger stays the one who moved it", in: PLAN, file: "plan.js", from: ", by: mine.by })", to: " })", test: "takes a finger away" },
+  { name: "the rows have no lines", in: PLAN, file: "plan.js", from: "plot.style.setProperty('--lines',", to: "void (", test: "the lines of the days" },
+  { name: "the line of today is at midnight in the rows", in: PLAN, file: "plan.js", from: "[line(part(v.axis, today + .5), '--now', 2)]", to: "[line(part(v.axis, today), '--now', 2)]", test: "the lines of the days" },
+  { name: "the lines do not turn round", in: PLAN, file: "plan.css", from: "::after { scale: -1 1; }", to: "::after { scale: 1 1; }", test: "the lines of the days" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

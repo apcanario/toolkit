@@ -291,6 +291,20 @@ for (const [name, rows, want] of [
   }
 });
 
+for (const dir of ['', 'rtl']) test(`the lines of the days stand at their words, and none goes through a name${dir && ', right to left'}`, async ({ page }) => {
+  await open(page, PART, { css: `${CSS} [data-el="plot"] { --day: rgb(0, 0, 255); --now: rgb(255, 0, 0) } [data-el="tick"]::before, [data-el="today"]::before { height: 20px; border-inline-start: 1px solid } [data-el="way"]::after { background: var(--lines) } [data-el="way"]::before { visibility: hidden }`, dir });
+  const at = await page.evaluate(() => { const w = window as any, all = (s: string) => [...w.root.querySelectorAll(s)] as HTMLElement[], rtl = w.one('[data-part="plan"]').matches(':dir(rtl)'), x = (e: Element) => { const r = e.getBoundingClientRect(); return rtl ? r.right : r.left; }, way = all('[data-el="way"]')[0].getBoundingClientRect(), first = all('[data-el="bar"]')[0].getBoundingClientRect(), last = all('[data-el="bar"]').at(-1)!.getBoundingClientRect(); return { left: Math.floor(way.left) - 2, y: way.top + way.height / 2, ticks: all('[data-el="tick"]').map(x), today: x(w.one('[data-el="today"]')), top: first.top, foot: last.bottom, ends: all('[data-el="tick"]').map(t => t.getBoundingClientRect().top + 20), begin: w.one('[data-el="today"]').getBoundingClientRect().bottom - 20, names: all('[data-el="label"]').map(e => [e.getBoundingClientRect().top, e.getBoundingClientRect().bottom]), ways: all('[data-el="way"]').map(e => e.getBoundingClientRect().top) }; });
+  // in the row of a bar: the colour of each line, read from the picture
+  const shot = (await page.screenshot({ clip: { x: Math.max(0, at.left), y: Math.round(at.y), width: 362, height: 1 } })).toString('base64');
+  const seen = await page.evaluate(async src => { const img = new Image(); img.src = `data:image/png;base64,${src}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = 1; const g = c.getContext('2d')!; g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, img.width, 1).data, out: Record<string, number[]> = { day: [], now: [] }; for (let i = 0; i < img.width; i++) { const [r, gr, b] = d.slice(i * 4); if (b > 200 && r < 160) out.day.push(i); if (r > 200 && b < 160 && gr < 160) out.now.push(i); } return out; }, shot);
+  const from = Math.max(0, at.left); for (const line of [seen.day, seen.now]) line.forEach((x, i) => { line[i] = x + from; });
+  for (const t of at.ticks) expect(seen.day.some(x => Math.abs(x - t) <= 1.5), `a line at ${t} of ${seen.day}`).toBe(true);
+  expect(seen.now.some(x => Math.abs(x - at.today) <= 2), `today at ${at.today} of ${seen.now}`).toBe(true);
+  // the words of the scale end over the first row and that of today begins under the last one, and a row draws its lines under its name
+  for (const y of at.ends) expect(y).toBeLessThanOrEqual(at.top); expect(at.begin).toBeGreaterThanOrEqual(at.foot);
+  at.names.forEach(([, bottom], i) => expect(at.ways[i]).toBeGreaterThanOrEqual(bottom - .5));
+});
+
 test('the words of the page: another language, more than one year, and one that no browser knows', async ({ page }) => {
   await open(page, PART.replace('<figure ', '<figure lang="de" '), { css: CSS }); expect((await now(page))[1].replace(/[–-]/, '–')).toBe('8.–13. Januar');
   await open(page, plan([['a', '2025-12-30', '2026-01-02'], ['b', '2026-01-03', '2026-01-03']]), { css: CSS }); expect((await list(page)).map(r => r[3])).toEqual(['December 30, 2025 – January 2, 2026', 'January 3, 2026']);

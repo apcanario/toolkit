@@ -1,8 +1,7 @@
 # Next
 
-**A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
-- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg` and `desktop-46.jpg`, and the merge.
-- For esc, portfolio and grv: the base could draw it there today. Three lines take it out of the waiting lists (`ui/lib/README.md`, "One that waits in a look"), and then the pictures of the three.
+**A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg`, `desktop-46.jpg` and `themes-46.jpg`, and the merge.
 - Backlog: lines from one piece of work to the next, and a warning when one begins before the one it needs is done.
 - Backlog: days that a person makes wider (day, week, month), for a long plan on a phone.
 - Backlog: hours, for a plan of one day. And days that are not worked, as a weekend.

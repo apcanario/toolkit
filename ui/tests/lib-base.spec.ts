@@ -9,8 +9,6 @@ import { extname, join } from 'node:path';
 
 const UI = new URL('../', import.meta.url).pathname, PARTS = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')).filter(p => !['names', 'button', 'field'].includes(p)).sort();
 const THEMES = ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, 'theme.css'))));
-/** What a theme shows: all of the base, but for a part that waits there (ui/lib/undrawn.json; ui/test_base.py holds which ones may). */
-const WAITS = JSON.parse(readFileSync(join(UI, 'lib/undrawn.json'), 'utf8')).looks as Record<string, string[]>, drawn = (theme: string) => PARTS.filter(p => !WAITS[theme]?.includes(p));
 const FORMS = ['field', 'select', 'search', 'combobox', 'multiselect', 'tag-field', 'number-field', 'field-extras', 'time-field', 'date-range', 'switch-field', 'range-slider', 'checkbox', 'radio', 'upload', 'edit-in-place', 'form', 'form-steps'];
 const FRAME = ['top-bar', 'side-nav', 'breadcrumbs', 'many-tabs', 'page-head', 'product-menu', 'commands', 'tree', 'list-to-select', 'move-by-hand', 'two-panes', 'pick-in-levels', 'tour']; // AR-21.6
 const KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
@@ -22,7 +20,7 @@ const markup = (to: string, part: string) => readFileSync(join(to, 'look/markup'
 /** The page of an app. `look` stands in one place of it, in the address of the style sheet. */
 async function app(page: Page, look: string, { css = '', body = '', mode = 'light', size = '' } = {}) {
   const to = taken(look), scripts = PARTS.filter(p => existsSync(join(to, `${p}.js`)));
-  const html = `<!doctype html><html lang="en" data-mode="${mode}"${size && ` data-size="${size}"`}><meta charset="utf-8"><title>app</title><link rel="stylesheet" href="/look/look.css"><style>body { margin: 0; padding: 16px; background: var(--a-page) } section { margin-block-end: 24px } ${css}</style>${body || drawn(look).map(p => `<section id="${p}">${markup(to, p)}</section>`).join('')}
+  const html = `<!doctype html><html lang="en" data-mode="${mode}"${size && ` data-size="${size}"`}><meta charset="utf-8"><title>app</title><link rel="stylesheet" href="/look/look.css"><style>body { margin: 0; padding: 16px; background: var(--a-page) } section { margin-block-end: 24px } ${css}</style>${body || PARTS.map(p => `<section id="${p}">${markup(to, p)}</section>`).join('')}
     <script type="module">${scripts.map(p => `import './${p}.js';`).join('')} import { mount } from './core.js'; window.told = []; document.addEventListener('partchange', e => told.push([e.target.dataset.part, Object.keys(e.detail).sort().join()])); mount(document); window.ready = true;</script></html>`;
   await page.route('http://base.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: html }); const f = join(to, path); return existsSync(f) ? r.fulfill({ contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) }) : r.fulfill({ status: 404 }); });
   await page.goto('http://base.test/'); await page.waitForFunction(() => (window as any).ready); await page.evaluate(() => document.fonts.ready.then(() => null));
@@ -30,11 +28,7 @@ async function app(page: Page, look: string, { css = '', body = '', mode = 'ligh
 
 test('one markup: that of the library, the same in each theme, with no class', () => {
   expect(THEMES.length).toBeGreaterThanOrEqual(4);
-  for (const theme of THEMES) for (const part of PARTS) {
-    if (drawn(theme).includes(part)) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').trim() + '\n');
-    else { expect(existsSync(join(taken(theme), 'look/markup', `${part}.html`)), `${theme} ${part} waits`).toBe(false); expect(readFileSync(join(taken(theme), 'look/look.css'), 'utf8')).not.toContain(`[data-part="${part}"]`); }
-  }
-  expect(drawn('rcl')).toEqual(PARTS);
+  for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').trim() + '\n');
 });
 
 for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}, ${mode}: the parts work and stand right at 390, 1024 and 1440 px, large and dense`, async ({ page }) => {

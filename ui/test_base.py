@@ -83,13 +83,10 @@ class Themes(unittest.TestCase):
                 if part not in ("button", "field"):         # the board has its own tile of the two until their slices
                     self.assertFalse((f.parent / "markup" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
 
-    # AR-18.46 asked for rcl alone: Pedro sees it there first. To draw it in one of these, take it out here, out of undrawn.json and out of BEGAN in test_undrawn.py
-    WAIT = {"plan": {"esc", "portfolio", "grv"}}
-
-    def test_a_look_with_a_theme_draws_each_part_of_the_base_but_for_what_waits(self):
+    def test_a_look_with_a_theme_draws_each_part_of_the_base(self):
         waits = json.loads((UI / "lib/undrawn.json").read_text("utf-8"))["looks"]
         for f in THEMES:
-            self.assertEqual(set(PARTS) & set(waits.get(f.parent.name, [])), {p for p, looks in self.WAIT.items() if f.parent.name in looks}, f.parent.name)
+            self.assertEqual(sorted(set(PARTS) & set(waits.get(f.parent.name, []))), [], f.parent.name)
 
 
 class Base(unittest.TestCase):

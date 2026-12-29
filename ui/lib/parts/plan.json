@@ -90,6 +90,7 @@
   "sets": [
     "hidden on stage, none, facts and tools",
     "the buttons, the days and the line in plot",
+    "--lines on plot: the lines of the days and of today, as a background for the row of a bar. A look gives their inks, --day and --now",
     "aria-label, aria-pressed and tabindex on each bar, and the focus on it",
     "the text of what, when, long, more, told and of days",
     "data-from and data-to on the item that was moved",

@@ -1695,12 +1695,13 @@ python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 
 # AR-18.46: a plan with bars
 
-To press: `plan.html`, one file (`build-46.py`). The work of a pottery: three weeks that one moves about, and a year that one only reads. In rcl. The address picks: `plan.html?mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1` (what each does: the head of `build-46.py`).
+To press: `plan.html`, one file (`build-46.py`). The work of a pottery: three weeks that one moves about, and a year that one only reads. A switch for the four themes that the base draws. The address picks: `plan.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1` (what each does: the head of `build-46.py`).
 
 | | |
 |---|---|
 | Before and after at 390 px, light and dark: in the hand, by key, with no colour, the list, a year, no work, from right to left, at 320 px, dense, and a plan that gets longer. `pictures-46.mjs` stops when other days stand under the plan, when a day of the scale lies on another or goes out, and when a letter is under 14 px | `phone-46.jpg` |
 | Before and after at 1440 px, dense, one in the hand, and at 1024 px for a finger with no colour | `desktop-46.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px, light and dark | `themes-46.jpg` |
 
 ## What was read, on 2026-12-29
 
@@ -1726,7 +1727,8 @@ The pages were read after the first code of this row, and not before it, as `pla
 - **The plan gets longer when a bar leaves it by key, and does not get shorter while a person works,** or all bars would jump.
 - **How it stands has a form and a word.** What waits is empty, done is full, late has strokes.
 - **The app says what is late.** The library does not know why a day went by.
-- **Drawn in rcl alone,** as the row asks. The drawing is made of names, so three more themes are a matter of three lists.
+- **No line goes through a name.** The lines of the days stand in the rows, where a bar can be, and on a phone they stop under the name. Lost: lines over the whole plan with a ground behind each name, which is a patch on the page of esc.
+- **Drawn by the base, so in four themes.** No theme adds a rule.
 
 ## Left out, with its reason
 
@@ -1738,7 +1740,7 @@ The pages were read after the first code of this row, and not before it, as `pla
 ```
 cd ui && npx playwright test lib-plan
 cd ui && npx playwright test front-check -g "plan"
-node docs/plans/ar-18/faults-46.mjs                             # 76 planted faults of the library, each is found
+node docs/plans/ar-18/faults-46.mjs                             # 79 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

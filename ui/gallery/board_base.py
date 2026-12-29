@@ -1,6 +1,5 @@
 """The base for a board: the CSS of the parts that have one markup for all looks (ui/lib/draw/), with the weight of its rules. The same code is in ui/take.py, for that file must stand alone, and a site that takes
 the board can be without it. Change it there and here: ui/test_base.py holds the two equal."""
-import json
 import re
 
 from board_still import Tree
@@ -47,12 +46,6 @@ SHARED = {"field", "select", "search", "checkbox", "radio"}
 def based(there) -> list[str]:
     """The parts that the base draws, in a look that has a theme.css."""
     return sorted(n[len(DRAW) + 1:-4] for n in there if re.fullmatch(rf"{DRAW}/[\w-]+\.css", n) and n != f"{DRAW}/names.css")
-
-
-def drawn_in(look: str, there, read) -> list[str]:
-    """Those of them that this look shows: one that waits for its drawing there (undrawn.json) is left out, also where the base could draw it. read(name): the text of a file of the toolkit."""
-    waits = json.loads(read(f"{PATH}/undrawn.json"))["looks"].get(look, []) if f"{PATH}/undrawn.json" in there else []
-    return [p for p in based(there) if p not in waits]
 
 
 def stamp(part: str, bare: str) -> str:

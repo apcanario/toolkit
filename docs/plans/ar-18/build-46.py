@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The page of AR-18.46, to press: plan.html, the work of a pottery: a plan of three weeks that one moves, and one of a year that one only reads. In rcl, drawn by the base. One file, no request.
+"""The page of AR-18.46, to press: plan.html, the work of a pottery: a plan of three weeks that one moves, and one of a year that one only reads. Drawn by the base in four themes. One file, no request.
 
     python3 docs/plans/ar-18/build-46.py            writes
     python3 docs/plans/ar-18/build-46.py --check    exit 1 when the page is not what this script gives
 
-The address picks: plan.html?mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1 (old: before this step, the lists alone; held: this one is in the hand; at: this one is read; open: the list of the first plan is open; grey: with no colour; none: no work). The pictures: node docs/plans/ar-18/pictures-46.mjs
+The address picks: plan.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&held=bowls&at=fire&open=1&grey=1&none=1 (look: rcl, esc, portfolio, grv; old: before this step, the lists alone; held: this one is in the hand; at: this one is read; open: the list of the first plan is open; grey: with no colour; none: no work). The pictures: node docs/plans/ar-18/pictures-46.mjs
 """
 import base64
 import re
@@ -17,7 +17,8 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_base  # noqa: E402
 import board_build  # noqa: E402
 
-PARTS = ("button", "plan")
+LOOKS, PARTS = ("rcl", "esc", "portfolio", "grv"), ("button", "plan")
+SWITCH = "".join(f'<button type="button" data-part="button" data-look-to="{n}">{n}</button>' for n in LOOKS)
 bare = (UI / "lib" / "parts" / "plan.html").read_text("utf-8").strip()
 WORK = (("clay", "Order the clay", "2026-01-05", "2026-01-06", "done", "Potter", "Done"), ("kiln", "Repair the kiln", "2026-01-05", "2026-01-07", "late", "Kiln team", "Late"), ("bowls", "Make 40 bowls", "2026-01-08", "2026-01-13", "", "Potter", ""), ("photo", "Take photos for the shop", "2026-01-09", "2026-01-09", "", "Shop", ""),
         ("fire", "Fire the bowls", "2026-01-14", "2026-01-15", "", "Kiln team", ""), ("glaze", "Glaze and fire again", "2026-01-16", "2026-01-21", "", "Potter", ""), ("boxes", "Fold 40 boxes", "2026-01-19", "2026-01-22", "", "Shop", ""), ("market", "Market day", "2026-01-24", None, "fixed", "", "Fixed"))
@@ -42,7 +43,7 @@ def plan(name: str, title: str, text: str, today: str, work, year=False) -> str:
 JANUARY, SHOP = plan("january", "Work in January", "The kiln is late. Press a piece of work, or drag its bar, to move it.", "2026-01-08", WORK), plan("shop", "The new shop", "From the first search to the day it opens.", "2026-01-08", YEAR, True)
 SHOP = re.sub(r'<div data-el="tools".*?</div>', "", SHOP, flags=re.S)  # one that nobody moves
 listed = lambda part, name, title: f'<h2 id="{name}-old">{title}</h2><ul aria-labelledby="{name}-old">' + re.sub(r' data-[\w-]+(="[^"]*")?', "", re.search(r'<ul data-el="list"[^>]*>(.*?)</ul>', part, re.S)[1]) + "</ul>"
-BODY = f"""<main data-place="page"><div class="over"><p>Hill Pottery</p></div>
+BODY = f"""<main data-place="page"><div class="over"><p>Hill Pottery</p><div class="looks" role="group" aria-label="Theme">{SWITCH}</div></div>
 <h1>Plan</h1><section class="new"><div>{JANUARY}</div><div>{SHOP}</div></section>
 <section class="old"><div>{listed(JANUARY, "january", "Work in January")}</div><div>{listed(SHOP, "shop", "The new shop")}</div></section></main>"""
 OWN = """[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(28px - 8px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
@@ -52,7 +53,8 @@ h1 { margin: 0; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-he
 /* English words on a page from right to left */
 [data-el="text"]:dir(rtl) { unicode-bidi: plaintext; text-align: right; }
 .root[data-grey] { filter: grayscale(1); }
-.root:not([data-old]) .old, .root[data-old] .new { display: none; }
+.looks { display: flex; flex-wrap: wrap; gap: 6px; }
+.root:not([data-old]) .old, .root[data-old] :is(.new, .looks) { display: none; }
 @media (min-width: 1000px) { .new, .old { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { [data-place="page"] { padding: 16px; } }"""
 
@@ -67,7 +69,8 @@ def sheet_of(look: str) -> tuple[str, str]:
 
 
 def page() -> str:
-    faces, base = sheet_of("rcl")
+    sheets = {n: sheet_of(n) for n in LOOKS}
+    styles = "".join(f'<style data-look="{n}" media="{"all" if n == "rcl" else "not all"}">{board_build.small(css)}</style>\n' for n, (_, css) in sheets.items())
     lib = "\n".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", "plan.css"))
     joined = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in ("said", "strokes", "plural", *PARTS))])
     return f"""<!doctype html>
@@ -75,9 +78,9 @@ def page() -> str:
 <!-- Written by docs/plans/ar-18/build-46.py. Do not edit. -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Plan with bars</title><link rel="icon" href="data:,">
 <style>body {{ margin: 0; }}
-{board_build.small(faces)}</style>
+{board_build.small("".join(f for f, _ in sheets.values()))}</style>
 <div id="host"><template shadowrootmode="open"><style>{board_build.small(lib)}</style>
-<style>{board_build.small(base)}</style><style>{board_build.small(OWN)}</style><div class="root" id="root" data-cell="page">{BODY}</div></template></div>
+{styles}<style>{board_build.small(OWN)}</style><div class="root" id="root" data-cell="page">{BODY}</div></template></div>
 <script>
 'use strict';
 {{
@@ -86,6 +89,8 @@ const host = document.getElementById('host'), root = host.shadowRoot, asked = ne
 host.dataset.mode = asked.get('mode') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dir = asked.get('dir') ?? 'ltr';
 if ((asked.get('size') ?? (matchMedia('(pointer: fine)').matches ? 'dense' : '')) === 'dense') host.dataset.size = 'dense';
 for (const name of ['old', 'grey']) if (asked.has(name)) $('root').setAttribute(`data-${{name}}`, '');
+const look = name => {{ for (const s of root.querySelectorAll('style[data-look]')) s.media = s.dataset.look === name ? 'all' : 'not all'; for (const b of root.querySelectorAll('[data-look-to]')) b.setAttribute('aria-pressed', b.dataset.lookTo === name); }};
+look(asked.get('look') ?? 'rcl'); root.addEventListener('click', e => {{ const to = e.target.closest('[data-look-to]'); if (to) look(to.dataset.lookTo); }});
 const january = $('january'), el = name => january.querySelector(`[data-el="${{name}}"]`);
 if (asked.has('none')) el('list').replaceChildren();
 if (asked.has('open')) el('facts').setAttribute('data-open', '');

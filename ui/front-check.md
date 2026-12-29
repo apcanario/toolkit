@@ -132,7 +132,7 @@ An instrument that a look does not draw is a note and no fault.
 
 **QR code** is drawn there too, by the base in each theme with a `theme.css`. It is looked at with its code, while it waits, when it is too old, when a phone has read it, and with a text that is too long. In each mode the squares must be dark on light with 7:1.
 
-**Plan** is drawn in rcl alone. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.
+**Plan** is drawn by the base in each theme with a `theme.css`. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.
 
 **Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.
 

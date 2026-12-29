@@ -73,7 +73,7 @@
     "a bar that waits is empty, one that is done is full, one that is late has strokes: so nobody needs the colours"
   ],
   "limits": [
-    "no app has it yet, and one theme draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "whole days alone: no hours",
     "no lines from one piece of work to the next, and nothing moves by itself when the one before it does",
     "a person cannot make the days wider: the whole plan always fits its box. On a phone a day of a year is about 1 px, so there the buttons are better than a drag",
