@@ -93,6 +93,14 @@ test('the file of a component: a key that nobody reads, and one that is not ther
     assert.deepEqual(takes(OWN), { button: ['hover', 'focus', 'pressed'] });
     assert.throws(() => each(put({ ...OWN, hight: 3 })), /nobody reads hight/);
     assert.throws(() => each(put({ ...OWN, is: ['layer', 'lair'] })), /"lair" in "is"/);
+    // what is asked on the page of every component can take nothing away from another one
+    for (const key of ['unseen', 'away', 'by_script']) {
+      for (const bad of ['p', '[data-el="text"]', '[data-part="night-light"] i, h3', '[data-part="night-light"] ~ p', ':not([data-part="night-light"])']) assert.throws(() => each(put({ ...OWN, [key]: key === 'unseen' ? [bad] : bad })), /can match what is not in this component/, `${key} ${bad}`);
+      const good = '[data-part="night-light"] > i, [data-part="night-light"][hidden]'; assert.doesNotThrow(() => each(put({ ...OWN, [key]: key === 'unseen' ? [good] : good })));
+    }
+    assert.throws(() => each(put({ ...OWN, place: 'gap: 0; } p { color: red;' })), /declarations alone/);
+    assert.throws(() => each(put({ ...OWN, takes: undefined })), /does not say "takes"/);
+    assert.doesNotThrow(() => each(put({ ...OWN, takes: undefined, states: 'rest dense|asleep' })));
     for (const key of ['word', 'height', 'states', 'undrawn']) assert.throws(() => each(put({ ...OWN, [key]: undefined })), new RegExp(`does not say "${key}"`));
   } finally { rmSync(ui, { recursive: true, force: true }); }
 });

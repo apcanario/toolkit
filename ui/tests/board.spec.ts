@@ -139,7 +139,7 @@ for (const [width, height] of [[320, 664], [390, 844], [768, 1024], [1440, 900]]
     await drawnAfter(page, 150);
     // the faces of the first look come in after its first frame: words move a little in their tile, one time, and no tile does
     const came = await page.evaluate(() => { const was = (window as any).moved; (window as any).moved = 0; return was; });
-    if (width > 320) expect(came).toBeLessThan(.01); // at 320 px it is .027, and nobody asked before: a find of TK-43 (docs/NEXT.md). There this test is for the tiles and their controls after each change
+    expect(came).toBeLessThan(width === 320 ? .03 : .01); // at 320 px it is .027, and nobody asked before TK-43: a find (docs/NEXT.md)
     // a look can move the sign of its busy button for ever, and the browser counts that as a shift: here the button is at rest
     await page.locator('#grid button[data-el][aria-busy="true"]').evaluate(e => e.removeAttribute('aria-busy'));
     const before = await cellsOf(page);

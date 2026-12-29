@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { staysIn } from './touched.mjs';
 
 const UI = fileURLToPath(new URL('.', import.meta.url));
 /** Which lists a component can stand in with `is`: the names of the constants in front-check.mjs and front-check-page.js, and `late`: it waits with its drawing until a person comes near (tests/other-width.ts). */
@@ -16,6 +17,10 @@ export function each(ui = UI) {
   for (const file of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) {
     const name = file.slice(0, -5), own = JSON.parse(readFileSync(join(dir, file), 'utf8')), wrong = Object.keys(own).filter(k => !KEYS.includes(k)), list = (own.is ?? []).filter(n => !IS.includes(n));
     if (wrong.length || list.length) throw new Error(`ui/each/${file}: nobody reads ${[...wrong, ...list.map(n => `"${n}" in "is"`)].join(', ')}`);
+    // these are asked on the page of every component, and a pull request that changes this file looks at this one alone: so each can match only it, or what stands in it
+    for (const key of ['unseen', 'away', 'by_script']) for (const one of [own[key] ?? []].flat()) if (!staysIn(`${one} { x: y }`, name)) throw new Error(`ui/each/${file}, ${key}: ${one} can match what is not in this component. Begin each selector with [data-part="${name}"]`);
+    if (/[{}@]|\/\*/.test(own.place ?? '')) throw new Error(`ui/each/${file}, place: declarations alone`);
+    if (!own.takes && /\b(?:hover|focus|pressed)\b/.test(own.states)) throw new Error(`ui/each/${file} does not say "takes", and its states are those of a control: they would not be looked at`);
     for (const key of ['word', 'height', 'states', 'undrawn']) if (!(key in own)) throw new Error(`ui/each/${file} does not say "${key}"`);
     out[name] = own;
   }

@@ -44,7 +44,8 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
     // the value of a pick in levels is an input that nobody sees and no key reaches; its button is measured
     small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility() && !e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')).map(e => { const r = (e.closest('label') ?? e).getBoundingClientRect(); /* the words of a checkbox are its place to tap too */ return { name: e.textContent || e.ariaLabel || e.id, size: e.matches('[data-part="month"] [data-el="day"]') && r.width >= 36 ? r.height : Math.min(r.width, r.height) }; /* seven days stand in a row: in a tile of 288 px each has a seventh of it, and the full height */ }).filter(x => x.size < 44),
     // the item of a checkbox or a radio is a label: the whole line is its place to tap, and the front check measures its mark
-    wide: [...root.querySelectorAll('[data-el="button"], [data-el="item"]:not(label), [data-el="step"], [data-el="opener"]')].map(e => e.getBoundingClientRect().width).filter(w => w > 330),
+    // the instruments too: each stands in a root of its own
+    wide: [root, ...[...document.querySelectorAll('.played')].flatMap(p => [p.shadowRoot!, ...[...p.shadowRoot!.querySelectorAll('*')].flatMap(e => e.shadowRoot ?? [])])].flatMap(r => [...r.querySelectorAll('[data-el="button"], [data-el="item"]:not(label), [data-el="step"], [data-el="opener"]')]).map(e => e.getBoundingClientRect().width).filter(w => w > 330),
     bar: [...document.querySelectorAll('#bar button')].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, Math.min(r.width, r.height)]; }),
   };
 });
