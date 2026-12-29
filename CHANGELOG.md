@@ -18,8 +18,9 @@ AR-23.2 · 2026-12-29 · 12:23 to 13:58 UTC · 1 h 35 min
 - **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
 
 ## 2026-12-29 — TR-3: a train of two, TK-48 and TK-35, on top of TR-2 (no version)
-TR-3 · 2026-12-29 · 13:28 to 14:09 UTC · 41 min
+TR-3 · 2026-12-29 · 13:28 to 14:27 UTC · 59 min (13 min of it a wait for the checks)
 - Two repairs of the front check that were done come to main in one. Nothing new is built, and their entries are below as they were.
+- One test of `template` was red on GitHub for a cause that main has too: git cleaned up in the background in a copy of the repo while the test took the folder away. The two tests that make such a copy turn that off in it (`template/test_adopt.py`, `test_template.py`).
 
 ## Unreleased — TK-48: no planted fault of the front check comes near the 30 s of its test (no version)
 TK-48 · 2026-12-29 · 10:59 to 13:21 UTC · 142 min (31 min of it a wait for the checks)
