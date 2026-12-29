@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
+import { asOneStep, sideBySide } from './front-check/side-by-side';
 
 const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
@@ -77,26 +78,28 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   ['a colour whose spelling was changed and not its numbers', 'card', [['design/tokens.json', '"hex": "#1d57c4"', '"hex": "#aa3300"']], ['token'], /accent says "#aa3300".*#1d57c4/],
 ];
 
-for (const [name, parts, changes, faults, line] of PLANTED) {
-  test(`planted: ${name}`, async ({ browser }, info) => {
-    const dir = copy(info.outputDir, changes);
-    if (name === 'a typeface with no licence') rmSync(join(dir, 'fonts/OFL-Inter.txt'));
-    if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
-    const found = await check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, page: true, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
-    const lines = found.faults.map(lineFor).join('\n');
-    expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
-    expect(lines).toMatch(line);
-    // as a person sees it: a picture, what is wrong, and how to repair it
-    const page = report(found), cards = page.split('<article>').slice(1).map(c => c.split('</article>')[0]);
-    expect(cards).toHaveLength(found.faults.length);
-    for (const [i, f] of found.faults.entries()) {
-      if (f.rule !== 'script') expect(cards[i], `${lineFor(f)}: a picture, the lines of the file, or the face`).toMatch(/<img alt|<pre>|class="face"/);
-      expect(cards[i]).toContain(WORDS[f.rule][0]);
-      expect(WORDS[f.rule][1].length).toBeGreaterThan(20);
-    }
-    expect(page.replace(/data:[^"')]+/g, '')).not.toMatch(/(?:src|href)=["']?(?:https?:)?\/\//);
-  });
-}
+const fonts = (dir: string, name: string) => {
+  if (name === 'a typeface with no licence') rmSync(join(dir, 'fonts/OFL-Inter.txt'));
+  if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
+};
+sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults], browser, out) => {
+  const dir = copy(out, changes);
+  fonts(dir, name);
+  return check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, page: true, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
+}, ([, , , faults, line], found) => {
+  const lines = found.faults.map(lineFor).join('\n');
+  expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
+  expect(lines).toMatch(line);
+  // as a person sees it: a picture, what is wrong, and how to repair it
+  const page = report(found), cards = page.split('<article>').slice(1).map(c => c.split('</article>')[0]);
+  expect(cards).toHaveLength(found.faults.length);
+  for (const [i, f] of found.faults.entries()) {
+    if (f.rule !== 'script') expect(cards[i], `${lineFor(f)}: a picture, the lines of the file, or the face`).toMatch(/<img alt|<pre>|class="face"/);
+    expect(cards[i]).toContain(WORDS[f.rule][0]);
+    expect(WORDS[f.rule][1].length).toBeGreaterThan(20);
+  }
+  expect(page.replace(/data:[^"')]+/g, '')).not.toMatch(/(?:src|href)=["']?(?:https?:)?\/\//);
+});
 
 const FINE: [string, string, Change[]][] = [
   ['a picture beside the words stays where it is', 'card', [['markup/card.html', '<article', '<i class="sun"></i><article'], NOT('.sun', 'position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);')]],
@@ -109,10 +112,11 @@ const FINE: [string, string, Change[]][] = [
   ['a line round the tile moves the places by its width', 'handpan', [NOT('.tile', 'border: 3px solid var(--line);')]],
   ['a reserved name with its note', 'card', [css('font-family: "starter/Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2)', 'font-family: "starter/Marcellus"; font-weight: 600; src: url(fonts/marcellus-latin-400-normal.woff2)'), ['fonts/SOURCE.txt', null, 'Marcellus\nFrom https://fonts.example/marcellus, not changed.']]],
 ];
-for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async ({ browser }, info) => {
-  const dir = copy(info.outputDir, changes);
-  if (name.startsWith('a reserved name')) { rmSync(join(dir, 'fonts/inter-latin-600-normal.woff2')); for (const f of ['marcellus-latin-400-normal.woff2', 'OFL-Marcellus.txt']) cpSync(join(FONTS, f), join(dir, 'fonts', f)); }
-  const { faults } = await check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, modes: ['light'] });
+sideBySide(FINE, name => `no false alarm: ${name}`, async ([name, parts, changes], browser, out) => {
+  const dir = copy(out, changes);
+  fonts(dir, name);
+  return check([dir], { parts: parts.split(','), jobs: 1, browser, all: true, webkit: false, modes: ['light'] });
+}, (_, { faults }) => {
   expect(faults.map(lineFor)).toEqual([]);
 });
 
@@ -121,7 +125,7 @@ const OF_FORM = ['select', 'checkbox', 'radio', 'link', 'danger', 'search', 'ale
 const slim = (dir: string) => { for (const f of ['instruments', 'plain.css', 'reader.css', ...[...OF_FORM, ...OF_READING].map(n => `markup/${n}.html`)]) rmSync(join(dir, f), { recursive: true }); return dir; };
 const TINT: Change[] = [['design/tokens.json', /"\$value": \{[^}]*"hex": "#ffffff" \}/, '"$value": "#fdf3e3"'], ['design/tokens.json', /"\$value": \{[^}]*"hex": "#1d57c4" \}/, '"$value": "#8a3b12"'], ['design/tokens.json', '\\"starter/Inter\\", system-ui, sans-serif', 'Georgia, serif'], css(/@font-face.*\n@font-face.*\n/, '')];
 // one run of the check in each test: two or three of them came near the limit on a slow machine
-const autumn = (dir: string) => slim(copy(dir, TINT, 'autumn')), beside = (folder: string, browser: Browser) => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] });
+const autumn = (dir: string) => slim(copy(dir, TINT, 'autumn')), beside = (folder: string, browser: Browser) => asOneStep(browser, () => check([folder], { browser, jobs: 4, modes: ['light'], all: true, webkit: false, siblings: ['starter', 'minimal', 'esc'] }));
 test('a tint is named a tint, in words, against the looks of this repo', async ({ browser }, info) => {
   test.setTimeout(120_000);
   const dir = autumn(info.outputDir);
@@ -190,9 +194,9 @@ test('each drawing of the starter is in one of the tests under this one, one tim
   const drawings = ['markup', 'instruments'].flatMap(f => readdirSync(join(STARTER, f)).filter(n => n.endsWith('.html')).map(n => n.replace(/\.html$/, ''))), asked = EACH.flatMap(([, parts]) => [...parts]);
   expect(asked.filter(p => drawings.includes(p)).sort()).toEqual(drawings.sort());
 });
-for (const [what, parts] of EACH) test(`the starter: each ${what}, with no fault`, async () => {
+for (const [what, parts] of EACH) test(`the starter: each ${what}, with no fault`, async ({ browser }) => {
   test.setTimeout(120_000);
-  const { faults, notes } = await check([STARTER], { all: true, parts: [...parts], webkit: false });
+  const { faults, notes } = await asOneStep(browser, () => check([STARTER], { all: true, parts: [...parts], webkit: false }));
   expect(faults.map(lineFor)).toEqual([]);
   // a part that came after the starter is told, and is no fault
   expect(notes.filter(n => !/does not draw/.test(n))).toEqual([]);
