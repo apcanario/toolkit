@@ -299,8 +299,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         stop(f"no look {look} at {source.name}. There: {', '.join(sorted(homes)) or 'none'}")
     home, text = homes[look], lambda name: source.read(name).decode("utf-8").replace("\r\n", "\n")
     out, sheets, words, new = {}, [], "", []
-    sheet = over(home, source.there)
-    moved = set(based(source.there)) if sheet else set()
+    theme = over(home, source.there)
+    moved = set(based(source.there)) if theme else set()
     for name in sorted(source.there):
         kind = re.fullmatch(rf"{PATH}/(parts|instruments)/([\w-]+)\.html", name)
         if not kind:
@@ -350,8 +350,8 @@ def look_of(look: str, parts: list[str], source) -> dict[str, bytes]:
         # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
         own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
         its = re.compile(rf"--({own})(?![\w-])")
-        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{sheet}" else text(name)
-        css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=sheet)
+        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
+        css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
         out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
         return out | fonts_of(home, source)

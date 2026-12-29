@@ -109,7 +109,10 @@ It names each file in `lib/` that somebody edited. Do not edit files there: an u
 python3 ../{{name}}/ui/take.py --look tube --into lib
 ```
 
-The script and the head of your page stay as they are. The markup is another one, because another theme is another drawing. So copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
+The script and the head of your page stay as they are. What about the markup?
+
+- **Most components of an app stay as they are too:** tables, forms, menus, dialogs, the bar at the top. They have one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how they look, and nothing in your page. In `ui/example/` there is an app of 20 of them: one command, and it has another theme.
+- **The others have a markup for each theme,** because each theme draws them in its own way: `tabs`, `switch` and `slider` too. Copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
 
 `rstr` prints its posters by chance. The markup has one print of each. To print a new one when a value changes, add this to the script of your page:
 
@@ -149,6 +152,7 @@ Open `http://localhost:8001`. Each component has a page: it is live in each them
 | `ui/lib/` | the components: what they do, their contract and their guide |
 | `ui/concepts/` | the themes that are drawn for the library, and `starter`, the plain one from which you begin your own |
 | `ui/fronts/` | the themes of real apps |
+| `ui/example/` | an app of 20 components that changes its theme with one command |
 | `engines/` | small modules with no drawing, such as a clock for music and random numbers from a seed. `take.py --engines` copies them |
 | `docs/` | the documentation |
 | `ui/front-check.mjs`, `ui/front-check-live.py`, `ui/gallery/`, `tokens/` | the check of a theme, for a person who draws one |
