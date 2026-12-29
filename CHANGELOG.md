@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
+AR-23.9 · 2026-12-29 · 18:12 to @@:@@ UTC · @@ min
+- **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.
+- **`file-preview` had no movement, and has none now.** A theme that wants one gives `--preview-come`, and says from which opacity and size the picture comes: `--preview-from-ink`, `--preview-from-size`. Only the coming moves.
+- **`doors`:** under each other, the name that was pressed is brought back into the window also when a theme moves only what is in a door. Before, the code waited for the doors alone.
+- Nothing else was fixed in the sheets of the three: no shadow, no fade, no bounce.
+- `ui/tests/lib-theme-movement.spec.ts`, 7 tests: a trial theme changes all three by values alone, in each of the four themes; a planted fixed movement, shadow or blur is found.
+- **The same as before:** @@SAME@@ (`docs/plans/ar-23/same-9.mjs`).
+
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
 TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
 - Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

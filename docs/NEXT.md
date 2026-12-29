@@ -1,5 +1,14 @@
 # Next
 
+**How doors, compare and file preview move (2026-12-29, step AR-23.9):** a theme sets it by one name for each: `--doors-slide`, `--compare-glide`, `--preview-come`. What was decided: the end of `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the merge. No picture is new, for no pixel changed.
+- **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.
+- Backlog, a find: `large-picture` has the same zoom as `compare`, and no name of its own for how it glides.
+- Backlog, a find: some older drawings have a fixed time, as `commands` with 160 ms. The last test of `lib-theme-movement.spec.ts` can read them too, when a row takes them.
+- Backlog: `lib-theme-movement` has no time in `ui/tests/times.json` yet.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox. WebKit runs the new tests in the nightly run.
+
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.

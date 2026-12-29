@@ -1174,7 +1174,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="compare"] [data-sign="left"]):where(:not([class]))::before { rotate: 180deg; }
 :root:root :where([data-part="compare"] [data-sign="up"]):where(:not([class]))::before { rotate: -90deg; }
 :root:root :where([data-part="compare"] [data-sign="down"]):where(:not([class]))::before { rotate: 90deg; }
-:root:root :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *):where(:not([class])) { transition: scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease); }
+:root:root :where([data-part="compare"] > [data-el="stage"]:not(:active) :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *):where(:not([class])) { transition: var(--compare-glide, scale var(--a-fast) var(--a-ease), translate var(--a-fast) var(--a-ease)); }
 @media (prefers-reduced-motion: reduce) {
 :root:root :where([data-part="compare"] > [data-el="stage"] :is([data-el="first"], [data-el="second"], [data-el="first"] > picture, [data-el="second"] > picture) > *):where(:not([class])) { transition: none !important; }
 }
@@ -1316,7 +1316,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="dialog"] > [data-el="head"] > [data-el="close"]):where(:not([class]))::before { forced-color-adjust: none; background: ButtonText; }
 }
 :root:root :where([data-part="doors"]):where(:not([class])) { --slide: min(var(--a-fast) * 2, 400ms) var(--a-ease); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); overflow: clip; background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
-:root:root :where([data-part="doors"] > [data-el="door"]):where(:not([class])) { transition: flex-grow var(--slide), grid-template-rows var(--slide); }
+:root:root :where([data-part="doors"] > [data-el="door"]):where(:not([class])) { transition: var(--doors-slide, flex-grow var(--slide), grid-template-rows var(--slide)); }
 :root:root :where([data-part="doors"] > [data-el="door"] + [data-el="door"]):where(:not([class]))::before { content: ""; position: absolute; z-index: 2; pointer-events: none; inset-block: 0; inset-inline-start: 0; width: var(--a-hair); background: var(--a-line); }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="head"]):where(:not([class])) { background: var(--a-over); color: var(--a-ink); }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"]):where(:not([class])) { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); padding: calc(6 * var(--a-unit)) var(--pad); border: 0; border-radius: 0; background: var(--a-over); box-shadow: none; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.2 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); -webkit-tap-highlight-color: transparent; }
@@ -1330,7 +1330,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="false"]:active):where(:not([class])) { --tint: none; background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="head"] > [data-el="name"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -4px; }
-:root:root :where([data-part="doors"] > [data-el="door"] > [data-el="body"]):where(:not([class])) { padding: calc(4 * var(--a-unit)) var(--pad) var(--pad); transition: visibility var(--slide), padding var(--slide); }
+:root:root :where([data-part="doors"] > [data-el="door"] > [data-el="body"]):where(:not([class])) { padding: calc(4 * var(--a-unit)) var(--pad) var(--pad); transition: var(--doors-slide, visibility var(--slide), padding var(--slide)); }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="body"] > :first-child):where(:not([class])) { margin-top: 0; }
 :root:root :where([data-part="doors"] > [data-el="door"] > [data-el="body"] > :last-child):where(:not([class])) { margin-bottom: 0; }
 :root:root :where([data-part="doors"][data-under] > [data-el="door"] + [data-el="door"]):where(:not([class]))::before { inset: 0 0 auto; width: auto; height: var(--a-hair); }
@@ -1443,6 +1443,11 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="file-preview"] :is(a, button)[data-el="name"]:active):where(:not([class])) { background: var(--a-full); color: var(--a-on-full); }
 :root:root :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible):where(:not([class])) { outline: none; }
 :root:root :where([data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible):where(:not([class]))::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+:root:root :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]):where(:not([class])) { transition: var(--preview-come, none); }
+:root:root :where([data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"]):where(:not([class])) { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-part="file-preview"][data-is="picture"] [data-el="picture"]):where(:not([class])) { transition: none; }
+}
 @media (forced-colors: active) {
 :root:root :where([data-part="file-preview"] [data-el="view"]):where(:not([class])) { border: 1px solid; }
 :root:root :where([data-part="file-preview"] [data-el="broken"]):where(:not([class]))::before { forced-color-adjust: none; }
