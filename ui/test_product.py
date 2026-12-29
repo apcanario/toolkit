@@ -149,6 +149,9 @@ class Product(unittest.TestCase):
             self.assertIn(line, install)
         self.assertNotIn("taken.mjs", install)
         self.assertIn(f"python3 ../{NAME}/ui/take.py tabs", page)
+        app = self.files["ui/example/README.md"].decode()                            # the app of 20 components: its two lines name this folder
+        self.assertEqual(app.count(f"python3 ../{NAME}/ui/take.py"), 2)
+        self.assertNotIn("toolkit", app)
         for name in ("docs/changes.md", "docs/changes.html"):                       # a link that means the source goes there
             self.assertIn(f"https://github.com/{build.SOURCE}", self.files[name].decode(), name)
             self.assertNotRegex(self.files[name].decode(), rf"\[{build.SOURCE}\]\(https://github.com/apcanario/{NAME}|apcanario/{NAME}\">{build.SOURCE}<")

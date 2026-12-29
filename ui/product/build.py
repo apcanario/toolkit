@@ -281,6 +281,9 @@ def build(out: Path, at: str = "HEAD", name: str | None = None) -> dict:
         for file in (tree / "ui").glob("front-check*.md"):
             file.write_text(file.read_text("utf-8").replace("`docs/pages/make-a-look.md`", "`docs/make-a-look.md`").replace("`ui/lib/README.md`", f"[ui/lib/README.md](https://github.com/{SOURCE}/blob/main/ui/lib/README.md)"), "utf-8")
 
+        app = tree / "ui/example/README.md"
+        app.write_text(app.read_text("utf-8").replace("../toolkit/ui/", f"../{name}/ui/"), "utf-8")
+
         docs(src, tree / "docs", words, commit, date)
         there = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
         places = there | {"/".join(n.split("/")[:i]) for n in there for i in range(1, n.count("/") + 1)}
