@@ -8,7 +8,7 @@ import { after, before, test } from 'node:test';
 import { THEMES, ask, byHand, take } from './forced.mjs';
 
 // drawn by hand still, and their words are whole at 200 % already
-const WHOLE = ['film', 'sphere', 'sphere-swap', 'step-grid', 'thread', 'tiles', 'choice', 'switch'];
+const WHOLE = ['film', 'sphere', 'sphere-swap', 'step-grid', 'thread', 'choice', 'switch'];
 let browser; const made = {};
 before(async () => { browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}); await Promise.all(THEMES.map(async t => { made[t] = await take(t); })); });
 after(async () => { await browser?.close(); for (const dir of Object.values(made)) rmSync(dir, { recursive: true }); });
@@ -21,7 +21,7 @@ test('each component in each theme: a state that the theme draws is seen with fo
   })));
 });
 
-// a rule goes, and the check must say what is lost: [theme, the forms on the page, what goes, by what, what is said]
+// a rule goes, and the check (which has nothing to say about it with the rule: the test above) must say what is lost: [theme, the forms on the page, what goes, by what, what is said]
 const FAULTS = [
   ['rcl', ['button', 'compare'], /background: Highlight !important; color: HighlightText !important;/, '', 'button: button, aria-pressed'],
   ['rcl', ['edit-list', 'open-rows'], /::before \{ background: GrayText !important; \}/, '::before {}', 'open-rows: button, disabled'],
@@ -33,7 +33,7 @@ const FAULTS = [
 test('each planted fault is found', { concurrency: 2 }, async t => {
   await Promise.all(FAULTS.map(([theme, only, what, by, said]) => t.test(said, async () => {
     const dir = made[theme], own = join(dir, 'look', `look-${said.replace(/\W+/g, '-')}.css`), whole = readFileSync(join(dir, 'look/look.css'), 'utf8'); assert.match(whole, what); writeFileSync(own, whole.replace(what, () => by));
-    const right = await ask(browser, dir, { only }), { bad, cut } = await ask(browser, dir, { only, sheet: own.split('/').pop() }), found = list => list.some(one => one.startsWith(said));
-    assert.equal(found([...right.bad, ...right.cut]), false, 'not there before'); assert.equal(found([...bad, ...cut]), true, [...bad, ...cut].join('\n') || 'nothing was said');
+    const { bad, cut } = await ask(browser, dir, { only, sheet: own.split('/').pop() }), found = list => list.some(one => one.startsWith(said));
+    assert.equal(found([...bad, ...cut]), true, [...bad, ...cut].join('\n') || 'nothing was said');
   })));
 });
