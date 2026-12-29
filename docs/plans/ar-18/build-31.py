@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "button-group", "time-field")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 TAKEN = ("08:30", "10:30", "11:00", "14:00")
 TIMES = "".join(f'<button type="button" data-el="option" class="d-slot" value="{t}"{off}></button>' for t, off in ((f"{m // 60:02d}:{m % 60:02d}", ' aria-disabled="true"' if f"{m // 60:02d}:{m % 60:02d}" in TAKEN else "") for m in range(480, 1080, 30)))
 sizes = "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in (("finger", "For a finger"), ("dense", "Dense")))

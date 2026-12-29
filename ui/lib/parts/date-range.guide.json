@@ -13,6 +13,11 @@
   ],
   "not_when": [
     {
+      "say": "some pieces of work each have a first and a last day, and one sees them together",
+      "instead": "plan",
+      "why": "it has a bar for each, on one line of time"
+    },
+    {
       "say": "there is one day",
       "instead": "date",
       "why": "it has one field, and one press picks the day"

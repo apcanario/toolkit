@@ -5,3 +5,5 @@
 :where([data-part="error-page"]) :where([data-el="title"], [data-el="text"], [data-el="again"], [data-el="trace"]) { margin: 0; }
 /* the number of a fault is sent to somebody: one press marks all of it */
 :where([data-part="error-page"] [data-el="number"]) { user-select: all; -webkit-user-select: all; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="error-page"]) { justify-self: stretch; }

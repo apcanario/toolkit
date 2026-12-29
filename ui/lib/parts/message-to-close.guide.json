@@ -72,7 +72,7 @@
     "a try that did not work is said again, also the second time"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one that is in the page from the start is read in its place, and not said",
     "more than three in one place, and nobody reads them: join them, or show the worst",
     "a person who closed it cannot get it back, unless the app has a place for that",

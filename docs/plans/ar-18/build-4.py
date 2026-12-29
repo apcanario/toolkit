@@ -19,7 +19,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "menu", "tooltip", "multiselect", "top-bar")
-SHEETS = ("components.css", "plain.css", "desk.css")
+SHEETS = ("components.css", "plain.css")
 FIRST = ("Harbour", "North", "Évora", "Mill", "Garden", "River", "Station", "Old Town", "Hill", "Market")
 KIND = ("School", "Bakery", "Press", "Clinic", "Library", "Workshop", "Theatre", "Print Shop", "Museum", "Bike Hire")
 FIRMS = [f"{a} {b}{f' {n}' if n > 1 else ''}" for n in range(1, 6) for a in FIRST for b in KIND]        # 500, and no two are the same
