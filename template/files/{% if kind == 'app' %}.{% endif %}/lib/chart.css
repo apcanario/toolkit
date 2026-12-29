@@ -13,6 +13,8 @@
 :where([data-part="chart"] [data-el="frame"] > svg) { position: absolute; inset: 0; display: block; overflow: visible; }
 :where([data-part="chart"] [data-el="frame"] > span) { position: absolute; white-space: nowrap; }
 :where([data-part="chart"] [data-el="cross"]:not([data-shown])) { visibility: hidden; }
+/* a name longer than the whole plot */
+:where([data-part="chart"] [data-el="day"][style*="max-width"]) { overflow: hidden; text-overflow: ellipsis; }
 /* the hand is a native range over the plot: it has the keys and the focus, and the mouse goes to the plot */
 :where([data-part="chart"] [data-el="hand"]) { position: absolute; box-sizing: border-box; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; min-width: 0; pointer-events: none; }
 :where([data-part="chart"] [data-el="hand"])::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; opacity: 0; }

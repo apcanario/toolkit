@@ -969,7 +969,7 @@ The page of Material 3 needs a script to be read, so it decided nothing here.
 ```
 cd ui && npx playwright test lib-several-notes lib-grey-forms   # what the parts do
 cd ui && npx playwright test front-check -g desk                # planted faults of a look
-node docs/plans/ar-18/faults-29.mjs                             # 68 planted faults of the library, each is found
+node docs/plans/ar-18/faults-29.mjs                             # 78 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_desk.py
 ```
 
@@ -1720,9 +1720,10 @@ To press: `chart.html`, one file (`build-43.py`). The numbers of a bakery: order
 - **What is read stands over the plot,** in the key: the row, and the number of each line. Lost: a box at the mouse. It covers the lines, and on a phone the finger covers it.
 - **The hand is a native range over the plot.** One stop, the keys of the browser, and a screen reader hears "May. Shop: 362, Market: 331". Lost: a stop for each point, with 36 presses of Tab.
 - **From 0, unless 0 would make the lines flat:** when all numbers lie within a third of the largest, the scale begins later, says so beside the unit, and its foot is a broken line. `data-from="0"` takes 0 again.
-- **An empty cell is a gap,** and a number alone between two gaps has its point. A text such as "1,204" can be read in two ways: it is no number, and the console says so.
+- **An empty cell is a gap,** and so is one with a word, as "closed"; a number alone between two gaps has its point. A text such as "1,204" can be read in two ways: it is no number, and the console says so. When no cell can be read there is no picture, and the table stays open: "no numbers" would be false.
 - **One loud line, thick, in the colour of the theme.** The others are thin, in the ink, with a stroke and a point of their own. In portfolio by day and in grv the loud line is black and only thick: their orange has under 3:1 on the light ground.
 - **Four lines at most.** A fifth would need a stroke that looks like another one.
+- **A finger that goes up or down scrolls the page,** and moves the hand only when it goes to the side, or taps.
 - **No line is made round.** Between two points nothing was measured.
 
 ## Left out, with its reason
@@ -1755,7 +1756,7 @@ A new kind is told to `data-kind` in `parts/chart.json`, to the front check (`ch
 node --test ui/scale.test.mjs                                   # the arithmetic: axis, words of a tick, room
 cd ui && npx playwright test lib-chart
 cd ui && npx playwright test front-check -g "chart"
-node docs/plans/ar-18/faults-43.mjs                             # 68 planted faults of the library, each is found
+node docs/plans/ar-18/faults-43.mjs                             # 78 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

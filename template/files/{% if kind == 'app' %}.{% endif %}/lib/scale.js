@@ -14,12 +14,14 @@ export function numberOf(cell) {
 /** The table as it is: { lines: [{ name, main }], rows: [{ name, short, at, cells: [{ value, text }], el }] }. A line is a column. `most`: more lines than that cannot be told apart, so the rest stands in the table alone. The rows come in the order of `at`: the time or the number of the row, and with none its number in the table. */
 export function numbersOf(table, most = Infinity) {
   const words = el => el.textContent.trim().replace(/\s+/g, ' ');
-  const heads = [...table?.tHead?.rows[0]?.cells ?? []].slice(1, 1 + most), main = Math.max(0, heads.findIndex(h => h.dataset.kind === 'main'));
-  if (table?.tHead?.rows[0].cells.length > 1 + most) console.error(`toolkit parts: a chart draws ${most} lines and not more. The others are in its table alone`, table);
-  const lines = heads.map((h, i) => ({ name: words(h), main: i === main }));
+  const all = [...table?.tHead?.rows[0]?.cells ?? []].slice(1), loud = Math.max(0, all.findIndex(h => h.dataset.kind === 'main')), main = Math.min(loud, most - 1);
+  // which columns: the first ones, and the main one always
+  const columns = all.slice(0, most).map((_, i) => i === main ? loud : i);
+  if (all.length > most) console.error(`toolkit parts: a chart draws ${most} lines and not more. The others are in its table alone`, table);
+  const lines = columns.map((c, i) => ({ name: words(all[c]), main: i === main }));
   const rows = [...table?.tBodies ?? []].flatMap(b => [...b.rows]).filter(r => !r.hidden && r.cells.length > 1).map(el => {
     const [head, ...cells] = el.cells, time = head.querySelector('time')?.getAttribute('datetime'), n = head.querySelector('data')?.getAttribute('value');
-    return { name: words(head), short: head.getAttribute('abbr') || words(head), at: time ? Date.parse(time) : n ? Number(n) : NaN, el, cells: lines.map((_, i) => ({ value: numberOf(cells[i]), text: cells[i] ? words(cells[i]) : '' })) };
+    return { name: words(head), short: head.getAttribute('abbr') || words(head), at: time ? Date.parse(time) : n ? Number(n) : NaN, el, cells: columns.map(c => ({ value: numberOf(cells[c]), text: cells[c] ? words(cells[c]) : '' })) };
   });
   // one row with no time: then all of them stand equally far from each other
   if (rows.some(r => !Number.isFinite(r.at))) rows.forEach((r, i) => { r.at = i; }); else rows.sort((a, b) => a.at - b.at);
@@ -44,7 +46,8 @@ export const placeOf = (from, to, a, b) => n => to === from ? (a + b) / 2 : a + 
 /** The words of a tick, in the language of the page: with as many digits as the step needs, and short from 100,000 on where nothing is lost by it. */
 export function wordsOf({ from, to, step }, lang) {
   const most = Math.max(Math.abs(from), Math.abs(to)), k = 1000 ** Math.floor(Math.log10(most) / 3), short = most >= 1e5 && step >= k / 100;
-  const digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), words = new Intl.NumberFormat(lang || undefined, short ? { notation: 'compact', maximumFractionDigits: 2 } : { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  let known; try { known = Intl.getCanonicalLocales(lang || [])[0]; } catch { known = undefined; } // a language that the browser cannot read: then its own
+  const digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), words = new Intl.NumberFormat(known, short ? { notation: 'compact', maximumFractionDigits: 2 } : { minimumFractionDigits: digits, maximumFractionDigits: digits });
   return n => words.format(n);
 }
 /** Of labels that stand at `places` and are so wide, each how-manyth has room: 1 for all of them, 2 for each second one. `side`: the place of a label that would go out is moved in, up to here. */

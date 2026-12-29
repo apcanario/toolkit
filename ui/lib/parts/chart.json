@@ -28,12 +28,12 @@
     "data-kind on the part": "lines: each column is a line. The other kinds are not drawn yet",
     "data-kind=\"main\" on a head": "the line that the page is about: thick, in the loud colour, on top. With none it is the first",
     "a cell": "a plain number, as 1204.5. Any other writing stands in native data with its value: <data value=\"1204.5\">1.204,50 €</data>, or data-value on the cell as in the component table. The text is what a person reads",
-    "an empty cell": "there is no number: the line has a gap. 0 is a number",
+    "an empty cell, or one with a word": "there is no number: the line has a gap. The word says why: \"closed\". 0 is a number",
     "abbr on the th of a row": "its short name, for the words under the plot: \"Jan\"",
     "native time with datetime in the th of a row": "when all rows have it, each stands where its time is, also when a week is missing. With native data and a value: where its number is. With neither all are equally far apart",
     "data-from": "on the part: the number where the scale starts, 0 in most cases. A smaller number in the table wins",
     "data-text": "on from: the words, with {n}",
-    "data-none": "on key: the words for a cell that is empty, \"closed\"",
+    "data-none": "on key: the words for a cell that is empty, \"no number\"",
     "data-open": "on numbers: the table stays open",
     "data-is": "on the part, from the app: work while new numbers are on their way, done, failed",
     "--chart-high": "how high the plot is. With none 220 px, and 300 from 560 px of its own width on"
@@ -61,7 +61,7 @@
   },
   "calls": {
     "show(el, row)": "brings the hand to a row, as a tr or by its name, and sends nothing: for two charts that go together",
-    "sync(el)": "of core.js: after `dir` of the page changed. Another width, theme, face or size of the letters it sees by itself"
+    "sync(el)": "of core.js: after `dir` of the page, data-from, or only a value beside the words of a cell (native data, data-value, datetime) changed. Another width, theme, face or size of the letters it sees by itself"
   },
   "keys": {
     "Tab": "native: one stop at the plot, one at the words over the table",
@@ -77,7 +77,7 @@
     "hidden on stage, from, none, numbers and the lines of said",
     "the text of at, key and from",
     "the drawing in plot, with aria-hidden",
-    "min, max, step, value and aria-valuetext on hand, and its place",
+    "min, max, step, value and aria-valuetext on hand, the focus on it after a press, and its place",
     "role=\"status\" on said",
     "open on numbers, one time, at the beginning",
     "tabindex=\"0\" on scroll when not all of the table is in view"

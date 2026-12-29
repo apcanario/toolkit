@@ -40,7 +40,7 @@
   ],
   "app_gives": [
     "the numbers in a native table, as plain numbers or with their value beside the words",
-    "an empty cell where there is no number, and never a 0",
+    "an empty cell where there is no number, or a word that says why, and never a 0",
     "the unit, in words",
     "one or two sentences that say what one sees",
     "the time of each row, when the rows are not equally far apart",
@@ -76,8 +76,9 @@
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "it draws lines alone: bars and points come later",
-    "four lines at most. A fifth column stands in the table and is not drawn",
+    "four lines at most. A fifth column stands in the table and is not drawn; the main one always is",
     "it was made for up to some hundred rows, for it reads the whole table each time",
+    "numbers that differ only after the twelfth digit stand on one line",
     "a line cannot be hidden by a press: with four at most each can be seen",
     "there is no line for a goal and no good or bad range",
     "a name that is long on a phone stands over the plot alone, and not at the end of its line",

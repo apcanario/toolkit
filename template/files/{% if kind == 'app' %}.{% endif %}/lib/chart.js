@@ -5,8 +5,8 @@ import { define, isControlled, named, partOf, send, set } from './core.js';
 import { apart, everyOf, nearest, numbersOf, placeOf, scaleOf, wordsOf } from './scale.js';
 import { hideIt, say } from './said.js';
 
-const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, name: '', hover: null, down: null, plot: null, first: true }); return views.get(el); };
+const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, hover: null, down: null, plot: null, first: true }); return views.get(el); };
 const make = (name, on = {}, ...inside) => { const el = document.createElement(name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const mark = (name, on = {}, ...inside) => { const el = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
@@ -16,6 +16,12 @@ const FORMS = ['M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z', 'M-3.500 -3.500h7v7h-7z', 
 const whichOf = (i, line) => ({ 'data-line': i % FORMS.length + 1, ...line.main && { 'data-main': '' } });
 const pointOf = (i, line, x, y, large = 1) => mark('path', { 'data-el': 'point', ...whichOf(i, line), d: FORMS[i % FORMS.length], transform: `translate(${x} ${y})${large === 1 ? '' : ` scale(${large})`}` });
 
+/** Where the row that a person went to is now. By its tr, for two rows can have one name; when the app made its rows anew, by its name and its place. -1: gone. */
+const rowOf = (v, rows) => { const is = [r => r.el === v.row?.el, r => r.name === v.row?.name && r.at === v.row.at, r => r.name === v.row?.name]; for (const one of is) { const n = rows.findIndex(one); if (n >= 0) return n; } return -1; };
+/** The language of the numbers, also in a shadow root. */
+const langOf = el => el.closest('[lang]')?.lang || document.documentElement.lang;
+/** The size of a word in the units of the layout, also in a box that is growing as it opens. */
+const size = e => { const s = getComputedStyle(e); return [parseFloat(s.width), parseFloat(s.height)]; };
 /** Each draws its marks in frame.svg. frame: { lines, rows, x(row number), y(value), points: is there room for a point at each place }. */
 const KINDS = {
   lines({ svg, lines, rows, x, y, points }) {
@@ -52,13 +58,13 @@ function read(el) {
 }
 /** The axes, their words and the marks. All words are measured first, and then each has its place. */
 function frame(el, v, wide, high) {
-  const plot = named(el, 'plot'), { lines, rows } = v.data, rtl = isRtl(plot), text = (name, words, more) => make('span', { 'data-el': name, ...more }, words), size = e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; };
+  const plot = named(el, 'plot'), { lines, rows } = v.data, rtl = isRtl(plot), text = (name, words, more) => make('span', { 'data-el': name, ...more }, words);
   const values = rows.flatMap(r => r.cells.map(c => c.value)).filter(n => n !== null), least = parseFloat(el.dataset.from);
   const ends = lines.map((_, i) => rows.at(-1).cells[i].value), names = wide >= BESIDE && lines.length > 1 ? lines.map((l, i) => ends[i] === null ? null : text('name', l.name)) : [];
   const days = rows.map(r => text('day', r.short)), svg = mark('svg', { width: wide, height: high }), layer = make('div', { 'data-el': 'frame', 'aria-hidden': 'true' }, svg, ...days, ...names.filter(Boolean));
   named(el, 'frame')?.remove(); plot.prepend(layer);
   const sizes = days.map(size), line = Math.max(...sizes.map(s => s[1])), top = Math.ceil(line / 2), foot = Math.floor(high - line - AIR) - .5;
-  const scale = scaleOf(values, { many: Math.max(2, Math.floor((foot - top) / TICK)), least }), tell = wordsOf(scale, el.closest('[lang]')?.lang), ticks = scale.ticks.map(n => text('tick', tell(n))); layer.append(...ticks);
+  const scale = scaleOf(values, { many: Math.max(2, Math.min(MOST, Math.floor((foot - top) / TICK))), least }), tell = wordsOf(scale, langOf(el)), ticks = scale.ticks.map(n => text('tick', tell(n))); layer.append(...ticks);
   const start = Math.ceil(Math.max(...ticks.map(t => size(t)[0]))) + AIR, wanted = Math.max(0, ...names.map(n => n ? size(n)[0] : 0)), beside = wanted > 0 && wanted < wide / 4, end = wide - (beside ? Math.ceil(wanted) + EDGE + AIR : 0);
   if (!beside) for (const n of names) n?.remove();
   // all is counted from where the page begins, and turned round at the end
@@ -70,9 +76,11 @@ function frame(el, v, wide, high) {
     svg.append(mark('path', { 'data-el': base ? 'base' : 'grid', ...n === scale.from && n > 0 && { 'data-broken': '' }, d: `M${turn(start)} ${at}H${turn(end)}` }));
   });
   // how far each place is from the axis: so the words of a page from right to left are laid out as the others
-  const far = places.map(p => turn(p) - start), room = end - start, widths = sizes.map(s => s[0]), every = everyOf(far, widths, room);
+  const far = places.map(p => turn(p) - start), room = end - start, widths = sizes.map(s => Math.min(s[0], room)), every = everyOf(far, widths, room);
   days.forEach((day, i) => {
     if (i % every) return day.remove();
+    // a name that is longer than the plot: all of it stands over the plot when it is read
+    if (sizes[i][0] > room) day.style.maxWidth = `${room}px`;
     const left = start + Math.max(0, Math.min(room - widths[i], far[i] - widths[i] / 2));
     stand(day, rtl ? wide - left - widths[i] : left, foot + AIR);
     svg.append(mark('path', { 'data-el': 'notch', d: `M${places[i]} ${foot}v5` }));
@@ -97,7 +105,7 @@ function keys(el, { lines, rows }) {
   key.replaceChildren(...lines.map((l, i) => make('li', { 'data-el': 'one' }, mark('svg', { width: 28, height: 12, 'aria-hidden': 'true' }, mark('path', { 'data-el': 'line', ...whichOf(i, l), d: 'M0 6H28' }), pointOf(i, l, 14, 6)), make('span', { 'data-el': 'of' }, l.name), ' ', make('b', { 'data-el': 'value' }))));
 }
 /** How large a word of the axis is: another when the face comes late, and when the theme or the size of the page changes. Then all words have other places. */
-const letterOf = el => { const r = named(el, 'tick')?.getBoundingClientRect(); return r ? `${r.width} ${r.height}` : ''; };
+const letterOf = el => { const tick = named(el, 'tick'); return tick ? size(tick).join() : ''; };
 /** A table that is wider or higher than its box is a stop of the keyboard, or no key reaches the rest. */
 function reach(el) { const box = named(el, 'scroll'); if (!box?.clientWidth) return; if (box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) { if (!box.hasAttribute('tabindex')) box.tabIndex = 0; } else if (box.getAttribute('tabindex') === '0') box.removeAttribute('tabindex'); }
 
@@ -106,35 +114,39 @@ function draw(el) {
   if (!plot || !hand || !key) return;
   const data = numbersOf(named(el, 'table'), FORMS.length), empty = !data.rows.some(r => r.cells.some(c => c.value !== null));
   say(el, WAIT);
-  hideIt(stage, empty); if (numbers) hideIt(numbers, empty); hideIt(named(el, 'none'), !empty || ['work', 'failed'].includes(el.dataset.is));
+  // words where numbers should be are not "no numbers": then there is no picture, and the table stays there
+  const bare = empty && !data.rows.some(r => [...r.el.cells].slice(1).some(c => c.textContent.trim()));
+  hideIt(stage, empty); if (numbers) hideIt(numbers, bare); hideIt(named(el, 'none'), !bare || ['work', 'failed'].includes(el.dataset.is));
   // the table is open in the markup, for a page with no script; now the picture is there. After that it is the person's
-  if (v.first) { v.first = false; if (numbers) numbers.open = numbers.hasAttribute('data-open'); }
+  if (empty && !bare && numbers) numbers.open = v.first = true; else if (v.first && !empty) { v.first = false; if (numbers) numbers.open = numbers.hasAttribute('data-open'); }
   if (v.plot !== plot) { if (v.plot) sizes.unobserve(v.plot); v.plot = plot; sizes.observe(plot); }
   reach(el);
   if (empty) { v.was = ''; return; }
-  const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells]), wide, high, s.font, s.letterSpacing, s.direction, el.closest('[lang]')?.lang, el.dataset.from, el.dataset.kind, key.dataset.none]);
+  const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells]), wide, high, s.font, s.letterSpacing, s.direction, langOf(el), el.dataset.from, el.dataset.kind, key.dataset.none]);
   if (!wide || was === v.was && named(el, 'frame') && letterOf(el) === v.letter) return;
   // a person stays at the row that they read, also when others came before it; at the end they stay at the end
-  const last = data.rows.length - 1, same = v.rest ? -1 : data.rows.findIndex(r => r.name === v.name);
+  const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
   Object.assign(v, { was, data, hover: null });
-  set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; hand.value = same < 0 ? last : same; v.rest = +hand.value === last; v.name = data.rows[+hand.value].name;
+  set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; stay(v, hand, data.rows, same < 0 ? last : same);
   keys(el, data); frame(el, v, wide, high); read(el);
   v.letter = letterOf(el); sizes.observe(named(el, 'tick'));
 }
+/** The hand stands at row n from now on. The attribute goes with it, for a reset of a form round the chart brings that one back. */
+function stay(v, hand, rows, n) { set(hand, 'value', n); hand.value = n; Object.assign(v, { rest: n === rows.length - 1, row: rows[n] }); }
 /** Go to this row, from 0. Gives false when the app keeps the hand where it is. */
 function go(el, n, by) {
-  const v = viewOf(el), hand = named(el, 'hand'), { rows } = v.data, before = rows.findIndex(r => r.name === v.name);
+  const v = viewOf(el), hand = named(el, 'hand'), { rows } = v.data, before = rows.indexOf(v.row);
   if (n === before) { hand.value = n; read(el); return true; }
   if (!send(el, { at: n + 1, item: rows[n].el, by })) { hand.value = before; read(el); return false; }
-  hand.value = n; Object.assign(v, { rest: n === rows.length - 1, name: rows[n].name });
-  read(el);
+  // the app can have changed its table in its listener: then draw() finds the row again
+  stay(v, hand, rows, n); read(el);
   return true;
 }
 /** Bring the hand to this row of the table: for your own code, as for two charts that go together. It sends nothing. */
 export function show(el, row) {
   if (isControlled(el)) draw(el);
   const v = viewOf(el), n = v.data?.rows.findIndex(r => r.el === row || r.name === row) ?? -1;
-  if (n >= 0) { named(el, 'hand').value = n; Object.assign(v, { rest: n === v.data.rows.length - 1, name: v.data.rows[n].name }); read(el); }
+  if (n >= 0) { stay(v, named(el, 'hand'), v.data.rows, n); read(el); }
 }
 
 const sizes = new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
@@ -156,18 +168,19 @@ define(PART, {
     pointermove(e) {
       const el = plotOf(e), v = el && viewOf(el);
       if (!el) return;
-      if (e.pointerType === 'touch') { if (v.down) go(el, under(el, e), 'finger'); return; }
+      if (e.pointerType === 'touch') { if (v.down && (v.down.goes ||= Math.abs(e.clientX - v.down.x) > SLIDE)) go(el, under(el, e), 'finger'); return; }
       const n = under(el, e); if (n !== v.hover) { v.hover = n; read(el); }
     },
     pointerout(e) { const el = plotOf(e), v = el && viewOf(el); if (v && v.hover !== null && !named(el, 'plot').contains(e.relatedTarget)) { v.hover = null; read(el); } },
-    pointerdown(e) { const el = plotOf(e), v = el && viewOf(el); if (!el || e.button) return; const n = under(el, e); v.down = { same: !v.rest && v.data.rows[n].name === v.name }; if (e.pointerType === 'touch') go(el, n, 'finger'); },
+    pointerdown(e) { const el = plotOf(e), v = el && viewOf(el); if (!el || e.button) return; v.down = { x: e.clientX, goes: false, same: !v.rest && v.data.rows[under(el, e)] === v.row }; },
     pointercancel(e) { const el = plotOf(e); if (el) viewOf(el).down = null; },
     // a press keeps the place, and a second one on it lets it go
     click(e) {
       const el = plotOf(e), v = el && viewOf(el);
       if (!v?.down) return;
       const { same } = v.down, n = under(el, e); v.down = null;
-      go(el, same && v.data.rows[n].name === v.name ? v.data.rows.length - 1 : n, e.pointerType === 'touch' ? 'finger' : 'mouse');
+      named(el, 'hand').focus({ preventScroll: true }); // so the arrows go on from here
+      go(el, same && v.data.rows[n] === v.row ? v.data.rows.length - 1 : n, e.pointerType === 'touch' ? 'finger' : 'mouse');
     },
     toggle(e) { const el = e.target.dataset?.el === 'numbers' && partOf(e, PART); if (el) reach(el); },
   },
