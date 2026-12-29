@@ -22,8 +22,8 @@
 :where([data-part="page-strip"]) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; isolation: isolate; }
 :where([data-part="page-strip"] > [data-el="bar"]) { position: sticky; top: var(--strip-top, 0px); z-index: 4; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 :where([data-part="page-strip"] > [data-el="bar"] > [data-el="tools"]) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; } :where([data-part="page-strip"] [data-el="to"]) { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; } :where([data-part="page-strip"] [data-el="to"] > label) { display: flex; align-items: center; }
-:where([data-part="page-strip"] [data-el="said"]) { margin: 0; unicode-bidi: plaintext; overflow-wrap: anywhere; }
-:where([data-part="page-strip"] > [data-el="list"]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--strip-tile, 92px)), 1fr)); gap: var(--strip-gap, 12px); margin: 0; padding: 0; list-style: none; }
+:where([data-part="page-strip"] [data-el="said"]) { justify-self: start; margin: 0; unicode-bidi: plaintext; overflow-wrap: anywhere; }
+:where([data-part="page-strip"] > [data-el="list"]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--strip-tile, 88px)), 1fr)); gap: var(--strip-gap, 12px); margin: 0; padding: 0; list-style: none; }
 [data-part="page-strip"] [data-el="page"] { position: relative; min-width: 0; } [data-part="page-strip"] [data-el="page"][hidden] { display: none; }
 :where([data-part="page-strip"] [data-el="tile"]) { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :where([data-part="page-strip"] [data-el="view"]) { box-sizing: border-box; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 1; min-width: 0; overflow: hidden; }
@@ -37,14 +37,14 @@
 [data-part="page-strip"] [data-drop]::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: var(--strip-line, 4px); inset-inline-start: calc((var(--strip-gap, 12px) + var(--strip-line, 4px)) / -2); }
 [data-part="page-strip"] [data-drop="after"]::before { inset-inline: auto calc((var(--strip-gap, 12px) + var(--strip-line, 4px)) / -2); }
 @media (scripting: none) { [data-part="page-strip"] > [data-el="bar"] { display: none !important; } }
-:where([data-part="signature"]) { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: var(--signature-wide, 560px); margin: 0; padding: 0; border: 0; }
+:where([data-part="signature"]) { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: var(--signature-wide, 560px); margin: 0; padding: 0; }
 :where([data-part="signature"] > [data-el="ways"]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } :where([data-part="signature"] > [data-el="ways"] > label) { position: relative; display: grid; place-items: center; min-width: 0; text-align: center; cursor: pointer; }
 [data-part="signature"] [data-el="way"] { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; -webkit-appearance: none; appearance: none; cursor: inherit; }
 [data-part="signature"] > [data-el="paper"] { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; direction: ltr; }
 [data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
 [data-part="signature"] [data-el="line"] { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } [data-part="signature"] [data-el="words"] { fill: currentColor; letter-spacing: normal; white-space: pre; }
 [data-part="signature"][data-way="type"] [data-el="line"] { visibility: hidden; }
-:where([data-part="signature"] > [data-el="foot"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } :where([data-part="signature"] :is([data-el="hint"], [data-el="name"])) { grid-area: 1 / 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } :where([data-part="signature"] [data-el="name"]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+:where([data-part="signature"] > [data-el="foot"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } :where([data-part="signature"] :is([data-el="hint"], [data-el="name"])) { grid-area: 1 / 1; align-self: start; min-width: 0; margin: 0; overflow-wrap: anywhere; } [data-part="signature"] [data-el="hint"] { justify-self: start; unicode-bidi: plaintext; } :where([data-part="signature"] [data-el="name"]) { display: grid; grid-template-columns: minmax(0, 1fr); }
 [data-part="signature"]:not([data-way="type"]) [data-el="name"], [data-part="signature"][data-way="type"] [data-el="hint"] { visibility: hidden; }
 :where([data-part="signature"] [data-el="input"]) { box-sizing: border-box; width: 100%; min-width: 0; }
 [data-part="signature"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -152,6 +152,7 @@
 --a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
 --a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
 }
+[data-cell]:has(> [data-place]) { --a-hand: italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive; }
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) {
 --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
@@ -193,7 +194,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] > [data-el="bar"]) { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 24px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="said"]) { margin: 0; color: inherit; font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] :is([data-el="tools"], [data-el="to"])) { gap: calc(4 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); padding-inline-start: calc(6 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"]) { padding: 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][data-sign]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
@@ -248,7 +249,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked:focus-visible) { outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-drop])::before { background: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="signature"]) { gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"]) { border: 0 solid var(--a-line); gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size)/1.35 var(--a-font-head); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"]) { border: var(--a-control-line) solid var(--a-field-edge); border-radius: var(--a-corner-group); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"] > label) { min-height: var(--a-hit); padding: 0 calc(10 * var(--a-unit)); border-radius: inherit; font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); -webkit-tap-highlight-color: transparent; }
@@ -261,7 +262,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="way"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="paper"]) { border: var(--a-hair) solid var(--a-field-edge); border-radius: min(var(--a-corner), 14px); background: linear-gradient(var(--a-quiet) 0 0) 50% 70% / 88% var(--a-hair) no-repeat, linear-gradient(45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, linear-gradient(-45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, var(--a-field); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="line"]) { stroke-width: var(--signature-line, 4); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, var(--a-hand)); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"]:hover) { box-shadow: inset 0 0 0 1px var(--a-field-edge); }
 }
@@ -568,6 +569,7 @@
 --a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
 --a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
 }
+[data-cell]:has(> [data-place]) { --a-hand: italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive; }
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) {
 --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
@@ -609,7 +611,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] > [data-el="bar"]) { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 24px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="said"]) { margin: 0; color: inherit; font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] :is([data-el="tools"], [data-el="to"])) { gap: calc(4 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); padding-inline-start: calc(6 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"]) { padding: 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][data-sign]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
@@ -664,7 +666,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked:focus-visible) { outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-drop])::before { background: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="signature"]) { gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"]) { border: 0 solid var(--a-line); gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size)/1.35 var(--a-font-head); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"]) { border: var(--a-control-line) solid var(--a-field-edge); border-radius: var(--a-corner-group); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"] > label) { min-height: var(--a-hit); padding: 0 calc(10 * var(--a-unit)); border-radius: inherit; font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); -webkit-tap-highlight-color: transparent; }
@@ -677,7 +679,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="way"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="paper"]) { border: var(--a-hair) solid var(--a-field-edge); border-radius: min(var(--a-corner), 14px); background: linear-gradient(var(--a-quiet) 0 0) 50% 70% / 88% var(--a-hair) no-repeat, linear-gradient(45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, linear-gradient(-45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, var(--a-field); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="line"]) { stroke-width: var(--signature-line, 4); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, var(--a-hand)); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"]:hover) { box-shadow: inset 0 0 0 1px var(--a-field-edge); }
 }
@@ -875,6 +877,7 @@
 --a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
 --a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
 }
+[data-cell]:has(> [data-place]) { --a-hand: italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive; }
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) {
 --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
@@ -916,7 +919,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] > [data-el="bar"]) { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 24px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="said"]) { margin: 0; color: inherit; font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] :is([data-el="tools"], [data-el="to"])) { gap: calc(4 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); padding-inline-start: calc(6 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"]) { padding: 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][data-sign]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
@@ -971,7 +974,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked:focus-visible) { outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-drop])::before { background: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="signature"]) { gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"]) { border: 0 solid var(--a-line); gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size)/1.35 var(--a-font-head); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"]) { border: var(--a-control-line) solid var(--a-field-edge); border-radius: var(--a-corner-group); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"] > label) { min-height: var(--a-hit); padding: 0 calc(10 * var(--a-unit)); border-radius: inherit; font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); -webkit-tap-highlight-color: transparent; }
@@ -984,7 +987,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="way"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="paper"]) { border: var(--a-hair) solid var(--a-field-edge); border-radius: min(var(--a-corner), 14px); background: linear-gradient(var(--a-quiet) 0 0) 50% 70% / 88% var(--a-hair) no-repeat, linear-gradient(45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, linear-gradient(-45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, var(--a-field); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="line"]) { stroke-width: var(--signature-line, 4); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, var(--a-hand)); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"]:hover) { box-shadow: inset 0 0 0 1px var(--a-field-edge); }
 }
@@ -1191,6 +1194,7 @@
 --a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
 --a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
 }
+[data-cell]:has(> [data-place]) { --a-hand: italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive; }
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) {
 --a-quiet-soft: color-mix(in srgb, var(--a-ink) 84%, var(--a-over));
@@ -1232,7 +1236,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] > [data-el="bar"]) { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-line); border-radius: min(var(--a-corner), 24px); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="said"]) { margin: 0; color: inherit; font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] :is([data-el="tools"], [data-el="to"])) { gap: calc(4 * var(--a-unit)); }
-[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="to"] > label) { gap: calc(8 * var(--a-unit)); padding-inline-start: calc(6 * var(--a-unit)); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"]) { padding: 0 calc((12 - 4 * var(--a-dense)) * var(--a-unit)); }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][data-sign]) { width: var(--a-hit); padding: 0; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="bar"] [data-part="button"][aria-disabled="true"]) { opacity: 1; border-color: var(--a-line); box-shadow: none; --on-fill: var(--a-faint); }
@@ -1287,7 +1291,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-el="tick"]:checked:focus-visible) { outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="page-strip"] [data-drop])::before { background: Highlight; }
 }
-[data-cell]:has(> [data-place]) :where([data-part="signature"]) { gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"]) { border: 0 solid var(--a-line); gap: calc((10 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="label"]) { margin: 0; padding: 0 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: var(--a-weight-head) var(--a-size)/1.35 var(--a-font-head); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"]) { border: var(--a-control-line) solid var(--a-field-edge); border-radius: var(--a-corner-group); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="ways"] > label) { min-height: var(--a-hit); padding: 0 calc(10 * var(--a-unit)); border-radius: inherit; font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); -webkit-tap-highlight-color: transparent; }
@@ -1300,7 +1304,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="way"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] > [data-el="paper"]) { border: var(--a-hair) solid var(--a-field-edge); border-radius: min(var(--a-corner), 14px); background: linear-gradient(var(--a-quiet) 0 0) 50% 70% / 88% var(--a-hair) no-repeat, linear-gradient(45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, linear-gradient(-45deg, transparent calc(50% - 1px), var(--a-quiet) 0 calc(50% + 1px), transparent 0) 6.5% 63% / 14px 14px no-repeat, var(--a-field); }
 [data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="line"]) { stroke-width: var(--signature-line, 4); }
-[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, italic 400 92px "Snell Roundhand", "Segoe Script", "Dancing Script", cursive); }
+[data-cell]:has(> [data-place]) :where([data-part="signature"] [data-el="words"]) { font: var(--signature-face, var(--a-hand)); }
 @media (hover: hover) {
 [data-cell]:has(> [data-place]) :where([data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"]:hover) { box-shadow: inset 0 0 0 1px var(--a-field-edge); }
 }
@@ -1492,7 +1496,7 @@
 [data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 40px; min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 section > h2 { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-title)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); text-transform: var(--a-case-head); } section { min-width: 0; }
-.two { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; } .got p { margin: 0 0 8px; } .got img { display: block; max-width: 100%; max-height: 160px; padding: 12px; background: #fff; } .got img[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; } .got p { margin: 0 0 8px; } .got img { box-sizing: border-box; display: block; max-width: 100%; max-height: 160px; padding: 12px; background: #fff; } .got img[hidden] { display: none; }
 @media (min-width: 1000px) { [data-part="page-strip"] { --strip-tile: 128px; } }
 @media (max-width: 700px) { [data-place="page"] { padding: 16px; gap: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } }</style><div class="root" id="root" data-cell="page"><main data-place="page"><div class="over"><p>The report on the roof</p><div class="looks" role="group" aria-label="Theme"><button type="button" data-part="button" data-look-to="rcl">rcl</button><button type="button" data-part="button" data-look-to="esc">esc</button><button type="button" data-part="button" data-look-to="portfolio">portfolio</button><button type="button" data-part="button" data-look-to="grv">grv</button></div></div>
 <section><h2>Its pages</h2><div data-part="page-strip" data-el="page-strip" data-name="Page {at}">

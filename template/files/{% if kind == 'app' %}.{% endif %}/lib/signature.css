@@ -1,0 +1,17 @@
+/* The layout of a signature, one for all looks: the two ways over the paper, and under it one row: the hint or the field, and the button that clears. The two share one place, so to change the way moves nothing. The paper has one shape, two to one, so what is drawn on a phone is whole on a large screen.
+   --signature-wide: how wide it gets at the most. No colour: a look gives it. */
+:where([data-part="signature"]) { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: var(--signature-wide, 560px); margin: 0; padding: 0; }
+:where([data-part="signature"] > [data-el="ways"]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } :where([data-part="signature"] > [data-el="ways"] > label) { position: relative; display: grid; place-items: center; min-width: 0; text-align: center; cursor: pointer; }
+/* the native radio lies over its word: the hand and the keys have it, and a look draws the word */
+[data-part="signature"] [data-el="way"] { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; -webkit-appearance: none; appearance: none; cursor: inherit; }
+[data-part="signature"] > [data-el="paper"] { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; direction: ltr; }
+/* a finger on the paper draws; with the other way it scrolls the page again */
+[data-part="signature"]:not([data-way="type"], :disabled) > [data-el="paper"] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+[data-part="signature"] [data-el="line"] { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } [data-part="signature"] [data-el="words"] { fill: currentColor; letter-spacing: normal; white-space: pre; }
+[data-part="signature"][data-way="type"] [data-el="line"] { visibility: hidden; }
+:where([data-part="signature"] > [data-el="foot"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } :where([data-part="signature"] :is([data-el="hint"], [data-el="name"])) { grid-area: 1 / 1; align-self: start; min-width: 0; margin: 0; overflow-wrap: anywhere; } [data-part="signature"] [data-el="hint"] { justify-self: start; unicode-bidi: plaintext; } :where([data-part="signature"] [data-el="name"]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+[data-part="signature"]:not([data-way="type"]) [data-el="name"], [data-part="signature"][data-way="type"] [data-el="hint"] { visibility: hidden; }
+:where([data-part="signature"] [data-el="input"]) { box-sizing: border-box; width: 100%; min-width: 0; }
+/* heard and not seen: that a drawing is there, and that it is gone */
+[data-part="signature"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (scripting: none) { [data-part="signature"] { display: none !important; } } /* the app says beside it what one does then */
