@@ -59,6 +59,7 @@ import './machine-mark.js';
 import './old-notes.js';
 import './at-name.js';
 import './foot-bar.js';
+import './picture-row.js';
 import './any-colour.js';
 import './month.js';
 import './date.js';

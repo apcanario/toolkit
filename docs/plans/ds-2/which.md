@@ -112,6 +112,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | asks who changed a record, and when | history |
 | wants to read again what the app said while they were away | old-notes |
 | names a person or an order in the middle of a message | at-name |
+| goes through things beside each other, some in view | picture-row |
 | goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
@@ -327,6 +328,8 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
+| picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |
 | at-name, combobox | Is there a text round the name? | at-name: a message for somebody | combobox: the name is the whole answer |
 | at-name, tag-field | Is there a text round the names? | at-name: a message for some people | tag-field: a line of names and nothing else |
 | foot-bar, side-nav | Are there five places or less, on a phone? | foot-bar | side-nav: more places, in groups, or a wide window |

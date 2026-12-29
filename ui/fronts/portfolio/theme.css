@@ -20,3 +20,5 @@
 :root { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
 /* its lines are full: one under the names of the days too, which are heavy */
 [data-part="month"] [data-el="weekday"] { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }
+/* AR-18.40: the piece of the row that is in view has the orange */
+[data-part="picture-row"] [data-el="line"], [data-part="picture-row"] :is([data-el="link"], [data-el="all"]) { --a-mark: var(--orange); }

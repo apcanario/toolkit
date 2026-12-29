@@ -436,6 +436,11 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a new old note is told by its colour alone', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="fresh"] { display: none; } [data-part="old-notes"] [data-el="note"]:not([data-new]) { color: color-mix(in srgb, var(--fg) 99%, var(--red)); }']], ['state / old-notes / seen']],
   ['weak words of an old note', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="about"] { color: var(--line); }']], ['contrast / old-notes / open']],
   ['nobody reads that there are no old notes', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="none"] { display: none; }']], ['state / old-notes / nothing yet']],
+  ['a picture row', ['picture-row'], [], []],
+  ['picture row: a button at its end looks as the other', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / picture-row / at an end']],
+  ['picture row: no focus mark on a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / picture-row / focus']],
+  ['picture row: weak words under a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="more"] { color: var(--line); }']], ['contrast / picture-row / rest']],
+  ['picture row: buttons that are too small for a finger', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"] { width: 30px; min-width: 0; }']], ['hit size / picture-row']],
   ['a name with @, and a foot bar', ['at-name', 'foot-bar'], [], []],
   ['at name: the marked name looks as the others', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="option"][data-now]:not(:active, :hover) { background: none; } [data-part="at-name"] [data-el="option"][data-now]::before { display: none; } [data-part="at-name"] [data-el="option"]:not(:active, :hover) > [data-el="more"] { color: var(--a-quiet) !important; }']], ['state / at-name / marked']],
   ['at name: nothing says that nobody was found', ['at-name'], [['theme.css', null, '[data-part="at-name"] [data-el="none"] { display: none; }']], ['state / at-name / none found']],
@@ -659,14 +664,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 117 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 118 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 117]);
+  expect([said.faults, said.parts.length]).toEqual([[], 118]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);
