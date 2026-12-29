@@ -1109,3 +1109,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 200 pages at CPU 6x: each act takes 92 to 250 ms until it is painted, and 1 of about 170 frames of a drag with a scroll takes over 50 ms (`docs/plans/ar-23/frames-5.mjs`). 77 planted faults in the code (`docs/plans/ar-23/faults-5.mjs`) and 5 in the look, each found. No rule in a theme.
 - **Went wrong:** on the first picture the bar over the pages was a dark box with no edge in esc, and in grv the grips of the pages lay over it. In portfolio the name of the field had 12 px. In rcl the frame of the focus on "Delete" cut the words beside it. The name "Page strip" has the word "Strip" in it, so a test of the board found two buttons. A fresh reviewer found three errors and eleven smaller things. A no of the app that came late put back the whole old state, so steps that were made since then were lost, and "Undo" could then take a page for good; now only the refused step goes, also from the way back. With an app that draws the state itself "Undo" was dead. And a number in the field for the place stopped the form round it.
 - **Picture:** `docs/plans/ar-23/phone-5.jpg`, `docs/plans/ar-23/desktop-5.jpg`, `docs/plans/ar-23/themes-5.jpg`
+
+### TR-6: a train of three
+- **Changed:** nothing new. TR-5, AR-23.6 and AR-23.5 come to main together, so the long tests run one time for all.
+- **Decision:** the three new components stay in the shared lists. Lost: to move them to files of their own on the way, for a train changes nothing.
+- **Decision:** two more branches were asked for if they were ready, and they were not; the train did not wait.
+- **Picture:** none of its own.

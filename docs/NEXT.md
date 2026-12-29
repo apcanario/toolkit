@@ -1,5 +1,10 @@
 # Next
 
+**A train of three (2026-12-29, step TR-6):** TR-5, AR-23.6 and AR-23.5 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
+- **For the next train:** AR-22.1 (#202) and TK-51. At 17:00 UTC #202 had red checks of its own: `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more) and `front`. With this train it meets three new components in the shared lists, and in `ui/make/build.py` and `ui/test_base.py` git finds a conflict with TR-5.
+- `undo`, `page-strip` and `signature` can go to files of their own, `ui/each/<name>.json`, as their blocks say. It is a small row: the lines leave the shared lists.
+- A find: the block of `undo` below begins with "Stage", the name of another component. It is the block of AR-23.6.
+
 **Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
 - **For TK-43:** when it is in main, the lines of the two in the shared lists can go to `ui/each/page-strip.json` and `ui/each/signature.json`. The old lists still work.

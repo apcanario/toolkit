@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — TR-6: a train of three, TR-5, AR-23.6 and AR-23.5 (no version)
+TR-6 · 2026-12-29 · 16:57 to @@READY@@
+- Three pull requests that were done come to main in one, on top of TR-5 (#204). Nothing new is built, and their entries are below as they were.
+- **`undo`, `page-strip` and `signature` stand in the shared lists,** beside `handles`. They were written before TK-43 was there, and a train moves nothing. Each list is one line of many words, so it was put together word by word from both sides and their common beginning.
+- **Two rows had written a number of parts into one test of the front check,** 127 and 128. TR-5 counts the parts there, and that stays.
+- The board says 137 shown and 110 parts now. Each generated file was made again: the board, the access table, the DESIGN.md files, the copies of the template and the pages beside the plans.
+- **AR-22.1 (#202) and TK-51 are not in it.** When the first two were merged in, at 17:00 UTC, #202 had red checks of its own and TK-51 had no pull request.
+
 ## 2026-12-29 — AR-23.5: page strip and signature (no version)
 AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
 - **`page-strip`:** the pages of a document, small, in a grid. A person ticks some and moves, turns or deletes them together. The mouse drags a page anywhere on it, a finger by its grip, so a finger on a page scrolls. Buttons, a place to type and keys do all of it too, each step is said, and "Undo" takes each one back.
