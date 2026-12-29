@@ -1726,7 +1726,7 @@ function carry(el, root, does, items) {
   // from an item: the next one that stays has the focus, or the one before
   const next = held && (seen.slice(i).find(item => !items.includes(item)) ?? seen.slice(0, i).findLast(item => !items.includes(item)));
   const detail = { does, values, value: does === 'add' ? [...there, ...values] : there.filter(value => !values.includes(value)) };
-  if (!ask(el, root, items[0], detail, held && valueOf(next || items[0]), now => { mark(now, itemsIn(named(now, other.dataset.el)).filter(item => values.includes(valueOf(item)))); tell(now, named(now, does), values.length); })) return;
+  if (!ask(el, root, items[0], detail, at?.matches?.(ITEM) && valueOf(held ? next || items[0] : at), now => { mark(now, itemsIn(named(now, other.dataset.el)).filter(item => values.includes(valueOf(item)))); tell(now, named(now, does), values.length); })) return;
   // it is seen where it went, also when a search there would hide it. The next letter hides it again
   for (const item of items) { set(item, 'aria-selected', false); item.hidden = false; }
   hideIt(named(other, 'list'), false);

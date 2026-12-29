@@ -86,6 +86,7 @@ for (const whole of [false, true]) test(`an app that draws ${whole ? 'all of it'
   await keys(page, 'Shift+ArrowDown'); expect(await at(page)).toBe('tax'); await keys(page, 'Enter'); expect(await lists(page)).toEqual([without(FROM, 'due', 'tax'), [...TO, 'due', 'tax']]); expect(await field(page)).toEqual([...TO, 'due', 'tax']); expect(await at(page), 'after a move').toBe('phone'); await expect(said(page)).toHaveText('2 added'); await expect(page.locator('[data-new]')).toHaveCount(2);
   await item(page, 'tax').focus(); await keys(page, 'Alt+ArrowUp'); expect((await lists(page))[1]).toEqual([...TO, 'tax', 'due']); expect(await at(page), 'after the order').toBe('tax'); await expect(said(page)).toHaveText('Tax is number 5 of 6');
   await item(page, 'sum').click(); await on(page, 'take').focus(); await keys(page, 'Enter'); expect((await lists(page))[1]).toEqual(['number', 'customer', 'state', 'tax', 'due']); expect(await at(page), 'the button has it still').toBe('take');
+  await item(page, 'by').click(); await item(page, 'phone').focus(); await keys(page, 'Enter'); expect((await lists(page))[1].at(-1)).toBe('by'); expect(await at(page), 'one that stays keeps it').toBe('phone');
 });
 test('a form that is off, or a button that is: no key changes the lists', async ({ page }) => {
   await open(page, `<fieldset disabled>${CLEAN}</fieldset>`, { css: CSS }); await item(page, 'tax').focus(); await keys(page, 'Space', 'Enter'); await item(page, 'due').click(); expect(await lists(page)).toEqual([FROM, TO]); expect(await told(page)).toEqual([]);
