@@ -25,11 +25,10 @@ import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
 import { reading } from './board_reading.js';
-import { after, cellsOf, dress, hosts, instruments, lock, now, starts, worn } from './board.js';
+import { after, cellsOf, dress, hosts, inSight, instruments, lock, now, rested, starts, worn } from './board.js';
 import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
-const PAUSE = 300; // ms: how long what is out of view waits, as what is under the grid (board.js)
 const LOW = { strip: 100 }; // px: a part that is low has a low tile, as wide as the page
 // one place for all of them (#played, in the section #instruments), or one in each group that has some (.played: groups() of board_build.py)
 const places = [...document.querySelectorAll('#played, .played')], section = document.getElementById('instruments'), KINDS = { handpan, 'touch-pad': pad, 'harmony-pad': pad, dial, 'number-drag': dial, fader: dial, 'step-grid': grid, 'queued-switch': queue, sphere, thread, 'sphere-swap': swap, 'picked-card': card, 'filter-rail': rail, radar: turns, bloom: turns, strip: turns, 'task-cards': cards, 'role-rows': roles, facets, ladder, 'trail-reader': trail, 'find-all': finds, 'cited-answer': cited, 'line-in-place': lines, 'work-steps': steps }, FIRST = 'rose', DATA = new Map([[sphere, garden], [thread, diary], [swap, () => [beds(), kitchen()]], [card, () => cardOf(beds(), FIRST)], [rail, () => ({ sections: sectionsOf(beds()) })], [cards, week], [roles, piano], [facets, finder], [ladder, pottery], ...[trail, finds, cited, lines, steps].map(kind => [kind, null])]), filled = new WeakSet();
@@ -115,7 +114,7 @@ if (names.length) {
   turns.begin(Object.values(boxes).flatMap(box => [...box.shadowRoot.querySelectorAll('[data-part="radar"], [data-part="bloom"], [data-part="strip"]')]));
   const all = Object.values(boxes), cells = all.flatMap(box => cellsOf(box.shadowRoot).map(one => ({ ...one, box })));
   hosts.push(() => all);
-  let near = false, stale = true, struckAt = -Infinity, rest;
+  let near = false, stale = true, struckAt = -Infinity;
   const inView = new Set();
   /** One instrument in the look of now. */
   const put = one => {
@@ -129,6 +128,7 @@ if (names.length) {
     }
     draw(one.cell, now.theme);
   };
+  const calm = rested(() => { for (const one of cells) { one.cell.style.contentVisibility = ''; one.box.dataset.mode = now.mode; } if (!stale) for (const one of cells) if (worn(now.theme, one.part) && !inView.has(one.box)) put(one); });
   const show = () => {
     if (!near) { stale = true; return; }
     stale = false;
@@ -146,16 +146,10 @@ if (names.length) {
     // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
     // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
     for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
-    clearTimeout(rest);
-    rest = setTimeout(() => { for (const one of cells) { one.cell.style.contentVisibility = ''; one.box.dataset.mode = now.mode; } if (!stale) for (const one of drawn) if (!inView.has(one.box)) put(one); }, PAUSE);
+    calm();
   };
   const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && (one.on !== now.theme || one.box.dataset.mode !== now.mode) && worn(now.theme, one.part)) put(one); } };
-  // what stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more
-  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
-  let seen, foot;
-  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `10% 0px ${now}` }); for (const box of all) seen.observe(box); };
-  watch();
-  addEventListener('resize', watch);
+  inSight(all, meet);
   after.push(show);
   // one screen before it is seen
   const close = new Set(), coming = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (isIntersecting || target.hidden) close.add(target); else close.delete(target); near = close.size > 0; if (near && stale) show(); }, { rootMargin: '60% 0px' });
