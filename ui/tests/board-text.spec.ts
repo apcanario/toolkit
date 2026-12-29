@@ -33,6 +33,8 @@ const read = ({ look: board, room, more, view }: { look: string; room: number; m
         if (el.closest('[data-part="person"][data-alone] [data-el="text"], [data-part="grey-forms"] > [data-el="said"] > :is([data-el="start"], [data-el="done"]), [data-part="used-space"][data-small] > [data-el="label"]')) continue;
         // a text that is cut on purpose, with a button for the rest: the front check opens it and asks for each word. The end of a name that is cut in the middle must be whole here too
         if (el.closest('[data-part="cut-words"]:not([data-open]) :is([data-el="start"], [data-el="words"]:not(:has(> [data-el="start"])))')) continue;
+        // a picture of a row that stands wholly beside the ones in view is one step away, as what is out of a table. One that is cut, with a piece in view, stays in
+        const item = el.closest('[data-part="picture-row"] [data-el="item"]'); if (item) { const a = item.getBoundingClientRect(), b = item.parentElement!.getBoundingClientRect(); if (Math.min(a.right, b.right) - Math.max(a.left, b.left) <= 5) continue; }
         const range = document.createRange(), at = node.data.search(/\S/);
         range.setStart(node, at); range.setEnd(node, node.data.trimEnd().length);
         out.push({ node, el, cell, control: el.closest('button, summary'), lines: [...range.getClientRects()].filter(r => r.width > 0) });

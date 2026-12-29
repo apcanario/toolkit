@@ -1,6 +1,7 @@
 // The base: one markup for each part, and a theme that is one file. The same page and the same tests in each look that has a theme.css; only the address of one style sheet is another one.
 // The parts come as an app gets them, from take.py, which reads a commit: a change in ui/ is here after `git commit`.
 import { expect, test, type Page } from '@playwright/test';
+import jsqr from 'jsqr';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,7 +36,7 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width} ${size}: nothing goes out at the side`).toBeLessThanOrEqual(0);
-    const small = await page.evaluate(least => [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least).map(b => b.outerHTML.slice(0, 80)), size ? 24 : 44);
+    const small = await page.evaluate(least => [...document.querySelectorAll('button, a')].filter(b => (b as HTMLElement).offsetParent && !b.closest('[contenteditable="true"]') /* a link in a text that one writes is words, and no press opens it */ && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < least).map(b => b.outerHTML.slice(0, 80)), size ? 24 : 44);
     expect(small, `${width} ${size}: a target is large enough`).toEqual([]);
   }
   await page.setViewportSize({ width: 390, height: 900 }); await page.evaluate(() => { document.documentElement.dataset.size = ''; });
@@ -57,9 +58,9 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
-// data-el="told" is heard and not seen. The value of a list, and the two of pick-rows, are hidden, an input of type hidden is never painted, an input of type hidden is never painted, and the input of an upload lies unseen over its place
+// data-el="told" is heard and not seen. The value of a list, and the two of pick-rows, are hidden, an input of type hidden is never painted, an input of type hidden is never painted, and the input of an upload lies unseen over its place. Neither is the one with the value of a month
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [type="hidden"], [type="hidden"], [data-el="value"][hidden], [data-el="entire"][hidden], [data-el="area"] > input)')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth, e.matches('[type="range"]') ? s.width : '', `${e.closest('section')!.id} ${(e as HTMLElement).dataset.el ?? (e as HTMLElement).dataset.part}`].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [type="hidden"], [data-part="month"] > [data-el="input"][hidden], [type="hidden"], [data-el="value"][hidden], [data-el="entire"][hidden], [data-el="area"] > input)')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth, e.matches('[type="range"]') ? s.width : '', `${e.closest('section')!.id} ${(e as HTMLElement).dataset.el ?? (e as HTMLElement).dataset.part}`].join('|'); }));
   // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
@@ -221,6 +222,53 @@ test('with forced colours each sign is seen', async ({ page }) => {
     const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
     const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
   }
+});
+
+test('with forced colours the open place of a foot bar has its line, and the marked name of a text its ground', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of THEMES) {
+    await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
+    await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@'); const grounds = await page.locator('#at-name [data-sign="@"] [data-el="option"]').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(grounds[0], theme).not.toBe(grounds[1]); await page.unrouteAll();
+  }
+});
+
+for (const theme of THEMES) test(`${theme}: a decoder reads a QR code by day, by night, dense and with forced colours`, async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'none' }); await app(page, theme, { body: `<section id="qr-code">${markup(taken(theme), 'qr-code')}</section>` });
+  for (const mode of ['light', 'dark', 'forced']) {
+    await page.evaluate(m => { document.documentElement.dataset.mode = m === 'light' ? m : 'dark'; document.documentElement.dataset.size = m === 'dark' ? 'dense' : ''; }, mode); if (mode === 'forced') await page.emulateMedia({ forcedColors: 'active' });
+    const png = (await page.locator('#qr-code [data-el="place"]').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
+    expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu');
+  }
+  // by night, on paper: no ground is printed, so the words are dark too
+  await page.emulateMedia({ forcedColors: 'none', media: 'print' }); expect(await page.evaluate(() => [...new Set(['name', 'more', 'link'].map(n => getComputedStyle(document.querySelector(`[data-el="${n}"]`)!).color))])).toEqual(['rgb(16, 16, 20)']);
+});
+
+/** The ink of an element, or of its placeholder, on the opaque ground that is under it: 1 to 21. */
+const readable = (page: Page, sel: string, pseudo = '') => page.locator(sel).first().evaluate((e, p) => {
+  const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, under: string[] = []; for (let n: Element | null = e; n; n = n.parentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') return 21; under.unshift(s.backgroundColor); if (/^rgb\(/.test(s.backgroundColor)) break; } // a gradient is not measured here: the front check does it in the pixels
+  const light = (all: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of all) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const [x, y] = [light(under), light([...under, getComputedStyle(e, p || undefined).color])].sort((m, n) => n - m); return (x + .05) / (y + .05);
+}, pseudo);
+for (const colorScheme of ['light', 'dark'] as const) test(`with forced colours, ${colorScheme}, the marked name of a text and the picked day have the colours of the person`, async ({ page }) => {
+  for (const theme of THEMES) {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme }); await app(page, theme, { mode: colorScheme }); const say = `${theme} ${colorScheme}`;
+    const system = await page.evaluate(() => { const i = document.createElement('i'); i.style.cssText = 'forced-color-adjust: none; background: Highlight'; document.body.append(i); return getComputedStyle(i).backgroundColor; });
+    await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@');
+    for (const sel of ['#at-name [data-sign="@"] [data-now]', '#month [data-is="picked"]']) { expect(await page.locator(sel).evaluate(e => getComputedStyle(e).backgroundColor), `${say} ${sel}`).toBe(system); expect(await readable(page, sel), `${say} ${sel}`).toBeGreaterThan(4.5); }
+    await page.unrouteAll();
+  }
+});
+for (const mode of ['light', 'dark']) test(`${mode}: a month can be read in a box that opens, and so can a placeholder in a wrong text with names`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const theme of THEMES) {
+    const to = taken(theme); await app(page, theme, { mode, body: `<main><div id="box" data-part="popover" popover="manual">${markup(to, 'month')}</div>${markup(to, 'at-name')}</main>` }); await page.evaluate(() => { (document.getElementById('box') as any).showPopover(); const e = document.querySelector('[data-part="at-name"] textarea') as HTMLTextAreaElement; e.value = ''; e.placeholder = 'Write a note'; e.setAttribute('aria-invalid', 'true'); });
+    for (const [sel, pseudo] of [['#box [data-el="day"]:not([hidden], [data-is], [aria-disabled="true"])'], ['#box [data-is="picked"]'], ['#box [data-el="weekday"]'], ['#box [data-el="title"]'], ['[data-part="at-name"] textarea', '::placeholder']]) expect(await readable(page, sel, pseudo), `${theme} ${mode} ${sel}`).toBeGreaterThan(4.5);
+    await page.unrouteAll();
+  }
+});
+test('with forced colours the line of a picture row shows which piece is in view', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const theme of THEMES) { await app(page, theme); const line = await page.locator('#picture-row [data-el="line"]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e).backgroundColor]); expect(line[0], theme).not.toBe(line[1]); await page.unrouteAll(); }
 });
 
 test('with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one', async ({ page }) => {

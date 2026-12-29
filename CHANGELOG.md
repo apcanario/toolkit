@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-29 — AR-18.41: a text editor (no version)
+AR-18.41 · 2026-12-29 · 02:34 to 05:58 UTC · 108 min, and 1 h 36 min parked
+- **`text-editor`:** a field for a longer text with headings, lists, bold, italic and links, with the tools in a `toolbar` over it. By key too: Ctrl B, I, K, Z. A word, a tool and a paste are each one step of the way back.
+- **A paste brings no foreign code into the page.** It is read as data and drawn anew, with new nodes: nine tags, and no attribute but the address of a link. The same holds for a drop, for a keyboard that puts in more than letters, and for a text that was saved. Nothing is fetched. A picture is left out, and a line says so.
+- **The value** is that of a native textarea that nobody sees: it goes with the form, can be required, and comes back with a reset. `cleanNodes()` of `rich-text.js` gives clean nodes for a page that shows such a text.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. esc gives the box for a link the ground of its other boxes. The 11 others and the starter say "not drawn yet".
+- **`take.py`** keeps a rule for `::highlight(name)`; before, the browser dropped it. **The front check** knows the editor.
+- To press, with a switch for the four themes: `docs/plans/ar-18/day-report.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.42: a QR code (no version)
+AR-18.42 · 2026-12-29 · 03:17 to 05:09 UTC · 112 min
+- **`qr-code`:** the address of a link, or a short text, as a code that the camera of a phone reads. The same link stands beside it, so nobody needs a camera. The code is made in the page: no request, and nobody else sees the text.
+- **Four things that it says in the place of the code:** it is on its way, it is too old (with a button for a new one), a phone has read it, and the text is too long. The place keeps its size, and the focus is never lost.
+- **Made to be read:** dark on light by night too, four squares of free ground round it, and each square a whole number of pixels, 3 or more.
+- **Proved with no phone:** the squares are the same as those of another encoder in all 20 sizes and four levels (`ui/qr-code.test.mjs`). ZXing or jsQR read each of 864 pictures of the drawn component: four themes, light and dark, large and dense, from 1 to 666 bytes, straight, turned, blurred, small, from the side, and as a poor photo (`docs/plans/ar-18/read-42.py`). No real phone was here.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
+- **The front check** knows it, and asks for 7:1 between the squares and their ground, the dark ones on the light. No limit changed.
+- **One new tool for the tests:** `jsqr` 1.4.0 (Apache-2.0), a decoder. Nothing of it goes to a page or an app.
+- To press, with a switch for the four themes: `docs/plans/ar-18/phone-code.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.40: a picture row (no version)
+AR-18.40 · 2026-12-29 · 02:34 to 05:24 UTC · 1 h 11 min, and 1 h 39 min parked
+- **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.
+- **By key and by button:** the arrows go to the next picture, Home and End to the ends, and two buttons go on by as many as are in view. The focus stays on the button, also at the end. A line and a few words say which ones are in view, and a screen reader hears it one time, when the row stands still.
+- **It never moves by itself.** When all of them fit, the buttons are not there.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own for it. The 11 others and the starter say "not drawn yet".
+- **The front check** knows it, and measures the line. It leaves out a picture that is wholly beside what is in view, and finds one that is cut. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/picture-row.html`. No version, no tag.
+- **`month`, `date` and `at-name` follow the forms of AR-21.4:** `date` has the box of a field from `draw/field.css`, `month` the letters of the calendar in `date-range`, and the list of `at-name` is that of a `combobox`: glass in esc, keys in grv. The names that stood two times in `draw/names.css` and in the themes stand there one time.
+- **Holds** AR-18.17, AR-18.39 and AR-18.42, each with an entry of its own.
+
+## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
+AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
+- **`at-name`:** while a person writes, `@` opens a list of people under the field, and another sign, as `#`, a list of things. The letters make it shorter, the first name is marked, and Enter or Tab puts it into the text. The form gets the text, and beside it the values of those who are named. The names are in the markup, or the app finds them.
+- **Safe in a chat:** an app that sends with Enter does not hear the Enter that takes a name. One Ctrl Z takes a name back.
+- **`foot-bar`:** the three to five main places of an app at the foot of a phone, as native links. The open one has a line, stronger words and a stronger sign. In a wide bar the sign stands beside the words. The bar says how high it is as `--foot`, so the last row of the page, a floating button and what has the focus are clear of it.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. rcl has no line of its own; portfolio and grv give the mark their orange, and in esc the open place is pressed into the glass. The 11 others and the starter say "not drawn yet".
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/name-foot.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.17: a month, and a date (no version)
+AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
+- **`month`:** the days of one month in the page, to pick one from. The arrows go through the days, a month and a year; Enter takes one. A day that is not free (`data-off`: a date, or a day of the week) is struck out: the arrows reach it, and nothing picks it. The app hears of another month before it comes, and can write which days of it are not free.
+- **`date`:** one day in a field, typed into the browser's own date input or picked from the same `month` in a box beside it. A day that is not free is held back when it is typed too.
+- **The words, and the first day of the week,** come from the app. The value is that of a native date input in both, so it goes with a form and a reset brings it back.
+- **`date-range` stays as it is.** It has the same code for the days (`ui/lib/calendar.js`), and not yet the same markup: that change is in the backlog.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet".
+- **What the guides say of a day:** `field`, `date-range`, `time-field`, `field-extras` and `select` send a person to `date`, and not to the input of the browser alone.
+- **The front check** knows both. One measure of the board changed (`ui/tests/swap-layout.spec.ts`): a day of `month` in a tile of 288 px may be 36 px wide or more, for seven stand in a row. Its height stays 44 px.
+- To press, with a switch for the four themes: `docs/plans/ar-18/one-day.html`. No version, no tag.
+
 ## 2026-12-29 — AR-21.5: the ten of tables (no version)
 AR-21.5 · 2026-12-29 · 00:02 to 05:22 UTC · 320 min (about 185 min of it a wait for checks, for AR-21.4 and for TK-37)
 - **One markup in rcl, esc, portfolio and grv** for `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Until now rcl alone drew them. Ten files of markup went out of rcl, and 157 lines of its CSS.

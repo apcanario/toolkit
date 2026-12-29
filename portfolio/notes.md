@@ -129,7 +129,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### I5: dial, number, fader and meter (merged 41ab68d)
 - **Changed:** one value that a finger drags, in three layouts, and a meter beside it.
 - **Decision:** one part with three layouts. Lost: three parts.
-- **Numbers:** 36 of 36 planted faults found (`docs/plans/i5/faults.txt`).
+- **Numbers:** 36 of 38 planted faults found (`docs/plans/i5/faults.txt`).
 - **Picture:** `docs/plans/i5/all-day.jpg`
 
 ## 2026-12-24
@@ -390,7 +390,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### LIB-SHOP: the two parts of a shop
 - **Changed:** tiles (a row of things, and one place under it where the whole of one opens) and gallery (a large picture and small ones), from the site shomen-sports, in 15 looks, light and dark, each with its guide.
 - **Decision:** the gallery is made of the parts choice and sheet; the library writes no picture. Lost: a gallery with a dialog and a choice of its own, and a library that fills the sheet, which would make markup that only the app knows. The sheet and the buttons in each look are the ones that were there. The small pictures are equal squares, as Pedro chose for the site; the large one is whole.
-- **Numbers:** 36 of 36 planted faults found (`docs/plans/lib-shop/faults.mjs`). The front check: 0 faults in 15 looks and the starter. WebKitGTK 2.52: 15 looks, 0 faults (`docs/plans/lib-shop/webkitgtk.mjs`).
+- **Numbers:** 36 of 38 planted faults found (`docs/plans/lib-shop/faults.mjs`). The front check: 0 faults in 15 looks and the starter. WebKitGTK 2.52: 15 looks, 0 faults (`docs/plans/lib-shop/webkitgtk.mjs`).
 - **Went wrong:** the first drawings had 75 faults in the front check: a focus mark that nobody saw, a pressed picture that looked as at rest, a panel higher than its tile on a wide screen. In ram the chosen picture was smaller than its neighbours, and only the test for equal squares saw it. Then a reviewer who did not build it broke the parts in 15 ways while all tests were green: an entrance animation that keeps its last picture froze the page, the tiles of a long name lost their line, and on a slow line the old picture came back under the new words.
 - **Picture:** `docs/plans/lib-shop/contact.jpg`
 
@@ -872,6 +872,35 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.41: a text editor
+- **Changed:** `text-editor`, a field for a text with headings, lists, bold, italic and links, with its tools in a bar.
+- **Decision:** what is pasted is read as data and drawn anew, with new nodes of nine kinds. Lost: a list of what is bad, which has a hole one day. The value stands in a native textarea, so a text that was saved is cleaned before it is in the page.
+- **Numbers:** 50 pieces of foreign code, each by a paste, a drop, a keyboard and a saved text (`ui/tests/lib-text-editor.spec.ts`): none ran, none was fetched. 50 planted faults in the code (`docs/plans/ar-18/faults-41.mjs`) and 4 in the look, each found. A letter in a text of 1,000 lines takes 7 ms, and 1 ms in the browser alone. esc adds one name to a rule, the others nothing.
+- **Went wrong:** a letter took 58 ms at first: the browser broke the hidden value into lines one letter wide. The box for a link lay over the words that it was for, on a phone. And "Heading" stayed marked in the bar when one had gone on: a picture showed it, no test did, and now one does. A fresh reviewer found the worst: a pasted form with a field of the name childNodes stopped the reader, and a saved one stopped the whole library in the page.
+- **Picture:** `docs/plans/ar-18/phone-41.jpg`, `docs/plans/ar-18/desktop-41.jpg`, `docs/plans/ar-18/themes-41.jpg`
+
+### AR-18.40: a picture row
+- **Changed:** `picture-row`, pictures or cards beside each other of which some are in view.
+- **Decision:** only whole pictures stand in the row, so it begins and ends where the page does. Lost: a piece of the next one at the edge, which says that there is more, and breaks the grid; a line, the words "1 to 2 of 7" and two buttons say it here. It scrolls as a native list. Lost: slides that hide each other, for then a screen reader and a page with no script lose the rest. It never moves by itself. Lost: a row that turns, with its button to stop it.
+- **Numbers:** 54 planted faults in the code (`docs/plans/ar-18/faults-40.mjs`) and 6 in the look (`ui/tests/front-check.spec.ts`), each found. No theme adds a rule over the base.
+- **Went wrong:** 11 of the first 53 planted faults were not found. Ten showed tests that asked too little, and one showed code that did nothing, which went out. When the app drew the row again in its listener, the button lost the focus; a test found it. In portfolio by day the piece in view had the colour of the line under it. The first repair gave it the orange, and a fresh reviewer measured that in grv: 1.8:1. Now the piece is thicker than the rest, and the front check measures it. The reviewer also held the row between two pictures, with one in view, and it said "1 of 5". The front check itself pushed the row to its end and then said that the first pictures were gone.
+- **Taken in later:** AR-21.4 had drawn the forms while AR-18.17 and AR-18.39 were built beside it. Side by side a month alone and the month of `date-range` had other letters in each theme. The drawing of `date` went from 18 lines to 9, for the field has the rest. Made fully equal, the month was 84 % the same in rcl and esc, over the limit of 80, so the chosen day has the corner of its theme and portfolio its heavy heads, for rcl and portfolio were 82 % the same. A second reviewer found three errors in these drawings: with forced colours in grv the marked name had 1.4:1, a month in a window of grv 1.1:1, and the placeholder of a wrong note in portfolio 1.1:1. A test for each stands in `ui/tests/lib-base.spec.ts` now.
+- **Picture:** `docs/plans/ar-18/phone-40.jpg`, `docs/plans/ar-18/desktop-40.jpg`, `docs/plans/ar-18/themes-40.jpg`
+
+### AR-18.39: a name with @, and a foot bar
+- **Changed:** `at-name`, a text in which a sign opens a list of people or things; and `foot-bar`, the main places of an app at the foot of a phone.
+- **Decision:** the list hangs on the field, as wide as it is, and stands still while one writes. Lost: a list at the letter, which jumps with each word and has no room on a phone. A name is plain words in the text, read again at each letter. Lost: hidden marks in the text, which break when a person changes a letter.
+- **Numbers:** 69 planted faults in the code (`docs/plans/ar-18/faults-39.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, portfolio and grv one each, and esc six.
+- **Went wrong:** 12 of the first 62 planted faults were not found. Ten showed a test that asked too little, and two showed code that did nothing, which went out. The front check found the quiet words beside a name too weak on the marked line, 3.9:1 in grv, which nobody had seen in the pictures. A fresh reviewer found the worst one left: a saved note whose names the app looks up later lost all who were named in it, with no sign of it. The foot bar of esc had 81 % of the styles of rcl, one over the limit, and only the check of all looks on GitHub said so; it got a drawing of its own.
+- **Picture:** `docs/plans/ar-18/phone-39.jpg`, `docs/plans/ar-18/desktop-39.jpg`, `docs/plans/ar-18/themes-39.jpg`
+
+### AR-18.17: a month, and a date
+- **Changed:** `month`, the days of one month to pick one from; and `date`, one day that is typed or picked from that same month. One markup, four themes.
+- **Decision:** the value stays in a native date input, also where nobody sees one, so the form and the reset are the browser's. Lost: a value of our own. `date-range` keeps its markup, for its new drawing waits for its merge. What is not free is struck out, and what is out of reach is only faint.
+- **Numbers:** 41 planted faults in the code (`docs/plans/ar-18/faults-17.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. The keys and the days are the 60 lines of `ui/lib/calendar.js` that `date-range` had already.
+- **Went wrong:** 82 % of the styles of the month were the same in rcl and in portfolio, and the check calls more than 80 % one look. The title got the letters of the titles of each theme, and portfolio its full line under the names of the days. Four planted faults were not found: two showed code that did nothing, and it went out; two showed a test that was missing. A fresh reviewer found two real ones: the box stayed open when an app drew the days again as it heard the day, and a year of five digits, which a browser takes, threw an error and left the box empty.
+- **Picture:** `docs/plans/ar-18/phone-17.jpg`, `docs/plans/ar-18/desktop-17.jpg`, `docs/plans/ar-18/themes-17.jpg`
+
 ### AR-18.38: any colour, and stars
 - **Changed:** `any-colour`, a field where one types a colour or picks it by hand; and `stars`, which a person gives or reads.
 - **Decision:** the code stands in the page and the box is an extra, for typing is the way that hits. Lost: a box that must be opened first. The stars are native radios with a button that takes them back. Lost: a second press on the same star, which nobody finds.
@@ -885,6 +914,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 47 planted faults in the code (`docs/plans/ar-18/faults-37.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. Rules that rcl adds over the base for the two: 3 (`ui/fronts/rcl/theme.css`).
 - **Went wrong:** the first gap round the button was its border, and pushed it 3 px off the grid. In esc the tick could not be seen, for its colour of "picked" is a pale light. The red sign had 2.4:1 by night, where the button is light. The front check called the menu wrong one time in two: it had no layout of a box that hangs, because it looks for that in the file of the part alone, and the browser put the menu in the middle. The review found the worst one: with an app that draws the lists again in its listener, each thing that went over was there two times, and went out so with the form.
 - **Picture:** `docs/plans/ar-18/phone-37.jpg`, `docs/plans/ar-18/desktop-37.jpg`, `docs/plans/ar-18/themes-37.jpg`
+
+### AR-18.42: a QR code
+- **Changed:** `qr-code`, a link or a short text as a code for the camera of a phone, with the same link beside it.
+- **Decision:** the squares are dark on white in each theme, by night too. Lost: light squares on the dark ground, which looks calmer and which some cameras do not read. Each square is a whole number of pixels and the rest is free ground, so codes beside each other are equally wide. Lost: a code that fills its place to the edge. The code is made in the page by code of our own. Lost: a package, for the library has none.
+- **Numbers:** the squares are those of another encoder, segno, in 164 codes: 20 sizes at four levels (`ui/qr-code.test.mjs`). 864 pictures of the drawn component, each read by ZXing or jsQR, and no wrong text (`docs/plans/ar-18/read-42.py`). 38 planted faults in the code (`docs/plans/ar-18/faults-42.mjs`) and 4 in the look (`ui/tests/front-check.spec.ts`), each found. No theme adds a rule over the base.
+- **Went wrong:** the first codes were as wide as their squares allowed, so four codes beside each other had four widths. A long text drew squares of 2.86 px, for the place took the size that a browser gives a picture with none; a test found it. A page with a margin of 0 for all elements pushed the code into the corner of its place; the test of the base found that. A fresh reviewer found the worst one: an app that gives the new address at once, in its listener, got a component that waits for ever, for the library wrote "waits" after it. The demo answered after a second and hid that. The repair broke two smaller things, and the same reviewer found both. No real phone was here: that is the open point.
+- **Picture:** `docs/plans/ar-18/phone-42.jpg`, `docs/plans/ar-18/desktop-42.jpg`, `docs/plans/ar-18/themes-42.jpg`
 
 ## 2026-12-29
 

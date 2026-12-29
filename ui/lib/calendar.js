@@ -1,4 +1,4 @@
-// Calendar: the days of one month in a table, and the keys of it. No part of its own: date-range has it, and a later part for one day can take it.
+// Calendar: the days of one month in a table, and the keys of it. No part of its own: `month` is the part, for one day; date-range has it with a first and a last one.
 // A day is a text, "2026-12-28", as a native date input gives it: two of them compare as texts, and no time zone moves them. The first day of the week, the names of the months and of the days are those that the app wrote in the table: here no word is made.
 // Read on 2026-12-28: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ and https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 import { all, give, set } from './core.js';
@@ -18,7 +18,10 @@ export const plusMonths = (day, n) => {
 };
 /** 1 is Monday and 7 is Sunday. */
 const weekdayOf = day => dateOf(day).getUTCDay() || 7;
-export const within = (day, least, most) => day < (least || FIRST) ? least : day > (most || LAST) ? most : day;
+/** The day, or the nearest one from least to most. A year of five digits, which a browser takes from a keyboard, comes after all others. */
+export const within = (typed, least, most) => { const day = typed.length > LAST.length ? LAST : typed; return day < (least || FIRST) ? least : day > (most || LAST) ? most : day; };
+/** Is a day not free? text: days, and numbers of the week, as "7 2026-12-25": each Sunday, and that day. */
+export const offOf = text => { const off = new Set((text ?? '').split(/[\s,]+/)); return day => day.length === LAST.length && (off.has(day) || off.has(String(weekdayOf(day)))); };
 const heads = table => all(table, '[data-el="weekday"]');
 /** The day that the first column has. */
 const firstOf = table => +heads(table)[0]?.dataset.day || 1;
@@ -35,28 +38,30 @@ export function goal(e, day, table) {
 }
 /** Is there no day to take in the month before (-1) or after (1)? */
 export const atEnd = (day, way, least, most) => { const now = day.slice(0, 7), next = plusMonths(day, way).slice(0, 7); return next === now || (way < 0 ? next < (least || FIRST).slice(0, 7) : next > (most || LAST).slice(0, 7)); };
-/** Write the month of `at` into the table and its title. from, to: the days that are picked, or ''. */
-export function draw(table, title, { at, from = '', to = '', least = '', most = '' }) {
-  const { months = '', title: head = '{month} {year}', name = '{weekday} {day} {month} {year}', from: one = '{date}', to: two = '{date}', both = one, today: now = '{date}' } = table.dataset;
-  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+/** Write the month of `at` into the table and its title. from, to: the days that are picked, or ''. one: there is one day to pick, `from`. taken(day): is it not free? still: none of them can be picked now. */
+export function draw(table, title, { at, from = '', to = '', least = '', most = '', one: single = false, taken = _ => false, still = false }) {
+  const { months = '', title: head = '{month} {year}', name = '{weekday} {day} {month} {year}', from: one = '{date}', to: two = '{date}', both = one, picked = '{date}', today: now = '{date}' } = table.dataset;
+  const names = months.split(',').map(word => word.trim()), start = `${at.slice(0, 8)}01`, end = dateOf(start), before = intoWeek(table, start), month = names[+at.slice(5, 7) - 1] ?? '', year = String(+at.slice(0, 4)), day0 = today();
+  end.setUTCMonth(end.getUTCMonth() + 1, 0);
   const week = heads(table).map(th => th.getAttribute('abbr') || th.textContent.trim());
   give(table, 'role', 'grid');
-  give(table, 'aria-multiselectable', true);
+  if (!single) give(table, 'aria-multiselectable', true);
   say(title, fill(head, { month, year }));
   all(table, '[data-el="day"]').forEach((button, i) => {
-    const day = plusDays(start, i - before), out = day.slice(0, 7) !== at.slice(0, 7), cell = button.closest('td');
+    const day = plusDays(start, i - before), out = i < before || i - before >= end.getUTCDate(), cell = button.closest('td');
     if (button.hidden !== out) button.hidden = out;
     if (out) { for (const name of ['data-is', 'aria-current', 'autofocus']) button.removeAttribute(name); set(button, 'tabindex', -1); cell?.removeAttribute('aria-selected'); return; }
-    const is = !from ? '' : day === from ? day === to ? 'both' : 'from' : day === to ? 'to' : day > from && day < to ? 'in' : '';
-    const words = fill(name, { weekday: week[i % 7] ?? '', day: String(+day.slice(8)), month, year }), marks = [is === 'from' && one, is === 'to' && two, is === 'both' && both, day === day0 && now].filter(Boolean);
+    const range = !from || single ? '' : day === from ? day === to ? 'both' : 'from' : day === to ? 'to' : day > from && day < to ? 'in' : '';
+    const closed = taken(day), is = single && day === from ? 'picked' : range || (closed ? 'taken' : '');
+    const words = fill(name, { weekday: week[i % 7] ?? '', day: String(+day.slice(8)), month, year }), marks = [is === 'from' && one, is === 'to' && two, is === 'both' && both, is === 'picked' && picked, day === day0 && now].filter(Boolean);
     say(button, String(+day.slice(8)));
     set(button, 'value', day);
     set(button, 'aria-label', marks.reduce((date, mark) => fill(mark, { date }), words));
-    set(button, 'aria-disabled', day !== within(day, least, most));
+    set(button, 'aria-disabled', day !== within(day, least, most) || closed || still);
     set(button, 'tabindex', day === at ? 0 : -1);
     if (is) set(button, 'data-is', is); else button.removeAttribute('data-is');
     if (day === day0) set(button, 'aria-current', 'date'); else button.removeAttribute('aria-current');
-    if (cell) set(cell, 'aria-selected', !!is);
+    if (cell) set(cell, 'aria-selected', !!is && is !== 'taken');
   });
 }
 export const buttonOf = (table, day) => all(table, '[data-el="day"]').find(button => button.value === day && !button.hidden);

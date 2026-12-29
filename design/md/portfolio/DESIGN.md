@@ -236,6 +236,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
@@ -251,6 +252,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
+- **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -261,6 +263,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **foot-bar**: The three to five main places of an app, in a bar at the foot of a phone.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
@@ -275,6 +278,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **menu**: A few actions for one thing, behind one button.
+- **month**: The days of one month in the page, to pick one from.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
@@ -285,7 +289,9 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
+- **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.
@@ -311,6 +317,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.

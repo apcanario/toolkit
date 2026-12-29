@@ -264,6 +264,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
 - **app-message**: One strip over the whole app for a thing that touches everybody in it, such as "No network".
+- **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
@@ -281,6 +282,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
 - **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
+- **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -292,6 +294,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **foot-bar**: The three to five main places of an app, in a bar at the foot of a phone.
 - **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
@@ -310,6 +313,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
 - **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
+- **month**: The days of one month in the page, to pick one from.
 - **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
@@ -323,9 +327,11 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **pick-in-levels**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
+- **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.
@@ -352,6 +358,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.

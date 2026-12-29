@@ -1,0 +1,76 @@
+{
+  "part": "month",
+  "group": "inputs",
+  "source": "The line \"Month to pick from\" of docs/plans/ar-17/README.md, and the date picker dialog and the grid of WAI-ARIA. No app has it yet",
+  "elements": {
+    "month": "any element round all of it; it is the part, and it is heard as a group. aria-label says what the day is for; with none it has the name of the month",
+    "input": "in it: a native input type=\"date\" with a name, hidden and an aria-label. It has the value, min and max, and goes with the form. An id on it, or on the part, gives the focus back when the app draws the part again as it hears a day. No required on it: the browser cannot show a field that nobody sees. In a `date` there is none here, for the one of the date has the value",
+    "top": "round the next three",
+    "before": "a native button with type=\"button\" and a name, for the month before",
+    "title": "the library writes the month and the year in it. aria-live=\"polite\" makes a change heard",
+    "after": "a native button with type=\"button\" and a name, for the next month",
+    "days": "a table with a name. Its attributes have the words, see `takes`",
+    "weekday": "7 th in the head of the table, in the order of the week of the app: the first one is the first day of the week. data-day: 1 is Monday, 7 is Sunday. The short word stands in it, the whole one in abbr",
+    "day": "6 rows of 7 cells, each a td with a native button in it. The button can be empty; with its number, or hidden, the first month is seen before the script runs"
+  },
+  "takes": {
+    "data-off": "on the part: the days that are not free, with a space between them. A day as \"2026-12-25\", or a number of the week, and 7 is each Sunday: \"6 7 2026-12-25\"",
+    "data-months": "on days: the 12 names, from January on, with a comma between them",
+    "data-title": "on days: the words over a month. \"{month} {year}\" when it is missing",
+    "data-name": "on days: how a day is read aloud. \"{weekday} {day} {month} {year}\" when it is missing",
+    "data-picked, data-today": "on days: what is read for the picked day and for today, as \"{date}, picked\"",
+    "--day": "a CSS property on the part: how wide and high a day is. 44px when no look says it"
+  },
+  "layout": "month.css: seven days in a row, as wide as there is room and never wider than seven of --day. A month always has the height of six weeks, so the buttons stay in their place",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button",
+    "picked": "day[data-is=\"picked\"]: the value",
+    "today": "day[aria-current=\"date\"]",
+    "not free": "day[data-is=\"taken\"], with aria-disabled: one of data-off",
+    "off": "[aria-disabled=\"true\"]: a day out of min and max; each day when the input is off or read only; before and after when there is no such month, or the input is off",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "before, after": "as one reads"
+  },
+  "events": {
+    "partchange": "{value}, the day as \"2026-12-28\", before it is written. preventDefault() leaves the value as it is. {month}, as \"2027-01\", before another month comes into view: the app can write data-off for it. preventDefault() keeps the month that is there",
+    "input, change": "the same two on the input, after a day was picked",
+    "sync(part)": "the app calls it after it writes the value, min, max, readOnly or data-off in code. A new value brings its month into view"
+  },
+  "keys": {
+    "Tab": "native: the two buttons of the month, and one stop in the days: the picked day, or today",
+    "Enter, Space": "on a day: picks it",
+    "ArrowLeft, ArrowRight": "in the days: a day back or on",
+    "ArrowUp, ArrowDown": "in the days: a week back or on",
+    "Home, End": "in the days: the first or the last day of the week",
+    "PageUp, PageDown": "in the days: a month back or on. The same number, or the last day of a shorter month",
+    "Shift+PageUp, Shift+PageDown": "in the days: a year back or on"
+  },
+  "rule": "one day is picked, or none, and a press on it does not take it back. The arrows reach a day that is not free, so that a person hears it, and nothing picks it. No key and no press goes out of min and max. From right to left the two side arrows change places. Today is that of the clock of the person",
+  "sets": [
+    "value on the input, after a day was picked",
+    "the number, value, aria-label, aria-disabled, aria-current, tabindex, hidden and data-is on each day; aria-selected on its cell",
+    "the text of title",
+    "role group and aria-labelledby on the part, role grid on days",
+    "aria-disabled on before and after"
+  ],
+  "controlled": "with data-controlled on the part the app writes the value and calls sync(part). The library sends partchange, goes from month to month and draws the days",
+  "front_draws": [
+    "a sign on before and on after",
+    "the picked day in more than its colour",
+    "today in another way than the picked day",
+    "a day that is not free, and one out of min and max, quieter than the others; the two are told apart",
+    "a focus mark with 3:1 against the ground, also on the picked day",
+    "days of 44 by 44 px, 24 px or more when dense; in a place of less than 308 px each has a seventh of it",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "makes a node, or a word: the names of months and days are those of the app",
+    "knows which days are free, but for those in data-off",
+    "picks more than one day: `date-range` does two"
+  ]
+}

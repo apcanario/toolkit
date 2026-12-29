@@ -1,0 +1,93 @@
+{
+  "part": "text-editor",
+  "group": "inputs",
+  "source": "The line \"Text editor with a toolbar\" of docs/plans/ar-17/README.md, and the pattern toolbar of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+    "text-editor": "any element in the field; it is the part",
+    "input": "a native textarea with an id and a name: the value, as HTML. Nobody sees it, and it takes the focus only to give it to the area. required, disabled and readonly as on each textarea. A text that was saved stands in it",
+    "toolbar": "the part `toolbar` with a name (aria-label), and with all of its contract",
+    "tool": "a tool of the bar, with one of the values bold, italic, heading, bullets, numbers, link, undo, redo; those of the first six have aria-pressed. Each one is optional. A tool with another value is the app's",
+    "more": "optional: the button of the menu for what has no room, as in `toolbar`",
+    "area": "an empty element: what one sees and writes in. aria-placeholder, optional: words for an empty one",
+    "lost": "optional: words for a paste that had a picture, with hidden in the markup",
+    "box": "optional, needed with the tool link: a native popover with a name (aria-label), for the address",
+    "address": "optional, needed with a box, and in it: a native input with an id and with no name, so it does not go out with the form",
+    "refused": "optional, needed with a box, and in it: words for an address that is none, with hidden in the markup",
+    "put": "optional, needed with a box, and in it: the button that sets the link",
+    "remove": "optional, needed with a box, and in it: the button that takes a link away and leaves its words, with hidden in the markup"
+  },
+  "takes": {
+    "data-heading": "on the part: the level of its headings, 2 to 6. With none it is 3",
+    "--editor-high": "the greatest height of the area; then it scrolls"
+  },
+  "text": "paragraphs, one level of headings, lists with signs or numbers, also in each other when they were pasted or saved so, bold, italic, links and new lines. As HTML: p, h3, ul, ol, li, strong, em, br and a, and no attribute but href. An address is http, https, mailto or tel. An empty text is \"\"",
+  "clean": "the text is read as data and drawn anew from that, with new nodes: at a paste, at a drop, at a keyboard that puts in more than letters, and when the app writes the value. What is not in `text` goes: its words stay, but for scripts, styles, frames, fields and what was hidden where it was copied. Nothing is fetched. The server cleans it a second time, for a request can come from anywhere",
+  "layout": "text-editor.css, toolbar.css and hang.css: the bar over the area, which scrolls by itself",
+  "states": {
+    "rest": "",
+    "hover": "area:hover",
+    "focus": "area:focus-visible",
+    "pressed": "tool:active",
+    "empty": "area[data-empty]",
+    "on": "tool[aria-pressed=\"true\"]: so it is where one writes, or in all that is marked",
+    "off": "tool[aria-disabled=\"true\"]: undo and redo with nothing to take back, bold in a heading",
+    "not all fits": "more:not([data-away])",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open. The words of the link are the highlight text-editor meanwhile",
+    "refused": "address[aria-invalid=\"true\"], and refused shows",
+    "picture left out": "lost:not([hidden]), until the next change",
+    "not valid": "area[aria-invalid=\"true\"]",
+    "disabled": "area[aria-disabled=\"true\"], and the bar is inert",
+    "read only": "area[aria-readonly=\"true\"], and the bar is hidden",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "input": "at the area, for each change. The value is read with htmlOf(). The address in the box says input too, so listen at the area",
+    "change": "at the input, when the person leaves the part and the text is another one",
+    "partchange": "{html, lost, files}, before a paste or a drop goes in: html is what goes in, and clean, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
+    "sync(part)": "the app calls it after it writes the value of the input in code"
+  },
+  "calls": {
+    "htmlOf(part)": "the text as clean HTML, or \"\"",
+    "cleanNodes(html, level)": "of rich-text.js: clean nodes for a page that shows such a text: element.replaceChildren(cleanNodes(html))"
+  },
+  "keys": {
+    "Tab, Shift+Tab": "from the bar to the text and on: Tab writes nothing. The bar is one stop",
+    "ArrowRight, ArrowLeft, Home, End": "in the bar: as in `toolbar`. In the text: native",
+    "Enter, Space": "on a tool: what it says, and the focus stays in the bar",
+    "Escape": "in the bar: back to the text, where one was. In the box: closes it and changes nothing",
+    "Ctrl+B, Ctrl+I": "bold, italic. On a Mac each Ctrl is Cmd",
+    "Ctrl+K": "the box for a link",
+    "Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y": "back, and forth again",
+    "Enter": "a new paragraph, or a new item. In an empty item: out of the list. In the address: sets the link and sends no form",
+    "Shift+Enter": "a new line in the same paragraph",
+    "Backspace": "at the beginning of an item or of a heading: it is a paragraph, or an item one level out. Else native",
+    "Ctrl+Shift+V": "native: plain words"
+  },
+  "rule": "letters are typed by the browser, also those that are put together from more than one key. All else changes the text as data, so it is the same in each browser. A tool with nothing marked is for the next letters. A letter after a link is no part of it. A word is one step of the way back, and so is each tool and each paste; there are 200. A new value of the app, and a reset, begin the way back anew",
+  "sets": [
+    "the value of the input; tabindex -1, aria-hidden and autocomplete=\"off\" on it",
+    "all that stands in the area; role textbox, aria-multiline, aria-labelledby, contenteditable and tabindex on it, data-empty, and aria-describedby, aria-invalid, aria-required, aria-disabled, aria-readonly as the input has them",
+    "aria-pressed on the tools, aria-disabled on bold, undo and redo; hidden or inert on the bar",
+    "role dialog on the box, role alert on refused, role status on lost; hidden on refused, remove and lost; aria-invalid and aria-describedby on the address",
+    "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the library puts no value of the app into the area, writes no value, and takes no paste. What a person types stays the browser's, and no tool does a thing. An app that wants an editor of its own takes this one out",
+  "front_draws": [
+    "what `field` asks for, and the bar and the area as one field",
+    "in the area: a heading, a paragraph, both lists with their signs, bold, italic and a link, each told from the others",
+    "the box: a ground, an edge that tells it from the page, a padding; no place",
+    "the words that are marked for a link: ::highlight(text-editor)",
+    "lost and refused, with a sign",
+    "a hit area of 44 px, 24 px or more when dense",
+    "a focus mark with 3:1 against the ground",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "puts a foreign node, a style, a name or an attribute into the page",
+    "fetches what a text speaks of",
+    "stores a text, or sends it",
+    "writes a word of its own"
+  ]
+}

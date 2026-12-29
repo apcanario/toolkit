@@ -7,8 +7,6 @@
     "todo": {"name": "Not done yet", "means": "It is planned. There is no page yet."}
   },
   "coming": [
-    {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"},
-    {"part": "date", "group": "inputs", "state": "todo", "is": "A day, drawn as the rest of the library.", "from": "date-picker"},
-    {"part": "month", "group": "inputs", "state": "todo", "is": "A month to pick a day from.", "from": "calendar"}
+    {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"}
   ]
 }

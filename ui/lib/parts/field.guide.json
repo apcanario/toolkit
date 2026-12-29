@@ -18,7 +18,7 @@
     { "say": "the value is read most of the time, and changed now and then", "instead": "edit-in-place", "why": "it stands there as words, and a press makes this part of it" },
     { "say": "it is a file, and more than one can come", "instead": "upload", "why": "it has a row for each, and says how far it is" },
     { "say": "it is how many of a thing, and one more or one less is a likely answer", "instead": "number-field", "why": "it has a minus and a plus, and stays between the least and the most" },
-    { "say": "it is a date", "instead": "native:input[type=date]", "why": "the browser has the calendar and the order of day and month of the person" },
+    { "say": "it is a date", "instead": "date", "why": "one types the day, or picks it from a month beside the field" },
     { "say": "it is a first and a last day", "instead": "date-range", "why": "one calendar picks both, and the last day is not before the first" },
     { "say": "a number is found by ear or by eye, and not known before", "instead": "dial:number", "why": "a drag tries many values in one move" },
     { "say": "more or less of something, with no exact number", "instead": "slider", "why": "nobody knows that a sound is at 43" },
@@ -58,6 +58,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field", "time-field", "any-colour"],
+  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field", "time-field", "any-colour", "at-name", "text-editor"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }
