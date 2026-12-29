@@ -234,13 +234,42 @@ test('with forced colours each sign is seen', async ({ page, browserName }) => {
 
 test('with forced colours the signs of the components that each theme drew by hand before are seen', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
-  const SIGNS: [string, string?][] = [['#contents [aria-current]', '::before'], ['#drawer [data-el="head"]', '::after'], ['#edit-list [data-el="down"]', '::before'], ['#edit-list [data-el="remove"]', '::before'], ['#grouped-list [data-el="more"]', '::after'], ['#link [rel="external"]', '::after'], ['#questions [data-el="summary"]', '::after'], ['#reader [data-el="summary"]', '::after'], ['#table thead button', '::after'], ['#tick-row [aria-pressed="true"] > [data-el="box"]'], ['#theme [data-el="moon"]'], ['#slider-ticks [data-part]', '::after']];
+  const SIGNS: [string, string?][] = [['#contents [aria-current]', '::before'], ['#drawer [data-el="head"]', '::after'], ['#edit-list [data-el="down"]', '::before'], ['#edit-list [data-el="remove"]', '::before'], ['#grouped-list [data-el="more"]', '::after'], ['#link [rel="external"]', '::after'], ['#questions [data-el="summary"]', '::after'], ['#reader [data-el="summary"]', '::after'], ['#table thead button', '::after'], ['#tick-row [aria-pressed="true"] > [data-el="box"]'], ['#theme [data-el="moon"]'], ['#slider-ticks [data-part]', '::after'],
+    ['#tabs [aria-selected="true"]', '::after'], ['#switch [aria-checked="true"]', '::after'], ['#disclosure [data-el="summary"]', '::after'], ['#alert [data-part]', '::before']]; // AR-22.2
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme });
     for (const theme of THEMES) {
       await app(page, theme); const [ground, ...signs] = await page.evaluate(all => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...all.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
-      for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
+      for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
+      // the mark of the open tab has a height, also where a theme draws none; what is now has its point or its frame; and the focus is seen on the item that is chosen
+      const more = await page.evaluate(() => { const css = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo), now = css('#row [aria-current]'), turns = (sel: string) => { const e = document.querySelector<HTMLElement>(sel)!, line = () => { const c = getComputedStyle(e); return `${c.outlineColor} ${c.outlineWidth} ${c.outlineOffset}`; }, was = line(); e.focus({ focusVisible: true }); const is = line(); e.blur(); return was !== is && parseFloat(is.split(') ')[1]) >= 2; }; return { tab: parseFloat(css('#tabs [aria-selected="true"]', '::after').height) >= 3, now: css('#row [aria-current]', '::before').content !== 'none' || parseFloat(now.outlineWidth) >= 2 && now.outlineStyle === 'solid', choice: turns('#choice [aria-checked="true"]'), gallery: turns('#gallery [aria-checked="true"]') }; });
+      expect(more, `${theme}, ${colorScheme}`).toEqual({ tab: true, now: true, choice: true, gallery: true }); await page.unrouteAll();
     }
+  }
+});
+
+/** What the review of AR-22.2 found: the parts stand in each other, and in the forms that their contracts allow. */
+test('a part in the panel of tabs, in a tile, an alert or a sheet can be read; and each form of a contract stands right', async ({ page }) => {
+  const own = (part: string) => readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').replace(/ (?:id|aria-controls|for|name)="[^"]*"/g, ''), all = ['choice', 'switch', 'disclosure', 'tiles', 'button', 'field'].map(own).join('');
+  const body = `<div data-part="tabs" aria-label="Views"><button data-el="tab" type="button" aria-controls="one" aria-selected="true">One</button></div><div data-el="panel" id="one">${all}<div data-part="tabs" id="inner" aria-label="In it"><button data-el="tab" type="button" aria-selected="true">In</button></div></div>
+    <div data-part="tiles" id="flat"><button type="button" data-el="tile" value="a" aria-controls="t-a" aria-expanded="true"><span data-el="name">Tent</span></button><button type="button" data-el="tile" value="b" aria-controls="t-b" aria-expanded="false"><span data-el="name">Stove</span></button><button type="button" data-el="tile" aria-controls="t-c" aria-expanded="false"><span data-el="name">Lamp</span></button><article data-el="panel" id="t-a"><h3 data-el="title">Tent</h3>${own('switch')}</article></div>
+    <ul data-el="list"><li data-part="row" id="beside"><span data-el="name">Stretch</span><button type="button" data-part="button">Go</button></li><li data-part="row"><a href="#x" id="whole"><span data-el="name">Write</span><span data-el="meta">09:00</span></a></li></ul>
+    <div data-part="disclosure" id="by-button" data-open><button type="button" data-el="head" aria-expanded="true">Sound</button><div data-el="body">Rain</div></div>
+    <dialog data-part="sheet" id="two"><h2 data-el="heading">Settings</h2><button type="button" data-part="button" data-el="close">Cancel</button><button type="button" data-part="button" data-el="close">Done</button><div data-el="body">${own('choice')}${own('tiles')}</div></dialog>`;
+  for (const theme of THEMES) for (const mode of ['light', 'dark']) {
+    await page.setViewportSize({ width: 390, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' }); await app(page, theme, { body, mode }); await page.locator('#two').evaluate((d: HTMLDialogElement) => d.show());
+    const got = await page.evaluate(() => {
+      const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!, px = (colours: string[]) => { paint.clearRect(0, 0, 1, 1); for (const c of colours) { paint.fillStyle = c; paint.fillRect(0, 0, 1, 1); } return [...paint.getImageData(0, 0, 1, 1).data]; };
+      const light = (c: number[]) => { const [r, g, b] = c.map(v => (v / 255) <= .04045 ? v / 255 / 12.92 : ((v / 255 + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, weak: string[] = [];
+      for (const e of document.querySelectorAll<HTMLElement>('[data-el="item"], [data-part="switch"], summary, [data-el="name"], [data-part="button"], [data-el="input"], [data-el="tab"], [data-el="title"], [data-el="body"]')) {
+        if (!e.checkVisibility() || e.closest(':disabled')) continue; const grounds = [getComputedStyle(document.body).getPropertyValue('background-color')]; let drawn = false;
+        for (let n: HTMLElement | null = e, under: string[] = []; n; n = n.parentElement) { const s = getComputedStyle(n); if (/gradient/.test(s.backgroundImage.replace(/^none, /, ''))) drawn = true; under.unshift(s.backgroundColor); if (n === document.body) grounds.push(...under); if (px([s.backgroundColor])[3] === 255) { grounds.push(...under); break; } }
+        if (drawn) continue; const [x, y] = [light(px(grounds)), light(px([...grounds, getComputedStyle(e).color]))].sort((p, q) => q - p); if ((x + .05) / (y + .05) < 4.5) weak.push(`${e.closest('[data-part]')!.getAttribute('data-part')} ${e.dataset.el} "${e.textContent!.trim().slice(0, 12)}" ${((x + .05) / (y + .05)).toFixed(1)}`);
+      }
+      const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect(), [a, b] = [...document.querySelectorAll('#two > [data-el="close"]')].map(e => e.getBoundingClientRect());
+      return { weak, apart: a.right <= b.left || b.top >= a.bottom, panel: Math.round(box('#flat').width - box('#flat [data-el="panel"]').width), inSheet: [...document.querySelectorAll('#two [data-el="body"] > [data-part]')].map(e => e.getBoundingClientRect().width > 250), button: box('#beside button').width < 120, link: box('#whole').width > 300, lamp: getComputedStyle(document.querySelector('#by-button > button')!, '::after').rotate };
+    });
+    expect(got, `${theme}, ${mode}`).toEqual({ weak: [], apart: true, panel: 0, inSheet: [true, true, true], button: true, link: true, lamp: '180deg' }); await page.unrouteAll();
   }
 });
 

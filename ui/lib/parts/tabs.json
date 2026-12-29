@@ -1,7 +1,7 @@
 {
   "part": "tabs",
   "group": "navigation",
-  "elements": {"tabs": "any element; it is the part, named by aria-label", "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"", "panel": "any element with that id, in the same root, not in the part. Tabs can share one"},
+  "elements": {"tabs": "any element; it is the part, named by aria-label", "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"", "panel": "any element with that id, in the same root, not in the part. Tabs can share one. The drawing reaches those that stand after the part, in the same parent"},
   "takes": {
     "--tabs-move": "how the line under the open tab grows and the colours change, as a transition of scale, background-color and color: of the look"
   },
