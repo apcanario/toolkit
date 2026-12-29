@@ -26,12 +26,16 @@
 import './lib/tiles.js';
 import { mount } from './lib/core.js';
 
-// on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is
+// on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is.
+// The place opens in a motion, and has no height before its end: who goes there sooner stops at the first line
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('[data-part="tiles"]').addEventListener('partchange', e => {
   if (e.target !== e.currentTarget) return; // a component in a panel tells its own change
-  const { open, item } = e.detail;
-  if (open) queueMicrotask(() => document.getElementById(item.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
+  const { open, item } = e.detail, panel = document.getElementById(item.getAttribute('aria-controls'));
+  if (open) queueMicrotask(async () => {
+    await Promise.allSettled(panel.parentElement.getAnimations().map(motion => motion.finished));
+    if (item.getAttribute('aria-expanded') === 'true') panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  });
 });
 mount(document);
 </script>
