@@ -21,13 +21,13 @@ test('each component in each theme: a state that the theme draws is seen with fo
 
 // a rule goes, and the check (which has nothing to say about it with the rule: the test above) must say what is lost: [theme, the forms on the page, what goes, by what, what is said]
 const FAULTS = [
-  ['rcl', ['button', 'compare'], /forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline-color: HighlightText;/, '', 'button: button, aria-pressed'],
+  ['rcl', ['button', 'compare'], /forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none;/, '', 'button: button, aria-pressed'],
   ['rcl', ['edit-list', 'open-rows'], /::before \{ background: GrayText !important; \}/, '::before {}', 'open-rows: button, disabled'],
   ['portfolio', ['field', 'number-field'], /outline: 2px dashed CanvasText !important;/, '', 'field: input, aria-invalid'],
   ['grv', ['step-grid'], /:where\(button, \[data-part="dial"\]/, ':where([data-part="dial"]', 'step-grid: step, disabled'],
   ['portfolio', ['pager'], /\.to::before, (?=[^{]*\.tri \{ forced)/, '.gone, ', 'pager: step, at rest'],
   ['rcl', ['button', 'compare'], /outline: 2px solid HighlightText !important; outline-offset: -5px !important;/, 'outline-color: HighlightText !important;', 'button: button, focus, dark and chosen'],
-  ['esc', ['month'], /(\[aria-current\]\):where[^{]*::after \{ forced-color-adjust: none; background: )CanvasText/, '$1currentColor', 'month: day, aria-current, dark and chosen'],
+  ['esc', ['month'], /(\[aria-current\]\):where[^{]*::after \{ forced-color-adjust: none; background: )CanvasText/g, '$1currentColor', 'month: day, aria-current, dark and chosen'],
   ['rcl', ['count', 'button-group'], /min-height: var\(--high\);/, 'height: var(--high);', 'count: number, out of its box'],
 ];
 test('each planted fault is found', { concurrency: 4 }, async t => {
