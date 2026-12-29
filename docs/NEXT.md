@@ -10,6 +10,13 @@
 - Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
+- **Waits for Pedro:** the merge, by hand and in no train, for the file is guarded.
+- **To see if the second try was needed:** the list of steps shows the first one green also when it failed (`continue-on-error`). The second one tells: "skipped" is the normal case.
+- **A new job in `ci.yml`** takes both steps, with equal options (`with`), if it has any.
+- **zizmor counts each checkout,** so `ci.yml` has five more of the two finds that it had for each one (a tag in place of a hash, and the token that stays in the folder). No check of this repo reads `ci.yml` with zizmor.
+- Not changed: `gate-selftest.yml`, `webkit-nightly.yml`, and the files that other repos take from `guard/`. They have one try and no limit on the step.
+
 **A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.

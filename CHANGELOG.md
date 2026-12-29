@@ -11,6 +11,11 @@ AR-22.1 · 2026-12-29 · 14:47 to 18:22 UTC · 3 h 35 min
 - **Before and after,** 2,208 pairs of pictures, and each difference with its name: `docs/plans/ar-22/README.md`. Which component is in which of the four parts stands there too.
 - No version, no tag, no limit changed.
 
+## 2026-12-29 — TK-52: the step that fetches the code gets a second try (no version)
+TK-52 · 2026-12-29 · 17:51 to 18:17 UTC · 26 min
+- **`ci.yml`:** each `actions/checkout` has a limit of 2 minutes, and when it does not end with success, the same step runs one time more, with the same limit. When that one fails too, the job is red. In 3 of 308 checkouts on 29 December the step took 26 to 31 minutes, where the median is 9 s.
+- **Tried on GitHub** with a first step that must fail in each of the 11 jobs that fetch the code (run 52579909458): nine asked for a branch that is not there, and two for a server that does not answer. Those two were stopped after 2 min 0 s. The second step had the code after 4 to 12 s, in a folder that the action had emptied. One job was red there for another cause: the test of the drawer that TK-51 repairs, which was not in main yet. Not tried: a stop in the middle of a fetch from GitHub itself. For that the code of the action was read: it empties the folder, or resets and cleans it when the first try had come to its end.
+
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
 TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
 - Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.

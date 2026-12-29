@@ -20,6 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        id: code
+        continue-on-error: true
+        timeout-minutes: 2
+      - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
+        if: steps.code.outcome != 'success'
+        timeout-minutes: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -84,6 +90,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: code
+        continue-on-error: true
+        timeout-minutes: 2
+      - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
+        if: steps.code.outcome != 'success'
+        timeout-minutes: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -130,6 +142,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: code
+        continue-on-error: true
+        timeout-minutes: 2
+      - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
+        if: steps.code.outcome != 'success'
+        timeout-minutes: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -167,6 +185,12 @@ jobs:
       SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
+        id: code
+        continue-on-error: true
+        timeout-minutes: 2
+      - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
+        if: steps.code.outcome != 'success'
+        timeout-minutes: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -193,6 +217,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        id: code
+        continue-on-error: true
+        timeout-minutes: 2
+      - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
+        if: steps.code.outcome != 'success'
+        timeout-minutes: 2
 
       - uses: actions/setup-node@v4
         with:
