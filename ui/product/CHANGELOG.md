@@ -13,6 +13,11 @@ What is new for a person who uses the library, the newest version first. The for
   - A button says what it is: `data-kind="main"`, `"danger"` or `"quiet"`, and `data-sign="play"` or `"cross"` in the place of words. Before, that was a class.
   - They are as high as what is in them, and no longer 230 px. Take out a height that you gave to `[data-cell="tabs"]` or another of them.
   - The row of `tabs` stands over what it opens, in each theme. The pictures of a day, a week and a year are gone: a picture there is yours.
+- **TypeScript with `allowJs`:** the components have types now, so `tsc` can mark a line that it let through before, as a function with one value too few. Take `allowJs` out if you had it for the library alone.
+
+### Added
+
+- **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
 
 ## [0.6.0] - 2026-12-29
 

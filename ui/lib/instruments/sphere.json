@@ -7,6 +7,31 @@
   "layout": "sphere.css, the same in each look: the title, the note, the stage from edge to edge, a row of groups with targets of 44 px. The radius is 40 % of the width or 43 % of the height of the stage, 330 px at the most. A point is in the same place each time, for its place is worked out from its id and its group. A name stands beside its point: at the right, the left, over it, under it or at a corner. It covers no other name and no mark (a point with a name, and the ends of the links of what is chosen), and it is nearer to its own mark than to another one. A name with no ground in the look (no `background`, or one that is more than half clear) keeps off the ring of the ball and the links too, so fewer names have room. It keeps its side while the ball turns. When there is no room it goes, the less important one first, and comes back half a second later at a free side: it never jumps. In a ball that turns fast no new name comes. The name of what is chosen goes one time at the most while the point flies, and comes when it is nearly at the front; it covers a mark that the choice made dim only when it has no other room. The small points with no name can lie under a name. A look decides the material of the ball, how a point, a link, a ring and a name are drawn, and what stands round the ball",
   "states": { "rest": "", "chosen": "data-chosen=\"<id>\" on the part; data-chosen on its name", "down": "data-down: a finger holds the ball", "focus": "data-focus: the arrows are on it, and the mark is seen. After a tap the list has the focus and there is no mark, until a key; the same when the focus comes back after a mouse", "stopped": "data-rest: a tap on a free place stopped the ball", "group off": "aria-pressed=\"false\" on its button", "off": "aria-disabled=\"true\" on the part", "pointed at": "data-over: with data-arcs, the mouse is over a point: its arcs are strong, and the ball waits. The arrows do the same", "in a corner": "--sphere-in on the part goes from 1 to 0 on the first 40 % of the way, and with it the names" },
   "events": { "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"choose\", id, point, by }, { phase: \"back\", id: null, point, by }, { phase: \"group\", group, on, by }: when the group of the chosen point goes, the choice goes with it and there is no \"back\"; ask chosen(). fill() can be called while an event is heard. by: hand, key, click (a screen reader)", "sphereplace": "heard, not sent: another part tells the sphere its place. detail: what place() takes" },
+  "types": {
+    "names": {
+      "SpherePoint": "{ id: Id, name: string, group: Id, size?: number, named?: boolean, state?: 'full' | 'ring' | 'dashed' | 'hole' }",
+      "SphereLink": "[a: Id, b: Id, weight?: number, word?: string]",
+      "SphereWords": "{ lang: string, point: string, link: string, note: string, links: Plural, linked: string, groups: string, states: { full?: string, ring?: string, dashed?: string, hole?: string } }",
+      "SphereSpot": "{ q: number, x: number, y: number, r: number, near?: boolean, keep?: { x: number, y: number, wide: number, tall: number }, moving?: boolean }",
+      "SphereBall": "{ [name: string]: any }",
+      "SphereLook": "{ frame?(part: Element, ball: SphereBall, still: boolean, now: number): unknown, whole?: boolean }"
+    },
+    "partchange": [
+      "{ phase: 'choose', id: Id, point: SpherePoint, by: 'hand' | 'key' | 'click' }",
+      "{ phase: 'back', id: null, point: SpherePoint, by: 'hand' | 'key' | 'click' }",
+      "{ phase: 'group', group: Id, on: boolean, by: 'hand' }"
+    ],
+    "calls": {
+      "WORDS": "SphereWords",
+      "fill": "(part: Element, data: { points: SpherePoint[], links?: SphereLink[], groups?: { id: Id, name: string, role?: Role }[], words?: Partial<SphereWords>, scale?: 'log' | '' }) => void",
+      "select": "(part: Element, id: Id | null) => void",
+      "focus": "(part: Element, id: Id) => void",
+      "groups": "(part: Element, ids: Id[] | null) => void",
+      "chosen": "(part: Element) => Id | null",
+      "wear": "(part: Element, look: SphereLook) => () => void",
+      "place": "(part: HTMLElement, spot: SphereSpot | null) => void"
+    }
+  },
   "calls": { "select(part, id)": "chosen by the app, with no event; null: all go back. A group that is put away comes back for it", "focus(part, id)": "a point comes to the front and is not chosen", "groups(part, ids)": "only these groups are seen; null: all", "chosen(part)": "the id, or null", "wear(part, look)": "the drawing of a look: { frame(part, ball, still, now), whole }. ball has the points from the back to the front, and what draws many of them at once: skin, map, make, write, dust, dots, line, bow, quiet, form, sign, ink. whole: the look stands on whole dots, so a small ball is not a large one made small", "fill(part, { points, links, groups, words, scale })": "the data; the same call again brings other data, and what is chosen stays when it is still there", "place(part, spot)": "the ball is in a corner of its stage, or on the way there: { q, x, y, r, near, keep, moving }; null: it has the stage. sphere-swap does it" },
   "gestures": { "drag": "turns the ball; it runs on and slows down", "pinch, wheel": "0.6 to 3.4 times as near. The wheel only when the ball has the focus, so that a page that scrolls past changes nothing", "tap": "a point within 22 px: it flies to the front, its links grow, two rings leave it. A free place: all go back, or the ball stops and goes on" },
   "keys": { "Tab": "one stop for the ball, then the groups", "ArrowDown, ArrowRight": "the next point: it comes to the front", "ArrowUp, ArrowLeft": "the one before", "PageDown, PageUp": "ten further", "Home, End": "the first, the last", "a letter": "the next name that begins with it", "Enter, Space": "chooses. Then the list has the point and its links, the strongest first, and the arrows go from link to link. On the chosen one: back", "Escape": "back to all", "+, -": "nearer, farther" },

@@ -11,6 +11,31 @@ AR-22.2 · 2026-12-29 · 20:59 to @@END@@
 - **The front check** sees the sign of an alert that is drawn in `::before`; two planted faults prove it. No limit is wider, and no test is skipped.
 - **Repaired on the way:** the form page `docs/plans/fix-f/form.html` showed its fields as strips of 30 px in the four themes since AR-21.4.
 
+## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
+AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
+- **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.
+- **A script writes them from the contracts** (`node ui/types.mjs`). 136 contracts have one entry more, `types`; no other word of them is changed, but for the `events` of three: `sheet` says that it sends `partchange` with `data-controlled` (before, only its `controlled` said it), `error-page` that `message` is in it, and `pick-rows` that `span` comes round a `huge-table`.
+- **`node ui/check.mjs` is red when these part:** the words of a contract, its types, and the file; and when the code sends a name, or lacks a function, that the types do not say. A name that the code sends no more, and a new function, it does not see. It takes 0.3 s more. `ui/tests/types-kit.spec.ts` plants ten faults and finds each, and builds a small app; it runs in the job `ui`, and nothing is new in `units (ui drift release)` but one short test.
+- **`take.py`, the folder of a version and a kit of "Make your kit" bring the types,** also for the script with which a look draws an instrument.
+- **Looked at against what is really sent:** the browser tests ran on a copy of the library that wrote down each `detail`, 1,082 different ones from all 123 components that send `partchange`, and `tsc` compared them with the types. Four components had a wrong type and are right now: `commands`, `filter-rail`, `multiselect` and `upload`. What is left is in `docs/NEXT.md`.
+
+## 2026-12-29 — TK-55: a press on the pad that made no sound, one time in many runs (no version)
+TK-55 · 2026-12-29 · 21:54 to 22:15 UTC · 21 min
+- **The cause:** Chromium leaves out what is in a tile for one frame, when the tile was far out of view for a moment and a script jumps back to it. The press of the test fell into that frame and landed on the tile, not on the pad. `node docs/plans/tk-55/window.mjs` brings it each time: 25 of 25 presses silent one frame after the jump, and none after no frame, two or three.
+- **It is a fault of the test and not of the pad.** The frame is about 16 ms long, after a jump of a script. Nothing in the library or the board changed.
+- **The repair:** `see()` in `ui/tests/board-instruments.spec.ts` waits for two frames and then until a finger reaches what is in the tile. No fixed time, no second press, no limit changed. A new test holds the tile out for 20 frames: red 12 of 12 before the repair, green after it.
+- **100 runs of the test are green** with the CPU 4 times slower, as the row asked. They are no proof alone: before the repair 1 press in 229 was silent. The proof is `window.mjs` and the new test.
+
+## 2026-12-29 — TK-54: the tests of `ui`, `drift` and `release` do no work two times (no version)
+TK-54 · 2026-12-29 · 20:58 to 21:43 UTC · 45 min
+- **One test was half of the job.** For each of 51 planted faults in the documentation site, `ui/docs/check.py` read all 495 pages again, where one file was another one. It reads each text one time now, and says the same: old and new compared over 64 planted sites, line for line.
+- **What needs nothing of each other runs side by side** (`ui/side_by_side.py`): the eight sites that `ui/test_docs.py` builds, its planted faults, and the four of `release/pwa.mjs`. Each has a folder of its own.
+- **Made one time and not for each test:** the version that the server of `ui/test_take_tag.py` gives, the first commit of the repositories in `ui/touched.test.mjs`, a file out of git, what a look does not draw.
+- **On GitHub the step took 296 s on a slow machine,** where it took 974 to 1044 s, and the whole job 6.7 minutes (run 52617398911).
+- **One planted fault is new,** for a link that is lost while the name stays: a mistake of this row was seen by none of the others.
+- **No test, fault or limit is left out or wider,** and nothing in `.github` changed. A component more costs about 1 s of one processor.
+- **The 25 and 37 minutes of the job were not its tests:** the step that installs ffmpeg took 14.6 minutes, and the fetch of the code 27. The second has a limit since TK-52, the first has none.
+
 ## 2026-12-29 — AM-9: armory 0.6.0 (the library; no version of the toolkit)
 AM-9 · 2026-12-29 · 20:26 to 21:21 UTC · 55 min
 - **The version:** `ui/product/VERSION` is 0.6.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.6.0]`. 27 new components, and one markup for 115 components in 14 themes. The text for the release: `docs/plans/ds-5/release-0.6.0.md`. The source is `main`.

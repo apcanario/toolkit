@@ -163,7 +163,7 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
     text = lambda n: source.read(n).decode("utf-8").replace("\r\n", "\n")
     plain = {n for n in names if f"{take.PATH}/parts/{n}.json" in source.there}
     everything = take.look_of(name, sorted({q for p in names for q in made[p]}), source, by_hand=True)
-    forms, scripts, own, files = {}, {}, {}, {}
+    forms, scripts, types, own, files = {}, {}, {}, {}, {}
     plates = json.loads((HERE / "plates.json").read_text("utf-8")).get(name, {"button": [], "tile": [], "round": 0})
     for path, body in everything.items():
         if m := re.fullmatch(r"look/markup/([\w-]+)\.html", path):
@@ -175,6 +175,8 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
                 own[form] = sheet(text(f"{home}/instruments/{sheets[0]}.css"), f'div:where([data-cell="{form}"])', plates) if sheets else None
         elif path.endswith(".js"):
             scripts[path[5:-3]] = body.decode()
+        elif path.endswith(".d.ts"):
+            types[path[5:-5]] = body.decode().replace("'../instruments/", "'../lib/instruments/")      # in a kit look/ stands beside lib/
         elif path != "look/look.css":
             files[path[5:]] = [1, body.decode()] if path.endswith(".txt") else [0, base64.b64encode(body).decode()]
     sheets, faces = [], ""
@@ -198,7 +200,7 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
         for f in sorted(moved):
             forms[f]["html"] = f'<div data-cell="{f}"><div data-place="{f}">\n{forms[f]["html"].strip()}\n</div></div>\n'
     toml = tomllib.loads(text(f"{home}/app.toml"))
-    return {"name": name, "base": base, "line": toml.get("line", ""), "forms": forms, "scripts": scripts, "own": own, "files": files, "faces": faces, "sheets": sheets,
+    return {"name": name, "base": base, "line": toml.get("line", ""), "forms": forms, "scripts": scripts, "types": types, "own": own, "files": files, "faces": faces, "sheets": sheets,
             "tokens": tokens(text(f"{home}/design/tokens.css")), "roles": json.loads(text(f"{home}/roles.json")), "plates": plates}
 
 

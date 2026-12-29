@@ -6,6 +6,7 @@
   "with": ["disclosure: the answer, when the app counts or refuses"],
   "states": {"to be answered": "answer:not([open])", "answered": "answer[open]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {"partchange": "of the part disclosure on an answer: {open}"},
+  "types": { "of": ["disclosure"] },
   "keys": {"Enter, Space": "native, on a summary"},
   "sets": [],
   "front_draws": ["the question larger than its answer", "the number of the question", "a mark that shows open and closed", "an answer that does not move its question when it opens", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],

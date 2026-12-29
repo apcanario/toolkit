@@ -28,6 +28,7 @@
     "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening",
     "click": "native, at each link"
   },
+  "types": { "partchange": ["{ open: boolean }"] },
   "keys": {
     "Tab": "native: each link and the button, and into the open box",
     "Enter": "native: follows a link; on the button as Space",

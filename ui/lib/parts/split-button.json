@@ -22,6 +22,7 @@
     "click": "native, at the main button",
     "partchange": "of the part menu: {value, on, item} for the way that a person chose, and {open}; the split button has none of its own"
   },
+  "types": { "of": ["menu"] },
   "keys": {
     "Tab": "native: two stops, the main button and then the arrow",
     "Enter, Space": "on the main button: does it. On the arrow: opens the menu, the focus on the first item",

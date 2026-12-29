@@ -36,6 +36,7 @@
   "events": {
     "partchange": "{at}, or {at, size} when a person changed the rows, before the change. preventDefault() leaves the state to the app"
   },
+  "types": { "partchange": ["{ at: number, size?: number }"] },
   "keys": {
     "Tab": "native: each button, the field and the select",
     "Enter, Space": "native: a number or a step",

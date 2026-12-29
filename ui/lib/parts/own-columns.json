@@ -47,6 +47,17 @@
   "events": {
     "partchange": "{column, wide}, {column, hidden}, {column, to} or {reset: true}, before it changes, and each with columns: all of them as they will be, [{column, hidden, wide}] in their order. That list is what to keep for the next visit. wide null: as wide as its words. While one drags nothing comes; it comes one time, at the end. preventDefault() leaves the columns as they are. The events of the table come up too: look at e.target"
   },
+  "types": {
+    "names": { "OwnColumn": "{ column: string, hidden: boolean, wide: number | null }" },
+    "partchange": [
+      "{ column: string, wide: number | null, columns: OwnColumn[] }",
+      "{ column: string, hidden: boolean, columns: OwnColumn[] }",
+      "{ column: string, to: number, columns: OwnColumn[] }",
+      "{ reset: true, columns: OwnColumn[] }"
+    ],
+    "of": ["work-table"],
+    "calls": { "setColumns": "(el: Element, columns: OwnColumn[]) => void", "columnsOf": "(el: Element) => OwnColumn[]" }
+  },
   "calls": {
     "setColumns(el, columns)": "puts the columns as they were kept. A column that is not there any more is left out, a new one stands at the end. No event comes",
     "columnsOf(el)": "how they stand now, the same list"

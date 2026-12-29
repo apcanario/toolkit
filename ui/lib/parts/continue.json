@@ -5,6 +5,7 @@
   "elements": {"continue": "any element round the links; it is the part", "link": "an a: back to the last page", "say": "optional: in a link, \"Continue\" or \"Begin\"", "words": "optional: in the link, the name of that page", "start": "optional: an a to begin, seen only when there is no last page", "first": "optional: in the way to begin, the name of the first page"},
   "states": {"a place": "start[hidden]", "no place yet": "link[hidden]", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {},
+  "types": { "calls": { "resume": "(part: Element, place: { href: string, words: string } | null) => void" } },
   "keys": {"Enter": "native, on a link"},
   "calls": {"resume(part, {href, words})": "there is a place to go back to; null: there is none"},
   "sets": ["href and hidden on the link", "hidden on start", "the text of words"],

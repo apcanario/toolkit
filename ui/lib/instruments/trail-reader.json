@@ -8,6 +8,19 @@
   "layout": "trail-reader.css, the same in each look. Under 600 px of the stage the reader comes from the foot and takes 74 % of the height; from 600 px it comes from the side, 62 % of the width and 440 px at most. The list behind it can be scrolled free of it; at the side it leaves the place of the reader free",
   "states": { "closed": "hidden on the part", "open": "data-at: the id of the page", "at the first page": "aria-disabled=\"true\" on back: it keeps the focus", "a page is on its way": "aria-busy=\"true\" on the part; the page before stays until then", "a page did not load": "data-failed on the line that says so" },
   "events": { "partchange": "before the change; preventDefault() keeps the page. { id, from, by }: by is link, back, or app for open(). For a close { id: null, from, by }: by is close, or app for close()" },
+  "types": {
+    "names": { "TrailName": "string | { name: string, kind?: string } | void" },
+    "partchange": ["{ id: string, from: string | null, by: 'link' | 'back' | 'app' }", "{ id: null, from: string, by: 'close' | 'app' }"],
+    "calls": {
+      "WORDS": "{ failed: string }",
+      "fill": "(part: Element, data: { draw: (id: string, body: HTMLElement) => TrailName | PromiseLike<TrailName>, words?: { failed?: string } }) => void",
+      "open": "(part: Element, id: Id, how?: { opener?: HTMLElement, quiet?: boolean }) => boolean",
+      "back": "(part: Element) => boolean",
+      "close": "(part: Element) => void",
+      "at": "(part: Element) => string | null",
+      "way": "(part: Element) => string[]"
+    }
+  },
   "calls": { "fill(part, { draw, words })": "how a page is drawn; the way and the page stay", "open(part, id, { opener, quiet })": "opens a page from anywhere. opener: what gets the focus after the close; with none, what has it now; when that is gone, the first thing in beside. quiet: true for a page that is open from the start: the focus stays where it is", "back(part)": "one page back. false: there is none to go back to, and nothing happened", "close(part)": "closes, and forgets the way", "at(part), way(part)": "the id of the page, or null; the ids that lead back" },
   "gestures": { "tap": "on a link: the next page, at its top. On what is behind: it works as before" },
   "keys": { "Tab": "through the head and the page (native)", "Alt+ArrowLeft": "one page back; at the first page nothing, and the browser does not leave the app", "Escape": "closes, when the focus is in the reader. A sheet that is open in the page, or a field with words in it, has it first" },

@@ -1168,6 +1168,26 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
 - **Picture:** none.
 
+### TK-54: the unit tests do no work two times
+- **Changed:** nothing that a person sees. The tests of the library, of the distance to the standard and of the releases read each page one time, and what needs nothing of each other runs side by side.
+- **Decision:** to keep what was read, by the whole text of a page, so a page with one letter changed is read anew. Lost: fewer planted faults, or a small site for them, for then the check would no longer be asked over the real one; and another split of the jobs, which is not needed.
+- **Numbers:** one test of 51 planted faults read 495 pages each time, and took 421 of about 800 s. On GitHub the step took 974 to 1044 s on a slow machine, and 296 s after it. The old check and the new one say the same over 64 planted sites (`docs/plans/tk-54/README.md`).
+- **Went wrong:** a new function had the name of one that was there, and one of the checks became weaker with all tests green. Only an odd time of another test led to it. A planted fault holds it now.
+
+### TK-55: the frame in which a pad was not there
+- **Changed:** nothing that a person sees. The test of the sound waits until a finger reaches the pad.
+- **Decision:** the repair is in the test. Lost: to change the tile on the board, which would cost each change of look time, for one frame that nobody can hit.
+- **Numbers:** one frame after a jump 25 of 25 presses with a real mouse were silent, and none after no frame, two or three (`docs/plans/tk-55/window.mjs`). 100 runs of the test with the CPU 4 times slower are green, which says little alone: before the repair 1 press in 229 was silent.
+- **Went wrong:** the first probe said that the tile is there at once after a jump, which is true, and the right cause was nearly thrown away. Only the log of one silent press, 1 in 229 rounds, showed that the tile goes away again one frame later.
+- **Picture:** none.
+
+### AR-24.1: types that no hand writes
+- **Changed:** each component has types for TypeScript beside its script, 165 files. An app builds in strict mode with nothing switched off, and a wrong name is marked while one types.
+- **Decision:** one more entry in each contract, and a script that writes the files. Lost: to read the types out of the sentences of the contracts, for a sentence says `value` and not that it is a text; files by hand, which would be old after a month; and `any` for all that is not known.
+- **Numbers:** 136 contracts have the entry, 165 files are made from them in under a second (`ui/types.mjs`). Ten planted faults and an app with 19 faults, each found (`ui/tests/types-kit.spec.ts`).
+- **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
+- **Picture:** none, for nothing on a page changed.
+
 ### AR-22.2: the three that everybody uses first, and ten more
 - **Changed:** `button`, `sheet`, `tabs` and ten more components have one markup and a drawing in the base. Four themes had drawn each of them by hand, with their own boxes, pictures and classes; now their theme file says what is theirs.
 - **Decision:** the character stays where a line of CSS can say it: the red point of rcl, the lit rim of esc, the letters A and B and the orange of portfolio, the dark windows and lamps of grv. Lost: the globe, the contour land, the notes and the small calendars, for each needed markup that only one theme understood.

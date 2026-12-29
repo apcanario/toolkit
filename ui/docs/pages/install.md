@@ -23,6 +23,7 @@ The files are in `lib/`. To put the component into a page: [Your first component
 |---|---|
 | `lib/core.js`, `lib/tabs.js` | what the component does |
 | `lib/lib.css` | the few rules without which a component does not work. `look.css` brings it: link it yourself only when you take no theme |
+| `lib/core.d.ts`, `lib/tabs.d.ts` | the types, for [TypeScript](frameworks.md#vite-and-typescript). A page with no TypeScript needs none of them |
 | `lib/tabs.json` | the contract: the elements, states, events and keys of the component |
 | `lib/tabs.guide.json` | when to take this component, when to take another one, and what your app must bring. |
 | `lib/look/look.css`, `lib/look/fonts/` | the theme, for the components that you took and for no other. Each typeface has its licence beside it |

@@ -8,6 +8,24 @@
   "layout": "finder.css and picture-dictionary.css, the same in each look. Small pictures of 92 px or more in rows. Some pictures of one sign stand side by side in the large view; on a phone that is held up, those that are not higher than wide stand one under the other. The large view fills a phone and is a window on a desk; the picture has the same size with each sign and the buttons never move; on a phone on its side the picture is at the left. The ground of a picture is light by day and by night",
   "states": {"where one is": "aria-current=\"true\" on a name in the strip", "a group with nothing in it": "aria-disabled=\"true\" on its name", "more than one picture": "data-steps, with an i for each", "a picture that did not come": "data-gone on the img; its plate stays", "an end": "aria-disabled=\"true\" on before or after; it keeps the focus", "a finger goes to the side": "--drag on stage", "nothing found": "data-none on the part"},
   "events": {"partchange": "before the change; preventDefault() keeps all as it is. { phase: \"find\", text, left, ids }, { phase: \"go\", to }, { phase: \"open\", id, at, of, by } for the first sign and for each next one, by: hand, key; { phase: \"close\", id } comes after it"},
+  "types": {
+    "names": {
+      "PictureSign": "{ id?: Id, name: string, group?: Id, pictures: string | string[], looks?: string, meaning?: string, also?: string[] }",
+      "PictureWords": "{ search: string, left: Plural, found: Plural, none: string, hint: string, all: Plural, empty: string, strip: string, to: string, steps: Plural, step: string, place: string, close: string, before: string, after: string }"
+    },
+    "partchange": [
+      "{ phase: 'find', text: string, left: number, ids: string[] }",
+      "{ phase: 'go', to: string }",
+      "{ phase: 'open', id: string, at: number, of: number, by: 'hand' | 'key' }",
+      "{ phase: 'close', id: string }"
+    ],
+    "calls": {
+      "WORDS": "PictureWords",
+      "fill": "(part: Element, data: { signs: PictureSign[], groups?: { id: Id, name: string, lang?: string }[], lang?: string, text?: string, level?: number, words?: Partial<PictureWords> }) => void",
+      "show": "(part: Element, id: Id) => boolean",
+      "choose": "(part: Element, text: string) => void"
+    }
+  },
   "calls": {"fill(part, data)": "the signs; the same call again, also in another language, keeps the search, the place, the focus and the sign that is open", "show(part, id)": "opens a sign, with no event. false: it is not there, or the part cannot be seen", "choose(part, text)": "a search, with no event"},
   "gestures": {"tap": "on a picture: the large view. Beside the window: it closes", "swipe": "in the large view, 48 px or more to the side: the next one or the one before. Two fingers make the page larger, and then a finger looks round the picture"},
   "keys": {"Tab": "the field, its button, the strip (one stop), then each picture", "ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End": "in the strip from name to name. On a picture: to the one beside it, over it or under it. In the large view right and left: the next one and the one before", "Enter": "in the field: finds at once. On a picture: opens it", "Escape": "in the field: makes it empty. In the large view: closes it, and the focus is on the sign that one saw last"},

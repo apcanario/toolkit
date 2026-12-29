@@ -47,6 +47,11 @@
     "partchange": "{value, words, sign, option}, before a name is put in; preventDefault() leaves the text as it is. {text, sign, signal}, with data-asks: the app is asked, at the sign and 200 ms after the last letter. {valid} comes from the field",
     "sync(part)": "the app calls it after it writes the text in code"
   },
+  "types": {
+    "partchange": ["{ value: string, words: string, sign: string, option: HTMLElement }", "{ text: string, sign: string, signal: AbortSignal }"],
+    "of": ["field"],
+    "calls": { "namesIn": "(el: Element) => { value: string, words: string, sign: string, from: number, to: number }[]" }
+  },
   "calls": {
     "namesIn(part)": "those who are named, in the order of the text: [{value, words, sign, from, to}]. For a link round each name where the text is read"
   },

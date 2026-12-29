@@ -40,6 +40,7 @@
     "partchange": "{open}, before it opens, and before it closes with the old value. {value, was}, before a new value is taken; preventDefault() keeps it open with what was typed. The listener can set e.detail.until to the promise of its write: until then it is open and read only, and when that fails, or gives false, it stays open. {valid} comes from the field",
     "sync(part)": "the app calls it after it writes the value in code"
   },
+  "types": { "partchange": ["{ open: boolean }", "{ value: string, was: string }"], "of": ["field"], "listener": "{ until?: PromiseLike<unknown> }" },
   "keys": {
     "Enter, Space": "on the words: the field opens, with its words picked, or with the caret at the end of a textarea. On a button: native",
     "Enter": "in the input: saves. In a textarea it is a new line",

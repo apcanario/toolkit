@@ -41,6 +41,7 @@
     "input, change": "the same two on the input, after a day was picked",
     "sync(part)": "the app calls it after it writes the value, min, max, readOnly or data-off in code. A new value brings its month into view"
   },
+  "types": { "partchange": ["{ value: string }", "{ month: string }"] },
   "keys": {
     "Tab": "native: the two buttons of the month, and one stop in the days: the picked day, or today",
     "Enter, Space": "on a day: picks it",

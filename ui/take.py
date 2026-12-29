@@ -2,7 +2,7 @@
 """An app takes files of the behaviour library (ui/lib/) or engines (engines/) by copy, with a lock that says which commit they come from.
 
 With no clone: this one file, a tag, and Python 3.9 or newer.
-    python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its contract and its guide, lib.css, LICENSE, and lock.json
+    python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its types, its contract and its guide, lib.css, LICENSE, and lock.json
     python3 take.py tabs slider --look minimal --tag ui-v0.1.0 --into lib     and a look for these parts, in lib/look/: its CSS, its markup, its fonts with their licences
     python3 take.py sheet --into lib                                          one more, at the tag of the lock
     python3 take.py --tag ui-v0.2.0 --into lib                                an update: what the lock names, at another tag
@@ -195,10 +195,10 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     if lost := [p for p in parts if p not in plain | played]:
         stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
     more = (".json", ".guide.json")                                   # the contract and the guide: all there is of a part that the browser does alone, as a radio
-    want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css", *(p + ".css" for p in parts if p in plain)]
+    want = ["core.js", "core.d.ts", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
     out = {n: f"{PATH}/{n}" for n in want}
     for p in parts:
-        ends = more if p in plain else (".js", ".css", *more)
+        ends = more if p in plain else (".js", ".d.ts", ".css", *more)
         out.update({(f"{p}{end}" if p in plain else f"instruments/{p}{end}"): f"{PATH}/{'parts' if p in plain else 'instruments'}/{p}{end}" for end in ends})
     if not plain.issuperset(parts):
         out.update({f"instruments/{n}": f"{PATH}/instruments/{n}" for n in ("frames.js", "instruments.css")})
@@ -365,6 +365,8 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
             sheets += [(form, text(f"{home}/instruments/{p}.css")) for p in held] + ([(form, text(sheet))] if sheet else [])
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
+                if (types := f"{PATH}/instruments/{own[0]}.look.d.ts") in source.there:
+                    out[f"look/{form}.d.ts"] = source.read(types)
                 words += text(script)
     if not out:
         stop(f"{look} draws none of {', '.join(parts)}")
@@ -399,7 +401,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
 
 def fonts_of(home: str, source) -> dict[str, bytes]:
     # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
-    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")}}
+    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")} | {f"{home}/front.d.ts"}}
 
 
 def in_page(css: str) -> str:

@@ -10,6 +10,7 @@
   "states": {"closed": "note:not(:popover-open)", "open": "note:popover-open", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "order": {"action, close": "left to right: the close button is the last one"},
   "events": {"partchange": "{open: true, text}, then {open: false, why: 'time' | 'close' | 'action'}, before the change. preventDefault() leaves the state to the app"},
+  "types": { "partchange": ["{ open: true, text: string }", "{ open: false, why: 'time' | 'close' | 'action' }"], "calls": { "toast": "(el: Element, text: string, opener?: HTMLElement | null) => void" } },
   "keys": {"Escape": "closes it while the focus is in it; the focus goes back to the opener"},
   "rule": "one at a time: a new note takes the place of the old one. The time stops while the focus or a pointer is in the note, and begins again after. It does not run out in a hidden tab. A finger that is down beside the note goes through it until its click, so a note that slides in under it does not take the tap",
   "sets": ["role status", "the text of `text`", "pointer-events on the note, while a finger is down beside it"],

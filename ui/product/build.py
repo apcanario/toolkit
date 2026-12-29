@@ -31,17 +31,17 @@ TEXTS = (  # ACCESS.md is made below
 STAYS = (".git", ".github")                      # of the public repo: not written here
 # what a stranger needs. Tests, the plans and the tools of the repo stay here
 WANTED = re.compile(r"""LICENSE
-    |ui/(take\.py|(touched|each)\.mjs|each/.+|example/.+|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
+    |ui/(take\.py|(touched|each)\.mjs|each/.+|example/.+|lib/(?!README).+|concepts/.+|fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)(\.d\.ts|\.js)|app\.toml|roles\.json|LICENSE.*|design/tokens\.(css|json)|(markup|instruments|fonts)/.+)|docs/data/[\w-]+\.json|front-check[\w-]*\.(mjs|js|py|md)|front-known\.json|gallery/(board[\w-]*\.(js|json|py|html|css|template)|(frame|page)\.css|front_tokens\.py))
     |engines/(?P<engine>[^/]+)/(?P=engine)(-native)?\.(js|json)
     |tokens/(build\.mjs|check\.mjs|(showcase|contrast|extract)\.py)""", re.X)
 # what take.py brings of the look of an app. In the source these looks are not in the list of a version (ui/files.py)
-OF_APPS = re.compile(r"ui/fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)\.js|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)")
+OF_APPS = re.compile(r"ui/fronts/[^/]+/((components|extra|plain|reader|desk|theme|values)\.css|(front|random|letters)(\.d\.ts|\.js)|design/tokens\.css|LICENSE.*|(markup|instruments|fonts)/.+)")
 ALL_LOOKS = (
     ("ui/docs/build.py", "The theme of an app is an example.", "The theme of an app is yours to take too."),
     ("ui/docs/build.py", "sorted(k.name for k in lib.board.looks.values() if k.invented)", "sorted(k.name for k in lib.board.looks.values())"),
     ("ui/docs/live.js", "The theme of an app, an example", "The theme of an app, yours to take"),
 )
-TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".txt", ""}
+TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".ts", ".txt", ""}
 # what must be in no file that goes out: (what it is, how it looks)
 NEVER = (("an address of a mail", re.compile(r"(?<=[\w+-])@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
          ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
