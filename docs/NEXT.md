@@ -10,6 +10,7 @@
 - Backlog, a find: eight drawings of the base write a size of letters themselves: `commands`, `date-range`, `error-page`, `month`, `product-menu`, `progress`, `range-slider` and `top-bar`. A theme with a face that needs large letters cannot change them.
 - Backlog: "Make your kit" (`ui/make/`) knows a look with a `theme.css` alone, so it does not give the parts of the base in the ten.
 - Backlog, as before: the guides of the older parts say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). With `take.py` 14 looks do.
+- Backlog, a find: "each line of the grid meets another one" (`ui/tests/lib-docs.spec.ts`) is red when the line at the top of a box falls on the last pixel of the window, for the two lines at its sides are out of view then. The page is right. A new text can bring it at any time; a line that is on the edge of the window should not count.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new test in the nightly run.
 
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
