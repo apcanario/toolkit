@@ -1,8 +1,13 @@
 # Next
 
+**The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
+- **Waits for Pedro:** the merge. Built on TK-44.
+- **For a component with rows that are `content-visibility: auto`:** in a frame that lays all out anew the browser needs a second round for them, and takes many more than one sees. `data-view` in `thread.js` is the way out.
+- Backlog, a find: with the focus on a year that is out of view, a change of look scrolls the list of the thread to that year. It was so before.
+- Backlog, a find: `node docs/plans/i7/faults.mjs` says "THE TESTS DID NOT RUN" for each fault. `playwright.config.ts` writes a line of `touched.mjs` before the report that the script reads. One fault by hand works: `FAULT=45 npx playwright test lib-thread`.
+
 **The change of look in the looks of the base (2026-12-29, step TK-44):** esc, grv, portfolio and rcl take 81 to 103 ms with the `picked-card` in view, and no change takes 2 s. The cause and its measures: `docs/plans/tk-44/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
-- **Backlog, a find: `thread` in view can still be red on a slow runner, in all looks.** Its tile has 414 elements and needs two rounds of styles and layout. Fewer of them on the board, or a fixed work in `swap-judge.ts` that has a second round too; then a planted slow look must be found at 1.0 and at 1.36.
 - Backlog, a find: when the pause is over the board dresses all that waits, a hundred tiles, in one go: 2 s at CPU 6x, and a tap in that time waits. In pieces, some tiles for each frame, it would not.
 - Backlog, a find: `board_compare.js`, one part in all looks, gives each root the whole sheet of the base. With `inFrame()` it would have the piece of its part alone.
 - For who measures: `node docs/plans/tk-44/frame.mjs picked-card 6` says what the frame of each look does. With each new part of the base look at "styles" there.
