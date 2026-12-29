@@ -122,7 +122,24 @@
 --a-sign-star: polygon(50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%); --a-sign-star-none: polygon(evenodd, 50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%, 50% 2.5%, 50% 17.2%, 60% 41.24%, 85.95% 43.32%, 66.18% 60.26%, 72.22% 85.58%, 50% 72.01%, 27.78% 85.58%, 33.82% 60.26%, 14.05% 43.32%, 40% 41.24%, 50% 17.2%);
 --a-sign-stars: path("M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74z"); --a-sign-stars-none: path(evenodd, "M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM8 2.75L9.6 6.6L13.75 6.93L10.59 9.64L11.55 13.69L8 11.52L4.45 13.69L5.41 9.64L2.25 6.93L6.4 6.6zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM28 2.75L29.6 6.6L33.75 6.93L30.59 9.64L31.55 13.69L28 11.52L24.45 13.69L25.41 9.64L22.25 6.93L26.4 6.6zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM48 2.75L49.6 6.6L53.75 6.93L50.59 9.64L51.55 13.69L48 11.52L44.45 13.69L45.41 9.64L42.25 6.93L46.4 6.6zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM68 2.75L69.6 6.6L73.75 6.93L70.59 9.64L71.55 13.69L68 11.52L64.45 13.69L65.41 9.64L62.25 6.93L66.4 6.6zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74zM88 2.75L89.6 6.6L93.75 6.93L90.59 9.64L91.55 13.69L88 11.52L84.45 13.69L85.41 9.64L82.25 6.93L86.4 6.6z");
 }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+[data-cell]:has(> [data-place]) {
+--a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+--a-tool-out: calc(12px - 4px * var(--a-dense));
+}
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--a-font-data); --a-size-label: var(--a-size-small); --a-weight-label: 400; --a-style-label: normal; --a-ink-label: var(--a-quiet); --a-font-hint: var(--a-font-data); --a-track-hint: normal;
+--a-field-shadow: none; --a-field-wrong: var(--a-field); --a-on-field-wrong: var(--a-ink); --a-off-field: var(--a-off); --a-drop-line: 1px;
+--a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-chosen-over: var(--a-ink); --a-mark-chosen: var(--a-on-chosen);
+--a-mark-ground: var(--a-over); --a-mark-edge: var(--a-ink); --a-mark-line: 1px;
+--a-thumb: var(--a-over); --a-thumb-edge: var(--a-ink); --a-thumb-line: 1px; --a-thumb-shadow: none; --a-corner-thumb: 50%; --a-way: var(--a-ink); --a-way-high: 1px; --a-way-full: var(--a-ink); --a-step: var(--a-ink);
+--a-size-name: calc(17px - 3px * var(--a-dense)); --a-weight-name: 400; --a-weight-month: 400; --a-weight-now: var(--a-weight-control);
+--a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%);
+--a-sign-lens: path(evenodd, "M6.500 0a6.500 6.500 0 1 0 3.900 11.700l4 4 1.400-1.400-4-4A6.500 6.500 0 0 0 6.500 0zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z");
+--a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-sign-later: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 1.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 1 1 0-13z");
+--a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); --a-sign-clock: path(evenodd, "M0 0h18v18H0V0zM1.500 1.500v15h15v-15zM8.250 4h1.500v4.500H13V10H8.250z");
+--a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
+--a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
+}
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) :where([data-part="button"]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 [data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
@@ -231,11 +248,6 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active)) { --fill: transparent; --on-fill: var(--fg); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="large-picture"] [data-el="seen"]) { background: transparent; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="field"] > [data-el="input"]) { --a-off: .36; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="field"] > [data-el="input"][aria-invalid="true"]) { box-shadow: inset 0 -1px var(--red); }
-@media (hover: hover) {
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="field"] > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"])) { box-shadow: 0 1px 0 var(--fg); }
-}
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="dialog"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="side-panel"]) { --a-size: 16px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="dialog"] [data-part="field"]) { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"]) { line-height: 1.1; letter-spacing: -.02em; }
@@ -243,12 +255,44 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="small-question"] > [data-el="said"] > [data-el="failed"])::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="close"])::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible) { outline-color: var(--red); }
-[data-cell]:has(> [data-place]) { --a-mark-chosen: var(--dot); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="title"]) { font-weight: calc(300 + 100 * var(--a-dense)); }
+[data-cell]:has(> [data-place]) { --a-track-hint: .04em; --a-off-field: .36; --a-mark-chosen: var(--dot); --a-weight-month: calc(300 + 100 * var(--a-dense)); --a-thumb: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) > [data-el="input"][aria-invalid="true"]) { box-shadow: inset 0 -1px var(--red); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is(:is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]), [data-part="switch-field"] > [data-el="item"]:has([aria-invalid="true"]))) { box-shadow: 0 1px 0 var(--red); }
 @media (hover: hover) {
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="date"]:hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"])))) { box-shadow: 0 1px 0 var(--fg); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"])), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"])))), [data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] > [data-el="item"]:hover:not(:has(:is(:disabled, [aria-invalid="true"])))) { box-shadow: 0 1px 0 var(--fg); }
 }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="date"]:has(> [data-el="input"][aria-invalid="true"])) { box-shadow: 0 1px 0 var(--red); }</style>
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="switch-field"] > [data-el="item"]:hover:not(:has(:disabled)), [data-part="date-range"] > [data-el="opener"]:hover:not(:active, [aria-expanded="true"], :disabled, [aria-disabled="true"]))) { background: var(--soft); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-el="error"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="failed"])::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="form"] > [data-el="errors"] > [data-el="heading"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="failed"])::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]) { border-radius: 0; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; box-shadow: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"])::before { border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]:checked)::before { rotate: 180deg; background-position: 0 0; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"][aria-invalid="true"]) { background: linear-gradient(var(--red) 0 0) 50% / 100% 3px no-repeat; }
+@media (prefers-reduced-motion: reduce) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"])::before { transition: none; }
+}
+@media (forced-colors: active) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]) { background: linear-gradient(ButtonText 0 0) 50% / 100% 1px no-repeat; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"])::before { background-image: linear-gradient(90deg, ButtonText 50%, Canvas 50%); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] > [data-el="input"]) { font-weight: 400; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="search"] > [data-el="input"]:focus-visible) { outline-offset: 4px; }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"])) { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="save"]:active:not(:disabled, [aria-disabled="true"])) { background: var(--red); color: var(--bg); box-shadow: none; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="checkbox"], [data-part="radio"]) > [data-el="item"]:active:not(:has(:disabled)) > [data-el="box"]) { background: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] caption) { font: var(--w-text) calc(var(--t-text) + 1px - 1px * var(--a-dense))/1.3 var(--sans); letter-spacing: normal; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="history"] > [data-el="title"]) { font-weight: var(--w-text); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > *) { --a-mark: var(--dot); --a-focus: color-mix(in srgb, var(--dot) 72%, var(--bg)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"] > [data-el="clear"])::before { clip-path: polygon(0 7%, 7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] [data-el="waiting"] [data-el="failed"])::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="cells-to-edit"] > [data-el="error"])::before, [data-cell][data-cell]:has(> [data-place]) :where([data-part="cells-to-edit"] tbody [aria-invalid="true"])::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible)) { box-shadow: 0 1px 0 var(--fg); }
+}</style>
 <style data-look="esc" media="not all">:host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;
@@ -404,7 +448,24 @@
 --a-sign-star: polygon(50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%); --a-sign-star-none: polygon(evenodd, 50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%, 50% 2.5%, 50% 17.2%, 60% 41.24%, 85.95% 43.32%, 66.18% 60.26%, 72.22% 85.58%, 50% 72.01%, 27.78% 85.58%, 33.82% 60.26%, 14.05% 43.32%, 40% 41.24%, 50% 17.2%);
 --a-sign-stars: path("M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74z"); --a-sign-stars-none: path(evenodd, "M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM8 2.75L9.6 6.6L13.75 6.93L10.59 9.64L11.55 13.69L8 11.52L4.45 13.69L5.41 9.64L2.25 6.93L6.4 6.6zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM28 2.75L29.6 6.6L33.75 6.93L30.59 9.64L31.55 13.69L28 11.52L24.45 13.69L25.41 9.64L22.25 6.93L26.4 6.6zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM48 2.75L49.6 6.6L53.75 6.93L50.59 9.64L51.55 13.69L48 11.52L44.45 13.69L45.41 9.64L42.25 6.93L46.4 6.6zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM68 2.75L69.6 6.6L73.75 6.93L70.59 9.64L71.55 13.69L68 11.52L64.45 13.69L65.41 9.64L62.25 6.93L66.4 6.6zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74zM88 2.75L89.6 6.6L93.75 6.93L90.59 9.64L91.55 13.69L88 11.52L84.45 13.69L85.41 9.64L82.25 6.93L86.4 6.6z");
 }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+[data-cell]:has(> [data-place]) {
+--a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+--a-tool-out: calc(12px - 4px * var(--a-dense));
+}
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--a-font-data); --a-size-label: var(--a-size-small); --a-weight-label: 400; --a-style-label: normal; --a-ink-label: var(--a-quiet); --a-font-hint: var(--a-font-data); --a-track-hint: normal;
+--a-field-shadow: none; --a-field-wrong: var(--a-field); --a-on-field-wrong: var(--a-ink); --a-off-field: var(--a-off); --a-drop-line: 1px;
+--a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-chosen-over: var(--a-ink); --a-mark-chosen: var(--a-on-chosen);
+--a-mark-ground: var(--a-over); --a-mark-edge: var(--a-ink); --a-mark-line: 1px;
+--a-thumb: var(--a-over); --a-thumb-edge: var(--a-ink); --a-thumb-line: 1px; --a-thumb-shadow: none; --a-corner-thumb: 50%; --a-way: var(--a-ink); --a-way-high: 1px; --a-way-full: var(--a-ink); --a-step: var(--a-ink);
+--a-size-name: calc(17px - 3px * var(--a-dense)); --a-weight-name: 400; --a-weight-month: 400; --a-weight-now: var(--a-weight-control);
+--a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%);
+--a-sign-lens: path(evenodd, "M6.500 0a6.500 6.500 0 1 0 3.900 11.700l4 4 1.400-1.400-4-4A6.500 6.500 0 0 0 6.500 0zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z");
+--a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-sign-later: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 1.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 1 1 0-13z");
+--a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); --a-sign-clock: path(evenodd, "M0 0h18v18H0V0zM1.500 1.500v15h15v-15zM8.250 4h1.500v4.500H13V10H8.250z");
+--a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
+--a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
+}
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) :where([data-part="button"]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 [data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
@@ -480,7 +541,41 @@
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="menu"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="popover"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="small-question"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="help-button"] > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="dialog"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="side-panel"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] > [data-el="box"]) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] :is([data-el="action"], [data-el="rest"])) { font-weight: var(--control-weight); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="button-group"]) { --a-size-control: 14px; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="button-group"]) { --a-size-control: 14px; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"]) { background: linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2)))); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]) { isolation: isolate; font-weight: var(--control-weight); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active))::before { z-index: -1; inset: 5px 6px; height: auto; border-radius: var(--radius); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active) > [data-el="mark"] > svg) { color: var(--accent); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:active)::before { background: none; }
+@media (forced-colors: active) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]))::before { background: none; box-shadow: none; border: 2px solid Highlight; }
+}
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--font-display); --a-size-label: 17px; --a-style-label: italic; --a-case-label: lowercase; --a-ink-label: var(--fg); --a-weight-name: var(--control-weight);
+--a-field-shadow: var(--shadow-sunk); --a-drop-line: 1.5px; --a-chosen-over: var(--accent); --a-mark-ground: var(--surface-sunk); --a-mark-edge: color-mix(in srgb, var(--fg) 72%, transparent); --a-mark-line: 1.5px; --a-step: var(--accent);
+--a-thumb: var(--slider-thumb); --a-thumb-edge: var(--ring); --a-thumb-shadow: var(--slider-thumb-shadow); --a-way: var(--slider-track); --a-way-high: var(--slider-track-size); --a-way-full: var(--slider-fill);
+}
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="date-range"], [data-part="date"], [data-part="time-field"], [data-part="at-name"]) > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="form-steps"] [data-el="fold"][popover]) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="checkbox"] [data-el="box"]:is(:checked, :indeterminate), [data-part="radio"] [data-el="box"]:checked)) { border-color: var(--lit); background: var(--lit); color: var(--on-lit); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"])::before { background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="save"]:active:not([aria-disabled="true"])) { box-shadow: var(--shadow-pressed); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="form"] [data-mended] > [data-el="to"]) { color: var(--a-quiet); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="at-name"]) > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="month"]) { --a-soft-more: var(--a-soft); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] > [data-el="input"]) { font-weight: var(--control-weight); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place]) { border-radius: var(--card-radius); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-part="table"]) { border-bottom: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] thead [aria-sort] > button:not(:active)) { color: var(--accent); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"]) { border-color: transparent; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] [data-el="page"][aria-current]:not(:active)) { background: var(--chip-on-bg); color: var(--accent); box-shadow: var(--shadow-pressed); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > *) { --a-soft: color-mix(in srgb, var(--on-lit) 6%, var(--lit)); }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > button:hover:not(:disabled, [aria-disabled="true"], :active)) { box-shadow: inset 0 0 0 2px var(--on-lit); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="work-table"] [data-tick], [data-part="own-columns"] [data-line] > label) > input:is(:checked, :indeterminate):not(:active, :disabled)) { --a-mark-edge: var(--lit); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > [data-el="said"]) { padding-inline-start: clamp(8px, 20cqi - 47px, calc(18px - 8px * var(--a-dense))); }</style>
 <style data-look="portfolio" media="not all">:host {
 --orange: #FF5A1F;
 --s1: 4px;
@@ -571,7 +666,24 @@
 --a-sign-star: polygon(50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%); --a-sign-star-none: polygon(evenodd, 50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%, 50% 2.5%, 50% 17.2%, 60% 41.24%, 85.95% 43.32%, 66.18% 60.26%, 72.22% 85.58%, 50% 72.01%, 27.78% 85.58%, 33.82% 60.26%, 14.05% 43.32%, 40% 41.24%, 50% 17.2%);
 --a-sign-stars: path("M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74z"); --a-sign-stars-none: path(evenodd, "M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM8 2.75L9.6 6.6L13.75 6.93L10.59 9.64L11.55 13.69L8 11.52L4.45 13.69L5.41 9.64L2.25 6.93L6.4 6.6zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM28 2.75L29.6 6.6L33.75 6.93L30.59 9.64L31.55 13.69L28 11.52L24.45 13.69L25.41 9.64L22.25 6.93L26.4 6.6zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM48 2.75L49.6 6.6L53.75 6.93L50.59 9.64L51.55 13.69L48 11.52L44.45 13.69L45.41 9.64L42.25 6.93L46.4 6.6zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM68 2.75L69.6 6.6L73.75 6.93L70.59 9.64L71.55 13.69L68 11.52L64.45 13.69L65.41 9.64L62.25 6.93L66.4 6.6zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74zM88 2.75L89.6 6.6L93.75 6.93L90.59 9.64L91.55 13.69L88 11.52L84.45 13.69L85.41 9.64L82.25 6.93L86.4 6.6z");
 }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+[data-cell]:has(> [data-place]) {
+--a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+--a-tool-out: calc(12px - 4px * var(--a-dense));
+}
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--a-font-data); --a-size-label: var(--a-size-small); --a-weight-label: 400; --a-style-label: normal; --a-ink-label: var(--a-quiet); --a-font-hint: var(--a-font-data); --a-track-hint: normal;
+--a-field-shadow: none; --a-field-wrong: var(--a-field); --a-on-field-wrong: var(--a-ink); --a-off-field: var(--a-off); --a-drop-line: 1px;
+--a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-chosen-over: var(--a-ink); --a-mark-chosen: var(--a-on-chosen);
+--a-mark-ground: var(--a-over); --a-mark-edge: var(--a-ink); --a-mark-line: 1px;
+--a-thumb: var(--a-over); --a-thumb-edge: var(--a-ink); --a-thumb-line: 1px; --a-thumb-shadow: none; --a-corner-thumb: 50%; --a-way: var(--a-ink); --a-way-high: 1px; --a-way-full: var(--a-ink); --a-step: var(--a-ink);
+--a-size-name: calc(17px - 3px * var(--a-dense)); --a-weight-name: 400; --a-weight-month: 400; --a-weight-now: var(--a-weight-control);
+--a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%);
+--a-sign-lens: path(evenodd, "M6.500 0a6.500 6.500 0 1 0 3.900 11.700l4 4 1.400-1.400-4-4A6.500 6.500 0 0 0 6.500 0zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z");
+--a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-sign-later: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 1.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 1 1 0-13z");
+--a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); --a-sign-clock: path(evenodd, "M0 0h18v18H0V0zM1.500 1.500v15h15v-15zM8.250 4h1.500v4.500H13V10H8.250z");
+--a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
+--a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
+}
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) :where([data-part="button"]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 [data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
@@ -641,11 +753,31 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="count"]:not([data-quiet]):has(> [data-el="number"])) { background: var(--orange); color: var(--on-orange); font-weight: 700; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="cut-words"]) { line-height: 1.35; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="record-facts"]) { --a-size: calc(16px - 2px * var(--a-dense)); }
+[data-cell]:has(> [data-place]) {
+--a-size-label: 12px; --a-weight-label: 700; --a-case-label: uppercase; --a-track-label: .06em; --a-ink-label: var(--ink); --a-font-hint: var(--sans); --a-weight-name: 700;
+--a-field-line: var(--row-rule); --a-size-field: calc(17px - 3px * var(--a-dense)); --a-field-wrong: var(--orange); --a-on-field-wrong: var(--on-orange); --a-drop-line: var(--row-rule); --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); --a-chosen-over: var(--orange); --a-mark-line: 2px; --a-step: var(--orange);
+--a-thumb: var(--orange); --a-thumb-line: 2px; --a-corner-thumb: 0px; --a-way-high: var(--band-rule);
+}
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]) > :not([data-el="box"])) { --a-ink: var(--on-orange); --a-quiet: var(--on-orange); --a-line: var(--on-orange); --a-accent: var(--on-orange); --a-on-accent: var(--orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="radio"] [data-el="box"]:checked) { background: var(--orange); color: var(--on-orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="edit-in-place"] [data-el="failed"]) { font-weight: 700; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]), [data-part="switch-field"]) > [data-el="error"]) { font-weight: 700; }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="bar"]) { --a-mark: var(--orange); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] > [data-el="input"]) { font-weight: 700; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-width: var(--band-rule) 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active))) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="stars"] [data-el="row"]) { margin-inline-start: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { border-bottom: var(--a-hair) solid var(--a-ink); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] thead :is(th, td)) { font: 700 12.5px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; border-bottom-width: var(--band-rule); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] thead th > button) { letter-spacing: inherit; text-transform: inherit; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] thead [aria-sort] > button:not(:active)) { background: var(--orange); color: var(--on-orange); text-decoration: none; --a-focus: var(--on-orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] [data-el="page"][aria-current]:not(:active)) { background: var(--orange); color: var(--on-orange); font-weight: 700; --a-focus: var(--on-orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] [aria-current])::after { content: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > *) { --a-mark: var(--orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="history"]) { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-small: 14px; --a-size-head: calc(27px - 4px * var(--a-dense)); }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -762,7 +894,24 @@
 --a-sign-star: polygon(50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%); --a-sign-star-none: polygon(evenodd, 50% 2.5%, 63.89% 35.89%, 99.93% 38.78%, 72.47% 62.3%, 80.86% 97.47%, 50% 78.62%, 19.14% 97.47%, 27.53% 62.3%, 0.07% 38.78%, 36.11% 35.89%, 50% 2.5%, 50% 17.2%, 60% 41.24%, 85.95% 43.32%, 66.18% 60.26%, 72.22% 85.58%, 50% 72.01%, 27.78% 85.58%, 33.82% 60.26%, 14.05% 43.32%, 40% 41.24%, 50% 17.2%);
 --a-sign-stars: path("M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74z"); --a-sign-stars-none: path(evenodd, "M8 0.4L10.22 5.74L15.99 6.2L11.59 9.97L12.94 15.6L8 12.58L3.06 15.6L4.41 9.97L0.01 6.2L5.78 5.74zM8 2.75L9.6 6.6L13.75 6.93L10.59 9.64L11.55 13.69L8 11.52L4.45 13.69L5.41 9.64L2.25 6.93L6.4 6.6zM28 0.4L30.22 5.74L35.99 6.2L31.59 9.97L32.94 15.6L28 12.58L23.06 15.6L24.41 9.97L20.01 6.2L25.78 5.74zM28 2.75L29.6 6.6L33.75 6.93L30.59 9.64L31.55 13.69L28 11.52L24.45 13.69L25.41 9.64L22.25 6.93L26.4 6.6zM48 0.4L50.22 5.74L55.99 6.2L51.59 9.97L52.94 15.6L48 12.58L43.06 15.6L44.41 9.97L40.01 6.2L45.78 5.74zM48 2.75L49.6 6.6L53.75 6.93L50.59 9.64L51.55 13.69L48 11.52L44.45 13.69L45.41 9.64L42.25 6.93L46.4 6.6zM68 0.4L70.22 5.74L75.99 6.2L71.59 9.97L72.94 15.6L68 12.58L63.06 15.6L64.41 9.97L60.01 6.2L65.78 5.74zM68 2.75L69.6 6.6L73.75 6.93L70.59 9.64L71.55 13.69L68 11.52L64.45 13.69L65.41 9.64L62.25 6.93L66.4 6.6zM88 0.4L90.22 5.74L95.99 6.2L91.59 9.97L92.94 15.6L88 12.58L83.06 15.6L84.41 9.97L80.01 6.2L85.78 5.74zM88 2.75L89.6 6.6L93.75 6.93L90.59 9.64L91.55 13.69L88 11.52L84.45 13.69L85.41 9.64L82.25 6.93L86.4 6.6z");
 }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+[data-cell]:has(> [data-place]) {
+--a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+--a-tool-out: calc(12px - 4px * var(--a-dense));
+}
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--a-font-data); --a-size-label: var(--a-size-small); --a-weight-label: 400; --a-style-label: normal; --a-ink-label: var(--a-quiet); --a-font-hint: var(--a-font-data); --a-track-hint: normal;
+--a-field-shadow: none; --a-field-wrong: var(--a-field); --a-on-field-wrong: var(--a-ink); --a-off-field: var(--a-off); --a-drop-line: 1px;
+--a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-chosen-over: var(--a-ink); --a-mark-chosen: var(--a-on-chosen);
+--a-mark-ground: var(--a-over); --a-mark-edge: var(--a-ink); --a-mark-line: 1px;
+--a-thumb: var(--a-over); --a-thumb-edge: var(--a-ink); --a-thumb-line: 1px; --a-thumb-shadow: none; --a-corner-thumb: 50%; --a-way: var(--a-ink); --a-way-high: 1px; --a-way-full: var(--a-ink); --a-step: var(--a-ink);
+--a-size-name: calc(17px - 3px * var(--a-dense)); --a-weight-name: 400; --a-weight-month: 400; --a-weight-now: var(--a-weight-control);
+--a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%);
+--a-sign-lens: path(evenodd, "M6.500 0a6.500 6.500 0 1 0 3.900 11.700l4 4 1.400-1.400-4-4A6.500 6.500 0 0 0 6.500 0zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z");
+--a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-sign-later: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 1.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 1 1 0-13z");
+--a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); --a-sign-clock: path(evenodd, "M0 0h18v18H0V0zM1.500 1.500v15h15v-15zM8.250 4h1.500v4.500H13V10H8.250z");
+--a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
+--a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
+}
 [data-cell]:has(> [data-place]) { --a-code: #101014; --a-code-ground: #fff; }
 [data-cell]:has(> [data-place]) :where([data-part="button"]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 [data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
@@ -834,15 +983,15 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"], :active)) { --tint: none; box-shadow: inset 0 0 0 2px var(--on); }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="menu"] > [data-el="item"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="toolbar"] > [data-part="button"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="cut-words"] > [data-el="all"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="help-button"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] :is([data-el="action"], [data-el="rest"])) { text-transform: var(--a-case-control); }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"])) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"])) {
 --a-over: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-faint: color-mix(in srgb, var(--wtx) 38%, var(--win)); --a-faint-over: var(--a-faint); --a-line: var(--wmut); --a-edge-box: var(--win); --a-mark: var(--orange); --a-bad: var(--orange); --a-focus: var(--wtx);
 --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-soft-more: color-mix(in srgb, var(--wtx) 24%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); background: var(--win); color: var(--wtx);
 }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="button"]:not([data-kind="quiet"], [data-part="toolbar"] > :is(:disabled, [aria-disabled="true"])), [data-part="field"] > :is([data-el="input"], [data-part="help-button"]))) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="button"]:not([data-kind="quiet"], [data-part="toolbar"] > :is(:disabled, [aria-disabled="true"])), [data-part="field"] > :is([data-el="input"], [data-part="help-button"]))) {
 --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-faint-over: var(--a-faint); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-bad: currentColor; --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx);
 }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="field"] > [data-el="input"]) { color: var(--ink); caret-color: var(--ink); }
-[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="toolbar"] > [data-part="button"]:not(:disabled, [aria-disabled="true"]), [data-part="field"] > [data-part="help-button"])), [data-cell][data-cell]:has(> [data-place]) :where([data-part="small-question"] > [data-el="foot"] > [data-part="button"]) { --a-focus: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="field"] > [data-el="input"]) { color: var(--ink); caret-color: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="menu"], [data-part="toolbar"] > [data-part="button"]:not(:disabled, [aria-disabled="true"]), [data-part="field"] > [data-part="help-button"])), [data-cell][data-cell]:has(> [data-place]) :where([data-part="small-question"] > [data-el="foot"] > [data-part="button"]) { --a-focus: var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="small-question"] > [data-el="foot"] > [data-kind="main"][aria-disabled="true"]) { --a-quiet: var(--wmut); --a-focus: var(--wtx); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="several-notes"] [data-el="rest"]) { border-color: var(--wmut); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="menu"] > [data-el="item"]) { background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
@@ -872,8 +1021,87 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-cell] > [data-place])::before { border-color: transparent; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="table-in-levels"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"])) { --a-over: var(--key); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="at-name"] > [data-el="box"]) { --a-mark: var(--orange); }
-[data-cell]:has(> [data-place]) { --a-chosen: var(--teal); --a-on-chosen: var(--on); }</style>
-<style>[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-cell]:has(> [data-place]) {
+--a-font-label: var(--sans); --a-size-label: var(--type-13); --a-case-label: lowercase; --a-font-hint: var(--sans); --a-weight-name: var(--weight-semibold);
+--a-drop-line: 1.5px; --a-chosen: var(--teal); --a-on-chosen: var(--on); --a-chosen-over: var(--teal); --a-mark-ground: var(--key); --a-mark-edge: var(--rim); --a-mark-line: 2px;
+--a-thumb: var(--cap); --a-thumb-edge: var(--rim); --a-thumb-line: 2px; --a-corner-thumb: 5px; --a-way: var(--win); --a-way-high: 12px; --a-way-full: var(--teal);
+}
+[data-cell][data-cell]:has(> [data-place]) :where(:is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]) > [data-el="input"][aria-invalid="true"], :is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]), [data-part="switch-field"] > [data-el="item"]:has([aria-invalid="true"]), [data-part="at-name"] > [data-el="input"][aria-invalid="true"], [data-part="upload"] [data-el="area"]:has(> [aria-invalid="true"]))) { border-color: transparent; background: linear-gradient(var(--key) 0 0) 50% / calc(100% - 8px) calc(100% - 8px) no-repeat border-box, repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--cap) 5px 10px) border-box; box-shadow: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="radio"] [data-el="box"]:checked) { background: var(--win); color: var(--teal); }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]) { background: var(--win); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"])::before { background: var(--cap); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"]:checked) { background: var(--teal); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="switch-field"] [data-el="input"][aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--red); }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="upload"] [data-el="bar"]) { background: var(--win); --a-quiet: var(--wmut); --a-mark: var(--orange); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]) { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); }
+}
+@media (hover: hover) and (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]:hover), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:hover), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]:hover) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="date-range"] [data-el="day"][data-is="in"]) { background: color-mix(in srgb, var(--teal) 34%, var(--key)); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"][data-now]) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="combobox"] [data-el="option"][aria-selected="true"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"][aria-selected="true"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"], [data-is="picked"])) { background: var(--teal); color: var(--on); --a-mark: var(--on); --a-focus: var(--on); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="time-field"], [data-part="at-name"]) [data-el="option"][aria-disabled="true"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"][aria-disabled="true"]) { background: none; box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
+}
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"], [data-part="time-field"], [data-part="at-name"]) [data-el="option"]:active:not([aria-disabled="true"])), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:active:not([aria-disabled="true"])) { background: var(--win); color: var(--wtx); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"][aria-selected="true"])::before { content: none; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="combobox"], [data-part="multiselect"]) [data-el="option"][data-now]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="date-range"], [data-part="month"]) [data-el="day"]:focus-visible), [data-cell][data-cell]:has(> [data-place]) :where([data-part="time-field"] [data-el="option"]:focus-visible) { outline-offset: -5px; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="form"] > [data-el="errors"], :is([data-part="date-range"], [data-part="month"]) [data-el="top"])) { --a-over: var(--win); --a-ground: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-bad: var(--orange); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); --a-faint-over: color-mix(in srgb, var(--wtx) 38%, var(--win)); border-color: var(--win); background: var(--win); color: var(--wtx); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="form"] > [data-el="errors"]:focus-visible) { outline-color: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"])) { --a-ink-label: var(--wmut); --a-mark-edge: var(--wmut); --a-way: color-mix(in srgb, var(--wmut) 45%, var(--win)); --a-step: var(--wtx); --a-field-edge: var(--wmut); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]) > :is([data-el="input"], button:not([data-el="show"]), [data-el="count"], [data-el="box"]), :is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]), [data-part="date-range"] > :is([data-el="opener"], [data-el="box"]), [data-part="at-name"] > :is([data-el="input"], [data-el="box"]), [data-part="switch-field"] > [data-el="item"], [data-part="any-colour"] > [data-el="input"], [data-part="upload"] [data-el="area"]:has(> [aria-invalid="true"]))) { --a-field-edge: var(--mut); --a-over: var(--body); --a-ink: var(--ink); --a-quiet: var(--mut); --a-faint-over: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-line: var(--led); --a-edge-box: var(--ink); --a-mark: var(--ink); --a-focus: var(--ink); --a-mark-edge: var(--rim); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-soft-more: color-mix(in srgb, var(--ink) 16%, transparent); --a-full: var(--win); --a-on-full: var(--wtx); color: var(--ink); }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="select"])::after, [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="search"])::before { background: var(--ink); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) :is([data-part="multiselect"] > [data-el="count"], :is([data-part="search"], [data-part="combobox"], [data-part="multiselect"]) > button:active, [data-part="date-range"] > [data-el="opener"]:is(:active, [aria-expanded="true"]))) { color: var(--wtx); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="month"] [data-el="day"]:not([data-is="picked"])) { --a-ink: var(--ink); --a-mark: var(--ink); --a-focus: var(--ink); --a-faint-over: color-mix(in srgb, var(--ink) 38%, var(--body)); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="month"] [data-el="day"]:not([data-is="picked"], [aria-disabled="true"], :active)) { color: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="popover"], [data-part="small-question"], [data-part="help-button"] > [data-el="box"], [data-part="several-notes"] > [data-el="box"], [data-part="work-table"] > [data-part="table"], :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"]) [data-part="comments"] [data-el="acts"] > [data-part="button"]) { --a-ink: var(--wtx); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-part="table"]) { --a-line: var(--wline); border-bottom: 0; border-radius: var(--r); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-part="table"]:focus-visible) { outline-color: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="popover"] [data-part="work-table"] > [data-part="table"]:focus-visible) { outline-color: var(--wtx); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] thead [aria-sort] > button:not(:active)) { color: var(--yellow); --a-soft: color-mix(in srgb, var(--wtx) 5%, transparent); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="cells-to-edit"] [data-field]) { --a-over: var(--key); --a-ink: var(--ink); --a-focus: var(--ink); --a-bad: var(--ink); color: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] :is(button:not(:active, [aria-disabled="true"], [aria-current]), [data-el="input"], [data-el="size"])) { --a-over: var(--body); --a-ink: var(--ink); --a-focus: var(--ink); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+@media (forced-colors: none) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] > [data-el="rows"])::after { background: var(--ink); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"]) { border-color: transparent; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] button:not(:active, [aria-disabled="true"], [aria-current])) { background: var(--key); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] button) { border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--body); text-transform: var(--a-case-control); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] button:focus-visible) { outline-offset: -5px; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] [data-el="page"][aria-current]:not(:active)) { background: var(--teal); color: var(--on); --a-focus: var(--on); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] [aria-current])::after { content: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] button[aria-disabled="true"]) { box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] button:hover:not(:active, [aria-disabled="true"], [aria-current])) { background: linear-gradient(var(--a-soft) 0 0), var(--key); }
+}
+[data-cell]:has(> [data-place]) { --a-tool-out: 0px; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="pagination"] > [data-el="step"]:first-child) { justify-items: center; padding-inline-start: 4px; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="own-columns"] > [data-el="box"]) { --a-line: var(--wline); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > *) { --a-mark: var(--orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"]:not([data-bare]) > [data-part="toolbar"] > [data-part="button"]) { --a-ink: var(--ink); --a-focus: var(--ink); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-faint: color-mix(in srgb, var(--wtx) 38%, var(--win)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="table-bar"] [data-part="toolbar"] > [data-kind="main"]:not(:active, :disabled, [aria-disabled="true"])) { --fill: var(--orange); --on-fill: var(--on); }
+@media (hover: hover) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="table-bar"] [data-part="toolbar"] > [data-kind="main"]:hover:not(:active, :disabled, [aria-disabled="true"])) { --tint: none; box-shadow: inset 0 0 0 2px var(--on); }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-table"] > [data-el="foot"] > button), [data-cell][data-cell]:has(> [data-place]) :where([data-part="own-columns"] :is([data-el="open"], [data-el="reset"])), [data-cell][data-cell]:has(> [data-place]) :where([data-part="act-on-many"] > button), [data-cell][data-cell]:has(> [data-place]) :where([data-part="table-bar"] [data-el="all-off"]) { text-transform: var(--a-case-control); }</style>
+<style>.root > [data-place="page"] { border-radius: 0 !important; }
+[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 12px * var(--a-dense)); min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 h1, h2:not([data-el]) { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 .thing { display: grid; gap: 16px; } .thing img { display: block; width: 100%; height: auto; } .thing p { margin: 0 0 12px; max-width: 34em; } .thing .price { font: 400 var(--a-size)/1.3 var(--a-font-data); } #trip { --row-view: 1; --row-shape: 16 / 9; }
