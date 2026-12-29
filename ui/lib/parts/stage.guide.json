@@ -85,7 +85,8 @@
     "large-picture",
     "compare",
     "file-preview",
-    "gallery"
+    "gallery",
+    "page-strip"
   ],
   "status": {
     "state": "progress",

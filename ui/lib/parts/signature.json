@@ -1,0 +1,75 @@
+{
+  "part": "signature",
+  "group": "inputs",
+  "source": "docs/plans/ar-23/README.md, the line \"Signature\", and WCAG 2.2, 2.1.1: what is drawn by hand has another way with the keyboard. No app has it yet",
+  "elements": {
+    "signature": "a fieldset; it is the part. disabled when nobody may sign now",
+    "label": "its legend",
+    "ways": "round the two ways, each in a label with its word in a span",
+    "way": "two native radios of one name, with the values draw and type, and form=\"\", so that they do not go out with a form. The library adds a number to the name, so that two signatures in one page do not share a choice. The one that is checked is the way it begins",
+    "paper": "an svg with viewBox=\"0 0 600 300\" and role=\"img\". What it is called when it is empty, drawn and typed: data-empty, data-drawn, data-typed with {words}",
+    "line": "a path in it: what is drawn",
+    "words": "a text in it, in the middle: what is typed",
+    "foot": "round the hint, the name and the button",
+    "hint": "a p: what one does, while one draws",
+    "name": "a label round the input",
+    "input": "a native text input: the name as it is to stand there. With a name it goes out with a form",
+    "clear": "a native button: takes away what one sees, and not that of the other way",
+    "told": "an empty p with role=\"status\": a screen reader hears in it that a drawing is there, and that it is gone. Nobody sees it"
+  },
+  "takes": {
+    "--signature-face": "the letters of a typed one, as a font: of the look or of the app. With none a script face of the device, and else the slanted one",
+    "--signature-line": "how thick the line of the hand is, on a paper of 600: 4 with none",
+    "--signature-wide": "how wide it gets at the most, 560px with none"
+  },
+  "layout": "signature.css: the ways, the paper, two to one, and one row under it. The hint and the field share one place, so to change the way moves nothing",
+  "states": {
+    "rest": "",
+    "hover": "way:hover, paper:hover, input:hover, clear:hover",
+    "focus": "way:focus-visible, input:focus-visible, clear:focus-visible",
+    "pressed": "way:active, clear:active",
+    "chosen": "way:checked, and data-way on the part",
+    "held": "data-held on the part: a stroke is on its way",
+    "empty": "data-is=\"empty\"",
+    "drawn": "data-is=\"drawn\"",
+    "typed": "data-is=\"typed\"",
+    "off": "clear[aria-disabled=\"true\"]: it is empty",
+    "disabled": "the fieldset is disabled",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{is, words}, at the end of each stroke, at each letter, after clear and when the way changes. is: empty, drawn or typed. It stops nothing"
+  },
+  "calls": {
+    "picture(el, {wide, ink, ground, type, air})": "a promise of a Blob, or of null when it is empty: a PNG cut to its ink, black, with nothing behind it. wide: px for the whole paper, 1200 with none; ink and ground: colours; type: \"image/jpeg\" with a ground; air: what is free round it",
+    "signatureOf(el)": "{is, words, path}: for an app that lets a person come back to a page that is not sent. The app keeps it, or does not",
+    "put(el, that)": "puts one there with no event. With nothing it is empty"
+  },
+  "keys": {
+    "Tab": "native: the ways are one stop, the field and the button one each",
+    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "native: the other way",
+    "Enter, Space": "native, on the button"
+  },
+  "gestures": {
+    "stroke": "with a finger, a pen or the mouse, on the paper: it draws. A point is a stroke too"
+  },
+  "rule": "nobody must draw: a typed name gives the same picture. The two ways are kept apart, so to change the way loses neither. What is drawn is kept in units of the paper and not of the screen, so it is the same on each. The picture is black on nothing, whatever the page looks like",
+  "sets": [
+    "d on the path, the words and their size in the text",
+    "data-is, data-way and data-held on the part, aria-label on the paper",
+    "aria-disabled on the button, a number at the end of the name of the radios, and the words that are heard"
+  ],
+  "controlled": "nothing changes in what one draws and types: that is no state of the app. The app does not write in the part while a stroke is on its way",
+  "front_draws": [
+    "a paper on which the ink has 4.5:1, and the line that one writes on",
+    "which of the two ways is chosen, in more than its colour",
+    "a focus mark with 3:1",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "stores a signature or sends it",
+    "says that it is valid: what a signature is worth is a question of the law and of the app",
+    "takes the scroll of the page while one types"
+  ]
+}
