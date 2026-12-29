@@ -7,8 +7,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 
-// tabs: of all workers together. A long run mostly waits, and a short one opens a page and works: beside short ones the longest runs passed the time of a test on GitHub, so the two stand in groups of their own
-const SHORT = { group: 16, tabs: 12 }, LONG = { group: 8, tabs: 8 }, MANY = 12; // controls, from which on a run is a long one
+// tabs: of all workers together. A long run mostly waits, and a short one opens a page and works: beside short ones the longest runs passed the time of a test on GitHub, so the long ones stand in groups of their own, with one tab for each of 4 workers
+const SHORT = { group: 16, tabs: 12 }, LONG = { group: 8, tabs: 4 }, MANY = 10; // controls, from which on a run is a long one
 // the check looks at a hit on an instrument by the clock, 40 ms after it and later, and on a full machine a short flash is gone by then. So they have one tab for each of 4 workers, and stand first in their file, with tests of one run after them:
 // before the tests of a tint and of the starter, which open more tabs, and before the groups of front-check.spec.ts
 const CLOCK = { group: 8, tabs: 4 };
