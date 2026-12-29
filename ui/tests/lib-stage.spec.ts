@@ -81,7 +81,7 @@ test('the work keeps its own layout, and an img in a picture its size', async ({
 test('the browser scrolls the place to a link with the focus: the work goes there, the page does not lose it, and the margin of a heading stays in the work', async ({ page }) => {
   const html = '<article style="width: 600px; height: 840px"><h1 style="margin-top: 60px">Roof</h1><a id="low" href="#low" style="position: absolute; top: 760px; left: 20px">low</a></article>'; await open(page, work(html), { css: CSS }); let b = await boxes(page); expect(b.work.y).toBeCloseTo(b.view.y, 0); expect(b.work.h, 'all of the place').toBeCloseTo(b.view.h, 0);
   const inside = async () => { const l = await page.locator('#low').boundingBox(), { view: v } = await boxes(page); return l!.y >= v.y - 1 && l!.y + l!.height <= v.bottom + 1; }, still = () => page.evaluate(() => { const v = (window as any).one('#part > [data-el="view"]'); return [v.scrollTop, v.scrollLeft]; });
-  await put(page, { zoom: 4, x: 0, y: 0 }); await page.locator('#low').evaluate(e => e.focus()); await expect.poll(inside).toBe(true); expect(await still()).toEqual([0, 0]); expect((await is(page)).y).toBeGreaterThan(.6); await press(page, 'Whole'); b = await boxes(page); expect(b.work.y).toBeCloseTo(b.view.y, 0); expect(b.work.bottom).toBeCloseTo(b.view.bottom, 0);
+  await put(page, { zoom: 4, x: 0, y: 0 }); await page.locator('#low').evaluate(e => e.focus()); await expect.poll(still).toEqual([0, 0]); await expect.poll(inside).toBe(true); expect((await is(page)).y).toBeGreaterThan(.6); await press(page, 'Whole'); b = await boxes(page); expect(b.work.y).toBeCloseTo(b.view.y, 0); expect(b.work.bottom).toBeCloseTo(b.view.bottom, 0);
   // the box scrolled before the library came
   await page.unrouteAll(); await open(page, work(html), { css: CSS, app: `one('#part > [data-el="view"]').scrollTop = 400;` }); b = await boxes(page); expect(b.work.y).toBeCloseTo(b.view.y, 0); expect(await still()).toEqual([0, 0]);
 });
@@ -105,7 +105,7 @@ test('a page of 6,000 words: a step of a hand asks a few elements and no word, p
   expect(await most(async () => { await page.mouse.down(); await page.mouse.move(x + 40, y + 40, { steps: 8 }); await page.mouse.up(); }), 'pulled').toBeLessThan(60);
   expect(await most(async () => { await page.keyboard.down('Control'); for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, -4); await page.waitForTimeout(16); } await page.keyboard.up('Control'); }), 'nearer').toBeLessThan(60); expect(await most(() => press(page, 'Down')), 'a button').toBeLessThan(60);
   expect(await page.locator('article span').first().evaluate(e => ['--picture-x', '--picture-zoom'].map(n => getComputedStyle(e).getPropertyValue(n))), 'no name goes down').toEqual(['', '']);
-  await page.mouse.down(); expect(await page.evaluate(() => ['[data-el="view"]', 'article'].map(s => getComputedStyle((window as any).one(s)).cursor)), 'nor the closed hand').toEqual(['grabbing', 'default']); await page.mouse.up();
+  await page.mouse.move(x, y); await page.mouse.down(); expect(await page.evaluate(() => ['[data-el="view"]', 'article'].map(s => getComputedStyle((window as any).one(s)).cursor)), 'nor the closed hand').toEqual(['grabbing', 'default']); await page.mouse.up();
 });
 test('the zoom stands one time in the library, and three components take it', () => {
   const lib = new URL('../lib/', import.meta.url), all = readdirSync(lib).filter(f => f.endsWith('.js')).map(f => [f, readFileSync(new URL(f, lib), 'utf8')]);
