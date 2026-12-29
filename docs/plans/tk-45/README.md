@@ -46,7 +46,7 @@ What does not depend on the machine, for one change (elements worked out, in how
 | esc | 656 in 3 | 457 in 2 |
 | scifi | 742 in 3 | 545 in 2 |
 
-The test, corrected by its own judge, five runs in a row, all green, none with a second measure:
+The test, corrected by its own judge, five runs in a row, all green, in the first two lists none with a second measure:
 
 - **Normal speed,** before the rule had a sheet of its own: the middle of the five runs is 99 to 131 ms for each look. So 140 holds for the middle of five runs and not for each single run: in five runs here the worst look had 155, 138, 158, 155 and 136, and in five of the reviewer 130, 163, 134, 165 and 164, each time another look. The commit before had 173 at worst in two runs of the reviewer.
 - **1.32 to 1.61 times slower,** the same code: 102 to 193 ms. The commit before was red in the same minutes: 182 to 265 in its second measure.
