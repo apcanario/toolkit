@@ -88,6 +88,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **`text-editor` in Safari:** Backspace takes the first line out of a heading or a list, and words that were copied in Safari bring plain spaces.
 - **`number-field` in Safari:** one less in an empty field begins at the least, as in the other browsers.
 - **`chart` and `button-group` in Safari** say no error in the console at a new size.
+- **The example of `tiles` goes to its panel when that is open.** It went there while the panel had no height yet, so on a phone the panel stayed under the edge of the screen. If you copied it, copy its script again.
+- **On the site** an example that was ready before its page stayed cut off at its foot.
 - **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `at-name` kept the old pick, `combobox` could lose the new words, `upload` had the old file back, and `text-editor` undid the reset. An error that came right after it went away. On a slow machine a person could meet it too.
 
 ## [0.5.0] - 2026-12-28

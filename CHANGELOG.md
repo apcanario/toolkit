@@ -1,12 +1,23 @@
 # Changelog
 
-## 2026-12-29 — TR-6: a train of three, TR-5, AR-23.6 and AR-23.5 (no version)
+## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
 TR-6 · 2026-12-29 · 16:57 to @@READY@@
-- Three pull requests that were done come to main in one, on top of TR-5 (#204). Nothing new is built, and their entries are below as they were.
+- Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
 - **`undo`, `page-strip` and `signature` stand in the shared lists,** beside `handles`. They were written before TK-43 was there, and a train moves nothing. Each list is one line of many words, so it was put together word by word from both sides and their common beginning.
 - **Two rows had written a number of parts into one test of the front check,** 127 and 128. TR-5 counts the parts there, and that stays.
+- **Three rows had repaired the same test of the drawer** (`ui/tests/lib-docs.spec.ts`), each in its way. That of TK-51 stays: it waits for the end of the slide and for each example, and looks after the close too. The press on trial of AR-23.6 is not there any more, and the wait of TR-5 is the same as that of TK-51.
 - The board says 137 shown and 110 parts now. Each generated file was made again: the board, the access table, the DESIGN.md files, the copies of the template and the pages beside the plans.
-- **AR-22.1 (#202) and TK-51 are not in it.** When the first two were merged in, at 17:00 UTC, #202 had red checks of its own and TK-51 had no pull request.
+- **AR-22.1 (#202) is not in it.** When the first two were merged in, at 17:00 UTC, it had red checks of its own.
+
+## 2026-12-29 — TK-51: three tests of the site that came and went (no version)
+TK-51 · 2026-12-29 · 16:31 to 17:25 UTC · 54 min
+- **Two faults of the page, repaired.**
+  - The example of `tiles` went to its panel at the moment it opened, when the panel was 0 px high. It grew to 150 px after that and ended 76 px under the window, in 17 of 17 runs. It goes there after the motion now.
+  - An example that was ready before the script of its page said its height to nobody, and stayed cut off at its foot: 7 of 96 runs on a busy machine, 170 px where 195 were needed. It says it once more when the page hears (`ui/docs/try.js`). A new test holds the script of the page back, and was red 8 of 8 before.
+- **"drawer: the live one plays in its tile":** the drawer does not move the page. The test pressed "Close" in the last pixel of the slide, and Playwright tried again and scrolled the page itself first: 472 px, the same number as in job 162626041855. It waits for the end of the slide now. A second cause: an example over it that loads late makes the page 90 px lower.
+- **"bloom: a swipe that begins on the live part":** the page had 109 px to go under the place where the finger began. The two examples over it get 8 and 48 px lower when they load, and 109 less 48 is the 61 that was seen; the test asks for more than 100. The examples are loaded first now, and the finger has 209 px.
+- **"an example that brings something into view itself":** it was right to be red. It was green when it looked in the middle of the motion. It asks now when all stands still.
+- Each of them is green 40 of 40 with 16 at a time, and red 16 of 16 with a planted fault: the site that does not put the page back when the drawer opens, and a page that moves while the drawer closes; a part that swallows the finger; the old example of `tiles`, and one that goes nowhere. The test of the drawer looks after the close too now. No limit and no time to wait is longer.
 
 ## 2026-12-29 — AR-23.5: page strip and signature (no version)
 AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min

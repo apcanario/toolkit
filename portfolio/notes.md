@@ -1110,8 +1110,16 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** on the first picture the bar over the pages was a dark box with no edge in esc, and in grv the grips of the pages lay over it. In portfolio the name of the field had 12 px. In rcl the frame of the focus on "Delete" cut the words beside it. The name "Page strip" has the word "Strip" in it, so a test of the board found two buttons. A fresh reviewer found three errors and eleven smaller things. A no of the app that came late put back the whole old state, so steps that were made since then were lost, and "Undo" could then take a page for good; now only the refused step goes, also from the way back. With an app that draws the state itself "Undo" was dead. And a number in the field for the place stopped the form round it.
 - **Picture:** `docs/plans/ar-23/phone-5.jpg`, `docs/plans/ar-23/desktop-5.jpg`, `docs/plans/ar-23/themes-5.jpg`
 
-### TR-6: a train of three
-- **Changed:** nothing new. TR-5, AR-23.6 and AR-23.5 come to main together, so the long tests run one time for all.
+### TK-51: three tests of the site that came and went
+- **Changed:** the example of `tiles` goes to its panel when that is open; an example on the site says its height again when its page can hear it; three tests ask when the page stands still.
+- **Decision:** the example waits for the end of the motion and then scrolls. Lost: to scroll at once to a height that is worked out before, for each app that copies the example would have to do the sum. The example speaks again, and the page does not ask, for the script of the page has a limit of weight and is near it.
+- **Numbers:** `tiles` red 36 of 40 before, 40 of 40 green after. The move of the page in the drawer test 472 px, which is what Playwright scrolls for its second try. Bloom 109 px of room, less 48 for an example that loads late, is the 61 of the notes. Cut-off examples in 7 of 96 runs (`CHANGELOG.md`).
+- **Went wrong:** a test with a green now and then was taken for a test with a red now and then. Load alone never brought two of the three back, in 40 and 170 runs. The first planted fault for the drawer changed nothing, and the reason was good: the site puts the page back in the same click. And 2 runs of 16 that were green began 25 px higher than the others: that was the example that stayed cut off, which nobody had looked for.
+- **Picture:** none.
+
+### TR-6: a train of four
+- **Changed:** nothing new. TR-5, AR-23.6, AR-23.5 and TK-51 come to main together, so the long tests run one time for all.
 - **Decision:** the three new components stay in the shared lists. Lost: to move them to files of their own on the way, for a train changes nothing.
-- **Decision:** two more branches were asked for if they were ready, and they were not; the train did not wait.
+- **Decision:** three rows had repaired one test, each alone on one day, and the repair with the most causes stays. Lost: all three on top of each other, for a press on trial would hide a button that is covered.
+- **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
