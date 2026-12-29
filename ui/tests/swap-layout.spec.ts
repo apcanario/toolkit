@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { DESK, FORM, LOOKS, MODES, PARTS as OLD } from './looks';
 import { drawnAfter } from './drawn';
+import { otherWidth } from './other-width';
 import { standsStill } from './stands-still';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
@@ -18,13 +19,15 @@ const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.
 // [width, height, tiles in the first row, in a full row]. On a phone there are two columns, and since AR-18.38 no two small tiles stand beside each other: `stars` came between `slider` and `switch`, and one that is alone takes the whole row. So the columns are asked of the grid
 const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 1], [390, 844, 1, 1], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
 
-// the looks in two halves; each begins with the first look, which all the others are held against
-const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
+// the looks in five parts; each begins with the first look, which all the others are held against
+const FIFTHS = [0, 1, 2, 3, 4].map(q => [LOOKS[0], ...LOOKS.slice(1).filter((_, i) => i % 5 === q)]);
 
 const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const root = host.shadowRoot!, box = (e: Element) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height].map(n => Math.round(n * 10) / 10); };
   // a part that waits for its drawing in this look: what says so fills the tile
   const says = (c: HTMLElement) => c.hasAttribute('data-board-waits') ? c.parentElement!.querySelector<HTMLElement>('[data-board-undrawn]') : null;
+  // only what stands in a flex container shrinks. To ask the others too makes the browser lay out the page two times for each button
+  const shrinks = (e: Element) => { let up = e.parentElement; while (up && getComputedStyle(up).display === 'contents') up = up.parentElement; return getComputedStyle(e).flexShrink !== '0' && (!up || /flex/.test(getComputedStyle(up).display)); };
   return {
     page: document.documentElement.scrollWidth,
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
@@ -32,27 +35,30 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
     grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(says(c) ?? c.querySelector(':scope > :not(dialog, [popover], [data-part="toast"])')!)])),
     over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => !c.closest('[data-cell="table"]')).filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
     // a flex column makes a control smaller than its look says, and no engine calls that an overflow
-    squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility()).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
+    squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility() && shrinks(e)).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
     // the value of a pick in levels is an input that nobody sees and no key reaches; its button is measured
     small: [...root.querySelectorAll<HTMLElement>('[data-cell] :is(button, summary, input)')].filter(e => e.checkVisibility() && !e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')).map(e => { const r = (e.closest('label') ?? e).getBoundingClientRect(); /* the words of a checkbox are its place to tap too */ return { name: e.textContent || e.ariaLabel || e.id, size: e.matches('[data-part="month"] [data-el="day"]') && r.width >= 36 ? r.height : Math.min(r.width, r.height) }; /* seven days stand in a row: in a tile of 288 px each has a seventh of it, and the full height */ }).filter(x => x.size < 44),
     bar: [...document.querySelectorAll('#bar button')].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, Math.min(r.width, r.height)]; }),
   };
 });
 
-for (const [width, height, first, full] of SIZES) for (const [half, looks] of HALVES.entries()) test(`${width} x ${height}: no horizontal scroll, full tiles in order, targets of 44 px, the same place in each look and mode, half ${half + 1} of the looks`, async ({ page }) => {
-  await page.setViewportSize({ width, height });
-  let cells: unknown;
-  for (const look of looks) for (const mode of MODES) {
-    await page.goto(`${FILE}?theme=${look}&mode=${mode}`);
-    await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); // the real fonts: another face is wider
-    const m = await measure(page), at = `${look} ${mode}`;
+// A page is opened one time for all widths: opening it takes ten times as long as all that is asked of it. Each look and mode begins at the next width, so each width is one that a page was opened with too.
+// A tile that is far from the screen hears of a new width when it comes near (content-visibility). So after the first width, which is asked as the page came, all of them are laid out.
+for (const [fifth, looks] of FIFTHS.entries()) test(`each width: no horizontal scroll, full tiles in order, targets of 44 px, the same place in each look and mode, part ${fifth + 1} of ${FIFTHS.length} of the looks`, async ({ page }) => {
+  const places: Record<number, unknown> = {};
+  let turn = fifth * 2;
+  for (const look of looks) for (const mode of MODES) { const from = turn++ % SIZES.length; for (const [n, [width, height, first, full]] of [...SIZES.slice(from), ...SIZES.slice(0, from)].entries()) {
+    await page.setViewportSize({ width, height });
+    if (!n) { await page.goto(`${FILE}?theme=${look}&mode=${mode}`); await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); } // the real fonts: another face is wider
+    else await otherWidth(page);
+    const m = await measure(page), at = `${look} ${mode}, ${width} x ${height}`;
     expect(m.page, at).toBe(width);
     expect(Object.keys(m.cells)).toEqual(PARTS);
     expect(m.grounds, `${at}: a tile that its look does not fill`).toEqual(m.cells);
     expect(m.over, `${at}: content that does not fit`).toEqual([]);
     expect(m.squeezed, `${at}: a control that its tile makes smaller`).toEqual([]);
     expect(m.small, `${at}: a small target`).toEqual([]);
-    expect(m.cells, `${at}: a tile that moved`).toEqual(cells ??= m.cells);
+    expect(m.cells, `${at}: a tile that moved`).toEqual(places[width] ??= m.cells);
     for (const [top, bottom, size] of m.bar) { expect(top).toBeGreaterThanOrEqual(0); expect(bottom).toBeLessThanOrEqual(height); expect(size).toBeGreaterThanOrEqual(44); }
     // it goes on under the first screen, and a tile that is cut shows it: at the edge of the window, or at that of the bar at its foot
     const bar = Math.min(...m.bar.map(b => b[0])), edge = width < 720 ? bar : height;
@@ -62,7 +68,7 @@ for (const [width, height, first, full] of SIZES) for (const [half, looks] of HA
     expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
     if (width === 360 || width === 390) expect(await page.locator('#grid [data-board-tiles]').first().evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 'columns on a phone').toBe(2);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
-  }
+  } }
 });
 
 test('the board has the groups of lib/groups.json in their order, each part of it in the group of its contract, and the switch of the sound where parts sound', async ({ page }) => {
@@ -167,7 +173,12 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
       await page.locator('#group-inputs').evaluate(e => e.scrollIntoView({ behavior: 'instant' }));
     }
     await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core') });
-    const found = await page.evaluate(async () => (await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`));
+    // All of the page is read while all is closed. With the three open the rest is the same page, so there the sheet, the note and the field with its error are read, what opened them, and the bar over the page
+    const found = await page.evaluate(async open => {
+      const grid = document.getElementById('grid')!.shadowRoot!, three = ['dialog[open]', '[data-el="note"]:popover-open', '[data-cell="field"]:has([data-el="error"]:not([hidden]))'].map(s => grid.querySelector(s)), lost = three.findIndex(e => !e);
+      if (open && lost >= 0) return [`not open: ${['the sheet', 'the note', 'the error'][lost]}`];
+      return (await (window as any).axe.run(open ? { include: [...three, ...grid.querySelectorAll('[data-opens], [data-toasts]'), document.getElementById('bar')] } : document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((v: any) => `${v.id}: ${v.nodes.map((n: any) => n.target.flat().join(' ')).join(' | ')}`);
+    }, open);
     expect(found, `${look} ${mode}${open ? ', open' : ''}`).toEqual([]);
   }
 });

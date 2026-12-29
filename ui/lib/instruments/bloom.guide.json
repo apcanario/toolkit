@@ -9,7 +9,7 @@
     {"say": "a person draws or drags the lines", "instead": "touch-pad", "why": "a tap here only picks; it moves nothing"},
     {"say": "things are on or off at a time, with nothing between", "instead": "step-grid", "why": "a line says that there is a way from one value to the next"},
     {"say": "only the values of this moment count", "instead": "strip", "why": "a strip has no time"},
-    {"say": "the lines are numbers of the past that a person reads", "instead": "none", "why": "a chart has axes with words, and the library does not have it yet"}
+    {"say": "the lines are numbers of the past that a person reads", "instead": "chart", "why": "a chart has axes with words, and the numbers in a table"}
   ],
   "app_gives": [
     "the clock and the frame: call draw(part) in it, for the component never draws by itself",
@@ -38,6 +38,6 @@
     "all stages have one length",
     "lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can"
   ],
-  "related": ["radar", "strip", "touch-pad", "step-grid"],
+  "related": ["chart", "radar", "strip", "touch-pad", "step-grid"],
   "status": {"state": "done", "since": "76e91f4", "reviewed": null}
 }

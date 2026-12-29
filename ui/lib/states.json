@@ -7,6 +7,6 @@
     "todo": {"name": "Not done yet", "means": "It is planned. There is no page yet."}
   },
   "coming": [
-    {"part": "charts", "group": "lists", "state": "todo", "is": "Lines, bars and points.", "from": "charts"}
+    {"part": "bars-and-points", "group": "lists", "state": "todo", "is": "Two more kinds of chart.", "from": "charts"}
   ]
 }

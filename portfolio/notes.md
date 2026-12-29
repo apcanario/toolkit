@@ -880,6 +880,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.43: charts, lines
+- **Changed:** `chart`, the numbers of a table as lines, with the table in it.
+- **Decision:** the picture is drawn from the cells of the native table that stands under it, so the two cannot say different things, and with no script the table is there. Lost: numbers in the script and a table beside them. What is read stands over the plot. Lost: a box at the mouse, which covers the lines. Bars and points become two more kinds of the same component. Lost: three components with one table each.
+- **Numbers:** 86 planted faults in the code (`docs/plans/ar-18/faults-43.mjs`) and 5 in the look (`ui/tests/front-check.spec.ts`), each found. No theme adds a rule over the base.
+- **Went wrong:** three of the first 66 planted faults were not found, and one of them was a plot upside down: the test read the numbers back by the words of the axis, which were upside down too. The front check found that the axis kept its places when the letters got another size, and that the triangle of the browser before "The numbers as a table" could not be measured, so the base draws its own. In portfolio the grid was as black as the lines. A fresh reviewer found three errors: a language tag as `en_US` stopped the whole library on the page, a table with "1,204" in each cell said "No orders yet" and hid the table, and of two rows named "Mon" the hand jumped to the first. My repairs of these brought two new ones, which its second look found. The chart also measured itself at each change of look far out of view; now it waits until a person comes near.
+- **Picture:** `docs/plans/ar-18/phone-43.jpg`, `docs/plans/ar-18/desktop-43.jpg`, `docs/plans/ar-18/themes-43.jpg`
 ### AR-18.41: a text editor
 - **Changed:** `text-editor`, a field for a text with headings, lists, bold, italic and links, with its tools in a bar.
 - **Decision:** what is pasted is read as data and drawn anew, with new nodes of nine kinds. Lost: a list of what is bad, which has a hole one day. The value stands in a native textarea, so a text that was saved is cleaned before it is in the page.
@@ -938,6 +944,20 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** with the letters 700 ms late 80 of 80 loads over the limit of 0.01 before, 0 of 80 after; the largest 0.01255 before and 0.00166 after (`CHANGELOG.md`). The limit is the same.
 - **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
 - **Picture:** none, for the last picture is the same to the pixel.
+
+### TK-38: the tests of the front check run side by side
+- **Changed:** how the tests of the front check wait. Each makes the same run as before.
+- **Decision:** runs side by side in each worker, long and short ones apart, the instruments with the load they had, and a run as one step for the test runner. Lost: 12 tabs for all, which was faster and missed a planted fault; and a tab that is used again, for 3 %.
+- **Numbers:** 570 tests on four processors, 680 and 604 s before, 449 s after. With the long ones side by side too it was 402 to 426 s, and they came to 27 s of their 30 on GitHub. There 617 s before and 498 s after, one run each. The aim was 60 %.
+- **Went wrong:** the first good number, 53 %, did not hold. On GitHub a flash of 0.4 s was over before the crowded check looked, and the longest runs passed their 30 s. And the machine itself was up to a sixth faster or slower from one run to the next, so single runs had led the choice of what to try.
+- **Picture:** none, for nothing that a person sees changed.
+
+### TK-40: the checks do not grow with each component
+- **Changed:** what a pull request looks at, and on which machine. main looks at all, as before.
+- **Decision:** a list of files that are known to concern one component or none, and for each other file all is checked. Lost: a list of files that concern all, for a file that nobody thought of would be left out without a word; and a third worker for the board, which was faster and turned two tests red.
+- **Numbers:** on GitHub, main at e63eeda beside run 52474332299 of the pull request, all tests in both: `front` 14.0 and 9.9 min; the four parts of `board` 15.4, 8.0, 6.7 and 19.8 min, and 15.9, 12.8, 11.9 and 15.3 with the 12 looks in them, before the board at each width got faster and the parts were cut by real times. The same machine: `front` for a change of one component 30 s. Two test components more: 1 to 2 s in `front`, no planted fault more in `ui`, and 22 tests more in `board`, whose pages with all components took between 4.3 s less and 2.8 s more in two pairs of runs, which is the noise of the machine.
+- **Went wrong:** the first graph of who takes what from whom was too wide, for a word like `date` or `row` stands in many files, and then one was missing, which its own test found. The review found two ways past the choice: a component that came onto a page by the import of another one, and four jobs that could each cut another list.
+- **Picture:** none, for nothing that a person sees changed.
 
 ### TK-37: the front check does no work two times
 - **Changed:** the check of all looks. It says the same and takes 55 % of the time.
