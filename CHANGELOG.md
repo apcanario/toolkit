@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
-AR-24.1 · 2026-12-29 · 21:24 to 22:10 UTC · 46 min
+AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
 - **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.
 - **A script writes them from the contracts** (`node ui/types.mjs`). 136 contracts have one entry more, `types`; no other word of them is changed, but for the `events` of three: `sheet` says that it sends `partchange` with `data-controlled` (before, only its `controlled` said it), `error-page` that `message` is in it, and `pick-rows` that `span` comes round a `huge-table`.
 - **`node ui/check.mjs` is red when these part:** the words of a contract, its types, and the file; and when the code sends a name, or lacks a function, that the types do not say. A name that the code sends no more, and a new function, it does not see. It takes 0.3 s more. `ui/tests/types-kit.spec.ts` plants ten faults and finds each, and builds a small app; it runs in the job `ui`, and nothing is new in `units (ui drift release)` but one short test.
