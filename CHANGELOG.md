@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.46: a plan with bars (no version)
-AR-18.46 · 2026-12-29 · 08:19 to 10:41 UTC · 2 h 22 min (30 min of it a wait for the checks)
+AR-18.46 · 2026-12-29 · 08:19 to 11:17 UTC · 2 h 58 min (58 min of it a wait for the checks)
 - **`plan`:** bars on a line of time, one for each piece of work, with the days, the weeks, the months or the years over them, as many as have room. The native list stands in the component and is the only place of the days. With no script it is there, open.
 - **It moves by key, by button, by mouse and by finger.** A press or Enter takes a bar into the hand, the arrows move it by a day, with Shift they change its length, Enter puts it down and Escape brings it back. Six buttons do the same. The app hears it one time, and a write that fails puts the bar back.
 - **Right with no colour:** what waits is empty, what is done is full, what is late has strokes, a point in time is a square on its corner, and a word stands beside the name. The front check measures it.
