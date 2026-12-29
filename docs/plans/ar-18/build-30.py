@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "error-page", "used-space")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 choice = lambda of, name, items: f'<div data-part="choice" data-el="choice" class="picks" id="{of}" aria-label="{name}">' + "".join(f'<button type="button" data-el="item" class="btn" value="{v}">{w}</button>' for v, w in items) + "</div>"
 
 

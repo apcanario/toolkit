@@ -10,8 +10,8 @@
     "text": "why, or what is still safe",
     "again": "optional, hidden, in said: other words, that stand in the place of text after a try that did not work",
     "ways": "a div with one or two ways on, the best one first",
-    "action": "optional, in ways: one native button that tries again",
-    "offer": "optional, in ways: a native a that leads on",
+    "action": "optional, in ways: one native button that tries again, with data-kind=\"main\"",
+    "offer": "optional, in ways: a native a that leads on, with data-part=\"button\", so that a look draws both ways as buttons",
     "trace": "optional: a line for the one who helps, with number in it",
     "number": "optional, in trace: the number of the fault. One press marks all of it"
   },

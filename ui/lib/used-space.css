@@ -14,3 +14,5 @@
 :where([data-part="used-space"][data-small]) > :where([data-el="bar"]) { grid-area: 1 / 2; }
 [data-part="used-space"][data-small] { position: relative; } [data-part="used-space"][data-small] > [data-el="label"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="used-space"][data-small] > [data-el="said"] { display: none; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="used-space"]) { justify-self: stretch; }

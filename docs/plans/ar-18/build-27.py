@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "popover", "person", "cut-words")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 PIC = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath fill='%23d8433f' d='M0 0h88v88H0z'/%3E%3Cpath fill='%23101014' d='M60 30a19 19 0 1 1-38 0a19 19 0 0 1 38 0zM6 88V60h70v28z'/%3E%3C/svg%3E"
 
 

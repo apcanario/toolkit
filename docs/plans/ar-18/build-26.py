@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "edit-list", "count", "move-by-hand")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 WORK = (("glaze", "Glaze the bowls for the school", "2 h"), ("oven", "Heat the oven", "40 min"), ("boxes", "Fold the boxes", "1 h"), ("van", "Load the van", "20 min"), ("call", "Call the mill about the flour", "10 min"), ("shelf", "Put up the shelf in the shop", "1 h"))
 ONE = lambda value, name, time: f'<li data-el="row" class="d-rank" data-value="{value}"><button type="button" data-el="handle" class="d-grip" aria-label="Move {name}"></button><span data-el="name" class="d-task">{name}</span><span data-el="end" class="d-long">{time}</span><button type="button" data-el="up" class="d-nudge" aria-label="{name}: up"></button><button type="button" data-el="down" class="d-nudge d-sinks" aria-label="{name}: down"></button></li>'
 SAYS = 'data-taken="{name} is in your hand, place {at} of {total}" data-text="Place {at} of {total}" data-put="{name} is at place {at} of {total} now, it was at {from}" data-back="{name} is back at place {at}"'

@@ -17,7 +17,7 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 
 PARTS = ("button", "choice", "field", "top-bar", "pick-in-levels", "product-menu")
-SHEETS = ("components.css", "plain.css", "extra.css", "desk.css")
+SHEETS = ("components.css", "plain.css", "extra.css")
 PLACES = {
     "Portugal": {"Braga": ("Avenida Central", "Rua do Souto"), "Coimbra": ("Rua Ferreira Borges", "Rua Larga"), "Évora": ("Rua Cinco de Outubro",), "Faro": ("Rua de Santo António",), "Lisbon": (),
                  "Porto": ("Avenida dos Aliados", "Rua de Cedofeita", "Rua das Flores", "Rua Formosa", "Rua de Miragaia", "Rua do Almada", "Rua de Santa Catarina", "Rua de São Bento")},

@@ -11,7 +11,7 @@
     "month": "Month", "date": "Date",
     "any-colour": "Any colour", "stars": "Stars",
     "at-name": "Name with @", "foot-bar": "Foot bar",
-    "text-editor": "Text editor", "picture-row": "Picture row", "chart": "Chart", "qr-code": "QR code",
+    "text-editor": "Text editor", "picture-row": "Picture row", "chart": "Chart", "plan": "Plan with bars", "qr-code": "QR code",
     "doors": "Doors", "compare": "Compare"},
   "instruments": ["handpan", "touch-pad", "harmony-pad", "dial", "fader", "number-drag", "step-grid", "queued-switch", "radar", "bloom", "strip", "sphere", "picked-card", "thread", "filter-rail", "sphere-swap", "task-cards", "role-rows", "facets", "ladder", "glossary", "picture-dictionary", "film", "language", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps"]
 }

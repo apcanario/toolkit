@@ -86,15 +86,15 @@ An instrument that a look does not draw is a note and no fault.
 - `hit size`: the words of a checkbox count as its place, and a link in a text has the height of its line.
 - It does not see the open list of a select: that is the browser's.
 
-**What opens beside its button** (menu, popover, tooltip) is drawn in `desk.css`, and is looked at closed and open. The menu has the states off, on (a tick) and "level below open". The place is the library's: `tests/lib-hang.spec.ts` holds it, in the middle, at each edge, in a box that scrolls and over a dialog.
+**What opens beside its button** (menu, popover, tooltip) is drawn by the base (`lib/draw/`), and is looked at closed and open. The menu has the states off, on (a tick) and "level below open". The place is the library's: `tests/lib-hang.spec.ts` holds it, in the middle, at each edge, in a box that scrolls and over a dialog.
 
-**The toolbar and the long form** are drawn in `desk.css` too. The toolbar is looked at in tiles of 288 to 595 px, so with a menu for the rest and without; its places are read after the library has put away what does not fit. The form is looked at as it opens, and a second time after an empty one is sent, in a higher tile: the list of errors, a line that is repaired, the errors at the fields, dense, from right to left and with longer words.
+**The toolbar and the long form** are drawn by the base (`lib/draw/`) too. The toolbar is looked at in tiles of 288 to 595 px, so with a menu for the rest and without; its places are read after the library has put away what does not fit. The form is looked at as it opens, and a second time after an empty one is sent, in a higher tile: the list of errors, a line that is repaired, the errors at the fields, dense, from right to left and with longer words.
 
-**The tag, and search and pick** are drawn in `desk.css` too. The field is looked at closed and open: an answer that is marked, picked, off; then the two lines under the list, while it waits and with none found. What lies in an open popover is cut by nothing that stands round it in the markup.
+**The tag, and search and pick** are drawn by the base (`lib/draw/`) too. The field is looked at closed and open: an answer that is marked, picked, off; then the two lines under the list, while it waits and with none found. What lies in an open popover is cut by nothing that stands round it in the markup.
 
 **Pick many, and the bar at the top** are drawn there too. The bar is looked at three times: folded in the tile of a phone, with the box of its pages open, and in 760 px, where all of it must stand in the row. The link to the content is looked at while it has the focus: at all other times the library hides it.
 
-**Progress and waiting** are drawn in `desk.css` too. Each is looked at at work and at both ends: its words are there, a good end of `waiting` is not seen, and with no colour the bar at work, the one with no known end and the one that failed are three different pictures.
+**Progress and waiting** are drawn by the base (`lib/draw/`) too. Each is looked at at work and at both ends: its words are there, a good end of `waiting` is not seen, and with no colour the bar at work, the one with no known end and the one that failed are three different pictures.
 
 **State** is drawn there too. Each of its six kinds has a sign that one sees (3:1), and no two signs have one form when the colour is out of the picture. In the narrowest column no word breaks into letters.
 
@@ -134,7 +134,9 @@ An instrument that a look does not draw is a note and no fault.
 
 **Doors, and compare** are drawn there too, by the base in each theme with a `theme.css`. Of the doors each strip is a target, and what is in a closed one is not asked for. Compare is looked at at rest, with the line held and off, with all of one state, and nearer, where four more buttons stand; the line must be seen on both pictures.
 
-**Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.
+**Plan** is drawn by the base in each theme with a `theme.css`. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.
+
+**Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. The same is asked of its four bars and its four points. Points get a scale along the foot too, and its words are read. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.
 
 **At name, and a foot bar** are drawn there too, by the base in each theme with a `theme.css`. At name is looked at closed and open, with a name marked, while the names are on their way, and with none found. In the foot bar the open place must be told from the others with no colour.
 
