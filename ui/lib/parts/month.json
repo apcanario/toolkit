@@ -11,7 +11,7 @@
     "after": "a native button with type=\"button\" and a name, for the next month",
     "days": "a table with a name. Its attributes have the words, see `takes`",
     "weekday": "7 th in the head of the table, in the order of the week of the app: the first one is the first day of the week. data-day: 1 is Monday, 7 is Sunday. The short word stands in it, the whole one in abbr",
-    "day": "6 rows of 7 cells, each a td with an empty native button in it"
+    "day": "6 rows of 7 cells, each a td with a native button in it. The button can be empty; with its number, or hidden, the first month is seen before the script runs"
   },
   "takes": {
     "data-off": "on the part: the days that are not free, with a space between them. A day as \"2026-12-25\", or a number of the week, and 7 is each Sunday: \"6 7 2026-12-25\"",

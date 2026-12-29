@@ -36,7 +36,7 @@
   "app_gives": [
     "the words in the language of the page: twelve months, seven days, how a day is read aloud",
     "the first day of the week: it is the first head of the table",
-    "six rows of seven empty buttons; a loop writes them",
+    "six rows of seven buttons, empty or with the numbers of the first month; a loop writes them",
     "which days are not free. It can write those of the next month when that one is asked for",
     "sync(part) after it writes a value or the days that are not free in code",
     "a check on the server: two people can pick the same day in the same minute"
@@ -75,7 +75,7 @@
     "the numbers of the days are 1 to 31 in Latin digits, and the calendar is the Gregorian one",
     "a language that writes the name of a month in another form in a date has one form for both here",
     "no numbers of the weeks, and nothing in a day but its number",
-    "before the script runs the days are empty",
+    "before the script runs a press on a day does nothing, and the days are empty when the app wrote no numbers",
     "no person has tested it with a screen reader"
   ],
   "related": [
