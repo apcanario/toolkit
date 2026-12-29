@@ -3,7 +3,7 @@
 **The tests of `ui`, `drift` and `release` in half of the time (2026-12-29, step TK-54):** `docs/plans/tk-54/README.md` has the causes and the cuts. No version.
 - **Waits for Pedro:** the merge.
 - **To decide, for Pedro:** a limit and a second try for the step "Install media kit dependencies" (ffmpeg) in `ci.yml`. It took 14.6 minutes in run 52595103996, where it takes 30 s. The file is guarded.
-- **For a new test of the documentation site that needs a copy of `ui/`:** a function that changes the copy goes into `COPIES` of `ui/test_docs.py`, and `self.copies()["<name>"]` gives its site and its faults. A build in the test itself costs 10 s alone.
+- **For a new test of the documentation site that needs a copy of `ui/`:** a function that changes the copy goes into `COPIES` of `ui/test_docs.py`, and `self.copy("<name>")` gives its site and its faults. A build in the test itself costs 10 s alone.
 - **For work that can go side by side in a Python test:** `done([...])` of `ui/side_by_side.py`. Each piece writes in a folder of its own.
 - **How fast the machine of this job was:** the 45 tests of `drift` say it, 2.3 s on a fast one and 3.9 on a slow one.
 - **`ui/docs/check.py` keeps what it has read,** by the whole text of a page. Nobody may change a `Page` after it is made.

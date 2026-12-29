@@ -73,7 +73,7 @@ Seconds here, four files at a time (before) and one after the other (after). Wha
 | `drift` | two blocks that differ have one digest | 3 tests |
 | `release` | `pwa.mjs` lets `display: browser` pass | `test_planted_faults`, [display] |
 
-A piece of `side_by_side.py` that raises, that stops with `sys.exit`, that is killed or whose answer cannot be sent makes its test red (tried by hand).
+A copy that cannot be made makes the test of that copy red, with its own error, and no other. A piece of `side_by_side.py` that raises, that stops with `sys.exit`, that is killed or whose answer cannot be sent makes its test red (tried by hand).
 
 ## Nothing is shared by what runs side by side
 
@@ -89,7 +89,11 @@ A piece of `side_by_side.py` that raises, that stops with `sys.exit`, that is ki
 
 ## The runs on GitHub
 
-They stand in the pull request (#215), with the speed of the machine beside each.
+| run | the step | tests of `ui` in Python | in Node | `drift` | `release` | the machine |
+|---|---|---|---|---|---|---|
+| 52617398911 | 296 s | 241 | 27 | 3.7 | 19.0 | slow |
+
+The later ones stand in the pull request (#215).
 
 ## What is left
 

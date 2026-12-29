@@ -5,6 +5,7 @@ import re
 import shutil
 import sys
 import tempfile
+import traceback
 import unittest
 from functools import lru_cache
 from pathlib import Path
@@ -114,7 +115,21 @@ class Site(unittest.TestCase):
         def again():
             build.write_site(UI, cls.top / "sites" / "again")
             return cls.top / "sites" / "again", None
-        return dict(zip([*COPIES, "again"], side_by_side.done([*(lambda name=name: made(name) for name in COPIES), again])))
+
+        def told(work):
+            """What goes wrong with one copy is the matter of the test of that copy, and of no other."""
+            try:
+                return work()
+            except BaseException:  # a SystemExit of the build too
+                return traceback.format_exc()
+        return dict(zip([*COPIES, "again"], side_by_side.done([*(lambda name=name: told(lambda: made(name)) for name in COPIES), lambda: told(again)])))
+
+    def copy(self, name: str) -> tuple:
+        """(its site, its faults)"""
+        got = self.copies()[name]
+        if isinstance(got, str):
+            self.fail(f"the copy {name!r} was not made: {got}")
+        return got
 
     def test_each_page_is_whole(self):
         self.assertEqual(check.faults(self.out, UI), [])
@@ -122,7 +137,7 @@ class Site(unittest.TestCase):
     def test_each_contract_has_a_page_and_two_builds_are_equal(self):
         parts = {f.stem for g in ("parts", "instruments") for f in (UI / "lib" / g).glob("*.json") if not f.name.endswith(".guide.json")}
         self.assertEqual({f.stem for f in (self.out / "parts").glob("*.html")}, parts)
-        again, _ = self.copies()["again"]
+        again, _ = self.copy("again")
         files = lambda at: {f.relative_to(at): f.read_bytes() for f in at.rglob("*") if f.is_file()}
         self.assertEqual(files(again), files(self.out))
 
@@ -141,7 +156,7 @@ class Site(unittest.TestCase):
 
     def test_a_pinned_copy_is_enough_and_new_things_come_in(self):
         """A part on the board, one that no board has, a look, an engine, a guide and a page by hand: files only."""
-        out, faults = self.copies()["grown"]
+        out, faults = self.copy("grown")
         self.assertEqual(faults, [])
         read = lambda name: (out / name).read_text("utf-8")
         for part in ("leaves", "gong"):  # the check looked for each of them in all lists, twins and data; here, that they were there to be looked for
@@ -157,7 +172,7 @@ class Site(unittest.TestCase):
         self.assertIn("(parts/tabs.md#how-to-use-it)", read("install.md"))
 
     def test_a_look_that_does_not_draw_a_part_of_the_reading_takes_it_from_no_page(self):
-        out, faults = self.copies()["undrawn"]
+        out, faults = self.copy("undrawn")
         self.assertEqual(faults, [])
         self.assertNotIn('id="live"', (out / "parts" / "reader.html").read_text("utf-8"))
         self.assertIn('id="live"', (out / "parts" / "drawer.html").read_text("utf-8"))
@@ -184,7 +199,7 @@ class Site(unittest.TestCase):
         self.assertEqual(set(re.findall(r"`([\w-]+)`", alone)), {p.name for p in lib.parts if not build.script_of(lib.lib, p.name)})
 
     def test_the_line_at_the_foot_and_the_switch_for_search_engines(self):
-        out, faults = self.copies()["pinned"]
+        out, faults = self.copy("pinned")
         self.assertEqual(faults, [])
         self.assertIn("Commit [0123456](", (out / "index.md").read_text("utf-8"))
         self.assertIn(">0123456</a>", (out / "parts" / "tabs.html").read_text("utf-8"))
@@ -197,7 +212,7 @@ class Site(unittest.TestCase):
             self.assertTrue(json.loads(value) if value.startswith('"') else ": " not in value, line)
 
     def test_a_page_that_is_missing_says_so(self):
-        out, faults = self.copies()["missing"]
+        out, faults = self.copy("missing")
         self.assertEqual(faults, [])
         for page in ("install.html", "install.md", "make-a-look.html", "llms.txt"):
             self.assertIn("in work", (out / page).read_text("utf-8"), page)
@@ -205,7 +220,7 @@ class Site(unittest.TestCase):
 
     def test_a_part_with_no_state_is_named_and_the_site_is_built(self):
         """A guide that says "trial", as they did before AM-3, or nothing: the check says which field, and the other pages stand."""
-        out, faults = self.copies()["stateless"]
+        out, faults = self.copy("stateless")
         said = [f for f in faults]
         self.assertEqual(len(said), 2, said)
         for part in ("tabs", "card"):
@@ -214,7 +229,7 @@ class Site(unittest.TestCase):
     def test_a_planned_part_leaves_the_list_when_its_contract_comes(self):
         name = build.pretty(PLANNED)
         self.assertIn(f"<strong>{name}</strong>", (self.out / "components.html").read_text("utf-8"))
-        out, _ = self.copies()["came"]
+        out, _ = self.copy("came")
         text = (out / "components.html").read_text("utf-8")
         self.assertNotIn(f"<strong>{name}</strong>", text)
         self.assertRegex(text, rf'parts/{PLANNED}\.html">{name}</a> <span class="sign done">')
@@ -269,7 +284,7 @@ class Site(unittest.TestCase):
                     self.assertEqual((self.out / "ready" / look / re.sub(r"(markup/.+)\.html", r"\1.txt", name[5:])).read_bytes(), body, name)
 
     def test_a_copy_with_no_take_does_not_speak_of_what_is_ready(self):
-        out, faults = self.copies()["not_ready"]
+        out, faults = self.copy("not_ready")
         self.assertEqual(faults, [])
         self.assertFalse((out / "ready").exists())
         self.assertNotIn("ready/", (out / "llms.txt").read_text("utf-8"))
@@ -373,9 +388,9 @@ class Site(unittest.TestCase):
                 shutil.copytree(self.out, at)
                 try:
                     plant(at)
-                    said[name] = "\n".join(check.faults(at, UI))
-                except Exception as e:
-                    said[name] = e
+                    said[name] = True, "\n".join(check.faults(at, UI))
+                except Exception:
+                    said[name] = False, traceback.format_exc()
                 finally:
                     shutil.rmtree(at)
             return said
@@ -386,9 +401,9 @@ class Site(unittest.TestCase):
         self.assertEqual(len(said), len(planted))
         for name, _, want in planted:
             with self.subTest(name):
-                if isinstance(said[name], Exception):
-                    raise said[name]
-                self.assertIn(want, said[name])
+                good, words = said[name]
+                self.assertTrue(good, words)
+                self.assertIn(want, words)
 
 
 class Markdown(unittest.TestCase):

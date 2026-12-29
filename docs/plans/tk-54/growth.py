@@ -3,7 +3,7 @@
 
     python3 docs/plans/tk-54/growth.py        about a minute
 
-A check again is what a planted fault costs, the fastest of four: 52 of them, 9 builds and 7 first checks are in ui/test_docs.py. Seconds of one processor, on a machine that does nothing else.
+A check again is what a planted fault costs, the fastest of four: 52 of them were in ui/test_docs.py when this was written, with 9 builds and 7 first checks. Seconds of one processor, on a machine that does nothing else.
 """
 import sys
 import tempfile
@@ -15,7 +15,8 @@ sys.path.insert(0, str(UI))
 import side_by_side  # noqa: E402
 import test_docs  # noqa: E402
 
-MORE, FAULTS, BUILDS, FIRST = 80, 52, 9, 7
+MORE, FAULTS = 80, 52  # the planted faults of this row's day
+BUILDS, FIRST = len(test_docs.COPIES) + 2, len(test_docs.COPIES)  # and the site itself, two times
 
 
 def costs(more: int) -> list:

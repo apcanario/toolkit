@@ -5,7 +5,7 @@ TK-54 · 2026-12-29 · 20:58 to READY_AT
 - **One test was half of the job.** For each of 51 planted faults in the documentation site, `ui/docs/check.py` read all 495 pages again, where one file was another one. It reads each text one time now, and says the same: old and new compared over 64 planted sites, line for line.
 - **What needs nothing of each other runs side by side** (`ui/side_by_side.py`): the eight sites that `ui/test_docs.py` builds, its planted faults, and the four of `release/pwa.mjs`. Each has a folder of its own.
 - **Made one time and not for each test:** the version that the server of `ui/test_take_tag.py` gives, the first commit of the repositories in `ui/touched.test.mjs`, a file out of git, what a look does not draw.
-- **GITHUB_LINE**
+- **On GitHub the step took 296 s on a slow machine,** where it took 974 to 1044 s, and the whole job 6.7 minutes (run 52617398911).
 - **One planted fault is new,** for a link that is lost while the name stays: a mistake of this row was seen by none of the others.
 - **No test, fault or limit is left out or wider,** and nothing in `.github` changed. A component more costs about 1 s of one processor.
 - **The 25 and 37 minutes of the job were not its tests:** the step that installs ffmpeg took 14.6 minutes, and the fetch of the code 27. The second has a limit since TK-52, the first has none.

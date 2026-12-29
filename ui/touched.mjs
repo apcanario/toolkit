@@ -29,7 +29,7 @@ const CONCERNS = [
   [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
   // the numbers that the board writes of itself: the tests of them run each time. The words that go out with the library: no page of a component has them
   [/^ui\/gallery\/records\.json$/, WORDS], [/^ui\/product\/[A-Z]+(?:\.md)?$/, WORDS],
-  [/^ui\/(?:docs|product)\//, SITE], [/^ui\/(?:test_\w+\.py|[\w-]+\.test\.mjs)$/, WORDS],
+  [/^ui\/(?:docs|product)\//, SITE], [/^ui\/(?:test_\w+\.py|side_by_side\.py|[\w-]+\.test\.mjs)$/, WORDS],
   [/^(?:CHANGELOG|AGENTS|README)\.md$/, WORDS], [/^docs\/NEXT\.md$/, WORDS], [/^portfolio\//, WORDS], [/^design\/md\//, WORDS],
   [/^docs\/plans\/.*\.(?:md|jpg|png)$/, WORDS], [/^docs\/plans\//, PLAN],
   // the copies of the library that a new product gets: units (template) holds them against ui/lib, and nothing in ui/ reads them
