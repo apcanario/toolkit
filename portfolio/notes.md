@@ -1028,3 +1028,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 135 to 183 ms before on a normal runner, and 208 to 258 after the correction on a slow one. Now the middle of five runs is 99 to 131 at normal speed, and a single run has up to 165 in one look or another, on another machine set to that speed (`docs/plans/tk-45/README.md`). The limit of 200 ms is the same.
 - **Went wrong:** `content-visibility: auto` was there to make the thread cheap, and it made this one frame dear. The first measure said that only both halves of the repair together help; a fresh reviewer measured again, and the years that nobody sees are most of it (14 of 19 ms). And two pages that hold a copy of the component were old after the change; their tests found it.
 - **Picture:** none, for no drawing changed.
+
+### TK-48: a planted fault asks for the scenes that it needs
+- **Changed:** how much one test of the front check looks at. The check of the looks is the same.
+- **Decision:** each long case names the scenes whose controls are walked through. Lost: a wider limit, which hides the next slow part; and to work the scenes out from the wanted faults, for a fault in the rail is told with the state "rest".
+- **Numbers:** the longest case 27 s before and 16 to 18 s after, and the whole step 636 s before and 490 to 529 s after, on one machine with four processors (`CHANGELOG.md`).
+- **Went wrong:** a reviewer saw that the scenes of one case met its fault in a box and no longer in the row that its name speaks of, and the test was green all the same. One case needed a scene that nobody expected: a walk leaves the page in another state for what comes after it. And the times of a few chosen tests were two times too long, for the runner also runs those that were left out.
+- **Picture:** none, for nothing that a person sees changed.

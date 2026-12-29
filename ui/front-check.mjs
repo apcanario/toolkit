@@ -484,7 +484,10 @@ async function look(tab, job) {
   };
   // each control and row, in each state. With a page, a picture of each: a person looks at all of them in one place
   const seen = [], keep = async (name, state, clip) => { if (job.page && !seen.some(s => s.name === name && s.state === state)) seen.push({ name, state, png: (await tab.png(clip, 2)).toString('base64'), wide: clip.width }); };
-  const states = async () => {
+  // a run can ask for the walk in some of the scenes of a part: a scene is the part as it opens ('rest'), as a rail, over the page ... The dense size of each is one of its own ('dense', 'dense, rail'). In the others the part is looked at as it stands, and nobody goes through its controls
+  const met = new Set(), asked = scene => { if (!job.scenes) return true; if (!scene) throw new Error('a walk with no name of its scene'); met.add(scene); return job.scenes.includes(scene) !== (job.scenes[0] === 'not'); };
+  const states = async scene => {
+    if (!asked(scene)) return;
     for (const target of await tab.do('find')) {
       const { id, name } = target;
       const [, rest, places] = await tab.all(['clear', id], ['about', id], ['others', id]), clip = grow(rest.box, 12, high), still = await tab.shot(clip), empty = target.states.includes('focus') && await tab.view('bare', area);
@@ -532,6 +535,7 @@ async function look(tab, job) {
   };
   /** The dense size: the same controls, lower, each still a place of 24 by 24 px for a mouse, the words in their places and the mark of the focus in none of them. */
   const tight = async where => {
+    if (!asked(`dense${where}`)) return;
     if (!front.dense && !(part in front.based.markup) || front.undrawn.has(`${part}.dense`)) return; // what the base draws has the dense size in each look
     const state = `dense${where}`, was = await tab.do('heights');
     await tab.do('dense', true);
@@ -563,7 +567,7 @@ async function look(tab, job) {
   for (const f of await tab.do('hits')) say('hit size', f.reason, { element: f.name, box: f.box });
   if (front.full) for (const g of await tab.do('gone')) say('missing', `nobody sees the words "${g.text}"`, { state: 'rest', element: g.name, box: g.box });
   await snap();
-  await states();
+  await states('rest');
   await tight('');
 
   if (part === 'form') { // sent with nothing in it: the list of errors, and the errors at the fields
@@ -572,7 +576,7 @@ async function look(tab, job) {
     await tab.page.setViewportSize({ ...SCREEN, height: high }); await tab.do('size', wide, OPEN_HIGH.form); await tab.do('sent');
     await contrast(await tab.do('words'), area, 'sent wrong');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'sent wrong', element: f.name, box: f.box });
-    await snap(); await states(); await tight(', sent wrong');
+    await snap(); await states('sent wrong'); await tight(', sent wrong');
     if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, OPEN_HIGH.form); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `sent wrong, at ${screen} px`, element: f.name, box: f.box }); }
     if (first && front.full) await otherReaders(tab, part, false, say, snap, OPEN_HIGH.form);
     await tab.load(front, part, mode); area = tileClip; high = SCREEN.height;
@@ -584,14 +588,14 @@ async function look(tab, job) {
     await contrast(await tab.do('words'), area, 'all fits');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'all fits', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'all fits', element: f.name, box: f.box });
-    await snap(); await states(); await tight(', all fits');
+    await snap(); await states('all fits'); await tight(', all fits');
     await tab.load(front, part, mode); await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip; broad = SCREEN.width;
   }
   if (part === 'side-nav') { // and as a rail, and over the page
     await tab.do('rail');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'rail', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state: 'rail', element: f.name, box: f.box });
-    await snap(); await states(); await tight(', rail');
+    await snap(); await states('rail'); await tight(', rail');
     await tab.load(front, part, mode);
     const page = { x: 0, y: 0, ...SCREEN }, was = await tab.shot(page), at = await tab.do('across');
     if (changed(await tab.shot(page), was, { x: at.x + at.w, y: 0, w: SCREEN.width - at.x - at.w, h: SCREEN.height }) < DRAWN) say('state', 'no backdrop: the page beside the menu looks as before', { state: 'over the page' });
@@ -599,7 +603,7 @@ async function look(tab, job) {
     await contrast(await tab.do('words'), page, 'over the page');
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'over the page', element: f.name, box: f.box });
     if (first) for (const f of await tab.do('overFits')) say('fit', f.reason, { state: 'over the page', element: f.name, box: f.box });
-    await snap(); await states(); await tight(', over the page');
+    await snap(); await states('over the page'); await tight(', over the page');
     await tab.load(front, part, mode); area = tileClip;
   }
   // the panel beside the page, where there is room for both; and the second dialog, the question: the first of each is opened below
@@ -609,7 +613,7 @@ async function look(tab, job) {
     await contrast(await tab.do('words'), area, state);
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
     if (first) for (const f of await tab.do('bothFit')) say('fit', f.reason, { state, element: f.name, box: f.box });
-    await snap(); await states(); await tight(`, ${state}`);
+    await snap(); await states(state); await tight(`, ${state}`);
     await tab.load(front, part, mode); await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); area = tileClip; broad = SCREEN.width;
   }
   if (['work-table', 'pick-rows'].includes(part)) { // what stays, in a place that is too low and too narrow for all of it
@@ -624,7 +628,7 @@ async function look(tab, job) {
       await contrast(await tab.do('words'), area, state);
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(state); await tight(`, ${state}`);
     }
     await tab.load(front, part, mode);
   }
@@ -642,7 +646,7 @@ async function look(tab, job) {
     await contrast(await tab.do('words'), area, state);
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
     if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
+    await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(state); await tight(`, ${state}`);
     await tab.load(front, part, mode);
   }
   if (part === 'count') { // one that is quiet is told from one that is new with no colour, the point is seen, and at 0 there is nothing
@@ -662,7 +666,7 @@ async function look(tab, job) {
     await contrast(now, area, state);
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
     if (first) for (const f of await tab.do('fits')) say('fit', f.reason, { state, element: f.name, box: f.box });
-    await snap(); await states(); await tight(`, ${state}`);
+    await snap(); await states(state); await tight(`, ${state}`);
     await tab.load(front, part, mode);
   }
   if (part === 'stars') for (const state of ['empty', 'no score']) { // one that is full has another form than an empty one, and with none the words say so
@@ -701,7 +705,7 @@ async function look(tab, job) {
     if (Math.abs(box.w - box.h) > 1) say('state', `the sign alone stands in ${Math.round(box.w)} by ${Math.round(box.h)} px, and not in a square`, { state, element: 'button', box });
     for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
     for (const f of await tab.do('fits')) say('fit', f.reason, { state, element: f.name, box: f.box });
-    await snap(); await states(); await tab.load(front, part, mode);
+    await snap(); await states(state); await tab.load(front, part, mode);
   }
   if (part === 'comments') for (const state of ['none', 'answering', 'changing', 'on its way', 'failed', 'going', 'not gone', 'gone', 'new']) { // each says so in words, and what went wrong looks as nothing else
     const line = await tab.do('commentsAre', state), now = await tab.do('words'), drawn = await tab.shot(area);
@@ -712,7 +716,7 @@ async function look(tab, job) {
     if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, 1200); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
     await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
     if (state === 'new') { await tab.do('unmarked', 'data-new'); if (changed(await tab.shot(area), drawn, whole(area)) < 24) say('state', 'it looks as the others', { state, element: 'comment' }); }
-    if (state === 'answering') { await states(); await tight(`, ${state}`); }
+    if (state === 'answering') { await states(state); await tight(`, ${state}`); }
     await tab.load(front, part, mode);
   }
   if (part === 'person') { // the picture did not come: the letters can be read. And one that is nobody is told from one that is somebody with no colour
@@ -745,7 +749,7 @@ async function look(tab, job) {
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
     };
-    if (part === 'app-message') for (const kind of ['warning', 'info', 'success']) { await tab.do('oneMessage', kind); const state = kind === 'info' ? 'information' : kind; await looked(state); await states(); await tight(`, ${state}`); }
+    if (part === 'app-message') for (const kind of ['warning', 'info', 'success']) { await tab.do('oneMessage', kind); const state = kind === 'info' ? 'information' : kind; await looked(state); await states(state); await tight(`, ${state}`); }
     await tab.load(front, part, mode);
     const words = await tab.do('inVain'), state = 'tried in vain';
     if (!(await tab.do('words')).some(w => w.text === words && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
@@ -834,7 +838,7 @@ async function look(tab, job) {
         if (greyed(await tab.shot(clip), still) < DRAWN) say('state', 'with no colour it looks as the others', { state, element: 'bar', box: row });
         for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
         if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-        await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(); await tight(`, ${state}`);
+        await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); await states(state); await tight(`, ${state}`);
       } else await snap();
       await tab.load(front, part, mode);
     }
@@ -874,7 +878,7 @@ async function look(tab, job) {
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
       if (state === 'editing' && await tab.do('showsThrough')) say('state', 'the words of the cell show through the field', { state, element: 'cell', box });
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
-      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); if (state === 'editing') { await states(); await tight(`, ${state}`); }
+      await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap(); if (state === 'editing') { await states(state); await tight(`, ${state}`); }
       const mark = { saving: 'aria-busy', failed: 'aria-invalid' }[state], marked = mark && await tab.shot(area);
       if (mark) { await tab.do('unmarked', mark); if (changed(await tab.shot(area), marked, box) < DRAWN) say('state', 'the cell looks as one that is saved', { state, element: 'cell', box }); }
       await tab.load(front, part, mode);
@@ -889,7 +893,7 @@ async function look(tab, job) {
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state: name, element: f.name, box: f.box });
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${name}, at ${screen} px`, element: f.name, box: f.box }); }
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
-      if (bare) { await states(); await tight(`, ${name}`); }
+      if (bare) { await states(name); await tight(`, ${name}`); }
     }
     await tab.load(front, part, mode);
   }
@@ -904,7 +908,7 @@ async function look(tab, job) {
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state, element: f.name, box: f.box });
       if (first) for (const [screen, w] of BESIDE_TILES) { await tab.page.setViewportSize({ width: screen, height: 600 }); await tab.do('size', w, tall); for (const f of await tab.do('fits')) say('fit', f.reason, { state: `${state}, at ${screen} px`, element: f.name, box: f.box }); }
       await tab.page.setViewportSize(SCREEN); await tab.do('size', wide, tall); await snap();
-      await states(); await tight(`, ${state}`);
+      await states(state); await tight(`, ${state}`);
       await tab.load(front, part, mode);
     }
   }
@@ -949,7 +953,7 @@ async function look(tab, job) {
       for (const f of await tab.do('hits')) say('hit size', f.reason, { state: 'open', element: f.name, box: f.box });
       await snap();
       area = all;
-      await states();
+      await states('open');
       await tight(', open');
       if (part === 'several-notes') { // the newest is told from the one under it with no colour, though both say the same; and all of them are open
         const [one, two] = (await tab.do('twoNotes')).map(b => grow(b, -3)), low = Math.min(one.height, two.height) - 4, top = await tab.shot({ ...one, height: low }), apart = [];
@@ -986,7 +990,7 @@ async function look(tab, job) {
         if (first) for (const f of await tab.do('layerFits')) say('fit', f.reason, { state, element: f.name, box: f.box });
         await snap();
       }
-      if (part === 'pick-in-levels') { await tab.do('levelsAre', 'side by side'); await contrast(await tab.do('words'), all, 'side by side'); await states(); } // in the small window one level stands alone, and has no branch that is open
+      if (part === 'pick-in-levels') { await tab.do('levelsAre', 'side by side'); await contrast(await tab.do('words'), all, 'side by side'); await states('side by side'); } // in the small window one level stands alone, and has no branch that is open
       if (part === 'pick-in-levels' || part === 'product-menu') for (const state of part === 'product-menu' ? ['all of them'] : ['one level', 'on its way', 'did not come']) { // one level alone with its way back, one that is on its way or did not come, and all products
         const line = part === 'product-menu' ? await tab.do('allProducts') : await tab.do('levelsAre', state), now = await tab.do('words'), at = await tab.do('layer');
         if (!now.some(w => w.text === line && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state, element: name });
@@ -1093,6 +1097,7 @@ async function look(tab, job) {
     }
   }
 
+  for (const scene of job.scenes ?? []) if (scene !== 'not' && !met.has(scene)) say('script', `the part has no scene "${scene}": ${[...met].join(', ')}`);
   if (!tab.cdp) { for (const n of tab.noise) say(n.rule, n.reason); return { faults, pictures, portrait, ...styles }; }
 
   // motion, for a person who asked for less of it: time nearly stands, so the shortest transition is still there when it is read
@@ -1330,8 +1335,8 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
-/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `beside`: compare with these folders, and with no other. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
-export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, beside: near, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
+/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `beside`: compare with these folders, and with no other. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `scenes`: for the tests, the scenes whose controls are walked through, by name, or all but some: ['not', 'rail']. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
+export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, beside: near, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn, scenes } = {}) {
   const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only ?? (all ? known : standard);
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
@@ -1354,7 +1359,7 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
     for (const front of [...fronts, ...others]) for (const part of parts) {
       if (front.broken.has(part) || !front.css?.trim() || others.includes(front) && !drawn.has(part)) continue;
       if (others.includes(front)) chrome && list.push({ front, part, mode: MODES[0], stylesOnly: true });
-      else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
+      else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page, scenes });
       if (!others.includes(front) && safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit' });
     }
     for (const front of fronts) for (const part of played) if (front.played[part] && front.css?.trim()) {

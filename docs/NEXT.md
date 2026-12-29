@@ -1,5 +1,13 @@
 # Next
 
+**The long cases of the front check (2026-12-29, step TK-48):** `scenes` in `ui/front-check.mjs`, and at the end of a line in `ui/tests/front-check.spec.ts`. No version.
+- **Waits for Pedro:** the merge.
+- **A new planted fault of a part with several scenes** names those that it needs: `['rail', 'dense, rail']`, or `[]` when its fault is told outside of the walk (words, sizes, widths). A name that is wrong gives a fault that lists the right ones.
+- **A new scene in the check** gives its name to `states('its name')`. Without it a run with `scenes` is red.
+- **A run with `-g` says red or green, and no time:** each worker runs the whole group of a case, also those that `-g` left out, so the times are up to two times too long. Measure the whole step.
+- Backlog: on three processors `cells-to-edit` and `open-rows` take up to 21 s. Half of a run is to open the page and to give the tile another size, which no choice of scenes makes shorter.
+- `.agent/profile.toml`, which the row names, is not in this repo.
+
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
 
 **The change of look with the thread in view (2026-12-29, step TK-45):** the years are worked out in one round. The cause and its measures: `docs/plans/tk-45/README.md`. No version, and no drawing changed.
@@ -90,7 +98,7 @@
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
 - **For a new planted fault:** a line in the list, as before. The runs of a group begin before their tests, so what a case needs stands in its line, and it writes only in the folder that it gets.
 - **A fault in an instrument stands in `front-check-outside.spec.ts`,** first in the file; `sideBySide()` refuses it elsewhere. On a full machine the check misses a short flash. That is so in the run over all looks too (`front`, 12 tabs): not looked at here.
-- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. There is none today: the longest are those of `pick-rows`, 18 s here. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
+- **"near the time of a test" in the log of `ui`** names each run over 20 s of its 30. Since TK-48 a case can say which scenes it needs. When one is named, look if its part has fewer than `MANY` controls and stands with the short ones.
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
 - **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
