@@ -1,5 +1,15 @@
 # Next
 
+**Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
+- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
+- Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
+- **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
+- For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
+- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
+- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
 **A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
 - **Waits for Pedro:** the merge, by hand and in no train, for the file is guarded.
 - **To see if the second try was needed:** the list of steps shows the first one green also when it failed (`continue-on-error`). The second one tells: "skipped" is the normal case.

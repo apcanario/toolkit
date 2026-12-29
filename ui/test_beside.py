@@ -13,6 +13,8 @@ LOOKS = [UI / "fronts" / n for n in ORDER["looks"]] + [UI / "concepts" / n for n
 MARKUP = ["slider-ticks", "tick-row", "grouped-list", "edit-list", "long-press", "fit", "tiles", "gallery", "hidden-controls"]
 PLAYED = {"bands": "bands", "breath-ring": "breath-ring", "halo": "breath-ring", "scenes": "scenes"}  # the bare markup -> its contract
 
+BASED = {f.stem for f in (UI / "lib" / "draw").glob("*.css")}
+
 
 class Beside(unittest.TestCase):
     def test_the_page_is_current(self):
@@ -31,7 +33,8 @@ class Beside(unittest.TestCase):
 
     def test_each_look_has_each_part(self):
         for look in LOOKS:
-            files = [look / "markup" / f"{n}.html" for n in MARKUP] + [look / "instruments" / f"{n}.html" for n in PLAYED] + [look / "instruments" / f"{n}.css" for n in set(PLAYED.values())]
+            here = (look / "theme.css").is_file()      # then the base can draw it: ui/lib/draw/
+            files = [look / "markup" / f"{n}.html" for n in MARKUP if not (here and n in BASED)] + [look / "instruments" / f"{n}.html" for n in PLAYED if not (here and n in BASED)] + [look / "instruments" / f"{n}.css" for n in set(PLAYED.values()) if not (here and n in BASED)]
             for file in [*files, look / "extra.css", look / "instruments" / "scenes.js"]:
                 self.assertTrue(file.is_file(), file)
 
@@ -39,7 +42,7 @@ class Beside(unittest.TestCase):
         """A literal colour would stay when the mode or the token changes. Black and white are a light or a shade."""
         for look in LOOKS:
             tokens = set(re.findall(r"(--[\w-]+):", (look / "design" / "tokens.css").read_text("utf-8") + (look / "components.css").read_text("utf-8")))
-            for file in [look / "extra.css", *(look / "instruments" / f"{n}.css" for n in set(PLAYED.values()))]:
+            for file in [look / "extra.css", *(look / "instruments" / f"{n}.css" for n in set(PLAYED.values()) if (look / "theme.css").is_file() < (look / "instruments" / f"{n}.css").is_file() or n not in BASED)]:
                 css = re.sub(r"/\*.*?\*/", "", file.read_text("utf-8"), flags=re.S)
                 self.assertNotRegex(css, r":[^;{}]*#(?!(?:000|fff)\b)[0-9a-fA-F]{3,8}\b|rgba?\(", file)
                 own = set(re.findall(r"(--[\w-]+):", css)) | {"--at", "--strength"}
