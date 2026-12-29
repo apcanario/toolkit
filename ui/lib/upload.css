@@ -10,3 +10,11 @@
 [data-part="upload"] [data-el="row"] :is([data-el="label"], [data-el="size"]) { unicode-bidi: plaintext; }
 /* the name in a line of a row: heard, for over it one sees it */
 [data-part="upload"] [data-el="row"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the rows stand in the area: one file fills the whole place. A press beside its buttons is still one on the input under it, and so is a drop */
+[data-part="upload"] [data-el="area"] > [data-el="rows"] { position: relative; min-width: 0; pointer-events: none; } [data-part="upload"] [data-el="area"] > [data-el="rows"] :is(button, a) { pointer-events: auto; }
+:where([data-part="upload"] [data-el="area"] > [data-el="rows"]) > :where([data-el="row"]) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto auto auto; height: 100%; }
+/* the picture has the width of all of it, and the name stands in one line with the buttons */
+[data-part="upload"] [data-el="area"] [data-part="file-preview"] { display: contents; } [data-part="upload"] [data-el="area"] [data-el="view"] { grid-area: 1 / 1 / 2 / -1; aspect-ratio: auto; } [data-part="upload"] [data-el="area"] [data-el="text"] { grid-area: 2 / 1; } :where([data-part="upload"] [data-el="area"] [data-el="row"]) > :where(button) { grid-row: 2; }
+/* what one can do here is said by the input; the name of the file in its progress is heard, for one sees it in the place */
+[data-part="upload"] [data-el="area"]:has(> [data-el="rows"]:not([hidden])) > [data-el="call"], [data-part="upload"]:has([data-el="area"] > [data-el="rows"]) > [data-part="progress"] > [data-el="label"] { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="upload"] > [data-part="progress"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

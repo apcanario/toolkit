@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
+AR-23.2 · 2026-12-29 · 12:23 to TIME
+- **`file-preview`:** one file as a tile, with its picture or first page, its name and its size. With no picture a sheet with the end of the name; when a picture cannot be shown the sheet is torn in two and a word says it. No two of the states look alike with no colour. When the name is a link, all of the tile is the target. `show(part, file, picture)` puts a file in it.
+- **`upload` got four things, each only when the markup asks for it:** one file fills the whole place, when its row stands in the area; `data-paste` takes files that are pasted, in the part or from anywhere in the page where nobody writes; `saves(part, one, all)` gives the function of the app to "Save" at each file and to "Save all"; `data-progress` names a progress that stands outside its row.
+- **`progress` writes its share as `--at`,** 0 to 1, on the part, as `slider` does. With no known end there is none.
+- **A page with the older upload and progress stays as it is:** two pages of AR-18 at 390 and 1440 px, by day and by night, are the same pixel by pixel, and no older test of the two changed what it expects. Two things in the contract grew: `partchange` has `{what: "save", items}`, and only for a page with the new buttons.
+- `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks say "not drawn yet". No rule in the file of a look.
+- 10 tests for `file-preview`, 13 more for `upload`, one more for `progress`. None opens the board. 69 planted faults in the code (`docs/plans/ar-23/faults-2.mjs`) and 4 in the look.
+- **The front check looks at an upload in three forms.** Its planted faults count as long runs now: `MANY` in `ui/tests/front-check/side-by-side.ts` is 9 and not 10.
+
 ## 2026-12-29 — AR-23.1: doors, and compare (no version)
 AR-23.1 · 2026-12-29 · 10:38 to 12:03 UTC · 1 h 25 min
 - **`doors`:** panels side by side of which one is open. The others stay in view as strips with their names, and a press slides them. What is in a door is as wide as the open one from the beginning, so no word breaks anew on the way. With less than 220 px for the open one they lie under each other: in 358 px that is so for 5, and not for 2 or 3.

@@ -317,6 +317,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 - **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **file-preview**: One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.

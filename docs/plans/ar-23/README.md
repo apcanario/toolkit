@@ -20,3 +20,28 @@ Step AR-23.1, 2026-12-29. Two components of the base, drawn in rcl, esc, portfol
 - **The names are buttons.** A press shows all of that state, the next one brings the line back. So nobody has to drag to an end. They stand over the picture, or the line would run through them.
 - **Zoom is one file,** `ui/lib/zoom.js`, taken out of `large-picture`: the sizes, the edge, the point that stays, the wheel, one finger and two. `large-picture` keeps the turn, the wipe, the two taps and the map.
 - **Two pictures of different size:** the first gives the shape. The second lies in the middle of the same box, as large as it can be there, and is not stretched. With another form it has empty room at two sides, and one sees that.
+
+# File preview, upload and progress
+
+Step AR-23.2, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv, and two that grew. To press: `file-upload.html`, one file, with the same words in its address. The pictures: `phone-2.jpg`, `desktop-2.jpg`, `themes-2.jpg`, made by `pictures-2.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **File preview** | One file as a tile, with its picture or first page, name and size | with a picture, on its way, with none, broken |
+| **Upload** | One file fills the whole place; paste a file; save each one, or all through a function of the app; its progress may stand outside its row | empty, filled, a file over it, saving, failed |
+| **Progress** | It gives its share to the look as a number, as `slider` does | known, not known, done |
+
+## What was decided
+
+- **Broken is what cannot be shown, and the word says no more.** A browser cannot draw each kind of picture, and the file can be well. An app that knows that the file itself is broken says so with `data-broken`.
+- **No picture and broken differ in their form:** a whole sheet, and one that is torn in two. Lost: one grey box for both.
+- **The name comes first in the markup, and the picture stands over it.** So one hears of which file "Cannot be shown" speaks.
+- **A picture stands whole in a place of one shape.** Lost: a picture that is cut to the shape of its tile, for a first page without its head is any page.
+- **One file fills the place when its row stands in the area.** No new word: the markup says it. The input still lies under it, so a press picks another file and a drop takes its place. The place is as high empty as full.
+- **A file that is refused never fills the place:** it would look as if it were taken.
+- **All of it is asked for.** `data-paste`, `data-progress`, the two buttons and the preview are new attributes and elements. A page that has none of them has the same picture as before, pixel by pixel.
+- **A paste belongs to the one who writes:** in a text field it stays a paste, and what is behind an open dialog takes nothing.
+- **Saving is one function that gives a promise.** `saves(part, one, all)`: with `one` alone "Save all" goes one after the other, and one that fails does not stop the others. With `all` they go in one call, as for a zip.
+- **The share is `--at` on the component,** the name that `slider` has. With no known end there is none, so a drawing says its own value for that.

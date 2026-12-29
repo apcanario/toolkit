@@ -1,5 +1,16 @@
 # Next
 
+**File preview, and what upload and progress got (2026-12-29, step AR-23.2):** the component `file-preview`, drawn by the base in rcl, esc, portfolio and grv; one file that fills an `upload`, a paste, a function that saves, a progress outside its row; and `--at` on `progress`. What was decided: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-2.jpg`, `desktop-2.jpg` and `themes-2.jpg`, and the merge.
+- **A number or a size in the words of the page** comes from `number()` and `sizeOf()` of `ui/lib/file-preview.js`. `upload` takes them there, so `take.py upload` brings that component too.
+- `progress` alone is still drawn in rcl only. Under an `upload`, also outside a row, the base draws it.
+- Backlog: a button "Paste" for a phone, which has no key for it. The browser asks the person first.
+- Backlog: the small picture in the rows of an upload with many files. The code fills a `file-preview` in any row; the drawing has a place for it only where one file fills the area.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` look for a markup file of esc that went away with AR-21.4, so they stop.
+- Backlog, a find: planted fault 2 of `docs/plans/ar-18/faults-8.mjs` finds nothing to change in `said.js`.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Doors, and compare (2026-12-29, step AR-23.1):** the components `doors` and `compare`, drawn by the base in rcl, esc, portfolio and grv, and `ui/lib/zoom.js`, which `large-picture` uses too. What was decided: `docs/plans/ar-23/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-1.jpg`, `desktop-1.jpg` and `themes-1.jpg`, and the merge.
 - **A picture that comes nearer** takes `hands()`, `zoomed()` and `lay()` of `ui/lib/zoom.js`. A third one does not write them again.

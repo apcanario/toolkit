@@ -47,6 +47,7 @@ import './tag-field.js';
 import './date-range.js';
 import './range-slider.js';
 import './edit-in-place.js';
+import './file-preview.js';
 import './upload.js';
 import './page-head.js';
 import './form-steps.js';

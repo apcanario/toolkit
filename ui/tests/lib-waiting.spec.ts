@@ -112,3 +112,10 @@ test('axe finds nothing, in each state of both parts', async ({ page }) => {
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.map(v => `${state}: ${v.id}`)).toEqual([]);
   }
 });
+test('progress gives its share as a number, --at: from the bar alone, from words, with another max, at the end; with no known end there is none', async ({ page }) => {
+  await open(page, BAR); const part = page.locator('#part'), at = () => part.evaluate(e => (e as HTMLElement).style.getPropertyValue('--at')), bar = (code: string) => page.locator('progress').evaluate((e, code) => new Function('bar', code)(e), code);
+  expect(await at()).toBe('0'); await bar('bar.value = 3'); await expect.poll(at).toBe('0.25'); await bar('bar.max = 6'); await expect.poll(at).toBe('0.5'); await bar("bar.removeAttribute('value')"); await expect.poll(at).toBe(''); await part.evaluate(e => { (e as HTMLElement).dataset.is = 'done'; }); await expect.poll(at).toBe('1');
+  // the element is another one: it is looked at too
+  await part.evaluate(e => { const old = e.querySelector('progress')!, now = old.cloneNode() as HTMLProgressElement; now.value = 3; old.replaceWith(now); (e as HTMLElement).dataset.is = 'work'; }); await expect.poll(at).toBe('0.5'); await bar('bar.value = 1.5'); await expect.poll(at).toBe('0.25');
+  await page.unrouteAll(); await open(page, BAR.replace('id="part"', 'id="part" data-controlled')); await bar('bar.value = 3'); await page.waitForTimeout(30); expect(await at()).toBe('');
+});
