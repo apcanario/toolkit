@@ -21,7 +21,7 @@ AR-18.42 · 2026-12-29 · 03:17 to 05:09 UTC · 112 min
 - To press, with a switch for the four themes: `docs/plans/ar-18/phone-code.html`. No version, no tag.
 
 ## 2026-12-29 — AR-18.40: a picture row (no version)
-AR-18.40 · 2026-12-29 · 02:34 to 05:20 UTC · 1 h 7 min, and 1 h 39 min parked
+AR-18.40 · 2026-12-29 · 02:34 to 05:24 UTC · 1 h 11 min, and 1 h 39 min parked
 - **`picture-row`:** pictures or cards beside each other, as many whole ones as there is room for, and the rest one step away. The row is a list that the browser scrolls, so a finger, a wheel and the Tab key work with no script.
 - **By key and by button:** the arrows go to the next picture, Home and End to the ends, and two buttons go on by as many as are in view. The focus stays on the button, also at the end. A line and a few words say which ones are in view, and a screen reader hears it one time, when the row stands still.
 - **It never moves by itself.** When all of them fit, the buttons are not there.
@@ -29,7 +29,7 @@ AR-18.40 · 2026-12-29 · 02:34 to 05:20 UTC · 1 h 7 min, and 1 h 39 min parked
 - **The front check** knows it, and measures the line. It leaves out a picture that is wholly beside what is in view, and finds one that is cut. No limit changed.
 - To press, with a switch for the four themes: `docs/plans/ar-18/picture-row.html`. No version, no tag.
 - **`month`, `date` and `at-name` follow the forms of AR-21.4:** `date` has the box of a field from `draw/field.css`, `month` the letters of the calendar in `date-range`, and the list of `at-name` is that of a `combobox`: glass in esc, keys in grv. The names that stood two times in `draw/names.css` and in the themes stand there one time.
-- **Holds** AR-18.17 and AR-18.39, whose entries follow.
+- **Holds** AR-18.17, AR-18.39 and AR-18.42, each with an entry of its own.
 
 ## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
 AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
@@ -52,7 +52,7 @@ AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
 - To press, with a switch for the four themes: `docs/plans/ar-18/one-day.html`. No version, no tag.
 
 ## 2026-12-29 — AR-21.5: the ten of tables (no version)
-AR-21.5 · 2026-12-29 · 00:02 to 04:38 UTC · 276 min (about 160 min of it a wait for checks and for AR-21.4)
+AR-21.5 · 2026-12-29 · 00:02 to 05:22 UTC · 320 min (about 185 min of it a wait for checks, for AR-21.4 and for TK-37)
 - **One markup in rcl, esc, portfolio and grv** for `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Until now rcl alone drew them. Ten files of markup went out of rcl, and 157 lines of its CSS.
 - **Each theme keeps the character of its app.** esc: a table is a plate of glass, and the page that is open is pressed in. portfolio: the heads are labels in capitals over the thick line, and orange is what is on: the head that sorts, a tick, the page that is open. grv: a table is a dark window with a yellow head where it sorts, ticks are teal, and pages and tools are keys.
 - **A table scrolls by itself** in a place with a height of its own, and the line under it stays. That was a rule of the tile of rcl, so an app had to write it. It is in the layout now (`ui/lib/work-table.css` and the five round it; `pick-rows.css` is new).
