@@ -283,8 +283,8 @@ function pageOf(front, part) {
   };
   data.modules = [...new Set([...data.bare.matchAll(/data-part="([^"]+)"/g)].map(m => m[1]))].flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(LIB, `${p}.js`)));
   if (own) data.played = { lib: own.lib, css: own.css, draws: own.js ? `/front/instruments/${part}.js` : null };
-  // the sheets of a look stand in the page, for the browser reads of such a sheet only what it needs; an instrument has them from the script, for its model wears them too. Neither takes an @import: that is a fault of its own
-  const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>${css.replace(/@import\b[^;]*;?/g, '').replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
+  // the sheets of a look stand in the page, for the browser reads of such a sheet only what it needs; an instrument has them from the script, for its model wears them too. Neither takes an @import, for it does not stand first: that is a fault of its own
+  const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>:host{}${css.replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
   if (!own) delete data.lib, delete data.frame, delete data.front;
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); })</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
@@ -343,8 +343,8 @@ class Tab {
   async png(clip, scale = 1, view = 'look') {
     if (this.shown !== view) { await this.page.evaluate(v => window.check.view(v), view); this.shown = view; }
     if (!(clip.width > 0 && clip.height > 0)) throw new Error('what should be in the picture has no size');
-    // a clip that is the whole window gives the same picture as none, for three times the work
-    const { width, height } = this.page.viewportSize(), piece = scale !== 1 || clip.x || clip.y || clip.width !== width || clip.height !== height;
+    // a clip that is the whole window gives the same picture as none, for three times the work; in a window that has scrolled it is another place
+    const { width, height } = this.page.viewportSize(), piece = scale !== 1 || clip.x || clip.y || clip.width !== width || clip.height !== height || await this.page.evaluate(() => scrollX || scrollY);
     return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, ...piece && { clip: { ...clip, scale } } })).data, 'base64') : this.page.screenshot({ clip }); }
   async do(name, ...args) { return (await this.all([name, ...args]))[0]; }
   /** Some of them, one after the other, in one trip to the page. It is measured with its look on: a view of a picture goes first. After one that changes the page the library has its turn, as between two trips. */
@@ -425,7 +425,7 @@ async function otherReaders(tab, part, layer, say, snap, high) {
   if (told) told.reason = list(long);
 }
 
-/** The selectors of a look that the browser does not know. The sheets are those of the whole look, so they are asked for one time and not for each part. */
+/** The selectors of a look that the browser does not know. The sheets are those of the whole look, so they are asked for one time and not for each part; in Chromium, for its answer is the one that counts. */
 const dropped = async (tab, front) => (await Promise.all(Object.entries(front.sheets).filter(([, css]) => css).map(async ([file, css]) => (await tab.do('dropped', css)).map(d => ({ file, ...d }))))).flat();
 
 /** All that needs a browser, for one part of one look in one mode. */
@@ -973,7 +973,7 @@ async function look(tab, job) {
     await snap(); await tab.load(front, part, mode); await tab.do('open');
   }
   const touches = async state => { { const list = await tab.do('touches'); for (const [element, why, box] of list) say('picture', `it looks like a control and is none: ${why}`, { state, element, box }); if (list.length) await snap(); } };
-  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: front.dropped ??= await dropped(tab, front) } : {};
+  const styles = first ? { ...await stylesOf(tab), face: await tab.do('face'), dropped: tab.cdp ? front.dropped ??= await dropped(tab, front) : [] } : {};
 
   // the boxes do not know a mode
   if (first) {

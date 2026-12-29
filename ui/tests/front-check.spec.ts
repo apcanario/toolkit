@@ -84,6 +84,7 @@ const PLANTED: [string, string, Change[], string[], RegExp][] = [
   [':root', 'row', [css(null, ':root { --x: 1px; }')], ['root selector'], /:root/],
   ['body', 'row', [css(null, '.x, body > .r { gap: 1px; }')], ['root selector'], /components\.css:\d+ .*body/],
   ['@import', 'row', [css(/^/, '@import "row.css";\n')], ['import'], /@import/],
+  ['an @import with a semicolon in its address: the rule after it still counts', 'row', [css(/^/, '@import url("https://fonts.example/css2?family=Inter:wght@400;700&display=swap");\n.r[aria-current="true"] { background: none !important; font-weight: inherit !important; }\n')], ['import', 'network', 'state / row / current'], /@import/],
   ['a file of another look', 'row', [css(null, '.none { background: url("../esc/x.svg"); }')], ['import'], /outside the folder/],
   ['a class of the old kit', 'row', [['markup/row.html', 'class="ls"', 'class="ls k-list"']], ['k- name'], /k-list/],
   ['a token of the old kit', 'row', [css(null, '.r { gap: var(--ks-gap, 1px); }')], ['k- name'], /--ks-gap/],
@@ -645,6 +646,10 @@ test('a piece of a picture is the picture that the browser takes of that place a
     expect([piece.w, piece.h, piece.n]).toEqual([alone.w, alone.h, alone.n]);
     expect(Buffer.compare(piece.px, alone.px), `${x}, ${y}, ${w} by ${h}`).toBe(0);
   }
+  // as the check takes them: the whole window with no clip, and with a clip of its size
+  const cdp = await page.context().newCDPSession(page), shoot = async (more: any) => decode(Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, ...more })).data, 'base64'));
+  const [none, clip] = [await shoot({}), await shoot({ clip: { x: 0, y: 0, width: 390, height: 600, scale: 1 } })];
+  expect([none.w, none.h, none.n, Buffer.compare(none.px, clip.px)]).toEqual([390, 600, clip.n, 0]);
 });
 
 test('the list of known faults: a new fault fails, a repaired one must leave the list', () => {
