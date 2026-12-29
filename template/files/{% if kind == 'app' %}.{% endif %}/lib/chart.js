@@ -6,7 +6,7 @@ import { apart, everyOf, nearest, numbersOf, placeOf, scaleOf, wordsOf } from '.
 import { hideIt, say } from './said.js';
 
 const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, hover: null, down: null, plot: null, first: true }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, words: false, hover: null, down: null, plot: null, first: true }); return views.get(el); };
 const make = (name, on = {}, ...inside) => { const el = document.createElement(name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const mark = (name, on = {}, ...inside) => { const el = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const isRtl = el => getComputedStyle(el).direction === 'rtl';
@@ -16,12 +16,12 @@ const FORMS = ['M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z', 'M-3.500 -3.500h7v7h-7z', 
 const whichOf = (i, line) => ({ 'data-line': i % FORMS.length + 1, ...line.main && { 'data-main': '' } });
 const pointOf = (i, line, x, y, large = 1) => mark('path', { 'data-el': 'point', ...whichOf(i, line), d: FORMS[i % FORMS.length], transform: `translate(${x} ${y})${large === 1 ? '' : ` scale(${large})`}` });
 
-/** Where the row that a person went to is now. By its tr, for two rows can have one name; when the app made its rows anew, by its name and its place. -1: gone. */
-const rowOf = (v, rows) => { const is = [r => r.el === v.row?.el, r => r.name === v.row?.name && r.at === v.row.at, r => r.name === v.row?.name]; for (const one of is) { const n = rows.findIndex(one); if (n >= 0) return n; } return -1; };
+/** Where the row that a person went to is now. By its tr and its name, for two rows can have one name, and an app can use its tr again for another row; then by its name and its place, by its name, and by its tr. -1: gone. */
+const rowOf = (v, rows) => { const is = [r => r.el === v.row?.el && r.name === v.row.name, r => r.name === v.row?.name && r.at === v.row.at, r => r.name === v.row?.name, r => r.el === v.row?.el]; for (const one of is) { const n = rows.findIndex(one); if (n >= 0) return n; } return -1; };
 /** The language of the numbers, also in a shadow root. */
 const langOf = el => el.closest('[lang]')?.lang || document.documentElement.lang;
-/** The size of a word in the units of the layout, also in a box that is growing as it opens. */
-const size = e => { const s = getComputedStyle(e); return [parseFloat(s.width), parseFloat(s.height)]; };
+/** The size of a word in the units of the layout, also in a box that is growing as it opens. With no style sheet yet a span has no width of its own. */
+const size = e => { const s = getComputedStyle(e); return [parseFloat(s.width) || e.offsetWidth, parseFloat(s.height) || e.offsetHeight]; };
 /** Each draws its marks in frame.svg. frame: { lines, rows, x(row number), y(value), points: is there room for a point at each place }. */
 const KINDS = {
   lines({ svg, lines, rows, x, y, points }) {
@@ -118,12 +118,15 @@ function draw(el) {
   const bare = empty && !data.rows.some(r => [...r.el.cells].slice(1).some(c => c.textContent.trim()));
   hideIt(stage, empty); if (numbers) hideIt(numbers, bare); hideIt(named(el, 'none'), !bare || ['work', 'failed'].includes(el.dataset.is));
   // the table is open in the markup, for a page with no script; now the picture is there. After that it is the person's
-  if (empty && !bare && numbers) numbers.open = v.first = true; else if (v.first && !empty) { v.first = false; if (numbers) numbers.open = numbers.hasAttribute('data-open'); }
+  const words = empty && !bare;
+  if (words && !v.words && numbers) numbers.open = v.first = true;
+  v.words = words;
+  if (v.first && !empty) { v.first = false; if (numbers) numbers.open = numbers.hasAttribute('data-open'); }
   if (v.plot !== plot) { if (v.plot) sizes.unobserve(v.plot); v.plot = plot; sizes.observe(plot); }
   reach(el);
   if (empty) { v.was = ''; return; }
   const wide = plot.clientWidth, high = plot.clientHeight, s = getComputedStyle(plot), was = JSON.stringify([data.lines, data.rows.map(r => [r.name, r.short, r.at, r.cells]), wide, high, s.font, s.letterSpacing, s.direction, langOf(el), el.dataset.from, el.dataset.kind, key.dataset.none]);
-  if (!wide || was === v.was && named(el, 'frame') && letterOf(el) === v.letter) return;
+  if (!wide || was === v.was && named(el, 'frame') && letterOf(el) === v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); return; } // the same table, and its tr can be new ones
   // a person stays at the row that they read, also when others came before it; at the end they stay at the end
   const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
   Object.assign(v, { was, data, hover: null });
@@ -137,9 +140,11 @@ function stay(v, hand, rows, n) { set(hand, 'value', n); hand.value = n; Object.
 function go(el, n, by) {
   const v = viewOf(el), hand = named(el, 'hand'), { rows } = v.data, before = rows.indexOf(v.row);
   if (n === before) { hand.value = n; read(el); return true; }
-  if (!send(el, { at: n + 1, item: rows[n].el, by })) { hand.value = before; read(el); return false; }
-  // the app can have changed its table in its listener: then draw() finds the row again
-  stay(v, hand, rows, n); read(el);
+  if (!send(el, { at: n + 1, item: rows[n].el, by })) { hand.value = v.data.rows.indexOf(v.row); read(el); return false; }
+  // the app can have changed its table in its listener, and synced it
+  const now = v.data.rows, there = now === rows ? n : rowOf({ row: rows[n] }, now);
+  if (there >= 0) stay(v, hand, now, there);
+  read(el);
   return true;
 }
 /** Bring the hand to this row of the table: for your own code, as for two charts that go together. It sends nothing. */
@@ -179,7 +184,7 @@ define(PART, {
       const el = plotOf(e), v = el && viewOf(el);
       if (!v?.down) return;
       const { same } = v.down, n = under(el, e); v.down = null;
-      named(el, 'hand').focus({ preventScroll: true }); // so the arrows go on from here
+      named(el, 'hand').focus({ preventScroll: true, focusVisible: false }); // so the arrows go on from here
       go(el, same && v.data.rows[n] === v.row ? v.data.rows.length - 1 : n, e.pointerType === 'touch' ? 'finger' : 'mouse');
     },
     toggle(e) { const el = e.target.dataset?.el === 'numbers' && partOf(e, PART); if (el) reach(el); },

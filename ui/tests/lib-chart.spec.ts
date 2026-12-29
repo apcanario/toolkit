@@ -121,6 +121,7 @@ test('a language that the browser cannot read, and that of the page in a shadow 
 });
 test('numbers that cannot be read are not "no numbers": the table stays there, open', async ({ page }) => {
   await open(page, table(['N'], [['A', '1,204'], ['B', '12%']]), { css: CSS }); await expect(page.getByText('No orders yet')).toBeHidden(); await expect(page.locator('[data-el="stage"]')).toBeHidden(); await expect(page.getByRole('cell', { name: '1,204' })).toBeVisible();
+  await page.locator('summary').click(); await page.evaluate(() => { (window as any).root.querySelectorAll('td')[1].textContent = '13%'; }); await page.waitForTimeout(80); await expect(page.locator('details'), 'the person closed it').not.toHaveAttribute('open');
   await page.evaluate(() => { for (const td of (window as any).root.querySelectorAll('td')) td.textContent = '7'; }); await reads(page, 'B', ['7']); await expect(page.locator('details'), 'now the picture is there').not.toHaveAttribute('open');
 });
 test('two rows with one name are two rows', async ({ page }) => {
@@ -130,6 +131,17 @@ test('two rows with one name are two rows', async ({ page }) => {
 test('a long name of a row is cut under the plot and whole over it; a reset of the form keeps the row; a press gives the keys the plot', async ({ page }) => {
   const long = 'The first week of the month of January in the year 2026, counted by hand'; await open(page, `<form>${table(['N'], [[long, 1], ['B', 2], ['C', 3]])}</form>`, { css: CSS }); const [day, part] = [(await page.locator('[data-el="day"]').first().boundingBox())!, (await page.locator('[data-part]').boundingBox())!]; expect(day.x + day.width).toBeLessThanOrEqual(part.x + part.width + .5); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.mouse.click(...await over(page, 0)); await reads(page, long, ['1']); await expect(hand(page)).toBeFocused(); await page.evaluate(() => { (window as any).one('form').reset(); }); await page.waitForTimeout(50); await expect(hand(page)).toHaveValue('0'); await reads(page, long, ['1']); await page.keyboard.press('ArrowRight'); await reads(page, 'B', ['2']);
+});
+test('the style sheet comes late or not: nothing stops, and the chart after it is drawn', async ({ page }) => {
+  await open(page, `${PART}${PART.replaceAll('orders-name', 'other')}`, { css: `${CSS} [data-el="frame"] > span { position: static !important; display: inline !important }` }); await expect(page.locator('[data-el="frame"]')).toHaveCount(2);
+});
+test('an app that uses its rows again, or writes the same table anew: a person stays at the row, and the app gets a tr of the page', async ({ page }) => {
+  const four = table(['N'], [['Jan', 1], ['Feb', 2], ['Mar', 3], ['Apr', 4]]); await open(page, four, { css: CSS, app: "window.items = []; root.addEventListener('partchange', e => items.push(e.detail.item));" }); await hand(page).focus(); await page.keyboard.press('ArrowLeft'); await reads(page, 'Mar', ['3']);
+  await page.evaluate(() => { const rows = [...(window as any).one('tbody').rows]; ['Dec', 'Jan', 'Feb', 'Mar'].forEach((name, i) => { rows[i].cells[0].textContent = name; rows[i].cells[1].textContent = i; }); }); await reads(page, 'Mar', ['3']); await expect(hand(page)).toHaveValue('3');
+  await page.evaluate(() => { const body = (window as any).one('tbody'); body.innerHTML = body.innerHTML; }); await page.waitForTimeout(80); await page.keyboard.press('ArrowLeft'); await reads(page, 'Feb', ['2']); expect(await page.evaluate(() => (window as any).items.at(-1).isConnected)).toBe(true); await page.evaluate(() => { const w = window as any; w.lib.chart.show(w.one('[data-part]'), w.one('tbody').rows[1]); }); await reads(page, 'Jan', ['1']);
+});
+test('a listener that changes the table and syncs: the next step that is refused stays there', async ({ page }) => {
+  await open(page, PART, { css: CSS, app: "window.no = d => d.at === 10; root.addEventListener('partchange', e => { if (e.detail.at === 11) { one('td').textContent = '179'; sync(one('[data-part]')); } });" }); await hand(page).focus(); await page.keyboard.press('ArrowLeft'); await reads(page, 'November', ['455', '315']); await page.keyboard.press('ArrowLeft'); await reads(page, 'November', ['455', '315']); await expect(hand(page)).toHaveValue('10');
 });
 test('what a screen reader hears, and axe finds nothing', async ({ page }) => {
   await open(page, `<main>${PART}</main>`, { css: CSS }); await expect(page.getByRole('figure', { name: 'Orders each month, 2026' })).toBeVisible(); await expect(hand(page)).toHaveAttribute('aria-valuetext', 'December. Shop: 512, Market: 344'); await expect(page.locator('[data-el="frame"]')).toHaveAttribute('aria-hidden', 'true');
