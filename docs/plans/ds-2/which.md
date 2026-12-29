@@ -102,12 +102,15 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | works with some hundred records: sorts them, and does something with one | work-table |
 | looks for records in a table, and sees which filters are on | table-bar |
 | builds a filter from rules, with "and" and "or" | filter-rules |
+| says something about a record, and answers what others said | comments |
+| must see a small detail of a picture, or turn a scan | large-picture |
 | reads all that is known of one record | record-facts |
 | does the same thing with many records at once | pick-rows |
 | has ticked some things, and wants to do something with all of them | act-on-many |
 | goes from one thing to what is linked to it | sphere |
 | goes down many years in order | thread |
 | asks who changed a record, and when | history |
+| wants to read again what the app said while they were away | old-notes |
 | sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
 | sees who does what, and how hard it is for each | role-rows |
@@ -131,6 +134,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | reads a page, goes on by a word in it, and comes back to where they were | trail-reader |
 | looks for a thing by a word, and does not know of which kind it is | find-all |
 | wants to see where a fact in a text comes from | cited-answer |
+| wants to know which words or numbers a machine made, and how | machine-mark |
 | wants to read what stands round one line that was found | line-in-place |
 | waits for the answer of a machine, and wants to know what it does | work-steps |
 | finds the way through a site with many pages | drawer |
@@ -239,6 +243,7 @@ Ask the question. The first answer is the part at the left.
 | popover, sheet | Can the page be used meanwhile? | popover | sheet: a person must answer |
 | popover, disclosure | May it cover what is under it? | popover | disclosure: it pushes the rest down |
 | help-button, tooltip | Does a finger need it too, or is there a link in it? | help-button: it opens with a click and stays | tooltip: it comes with the mouse or the focus |
+| machine-mark, help-button | Did a machine make it? | machine-mark: it says from what, and how wrong it can be | help-button: it explains a word |
 | help-button, popover | Are there words alone, about one name? | help-button | popover: settings, or something to do |
 | help-button, field | Can a person fill in the field without it? | help-button | field: its hint is always there |
 | split-button, menu | Do most people want the same one? | split-button: one press for it | menu: all of them are equal |
@@ -250,6 +255,8 @@ Ask the question. The first answer is the part at the left.
 | pick-rows, tick-row | Does a tap do its work at once? | pick-rows: no, it is collected first | tick-row: yes |
 | pick-rows, multiselect | Is it records, with facts to compare? | pick-rows | multiselect: words, in one field of a form |
 | act-on-many, toolbar | Is it for what is ticked? | act-on-many: it says how many, and waits for the first tick | toolbar: for the page, and always there |
+| comments, history | Does somebody answer? | comments: words of people, with a field | history: what happened, and nobody answers |
+| large-picture, gallery | Does it open over the page? | large-picture: one comes nearer and turns it | gallery: the large one stands beside the text of the thing |
 | filter-rules, table-bar | Does the question need an "or"? | filter-rules: each group is one way to be in the list | table-bar: all that is on is true together |
 | table-bar, search | Is there a table under it, with filters or tools? | table-bar: it has the search in it | search: a list, and words are enough |
 | table-bar, toolbar | Is there a search, or are there filters that are on? | table-bar: the tools stand in it | toolbar: tools and no more |
@@ -310,6 +317,8 @@ Ask the question. The first answer is the part at the left.
 | person, state | Is it about who, or about how it stands? | person: who has it | state: a word, "Late" |
 | several-notes, toast | Can a second one come while the first is there? | several-notes: each keeps its Undo | toast: one at a time |
 | several-notes, act-on-many | Is it one act for many things? | act-on-many: one note is for all | several-notes: some acts, one after the other |
+| old-notes, history | Is it of one record? | history: it stands at the record, for all who see it | old-notes: what the app told this person |
+| old-notes, several-notes | Does it lie over the page by itself? | several-notes: it comes, and can be taken back | old-notes: a person opens it, to read |
 | several-notes, history | Must one find it next week? | history | several-notes: a note that is closed is gone |
 | button-group, choice | Does one of them stay chosen? | choice | button-group: a press does something, and it is over |
 | button-group, toolbar | Are there more than three? | toolbar: one stop of the keyboard | button-group |

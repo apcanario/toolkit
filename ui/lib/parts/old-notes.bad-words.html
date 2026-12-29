@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/count.css">
+<link rel="stylesheet" href="./lib/old-notes.css">
+<style>button { min-width: 44px; min-height: 44px; font: inherit; } #kept { width: 280px; padding: 12px; } [data-el="fresh"] { margin-inline-end: 8px; font-weight: 700; }</style>
+
+<div data-part="old-notes" data-el="old-notes">
+<button type="button" data-el="opener" popovertarget="kept">Notes <span data-part="count" data-el="count" data-count="2" data-text="{count} new"><span data-el="number" aria-hidden="true">2</span><span data-el="words">2 new</span></span></button>
+<div data-el="box" id="kept" popover>
+<h2 data-el="heading">Notes</h2>
+<p data-el="none" hidden>No notes yet</p>
+<ol data-el="list" role="list" tabindex="0">
+<li data-el="note" data-new><p data-el="text">Failed</p><p data-el="about"><span data-el="fresh">New</span><time data-el="when" datetime="2026-12-28T14:05">2 hours ago</time></p></li>
+<li data-el="note" data-new><p data-el="text">Done</p><p data-el="about"><span data-el="fresh">New</span><time data-el="when" datetime="2026-12-28T14:05">2 hours ago</time></p></li>
+</ol>
+<template data-el="new"><li data-el="note"><p data-el="text"></p><p data-el="about"><span data-el="fresh">New</span><time data-el="when"></time></p></li></template>
+</div>
+</div>
+
+<script type="module">
+import './lib/count.js';
+import './lib/old-notes.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

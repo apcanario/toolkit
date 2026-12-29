@@ -1,0 +1,38 @@
+{
+  "part": "machine-mark",
+  "group": "reading",
+  "source": "The line \"Mark on what a machine wrote\" of docs/plans/ar-17/README.md, and the pattern disclosure of WAI-ARIA. No app has it yet",
+  "elements": {
+    "machine-mark": "any element that can hold a div; it is the part. It stands in or right after what the machine made. In a p take a span for it and for its box, and only spans in the box",
+    "opener": "a native button. Its words say who made it: \"Written by a machine\". With data-small on the part it has no words, and an aria-label that says what it opens: \"Machine: how it came to 48,200\"",
+    "box": "a native popover right after the button: the attribute popover, with no value",
+    "text": "what the machine did, from what, and how wrong it can be: two or three sentences",
+    "facts": "optional: a native dl with the facts of it. Anything else can stand in the box too, and is the app's",
+    "fact": "optional: in facts: a div round one name and its value",
+    "name": "optional: a dt: \"Made from\", \"Made on\", \"Checked by\"",
+    "value": "optional: a dd",
+    "link": "optional: a native link to what it was made from",
+    "made": "optional: round words that a machine made, with the mark in it: it gets a strip along its edge",
+    "title": "optional: in made: a native heading",
+    "words": "in made or in line: what the machine made",
+    "line": "optional: round one value and its mark"
+  },
+  "takes": { "data-small": "optional, on the part: the sign alone, for one value in a line", "data-side": "optional, on the box: \"over\" or \"beside\". With none it is under the button", "data-from": "optional, on the box: \"end\". It ends where the button ends" },
+  "layout": "machine-mark.css: the place of the strip, and the line of a value. hang.css: the box is fixed, as wide and as high as its room at the most, and scrolls when it is higher",
+  "states": {
+    "rest": "", "hover": "opener:hover", "focus": ":focus-visible", "pressed": "opener:active", "small": "[data-small]: the sign alone",
+    "closed": "box:not(:popover-open)", "open": "box:popover-open; at the button aria-expanded=\"true\"", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": { "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening; a close cannot be stopped" },
+  "keys": {
+    "Enter, Space": "native, on the button: opens and closes the box. The focus stays at the button",
+    "Tab": "into the box when something in it takes the focus, and on from there. When the focus goes on, the box closes, also when it has words alone",
+    "Escape": "closes the box, and nothing that is under it; the focus goes back to the button. A link in it closes it too"
+  },
+  "rule": "it says who made the thing and opens how it came to it, and does nothing else: a button that makes it anew is another one. When a person writes over the words or the value, they are the person's, and the app takes the mark away",
+  "sets": ["aria-expanded and aria-controls on the button", "popovertarget on the button and an id on the box, where one is missing", "role note on the box", "left, top, --hang-wide, --hang-high and --hang-at on the box", "data-hangs: the side that it took: under, over, left or right"],
+  "controlled": "data-controlled on the box: the browser has the state, and the app writes the ids, the role, aria-controls and aria-expanded. The library finds the place of the box, hears Escape, closes it when the focus goes on, and gives the focus back",
+  "front_draws": ["one sign for all that a machine made, with 3:1, and the same sign small and with words", "what is made by a machine told from the rest with no colour", "a hit area of 44 by 44 px or more, 24 or more when dense", "that its box is open, in more than its colour", "the box: a ground, an edge that tells it from the page, a padding and a width; no place, no greatest height and no overflow", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["knows if a machine made it: the app says so", "opens it on hover or on focus", "moves the focus when it opens", "makes a node, or writes a word"]
+}

@@ -16,6 +16,10 @@ What is new for a person who uses the library, the newest version first. The for
 ### Added
 
 - **One markup for each theme.** The 20 components above have the same markup in `rcl`, `esc`, `portfolio` and `grv`: change the theme, and your page stays as it is. In `esc`, `portfolio` and `grv` they are new. More components follow.
+- **`comments`,** what people said about a thing, with answers under it. A person can say something, answer, change their own words or take them away. What was typed stays in the field until your app has it, so nothing is lost when a write fails. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`large-picture`,** a small picture that opens over the whole page. One comes nearer, moves over it, turns it and goes to the next one: by key, by mouse and by finger. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`machine-mark`,** a mark on words or a value that a machine made. A press opens from what it was made, and how wrong it can be. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
+- **`old-notes`,** what your app has told, to read again: a button with the number of the new ones, and a list. It can keep what a toast says. What a person has seen is new no more, and your app hears which ones. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`table-in-levels`,** rows that hold other rows, with the same columns for all: a sum opens to what it is made of. It goes by finger, by mouse and by key, into the cells too. Your app can bring the rows when one is opened; the row says that they are on their way, or that they did not come. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 - **`filter-rules`,** a filter from rules with "and" and "or". The whole of it stands there as one sentence, and a screen reader hears it after each change. Your app gets the rules as data, and can put saved ones back. `rcl`, `esc`, `portfolio` and `grv` draw it; the other looks do not yet.
 

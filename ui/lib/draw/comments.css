@@ -1,0 +1,40 @@
+/* The default drawing of comments: a full line over each thread and a weak one over each answer, a line down from the face to the answers, and buttons that are words with a line under them, for what was said is what one reads. */
+[data-part="comments"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); --gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); --face: calc(var(--a-hit) + 4px * var(--a-dense)); --comments-in: calc(var(--face) + var(--gap)); }
+/* the steps in stand here a second time: a page that begins with `* { margin: 0 }` would take them away */
+[data-part="comments"] [data-el="comment"] > :not([data-el="head"]), [data-part="comments"] [data-el="answers"] { margin-inline-start: var(--comments-in); }
+[data-part="comments"] > [data-el="title"] { margin: 0; padding: 0 0 var(--gap); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="comments"] > [data-el="none"] { margin: 0; padding: calc(2 * var(--gap)) 0; border-top: var(--a-hair) solid var(--a-ink); color: var(--a-quiet); }
+[data-part="comments"] [data-el="comment"] { padding: var(--gap) 0 calc((4 + 5 * var(--a-dense)) * var(--a-unit)); border-top: var(--a-hair) solid var(--a-ink); }
+[data-part="comments"] [data-el="answers"] [data-el="comment"] { border-top-color: var(--a-line); }
+[data-part="comments"] [data-el="answers"]::before { content: ""; position: absolute; inset-block: calc(-1 * var(--gap)) var(--gap); inset-inline-start: calc(var(--face) / 2 - var(--comments-in)); border-inline-start: var(--a-hair) solid var(--a-line); }
+[data-part="comments"] [data-el="head"] { gap: 0 calc(16 * var(--a-unit)); }
+[data-part="comments"] [data-el="by"] { padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; } [data-part="comments"] [data-el="name"] { font-weight: var(--a-weight-control); }
+[data-part="comments"] :is([data-el="when"], [data-el="only"], [data-el="more"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-part="comments"] [data-el="when"] { gap: 0 8px; }
+/* the one that was written here just now has the point */
+[data-part="comments"] [data-new] [data-el="when"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
+[data-part="comments"] [data-el="only"] { position: relative; box-sizing: border-box; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; padding-inline-start: 24px; color: var(--a-ink); }
+[data-part="comments"] [data-el="only"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.675em - 8px); width: 16px; height: 16px; background: currentColor; clip-path: var(--a-sign-lock); }
+[data-part="comments"] [data-el="words"] { max-width: 68ch; margin-block: calc(6 * var(--a-unit)) 0; padding: 0; color: inherit; font: inherit; }
+[data-part="comments"] [data-gone] :is([data-el="words"], [data-el="name"]) { color: var(--a-quiet); font-weight: var(--a-weight); } [data-part="comments"] [data-gone] [data-el="words"] { padding-block-end: var(--gap); }
+/* the names of the button: here it has no ground and no edge */
+[data-part="comments"] [data-el="acts"] { gap: 0 calc(8 * var(--a-unit)); --a-control: transparent; --a-edge: transparent; --a-raise: none; --a-corner-control: 0px; }
+[data-part="comments"] [data-el="acts"] > [data-part="button"] { padding-inline: 9px; margin-inline-start: -9px; margin-inline-end: 9px; text-decoration: underline var(--a-hair); text-underline-offset: 5px; }
+@media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--a-ink); text-decoration-thickness: 3px; } }
+[data-part="comments"] [data-el="acts"] > [data-part="button"]:active:not([aria-disabled="true"]) { --fill: var(--a-full); --on-fill: var(--a-on-full); }
+[data-part="comments"] [data-el="acts"] > [data-part="button"]:focus-visible { outline-offset: -2px; }
+[data-part="comments"] [data-el="write"] { gap: calc(8 * var(--a-unit)); } [data-part="comments"] > [data-el="write"] { padding-top: var(--gap); border-top: var(--a-hair) solid var(--a-ink); }
+[data-part="comments"] [data-el="comment"] > [data-el="write"] { padding-block: var(--gap); }
+[data-part="comments"] [data-el="label"] { padding: 0; color: inherit; font: var(--a-weight-control) var(--a-size)/1.35 var(--a-font); }
+[data-part="comments"] [data-el="field"] { box-sizing: border-box; display: block; min-height: calc(var(--a-hit) + 48px); margin: 0; padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) calc((12 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--box); border-radius: min(var(--a-corner), 10px); box-shadow: none; min-width: 0; letter-spacing: normal; text-transform: none; background: linear-gradient(var(--tint) 0 0), var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); --tint: transparent; --box: color-mix(in srgb, var(--a-ink) 58%, var(--a-ground)); }
+@media (hover: hover) { [data-part="comments"] [data-el="field"]:hover { --tint: var(--a-soft); --box: var(--a-ink); } }
+[data-part="comments"] [data-el="field"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 1px; }
+[data-part="comments"] [data-el="field"]:read-only { color: var(--a-quiet); }
+[data-part="comments"] [data-el="foot"] { gap: calc(8 * var(--a-unit)); }
+[data-part="comments"] [data-el="said"] { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-part="comments"] [data-is="failed"] > [data-el="said"] { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
+[data-part="comments"] [data-el="comment"]:is([data-is="work"], [data-is="failed"]) > [data-el="said"] { padding-bottom: calc(8 * var(--a-unit)); }
+[data-part="comments"] [data-el="comment"][data-is="work"] > [data-el="words"] { color: var(--a-quiet); }
+[data-part="comments"] [data-el="comment"]:focus { outline: none; } [data-part="comments"] [data-el="comment"]:focus-visible { box-shadow: 0 -2px var(--a-focus); outline: 2px solid var(--a-focus); outline-offset: 2px; }
+@container (max-width: 480px) { [data-part="comments"] [data-el="comment"] > :not([data-el="head"]) { margin-inline-start: 0; } [data-part="comments"] [data-el="answers"] { margin-inline-start: 24px; } [data-part="comments"] [data-el="answers"]::before { inset-inline-start: -24px; } }
+@media (forced-colors: active) { [data-part="comments"] :is([data-el="only"], [data-new] [data-el="when"])::before { forced-color-adjust: none; background: CanvasText; } }

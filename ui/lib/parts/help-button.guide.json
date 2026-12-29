@@ -36,6 +36,6 @@
     "a screen reader does not read the words by itself when they open: they are the next thing in the page",
     "no person has tested it with a screen reader"
   ],
-  "related": ["tooltip", "popover", "field", "disclosure", "tour"],
+  "related": ["tooltip", "popover", "field", "disclosure", "tour", "machine-mark"],
   "status": { "state": "progress", "since": "17ab22e0", "reviewed": null }
 }

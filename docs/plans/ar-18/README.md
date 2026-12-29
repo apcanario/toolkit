@@ -1612,3 +1612,83 @@ cd ui && npx playwright test front-check -g "desk"
 node docs/plans/ar-18/faults-34.mjs                             # 47 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
+
+# AR-18.35: comments, and a large picture
+
+To press: `talk-pictures.html`, one file (`build-35.py`). One order of a bakery, its pictures and what was said about it, with a switch for the four themes that the base draws. The address picks: `talk-pictures.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&talk=none&write=fault&file=fault` (what each does: the head of `build-35.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the page, a picture whole, nearer and turned, an answer, a write and a file that did not come, and from right to left, light and dark. `pictures-35.mjs` stops when the words or the size that a picture is about are not there, and when a letter is under 14 px | `phone-35.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-35.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-35.jpg` |
+
+## What decided it
+
+The lines "Comment and answers" and "Large picture" of `docs/plans/ar-17/README.md`, with the pages that they name. No page was read again for this step. The keys are marked "(from memory)" there: Enter, Escape, the arrows and the focus are those of the pattern dialog that `sheet` follows. The keys for the size and the turn are of no pattern: +, -, 0 and R are what viewers of pictures have.
+
+## Decided
+
+- **The words stay in the field until the app has them.** Lost: the comment that stands there at once and is taken back later, for then a fault is far from the words.
+- **One level of answers.** An answer to an answer goes to the end of the thread. Lost: a step in for each, which has no room on a phone.
+- **After it went out the focus is on the new comment,** so one hears that it is there. A person who went on meanwhile stays where they are.
+- **One that has answers leaves a line,** "These words were taken away", or the answers would hang on nothing.
+- **Escape takes no word away.** It closes a field with nothing new in it; Cancel throws words away. And a comment does not go while somebody types under it.
+- **The buttons under a comment are words with a line,** and not boxes: what was said is what one reads.
+- **100 % is all of the picture in its place.** Lost: the size of the file, which nobody knows.
+- **The arrows bring the next picture, or go over this one when it is larger than its place.** Page Up and Page Down always bring another one.
+- **A small map says which piece one sees.** Lost: bars at the edge, which look as if the page scrolls.
+- **The small picture stands in when the large file does not come,** with words over it.
+- **It stands on `sheet`,** and each small picture is a link to its file: with no script it opens as a page.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-comments lib-large-picture
+cd ui && npx playwright test front-check -g "desk"
+node docs/plans/ar-18/faults-35.mjs                             # 76 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.36: machine mark, and old notes
+
+To press: `mark-notes.html`, one file (`build-36.py`). The week of a bakery, with a switch for the four themes that the base draws. The address picks: `mark-notes.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=notes&notes=none` (what each does: the head of `build-36.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the mark closed, open and small, the notes, many, none, one that is kept, and from right to left, light and dark. `pictures-36.mjs` stops when a box is not open or goes out of the window, when another number of new notes is in view, and when a letter is under 14 px | `phone-36.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-36.jpg` |
+| The same page in esc, portfolio and grv, at 1440 and at 390 px | `themes-36.jpg` |
+
+## What was read, on 2026-12-28
+
+| Page | What it decided |
+|---|---|
+| [Carbon, AI label](https://www.carbondesignsystem.com/building-blocks/core/components/ai-label/guidelines) | A button that opens the explanation and starts no other action; a small one for a line of text; the box stays until a person goes on. When a person writes over the value the mark goes |
+| [Carbon, notifications](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications) | The old notes are for what the notes over the page said, in the order of time, and a person can choose what they get |
+| [Disclosure of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Enter and Space, and `aria-expanded` on the button |
+
+## Decided
+
+- **The mark says it in words:** "Written by a machine". Lost: a sign with stars or a short word, which one must know already.
+- **A strip along the words,** so one sees where the machine's words end. Lost: a tint, which is a colour alone and is gone in print.
+- **The box says how wrong it can be,** and who checked it. That is what a person needs before they send it on.
+- **A note is new until it was in view and the box closed.** Lost: all of them seen as it opens, for then nobody finds the new ones; and a press on each, which is work.
+- **The day and the hour, and not "2 hours ago",** which is wrong an hour later. The library writes them in the language of the page.
+- **Taken back, it goes from the list too:** "Milk is off the list" is not true any more. One that was closed stays.
+- **The list says nothing aloud.** The note over the page did it, and two times is noise.
+
+## Left out, with its reason
+
+- Groups by source or by weight, and a search: no case has so many notes. In the backlog (`docs/NEXT.md`).
+- A button that empties the list: `data-most` keeps the last 50, and one press that takes all away has no way back.
+- "Plan with bars" of the same list: it is not in this row.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-machine-mark lib-old-notes
+cd ui && npx playwright test front-check -g "machine mark|old note"
+node docs/plans/ar-18/faults-36.mjs                             # 44 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
