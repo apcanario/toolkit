@@ -15,8 +15,8 @@ const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
 const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };
 const partOf = (tile: string) => OF[tile] ?? tile, groupOf = (tile: string) => json(`lib/parts/${partOf(tile)}.json`).group;
 const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.fromEntries(Object.keys(GROUPS).map(g => [g, TILES.filter(t => groupOf(t) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0)])), PARTS = Object.values(IN).flat();
-// [width, height, tiles in the first row, in a full row]
-const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 2], [390, 844, 1, 2], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
+// [width, height, tiles in the first row, in a full row]. On a phone there are two columns, and since AR-18.38 no two small tiles stand beside each other: `stars` came between `slider` and `switch`, and one that is alone takes the whole row. So the columns are asked of the grid
+const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 1], [390, 844, 1, 1], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
 
 // the looks in two halves; each begins with the first look, which all the others are held against
 const HALVES = [LOOKS.slice(0, Math.ceil(LOOKS.length / 2)), [LOOKS[0], ...LOOKS.slice(Math.ceil(LOOKS.length / 2))]];
@@ -60,6 +60,7 @@ for (const [width, height, first, full] of SIZES) for (const [half, looks] of HA
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
     expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
+    if (width === 360 || width === 390) expect(await page.locator('#grid [data-board-tiles]').first().evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 'columns on a phone').toBe(2);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
   }
 });

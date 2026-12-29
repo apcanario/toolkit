@@ -29,7 +29,7 @@ test('two loads with no seed differ in eight tiles or more, and no control and n
 });
 test('the same seed gives the same pixels, in the board and in the instruments; the address has it, and a reload keeps it', async ({ page, browser }) => {
   // an instrument is drawn when it is less than one window away, so the window grows with the board above it
-  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 6000 }); await expect(p.locator('.played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); await paintedWhole(p); return p.screenshot(); };
+  const shots = async (p: Page) => { await p.setViewportSize({ width: 390, height: 8000 }); await expect(p.locator('.played [data-cell="queued-switch"] .qs-key').first()).toBeVisible(); await p.waitForTimeout(500); await paintedWhole(p); return p.screenshot(); };
   await open(page, '&seed=0C4F2A19');
   expect(new URL(page.url()).searchParams.get('seed')).toBe('0C4F-2A19');
   const again = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });

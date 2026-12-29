@@ -29,6 +29,45 @@ AR-21.4 · 2026-12-28 · 22:30 to 00:55 UTC (29 December) · 2 h 25 min (in it a
 - **Four tiles of the board** are 4 to 10 px higher, for the fields of esc and the keys of grv.
 - **The pages of the older rows** (`docs/plans/ar-18/`) have the markup of their day. They keep its drawing in `form-by-hand.css` there, and are the same to the pixel.
 
+## 2026-12-29 — AR-18.38: any colour, and stars (no version)
+AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
+- **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.
+- **`stars`:** a person gives one to five, as native radios with one stop of the keyboard, reads what was given in words, and can take it back. Or it shows a score: 4.3 fills three tenths of the fifth star, with the number beside it. Small, it is one star and a number.
+- **All of it by key:** the arrows move the point on the area by one percent, with Shift by ten.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. rcl has no line of its own. In portfolio the stars that one gives stand on its orange. The 11 others and the starter say "not drawn yet".
+- **New names for a theme:** `--a-sign-star`, `-star-none`, `-stars`, `-stars-none`, and `--a-hues`, which is what is measured and which no theme changes.
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/paint-stars.html`. No version, no tag.
+
+## 2026-12-29 — AR-18.37: floating button, and two lists (no version)
+AR-18.37 · 2026-12-29 · 00:00 to 00:48 UTC · 48 min
+- **`floating-button`:** the main action of a page, in reach at the foot of the window: one button, or a button with a menu. Its words go while a person reads down and come back on the way up. By key it is reached before the page, and the browser scrolls what has the focus clear of it.
+- **`two-lists`:** what is there and what is chosen. One ticks some and moves them over, back, and up or down, by finger, by mouse and by key. After a move the focus is on the next one, and never lost. A search in each list hides and takes no tick away. The values go with a form, in their order.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: the red sign on the button, and the ground of the page under a hand. The 11 others and the starter say "not drawn yet".
+- **The front check** knows both. No limit changed. The window of the seed test of rstr is 8000 px high and not 6000, for the board above it has two tiles more.
+- To press, with a switch for the four themes: `docs/plans/ar-18/main-lists.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.35: comments, and a large picture (no version)
+AR-18.35 · 2026-12-28 · 22:30 to 00:17 UTC (29 December) · 1 h 47 min (55 min of it a wait for AR-21.3, AR-18.36 and the checks)
+- **`comments`:** what people said about a thing, with the answers under it, and a field. A person can answer, change their own words, or take them away. What was typed stays in the field until the app has it, so a write that fails loses no word. The focus is on what is new, and never lost when one goes.
+- **`large-picture`:** a small picture opens over the whole page. One comes nearer (+ and -), moves over it (the arrows), turns it (R) and goes to the next one. By mouse and by finger too. A small map with a red frame says which piece one sees. When the large file does not come, the small one stands there and words say so.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is only the character of rcl: a field is a line at its foot. The 11 others and the starter say "not drawn yet".
+- **Five new signs for a theme:** `--a-sign-plus`, `-minus`, `-next`, `-turn` and `-lock`.
+- **The full button under a hand** in esc and grv has a line now and no tint: in grv its words were too weak, and in esc nobody saw the hand.
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/talk-pictures.html`. No version, no tag.
+
+## 2026-12-28 — AR-18.36: machine mark, and old notes (no version)
+AR-18.36 · 2026-12-28 · 23:00 to 00:11 UTC (29 December) · 1 h 11 min (in it 19 min of wait for the checks)
+- **`machine-mark`:** says that a machine wrote these words, or worked out this value. A strip of points stands along the words, and a button with an M of the same points opens from what it was made, when, and how wrong it can be. For one value in a line there is a small one, the sign alone.
+- **`old-notes`:** what the app has told, to read again, in a box at a button. The button says how many are new. A note is new until a person had it in view and the box closed; one further down stays new. It can keep what a toast or `several-notes` says, and what is taken back there goes from here too.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. By hand is one rule for rcl: the number on a button that a hand fills is the other way round. The 11 others and the starter say "not drawn yet".
+- **One new name for a theme,** `--a-sign-machine`: the M.
+- **The front check** knows both. A new note must be told from one that was seen with no colour, and an empty list must say so.
+- This is the end of the list "later" of AR-17, but for "Plan with bars", which is not built, and what AR-18.35 brings.
+- It stands on AR-21.3: the two boxes take the edge, the corner and the shadow that a box has there.
+- To press, with a switch for the four themes: `docs/plans/ar-18/mark-notes.html`. No version, no tag.
+
 ## 2026-12-28 — AR-21.3: the twelve that open over the page (no version)
 AR-21.3 · 2026-12-28 · 18:20 to 22:44 UTC · 4 h 24 min (in it about 100 min of wait for checks)
 - **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup went out of rcl, and 51 lines of its CSS.

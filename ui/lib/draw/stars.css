@@ -1,0 +1,27 @@
+/* The default drawing of the stars. The ones that a person gives are full in the loud colour of the theme, the others are a line, so they are told with no colour too; those that others gave are in the ink. A hand puts a line under each star up to the one that it is on. */
+[data-part="stars"] { border: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-part="stars"] > [data-el="label"] { margin: 0; padding: 0 0 calc((6 - 2 * var(--a-dense)) * var(--a-unit)); color: inherit; font: inherit; }
+[data-part="stars"] [data-el="row"] { margin-inline-start: calc(-8px + 4px * var(--a-dense)); }
+[data-part="stars"] [data-el="item"] { width: var(--a-hit); height: var(--a-hit); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-part="stars"] [data-el="item"]::before { content: ""; width: calc(28px - 8px * var(--a-dense)); height: calc(28px - 8px * var(--a-dense)); background: currentColor; clip-path: var(--a-sign-star-none); }
+[data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked))::before { background: var(--a-mark); clip-path: var(--a-sign-star); }
+/* the radio is there for the hand and the keys, and shows nothing: the star does */
+[data-part="stars"] [data-el="box"] { min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; letter-spacing: normal; text-transform: none; outline: none; cursor: inherit; }
+@media (hover: hover) { [data-part="stars"] [data-el="item"]:is(:hover, :has(~ [data-el="item"]:hover)):not(:has(:disabled)) { background: var(--a-soft); box-shadow: inset 0 -3px var(--a-ink); } }
+[data-part="stars"] [data-el="item"]:is(:active, :has(~ [data-el="item"]:active)):not(:has(:disabled)) { background: var(--a-full); color: var(--a-on-full); } [data-part="stars"] [data-el="item"]:is(:active, :has(~ [data-el="item"]:active)):not(:has(:disabled))::before { background: currentColor; clip-path: var(--a-sign-star); }
+[data-part="stars"] [data-el="item"]:has(> :focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="stars"]:disabled { opacity: var(--a-off); } [data-part="stars"]:disabled [data-el="item"] { cursor: default; }
+[data-part="stars"] [data-el="line"] { gap: calc(12 * var(--a-unit)); min-height: var(--a-hit); }
+[data-part="stars"] [data-el="says"] { color: inherit; font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+/* shown */
+[data-part="stars"][data-kind="shown"] { gap: 0 calc(12 * var(--a-unit)); min-height: var(--a-hit); }
+[data-part="stars"] [data-el="score"] { min-height: 16px; padding-inline-start: 106px; font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="stars"] [data-el="score"]::before, [data-part="stars"] [data-el="score"]::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(50% - 8px); width: 96px; height: 16px; background: currentColor; clip-path: var(--a-sign-stars-none); }
+[data-part="stars"] [data-el="score"]::after { background: linear-gradient(to right, currentColor calc(var(--whole, 0) * 20px + var(--piece, 0) * 16px), transparent 0); clip-path: var(--a-sign-stars); } [data-part="stars"] [data-el="score"]:dir(rtl)::after { background: linear-gradient(to left, currentColor calc(var(--whole, 0) * 20px + var(--piece, 0) * 16px), transparent 0); }
+/* small: one star, for the number says how many */
+[data-part="stars"][data-small] { min-height: 0; } [data-part="stars"][data-small] [data-el="score"] { padding-inline-start: 22px; } [data-part="stars"][data-small] [data-el="score"]::before { width: 16px; clip-path: var(--a-sign-star); } [data-part="stars"][data-small] [data-el="score"]::after { content: none; }
+[data-part="stars"] [data-el="votes"] { box-sizing: border-box; display: inline-flex; align-items: center; min-height: var(--a-hit); color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) { [data-part="stars"] a[data-el="votes"]:hover { text-decoration-thickness: 3px; } }
+[data-part="stars"] a[data-el="votes"]:active { background: var(--a-full); color: var(--a-on-full); }
+[data-part="stars"] a[data-el="votes"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+@media (forced-colors: active) { [data-part="stars"] [data-el="item"]::before, [data-part="stars"] [data-el="score"]::before { forced-color-adjust: none; background: CanvasText; } [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked))::before { background: Highlight; } [data-part="stars"] [data-el="score"]::after { forced-color-adjust: none; color: CanvasText; } }

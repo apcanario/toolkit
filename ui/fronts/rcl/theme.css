@@ -23,8 +23,21 @@
 [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { border-color: transparent transparent var(--fg); }
 @media (hover: hover) { [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):hover { box-shadow: 0 1px 0 var(--fg); } }
 [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { border-color: transparent transparent var(--red); }
+/* AR-18.36: a button that a hand fills has its number the other way round. */
+@media (hover: hover) { [data-part="old-notes"] > [data-el="opener"]:hover [data-part="count"] { background: var(--bg); color: var(--fg); } }
 [data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
 [data-place], [data-part] { -webkit-font-smoothing: antialiased; }
+/* AR-18.37. The sign of the floating button is the red point, a little towards the letters beside it: by night the button is light, and the red alone has 2.4:1 there. Under a hand the button gets the ground of the page and not none, for the page goes on under it */
+[data-part="floating-button"] > [data-part="button"] { --a-mark-main: color-mix(in srgb, var(--dot) 85%, var(--bg)); }
+@media (hover: hover) { [data-part="floating-button"] > [data-part="button"]:hover { --fill: var(--bg); --on-fill: var(--fg); } } [data-part="floating-button"] > [data-part="button"]:active { --fill: var(--bg); --on-fill: var(--fg); }
+/* AR-18.35. Comments: a field is a line at its foot, as in the rules of a filter */
+[data-part="comments"] [data-el="field"] { border-color: transparent transparent var(--fg); background: transparent; }
+@media (hover: hover) { [data-part="comments"] [data-el="field"]:hover { box-shadow: 0 1px 0 var(--fg); } }
+[data-part="comments"] [data-el="field"]:focus-visible { border-color: transparent transparent var(--red); }
+/* its buttons are words here: a hand makes the line under them thick, and only a press fills them */
+@media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active) { --fill: transparent; --on-fill: var(--fg); } }
+/* and the large picture: thin words over one line, and the frame of what one sees is the red of the point */
+[data-part="large-picture"] [data-el="seen"] { background: transparent; }
 /* what one reads in a dialog and in a panel stays as large in the dense size, and what one writes there */
 [data-part="dialog"], [data-part="side-panel"] { --a-size: 16px; } [data-part="dialog"] [data-part="field"] { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
 :is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"] { line-height: 1.1; letter-spacing: -.02em; }

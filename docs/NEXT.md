@@ -11,6 +11,47 @@
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
 
+**Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
+- Backlog: a colour that is seen through, a gradient, and a way to take a colour from the screen (`EyeDropper`, in Chromium alone).
+- Backlog: `oklch()` and the other newer ways to write a colour are "no colour" today.
+- Backlog: stars in a cell of a `work-table`. It was not tried there.
+- A find for a new part: a script that writes `disabled = true` on what is off already counts as a change for the observer of `ui/lib/core.js`, which looks again without end, and the page hangs. Write it only when it is another. `faults-38.mjs` holds it.
+- **The rules (a) to (g) of AR-18** stand in no file of this repo, as AR-18.15 found. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Floating button, and two lists (2026-12-29, step AR-18.37):** the components `floating-button` and `two-lists`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.37. Built on AR-18.35. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-37.jpg`, `desktop-37.jpg` and `themes-37.jpg`, and the merge.
+- Backlog: a button in `two-lists` that takes all that the search shows. By key Ctrl+A does it; with a finger one ticks each.
+- Backlog: a drag from one list to the other, and in the right one, with `strokes.js` as in `move-by-hand`.
+- Backlog: a search in `two-lists` that asks the server, for more than 200 things.
+- Backlog: `floating-button` in a wide window. Material puts it in the rail at the side; `side-nav` has no place for it.
+- Backlog, a find: `hangs()` of `ui/front-check.mjs` sees `hang.js` only in the file of the part itself. A part that gets it through another one, as `floating-button` through `menu`, must stand in `MADE_OF`, or its box has no layout in the check.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-35.jpg`, `desktop-35.jpg` and `themes-35.jpg`, and the merge.
+- Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.
+- Backlog: a file or a picture in a comment, with `upload` and `large-picture`.
+- Backlog: a turned picture that is saved turned.
+- Backlog, asked for by the planner for PDF and slides: size and place of `large-picture` in a file of their own, with nothing of a picture in it: it takes an element and its size, and gives back scale and position. Today they are in `ui/lib/large-picture.js`: `draw()` (the edges), `zoomTo()`, `move()` and `listen()` (wheel, drag, two fingers, two taps). Not done here: the turn, the map and the wipe stand in the same code, and it was built and reviewed. The tests and `docs/plans/ar-18/faults-35.mjs` hold what it does.
+- Backlog: when `field` comes into the base (AR-21.4), the field of `comments` can take its drawing from there, and `minus` and `plus` of `number-field` the two signs.
+- Backlog, a find: `* { margin: 0 }` of a page takes away what a layout file of the library says in `:where()`. A step in or a least width that a component needs must stand in `draw/` too.
+- Not seen: a real Safari and Firefox, a real phone with two fingers, a screen reader. WebKit runs the new tests in the nightly run.
+
+**Machine mark, and old notes (2026-12-28, step AR-18.36):** the components `machine-mark` and `old-notes`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.36. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-36.jpg`, `desktop-36.jpg` and `themes-36.jpg`, and the merge.
+- Backlog: groups in `old-notes`, by source or by weight, and a search. No case has so many notes yet.
+- Backlog: `old-notes` does not hear of a note over the page that the app takes away in code (`away()` of `several-notes`). The app calls `drop()` today.
+- Backlog: a value that a person wrote over, and the way back to that of the machine. Today the app takes the mark away.
+- Backlog: AR-21.3 gives boxes that tell something a dark window in grv, and the glass of the sheet in esc. The boxes of `machine-mark` and `old-notes` have the ground of the base there, for this row draws by hand in rcl alone. When Pedro likes it, their names go into the lists of the two `theme.css`.
+- Backlog: `machine-mark` in a cell and in the head of a `work-table`. It was not tried there.
+- Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
+- Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
+- Backlog, a find: since AR-21.3 the page `docs/plans/ar-18/levels-rules.html` has no drawing, for the base in a shadow root asks for a `[data-cell]` round the `[data-place]`. In `build-36.py` the root has `data-cell="page"`; `build-34.py` needs the same.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-21/phone-3.jpg` and `desktop-3.jpg`, and the merge.
 - Next: AR-21.4, the 13 of a form, and with them the tile of `field`.
