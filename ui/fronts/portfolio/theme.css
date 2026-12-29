@@ -10,3 +10,8 @@
 [data-part="cut-words"] { line-height: 1.35; }
 /* two facts stand beside each other on a phone of 390 px: a column needs 9.5 of these letters, and 16.5 px was 8 px too much */
 [data-part="record-facts"] { --a-size: calc(16px - 2px * var(--a-dense)); }
+/* AR-21.5: the heads of a table are its labels, narrow and in capitals. Orange is what is on: the head that sorts and the page that is open */
+[data-part="work-table"] thead :is(th, td) { font: 700 12.5px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; border-bottom-width: var(--band-rule); } [data-part="work-table"] thead th > button { letter-spacing: inherit; text-transform: inherit; }
+[data-part="work-table"] thead [aria-sort] > button:not(:active) { background: var(--orange); color: var(--on-orange); text-decoration: none; --a-focus: var(--on-orange); }
+[data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--orange); color: var(--on-orange); font-weight: 700; --a-focus: var(--on-orange); } [data-part="pagination"] [aria-current]::after { content: none; }
+[data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--orange); }

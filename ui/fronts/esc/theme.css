@@ -17,3 +17,7 @@
 [data-part="several-notes"] :is([data-el="action"], [data-el="rest"]) { font-weight: var(--control-weight); }
 /* three words beside each other also in a narrow box: with 15 px the row is a little too wide for 312 px, and the script puts them under each other after the page is there */
 [data-part="button-group"] { --a-size-control: 14px; }
+/* AR-21.5: a table is a plate of glass with its own ground, for words go under words in it. The head that sorts has the bright ink, and the page that is open is pressed in */
+[data-part="work-table"] > [data-part="table"] { border-bottom: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+[data-part="work-table"] thead [aria-sort] > button:not(:active) { color: var(--accent); }
+[data-part="pagination"] { border-color: transparent; } [data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--chip-on-bg); color: var(--accent); box-shadow: var(--shadow-pressed); }

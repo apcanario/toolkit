@@ -33,6 +33,9 @@ APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
 CELLED = "[data-cell]:has(> [data-place])"
 BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
 
+# these stand in other parts, so their drawing comes first
+INNER = ["button", "field", "menu", "nothing-here", "popover", "tag", "toolbar", "work-table"]
+
 
 def based(there) -> list[str]:
     """The parts that the base draws, in a look that has a theme.css."""
@@ -70,5 +73,5 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
 
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it.
-    The button and the field stand in other parts, so they come first and the part round them has the last word."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *sorted(dict.fromkeys(parts), key=lambda p: p not in ("button", "field"))]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+    What stands in other parts comes first, so the part round it has the last word."""
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *sorted(dict.fromkeys(parts), key=lambda p: (INNER.index(p) if p in INNER else len(INNER), p))]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)

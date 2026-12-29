@@ -44,3 +44,12 @@
   --a-sign-plus: path("M7 1h2v6h6v2H9v6H7V9H1V7h6z"); --a-sign-minus: path("M1 7h14v2H1z"); --a-sign-next: path("M9 1.600 15.400 8 9 14.400 7.600 13 11.600 9H1V7h10.600L7.600 3z");
   --a-sign-turn: path("M8 2.500V0l4.500 3.500L8 7V4.500A4.500 4.500 0 1 0 12.500 9H14.500A6.500 6.500 0 1 1 8 2.500z"); --a-sign-lock: path(evenodd, "M4 7V5a4 4 0 0 1 8 0v2h1.500v9h-11V7zM6 7h4V5a2 2 0 0 0-4 0z");
 }
+/* AR-21.5, tables: these names stand apart, for this row only */
+:root {
+  /* signs of a head that sorts: both ways, and the way that it is sorted */
+  --a-sign-sort: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); --a-sign-sorted: polygon(50% 0, 100% 100%, 0 100%);
+  /* how far a tool stands out of the edge, so that its word begins at the edge; 0 where a tool has a ground of its own */
+  --a-tool-out: calc(12px - 4px * var(--a-dense));
+  /* TEMP-21.4 */
+  --a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-mark-edge: var(--a-ink); --a-mark-line: 1px; --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full);
+}

@@ -47,3 +47,22 @@
 [data-cell] > [data-place] { border-radius: var(--r); } [data-cell] > [data-place]::before { border-color: transparent; }
 /* the rows of a table and the fields of a filter stand on keys, for one presses them */
 [data-part="table-in-levels"], [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { --a-over: var(--key); }
+/* AR-21.5: a table tells something, so it is a window: dark, with light words, and the head that sorts is yellow. What one presses in it is on when it is teal */
+[data-part="work-table"] > [data-part="table"] {
+  --a-over: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-faint-over: color-mix(in srgb, var(--wtx) 38%, var(--win)); --a-line: var(--wline); --a-mark: var(--orange); --a-bad: var(--orange); --a-focus: var(--wtx); --a-mark-edge: var(--wmut);
+  --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-soft-more: color-mix(in srgb, var(--wtx) 24%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); border-bottom: 0; border-radius: var(--r);
+}
+[data-part="work-table"] thead [aria-sort] > button:not(:active) { color: var(--yellow); }
+/* the field in a cell is a key, with the ink of a key */
+[data-part="cells-to-edit"] [data-field] { --a-over: var(--key); --a-ink: var(--ink); --a-focus: var(--ink); --a-bad: var(--ink); color: var(--ink); }
+/* a page is a key on the plate, and the one that is open has its colour */
+[data-part="pagination"] { border-color: transparent; } [data-part="pagination"] button:not(:active, [aria-disabled="true"], [aria-current]) { background: var(--key); } [data-part="pagination"] button { border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--body); text-transform: var(--a-case-control); } [data-part="pagination"] button:focus-visible { outline-offset: -5px; }
+[data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--teal); color: var(--on); --a-focus: var(--on); } [data-part="pagination"] [aria-current]::after { content: none; } [data-part="pagination"] button[aria-disabled="true"] { box-shadow: inset 0 0 0 1.5px var(--body), inset 0 0 0 3px var(--track); }
+@media (hover: hover) { [data-part="pagination"] button:hover:not(:active, [aria-disabled="true"], [aria-current]) { background: linear-gradient(var(--a-soft) 0 0), var(--key); } }
+:root { --a-tool-out: 0px; } /* layout: the sign stands in the middle of its key */ [data-part="pagination"] > [data-el="step"]:first-child { justify-items: center; padding-inline-start: 4px; }
+[data-part="own-columns"] > [data-el="box"] { --a-line: var(--wline); }
+/* the line for many is a window too, and its tools are keys in it */
+[data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--orange); }
+[data-part="act-on-many"]:not([data-bare]) > [data-part="toolbar"] > [data-part="button"] { --a-ink: var(--ink); --a-focus: var(--ink); --a-soft: color-mix(in srgb, var(--ink) 9%, transparent); --a-faint: color-mix(in srgb, var(--wtx) 38%, var(--win)); }
+/* words that one presses are printed in small letters, as those on a key */
+[data-part="work-table"] > [data-el="foot"] > button, [data-part="own-columns"] :is([data-el="open"], [data-el="reset"]), [data-part="act-on-many"] > button, [data-part="table-bar"] [data-el="all-off"] { text-transform: var(--a-case-control); }

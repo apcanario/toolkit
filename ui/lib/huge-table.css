@@ -1,5 +1,5 @@
 /* The layout of the huge table, one for all looks; the table is that of work-table.css. The rows that are not here have their room before the first one and after the last (--before, --after), and under a row that the next one does not follow. All rows are of one height: no word takes a second line. A column is as wide as its head, or as the longest thing in it, that the app says with data-longest: so no column moves while one scrolls. No colour. :where() has no weight, so one class of a look wins. */
-:where([data-part="huge-table"]) { min-width: 0; }
+:where([data-part="huge-table"]) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 [data-part="huge-table"] [data-part="table"] { overflow-anchor: none; }
 [data-part="huge-table"] [data-el="grid"] > tbody::before { content: ""; display: block; height: var(--before, 0px); }
 [data-part="huge-table"] [data-el="grid"] > tbody::after { content: ""; display: block; height: var(--after, 0px); }
