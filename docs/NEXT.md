@@ -1,5 +1,13 @@
 # Next
 
+**Three tests of the site that came and went (2026-12-29, step TK-51):** each cause has a measure, and two of them were faults of the page. No version.
+- **Waits for Pedro:** the merge.
+- **The finds below about these tests are done:** "an example that brings something into view itself still moves the page", "bloom: a swipe that begins on the live part", and "drawer: the live one plays in its tile".
+- **For a test that presses something:** `click()` of Playwright tries again at a button that still moves, or that something covers, and before that it scrolls the page itself, to the foot, the middle and the head in turn. `DEBUG=pw:api` says "element is not stable". Wait for the end of the motion first (`getAnimations()`, `finished`).
+- **For a test under the examples of a page:** `examplesHere()` in `ui/tests/lib-docs.spec.ts`. A frame with `loading="lazy"` that is not loaded says `complete` too, for it holds an empty page.
+- **For a check that waits until something is true:** ask when all stands still (`stands()`), or a moment on the way makes it green.
+- Backlog, a find: each worker of `lib-docs.spec.ts` builds the site for itself. The file says that takes half a second; it is 12 to 13 s now, and a worker begins anew after each red test. One build for all would do.
+
 **A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
 - **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.

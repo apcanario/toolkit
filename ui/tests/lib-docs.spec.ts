@@ -1,4 +1,4 @@
-// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (half a second).
+// The documentation site (ui/docs/) in a browser: what check.py cannot read. Each worker builds the site for itself (12 s on a slow machine).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
@@ -202,6 +202,16 @@ test('an example whose style sheet comes late gets its height, and no browser sa
     await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
   }
   // what the page and its frames said is read after each test
+});
+
+test('an example that is ready before the script of the page gets its height too', async ({ page }) => {
+  // it says its height one time, and on a busy machine nobody in the page heard it yet: it stayed cut off. The script comes here only when the example has spoken
+  await page.addInitScript(() => { if (parent === self) addEventListener('message', () => { (window as any).spoken = true; }); });
+  let early: unknown;
+  await page.route('**/js/reader.js', async r => { early ??= await page.waitForFunction(() => (window as any).spoken).then(() => true); await r.continue(); });
+  await page.goto(`${SITE}parts/drawer.html`);
+  expect(early, 'the example spoke first').toBe(true);
+  await expect.poll(() => page.locator('.example iframe').first().evaluate((f: HTMLIFrameElement) => { const { bottom } = f.contentDocument!.body.getBoundingClientRect(); return f.clientHeight - bottom; }), 'the example is seen whole').toBeGreaterThanOrEqual(0);
 });
 
 test('an example that leaves its page does not take the reader with it, and says where it went', async ({ page }) => {
