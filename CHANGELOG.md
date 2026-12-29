@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.42: a QR code (no version)
-AR-18.42 · 2026-12-29 · 03:17 to @READY@ UTC · @MIN@ min
+AR-18.42 · 2026-12-29 · 03:17 to 05:09 UTC · 112 min
 - **`qr-code`:** the address of a link, or a short text, as a code that the camera of a phone reads. The same link stands beside it, so nobody needs a camera. The code is made in the page: no request, and nobody else sees the text.
 - **Four things that it says in the place of the code:** it is on its way, it is too old (with a button for a new one), a phone has read it, and the text is too long. The place keeps its size, and the focus is never lost.
 - **Made to be read:** dark on light by night too, four squares of free ground round it, and each square a whole number of pixels, 3 or more.
