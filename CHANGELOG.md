@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.38: any colour, and stars (no version)
-AR-18.38 · 2026-12-29 · 00:00 to TIME
+AR-18.38 · 2026-12-29 · 00:00 to 00:39 UTC · 39 min
 - **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.
 - **`stars`:** a person gives one to five, as native radios with one stop of the keyboard, reads what was given in words, and can take it back. Or it shows a score: 4.3 fills three tenths of the fifth star, with the number beside it. Small, it is one star and a number.
 - **All of it by key:** the arrows move the point on the area by one percent, with Shift by ten.
