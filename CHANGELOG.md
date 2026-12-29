@@ -43,7 +43,7 @@ AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
 - To press, with a switch for the four themes: `docs/plans/ar-18/one-day.html`. No version, no tag.
 
 ## 2026-12-29 — AR-21.5: the ten of tables (no version)
-AR-21.5 · 2026-12-29 · 00:02 to 04:38 UTC · 276 min (about 160 min of it a wait for checks and for AR-21.4)
+AR-21.5 · 2026-12-29 · 00:02 to 05:22 UTC · 320 min (about 185 min of it a wait for checks, for AR-21.4 and for TK-37)
 - **One markup in rcl, esc, portfolio and grv** for `work-table`, `pick-rows`, `act-on-many`, `table-bar`, `open-rows`, `own-columns`, `cells-to-edit`, `huge-table`, `pagination` and `history`. Until now rcl alone drew them. Ten files of markup went out of rcl, and 157 lines of its CSS.
 - **Each theme keeps the character of its app.** esc: a table is a plate of glass, and the page that is open is pressed in. portfolio: the heads are labels in capitals over the thick line, and orange is what is on: the head that sorts, a tick, the page that is open. grv: a table is a dark window with a yellow head where it sorts, ticks are teal, and pages and tools are keys.
 - **A table scrolls by itself** in a place with a height of its own, and the line under it stays. That was a rule of the tile of rcl, so an app had to write it. It is in the layout now (`ui/lib/work-table.css` and the five round it; `pick-rows.css` is new).
