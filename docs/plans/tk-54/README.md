@@ -61,7 +61,7 @@ Seconds here, four files at a time (before) and one after the other (after). Wha
 
 **One planted fault is new:** "a page names a part and has no link to it". While this was built, the check "its list of parts has no ..." became weaker by a name that was there two times, and none of the 51 faults saw it. It was found by its time alone. This one sees it.
 
-**The list of tests is that of main:** 329 in Python and 344 in Node, the same names.
+**The list of tests is that of main:** 330 in Python (one came with AM-9) and 344 in Node, the same names.
 
 ## A planted fault is still red
 

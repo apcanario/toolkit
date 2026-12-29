@@ -1166,6 +1166,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 141 names of 0.5.0 in 15 themes, taken and updated: 0 files gone; new markup for 88 in `rcl`, 25 in each other theme, 0 in `rstr`; in eleven themes the old markup looks as before (`CHANGELOG.md`).
 - **Decision:** the old `take.py` is stopped by the form of the list. Lost: only a line in the changelog, for who runs a command does not read first.
 - **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
+- **Picture:** none.
 
 ### TK-54: the unit tests do no work two times
 - **Changed:** nothing that a person sees. The tests of the library, of the distance to the standard and of the releases read each page one time, and what needs nothing of each other runs side by side.
