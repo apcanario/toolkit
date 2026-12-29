@@ -281,10 +281,13 @@ const MADE_OF = { date: ['month.css'], 'floating-button': [], 'foot-bar': ['coun
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
 /** The page stands still before the check reads it. It stands before all other scripts of the page, so that it hears of the window first.
     A new size: the browser says it with the next frame, and media queries, a panel that changes its place and a box that hangs follow in that one and the one after it. Who reads before that has one half in the old place and the other in the new one. It compares the size with the one before: so each setViewportSize() has a do() after it, also on a way there and back.
+    Nobody waits in a page where nothing hears of the window: there the CSS alone has a say, and it is right at once. `hears`: a script asked for the size of the window, a media query or an observer; with the script of a look, or an instrument, always. A part that hears `scroll` alone is not waited for: no page is scrolled while it gets a new size.
     The same size again: while Chromium takes a picture of a piece of the window it says now and then, one time in some thousands, that the window has a new size, and it has none. A component that draws itself again then would lose the state that the check wrote in it, between two pictures of the same words. No window of a person does it, so nobody hears of it. What the check itself sends is no word of the browser, and goes through. */
-const STANDS = `{ const frame = requestAnimationFrame.bind(window), size = () => innerWidth + ' ' + innerHeight; let told = size(), stood = told;
+const STANDS = hears => `{ let hears = ${hears}; const frame = requestAnimationFrame.bind(window), size = () => innerWidth + ' ' + innerHeight; let told = size(), stood = told;
 addEventListener('resize', e => { if (!e.isTrusted) return; if (size() === told) return e.stopImmediatePropagation(); const now = told = size(); frame(() => frame(() => setTimeout(() => { stood = now; }))); });
-window.stands = async () => { for (let n = 0; stood !== size(); n++) if (n < 3) await new Promise(done => frame(() => setTimeout(done))); else stood = size(); }; }`; // three frames and no word: it had this size from its first picture on
+for (const name of ['matchMedia', 'ResizeObserver', 'IntersectionObserver']) window[name] = new Proxy(window[name], { apply: (f, _, args) => { hears = true; return Reflect.apply(f, window, args); }, construct: (f, args, made) => { hears = true; return Reflect.construct(f, args, made); } });
+const add = EventTarget.prototype.addEventListener; EventTarget.prototype.addEventListener = function (type, ...more) { if (type === 'resize') hears = true; return add.call(this, type, ...more); };
+window.stands = async () => { if (hears || window.onresize) for (let n = 0; stood !== size(); n++) if (n < 3) await new Promise(done => frame(() => setTimeout(done))); else stood = size(); }; }`; // three frames and no word: it had this size from its first picture on
 function pageOf(front, part) {
   const own = front.played?.[part];
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
@@ -298,7 +301,7 @@ function pageOf(front, part) {
   const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>:host{}${css.replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
   if (!own) delete data.lib, delete data.frame, delete data.front;
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); }); ${STANDS}</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); }); ${STANDS(!!front.script || !!own)}</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
 <main id="host"><template shadowrootmode="open">${sheets}<div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${part}"></div></div></template></main>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script type="module" src="/check.js"></script></html>`;
 }
