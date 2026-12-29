@@ -333,6 +333,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.

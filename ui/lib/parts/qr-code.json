@@ -36,7 +36,7 @@
     "too long": "more than 666 bytes at M, 858 at L, 482 at Q, 382 at H: words in the place, and the link stays",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
   },
-  "order": {"said, again": "the words come first"},
+  "order": {"said, again": "as one reads: the words, and under them the button"},
   "events": {
     "partchange": "{ again: true } on the part, after a press on the button. The part waits then: the app brings a new address or text and takes data-is away. preventDefault() keeps the old state"
   },

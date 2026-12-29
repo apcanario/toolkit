@@ -11,7 +11,7 @@ const part = (page: Page) => page.locator('[data-part="qr-code"]'), el = (page: 
 const scan = async (page: Page) => {
   const png = (await el(page, 'place').screenshot()).toString('base64');
   const { data, width, height } = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
-  return read(new Uint8ClampedArray(data), width, height)?.data ?? null;
+  return read(new Uint8ClampedArray(data), width, height, { inversionAttempts: 'dontInvert' })?.data ?? null;
 };
 const give = (page: Page, name: string, value: string | null) => page.evaluate(([n, v]) => { const e = (window as any).one('[data-part="qr-code"]'); if (v === null) e.removeAttribute(n); else e.setAttribute(n!, v); }, [name, value]);
 const lines = (page: Page) => page.locator('[data-el="said"] > p:visible').allTextContents();

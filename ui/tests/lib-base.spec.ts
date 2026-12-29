@@ -1,6 +1,7 @@
 // The base: one markup for each part, and a theme that is one file. The same page and the same tests in each look that has a theme.css; only the address of one style sheet is another one.
 // The parts come as an app gets them, from take.py, which reads a commit: a change in ui/ is here after `git commit`.
 import { expect, test, type Page } from '@playwright/test';
+import jsqr from 'jsqr';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -140,6 +141,14 @@ test('with forced colours the open place of a foot bar has its line, and the mar
   for (const theme of THEMES) {
     await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
     await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@'); const grounds = await page.locator('#at-name [data-sign="@"] [data-el="option"]').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(grounds[0], theme).not.toBe(grounds[1]); await page.unrouteAll();
+  }
+});
+
+test('a decoder reads a QR code in each theme, by day, by night, dense and with forced colours', async ({ page }) => {
+  for (const theme of THEMES) for (const mode of ['light', 'dark', 'forced']) {
+    await page.emulateMedia({ forcedColors: mode === 'forced' ? 'active' : 'none' }); await app(page, theme, { mode: mode === 'forced' ? 'dark' : mode, size: mode === 'dark' ? 'dense' : '' });
+    const png = (await page.locator('#qr-code').screenshot()).toString('base64'), seen = await page.evaluate(async png => { const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0); return { data: Array.from(x.getImageData(0, 0, c.width, c.height).data), width: c.width, height: c.height }; }, png);
+    expect(((jsqr as any).default ?? jsqr)(new Uint8ClampedArray(seen.data), seen.width, seen.height, { inversionAttempts: 'dontInvert' })?.data, `${theme}, ${mode}`).toBe('https://example.org/menu'); await page.unrouteAll();
   }
 });
 
