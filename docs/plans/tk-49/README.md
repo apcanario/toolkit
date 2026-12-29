@@ -14,11 +14,11 @@ Yes, in five runs of five, and in portfolio and rcl alone. The machine here is 1
 | 2 | 224 | 218 | 125 | 126 | 55 |
 | 3 | 216 | 215 | 129 | 120 | 57 |
 | 4 | 230 | 220 | 125 | 122 | 59 |
-| 5 | FIVE |
+| 5 | 239 | 244 | 131 | 134 | 67 |
 
 Each was over the limit in the second measure of the judge too. At the whole CPU 6x (1.33 times slower, corrected) one run had 253 and 240, which is where the 301 and 286 come from.
 
-Eleven looks do not draw a chart yet, so they have nothing to pay. esc and grv come after such a look in the order of the test: the tile was away, the browser says one frame later that it is in view again, and only then the chart is drawn. portfolio and rcl come after a look that has it, and it is drawn in the frame of the change. A person who goes to and fro between two of the four pays it each time; the table at the end has all twelve ways.
+Row 5 is the first run of the new test on the old code. Eleven looks do not draw a chart yet, so they have nothing to pay. esc and grv came after such a look in the order of the test: the tile was away, the browser says one frame later that it is in view again, and only then the chart is drawn. portfolio and rcl came after a look that has it, and it is drawn in the frame of the change. So esc and grv were not quick, the test did not see it: straight after another look with a chart the old code takes 245 to 365 ms in all four. The test has them in that order now.
 
 ## The cause
 
@@ -30,17 +30,31 @@ Eleven looks do not draw a chart yet, so they have nothing to pay. esc and grv c
 
 A was repaired first, alone: 5 rounds and not 9, and still 212 to 231 ms. With B and C there are 3 rounds.
 
-## The repair, in `ui/lib/chart.js`
+## The repair, in `ui/lib/chart.js` and `chart.css`
 
 1. All words are put into the page first, then all are measured, and nothing is written in between. How many steps the scale has is a matter of how high the words are, so it is made with what they took the last time (at first 34 px) and measured together with them; when that was wrong it is made again, as before.
 2. The picture is drawn outside the page, and comes into it whole.
 3. A table that is closed is not asked if it scrolls. It is asked when it opens, by the listener that was there.
+4. The plot has `contain: layout size`. Its size stood in the CSS already, and nothing in it moves what is outside, so the browser lays out the plot alone.
+5. The key (the names over the plot) stays when only the letters are others. It was made again each time.
 
-The three rounds that are left are needed: the new look, the words, and the picture.
+Three rounds are left, and they are needed: the new look, the words, and the picture. Tried and taken back: an empty svg that goes in with the words and gets its marks later. The browser works out 94 elements for the picture with it and without it.
 
 ## The numbers
 
-NUMBERS_AFTER
+Five runs in a row of the test, all green, at `SWAP_RATE=4.2` (1.00 to 1.17 of a normal runner here). The middle of three rounds, ms; where one was over the limit the judge measured all again on a new page, and the middle of those five is behind it:
+
+| run | esc | grv | portfolio | rcl | the eleven others, at most |
+|---|---|---|---|---|---|
+| 1 | 171, 139 | 169, 149 | 157, 147 | 227, 155 | 56 |
+| 2 | 167 | 175 | 164 | 163 | 69 |
+| 3 | 173, 170 | 240, 169 | 333, 159 | 186, 162 | 68 |
+| 4 | 177 | 186 | 180 | 182 | 83 |
+| 5 | 185 | 188 | 179 | 165 | 68 |
+
+The machine is shared and was not quiet: in run 3 one look had 1050, 182 and 333 ms. `thread`, which this step does not touch, had 119 to 196 here in the same hour, and 104 to 124 on GitHub (TK-45). Before this series, earlier states of the code and of the order of the test were red now and then: one of five, two times. In the last of them grv alone was high, for it came after an esc that still drew its chart late; the test puts two looks before it now that are not timed.
+
+Builds in turns on one page each, at the same rate (`builds.mjs`), the middle of seven rounds, ms, the middle of all twelve ways between the four looks: main 258, with points 1 to 3 197, with all five 182.
 
 ## The same picture
 
@@ -48,6 +62,6 @@ NUMBERS_AFTER
 
 ## The check
 
-- `with the chart in view a change of look at CPU 6x stays under 200 ms too`, with the same limit and the same judge. It says too if the chart was not in view.
-- `a planted slow chart is found`: the same test, with a chart that is measured 12 times more. It must be over the limit in portfolio and rcl, and in no look without a chart. Both run in the job `ui`, which each pull request has.
+- `with the chart in view a change of look at CPU 6x stays under 200 ms too`, with the same limit and the same judge. Each of the four comes straight after another one of them. It says too if the chart was not in view.
+- `a planted slow chart is found`: the same test, with a chart that is measured 12 times more. It must be over the limit in all four looks that draw a chart, and in no other. Both run in the job `ui`, which each pull request has.
 - `ui/tests/lib-chart.spec.ts` counts the rounds, with no clock: lines and bars 3 at the most, lying bars and points 4. Before: 8 to 13.

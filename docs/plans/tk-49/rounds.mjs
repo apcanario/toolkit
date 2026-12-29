@@ -1,16 +1,16 @@
-// The rounds of styles and layout in one change of look with a tile of the board in view, and which line of the script asked for each: node docs/plans/tk-49/rounds.mjs [look] [cell] [file]
+// The rounds of styles and layout in one change of look with a tile of the board in view, and which line of the script asked for each: node docs/plans/tk-49/rounds.mjs [look] [cell] [file] [the look before it]
 // First `python3 ui/gallery/board_build.py --one-file`. At CPU 6x, the third change to that look. Every line: when, what, how long, how many elements, who asked.
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 const { chromium } = createRequire(new URL('../../../ui/tests/', import.meta.url))('@playwright/test');
-const [look = 'portfolio', cell = 'chart', file = new URL('../../../ui/gallery/out/switchboard.html', import.meta.url).pathname] = process.argv.slice(2);
+const [look = 'portfolio', cell = 'chart', file = new URL('../../../ui/gallery/out/switchboard.html', import.meta.url).pathname, after = ''] = process.argv.slice(2);
 const browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await page.goto(`file://${file}?theme=esc&mode=dark`);
 await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => {}))));
 await page.waitForTimeout(1500);
 await page.locator(`#grid [data-cell="${cell}"]`).first().evaluate(e => e.scrollIntoView({ block: 'center' }));
 await page.waitForTimeout(1500);
-const looks = await page.evaluate(() => [...document.querySelectorAll('#themes [value]')].map(e => e.value)), before = looks[(looks.indexOf(look) + looks.length - 1) % looks.length];
+const looks = await page.evaluate(() => [...document.querySelectorAll('#themes [value]')].map(e => e.value)), before = after || looks[(looks.indexOf(look) + looks.length - 1) % looks.length];
 const cdp = await page.context().newCDPSession(page);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
 const swap = to => page.evaluate(async to => {

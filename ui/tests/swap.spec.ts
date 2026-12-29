@@ -10,7 +10,8 @@ import { fontsHere } from './drawn';
 test.describe.configure({ timeout: 90_000 });
 // all tiles, on each machine: the time of a change of look is asked of the page that people have. The other tests take the page that has what they look at (looks.ts)
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
-// the looks that draw a chart. A look after one that has none draws its chart in the frame after the change, when the browser says that it is in view again; portfolio and rcl come after one that has it
+// The looks that draw a chart. After a look that has none, a chart is drawn in the frame after the change, when the browser says that it is in view again, and no time would hold it.
+// So with the chart in view each of the four comes straight after another one of them: rcl and esc go first and are not timed (what rcl draws late would be in the time of the next one), and are timed at the end
 const CHARTED = ['esc', 'grv', 'portfolio', 'rcl'];
 // each look comes up seven times
 const RUNS = 7 * LOOKS.length;
@@ -123,21 +124,22 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
     await slow(+SWAP_RATE); const before = await runner(); await slow(1);
     await look();
     await slow(+SWAP_RATE);
-    const { out: times, away } = await page.evaluate(async ({ names, rounds, chart }) => {
+    const way: [string, boolean][] = seen === 'chart' ? [...LOOKS.filter(l => !CHARTED.includes(l)).map(l => [l, true] as [string, boolean]), [CHARTED[3], false], [CHARTED[0], false], ...CHARTED.slice(1).map(l => [l, true] as [string, boolean]), [CHARTED[0], true]] : [...LOOKS.slice(1), LOOKS[0]].map(l => [l, true]);
+    const { out: times, away } = await page.evaluate(async ({ way, rounds, chart }) => {
       const away: string[] = [];
       // the canvas of a look is drawn in the frame after the tap: two frames
       const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
-      for (let round = 0; round <= rounds; round++) for (const name of [...names.slice(1), names[0]]) {
+      for (let round = 0; round <= rounds; round++) for (const [name, timed] of way) {
         const from = performance.now();
         document.querySelector<HTMLElement>(`#themes [value="${name}"]`)!.click();
         await frame();
-        if (round) (out[name] ??= []).push(performance.now() - from);
+        if (round && timed) (out[name] ??= []).push(performance.now() - from);
         // the tile has another height in a look that does not draw it: is the chart still what a person sees?
         if (chart.includes(name)) { const box = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"] [data-el="plot"]')!.getBoundingClientRect(); if (!box.height || box.bottom < 0 || box.top > innerHeight) away.push(name); }
         await new Promise(done => setTimeout(done, 60));
       }
       return { out, away };
-    }, { names: LOOKS, rounds, chart: seen === 'chart' ? CHARTED : [] });
+    }, { way, rounds, chart: seen === 'chart' ? CHARTED : [] });
     expect(away, 'the looks in whose frame the chart was not in view').toEqual([]);
     return { rounds: LOOKS.map(name => times[name]), work: (before + await runner()) / 2 };
   };
@@ -146,7 +148,13 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
   const line = ({ runner, work, by, times }: typeof one) => `the runner ${runner.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${LOOKS.map((name, i) => `${name} ${(times[i] / by).toFixed(0)}`).join(', ')}`;
   const said = `swap with the ${seen} in view, the middle of three; ${line(one)}${two ? `; over the limit, corrected: ${one.slow.map(i => `${LOOKS[i]} ${one.rounds[i].map(t => (t / one.by).toFixed(0)).join(' ')}`).join(', ')}; so all of it again on a new page, the middle of five; ${line(two)}` : ''}`;
   console.log(said);
-  if (slowPart) { expect(await page.evaluate(() => (window as any).slowed), 'the chart was drawn again').toBeGreaterThan(5); expect(red.map(i => LOOKS[i]).filter(look => ['portfolio', 'rcl'].includes(look)), `the slow chart is found. ${said}`).toEqual(['portfolio', 'rcl']); expect(red.map(i => LOOKS[i]).filter(look => !CHARTED.includes(look)), `and no look without it. ${said}`).toEqual([]); return; }
+  if (slowPart) {
+    const found = red.map(i => LOOKS[i]), why = `${tooSlow ? 'the runner is too slow to judge; ' : ''}${said}`;
+    expect(await page.evaluate(() => (window as any).slowed), 'the chart was drawn again').toBeGreaterThan(5);
+    expect(found.filter(look => CHARTED.includes(look)), `the slow chart is found in each look that draws it. ${why}`).toEqual(LOOKS.filter(look => CHARTED.includes(look)));
+    expect(found.filter(look => !CHARTED.includes(look)), `and no look without it. ${why}`).toEqual([]);
+    return;
+  }
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters
   expect(red.map(i => LOOKS[i]), tooSlow ? `over the limit in both measures, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit in both measures. ${said}`).toEqual([]);
 });

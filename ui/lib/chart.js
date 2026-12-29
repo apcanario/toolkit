@@ -7,7 +7,7 @@ import { hideIt, say } from './said.js';
 
 const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10, TAKEN = 34; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps; of the height of the plot so much is not the scale, until the words were measured
 const THICK = 44, FLAT = 16, FLATS = 12, ROOMY = .72, BETWEEN = 2, SIDE = .4, NAME = 4, TWICE = 4, ALONE = 1.25; // px: no standing bar is wider; a lying bar alone, and one of some; a row of standing bars takes this part of its room; between two bars of one row; names of rows stand beside lying bars up to this part of the width, and over them when they are longer; from such a name to its bar; so many rows at one place make their point larger, and more do not; a point with no line is so much larger than one on a line
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, near: true, late: false, words: false, hover: null, down: null, plot: null, told: '', first: true, rtl: false, taken: TAKEN }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, near: true, late: false, words: false, hover: null, down: null, plot: null, told: '', first: true, rtl: false, key: null, keyed: '', taken: TAKEN }); return views.get(el); };
 const make = (name, on = {}, ...inside) => { const el = document.createElement(name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const mark = (name, on = {}, ...inside) => { const el = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 
@@ -243,7 +243,10 @@ function draw(el) {
   const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
   Object.assign(v, { was, told, data, rtl: s.direction === 'rtl', hover: null });
   set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; if (lying) set(hand, 'aria-orientation', 'vertical'); else hand.removeAttribute('aria-orientation'); stay(v, hand, data.rows, same < 0 ? last : same);
-  keys(el, data); frame(el, v, wide, high); read(el);
+  // the key has no measure in it: with the same table and other letters it stays, and the browser has nothing to lay out outside the plot
+  const keyed = JSON.stringify([told, el.dataset.kind, key.dataset.none]);
+  if (v.key !== key || v.keyed !== keyed || !key.childElementCount) { keys(el, data); Object.assign(v, { key, keyed }); }
+  frame(el, v, wide, high); read(el);
   v.letter = letterOf(el); sizes.observe(named(el, 'tick'));
 }
 /** The hand stands at row n from now on. The attribute goes with it, for a reset of a form round the chart brings that one back. */

@@ -4,7 +4,7 @@
 - **Waits for Pedro:** the merge.
 - **The find of AR-23.1 about the chart is done.** `ui/tests/swap.spec.ts` asks it of the chart too, and finds a planted slow one in each run.
 - **For a component that measures its words:** put all of them into the page, then read all sizes, and write nothing in between. Draw a picture outside the page and put it in whole. Ask nothing of a box in a closed `<details>`: the browser lays it out for the answer. `docs/plans/tk-49/rounds.mjs <look> <cell>` names each line that makes the browser work again.
-- Backlog, a find: `swap.spec.ts` asks each look after the one before it in the list. A person can go from any look to any other, and the four that draw a chart cost more straight after each other than after a look that has none. `docs/plans/tk-49/builds.mjs` measures those twelve ways; no test does.
+- Backlog, a find: with a tile of the grid in view, a look that comes after one that does not draw the tile can draw it one frame later, and the test does not see that time. The test of the chart puts the four looks that draw it after each other. The next component with a script that draws needs the same.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real phone.
 

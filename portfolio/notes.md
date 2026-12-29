@@ -1123,3 +1123,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** three rows had repaired one test, each alone on one day, and the repair with the most causes stays. Lost: all three on top of each other, for they wait for the same thing.
 - **Went wrong:** a script that checks the pages beside the plans was given to one that takes its first word as a folder, and 64 MB came into a commit. The review found it before the push, and the commits were made again without it.
 - **Picture:** none of its own.
+
+### TK-49: a chart that asked for each word by itself
+- **Changed:** `chart`. It puts all its words into the page, measures them together, and puts the picture in whole. In a change of look the browser lays out 3 times, and before 9 times; one of the three is the plot alone.
+- **Decision:** the picture is drawn in the frame of the change, as before. Lost: to draw it one frame later, which was a smaller change, for then a person sees the old picture in the new look for a moment.
+- **Numbers:** from one of the four looks that draw a chart to another, the middle of all twelve ways, in turns on one noisy machine at the speed of a normal runner: 258 ms before and 182 after (`docs/plans/tk-49/README.md`). The limit of 200 ms is the same. 210 pictures as markup and 16 pairs of the tile dot by dot: none differs (`docs/plans/tk-49/same.mjs`).
+- **Went wrong:** the first repair, all words in one round, took the rounds of layout from 9 to 5 and was still red, 212 to 231 ms. Two costs were left that nobody had written down: a closed table that was laid out to ask if it scrolls, twice, and marks that went into the page one by one. The list of the rounds, each with the line that asked for it, showed both.
+- **Picture:** none, for no drawing changed.

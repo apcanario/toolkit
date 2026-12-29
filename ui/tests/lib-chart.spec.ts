@@ -100,9 +100,10 @@ for (const [name, html, css, most] of [['lines', PART, CSS, 3], ['lines with the
   await open(page, html, { css }); await page.waitForTimeout(150);
   const cdp = await page.context().newCDPSession(page), layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value; await cdp.send('Performance.enable');
   const again = (px: number) => page.evaluate(px => { const w = window as any, was = w.one('[data-el="frame"]'), sheet = new CSSStyleSheet(); sheet.replaceSync(`:is([data-el="tick"], [data-el="day"], [data-el="name"], [data-el="plot"]) { font-size: ${px}px !important }`); w.root.adoptedStyleSheets = [...w.root.adoptedStyleSheets, sheet]; w.sync(w.one('[data-part]')); return was !== w.one('[data-el="frame"]'); }, px);
-  await page.evaluate(() => { const w = window as any; w.marks = 0; new MutationObserver(list => { w.marks += list.filter(m => (m.target as Element).localName === 'svg').length; }).observe(w.one('[data-part]'), { childList: true, subtree: true }); });
+  await page.evaluate(() => { const w = window as any; w.marks = 0; w.first = w.one('[data-el="key"]').firstElementChild; new MutationObserver(list => { w.marks += list.filter(m => (m.target as Element).localName === 'svg').length; }).observe(w.one('[data-part]'), { childList: true, subtree: true }); });
   const from = await layouts(); expect(await again(15), 'it is drawn again').toBe(true); expect(await layouts() - from).toBeLessThanOrEqual(most);
   expect(await page.evaluate(() => (window as any).marks), 'the picture comes into the page whole, and not mark by mark').toBe(0);
+  expect(await page.evaluate(() => { const w = window as any; return w.first === w.one('[data-el="key"]').firstElementChild; }), 'the key has the same names, so it stays').toBe(true);
 });
 test('the first guess of the scale is not the last word: with high letters or a high plot it has the steps that have room', async ({ page }) => {
   const steps = async (css: string) => { await open(page, PART, { css }); await page.waitForTimeout(100); const n = (await ticks(page)).length; await page.unrouteAll(); return n; };
