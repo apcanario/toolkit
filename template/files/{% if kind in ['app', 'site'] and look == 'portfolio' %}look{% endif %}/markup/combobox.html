@@ -1,0 +1,18 @@
+<div data-part="combobox" data-el="combobox">
+<label data-el="label" for="town">Town</label>
+<input data-el="input" id="town" type="text" value="Porto" required>
+<button type="button" data-el="open" aria-label="Show the towns"></button>
+<input data-el="value" name="town" value="opo" autocomplete="off" hidden>
+<p data-el="hint">Type a few letters.</p>
+<p data-el="error" hidden>Choose a town from the list.</p>
+<div data-el="box" id="towns" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="bga">Braga</li>
+<li data-el="option" data-value="evr" aria-disabled="true">Évora</li>
+<li data-el="option" data-value="fao">Faro</li>
+<li data-el="option" data-value="lis">Lisbon</li>
+<li data-el="option" data-value="opo">Porto</li>
+</ul>
+<div data-el="said"><p data-el="wait" hidden>Looking for towns…</p><p data-el="none" hidden>No town has these letters</p></div>
+</div>
+</div>

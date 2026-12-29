@@ -1,0 +1,7 @@
+/* The default drawing of tags in a field: the box of a field runs round the tags and the words that one types, and the sign of a list stands at its end. A tag is lower than its line, so two lines of them stand apart with no gap. */
+[data-part="multiselect"]:has(> [data-part="tag-field"]) > [data-el="label"] { margin-bottom: var(--a-field-air); }
+[data-part="tag-field"] { gap: 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); padding-inline-start: calc(var(--a-field-pad) / 2); padding-inline-end: var(--a-hit); } [data-part="tag-field"] [data-part="tag"] { padding: 0; } [data-part="tag-field"] > [data-el="input"] { padding-inline: 4px 0; }
+[data-part="tag-field"]:not(:has([data-part="tag"]:not([hidden]))) > [data-el="input"] { padding-inline-start: calc(var(--a-field-pad) / 2); }
+[data-part="tag-field"] > [data-el="input"]:focus-visible { outline-offset: -4px; } [data-part="tag-field"]:has(> :disabled) [data-el="remove"] { cursor: default; }
+[data-part="tag-field"] > [data-el="open"] { --sign: var(--a-sign-open); } [data-part="tag-field"] > [data-el="open"][aria-expanded="true"]::before { rotate: 180deg; } [data-part="tag-field"] > [data-el="open"]:not(:active)[aria-expanded="true"] { background: none; color: inherit; } @media (hover: hover) { [data-part="tag-field"] > [data-el="open"]:not(:active)[aria-expanded="true"]:hover { background: var(--a-soft); } }
+[data-part="tag-field"] > [data-el="open"]:focus-visible { outline-offset: 3px; } [data-part="tag-field"] > [data-el="told"] { margin: -1px; padding: 0; }

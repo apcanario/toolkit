@@ -1,5 +1,11 @@
-<div class="tile d-seek"><div class="d-asks">
-  <div data-el="switch-field" class="d-field"><label data-el="item" class="d-flip"><span data-el="words"></span><input data-el="input" class="d-roll"></label><p data-el="hint" class="k d-hint"></p><p data-el="error" class="k wrong d-foot"></p></div>
-  <div data-el="switch-field" class="d-field"><label data-el="item" class="d-flip"><span data-el="words"></span><input data-el="input" class="d-roll"></label></div>
-  <div data-el="switch-field" class="d-field"><label data-el="item" class="d-flip"><span data-el="words"></span><input data-el="input" class="d-roll"></label></div>
-</div></div>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Someone is at home</span><input data-el="input" type="checkbox" role="switch" name="home" required checked></label>
+<p data-el="hint">The driver rings one time</p>
+<p data-el="error" hidden>Someone must be there to sign</p>
+</div>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Send me a message on the way</span><input data-el="input" type="checkbox" role="switch" name="message"></label>
+</div>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Insure it</span><input data-el="input" type="checkbox" role="switch" name="insure" checked disabled></label>
+</div>

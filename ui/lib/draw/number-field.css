@@ -1,0 +1,5 @@
+/* The default drawing of a number: the box of a field runs round the number and its minus and plus, each behind a weak line. The one that has nowhere to go is quiet. */
+[data-part="number-field"] > button { border-inline-start: var(--a-hair) solid var(--a-line); } [data-part="number-field"] > button:is([data-el="less"], [data-el="more"])::before, [data-part="number-field"] > [data-el="more"]::after { content: ""; grid-area: 1 / 1; width: calc(14px - 4px * var(--a-dense)); height: 2px; background: currentColor; clip-path: none; } [data-part="number-field"] > [data-el="more"]::after { rotate: 90deg; }
+[data-part="number-field"] > button[aria-disabled="true"]::before, [data-part="number-field"] > button[aria-disabled="true"]::after { opacity: .3; }
+[data-part="number-field"] > [data-el="input"]:focus-visible { z-index: 1; outline-offset: 1px; }
+@media (forced-colors: active) { [data-part="number-field"] > button:is([data-el="less"], [data-el="more"])::before, [data-part="number-field"] > [data-el="more"]::after { forced-color-adjust: none; background: ButtonText; } }

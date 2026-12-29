@@ -148,14 +148,17 @@ components:
     backgroundColor: "{colors.light.win}"
     textColor: "{colors.light.wtx}"
     rounded: "{rounded.r}"
-  field-hint:
-    textColor: "{colors.light.wmut}"
-  field-error:
-    textColor: "{colors.light.wtx}"
+  field:
+    textColor: "{colors.light.ink}"
+  field-label:
+    textColor: "{colors.light.mut}"
+    typography: "{typography.type-13}"
   field-input:
     backgroundColor: "{colors.light.key}"
+  field-hint:
+    textColor: "{colors.light.mut}"
+  field-error:
     textColor: "{colors.light.ink}"
-    rounded: "{rounded.r}"
   pager-step:
     rounded: "{rounded.r}"
     height: "48px"
@@ -342,6 +345,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
+- **combobox**: One of many known answers, found by typing some letters of it.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
@@ -349,14 +353,19 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
 - **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
+- **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
 - **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
 - **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
 - **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
 - **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
+- **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
@@ -367,13 +376,16 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **menu**: A few actions for one thing, behind one button.
+- **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
+- **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
+- **range-slider**: A least and a most on one line, each with a thumb of its own.
 - **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
 - **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
 - **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
@@ -388,18 +400,22 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/grv/markup
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
 - **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
+- **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
 - **switch**: One setting with a name that is on or off, and that acts at once.
 - **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
 - **table**: Facts about some things in columns, so that a person can compare them.
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
+- **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
+- **time-field**: A time of the day: typed as in any field, or taken with one press from the times that are free.
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
 - **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
+- **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 
 ### Instruments
