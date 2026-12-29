@@ -2072,6 +2072,7 @@
 :root:root:root :where([data-part="grouped-list"] [data-el="rows"]):where(:not([data-cell] *), [data-place] *, [data-place]) { --a-line: var(--theme-wline); }
 :root:root:root :where([data-part="drawer"]):where(:not([data-cell] *), [data-place] *, [data-place]) { --a-size-large: calc(22px - 4px * var(--a-dense)); }
 :root:root:root :where(:is([data-part="hidden-controls"] > button, [data-part="reader"] > [data-el="step"] > [data-el="link"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --a-ink: var(--theme-ink); }
+:root:root:root :where([data-part="questions"] [data-el="summary"]):where(:not([data-cell] *), [data-place] *, [data-place]) { margin-top: 6px; }
 :root:root:root :where([data-part="drawer"] > [data-el="group"]):where(:not([data-cell] *), [data-place] *, [data-place]) { margin: 0 10px 8px; padding: 6px; }
 :root:root:root :where([data-part="questions"] > [data-el="question"]):where(:not([data-cell] *), [data-place] *, [data-place])::before { width: calc(28px - 6px * var(--a-dense)); border-radius: 6px; background: var(--theme-teal); color: var(--theme-on); font: 700 15px/calc(28px - 6px * var(--a-dense)) var(--theme-sans); text-align: center; }
 :root:root:root :where([data-part="questions"] > [data-el="question"]:nth-child(even)):where(:not([data-cell] *), [data-place] *, [data-place])::before { background: var(--theme-yellow); }

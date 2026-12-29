@@ -1,4 +1,4 @@
-/* The plain set of rcl: select, checkbox, radio, link, danger, search, alert, table. Hairlines on one ground, circles, one red point for what is picked.
+/* The plain set of rcl: danger, alert. Hairlines on one ground, circles, one red point for what is picked.
    Danger: a line of 3 px, the one thick line in a look of hairlines. Red is the point that is picked, so it cannot say danger. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: var(--w-text) var(--t-text)/1.45 var(--sans); letter-spacing: 0; color: var(--fg); }

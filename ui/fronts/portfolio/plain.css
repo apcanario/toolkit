@@ -1,4 +1,4 @@
-/* The plain set of portfolio: select, checkbox, radio, link, danger, search, alert, table. Bands and rules in one ink. Orange is what is on.
+/* The plain set of portfolio: danger, alert. Bands and rules in one ink. Orange is what is on.
    Danger: a frame with a second line in it, in ink. Orange is all that is hot here, so it cannot say danger. */
 .p-ground { position: relative; }
 .p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 400 16px/1.4 var(--sans); letter-spacing: 0; color: var(--ink); }

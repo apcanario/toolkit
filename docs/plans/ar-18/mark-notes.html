@@ -1740,6 +1740,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="grouped-list"] [data-el="rows"]) { --a-line: var(--wline); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"]) { --a-size-large: calc(22px - 4px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="hidden-controls"] > button, [data-part="reader"] > [data-el="step"] > [data-el="link"])) { --a-ink: var(--ink); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="questions"] [data-el="summary"]) { margin-top: 6px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="drawer"] > [data-el="group"]) { margin: 0 10px 8px; padding: 6px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="questions"] > [data-el="question"])::before { width: calc(28px - 6px * var(--a-dense)); border-radius: 6px; background: var(--teal); color: var(--on); font: 700 15px/calc(28px - 6px * var(--a-dense)) var(--sans); text-align: center; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="questions"] > [data-el="question"]:nth-child(even))::before { background: var(--yellow); }
