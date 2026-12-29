@@ -32,6 +32,8 @@
 - Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
 - Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2; `lib-planted` is not in it), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
+- **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
+- Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then.
 - Backlog: `file-preview`, `stage`, `handles`, `doors` and `compare` go from the old lists to files of their own in `ui/each/`; `qr-code` is the example.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 

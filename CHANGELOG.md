@@ -30,12 +30,13 @@ AR-23.6 · 2026-12-29 · 16:00 to 17:07 UTC · 1 h 7 min
 - **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "the live one plays in its tile"), also on two other branches this day. When a press did not reach its button at once, Playwright scrolled the page for its next try, and the test took that for a jump of the page. It reaches the button one time before it measures. A real jump is still found in each of the ten.
 
 ## 2026-12-29 — TR-5: a train of four, TR-4, the repair of TK-45, AR-23.4 and TK-43 (no version)
-TR-5 · 2026-12-29 · 15:59 to 16:50 UTC · 51 min
+TR-5 · 2026-12-29 · 15:59 to 17:16 UTC · 1 h 17 min (16 min of it a wait for the checks on GitHub)
 - Four pull requests that were done come to main in one; TR-4 (#199) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
 - **TK-43 met the rows that came after it.** `file-preview`, `stage` and `handles` keep their lines in the old lists, and `qr-code` stands in its own file alone. The lists are one line of many words, so each was put together again word by word from both sides and their common beginning, and then read.
 - **Code that TK-43 moved had been changed in its old place,** and git says nothing of that. Two changes went along: a font of the machine may be away while a test waits for the letters (TK-46, now in `ui/tests/words.ts`), and a planted fault names the scenes that it needs (TK-48, now in `ui/tests/front-check/planted.ts` and `lib-planted.spec.ts`).
 - **TK-43 got a newer head while the train was built** (`a1c8bfdb`: the four parts of `board` are cut better, and `front` takes a piece of `esc`), and it is in. Its own merge with main and this one were made apart, and say the same. How the parts are cut takes both now: what the first part has beside its tests (TK-46), and the number of tests of today (TK-43).
 - The page of TK-45 about its measures has the newer words of TK-45 where TR-4 had put a note beside the older ones.
+- **A test came and went on GitHub, and is repaired:** "drawer: the live one plays in its tile, and the page stays" (`ui/tests/lib-docs.spec.ts`). It pressed "Close" while the drawer still slid its last pixel. Playwright tries such a button again and scrolls the page to another place for it, 472 px here. The test waits for the end of the slide now, and asks what it asked. No component changed.
 
 ## Unreleased — TK-43: a new component starts its own checks (no version)
 TK-43 · 2026-12-29 · 09:23 to 16:36 UTC · 7 h 13 min
