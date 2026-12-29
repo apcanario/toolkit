@@ -55,6 +55,12 @@ async function look(page: Page, theme: string, place: string, least = 10) {
   for (const mode of ['light', 'dark']) { await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); await settle(page); const { bad, words, over } = await wrong(page); expect(bad, `${theme}, ${mode}, ${place}`).toEqual([]); expect(words + over.length, `${place}: words were there`).toBeGreaterThan(least); if (VALUES.includes(theme)) expect(over, `${theme}: a theme from values alone has no drawing under words`).toEqual([]); }
 }
 
+/** How much of a button is painted anew, from 0 to 1. */
+const changed = (page: Page, was: Buffer, now: Buffer) => page.evaluate(async both => {
+  const [a, b] = await Promise.all(both.map(async s => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d')!; c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
+  let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a[i + k] - b[i + k]))) > 40) n++; return n / (a.length / 4);
+}, [was, now].map(b => b.toString('base64')));
+
 test('fourteen themes, ten of them from values alone; the app has 20 components and names no theme', () => {
   expect([DRAWN.length, VALUES.length]).toEqual([4, 10]);
   const base = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')), parts = [...html.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]);
@@ -80,6 +86,12 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   await expect(rows).toHaveCount(8); await look(page, theme, 'the list on a phone');
   // the menu on a phone, by key
   const menu = page.getByRole('button', { name: 'Menu' }); await menu.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#main-menu')).toBeVisible(); await look(page, theme, 'the menu on a phone'); await page.keyboard.press('Escape'); await expect(page.locator('#main-menu')).toBeHidden(); await expect(menu).toBeFocused();
+  // a hand on the loud button is seen, and a press too, with no colour that one must know: a part of it is painted anew
+  await page.evaluate(() => scrollTo(0, 0)); const loud = page.getByRole('button', { name: 'New invoice' }), box = (await loud.boundingBox())!, clip = { x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.width), height: Math.ceil(box.height) }, shot = async () => { await settle(page); return page.screenshot({ clip }); };
+  for (const mode of ['light', 'dark']) {
+    await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); await page.mouse.move(380, 830); const rest = await shot(); await loud.hover(); await page.waitForTimeout(200); const over = await shot(); await page.mouse.down(); await page.waitForTimeout(200); const down = await shot(); await page.mouse.move(380, 830); await page.mouse.up();
+    expect(await changed(page, rest, over), `${theme}, ${mode}: a hand over it`).toBeGreaterThan(.02); expect(await changed(page, rest, down), `${theme}, ${mode}: a press`).toBeGreaterThan(.02);
+  }
   // a form that is wrong is not sent; then it is right
   await page.getByRole('button', { name: 'New invoice' }).click(); const dialog = page.locator('#new-invoice'); await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog.locator('[data-el="errors"]')).toBeFocused(); await expect(dialog.getByText('Write the name', { exact: true })).toBeVisible(); await look(page, theme, 'the form, wrong', 8);

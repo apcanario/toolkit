@@ -1,6 +1,7 @@
 /* rcl over the base: values, and what no name can say. Hairlines on one ground, thin letters, the counted ones in mono, and one red point.
    Red is the point that is picked and not a fault: a fault has its form, and its sign is red as the point is. */
 :root {
+  --a-band: 0px;
   --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
   --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-mark-main: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
   --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-small: var(--t-mono); --a-size-control: var(--t-mono);
