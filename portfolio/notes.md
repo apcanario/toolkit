@@ -981,8 +981,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** none, for nothing that a person sees changed.
 
 ### TK-47: two touch tests that came and went
-- **Changed:** two tests, and no component. The pinch and the finger that stops a page do the same on a slow machine as on a fast one.
+- **Changed:** two tests, and no component. The pinch and the finger that stops a page no longer hang on when a frame comes, or on a delay under 1.7 s.
 - **Decision:** to take the clock and the frames out of the stroke. Lost: a wait after each move of the pinch, which still hangs on when a frame comes; a wider limit for the size of the page; and to try again when it is red.
-- **Numbers:** on a busy machine 5 of 30 red (the pinch) and 12 of 80 (the finger) before; after, @@AFTER@@ (`docs/plans/tk-47/README.md`). One pinch of the same eight moves on a page with no library: 1.984 times with no wait and 2.986 with a frame after each move; now 1.600 with any wait.
+- **Numbers:** on a busy machine 5 of 30 red (the pinch) and 12 of 80 (the finger) before; after, 0 of 150 and 0 of 100 (`docs/plans/tk-47/README.md`). One pinch of the same eight moves on a page with no library: 1.984 to 2.408 times with no wait and 2.986 with a frame after each move; now 1.600 with any wait.
 - **Went wrong:** both tests blamed the library, "not the same as with no library" and "it only stops the page", and the fault was in the fingers of the test. The page alone, with no library, showed it in one minute.
 - **Picture:** none, for nothing that a person sees changed.
