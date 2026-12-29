@@ -107,3 +107,23 @@ Step AR-23.5, 2026-12-29. Two new components of the base, drawn in rcl, esc, por
 - **The strokes are one path in an svg,** on a paper of 600 by 300 units. It has the ink of the theme by day and by night, and is the same on a phone and on a large screen. Lost: a canvas, which has to be drawn again for each change of look and of width.
 - **The picture is black on nothing,** also when the page is dark, for it goes on paper.
 - **The letters of a typed name are those of the device,** `--a-hand`. A face of the library would be one look for all themes. A theme or an app sets `--signature-face`.
+- **A no of the app that comes late takes back its own step,** and what was done since then stays. Lost: the whole state of before, which took accepted steps away too.
+- **The field for the place and the two ways to sign are of no form** (`form=""`): a tool must not stop a form, and must not go out with it.
+
+## 200 pages, measured
+
+At CPU 6x in Chromium here, a window of 1200 by 900 px: `node docs/plans/ar-23/frames-5.mjs`, one run with nothing beside it, 2026-12-29. The time from the press until the next frame is painted.
+
+| Act | rcl | esc |
+|---|---|---|
+| One page from place 3 to 200 | 205 ms | 227 ms |
+| Back again | 180 ms | 194 ms |
+| All ticked | 123 ms | 162 ms |
+| All turned | 240 ms | 250 ms |
+| One tick | 92 ms | 98 ms |
+| One deleted | 181 ms | 183 ms |
+| Dragged for 170 frames, and scrolled by 720 px: the longest frame, and how many over 50 ms | 117 ms, 1 | 117 ms, 1 |
+
+- **Only what moves leaves the page.** One page that goes from one end to the other is one element that is taken out and put in; a test counts it.
+- **Where the pages stand is read one time,** when they are taken up: that is the one long frame. Then a step of the hand changes one or two elements.
+- The pictures here are small drawings. Real ones cost more; `loading="lazy"` brings them when they are near.
