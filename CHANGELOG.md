@@ -1,11 +1,11 @@
 # Changelog
 
 ## 2026-12-29 — TR-6: a train of four, TR-5, AR-23.6, AR-23.5 and TK-51 (no version)
-TR-6 · 2026-12-29 · 16:57 to 17:28 UTC · 31 min
-- Four pull requests that were done come to main in one. Nothing new is built, and their entries are below as they were.
+TR-6 · 2026-12-29 · 16:57 to 17:33 UTC · 36 min
+- Four pull requests that were done come to main in one; AR-23.5 (#205) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
 - **`undo`, `page-strip` and `signature` stand in the shared lists,** beside `handles`. They were written before TK-43 was there, and a train moves nothing. Each list is one line of many words, so it was put together word by word from both sides and their common beginning.
 - **Two rows had written a number of parts into one test of the front check,** 127 and 128. TR-5 counts the parts there, and that stays.
-- **Three rows had repaired the same test of the drawer** (`ui/tests/lib-docs.spec.ts`), each in its way. That of TK-51 stays: it waits for the end of the slide and for each example, and looks after the close too. The press on trial of AR-23.6 is not there any more, and the wait of TR-5 is the same as that of TK-51.
+- **Three rows had repaired the same test of the drawer** (`ui/tests/lib-docs.spec.ts`), each in its way. That of TK-51 stays: it waits for the end of the slide and for each example, and looks after the close too. The waits of AR-23.6 and TR-5 are for the end of the slide too.
 - The board says 137 shown and 110 parts now. Each generated file was made again: the board, the access table, the DESIGN.md files, the copies of the template and the pages beside the plans.
 - **AR-22.1 (#202) is not in it.** When the first two were merged in, at 17:00 UTC, it had red checks of its own.
 
@@ -30,7 +30,7 @@ AR-23.5 · 2026-12-29 · 15:19 to 16:54 UTC · 1 h 35 min
 - The tests of the board ask for the button "<name> in all looks" by its whole name: "Page strip" has "Strip" in it.
 
 ## 2026-12-29 — AR-23.6: undo, the steps of a whole tool (no version)
-AR-23.6 · 2026-12-29 · 16:00 to 17:07 UTC · 1 h 7 min
+AR-23.6 · 2026-12-29 · 16:00 to 17:29 UTC · 1 h 29 min
 - **`undo`:** steps back and forward by two buttons and by Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). The app calls `did(part, { words, back, forward })` for each thing that a person did, and the component holds the order. `back()`, `forward()`, `clear()` and `stepsOf()` are for the app.
 - **In a field the keys take back the typing,** outside it the step of the tool. No key goes on to the browser there, for Chrome would take back the typing in a field that was left.
 - **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
@@ -38,7 +38,7 @@ AR-23.6 · 2026-12-29 · 16:00 to 17:07 UTC · 1 h 7 min
 - A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
 - `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of their code changed.
 - 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
-- **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "the live one plays in its tile"), also on two other branches this day. When a press did not reach its button at once, Playwright scrolled the page for its next try, and the test took that for a jump of the page. It reaches the button one time before it measures. A real jump is still found in each of the ten.
+- **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "drawer: the live one plays in its tile"), red on two other branches this day too. It pressed "Close" while the drawer was still gliding in, and Playwright scrolls the page when a press does not reach its button at once. It waits now until the drawer is at rest. What it asks for is the same.
 
 ## 2026-12-29 — TR-5: a train of four, TR-4, the repair of TK-45, AR-23.4 and TK-43 (no version)
 TR-5 · 2026-12-29 · 15:59 to 17:16 UTC · 1 h 17 min (16 min of it a wait for the checks on GitHub)

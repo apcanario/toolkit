@@ -1,6 +1,6 @@
 # Next
 
-**A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request. Nothing new was built; what is next stands in their blocks, just below.
+**A train of four (2026-12-29, step TR-6):** TR-5, AR-23.6, AR-23.5 and TK-51 come to main in one pull request; AR-23.5 (#205) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **For the next train:** AR-22.1 (#202). When the first two were merged in, at 17:00 UTC, it had red checks of its own (head 57418919): `board` 1/4 (`board-rcl.spec.ts`, the size of the texts), `ui` (a test takes `tick-row.html` out of rcl, and it is not there any more), `front` (63 faults), and `board` 2/4 for the drawer test that TK-51 repairs. It has a newer head since. Of the files that are written by hand, beside the records, git finds a conflict with TR-5 in `ui/make/build.py`, `ui/test_base.py` and `ui/front-check-page.js`, and with this train it meets three new components in the shared lists.
 - **A find of the TR-5 block below is answered by TK-51:** a frame that has not begun to load says `complete` too. `examplesHere()` in `ui/tests/lib-docs.spec.ts` goes to each example first.
 - `undo`, `page-strip` and `signature` can go to files of their own, `ui/each/<name>.json`, as their blocks say. It is a small row: the lines leave the shared lists.
