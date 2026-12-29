@@ -177,15 +177,16 @@ export function filesOf(all) {
 const madeIn = lib => ['', 'instruments/'].flatMap(f => readdirSync(join(lib, f)).filter(n => n.endsWith('.d.ts')).map(n => f + n));
 
 // ---- the code
-/** What a script has: its exports, how many values each of them takes (null: another file has the function, as in `export const open = openList`), and the names in each detail that it sends. */
+/** What a script has: its exports, the names that a function takes out of its first value (`taken`: "export function make({ title, text })"), how many values each of them takes (null: another file has the function, as in `export const open = openList`), and the names in each detail that it sends. */
 export function codeOf(source) {
   const tree = parse(source, { ecmaVersion: 'latest', sourceType: 'module' }), exported = {}, sent = new Set(), objects = new Map(), local = new Map(), told = [];
   const arity = fn => ({ most: fn.params.some(p => p.type === 'RestElement') ? Infinity : fn.params.length });
+  const taken = {}, wordsIn = fn => { const p = fn?.params?.[0]; return p?.type === 'ObjectPattern' ? p.properties.filter(q => q.type === 'Property' && !q.computed).map(q => q.key.name ?? String(q.key.value)) : null; };
   const isFn = n => n && /Function/.test(n.type);
   const walk = (n, visit) => { if (!n || typeof n.type !== 'string') return; visit(n); for (const v of Object.values(n)) for (const one of Array.isArray(v) ? v : [v]) if (one && typeof one === 'object') walk(one, visit); };
   for (const n of tree.body) {
     const d = n.type === 'ExportNamedDeclaration' ? n.declaration : n;
-    if (d?.type === 'FunctionDeclaration') local.set(d.id.name, arity(d));
+    if (d?.type === 'FunctionDeclaration') { local.set(d.id.name, arity(d)); const got = wordsIn(d); if (got && n.type === 'ExportNamedDeclaration') taken[d.id.name] = got; }
     if (d?.type === 'VariableDeclaration') for (const v of d.declarations) if (v.id.type === 'Identifier') local.set(v.id.name, isFn(v.init) ? arity(v.init) : null);
     if (n.type !== 'ExportNamedDeclaration') continue;
     for (const s of n.specifiers) exported[s.exported.name] = local.get(s.local.name) ?? null;
@@ -202,7 +203,7 @@ export function codeOf(source) {
     if (o?.type === 'LogicalExpression') names(o.right);
   };
   for (const o of told) if (o?.type === 'Identifier') objects.get(o.name)?.forEach(names); else names(o);
-  return { exported, sent };
+  return { exported, sent, taken };
 }
 /** How many values a type takes: "(el: Element, on?: boolean) => void" takes two. null: it is no function. */
 export function arityOf(type) {
@@ -224,7 +225,7 @@ export function check(lib = LIB) {
   const all = contractsOf(lib), out = [], code = {};
   for (const [name, { folder, contract }] of Object.entries(all)) {
     const { types } = contract, say = why => out.push(`${folder}/${name}.json: ${why}`), file = join(lib, FOLDERS[folder], `${name}.js`);
-    code[name] = existsSync(file) ? codeOf(read(file)) : { exported: {}, sent: new Set() };
+    code[name] = existsSync(file) ? codeOf(read(file)) : { exported: {}, sent: new Set(), taken: {} };
     const told = Object.entries(contract.events ?? {}).filter(([e]) => e === 'partchange').map(([, t]) => t).join(' ');
     if (!types) {
       if (told) say('it sends partchange and has no `types`: write the shapes of detail there');
@@ -237,11 +238,20 @@ export function check(lib = LIB) {
     const own = list(types.partchange), shapes = new Set([...shapesOf(name, all), ...listenersOf(name, all)].flatMap(keysOf)), said = words(told);
     if (told && !shapes.size) say('it sends partchange, and `types` has no shape for it');
     if (own.length && !told) say('types.partchange has a shape, and events has no partchange');
-    const parts = new Set(Object.values(types.names ?? {}).flatMap(keysOf)); // what is said of a thing in detail: "An item is {file, row, why}"; and what a function gives back
+    // the words that a function takes, by the name of their shape: "(words: DialogWords) => ..."
+    const given = Object.fromEntries(Object.entries(types.calls ?? {}).flatMap(([n, type]) => { const shape = /^\(\w+\??: (\w+)\)/.exec(type)?.[1]; return code[name].taken[n] && types.names?.[shape] ? [[n, shape]] : []; }));
+    const parts = new Set(Object.entries(types.names ?? {}).flatMap(([n, t]) => Object.values(given).includes(n) ? [] : keysOf(t))); // what is said of a thing in detail: "An item is {file, row, why}"; and what a function gives back
     for (const key of namedIn(told)) if (!shapes.has(key) && !parts.has(key)) say(`events.partchange says ${key}, and no shape in types has it`);
     for (const key of new Set([...own, ...list(types.listener)].flatMap(keysOf))) if (!said.has(key)) say(`types.partchange has ${key}, and the words of events.partchange do not name it`);
     // the functions
-    const says = saysOf(contract), { exported } = code[name];
+    const says = saysOf(contract), { exported, taken } = code[name];
+    for (const [n, got] of Object.entries(taken)) {
+      if (!given[n]) { if (n === 'make') say(`${name}.js has make(), and types.calls.make has no shape of types.names for its words`); continue; }
+      const has = keysOf(types.names[given[n]]);
+      for (const key of got) if (!has.includes(key)) say(`${n}() in ${name}.js takes ${key}, and types.names.${given[n]} does not have it`);
+      for (const key of has) if (!got.includes(key)) say(`types.names.${given[n]} has ${key}, and ${n}() in ${name}.js does not take it`);
+      for (const key of has) if (!words(says[n] ?? '').has(key)) say(`types.names.${given[n]} has ${key}, and the words of ${n}() do not name it`);
+    }
     for (const n of Object.keys(says).filter(isOwn)) if (!(n in (types.calls ?? {})) && !parts.has(n)) say(`calls says ${n}(), and types.calls does not have it`);
     for (const [n, type] of Object.entries(types.calls ?? {})) {
       if (!(n in exported)) { say(`types.calls has ${n}, and ${name}.js does not export it`); continue; }

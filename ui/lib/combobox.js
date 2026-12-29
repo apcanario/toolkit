@@ -1,8 +1,9 @@
 // Combobox, "search and pick": a person types, the list under the field gets shorter, and one of its answers is picked. The value of that one goes out with the form.
 // The answers are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. The list, its keys and its roles are of pick-list.js; label, hint and error are those of a field (entry.js). The rule: parts/combobox.json.
-import { afterReset, all, define, isControlled, isOff, named, partOf, send, sync } from './core.js';
+import { afterReset, all, define, idOf, isControlled, isOff, named, partOf, send, sync } from './core.js';
 import { entry, outside } from './entry.js';
 import { isOpen } from './hang.js';
+import { needs, node } from './markup.js';
 import { boxOf, carrierOf, choose, close, filter, inputOf, isBusy, moves, nowOf, openList, optionsOf, pickedOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, wordsOf, worldOf } from './pick-list.js';
 
 const PART = 'combobox', MINE = `[data-part="${PART}"]`, base = entry(PART);
@@ -33,6 +34,23 @@ function settle(el) {
   const text = plain(inputOf(el).value), same = text && !carrierOf(el).value ? optionsOf(el).filter(option => !isOff(option) && plainOf(option) === text) : [];
   if (same.length === 1) take(el, same[0]);
   return same.length === 1;
+}
+/** The field with its list, from words and answers. Put it into the page, or into a form. */
+export function make({ label, name, options, none, open: opens, value, hint, error, required, id }) {
+  needs(PART, { label, name, options, none }, 'label', 'name', 'options', 'none');
+  const answers = options.map(one => typeof one === 'object' ? one : { words: one }), was = value == null ? null : answers.find(one => String(one.value ?? one.words) === String(value));
+  const input = node('input', { 'data-el': 'input', id, type: 'text', value: was?.words, required });
+  const title = node('label', { 'data-el': 'label', for: idOf(input, document) }, label);
+  return node('div', { 'data-part': PART, 'data-el': PART },
+    title,
+    input,
+    opens == null ? null : node('button', { type: 'button', 'data-el': 'open', 'aria-label': opens }),
+    node('input', { 'data-el': 'value', name, value: was && (was.value ?? was.words), autocomplete: 'off', hidden: true }),
+    hint == null ? null : node('p', { 'data-el': 'hint' }, hint),
+    error == null ? null : node('p', { 'data-el': 'error', hidden: true }, error),
+    node('div', { 'data-el': 'box', popover: 'manual' },
+      node('ul', { 'data-el': 'list' }, answers.map(one => node('li', { 'data-el': 'option', 'data-value': one.value, 'aria-disabled': one.off ? 'true' : null }, one.words))),
+      node('div', { 'data-el': 'said' }, node('p', { 'data-el': 'none', hidden: true }, none))));
 }
 const partWith = (e, name) => { const el = partOf(e, PART); return el && e.target === named(el, name) ? el : null; };
 

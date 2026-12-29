@@ -28,7 +28,8 @@
     "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening",
     "click": "native, at each link"
   },
-  "types": { "partchange": ["{ open: boolean }"] },
+  "calls": { "make(words)": "the line from its pages, with this markup, for you to put into the page: name, that of the line, and steps, the pages over this one, the top one first, each {words, href}. Optional: here, the name of this page; between, the name of the button for the steps in the middle, as \"{count} steps between\", or a form for each plural of the language of the page, as {one, other}. With no between nothing folds. Each word goes in as text, never as HTML, and an href that is no address of a page, as javascript:, is left out" },
+  "types": { "partchange": ["{ open: boolean }"], "names": { "BreadcrumbsWords": "{ name: string, steps: { words: string, href: string }[], here?: string, between?: string | Plural }" }, "calls": { "make": "(words: BreadcrumbsWords) => HTMLElement" } },
   "keys": {
     "Tab": "native: each link and the button, and into the open box",
     "Enter": "native: follows a link; on the button as Space",
@@ -39,5 +40,5 @@
   "sets": ["data-row on the part, and data-cut when the words have no room", "data-asks on it, for the moment in which it measures", "popover on the fold when it has no room", "data-away and aria-expanded on the button", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on the open box"],
   "controlled": "the app writes all of these, and so it decides what is folded. The library finds the place of an open box, hears Escape and gives the focus back",
   "front_draws": ["a sign between two steps, which is not read: a shape, or content with an empty alternative", "the last step, that it is no link and the place where one is", "the box of the fold: fold[popover]; a ground, an edge, a padding, and no place", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no wrap in the line", "no motion with prefers-reduced-motion other than opacity"],
-  "library_never": ["makes a node, or moves one", "reads the address of the page", "folds what has no button"]
+  "library_never": ["makes a node by itself, or moves one: make() makes it, when your app calls it", "reads the address of the page", "folds what has no button"]
 }

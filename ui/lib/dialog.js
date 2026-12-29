@@ -3,6 +3,7 @@
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ and https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/. The rule: parts/dialog.json.
 //   import './dialog.js'; import { mount } from './core.js'; mount(document);
 import { define, give, idOf, isControlled, named, set } from './core.js';
+import { needs, node } from './markup.js';
 import { begin, modal, stopsIn } from './sheet.js';
 
 const PART = 'dialog', TYPED = 'input:not([type="button"], [type="submit"], [type="reset"], [type="hidden"]), select, textarea, [contenteditable]';
@@ -50,6 +51,21 @@ export function show(el, opener) {
   const body = named(el, 'body');
   if (body) reach(body);
   first(el)?.focus();
+}
+
+/** A dialog from words: put it into the page, and open it with show(), or with a button that has data-opens. */
+export function make({ title, text, close, act, danger, question, cross, wide, id, body }) {
+  needs(PART, { title, close }, 'title', 'close');
+  const button = (el, words, kind) => node('button', { type: 'button', 'data-part': 'button', 'data-kind': kind, 'data-el': el }, words);
+  const heading = node('h2', { 'data-el': 'heading' }, title), middle = node('div', { 'data-el': 'body' }, text == null ? null : node('p', { 'data-el': 'text' }, text), body);
+  const el = node('dialog', { 'data-part': PART, 'data-el': PART, id, role: question ? 'alertdialog' : null, 'data-wide': wide },
+    node('div', { 'data-el': 'head' }, heading, cross ? node('button', { type: 'button', 'data-el': 'close', 'aria-label': cross }) : null),
+    middle,
+    node('div', { 'data-el': 'foot' }, button('close', close), act == null ? null : button('act', act, danger ? 'danger' : 'main')));
+  // written now, for show() can come before the library has looked at the page
+  set(el, 'aria-labelledby', idOf(heading, document));
+  if (question) set(el, 'aria-describedby', idOf(middle, document));
+  return el;
 }
 
 const kind = modal(PART, { open: show, tells: true });
