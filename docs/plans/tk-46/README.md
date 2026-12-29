@@ -33,6 +33,8 @@ The command that shows them: `webkitgtk/setup.sh`, and then the test by its file
 | `board-form:212` | T | The fade was asked for by a second question. With 1 s for a frame it was over by then | asked in the frames after the press |
 | `board-form:162`, `:185`, `board-instruments:133` | | The board took too long: see below | |
 
+In Chromium the same test of the drawer was red one time on a busy runner: the examples over the tile get their height late, so the page gets lower and scrolls with it, and the tile stays. It waits for that height now.
+
 `lib-side-panel:51`, `lib-many-tabs:77`, `lib-text-editor:136` and `board-instruments:673` stand in the log because the run was stopped in them. They are green.
 
 ## The board

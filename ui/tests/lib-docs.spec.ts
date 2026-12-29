@@ -155,6 +155,8 @@ for (const one of PARTS) {
   // ---- the ten that no board has play in their tile
   if (one.part in PLAYS) test(`${one.part}: the live one plays in its tile, and the page stays`, async ({ page }) => {
     await page.goto(`${SITE}parts/${one.part}.html`); await page.locator('#grid').scrollIntoViewIfNeeded(); await drawnAfter(page, 300);
+    // the examples over it get their height when their frames are loaded: then the page gets lower, and the browser scrolls with it so that the tile stays. On a busy machine 300 ms are too short for that
+    let high = ''; await expect.poll(async () => { const was = high; high = await page.evaluate(() => `${scrollY} ${document.documentElement.scrollHeight} ${[...document.querySelectorAll('iframe')].every(f => f.contentDocument?.readyState === 'complete')}`); return high === was && high.endsWith('true'); }, { message: 'the page has its height', intervals: [250] }).toBe(true);
     const from = await page.evaluate(() => [scrollY, location.hash]);
     await PLAYS[one.part](page.locator('#grid'), page);
     expect(await page.evaluate(() => [scrollY, location.hash])).toEqual(from);
