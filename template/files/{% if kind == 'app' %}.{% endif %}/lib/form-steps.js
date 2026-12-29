@@ -1,7 +1,7 @@
 // Form in steps: one long form whose groups come one after the other, with a line over it that says which steps are done, where one is, and what is still to come.
 // It is one native form, so the app gets one submit with all answers. The check, the list of errors and the way to a wrong field are of form.js; here is which step is there, and which ones a person can go to.
 // State is in the markup: aria-current="step" at the step of now, and data-is at the farthest one. Read on 2026-12-28: https://www.w3.org/WAI/tutorials/forms/multi-page/. The rule: parts/form-steps.json.
-import { all, define, give, isControlled, isOff, named, partOf, send, set, sync, write } from './core.js';
+import { afterReset, all, define, give, isControlled, isOff, named, partOf, resetDone, send, set, sync, write } from './core.js';
 import { clear, go as toField, goalOf, look } from './form.js';
 import { hide, listens } from './hang.js';
 import { fit, follows } from './room.js';
@@ -76,6 +76,7 @@ function tell(el, from, to, by) {
 const valueOf = button => button.getAttribute('value') ?? '';
 /** Go to a step in code, by its value: after your server said yes, or to a place that was kept. It asks nothing and sends no event. False: there is no such step. */
 export function open(el, value, { focus = true } = {}) {
+  resetDone();
   const to = buttonsOf(el).findIndex(one => valueOf(one) === value);
   if (to < 0) return false;
   show(el, to, focus);
@@ -106,7 +107,7 @@ define(PART, {
       draw(el, at < 0 || has(pages[now]) ? now : at);
     },
     // all is empty again: it begins at the first step
-    reset(e) { const el = e.target.closest?.(STEPS); if (el && e.target === formOf(el)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(el)) draw(el, 0, 0); }); },
+    reset(e) { const el = e.target.closest?.(STEPS); if (el && e.target === formOf(el)) afterReset(e, () => { if (!isControlled(el)) draw(el, 0, 0); }); },
     click(e, root) {
       shared.click(e, root);
       const el = partOf(e, PART), button = e.target.closest(`${GO}, ${STEPS} > form > [data-el="foot"] > [data-el="back"]`);

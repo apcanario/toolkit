@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
+import { steady } from './steady';
 import { drawn, drawnAfter } from './drawn';
 
 const NAMES = Array.from({ length: 500 }, (_, i) => `${['Harbour', 'North', 'Évora', 'Mill', 'Garden'][i % 5]} ${['School', 'Bakery', 'Press', 'Clinic'][i % 4]} ${i + 1}`);
@@ -148,9 +149,12 @@ test('letters that Unicode does not take apart: lodz finds Łódź', async ({ pa
 });
 test('500 answers: a letter is answered in less than 100 ms by a machine four times slower', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
-  await open(page, part(NAMES)); await field(page).focus(); await page.keyboard.press('ArrowDown'); await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const ms = await page.evaluate(async () => { const input = (window as any).one('#customer') as HTMLInputElement, took: number[] = []; for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) /* each of them changes the list */ { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); } return Math.max(...took); });
-  console.log(`a letter with 500 answers, processor 4 times slower, the slowest of 8: ${ms.toFixed(1)} ms`); expect(ms).toBeLessThan(100);
+  const { slow, said } = await steady(page, 100, async () => { await open(page, part(NAMES)); await field(page).focus(); await page.keyboard.press('ArrowDown'); }, () => page.evaluate(async () => {
+    const input = (window as any).one('#customer') as HTMLInputElement, took: number[] = [];
+    for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) /* each of them changes the list */ { input.value = text; const from = performance.now(); input.dispatchEvent(new Event('input', { bubbles: true })); await null; document.body.offsetHeight; /* with what the library does after the change */ took.push(performance.now() - from); }
+    return took;
+  }), 4);
+  console.log(`a letter with 500 answers, processor 4 times slower; ${said}`); expect(slow, said).toEqual([]);
 });
 test('with no script it is a field, and the list is not in the page', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await open(page, bare('combobox'), { script: false }); await expect(page.getByLabel('Town', { exact: true })).toHaveValue('Porto'); await expect(page.getByText('Braga')).not.toBeVisible(); await page.context().close();

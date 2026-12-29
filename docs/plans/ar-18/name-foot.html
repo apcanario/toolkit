@@ -1733,9 +1733,18 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// what the parts still have to do for a reset: { e, run }
+const owed = new Set();
+const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
+/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears, before sync() and before the library looks at a change of the page, else with a timer, and all parts together. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
+function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
+/** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
+const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
+
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
+  resetDone();
   const root = el.getRootNode();
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
@@ -1747,6 +1756,8 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
+  // before any part hears it
+  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
@@ -1757,6 +1768,7 @@ function mount(root = document) {
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
+    resetDone();
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
@@ -1777,7 +1789,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
@@ -2020,7 +2032,7 @@ return { wordsFor };
 })();
 const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
-const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
@@ -2064,7 +2076,7 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
 return { outside, withSets, judge, entry };
@@ -2072,7 +2084,7 @@ return { outside, withSets, judge, entry };
 const $pick_list = (() => {
 // Pick list: a field where a person types, and the list under it that gets shorter. What combobox and multiselect do in the same way; no part of its own: ui/take.py brings it with the two.
 // The keys and the roles are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ (a list, picked by hand) and listbox/, read on 2026-12-27. The place of the box is of hang.js.
-const { all, give, idOf, isControlled, named, send, set } = $core;
+const { all, give, idOf, isControlled, named, resetDone, send, set } = $core;
 const { isOpen, show } = $hang;
 
 const NOW = 'data-now', REST = 200; // ms that a person rests before the app is asked
@@ -2141,6 +2153,7 @@ function ask(el, rest = 0) {
 
 /** Open the list, also in code. False: the field is off. */
 function openList(el) {
+  resetDone();
   const input = inputOf(el), box = boxOf(el), w = worldOf(el);
   if (input.matches(':disabled') || input.readOnly) return false;
   if (isOpen(box)) return true;
@@ -2292,7 +2305,7 @@ const $at_name = (() => {
 // At name, "@name": in the words of a field a person writes a sign, and a list under the field offers whom or what they mean. The one that is picked stands in the text as words, and the form gets its value beside the text.
 // The people and the things are the app's: all of them in the markup, or with data-asks those that it finds for what is typed. Label, hint and error are those of the field round it. The rule: parts/at-name.json.
 // The keys are those of https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ with a first answer that is marked at once, read on 2026-12-29. HTML allows no role on a text area, so the field stays a text field, and a line that is heard says that there is a list.
-const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set } = $core;
+const { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, resetDone, send, set } = $core;
 const { outside } = $entry;
 const { hang, isOpen } = $hang;
 const { hideIt, inputOf, plain, plainOf, worldOf } = $pick_list;
@@ -2324,6 +2337,7 @@ function learn(el) {
 }
 /** The ones that stand in the text, in its order: { value, words, sign, from, to }. The longest name wins. A name that two have counts when it was picked. */
 function namesIn(el) {
+  resetDone();
   const text = inputOf(el).value, known = [...knownOf(el).values()].sort((a, b) => b.words.length - a.words.length), signs = new Set(known.map(one => one.sign)), found = [];
   for (let i = 0; i < text.length; i++) {
     if (!signs.has(text[i]) || !startsHere(text, i)) continue;
@@ -2340,7 +2354,7 @@ function carry(el) {
   // the note was sent: who was picked for it is not picked for the next one
   if (!now) unpick(el);
   if (!carrier) return;
-  if (carrier.value !== (w.carried ?? '')) w.given = { text: now.slice(Math.max(0, firstSign(el, now))).trim(), values: carrier.value.split('\n').filter(Boolean) };
+  if (carrier.value !== (w.carried ?? '')) w.given = givenOf(el, now, carrier.value);
   const stands = !!w.given?.text && now.includes(w.given.text);
   // two have this name, and the app says which one it is
   if (stands) for (const one of known.values()) if (one.values.size > 1 && !one.picked) one.picked = w.given.values.find(value => one.values.has(value)) ?? '';
@@ -2349,9 +2363,19 @@ function carry(el) {
   w.carried = text;
   if (carrier.value !== text) carrier.value = text;
 }
+/** What the app wrote for a text, and the piece of the text that it is of. */
+const givenOf = (el, text, values) => ({ text: text.slice(Math.max(0, firstSign(el, text))).trim(), values: values.split('\n').filter(Boolean) });
 /** Where the first name of a text can begin: what stands before it has nothing to do with who is named. */
 const firstSign = (el, text) => { const signs = listsOf(el).map(signOf); return text.split('').findIndex((letter, i) => signs.includes(letter) && startsHere(text, i)); };
 const unpick = el => { for (const one of knownOf(el).values()) one.picked = ''; };
+
+/** After a reset nobody is picked. What the markup says of its own text is of that text, and not of one that a script has written since. */
+function anew(el) {
+  const w = worldOf(el), first = carrierOf(el)?.defaultValue ?? '';
+  close(el); unpick(el);
+  Object.assign(w, { given: givenOf(el, inputOf(el).defaultValue, first), carried: first });
+  carry(el);
+}
 
 const ends = (text, words) => text.toLowerCase().startsWith(words.toLowerCase()) && text.length > words.length && !LETTER.test(text[words.length]);
 /** A whole name with a space after it is done, but for "Mill " where there is a "Mill Bakery" too: that one can still come, unless "Mill" was picked. */
@@ -2524,7 +2548,7 @@ define(PART, {
     focusout(e) { const el = partWith(e, 'input'); if (el && !boxOf(el).contains(e.relatedTarget)) close(el); },
     beforetoggle(e) { const el = partWith(e, 'box'); if (el && e.newState === 'closed') closed(el); },
     // the browser puts the first text back after it, and says no input
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) { close(el); unpick(el); carry(el); } }); },
+    reset(e) { const { target } = e; afterReset(e, () => [...all(target, MINE), ...outside(target, MINE)].forEach(anew)); },
   },
 });
 return { namesIn };

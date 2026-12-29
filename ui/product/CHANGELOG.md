@@ -64,6 +64,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`open-rows` in `rcl`:** the words below an open row stood in one line on a page of an app, and were cut on a phone. They take more lines now.
 - **`own-columns` in `rcl`:** the word on the button "Columns" went away under the mouse while its box was open.
 - **`side-panel` in `rcl`:** the panel stood on the left and the rows were as narrow as their words, for the markup had the panel before the page. Copy the markup again.
+- **What comes right after a reset of a form stays.** When your script called `reset()` and wrote at once, `at-name` kept the old pick, `combobox` could lose the new words, `upload` had the old file back, and `text-editor` undid the reset. An error that came right after it went away. On a slow machine a person could meet it too.
 
 ## [0.5.0] - 2026-12-28
 
