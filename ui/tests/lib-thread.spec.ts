@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
+import { steady } from './steady';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -117,13 +118,14 @@ test('a full year has a larger disc, a longer stem and more small points, 16 at 
   expect(await page.locator('button').evaluateAll(all => Math.min(...all.map(b => Math.min((b as HTMLElement).offsetWidth, (b as HTMLElement).offsetHeight))))).toBeGreaterThanOrEqual(44);
 });
 test('a hundred years and 5,000 things: only what is open is in the page, and it is there fast', async ({ page }) => {
-  await open(page, { data: `const DATA = { groups: [{ id: 'g', name: 'G', role: 1 }], items: Array.from({ length: 5000 }, (_, i) => ({ id: i, date: (1927 + i % 100) + '-' + String(1 + i % 12).padStart(2, '0') + '-' + String(1 + i % 28).padStart(2, '0'), name: 'Thing ' + i, group: 'g', weight: i % 7 })) };`, high: 'height: 600px;' });
+  const start = () => open(page, { data: `const DATA = { groups: [{ id: 'g', name: 'G', role: 1 }], items: Array.from({ length: 5000 }, (_, i) => ({ id: i, date: (1927 + i % 100) + '-' + String(1 + i % 12).padStart(2, '0') + '-' + String(1 + i % 28).padStart(2, '0'), name: 'Thing ' + i, group: 'g', weight: i % 7 })) };`, high: 'height: 600px;' });
+  await start();
   const nodes = () => w(page, "part.querySelectorAll('*').length");
   expect(await page.locator('[data-year]').count()).toBe(100);
   const closed = await nodes(); expect(closed).toBeLessThan(1400);
   expect(await days(page)).toHaveLength(0);
-  const took = await w(page, "(() => { const t = performance.now(); thread.fill(part, DATA); part.offsetHeight; return performance.now() - t; })()");
-  expect(took).toBeLessThan(400);
+  const { slow, said } = await steady(page, 400, start, () => w(page, "(() => { const t = performance.now(); thread.fill(part, DATA); part.offsetHeight; return [performance.now() - t]; })()"));
+  expect(slow, said).toEqual([]);
   await w(page, 'thread.open(part, 2026)');
   expect(await days(page)).toHaveLength(50);
   await w(page, 'thread.open(part, 2026, false)');

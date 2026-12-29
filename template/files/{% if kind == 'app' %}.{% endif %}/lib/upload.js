@@ -2,7 +2,7 @@
 // Here: files that come one after the other are kept together, a wrong type or a file that is too large does not get in, and each can be taken away. The input always holds what is kept, so it goes with the form.
 // The app sends the files, when it does not leave that to the form: it hears { what: 'add', items } and calls went(), arrived() and failed() with an item.
 // Read on 2026-12-28: https://carbondesignsystem.com/components/file-uploader/accessibility/ and .../usage/, https://design-system.service.gov.uk/components/file-upload/ . The rule: parts/upload.json.
-import { all, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
+import { afterReset, all, define, idOf, isControlled, isOff, named, partOf, send, set } from './core.js';
 import { judge, outside } from './entry.js';
 import { anew } from './said.js';
 
@@ -207,7 +207,7 @@ define(PART, {
       if (button.dataset.el === 'remove') remove(el, row); else again(el, row);
     },
     // in a shadow root the event has no target any more when this runs
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) if (!isControlled(el)) clear(el); }); },
+    reset(e) { const { target } = e; afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) if (!isControlled(el)) clear(el); }); },
     dragenter(e, root) {
       if (!isOurs(e, root)) return;
       const area = areaAt(e);

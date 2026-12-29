@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open, told } from './desk-page';
+import { steady } from './steady';
 
 const PART = bare('own-columns').replace('>Trays<', '>Oven mitts and trays<').replace('data-el="own-columns">', 'data-el="own-columns" id="own">'), PAGE = `<button type="button" id="before">Before</button>${PART}<button type="button" id="after">After</button>`;
 const CSS = 'th, td { height: 30px; padding: 0 8px; } table button { min-width: 0; padding: 0 } [data-part="popover"] { width: 420px }';
@@ -112,7 +113,7 @@ test('what has the same name before the table and in it is left alone: the box s
 });
 test('500 rows of 20 columns: one column moves in time, and a drag does not touch the cells', async ({ page }) => {
   const names = Array.from({ length: 20 }, (_, i) => `c${i}`), rows = Array.from({ length: 500 }, (_, y) => `<tr>${names.map((n, x) => x ? `<td data-column="${n}">word ${y} ${x}</td>` : `<th scope="row" data-column="${n}">Row ${y}</th>`).join('')}</tr>`).join(''), html = PART.replace(/<thead>[\s\S]*<\/tbody>/, `<thead><tr>${names.map((n, i) => `<th scope="col" data-column="${n}"${i ? '' : ' data-stays'}>${n}<span data-bar aria-hidden="true"></span></th>`).join('')}</tr></thead><tbody>${rows}</tbody>`).replace(/<li[\s\S]*<\/li>/, names.map(n => `<li data-line="${n}"><label><input type="checkbox" checked>${n}</label><button type="button" value="earlier" aria-label="${n} earlier"></button></li>`).join(''));
-  await open(page, html, { css: CSS }); const ms = await page.evaluate(() => { const { one } = window as any, from = performance.now(); one('[data-line="c10"] [value="earlier"]').click(); one('tbody').offsetHeight; return performance.now() - from; }); expect(ms).toBeLessThan(2000); expect((await seen(page)).split(' ').indexOf('c10')).toBe(9);
+  const { slow, said } = await steady(page, 2000, () => open(page, html, { css: CSS }), () => page.evaluate(() => { const { one } = window as any, from = performance.now(); one('[data-line="c10"] [value="earlier"]').click(); one('tbody').offsetHeight; return [performance.now() - from]; })); expect(slow, said).toEqual([]); expect((await seen(page)).split(' ').indexOf('c10')).toBe(9);
   await pull(page, 'c1', 20, false); await page.evaluate(() => { const w = window as any; w.wrote = 0; new MutationObserver(r => { w.wrote += r.length; }).observe(w.one('tbody'), { subtree: true, attributes: true, childList: true }); }); await page.mouse.move(300, 60); await page.mouse.move(320, 60); expect(await page.evaluate(() => (window as any).wrote)).toBe(0); await page.mouse.up();
 });
 test('axe finds nothing: closed, open, with one away and one wider; at 390 px nothing goes over the edge', async ({ page }) => {
