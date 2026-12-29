@@ -55,7 +55,7 @@ h2 { margin: 0 0 12px; font: var(--a-weight-head) var(--a-size-title)/1.25 var(-
 .new, .old { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; align-items: start; } .wide { grid-column: 1 / -1; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none; }
 /* what an app draws from --at, with the names of the theme */
-#ring { display: grid; justify-items: start; gap: 8px; } #ring p { margin: 0; } #ring [data-el="value"] { unicode-bidi: plaintext; } #ring progress { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+#ring { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; } #ring p { margin: 0; } #ring [data-el="value"] { unicode-bidi: plaintext; } #ring progress { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 .ring { position: relative; display: grid; place-items: center; width: 132px; height: 132px; font: var(--a-weight-head) 21px/1 var(--a-font-head); } .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--a-ink) calc(var(--at, 0) * 360deg), var(--a-soft-more) 0); mask: radial-gradient(closest-side, transparent 80%, #000 82%); }
 .root:not([data-old]) .old, .root[data-old] :is(.new, .looks) { display: none; }
 @media (max-width: 700px) { [data-place="page"] { padding: 16px; gap: 24px; } }"""
