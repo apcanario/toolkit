@@ -1,0 +1,18 @@
+<nav data-part="pagination" data-el="pagination" data-at="2" data-count="400" aria-label="Pages of invoices">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before"></button>
+<button type="button" data-el="step" data-step="1" aria-label="Page after"></button>
+<div data-el="pages" data-text="Page {at}">
+<button type="button" data-el="page" aria-label="Page 1">1</button>
+<span data-el="gap" aria-hidden="true" hidden>…</span>
+<button type="button" data-el="page" aria-label="Page 2" aria-current="page">2</button>
+<button type="button" data-el="page" aria-label="Page 3">3</button>
+<button type="button" data-el="page" aria-label="Page 4">4</button>
+<button type="button" data-el="page" aria-label="Page 5">5</button>
+<button type="button" data-el="page" hidden></button>
+<span data-el="gap" aria-hidden="true">…</span>
+<button type="button" data-el="page" aria-label="Page 400">400</button>
+</div>
+<div data-el="go"><label data-el="label" for="to-page">Go to page</label><input data-el="input" id="to-page" type="number" inputmode="numeric" min="1" max="400"><button type="button" data-el="take">Go</button></div>
+<label data-el="rows">Rows <select data-el="size"><option>20</option><option>50</option><option>100</option></select></label>
+<output data-el="output">21 to 40 of 7,990</output>
+</nav>

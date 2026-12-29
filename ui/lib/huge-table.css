@@ -1,5 +1,5 @@
-/* The layout of the huge table, one for all looks; the table is that of work-table.css. The rows that are not here have their room before the first one and after the last (--before, --after), and under a row that the next one does not follow. All rows are of one height: no word takes a second line. A column is as wide as its head, or as the longest thing in it, that the app says with data-longest: so no column moves while one scrolls. No colour. :where() has no weight, so one class of a look wins. */
-:where([data-part="huge-table"]) { min-width: 0; }
+/* The layout of the huge table, one for all looks; the table is that of work-table.css. The rows that are not here have their room before the first one and after the last (--before, --after), and under a row that the next one does not follow. All rows are of one height: no word takes a second line. A column is as wide as its head, or as the longest thing in it, that the app says with data-longest: so no column moves while one scrolls. A name takes half of the box at most, and --names-edge more, when a look has room before it. No colour. :where() has no weight, so one class of a look wins. */
+:where([data-part="huge-table"]) { justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 [data-part="huge-table"] [data-part="table"] { overflow-anchor: none; }
 [data-part="huge-table"] [data-el="grid"] > tbody::before { content: ""; display: block; height: var(--before, 0px); }
 [data-part="huge-table"] [data-el="grid"] > tbody::after { content: ""; display: block; height: var(--after, 0px); }
@@ -9,4 +9,4 @@
 [data-part="huge-table"] tbody [data-at] > :is(th, td) { white-space: nowrap; }
 [data-part="huge-table"] tbody [data-at] > :is(th, td):not([data-number], [data-tick], [data-act]) { min-width: 0; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
 [data-part="huge-table"] thead [data-longest]:not([data-wide])::before { content: attr(data-longest); display: block; box-sizing: border-box; height: 0; max-width: min(36ch, 80cqi); overflow: hidden; visibility: hidden; white-space: nowrap; }
-[data-part="huge-table"] thead th[scope="col"][data-names]:not([data-wide])::before { max-width: min(28ch, 50cqi); }
+[data-part="huge-table"] thead th[scope="col"][data-names]:not([data-wide])::before { max-width: min(28ch, 50cqi + var(--names-edge, 0px)); }

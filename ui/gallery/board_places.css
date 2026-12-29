@@ -25,3 +25,7 @@
 @container (max-width: 340px) { [data-place]:is([data-place="checkbox"], [data-place="radio"]) { padding-block: 10px; } }
 /* on the board alone, the same as in frame.css for the fields drawn by hand: a layer for each, or Chromium paints a part of the tile again, one step of colour beside the rest */
 @media (prefers-reduced-motion: reduce) { [data-board-tiles] [data-place] :is(input:not([type="range"]), textarea) { will-change: transform; } }
+/* AR-21.5: a table fills its tile, and its rows scroll in it */
+[data-place="work-table"], [data-place="pick-rows"], [data-place="open-rows"], [data-place="own-columns"], [data-place="cells-to-edit"], [data-place="huge-table"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
+[data-place="act-on-many"], [data-place="pagination"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+[data-place="table-bar"], [data-place="history"] { grid-template-columns: minmax(0, 1fr); }

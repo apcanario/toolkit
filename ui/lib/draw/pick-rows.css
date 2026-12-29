@@ -1,0 +1,2 @@
+/* The default drawing of rows to pick: the ticks are in work-table.css and the line for many in act-on-many.css, so here are only the letters of what stands between. */
+[data-part="pick-rows"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); }

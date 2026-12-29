@@ -1,5 +1,5 @@
 /* The layout of rows that open, one for all looks; the table is that of work-table.css. What is below a row is as wide as the box and not as the table: it stays in view while the columns go to the side, and its words take more lines. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
-:where([data-part="open-rows"]) { min-width: 0; }
+:where([data-part="open-rows"]) { justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 :where([data-part="open-rows"]) :where([data-more]) > :where(td) { white-space: normal; }
 :where([data-part="open-rows"]) :where([data-inner]) { box-sizing: border-box; position: sticky; inset-inline-start: 0; width: var(--held-wide, 100cqi); overflow-wrap: anywhere; }
 /* the arrow stands before the tick, in one cell that stays */

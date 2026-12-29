@@ -1,5 +1,6 @@
 /* The layout of own columns, one for all looks; the table is that of work-table.css. The head says how wide its column is (--wide) and the cells take no room of their own (data-cut), so the browser lays 500 rows out from one number. A head and a number are never cut, a name goes on in the next line. No colour: a look draws the bar at the end of a head and the lines of the box. :where() has no weight, so one class of a look wins. */
-:where([data-part="own-columns"]) { min-width: 0; }
+:where([data-part="own-columns"]) { justify-self: stretch; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
+:where([data-part="own-columns"] > [data-el="top"]) { display: flex; justify-content: flex-end; } :where([data-part="own-columns"] > :not([data-el="top"], [popover])) { grid-row: 2; }
 :where([data-part="own-columns"]) :where(thead th[data-wide]) { box-sizing: border-box; width: min(var(--wide), 80cqi); min-width: min(var(--wide), 80cqi); }
 :where([data-part="own-columns"]) :where(thead th[data-wide][data-stays]) { width: min(var(--wide), 50cqi); min-width: min(var(--wide), 50cqi); }
 :where([data-part="own-columns"]) :where(thead th[data-wide][data-loose]) { width: auto; }

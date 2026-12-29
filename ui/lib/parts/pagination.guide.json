@@ -78,7 +78,7 @@
     "a step at an end keeps the focus and is heard as off"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "with no known end a person sees the way back and one step on, and no more",
     "a number with more digits than a place has room for makes its place wider: the row gets longer, and the steps do not move",
     "numbers have no sign for the thousands",
