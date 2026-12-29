@@ -62,17 +62,17 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 - **Words.** Change the text. What stands in `value="week"` is what your script gets as `e.detail.value`.
 - **Names that belong together.** `id` and `aria-controls`, `id` and `for`: change both. An `id` is on the page one time only.
-- **Fewer, and not more.** The components work with any number, but **a theme is drawn for the number in its demo**: three tabs, three items of a `choice`, three rows, a pager of five. A fourth tab stands in a second line, and the mark does not find it: then you write the CSS for it. Fewer leaves a gap. Some demos show two groups (`choice`) or one component three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it.
+- **More, or fewer.** Two tabs or six, any number of rows: what has no room goes on in the next line. Only what stands in a `<div data-cell>`, as a pager of five, is drawn for the number in its demo. Some demos show two groups (`choice`) or one component three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it.
 - **A slider or a dial.** `min`, `max`, `step` and `value` on the input, `data-text="{value} %"` on the component for the words, and the same words in the `<output>`.
 - **Drawing.** `<i>` and `<svg>` with no words are the drawing. Leave them, and leave each `class` and `data-el`. A picture beside the words, such as a clock for a day, you can delete.
 - **A second component.** Take it, copy its markup, and give it its own line in the script: `import './lib/slider.js';`. `mount(document)` stays one time, for all components, also those that come later.
 
-**The box.** Many components, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. Their file does not begin with a `<div data-cell>`: they stand in your page as any element, as wide as their place and as high as what is in them, and the rest of this paragraph is not about them.
+**The box.** Most components, such as `tabs`, `button`, `sheet`, `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. Their file does not begin with a `<div data-cell>`: they stand in your page as any element, as wide as their place and as high as what is in them, and the rest of this paragraph is not about them.
 
-The others, as the tabs, begin with `<div data-cell="tabs">`. For these the theme touches nothing outside the box; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
+The others, as the slider, begin with `<div data-cell="slider">`. For these the theme touches nothing outside the box; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
 
 ```css
-[data-cell="tabs"] { height: 300px }
+[data-cell="slider"] { height: 300px }
 ```
 
 **Your own CSS reaches into the box too.** A rule of yours for each `p`, `h3`, `label` or `button` meets the words of the component too, with its colour and its typeface. So write your rules on classes, and put your style sheet before `look.css`.
@@ -119,7 +119,7 @@ A component sends `partchange` before it changes. Read `e.detail`, not the eleme
 
 `item` is the element that was touched: the button, the input. `on` is what it will be. The whole contract of a component is `lib/<part>.json`.
 
-**To open a sheet** from a button of your own: `<button data-opens="settings">` opens `<dialog id="settings" data-part="sheet">`. The `dialog` stays in its box. With a button of your own, delete the `<div>` that holds "Open sheet", beside the `dialog`, and write `[data-cell="sheet"] { height: 0 }`. What is in the body of the sheet is a demo: put your own there. A button of yours has the style of your page; the one in the demo has that of the theme, so keep that one when you want it. Each button with `data-el="close"` closes it, and so does `close()` of the `dialog`. A `data-part="button"` in the markup of another component works without taking `button`.
+**To open a sheet** from a button of your own: `<button data-opens="settings">` opens `<dialog id="settings" data-part="sheet">`. With a button of your own, delete the one that says "Open sheet", beside the `dialog`. What is in the body of the sheet is a demo: put your own there. A button of yours has the style of your page. With `data-part="button"` it has that of the theme, and with `data-kind="main"` it is the loud one. Each button with `data-el="close"` closes it, and so does `close()` of the `dialog`. A `data-part="button"` in the markup of another component works without taking `button`.
 
 ## An instrument
 

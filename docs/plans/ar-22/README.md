@@ -8,17 +8,20 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 
 | Part | How many | Components |
 |---|---|---|
-| **1, done here:** the same in the four themes but for the outer box | 20 | `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`; `bands`, `breath-ring`, `halo` |
-| **2:** standard components with ornaments or other classes | 12 | `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast` |
+| **1, done in AR-22.1:** the same in the four themes but for the outer box | 20 | `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`; `bands`, `breath-ring`, `halo` |
+| **2, done in AR-22.2:** standard components with ornaments or other classes, and `tabs` | 13 | `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tabs`, `tiles`, `toast` |
 | **3:** instruments with other classes or ornaments | 21 | `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps` |
-| **4:** the elements in another order | 4 | `card`, `pager`, `slider`, `tabs` |
+| **4:** the elements in another order | 3 | `card`, `pager`, `slider` |
 | **4 too:** what draws with a script | 9 | `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip`, `touch-pad` |
 
 - **`scenes` and `strip` were in the 22 of part 1 and in the 8 instruments of the last part.** Their markup is the same in the four themes, and a script draws them, so a base of CSS alone gives them nothing. The row says not to touch the instruments. They wait for part 4, and part 1 has 20.
 - **Easy ones in part 3:** 17 of the 21 have the same markup in the four; only the class of their outer box differs (`cited-answer`, `facets`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps`). Their drawing is in few files: `reading.css`, `book.css`, `tasks.css`.
-- **`button`** has a file in `draw/` already. Its tile and `form-buttons` need the three kinds that the base knows (`data-kind`).
+- **`tabs` came from part 4 to part 2.** With `button` and `sheet` it made a change of theme cost most, as AR-24 measured. Its order is one for all: the row, and then what it opens.
+- **For AR-22.3 nothing of part 2 is left.** Part 3 is only instruments. In the four themes `slider`, `pager` and `card` are the last standard components that are drawn by hand.
 
 ## The way for a shared component
+
+The steps are those of AR-22.1. What AR-22.2 adds stands under the list.
 
 1. Write `ui/lib/draw/<name>.css`. The name is that of the file with the markup, so a form has its own: `slider-ticks` is a form of `slider`, `halo` one of `breath-ring`. An instrument has its file there too; its markup stays in `ui/lib/instruments/`.
 2. **Its layout stands in that file too,** and not in `ui/lib/<name>.css`: that one reaches old markup in a `[data-cell]`, and there the page of somebody would move. What stands in `ui/lib/<name>.css` already stays there.
@@ -28,6 +31,15 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 6. Add it to `SHARED` in `ui/tests/lib-example.spec.ts`: the app holds it in 14 themes, by day and by night, at 390, 1024 and 1440 px, large and dense, under a hand and a press, with words 40 percent longer.
 7. The state `dense` in the contract, the name in `HANDLED` of `ui/front-check.mjs`, and then the front check in the four: `node front-check.mjs fronts/<look> --part <name>`. It looks at each component. For these 20 it found 63 faults that the test of the app did not see: targets under 24 px in the dense size, a press that did not show in the loud link of the reader, a drawer that left its tile. A component that measures itself and has a dense size now goes in `FITS` of `ui/front-check-page.js`: the check waits a frame for it (`wide`, else red on a busy machine).
 8. The pixels before and after: `dump.py`, `same.mjs` and `pictures.mjs` here. Add the name in `dump.py` and in `page.mjs`.
+
+**What AR-22.2 adds**
+
+- **An ornament goes or becomes CSS.** The globe, the land, the notes and the pictures of a day, a week and a year are gone. A sign, a letter, a lamp, a lit ring or a hatched half is `::before` or `::after` of the theme.
+- **The small tile of the board** is 158 px wide on a phone. What is large in a theme is smaller there by a name, set in `board_places.css`: `--a-size-list`, `--a-size-panel`. A rule of a theme on the part itself would win over that, so the theme gives those sizes at `:root`.
+- **A container query does not reach the container itself.** So the air at the edge of a tile is `min(12px, 4%)`.
+- **What opens over the page** needs a test of its own: the app of the example opens the sheet, the sheet of the gallery and the note, at 390, 1024 and 1440 px, dense, and with longer words.
+- **A sign in `::before` has no box to ask for.** The front check works it out from the style (`kinds` in `front-check-page.js`), and two planted faults prove it.
+- **A page of a plan that wears an old class** gets the old rules in the file beside it: `docs/plans/ar-18/desk-by-hand.css`.
 
 **What `take.py` does now.** In the four, and in the ten themes from values alone, it gives the one markup. The ten get their old drawing beside it, for a page made before that has it in a `[data-cell]`. "Make your kit" does not know themes of values alone yet, so it asks for the drawing by hand (`by_hand`).
 

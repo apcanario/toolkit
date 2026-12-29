@@ -42,7 +42,7 @@ mount(document);
 render(<Plan />, document.querySelector('#app'));
 ```
 
-This is the drawing of the theme `minimal`. For another one take the elements, their order and their classes from its `lib/look/markup/tabs.html`:
+The markup is the one of `lib/look/markup/tabs.html`, the same in each theme but `rstr`. So another theme is another `look.css`, and this file stays as it is:
 
 ```jsx
 // plan.jsx
@@ -58,23 +58,20 @@ export function Plan() {
     return () => el.removeEventListener('partchange', hear);
   }, []);
   return (
-    <div data-cell="tabs">
-      <div className="page sections">
-        <div ref={tabs} data-part="tabs" data-controlled="" role="tablist" aria-label="Plan" className="tabs">
-          {VIEWS.map(([id, name]) => (
-            <button key={id} type="button" data-el="tab" role="tab" id={`tab-${id}`} value={id} className="tab"
-              aria-controls={`view-${id}`} aria-selected={at === id} tabIndex={at === id ? 0 : -1}>{name}</button>
-          ))}
-          <i className="over" />
-        </div>
-        {VIEWS.map(([id, name, words]) => (
-          <div key={id} data-el="panel" role="tabpanel" id={`view-${id}`} aria-labelledby={`tab-${id}`} hidden={at !== id} className="view">
-            <h3 data-el="title" className="title">{name}</h3>
-            <p data-el="text">{words}</p>
-          </div>
+    <>
+      <div ref={tabs} data-part="tabs" data-el="tabs" data-controlled="" role="tablist" aria-label="Plan">
+        {VIEWS.map(([id, name]) => (
+          <button key={id} type="button" data-el="tab" role="tab" id={`tab-${id}`} value={id}
+            aria-controls={`view-${id}`} aria-selected={at === id} tabIndex={at === id ? 0 : -1}>{name}</button>
         ))}
       </div>
-    </div>
+      {VIEWS.map(([id, name, words]) => (
+        <div key={id} data-el="panel" role="tabpanel" id={`view-${id}`} aria-labelledby={`tab-${id}`} hidden={at !== id}>
+          <h3 data-el="title">{name}</h3>
+          <p data-el="text">{words}</p>
+        </div>
+      ))}
+    </>
   );
 }
 ```

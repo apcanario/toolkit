@@ -1,13 +1,11 @@
-<div class="page pool-c peek">
-  <i class="scrim"></i>
-  <div class="glass"><i class="grip"></i><button data-el="opener" class="raise pill"></button></div>
+<button type="button" data-part="button" data-el="opener" data-opens="sheet">Open sheet</button>
+<dialog id="sheet" data-part="sheet" data-el="sheet">
+<h2 data-el="heading">Settings</h2>
+<button type="button" data-part="button" data-el="close">Done</button>
+<div data-el="body">
+<p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
+<label data-el="label" for="words">The words</label>
+<input data-el="field" id="words" type="text" value="Slow water" autocomplete="off">
+<button type="button" data-part="button" data-el="next" data-kind="main">Next look</button>
 </div>
-<dialog data-el="sheet" class="sheet">
-  <div class="row"><h2 data-el="heading" class="head"></h2><button data-el="close" class="raise pill small"></button></div>
-  <div data-el="body" class="body">
-    <p data-el="text" class="note"></p>
-    <label data-el="label" class="caption"></label>
-    <input data-el="field" class="sink field">
-    <button data-el="next" class="raise pill wide light"></button>
-  </div>
 </dialog>
