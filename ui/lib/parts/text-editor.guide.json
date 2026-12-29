@@ -36,7 +36,7 @@
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
     "no pictures, tables, colours, quotes or code: of these only the words stay",
-    "no tool makes a list in a list: one that was pasted or saved so stays, and Backspace takes an item out",
+    "no tool makes a list in a list: one that was pasted or saved so stays, and an item can be taken out of it",
     "one level of headings: a text with chapters under chapters loses their order",
     "a link to a page of the app itself needs its whole address",
     "words cannot be moved with a drag, neither in the text nor out of it",
