@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-24.2: a component writes its own markup from words (no version)
-AR-24.2 · 2026-12-29 · 22:38 to 23:21 UTC · 43 min
+AR-24.2 · 2026-12-29 · 22:38 to 23:22 UTC · 44 min
 - **`make(words)` of `dialog`, `combobox` and `breadcrumbs`** gives an element that the app puts into its page: a question from a title, a text and two buttons, with no HTML in the page. It writes the markup of `ui/lib/parts/<name>.html` and no other one, so each theme draws it as before.
 - **Why these two beside `dialog`:** both have the one markup already, and in both the words of an app are a few of many lines. `combobox` has a list with an element for each answer, a field that is not seen with the value, and words that wait. `breadcrumbs` has an element for each page, and a list and a button that belong together by an id. Both also show what comes from people, as the names of customers, and `breadcrumbs` has addresses.
 - **What a person wrote never becomes code.** `ui/lib/markup.js` makes elements by their names and puts words in as text; it reads no HTML. An address that would run a script (`javascript:`, `data:`) is left out, and its words stay. A test puts seven texts with markup and script into each word and value, and eleven bad addresses into the links.
