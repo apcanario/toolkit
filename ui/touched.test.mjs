@@ -167,13 +167,20 @@ test('only the tests of a component that nothing reaches are left out', () => {
   assert.deepEqual(leftOut({ all: true }), []);
 });
 
+let first;
 /** A repository as GitHub makes it for a pull request: main, a branch, and the two together as the commit that is tested, with no history. */
 function pull(change, { event = {}, on = 'pull_request', shallow = true, alone = false, lost = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'touched-')), far = join(dir, 'far'), here = join(dir, 'here'), git = (cwd, ...a) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   try {
-    mkdirSync(join(far, 'ui'), { recursive: true });
-    for (const f of ['lib', 'each', 'front-check.mjs', 'touched.mjs', 'each.mjs', 'tests'].filter(f => existsSync(new URL(f, import.meta.url)))) cpSync(new URL(f, import.meta.url), join(far, 'ui', f), { recursive: true });
-    git(far, 'init', '-q', '-b', 'main'); git(far, 'add', '.'); git(far, 'commit', '-qm', 'one'); git(far, 'checkout', '-qb', 'work');
+    // the first commit is the same for all of them, so it is made one time and each has a copy of it
+    if (!first) {
+      first = mkdtempSync(join(tmpdir(), 'touched-first-')); process.on('exit', () => rmSync(first, { recursive: true, force: true }));
+      mkdirSync(join(first, 'ui'));
+      for (const f of ['lib', 'each', 'front-check.mjs', 'touched.mjs', 'each.mjs', 'tests'].filter(f => existsSync(new URL(f, import.meta.url)))) cpSync(new URL(f, import.meta.url), join(first, 'ui', f), { recursive: true });
+      git(first, 'init', '-q', '-b', 'main'); git(first, 'add', '.'); git(first, 'commit', '-qm', 'one'); git(first, 'gc', '-q');
+    }
+    cpSync(first, far, { recursive: true, preserveTimestamps: true });
+    git(far, 'checkout', '-qb', 'work');
     change(join(far, 'ui')); git(far, 'add', '.'); git(far, 'commit', '-qm', 'two');
     const head = git(far, 'rev-parse', 'HEAD'); git(far, 'checkout', '-q', 'main');
     // main goes on, in a file that would start all: it is not of the pull request
