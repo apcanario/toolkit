@@ -21,3 +21,6 @@
 [data-part="work-table"] > [data-part="table"] { border-bottom: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
 [data-part="work-table"] thead [aria-sort] > button:not(:active) { color: var(--accent); }
 [data-part="pagination"] { border-color: transparent; } [data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--chip-on-bg); color: var(--accent); box-shadow: var(--shadow-pressed); }
+/* a hand on the bright line for many leaves its words 4.5 to 1 */
+[data-part="act-on-many"]:not([data-bare]) > * { --a-soft: color-mix(in srgb, var(--on-lit) 6%, var(--lit)); }
+@media (hover: hover) { [data-part="act-on-many"]:not([data-bare]) > button:hover:not(:disabled, [aria-disabled="true"], :active) { box-shadow: inset 0 0 0 2px var(--on-lit); } }

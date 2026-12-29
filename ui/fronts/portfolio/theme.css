@@ -15,3 +15,7 @@
 [data-part="work-table"] thead [aria-sort] > button:not(:active) { background: var(--orange); color: var(--on-orange); text-decoration: none; --a-focus: var(--on-orange); }
 [data-part="pagination"] [data-el="page"][aria-current]:not(:active) { background: var(--orange); color: var(--on-orange); font-weight: 700; --a-focus: var(--on-orange); } [data-part="pagination"] [aria-current]::after { content: none; }
 [data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--orange); }
+/* its name stands in one line on a phone of 320 px, and all of it in one view */
+[data-part="history"] { --a-size: calc(16px - 2px * var(--a-dense)); --a-size-small: 14px; --a-size-head: calc(27px - 4px * var(--a-dense)); }
+/* layout: "More" is wider in the heavy letters, and stays clear of what stands before it */
+[data-part="act-on-many"] > [data-part="toolbar"] { min-width: 88px; }

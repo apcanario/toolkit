@@ -52,6 +52,7 @@
   --a-over: var(--win); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-faint-over: color-mix(in srgb, var(--wtx) 38%, var(--win)); --a-line: var(--wline); --a-mark: var(--orange); --a-bad: var(--orange); --a-focus: var(--wtx); --a-mark-edge: var(--wmut);
   --a-soft: color-mix(in srgb, var(--wtx) 14%, transparent); --a-soft-more: color-mix(in srgb, var(--wtx) 24%, transparent); --a-full: var(--wtx); --a-on-full: var(--win); border-bottom: 0; border-radius: var(--r);
 }
+[data-part="work-table"] > [data-part="table"]:focus-visible { outline-color: var(--ink); } /* round the window, so on the plate */
 [data-part="work-table"] thead [aria-sort] > button:not(:active) { color: var(--yellow); }
 /* the field in a cell is a key, with the ink of a key */
 [data-part="cells-to-edit"] [data-field] { --a-over: var(--key); --a-ink: var(--ink); --a-focus: var(--ink); --a-bad: var(--ink); color: var(--ink); }

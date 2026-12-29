@@ -56,9 +56,9 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
   expect(new Set([rest, over]).size, 'hover').toBe(2); expect(down, 'pressed').not.toBe(rest);
 });
 
-// data-el="told" is heard and not seen
+// data-el="told" is heard and not seen, and the two fields of pick-rows that only go with a form are always hidden
 test('a page with rules of its own for all elements does not take the drawing away', async ({ page }) => {
-  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
+  const see = () => page.evaluate(() => [...document.querySelectorAll('section [data-part], section [data-part] [data-el]:not([data-el="told"], [data-part="pick-rows"] > [data-el="value"], [data-part="pick-rows"] > [data-el="entire"])')].map(e => { const s = getComputedStyle(e); return [s.padding, s.margin, s.backgroundColor, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.minWidth].join('|'); }));
   // at rest: in a box that asks for its own width Chromium styles a button a second time as the page loads, and it fades for 140 ms
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await app(page, 'grv'); const was = await see(); await page.unrouteAll();
