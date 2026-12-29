@@ -966,6 +966,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the faster check called a line missing that comes 100 ms after its region: the old one had been slow enough to see it, and nobody knew that it had to wait. The first good number, 59 %, was wrong: the copy that was measured had no `portfolio` in it. A fresh reviewer found two faults that the 16 looks do not have: an address with a semicolon took the next rule of a look with it, and the answer of WebKit could stand for that of Chromium.
 - **Picture:** none, for nothing that a person sees changed.
 
+### TK-44: a change of look does not draw what waits
+- **Changed:** the board and the toolbar. A change of look in the four looks that the base draws takes 81 to 103 ms with the `picked-card` in view on GitHub.
+- **Decision:** in the frame of a change the board wears the drawings of the parts that one sees, and the whole sheet a moment later. Lost: a sheet for each part all the time, which is a larger change of the board for the same frame; and to leave the names (`--a-...`) away from the tiles that wait, for 15 ms of 300.
+- **Numbers:** 133 to 176 ms before, on a normal runner; single changes of 1,759 to 2,028 ms on a slow one, and none now (`docs/plans/tk-44/README.md`). 748,476 questions of the browser for 429 elements in one frame before. The limit of 200 ms is the same.
+- **Went wrong:** the pause of 300 ms was made so that a change would be quick, and it began with the tap: on a slow machine it ended inside the change and made it ten times longer. The first form of the repair left the board with the drawings of one frame when two changes came close together; the new test that compares each part with both sheets found it.
+- **Picture:** none, for no drawing changed.
+
 ### TK-41: what comes right after a reset stays
 - **Changed:** eleven parts let go of what they kept when a form is reset, before the next thing that a script or a person does. And the tests that ask if something is fast measure again on five new pages before they say no.
 - **Decision:** one rule in the core, `afterReset()`. Lost: to wait in the test until the timer has run, which hides a fault that an app can meet; and to let go in the event itself, for the browser has not put the first values back then, and an app can still stop the reset.
