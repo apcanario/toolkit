@@ -1586,9 +1586,18 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// what the parts still have to do for a reset: { e, run }
+const owed = new Set();
+const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
+/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears, before sync() and before the library looks at a change of the page, else with a timer, and all parts together. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
+function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
+/** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
+const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
+
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
+  resetDone();
   const root = el.getRootNode();
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
@@ -1600,6 +1609,8 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
+  // before any part hears it
+  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
@@ -1610,6 +1621,7 @@ function mount(root = document) {
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
+    resetDone();
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
@@ -1630,11 +1642,11 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
 const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
-const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
@@ -1678,7 +1690,7 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
 return { outside, withSets, judge, entry };
@@ -2154,6 +2166,16 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
+/** The same for a row of which some go away, from one measure of all of it: nothing in the row shrinks (toolbar.css). */
+function counted(el) {
+  const s = getComputedStyle(el), px = (of, name) => parseFloat(of[name]) || 0, room = el.getBoundingClientRect().width - ['borderLeftWidth', 'paddingLeft', 'borderRightWidth', 'paddingRight'].reduce((n, name) => n + px(s, name), 0), gap = px(s, 'columnGap');
+  const all = [...el.children].filter(one => !one.hasAttribute('popover') && one.getClientRects().length).map(one => { const own = getComputedStyle(one); return { one, out: /absolute|fixed/.test(own.position), wide: one.getBoundingClientRect().width, before: px(own, 'marginInlineStart'), after: px(own, 'marginInlineEnd') }; }).filter(one => !one.out);
+  return away => {
+    let at = 0, end = 0;
+    for (const { one, wide, before, after } of all) if (!away.has(one)) { at += (at ? gap : 0) + before + wide; end = Math.max(end, at); at += after; }
+    return end > room + .5;
+  };
+}
 /** What an item says is what its tool says. */
 function same(el, menu = menuOf(el)) {
   if (menu) for (const [tool, item] of pairs(el, menu)) {
@@ -2161,25 +2183,38 @@ function same(el, menu = menuOf(el)) {
     if (tool.hasAttribute('aria-pressed')) set(item, 'aria-checked', tool.getAttribute('aria-pressed'));
   }
 }
+const fitted = new WeakMap(); // row -> what it was when it was fitted. For this task alone: how large a tool in the menu would be, with its sign, nobody can read while it has no box
+/** All that a fit goes by, to read and not to write: the markup, the room, and where each thing stands. One that has no box now is as wide as its words and its letters say. */
+function lying(el, row, menu) {
+  const all = getComputedStyle(el), { left, width } = el.getBoundingClientRect(), say = (one, s) => [s.font, s.letterSpacing, s.padding, s.borderWidth, s.margin, s.width, s.minWidth, s.textTransform].join();
+  return [el.outerHTML, el.contains(menu) ? '' : menu.outerHTML, width.toFixed(2), say(el, all), all.gap, all.direction, ...row.map(one => { const r = one.getBoundingClientRect(); return r.width ? `${(r.left - left).toFixed(2)} ${r.width.toFixed(2)}` : say(one, getComputedStyle(one)); })].join('\n');
+}
 /** Which tools are in the row. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   const menu = menuOf(el), more = named(el, 'more');
   if (isControlled(el)) return;
   if (!menu || !el.getClientRects().length) return stop(el);
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
-  const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), row = inRow(el, `${STOP}, ${LINE}`), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
-  const there = one => !isAway(one) && one.getClientRects().length > 0, off = (one, on) => { if (one.hidden !== on) one.hidden = on; }, tidy = () => lines(row.filter(one => !one.matches(MORE)), there, put);
+  const row = inRow(el, `${STOP}, ${LINE}`);
+  // the part round the row syncs it, and then the library does, in one task: the second time there is nothing to do
+  if (fitted.has(el) && fitted.get(el) === lying(el, row, menu)) return;
+  const root = el.getRootNode(), at = root.activeElement, held = !!at && at !== el && el.contains(at), pair = pairs(el, menu), tools = row.filter(one => one.matches(TOOL)), was = tools.map(isAway);
+  const off = (one, on) => { if (one.hidden !== on) one.hidden = on; };
   // an item with no tool in the row is always in the menu, so its button is always there
   const always = inMenu(menu, ITEM).some(item => ![...pair.values()].includes(item) && !item.hidden);
-  for (const tool of tools) put(tool, false);
+  // all of it is there for one measure. From here on it is counted, and written one time
+  for (const one of row) put(one, false);
+  const over = row.every(one => one.parentElement === el) ? counted(el) : away => { for (const one of row) put(one, away.has(one)); return isOver(el); };
+  const boxes = new Set(row.filter(one => one.getClientRects().length)), away = new Set(), there = one => !away.has(one) && boxes.has(one), tidy = () => lines(row.filter(one => one !== more), there, (one, on) => { if (on) away.add(one); else away.delete(one); });
   tidy();
-  // first with no button for the rest. It takes no room, and is not taken away: it can have the focus
-  const position = more.style.position;
-  if (!always) more.style.position = 'absolute';
-  const whole = !always && !isOver(el);
-  more.style.position = position;
-  put(more, whole);
-  if (!whole) for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!isOver(el)) break; put(tool, true); tidy(); }
+  // first with no button for the rest
+  if (!always) away.add(more);
+  const whole = !always && !over(away);
+  if (!whole) {
+    away.delete(more);
+    for (const tool of tools.filter(one => pair.has(one) && there(one)).reverse()) { if (!over(away)) break; away.add(tool); tidy(); }
+  }
+  for (const one of row) put(one, away.has(one));
   const changed = tools.some((tool, i) => isAway(tool) !== was[i]);
   // what is in an open menu changes under the hand: it closes
   if (changed && isOpen(menu)) hide(menu);
@@ -2189,6 +2224,8 @@ function fit(el) {
   // the tool that had the focus is in the menu now, or the button of the menu went: the focus stays in the row
   const now = root.activeElement;
   if (held && (!now || !el.contains(now) || now.closest(`[${AWAY}]`) || now.closest('[popover]:not(:popover-open)'))) (isAway(more) ? free(el).filter(one => one !== more).at(-1) : more)?.focus({ preventScroll: true });
+  if (!fitted.has(el)) setTimeout(() => fitted.delete(el));
+  fitted.set(el, lying(el, row, menu));
 }
 /** What a key can reach. The app may hide a tool with `hidden` or with a style; in a row that nobody sees now nothing is said of the styles. */
 const free = el => { const shown = el.getClientRects().length > 0; return inRow(el, STOP).filter(one => !one.hidden && !isAway(one) && !one.disabled && (!shown || one.getClientRects().length > 0)); };
@@ -2252,7 +2289,7 @@ const $form = (() => {
 // Form: many fields in groups, in one column or two, and a list at the top of what is missing or wrong. A wrong form is not sent: the focus goes to the list, and each line leads to its field.
 // The browser knows what is wrong (required, pattern, setCustomValidity). What stands at a field is of entry.js. The library shows the lines that the app wrote, and writes no word.
 // Read on 2026-12-27: https://www.w3.org/WAI/tutorials/forms/notifications/ and G139 of WCAG 2.2. The rule: parts/form.json.
-const { all, define, give, idOf, isControlled, named, send, set } = $core;
+const { afterReset, all, define, give, idOf, isControlled, named, resetDone, send, set } = $core;
 
 const PART = 'form', FORM = `[data-part="${PART}"]`, CAN = 'input:not([type="hidden"]), select, textarea, button, [tabindex], a[href]';
 const isValid = input => !input.willValidate || input.validity.valid;
@@ -2275,6 +2312,7 @@ function go(goal, form) {
 }
 /** Look at all answers now, show the list and bring the focus to it: also in code, after a server said no and the app wrote setCustomValidity(). True: each one is right. */
 function look(form) {
+  resetDone();
   const wrong = wrongOf(form), box = named(form, 'errors');
   // each field hears that it is wrong, and shows its own error
   for (const one of wrong) one.checkValidity();
@@ -2325,7 +2363,7 @@ define(PART, {
       e.preventDefault();
       go(goal, link.closest(FORM));
     },
-    reset(e) { const { target } = e; if (target.matches(FORM)) setTimeout(() => { if (!e.defaultPrevented && !isControlled(target)) clear(target); }); },
+    reset(e) { const { target } = e; if (target.matches(FORM)) afterReset(e, () => { if (!isControlled(target)) clear(target); }); },
   },
 });
 return { goalOf, go, look, clear };

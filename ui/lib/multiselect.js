@@ -1,6 +1,6 @@
 // Multiselect, "pick many": a person types, the list under the field gets shorter, and each answer that is taken gets a tick while the list stays open. The field says how many, and all their values go out with the form.
 // The answers are the app's, as in combobox; the list, its keys and its roles are of pick-list.js, and label, hint and error are those of a field (entry.js). The rule: parts/multiselect.json.
-import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync, write } from './core.js';
+import { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, send, set, sync, write } from './core.js';
 import { entry, outside } from './entry.js';
 import { isOpen } from './hang.js';
 import { boxOf, carrierOf, choose, close, hideIt, inputOf, isBusy, listOf, moves, nowOf, openList, optionsOf, plain, plainOf, roles, rule, shown, turns, typed, unasked, valueOf, valuesOf, wordsOf, worldOf } from './pick-list.js';
@@ -135,8 +135,7 @@ define(PART, {
     reset(e) {
       base.on.reset(e);
       const { target } = e;
-      // core.js brings what is in the form in line, and not a field outside it (form="...")
-      setTimeout(() => { if (e.defaultPrevented) return; const out = outside(target, MINE); for (const el of [...all(target, MINE), ...out]) unasked(el); out.forEach(sync); });
+      afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) { unasked(el); worldOf(el).used = undefined; sync(el); } });
     },
     // one entry for each value, as a native select gives them. This is of the browser and no state, so with data-controlled too
     formdata(e, root) {

@@ -1525,9 +1525,18 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// what the parts still have to do for a reset: { e, run }
+const owed = new Set();
+const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
+/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears, before sync() and before the library looks at a change of the page, else with a timer, and all parts together. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
+function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
+/** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
+const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
+
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
+  resetDone();
   const root = el.getRootNode();
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
@@ -1539,6 +1548,8 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
+  // before any part hears it
+  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
@@ -1549,6 +1560,7 @@ function mount(root = document) {
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
+    resetDone();
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
@@ -1569,7 +1581,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
@@ -1801,7 +1813,7 @@ return { isOf, anew, hideIt, say };
 })();
 const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
-const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
@@ -1845,7 +1857,7 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
 return { outside, withSets, judge, entry };
@@ -1941,7 +1953,7 @@ const $month = (() => {
 // Month: the days of one month to pick one from. The value, min and max are those of a native date input: its own, which nobody sees, or that of the `date` round it. So it goes with the form, and a reset brings it back.
 // Here: which month is in view, and one press that takes a day. The days, their names and their keys are of calendar.js, and date-range has the same.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ and https://www.w3.org/WAI/ARIA/apg/patterns/grid/ . The rule: parts/month.json.
-const { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } = $core;
+const { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, send, set, within } = $core;
 const calendar = $calendar;
 const { outside, withSets } = $entry;
 
@@ -2010,7 +2022,7 @@ define(PART, {
   opens(el) { for (const part of within(el, MINE)) if (isControlled(part)) show(part); },
   on: {
     // the month of the value comes back into view too, when a person had only looked at others
-    reset({ target }) { setTimeout(() => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) show(el, true); }); },
+    reset(e) { const { target } = e; afterReset(e, () => { for (const el of [...all(target, MINE), ...outside(target, MINE)]) show(el, true); }); },
     focusin(e) { const view = views.get(partOf(e, PART)); if (view) view.on = e.target.closest(DAY); },
     // to nowhere, with a press on the page: a day that the app draws later takes no focus. When the day itself went, sync() was here before this
     focusout(e, root) { const view = views.get(partOf(e, PART)), day = e.target; if (view) setTimeout(() => { if (view.on === day && root.activeElement !== day) view.on = null; }); },
@@ -2040,7 +2052,7 @@ const $date = (() => {
 // Date: one day, typed into a native date input or taken from a `month` in a box beside it. The value, min, max and required are the browser's own, so it goes with the form, and one who types needs no box.
 // Here: the box, and a typed day that is not free. The days are of month.js, the place of the box is of hang.js, label, hint and error of field.js.
 // Read on 2026-12-29: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/ . The rule: parts/date.json.
-const { all, define, give, idOf, isControlled, isOff, named, partOf, set, sync, within } = $core;
+const { afterReset, all, define, give, idOf, isControlled, isOff, named, partOf, set, sync, within } = $core;
 const { outside, withSets } = $entry;
 const { hide, isOpen, listens, show } = $hang;
 const month = $month;
@@ -2099,7 +2111,7 @@ define(PART, {
   on: {
     ...shared,
     // what is in the form, core.js brings in line itself
-    reset({ target }) { setTimeout(() => { for (const el of outside(target, MINE)) { rule(el); if (monthOf(el)) month.show(monthOf(el), true); } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { for (const el of outside(target, MINE)) { rule(el); if (monthOf(el)) month.show(monthOf(el), true); } }); },
     beforetoggle(e, root) {
       const el = partOfBox(e.target);
       shared.beforetoggle(e, root);

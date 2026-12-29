@@ -400,9 +400,12 @@ class Taken(Repo):
         for i in range(5000):
             self.raw(f"many/{i % 50}/{i}.txt", b"x\n")
         self.commit("many")
-        start = time.time()
-        self.assertEqual(self.faults(), [])
-        self.assertLess(time.time() - start, 2)
+        took = []
+        for _ in range(3):
+            start = time.time()
+            self.assertEqual(self.faults(), [])
+            took.append(time.time() - start)
+        self.assertLess(sorted(took)[1], 2, took)             # the middle one: a machine that stands still one time is no slow check
         self.raw("lib/core.js", b"mine\n")
         self.one("lib/core.js is edited by hand")
 

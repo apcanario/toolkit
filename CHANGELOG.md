@@ -11,6 +11,21 @@ TK-35 · 2026-12-29 · 10:15 to @READY@
 - **Time:** @TIME@
 - **No limit changed, and no test, state, width or look is left out.**
 
+## Unreleased — TK-44: a change of look in the four looks of the base (no version)
+TK-44 · 2026-12-29 · 08:28 to 10:39 UTC · 131 min
+- **Changes of 2 s are gone.** What waits for a pause waited 300 ms from the tap. When a frame was late, a hundred tiles were drawn in it. The pause begins with the frame now (`ui/gallery/board.js`, `rested`).
+- **The frame of a change has less to do** in esc, grv, portfolio and rcl: it wears the drawings of the parts in view alone, the browser works out the root at once and not element by element, a toolbar measures itself one time, and a tile behind the bar of a phone waits. 81 to 103 ms with the `picked-card` in view on GitHub, and 133 to 176 before. The limit of 200 is the same.
+- `ui/lib/toolbar.js`: a second sync in one task, with nothing changed between, measures and writes nothing. An app that took it takes the file again when its row is slow; nothing else changes.
+- No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
+
+## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
+TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
+- **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.
+- **One repair for all:** `afterReset()` in `ui/lib/core.js`. It runs when the browser has put the first values back: before the next event that a part hears, before `sync()` and before the library looks at a change, else with the timer. A `combobox` outside its form is brought in line too. `tag-field`, `date`, `any-colour`, `choice`, `stars`, `date-range`, `time-field` and `pick-in-levels` did not have the fault. `ui/tests/lib-reset.spec.ts` has a case for each part that did.
+- **A test of time takes no single number any more:** `ui/tests/steady.ts` measures one time, and when that is over the limit five times more, each on a new page. The middle of the five is judged, corrected by the fixed work of `swap-judge.ts`, so a stall is no slow list. A green test costs what it did. In it: `multiselect`, `combobox`, `pick-rows`, `own-columns`, `thread`; and the 5,000 files of `guard/test_guard.py` take the middle of three. No limit changed.
+- Seven planted faults of `docs/plans/ar-18` follow the lines that moved.
+- The wait that TK-40 put into the test of `at-name` is out again, for the part needs none now.
+
 ## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
 TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
 - **A pull request that changes one component checks that one, and those that take something from it** (`ui/touched.mjs`): in the front check, its planted faults, the files of tests with the name of a component, and the pages of the site and of the guides. The log of each job says what was left out and why. main checks all, as before.
@@ -41,6 +56,7 @@ AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
 - **For bars, points and a plan over time:** scale, axes, table and keys stand ready, `ui/lib/scale.js` and `docs/plans/ar-18/README.md`.
 - **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet". No limit of a check changed.
 - To press, with a switch for the four themes: `docs/plans/ar-18/chart.html`. No version, no tag.
+
 ## 2026-12-29 — AR-21.6: the thirteen of the frame (no version)
 AR-21.6 · 2026-12-29 · 02:29 to 07:05 UTC · 276 min (141 min of it a wait for the checks, for TK-37 and for AR-21.5)
 - **One markup in rcl, esc, portfolio and grv** for `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Until now rcl alone drew them. With them a whole page changes its theme with one line: `docs/plans/ar-21/frame.mjs` puts one together and takes its picture.

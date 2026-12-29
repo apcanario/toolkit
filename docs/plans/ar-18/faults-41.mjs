@@ -43,7 +43,7 @@ export const FAULTS = [
   { name: "a wrong address is taken", file: "text-editor.js", from: "if (!href && !away) {", to: "if (false) {", test: "a link: Ctrl K" },
   { name: "Enter in the address sends the form", file: "text-editor.js", from: "if (e.key === 'Enter') { e.preventDefault();", to: "if (e.key === 'Enter') {", test: "a link: Ctrl K" },
   { name: "the words of a link are not marked", file: "text-editor.js", from: "CSS.highlights.set(LIT,", to: "CSS.highlights.set('no',", test: "a link: Ctrl K" },
-  { name: "a reset leaves the text of one outside its form", file: "text-editor.js", from: "for (const el of outside(target, MINE)) load(el);", to: "", test: "a reset of a form" },
+  { name: "a reset leaves the text of one outside its form", file: "text-editor.js", from: "outside(target, MINE).forEach(load);", to: "", test: "a reset of a form" },
   { name: "the focus stays on what nobody sees", file: "text-editor.js", from: "if (e.target === inputOf(el)) return areaOf(el).focus();", to: "", test: "in a form" },
   { name: "no change is told", file: "text-editor.js", from: "inputOf(el).dispatchEvent(new Event('change', { bubbles: true }));", to: "", test: "in a form" },
   { name: "the heading has always one level", file: "text-editor.js", from: "/^[2-6]$/.test(el.dataset.heading) ? +el.dataset.heading : 3", to: "3", test: "what the app writes" },
