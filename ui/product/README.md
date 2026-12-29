@@ -111,8 +111,8 @@ python3 ../{{name}}/ui/take.py --look tube --into lib
 
 The script and the head of your page stay as they are. What about the markup?
 
-- **Most components of an app stay as they are too:** tables, forms, menus, dialogs, the bar at the top. They have one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how they look, and nothing in your page. In `ui/example/` there is an app of 20 of them: one command, and it has another theme.
-- **The others have a markup for each theme,** because each theme draws them in its own way: `tabs`, `switch` and `slider` too. Copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
+- **Most components of an app stay as they are too:** `work-table`, `form` with the fields in it, `menu`, `dialog`, `top-bar`. They have one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how they look, and nothing in your page. In `ui/example/` there is an app of 20 of them: one command, and it has another theme.
+- **The others have a markup for each theme,** because each theme draws them in its own way: `tabs`, `switch` and `slider` too, and a `field` or a `search` that you take alone. Copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
 
 `rstr` prints its posters by chance. The markup has one print of each. To print a new one when a value changes, add this to the script of your page:
 
