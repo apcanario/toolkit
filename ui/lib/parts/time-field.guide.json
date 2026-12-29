@@ -24,7 +24,7 @@
     },
     {
       "say": "a day must be chosen, and not a time",
-      "instead": "native:input[type=date]",
+      "instead": "date",
       "why": "a time has no day"
     },
     {

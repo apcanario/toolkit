@@ -14,3 +14,7 @@
 [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
 /* layout: the orange begins at the margin, where the words begin */
 [data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
+/* AR-18.17: the day that one has chosen stands on the orange */
+:root { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
+/* its lines are full: one under the names of the days too, which are heavy */
+[data-part="month"] [data-el="weekday"] { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }

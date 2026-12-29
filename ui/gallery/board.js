@@ -58,6 +58,8 @@ import './large-picture.js';
 import './machine-mark.js';
 import './old-notes.js';
 import './any-colour.js';
+import './month.js';
+import './date.js';
 import './stars.js';
 import './two-panes.js';
 import './floating-button.js';

@@ -11,6 +11,8 @@
 [data-place="two-lists"] { grid-template-columns: minmax(0, 1fr); align-content: start; }
 [data-place="button-group"] { align-content: start; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 [data-place="several-notes"] { gap: 0; }
+/* seven days in a tile of 288 px: less air at the sides, for each of them has a seventh */
+[data-place="month"] { justify-items: center; padding-inline: 8px; }
 [data-place="toolbar"] { grid-template-columns: minmax(0, 1fr); padding: 12px; }
 [data-place="side-panel"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; padding: 0; } [data-place="side-panel"] > [data-el="frame"] { height: 100%; }
 /* three lines of 48 px stand in a tile of 180 */

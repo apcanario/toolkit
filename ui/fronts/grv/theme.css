@@ -47,3 +47,5 @@
 [data-cell] > [data-place] { border-radius: var(--r); } [data-cell] > [data-place]::before { border-color: transparent; }
 /* the rows of a table and the fields of a filter stand on keys, for one presses them */
 [data-part="table-in-levels"], [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { --a-over: var(--key); }
+/* AR-18.17: the day that one has chosen has the colour of a key that is on */
+:root { --a-chosen: var(--teal); --a-on-chosen: var(--on); }

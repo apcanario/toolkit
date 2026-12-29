@@ -436,6 +436,14 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a new old note is told by its colour alone', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="fresh"] { display: none; } [data-part="old-notes"] [data-el="note"]:not([data-new]) { color: color-mix(in srgb, var(--fg) 99%, var(--red)); }']], ['state / old-notes / seen']],
   ['weak words of an old note', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="about"] { color: var(--line); }']], ['contrast / old-notes / open']],
   ['nobody reads that there are no old notes', ['old-notes'], [['theme.css', null, '[data-part="old-notes"] [data-el="none"] { display: none; }']], ['state / old-notes / nothing yet']],
+  ['a month, and a date', ['month', 'date'], [], []],
+  ['a month: the picked day looks as the others', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="picked"]:not(:active, :hover) { background: none; color: var(--fg); }']], ['state / month / picked']],
+  ['a month: a day that is not free looks as a free one', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="taken"] { color: var(--fg); text-decoration: none; }']], ['state / month / not free']],
+  ['a month: today looks as each other day', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][aria-current]::after { background: none; }']], ['state / month / today']],
+  ['a month: days that are too small for a finger', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"] { height: 30px; }']], ['hit size / month']],
+  ['a month: nobody sees which day has the focus', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"]:focus-visible { outline: none; box-shadow: none; }']], ['focus / month / dense, focus', 'focus / month / focus']],
+  ['a date: the button does not say that its box is open', ['date'], [['theme.css', null, '[data-part="date"] > [data-el="opener"][aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / date / open']],
+  ['a date: a wrong day looks as a right one', ['date'], [['theme.css', null, '[data-part="date"]:has(> [data-el="input"][aria-invalid="true"]) { border-color: var(--a-field-edge); box-shadow: none; } [data-part="field"] > [data-el="error"] { display: none !important; }']], ['state / date / not valid']],
   ['any colour, and stars', ['any-colour', 'stars'], [], []],
   ['any colour: no focus mark on the area', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] [data-el="area"]:focus-visible { outline: 1px solid var(--fg); outline-offset: 0; }']], ['focus / any-colour / dense, open, focus', 'focus / any-colour / focus']],
   ['any colour: no colour looks as white', ['any-colour'], [['theme.css', null, '[data-part="any-colour"][data-none] > [data-el="opener"]::before { background: white; }']], ['state / any-colour / empty']],
@@ -643,14 +651,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 113 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 115 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 113]);
+  expect([said.faults, said.parts.length]).toEqual([[], 115]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

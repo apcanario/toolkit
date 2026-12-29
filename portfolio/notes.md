@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.17: a month, and a date
+- **Changed:** `month`, the days of one month to pick one from; and `date`, one day that is typed or picked from that same month. One markup, four themes.
+- **Decision:** the value stays in a native date input, also where nobody sees one, so the form and the reset are the browser's. Lost: a value of our own. `date-range` keeps its markup, for its new drawing waits for its merge. What is not free is struck out, and what is out of reach is only faint.
+- **Numbers:** 32 planted faults in the code (`docs/plans/ar-18/faults-17.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. The keys and the days are the 60 lines of `ui/lib/calendar.js` that `date-range` had already.
+- **Went wrong:** 82 % of the styles of the month were the same in rcl and in portfolio, and the check calls more than 80 % one look. The title got the letters of the titles of each theme, and portfolio its full line under the names of the days. Four planted faults were not found: two showed code that did nothing, and it went out; two showed a test that was missing.
+- **Picture:** `docs/plans/ar-18/phone-17.jpg`, `docs/plans/ar-18/desktop-17.jpg`, `docs/plans/ar-18/themes-17.jpg`
+
 ### AR-18.38: any colour, and stars
 - **Changed:** `any-colour`, a field where one types a colour or picks it by hand; and `stars`, which a person gives or reads.
 - **Decision:** the code stands in the page and the box is an extra, for typing is the way that hits. Lost: a box that must be opened first. The stars are native radios with a button that takes them back. Lost: a second press on the same star, which nobody finds.
