@@ -608,8 +608,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="button-group"]) { --a-size-control: 14px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"]) { background: linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2)))); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"]) { isolation: isolate; font-weight: var(--control-weight); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"], :active))::before { z-index: -1; inset: 5px 6px; height: auto; border-radius: var(--radius); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"], :active) > [data-el="mark"] > svg) { color: var(--accent); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active))::before { z-index: -1; inset: 5px 6px; height: auto; border-radius: var(--radius); background: var(--chip-on-bg); box-shadow: var(--shadow-pressed); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]):not(:active) > [data-el="mark"] > svg) { color: var(--accent); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:active)::before { background: none; }
 @media (forced-colors: active) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]))::before { background: none; box-shadow: none; border: 2px solid Highlight; }
