@@ -29,15 +29,16 @@ const CONCERNS = [
   [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
   // the numbers that the board writes of itself: the tests of them run each time. The words that go out with the library: no page of a component has them
   [/^ui\/gallery\/records\.json$/, WORDS], [/^ui\/product\/[A-Z]+(?:\.md)?$/, WORDS],
-  [/^ui\/(?:docs|product)\//, SITE], [/^ui\/(?:test_\w+\.py|[\w-]+\.test\.mjs)$/, WORDS],
+  [/^ui\/(?:docs|product)\//, SITE], [/^ui\/(?:test_\w+\.py|side_by_side\.py|[\w-]+\.test\.mjs)$/, WORDS],
   [/^(?:CHANGELOG|AGENTS|README)\.md$/, WORDS], [/^docs\/NEXT\.md$/, WORDS], [/^portfolio\//, WORDS], [/^design\/md\//, WORDS],
   [/^docs\/plans\/.*\.(?:md|jpg|png)$/, WORDS], [/^docs\/plans\//, PLAN],
   // the copies of the library that a new product gets: units (template) holds them against ui/lib, and nothing in ui/ reads them
   [/^template\/files\//, WORDS],
 ];
 
-/** The words of a file that can be the name of a component. */
-const words = text => new Set(text.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? []);
+/** The words of a file that can be the name of a component. Each file of tests takes the same helpers, so a text is read one time. The set is for reading alone. */
+const readWords = new Map();
+const words = text => readWords.get(text) ?? readWords.set(text, new Set(text.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? [])).get(text);
 /** How one component comes onto the page of another: by its name in data-part, in markup or in a script, or by one of its files. Comments are not read.
     A style sheet says how a component is drawn where it stands, and brings none: there only its files count. */
 const named = (text, sheet = false) => {
