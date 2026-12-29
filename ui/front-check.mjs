@@ -279,6 +279,12 @@ const SITE = 'http://front.test';
 const MADE_OF = { date: ['month.css'], 'floating-button': [], 'foot-bar': ['count.css'], 'text-editor': ['toolbar.css'], comments: ['person.css'], 'page-head': ['breadcrumbs.css'], 'form-steps': ['form.css'], 'work-table': ['table.css', 'waiting.css'], 'open-rows': ['table.css', 'waiting.css', 'work-table.css'], 'own-columns': ['table.css', 'waiting.css', 'work-table.css'], 'cells-to-edit': ['table.css', 'waiting.css', 'work-table.css'], 'huge-table': ['table.css', 'waiting.css', 'work-table.css'], 'act-on-many': ['toolbar.css'], 'table-bar': ['toolbar.css'], 'pick-rows': ['table.css', 'waiting.css', 'work-table.css', 'toolbar.css', 'act-on-many.css'] };
 /** A box that opens beside its button: its place is that of the library. */
 const hangs = part => /'\.\/hang\.js'/.test(read(join(LIB, `${part}.js`)) ?? '');
+/** The page stands still before the check reads it. It stands before all other scripts of the page, so that it hears of the window first.
+    A new size: the browser says it with the next frame, and media queries, a panel that changes its place and a box that hangs follow in that one and the one after it. Who reads before that has one half in the old place and the other in the new one. It compares the size with the one before: so each setViewportSize() has a do() after it, also on a way there and back.
+    The same size again: while Chromium takes a picture of a piece of the window it says now and then, one time in some thousands, that the window has a new size, and it has none. A component that draws itself again then would lose the state that the check wrote in it, between two pictures of the same words. No window of a person does it, so nobody hears of it. What the check itself sends is no word of the browser, and goes through. */
+const STANDS = `{ const frame = requestAnimationFrame.bind(window), size = () => innerWidth + ' ' + innerHeight; let told = size(), stood = told;
+addEventListener('resize', e => { if (!e.isTrusted) return; if (size() === told) return e.stopImmediatePropagation(); const now = told = size(); frame(() => frame(() => setTimeout(() => { stood = now; }))); });
+window.stands = async () => { for (let n = 0; stood !== size(); n++) if (n < 3) await new Promise(done => frame(() => setTimeout(done))); else stood = size(); }; }`; // three frames and no word: it had this size from its first picture on
 function pageOf(front, part) {
   const own = front.played?.[part];
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
@@ -292,7 +298,7 @@ function pageOf(front, part) {
   const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>:host{}${css.replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
   if (!own) delete data.lib, delete data.frame, delete data.front;
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); })</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); }); ${STANDS}</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
 <main id="host"><template shadowrootmode="open">${sheets}<div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${part}"></div></div></template></main>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script type="module" src="/check.js"></script></html>`;
 }
@@ -352,14 +358,20 @@ class Tab {
     const { width, height } = this.page.viewportSize(), piece = scale !== 1 || clip.x || clip.y || clip.width !== width || clip.height !== height || await this.page.evaluate(() => scrollX || scrollY);
     return this.cdp ? Buffer.from((await this.cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: scale === 1, ...piece && { clip: { ...clip, scale } } })).data, 'base64') : this.page.screenshot({ clip }); }
   async do(name, ...args) { return (await this.all([name, ...args]))[0]; }
-  /** Some of them, one after the other, in one trip to the page. It is measured with its look on: a view of a picture goes first. After one that changes the page the library has its turn, as between two trips. */
+  /** Some of them, one after the other, in one trip to the page. It is read when it stands still (STANDS), and with its look on: a view of a picture goes first. After one that changes the page the library has its turn, as between two trips. */
   all(...calls) {
     if (calls.some(([name]) => !READS.includes(name))) this.touch();
     const back = this.shown !== 'look'; this.shown = 'look';
     return this.page.evaluate(async ([list, back]) => {
       const out = [];
       if (back) window.check.view('look');
-      for (const [i, [reads, name, ...args]] of list.entries()) { out.push(await window.check[name](...args)); if (!reads && i < list.length - 1) await new Promise(done => setTimeout(done)); }
+      for (const [i, [reads, name, ...args]] of list.entries()) {
+        // the tile gets its new size in the same frames as the window: a part that waits for its own does not wait two times
+        if (name !== 'size') await window.stands();
+        out.push(await window.check[name](...args));
+        if (name === 'size') await window.stands();
+        if (!reads && i < list.length - 1) await new Promise(done => setTimeout(done));
+      }
       return out;
     }, [calls.map(([name, ...args]) => [READS.includes(name), name, ...args]), back]);
   }

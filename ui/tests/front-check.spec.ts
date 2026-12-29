@@ -515,6 +515,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['times that are too weak', ['time-field'], [['theme.css', null, '[data-part="time-field"] [data-el="option"]:not(:active) { color: var(--line); }']], ['contrast / time-field / chosen', 'contrast / time-field / chosen, hover', 'contrast / time-field / open']],
   ['a pick in levels, and a menu of products', ['pick-in-levels', 'product-menu'], [], []],
   ['the open branch looks as the others', ['pick-in-levels'], [['theme.css', null, '[data-part="pick-in-levels"] [data-el="option"][aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / pick-in-levels / branch open']],
+  ['weak words on an open branch', ['pick-in-levels'], [['theme.css', null, '[data-part="pick-in-levels"] [data-el="option"][aria-expanded="true"]:not(:active) { color: #777; }']], ['contrast / pick-in-levels / branch open', 'contrast / pick-in-levels / side by side']],
   ['the chosen end looks as the others', ['pick-in-levels'], [['theme.css', null, '[data-part="pick-in-levels"] [data-el="option"][aria-selected="true"]:not(:active) { background: none; color: var(--fg); } [data-part="pick-in-levels"] [data-el="option"][aria-selected="true"]::before { content: none; }']], ['state / pick-in-levels / chosen']],
   ['no sign that a branch holds the chosen one', ['pick-in-levels'], [['theme.css', null, '[data-part="pick-in-levels"] [data-el="option"][data-holds]::before { content: none !important; }']], ['state / pick-in-levels / holds the chosen']],
   ['one that cannot be taken looks as the others', ['pick-in-levels'], [['theme.css', null, '[data-part="pick-in-levels"] [data-el="option"][aria-disabled="true"] { color: var(--fg); }']], ['state / pick-in-levels / off']],
@@ -597,6 +598,43 @@ test('desk: a name of a table in levels that does not turn with the page is foun
   const found = await desk(browser, join(info.outputDir, 'rcl'), [['theme.css', null, '[data-part="table-in-levels"] caption { width: 100cqi; text-align: left; }']], ['table-in-levels'], undefined, { all: true, webkit: false, siblings: false });
   expect(found.find((f: any) => f.rule === 'right to left')?.reason).toContain('"Costs of this year" stays at the left');
 });
+/** A browser whose pages have a script before all others, and that does something before one kind of picture. A page asks for the next picture only when `before` is done. */
+const watched = (browser: any, init: () => void, before?: (page: any, cdp: any) => Promise<void>): any => ({ browserType: () => browser.browserType(), newContext: async (options: any) => {
+  const context = await browser.newContext(options), open = context.newCDPSession.bind(context);
+  await context.addInitScript(init);
+  if (before) context.newCDPSession = async (page: any) => { const cdp = await open(page), send = cdp.send.bind(cdp); cdp.send = async (method: string, more: any) => { if (method === 'Page.captureScreenshot') await before(page, cdp); return send(method, more); }; return cdp; };
+  return context;
+} });
+// a panel that stands on the other side beside the page than over it, as rcl had it until step AR-21.3, and a slow page: at 1920 px each frame that a script asks for comes 0.1 s late. The panel hears of the new width with the first of them, and at once when the page is turned before that: so it moves between two readings that do not wait
+const OTHER_SIDE: Change = ['theme.css', null, '[data-el="frame"]:has(> [data-part="side-panel"]) { flex-direction: row-reverse; }'];
+const LATE = () => {
+  const frame = requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = f => innerWidth === 1920 ? setTimeout(() => frame(f), 100) as any : frame(f);
+  const add = MediaQueryList.prototype.addEventListener;
+  MediaQueryList.prototype.addEventListener = function (this: MediaQueryList, type: string, hear: any, ...more: any[]) {
+    return add.call(this, type, (e: any) => {
+      let told = false; const tell = () => { if (!told) { told = true; turned.disconnect(); hear.call(this, e); } }, turned = new MutationObserver(tell);
+      turned.observe(document.getElementById('host')!, { attributeFilter: ['dir'] });
+      requestAnimationFrame(tell);
+    }, ...more);
+  } as any;
+};
+// Chromium does it by itself once in some thousand pictures of a piece of the window. Here the window is 1 px wider for a frame before each picture with an open branch, and nobody hears of that: what the page hears is the same size again
+const AGAIN = () => { (window as any).again = 0; addEventListener('resize', e => { if (!e.isTrusted) return; if (innerWidth === 391) e.stopImmediatePropagation(); else (window as any).again++; }); };
+const again = (count: { times: number }) => async (page: any, cdp: any) => {
+  if (!await page.evaluate(() => (window as any).check?.root.querySelector('[data-part="pick-in-levels"] [data-el="option"][aria-expanded="true"]') && innerWidth === 390 && innerHeight === 600)) return;
+  const size = { width: 390, height: 600, deviceScaleFactor: 1, mobile: false, screenWidth: 390, screenHeight: 600 }, was = await page.evaluate(() => (window as any).again);
+  await Promise.all([cdp.send('Emulation.setDeviceMetricsOverride', { ...size, width: 391 }), cdp.send('Emulation.setDeviceMetricsOverride', size)]);
+  await page.waitForFunction((n: number) => (window as any).again > n, was, { timeout: 400 }).then(() => count.times++, () => {}); // both in one frame: the page hears nothing
+};
+const turned = async (browser: any, dir: string, change: Change) => (await desk(watched(browser, LATE), join(dir, 'rcl'), [change], ['side-panel'], undefined, { all: true, webkit: false, siblings: false })).filter((f: any) => f.rule === 'right to left').map((f: any) => f.reason);
+type Moves = [name: string, parts: string[], begin: (browser: any, dir: string) => Promise<any>, judge: (answer: any) => void];
+const STANDS: Moves[] = [
+  ['a panel that hears late of a new width is read in one place, before the turn and after it', ['side-panel'], (browser, dir) => turned(browser, dir, OTHER_SIDE), found => expect(found).toEqual([])],
+  ['a panel that hears late of a new width, and does not turn with the page, is found', ['side-panel'], (browser, dir) => turned(browser, dir, ['theme.css', null, '[data-el="frame"]:has(> [data-part="side-panel"]):dir(rtl) { flex-direction: row-reverse; }']), found => expect(found.join()).toContain('side-panel stays at the right')],
+  ['the browser says while it takes a picture that the window has a new size, and it has none: an open branch stays open', ['pick-in-levels'], async (browser, dir) => { const count = { times: 0 }; return { found: await desk(watched(browser, AGAIN, again(count)), join(dir, 'rcl'), [], ['pick-in-levels']), ...count }; }, ({ found, times }) => { expect(found.map(short)).toEqual([]); expect(times, 'how often the page heard it').toBeGreaterThan(20); }],
+];
+sideBySide(STANDS, name => `desk: ${name}`, ([, , begin], browser, dir) => begin(browser, dir), ([, , , judge], answer) => judge(answer));
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
   cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tick-row.html'));

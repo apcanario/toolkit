@@ -965,3 +965,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 16 looks, 117 parts and tiles, two modes, four processors: 866 s before, 475 s after. The same 65 lines in the same order, and the same 5,415 comparisons of two looks. All planted faults of `ui/tests/front-check.spec.ts` and `front-check-outside.spec.ts` found.
 - **Went wrong:** the faster check called a line missing that comes 100 ms after its region: the old one had been slow enough to see it, and nobody knew that it had to wait. The first good number, 59 %, was wrong: the copy that was measured had no `portfolio` in it. A fresh reviewer found two faults that the 16 looks do not have: an address with a semicolon took the next rule of a look with it, and the answer of WebKit could stand for that of Chromium.
 - **Picture:** none, for nothing that a person sees changed.
+
+### TK-35: the front check reads a page that stands still
+- **Changed:** when the check reads a page, and no component. Two finds that came and went are gone.
+- **Decision:** one wait after a new size of the window, for all that is read, and a message of a new size that is none stops at the door. Lost: to ask a second time when something is red, which hides a fault that comes and goes in a component too; and a wait in each rule.
+- **Numbers:** @NOTE@ (`CHANGELOG.md`).
+- **Went wrong:** both guesses that came with the row were near and not right: the panel does not glide and no colour fades. Load alone never made the second fault, in 60 runs. It came when the processes of the browser were stopped at random. The first wait took 2 % more time, for some parts waited two times.
+- **Picture:** none, for nothing that a person sees changed.
