@@ -225,7 +225,9 @@ test('the page of one look has live parts and no swap', async ({ page }) => {
 test('the build dresses the grid as the browser does', async ({ browser, page }) => {
   // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
   const dress = (p: Page) => p.locator('#grid').evaluate(host => {
-    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
+    // a chart is drawn from its table by the script: what it writes into these four is empty in a page with no script. lib-chart.spec.ts holds what is in them
+    const drawn = '[data-part="chart"] :is([data-el="at"], [data-el="key"], [data-el="from"], [data-el="plot"])';
+    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches(drawn) || e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
     return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();
@@ -387,11 +389,13 @@ const compare = async (page: Page, part: string) => {
 
 test('one part in all looks: a list at 390 px and a grid at 1440 px, each tile is its look and holds what is in it', async ({ page }) => {
   test.setTimeout(120_000);
-  for (const [width, height, columns] of [[320, 664, 1], [390, 844, 1], [768, 1024, 2], [1024, 768, 4], [1440, 900, 5], [1920, 1080, 5]]) {
-    await page.setViewportSize({ width, height });
-    for (const part of PARTS) for (const mode of width === 390 || width === 1440 ? ['light', 'dark'] : ['dark']) {
-      await page.goto(`${FILE}?theme=${first}&mode=${mode}&part=${part}`);
-      await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length);
+  const sizes = [[320, 664, 1], [390, 844, 1], [768, 1024, 2], [1024, 768, 4], [1440, 900, 5], [1920, 1080, 5]];
+  // a page is opened one time for all of its widths: opening it takes longer than what is asked of it. Each part begins at the next width, so each is one that a page was opened with too
+  for (const [n, part] of PARTS.entries()) for (const mode of ['light', 'dark']) {
+    const own = sizes.filter(([width]) => mode === 'dark' || width === 390 || width === 1440), from = n % own.length;
+    for (const [i, [width, height, columns]] of [...own.slice(from), ...own.slice(0, from)].entries()) {
+      await page.setViewportSize({ width, height });
+      if (!i) { await page.goto(`${FILE}?theme=${first}&mode=${mode}&part=${part}`); await expect(page.locator('#compare-list > li')).toHaveCount(LOOKS.length); }
       const seen = await page.evaluate(() => ({
         wide: document.documentElement.scrollWidth, x: new Set([...document.querySelectorAll('.one')].map(e => e.getBoundingClientRect().left)).size,
         tiles: [...document.querySelectorAll('.one')].map(box => {

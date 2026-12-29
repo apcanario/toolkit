@@ -14,6 +14,7 @@ import { promisify } from 'node:util';
 import { INSTRUMENTS, instrument, readInstruments } from './front-check-instruments.mjs';
 import { WORDS, report } from './front-check-report.mjs';
 import { at, change, changed, greyed, crossed, cut, decode, drawnAt, edge, light, mark, ratio, share, turned } from './front-check-pixels.mjs';
+import { answer, told } from './touched.mjs';
 import { AT, DRAWN, FOCUS_AREA, ROUND, SCREEN, SHAPE, WRITES, grow, grow as growIn, inClip, lineOf, noComments, noWords, outside, places, read, said, snapper, weak, whole } from './front-check-shared.mjs';
 
 const run = promisify(execFile), UI = dirname(fileURLToPath(import.meta.url)), LIB = join(UI, 'lib');
@@ -44,7 +45,7 @@ const FORM = { 'text-field': 336, 'typed-fields': 336, 'fixed-fields': 190, 'for
 const GROUP = { ...FORM, ...PLAIN }, FORM_TILES = [[320, 288], [360, 328], [390, 358], [1000, 230], [1920, 595]]; // 230: in the view of one part; there a part of a form has 288 (page.css)
 // ---- the parts beside the board: they are not on the switchboard (ui/gallery/board.json), so each has a tile as wide as a phone, of this height. A look can leave one out.
 const BESIDE = { 'slider-ticks': 116, 'tick-row': 176, 'grouped-list': 344, 'edit-list': 244, 'long-press': 120, fit: 72, tiles: 360, gallery: 470, 'hidden-controls': 200, bands: 520, 'breath-ring': 320, halo: 220,
-  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, 'qr-code': 430, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
+  drawer: 96, reader: 300, contents: 190, continue: 96, wide: 130, copy: 170, theme: 96, questions: 300, menu: 96, popover: 96, tooltip: 96, toolbar: 96, form: 520, tag: 120, combobox: 130, multiselect: 130, 'top-bar': 96, 'side-nav': 300, breadcrumbs: 96, 'many-tabs': 130, pagination: 236, dialog: 96, 'side-panel': 300, progress: 200, waiting: 216, 'nothing-here': 230, 'work-table': 460, 'pick-rows': 470, 'act-on-many': 96, 'table-bar': 260, 'record-facts': 484, state: 150, 'help-button': 130, 'split-button': 96, 'right-click': 176, 'field-extras': 330, 'number-field': 232, 'switch-field': 264, 'date-range': 196, 'range-slider': 150, 'edit-in-place': 210, upload: 490, 'page-head': 310, 'form-steps': 300, tree: 250, 'table-in-levels': 540, 'filter-rules': 790, 'floating-button': 190, 'two-lists': 950, comments: 1040, 'large-picture': 290, 'machine-mark': 300, 'old-notes': 96, 'any-colour': 150, stars: 290, 'at-name': 210, 'text-editor': 440, 'foot-bar': 142, 'picture-row': 350, chart: 620, 'qr-code': 430, month: 388, date: 150, 'two-panes': 200, 'large-number': 540, history: 560, 'small-question': 96, 'open-rows': 420, 'own-columns': 400, 'cells-to-edit': 380, 'huge-table': 380, 'list-to-select': 280, 'move-by-hand': 280, count: 190, person: 270, 'cut-words': 200, 'several-notes': 96, 'grey-forms': 260, 'message-to-close': 560, 'app-message': 150, 'button-group': 206, 'time-field': 150, commands: 96, tour: 96, 'pick-in-levels': 150, 'product-menu': 96, 'error-page': 430, 'used-space': 540, 'tag-field': 206 };
 // what opens over the rest, by a tap: it is looked at closed and open. The list of a reader is one too, for it opens over the text or before it
 const ROOMS = ['top-bar', 'breadcrumbs', 'page-head', 'form-steps', 'many-tabs', 'pagination', 'work-table', 'pick-rows', 'act-on-many', 'table-bar', 'open-rows', 'own-columns', 'cells-to-edit', 'huge-table']; // a row that is measured again where it has room for all of it
 const MODALS = ['sheet', 'dialog', 'side-panel', 'commands', 'tour', 'large-picture']; // a native dialog that lies over the page
@@ -99,7 +100,7 @@ const HANDLED = {
   month: 'rest hover focus pressed picked today off dense|not free', date: 'closed open opening closing rest hover focus pressed empty disabled picked today off dense|not valid|read only|not free',
   'any-colour': 'closed open opening closing rest hover focus pressed empty disabled chosen dense|not valid|read only', stars: 'rest hover focus pressed empty chosen disabled dense|shown|small|no score',
   'text-editor': 'closed open opening closing rest hover focus pressed empty on off disabled dense|not all fits|refused|picture left out|not valid|read only',
-  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
+  'at-name': 'closed open rest hover focus pressed empty disabled marked off dense|not valid|read only|waits|none found', 'picture-row': 'rest hover focus pressed dense|at an end|all in view', chart: 'rest hover focus pressed open dense|a row is read|scale not from 0|a gap|on its way|failed|no numbers', 'qr-code': 'rest hover focus pressed waits old read dense|too long', 'foot-bar': 'rest hover focus pressed current dense',
   tree: 'rest hover focus pressed open chosen off dense|closed|holds the chosen|on its way', 'two-panes': 'rest hover focus pressed off dense|folded|under each other',
   'huge-table': 'rest hover focus pressed dense|on its way', 'list-to-select': 'rest hover focus pressed chosen off dense',
   'move-by-hand': 'rest hover focus pressed off first last dense|held', count: 'dense|new|quiet|cut|point|none', person: 'rest hover focus pressed dense|picture|letters|alone|large|nobody', 'cut-words': 'rest hover focus pressed dense|cut|open|whole',
@@ -809,6 +810,28 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
+  if (part === 'chart') { // four lines, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
+    const lines = [], signs = await tab.do('chartIs', 'four lines');
+    for (const [i, sign] of signs.entries()) {
+      const one = grow(sign, 0), there = await tab.shot(one), gone = await tab.do('chartLine', i, false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA); await tab.do('chartLine', i, true);
+      if (r < SHAPE - ROUND) say('contrast', `line ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: sign });
+      for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour line ${i + 1} looks as line ${n + 1}`, { state: 'rest', element: 'line', box: sign });
+      lines.push(there);
+    }
+    await snap(); await tab.load(front, part, mode);
+    const plot = await tab.do('chartPlot'), rest = await tab.shot(grow(plot, 0)); await tab.page.mouse.move(plot.x + plot.w * .4, plot.y + plot.h / 2); await tab.do('chartPlot');
+    if (changed(await tab.shot(grow(plot, 0)), rest, whole(grow(plot, 0))) < DRAWN) say('state', 'nothing shows which row is read', { state: 'a row is read', element: 'plot', box: plot });
+    await tab.page.mouse.move(0, 0);
+    const at = await tab.do('chartFoot'), foot = grow(at, 0), full = await tab.shot(foot); await tab.do('chartFoot', true);
+    if (changed(await tab.shot(foot), full, whole(foot)) < DRAWN) say('state', 'the foot looks as one at 0', { state: 'scale not from 0', element: 'base', box: at });
+    for (const state of ['scale not from 0', 'open', 'on its way', 'failed', 'no numbers']) {
+      await tab.load(front, part, mode); const words = await tab.do('chartIs', state), now = await tab.do('words');
+      if (words && !now.some(w => words.includes(w.text) && w.rect.w > 2 && w.rect.h > 2)) say('state', 'nothing says it', { state });
+      for (const { name: element, box } of await tab.do('hiddenShown')) say('state', 'it is hidden, and it has a box: the look shows it', { state, element, box });
+      await contrast(now, area, state); await snap();
+    }
+    await tab.load(front, part, mode);
+  }
   if (part === 'cells-to-edit') { // the price of the second row: open, wrong, on its way, saved, and not saved
     const signed = await tab.shot(area);
     await tab.do('unmarked', 'data-edits');
@@ -1279,9 +1302,9 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
-/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
-export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
-  const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only?.length ? only : all ? known : standard;
+/** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `beside`: compare with these folders, and with no other. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
+export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, beside: near, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn } = {}) {
+  const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only ?? (all ? known : standard);
   if (only?.some(p => !known.includes(p))) throw new Error(`no such part: ${only.filter(p => !known.includes(p)).join(', ')}`);
   const parts = standard.filter(p => wanted.includes(p)), played = INSTRUMENTS.filter(p => wanted.includes(p));
   for (const f of folders) if (!existsSync(f)) throw new Error(`no such folder: ${f}`);
@@ -1292,14 +1315,16 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
   // a new look is compared with the looks that are there, also when they are not asked for; one from outside with those of this repo too
   const beside = new Set(fronts.map(f => dirname(f.folder)));
   if (all) for (const d of ['fronts', 'concepts']) if (existsSync(join(UI, d))) beside.add(join(UI, d));
-  const others = siblings && only === undefined ? [...beside].flatMap(lookFolders).filter(d => !names.has(d) && (siblings === true || siblings.includes(basename(d)))).map(f => readFront(f, parts)) : [];
+  const others = (near ?? (siblings && only === undefined ? [...beside].flatMap(lookFolders).filter(d => !names.has(d) && (siblings === true || siblings.includes(basename(d)))) : [])).map(f => readFront(resolve(f), parts));
   const tmp = mkdtempSync(join(tmpdir(), 'front-check-')), results = new Map(), launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}).catch(e => { throw new Error(/Executable doesn't exist/.test(e.message) ? 'there is no Chromium here. `npx playwright install chromium` in the folder of the toolkit brings it. Is there one already? Then: export VERIFY_CHROMIUM=<its path>' : e.message); });
   let shares = [];
   try {
     await Promise.all([...fronts, ...others].map(f => readTokens(f, tmp)));
     const list = [], second = [];
+    // a look beside these is here to be compared, so only with what one of these draws: a part that none of them has is held against nothing
+    const drawn = new Set(parts.filter(part => fronts.some(f => !f.broken.has(part) && f.css?.trim())));
     for (const front of [...fronts, ...others]) for (const part of parts) {
-      if (front.broken.has(part) || !front.css?.trim()) continue;
+      if (front.broken.has(part) || !front.css?.trim() || others.includes(front) && !drawn.has(part)) continue;
       if (others.includes(front)) chrome && list.push({ front, part, mode: MODES[0], stylesOnly: true });
       else if (chrome) for (const mode of modes) list.push({ front, part, mode, first: mode === MODES[0], page });
       if (!others.includes(front) && safari) second.push({ front, part, mode: MODES[0], first: true, page, engine: 'WebKit' });
@@ -1418,11 +1443,29 @@ export function sift(faults, known, looks, parts) {
   return { fresh, known: faults.length - (fresh.length - left.filter(k => !hit.has(k)).length) };
 }
 
+const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
+/** The looks that the base does not draw (no theme.css): the smaller ones, for they wait with most parts. On GitHub their check runs in the jobs `board`, on four machines, for `front` is one. A person who runs the command has all in one run. */
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css'))), test: join(UI, 'tests/lib-looks.spec.ts') };
+/** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. */
+export async function reached(folders, more = {}, now = answer()) {
+  if (now.all) return check(folders, more);
+  // a tile of the group "Form" is reached by the parts that stand in it
+  const every = [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
+  // how many pictures of a look say nothing is counted over all parts that are not in BESIDE (drawings()): with one of these come the others. A new component is in BESIDE
+  const counts = p => !(p in BESIDE), parts = met.some(counts) ? every.filter(p => counts(p) || met.includes(p)) : met;
+  return check(folders, { ...more, parts });
+}
+const sameFolders = (a, b) => { const [one, two] = [a, b].map(l => l.map(f => realpathSync(f)).sort().join('\n')); return one === two; };
+
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
   const json = flag('--json'), all = flag('--all'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
   if (!args.length || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
-  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), result = await check(folders, { parts: only, all, page: !!page, ...jobs && { jobs: +jobs } });
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && existsSync(APART.test) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
+  // the run of all looks, as GitHub makes it
+  if (whole) console.error(told(answer()));
+  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the jobs board (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
+  const result = await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
   let known = 0;
   if (list) { const file = JSON.parse(readFileSync(list, 'utf8')); ({ fresh: result.faults, known } = sift(result.faults, file.faults, result.looks, result.parts)); result.known = known; }
   if (page) writeFileSync(page, report(result));

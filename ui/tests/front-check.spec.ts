@@ -1,12 +1,13 @@
 // front-check.mjs: a clean look passes, and one planted fault per rule fails, with no other fault beside it. `cd ui && npx playwright test front-check`.
 // The clean look is tests/front-check/tidy/. A case breaks one thing in a copy and looks at the parts that it touches.
-import { expect, test } from '@playwright/test';
+import { expect, test, type Browser } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { alike, check, contract, lineFor, sift } from '../front-check.mjs';
 import { cut, decode } from '../front-check-pixels.mjs';
+import { sideBySide } from './front-check/side-by-side';
 
 const TIDY = fileURLToPath(new URL('front-check/tidy', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
@@ -168,21 +169,29 @@ PLANTED.push(
   ['the name of a field under it', 'field', [css(null, '.f { display: flex; flex-direction: column; } .f label { order: 3; }')], [`order / field / ${EACH}`], /as one reads/],
   ['a note that closes before it acts', 'toast', [css(null, '.n .sign { order: -1; }')], ['order / toast / open, at 320, 390 px'], /"Close" stands left of "Undo"/],
 );
-for (const [name, parts, changes, faults, line] of PLANTED) {
-  test(`planted: ${name}`, async ({ browser }, info) => {
-    const dir = copy(info.outputDir, changes);
-    if (name === 'a part with no markup') rmSync(join(dir, 'markup/row.html'));
-    // both modes only where a mode is what is broken: the rest is the same code
-    const found = await check([dir], { parts: parts.split(','), jobs: 1, browser, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
-    const lines = found.faults.map(lineFor).join('\n');
-    expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
-    expect(lines).toMatch(line);
-  });
-}
+sideBySide(PLANTED, name => `planted: ${name}`, async ([name, parts, changes, faults], browser, out) => {
+  const dir = copy(out, changes);
+  if (name === 'a part with no markup') rmSync(join(dir, 'markup/row.html'));
+  // both modes only where a mode is what is broken: the rest is the same code
+  return check([dir], { parts: parts.split(','), jobs: 1, browser, ...!faults.some(f => f.startsWith('mode')) && { modes: ['light'] } });
+}, ([, , , faults, line], found) => {
+  const lines = found.faults.map(lineFor).join('\n');
+  expect([...new Set(found.faults.map(short))].sort(), lines).toEqual([...new Set(faults)].sort());
+  expect(lines).toMatch(line);
+});
 
 // the parts beside the switchboard: not in the clean look, so a look that has them is copied
 const RAM = fileURLToPath(new URL('../fronts/ram', import.meta.url));
-for (const [name, part, file, from, to, want] of [
+type InRam = [name: string, part: string, file: string, from: string | RegExp, to: string, want: string[]];
+const inRam = ([, part, file, from, to]: InRam, browser: Browser, out: string) => {
+  const dir = join(out, 'planted'), path = join(dir, file);
+  cpSync(RAM, dir, { recursive: true });
+  const was = readFileSync(path, 'utf8'), now = was.replace(from, to);
+  expect(now, 'the change finds its place').not.toBe(was);
+  writeFileSync(path, now);
+  return check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] });
+};
+sideBySide<InRam, any>([
   ['a tick that is done looks as at rest', 'tick-row', 'extra.css', /\.x-tick\[aria-pressed="true"\][^{]*\{[^}]*\}/g, '', ['state / tick-row / done']],
   ['a slider that is held looks as at rest', 'slider-ticks', 'extra.css', /\.x-slide\[data-held\][^{]*\{[^}]*\}/g, '', ['state / slider-ticks / held']],
   ['a hit that nobody sees', 'bands', 'instruments/bands.css', '.x-band[data-hit]::after { opacity: 1;', '.x-band[data-hit]::after { opacity: 0;', ['state / bands / hit']],
@@ -190,17 +199,11 @@ for (const [name, part, file, from, to, want] of [
   ['a tile that is open looks as at rest', 'tiles', 'extra.css', /\.x-tile\[aria-expanded="true"\](?:::after)? \{[^}]*\}/g, '', ['state / tiles / open']],
   ['a small picture that is chosen looks as at rest', 'gallery', 'extra.css', '.x-thumb[aria-checked="true"]::after { box-shadow: inset 0 0 0 5px var(--shomen), inset 0 0 0 7px var(--line); }', '', ['state / gallery / chosen']],
   ['the line of a hold grows with less motion', 'long-press', 'extra.css', /@media \(prefers-reduced-motion[^\n]*\n/, '', ['motion / long-press / pressed']],
-] as const) test(`planted beside the board: ${name}`, async ({ browser }, info) => {
-  const dir = join(info.outputDir, 'planted'), path = join(dir, file);
-  cpSync(RAM, dir, { recursive: true });
-  const was = readFileSync(path, 'utf8'), now = was.replace(from as any, to);
-  expect(now, 'the change finds its place').not.toBe(was);
-  writeFileSync(path, now);
-  const found = await check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] });
+], name => `planted beside the board: ${name}`, async (one, browser, out) => inRam(one, browser, out), ([, , , , , want], found) => {
   expect([...new Set(found.faults.map(short))], found.faults.map(lineFor).join('\n')).toEqual([...want]);
 });
 // the reading parts: what the check asks of them alone, and of what opens over the page
-for (const [name, part, file, from, to, want] of [
+sideBySide<InRam, any>([
   ['the place where one is looks as the others', 'contents', 'reader.css', /\.r-links a\[aria-current\][^{}]*\{[^}]*\}/g, '', ['state / contents / current']],
   ['an edge that says nothing at the left', 'wide', 'reader.css', /\.r-wide\[data-more\*="l"\] \{[^}]*\}/, '', ['state / wide / more at the left', 'state / wide / more on both sides']],
   ['sun and moon at the same time', 'theme', 'reader.css', '.r-sun { display: none; } :host([data-mode="dark"]) .r-sun', ':host([data-mode="dark"]) .r-sun', ['state / theme / light']],
@@ -208,13 +211,8 @@ for (const [name, part, file, from, to, want] of [
   ['a drawer with no scrim', 'drawer', 'reader.css', /\.r-scrim \{ background: [^}]*\}/, '', ['state / drawer / backdrop']],
   ['a drawer that is not there at the side', 'drawer', 'reader.css', '.r-top { border-bottom: var(--rule); }', '.r-top { border-bottom: var(--rule); } .r-drawer:not([data-open]) { visibility: hidden; }', ['state / drawer / side']],
   ['the bar of the reader has an arrow that is 30 px high', 'reader', 'reader.css', '.r-bar .r-sum { min-height: 58px; }', '.r-bar .r-sum { min-height: 0; height: 30px; }', ['hit size / reader']],
-] as const) test(`planted in the reading parts: ${name}`, async ({ browser }, info) => {
-  const dir = join(info.outputDir, 'planted'), path = join(dir, file);
-  cpSync(RAM, dir, { recursive: true });
-  const was = readFileSync(path, 'utf8'), now = was.replace(from as any, to);
-  expect(now, 'the change finds its place').not.toBe(was);
-  writeFileSync(path, now);
-  const found = await check([dir], { parts: [part], jobs: 1, browser, modes: ['light'] }), names = [...new Set(found.faults.map(short))];
+], name => `planted in the reading parts: ${name}`, async (one, browser, out) => inRam(one, browser, out), ([, , , , , want], found) => {
+  const names = [...new Set<string>(found.faults.map(short))];
   for (const one of want) expect(names.some(n => n.startsWith(one)), `${one} in:\n${found.faults.map(lineFor).join('\n')}`).toBe(true);
 });
 test('a look can leave out a part beside the board; one that has it has all its elements', async ({ browser }, info) => {
@@ -448,6 +446,12 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['QR code: nothing says that it is old', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="old"] { display: none; }']], ['state / qr-code / old']],
   ['QR code: the button for a new one is too small for a finger', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="again"] { min-height: 30px; }']], ['hit size / qr-code / old']],
   ['QR code: a hidden link shows', ['qr-code'], [['theme.css', null, '[data-part="qr-code"] [data-el="link"][hidden] { display: inline-flex !important; }']], ['state / qr-code / waits', 'state / qr-code / old', 'state / qr-code / read']],
+  ['a chart', ['chart'], [], []],
+  ['chart: a dashed line that looks as the first', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-line] { --ink: var(--a-ink); } [data-part="chart"] svg [data-el="line"][data-line] { stroke-width: 2px; stroke-dasharray: none; } [data-part="chart"] svg [data-el="point"] { opacity: 0; }']], ['state / chart / rest']],
+  ['chart: lines as weak as the grid', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-line]:not([data-main]) { --ink: var(--line); }']], ['contrast / chart / rest', 'state / chart / rest']],
+  ['chart: a foot that is not 0 looks as 0', ['chart'], [['theme.css', null, '[data-part="chart"] svg [data-broken] { stroke-dasharray: none; stroke-width: 1px; }']], ['state / chart / scale not from 0']],
+  ['chart: no focus mark on the plot', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="hand"]:focus-visible { outline: none; } [data-part="chart"] svg [data-el="cross"] { opacity: 0; }']], ['focus / chart / dense, focus', 'focus / chart / focus', 'state / chart / a row is read']],
+  ['chart: weak words at the axis', ['chart'], [['theme.css', null, '[data-part="chart"] [data-el="tick"] { color: var(--line); }']], ['contrast / chart / as it opens', 'contrast / chart / scale not from 0']],
   ['a picture row', ['picture-row'], [], []],
   ['picture row: a button at its end looks as the other', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / picture-row / at an end']],
   ['picture row: no focus mark on a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / picture-row / dense, focus', 'focus / picture-row / focus']],
@@ -586,8 +590,7 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['a state that waits is no fault', ['menu'], [['theme.css', null, '[data-part="menu"] > [data-el="item"][aria-checked="true"]::before { display: none; }']], [], ['menu.on']],
   ['a name in the list that no part has', ['button'], [], ['undrawn'], ['megamenu']],
 ];
-for (const [name, parts, changes, want, undrawn] of DESK) test(`desk: ${name}`, async ({ browser }, info) => {
-  const found = await desk(browser, join(info.outputDir, 'rcl'), changes, parts, undrawn && [...undrawn]);
+sideBySide(DESK, name => `desk: ${name}`, ([, parts, changes, , undrawn], browser, out) => desk(browser, join(out, 'rcl'), changes, parts, undrawn && [...undrawn]), ([, , , want], found) => {
   expect([...new Set(found.filter((f: any) => !/right to left|long words/.test(f.rule)).map(short))].sort()).toEqual(want.sort());
 });
 test('desk: a name of a table in levels that does not turn with the page is found', async ({ browser }, info) => {
@@ -623,8 +626,7 @@ const FINE: [string, string, Change[]][] = [
   ['a drawer as high as the screen: its backdrop is at its side', 'sheet', [css('max-height: calc(100% - 24px); margin: auto;', 'height: 100%; max-height: none; margin: 0;')]],
   ['large words at 3:1', 'card', [css('.c { display: grid;', '.c h3 { font-size: 24px; color: #7a7f87; } .c { display: grid;')]],
 ];
-for (const [name, parts, changes] of FINE) test(`no false alarm: ${name}`, async ({ browser }, info) => {
-  const { faults } = await check([copy(info.outputDir, changes)], { parts: parts.split(','), jobs: 1, browser, modes: ['light'] });
+sideBySide(FINE, name => `no false alarm: ${name}`, async ([, parts, changes], browser, out) => check([copy(out, changes)], { parts: parts.split(','), jobs: 1, browser, modes: ['light'] }), (_, { faults }) => {
   expect(faults.map(lineFor)).toEqual([]);
 });
 
@@ -693,14 +695,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 120 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 121 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 120]);
+  expect([said.faults, said.parts.length]).toEqual([[], 121]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

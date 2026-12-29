@@ -7,6 +7,36 @@ TK-44 · 2026-12-29 · 08:28 to 09:23 UTC · 55 min
 - `ui/lib/toolbar.js`: a row in which nothing changed is not measured again, and nothing in it is written. An app that took it takes the file again when its row is slow; nothing else changes.
 - No drawing changed. The cause with its measures: `docs/plans/tk-44/README.md`.
 
+## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
+TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
+- **A pull request that changes one component checks that one, and those that take something from it** (`ui/touched.mjs`): in the front check, its planted faults, the files of tests with the name of a component, and the pages of the site and of the guides. The log of each job says what was left out and why. main checks all, as before.
+- **On any doubt all is checked:** a push to main, the night, a person at a machine, no base, another base than main, a file that is new, gone or renamed, and each file that nobody wrote down as harmless. So the drawings of the base, the tokens and the CSS of a look, the helpers of the library and of the tests, the check itself and a style sheet whose rules can reach another component start all. A job of `board` that cannot fetch the base is red, for the other parts would be cut from another list. `ui/touched.test.mjs` plants a fault for each of these.
+- **The four parts of `board` end together.** Playwright cut them by the number of tests, so one took 18 minutes and another 6. Now by the time of the tests (`ui/tests/times.json`).
+- **The front check of the 12 looks that the base does not draw runs on the four machines of `board`** (`ui/tests/lib-looks.spec.ts`), and `front` checks the other four and compares all 16 with each other. A person who runs the command has all 16 in one run, as before.
+- **What was done two times is done once:** the board at each width, the room for the words and the view of one part open a page one time for all widths (each width is still the first one of some pages, but no longer of each look and mode); axe reads the whole board while all is closed, and with the sheet, the note and the error open it reads those three, what opened them and the bar; the page of a part that is on no board is not opened to see that; a look that is only here to be compared is asked for no part that nobody holds against it.
+- **One test is gone:** "a tint that says so is no fault". "Two tints of one look stand beside each other" holds the same: with the fault planted that the check does not read what `app.toml` says, both were red.
+- **`node ui/times.mjs`** says where the time of the three jobs goes, in the newest run of main beside the one 12 runs before it, for each step and each file of tests.
+- **A test that was red on main** (`at-name`, two with one name) wrote into the field in the same moment as the reset. It waits one task now, as the part does.
+- **No part, look, state, width, rule or limit is left out on main.**
+
+## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
+TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
+- **The step "The front check finds one planted fault per rule" takes about 70 % of its time:** 449 s, and 604 and 680 s before, on one machine with 4 processors. On GitHub 8 min 18 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
+- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now the runs of a group go on side by side (`ui/tests/front-check/side-by-side.ts`): 12 tabs in all for the short ones. The long ones keep one tab in each worker: beside others they passed the 30 s of a test on GitHub.
+- **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
+- **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
+- **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
+
+
+## 2026-12-29 — AR-18.43: charts, lines (no version)
+AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
+- **`chart`:** the numbers of a table as lines. The native table stands in the component, closed under the picture, and is the only place of the numbers. With no script it is there, open.
+- **Honest:** an empty cell is a gap in the line. The scale begins at 0; where that would make all lines flat it begins later, says so in words beside the unit, and its foot is a broken line. Rows with a date stand where the date is.
+- **Right with no colour:** each line has a stroke, a point and a name of its own, and the main one is thick. The front check measures it.
+- **By mouse, finger and key:** one stop, the arrows go from row to row, and the row with its numbers stands over the plot, so nothing covers the lines. A screen reader hears the same.
+- **For bars, points and a plan over time:** scale, axes, table and keys stand ready, `ui/lib/scale.js` and `docs/plans/ar-18/README.md`.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet". No limit of a check changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/chart.html`. No version, no tag.
 ## 2026-12-29 — AR-21.6: the thirteen of the frame (no version)
 AR-21.6 · 2026-12-29 · 02:29 to 07:05 UTC · 276 min (141 min of it a wait for the checks, for TK-37 and for AR-21.5)
 - **One markup in rcl, esc, portfolio and grv** for `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Until now rcl alone drew them. With them a whole page changes its theme with one line: `docs/plans/ar-21/frame.mjs` puts one together and takes its picture.

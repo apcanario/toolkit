@@ -283,6 +283,8 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   });
 }
 
+// the nodes of the markup. The drawing of a chart is no markup: another look has other letters, and then the script draws it again
+const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]))';
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`the state of each other part stays, on the same nodes: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });
@@ -297,21 +299,21 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
     // the note has no end here: on a slow machine 28 looks take longer than its time
     await page.locator('#grid [data-part="toast"]').evaluate(e => { (e as HTMLElement).dataset.time = '0'; });
     await page.locator('#grid [data-toasts="saved"]').click(); // a form and a value to edit have a Save too
-    await page.locator('#grid').evaluate(host => { (window as any).was = [...host.shadowRoot!.querySelectorAll('[data-el]')]; });
+    await page.locator('#grid').evaluate((host, own) => { (window as any).was = [...host.shadowRoot!.querySelectorAll(own)]; }, OWN);
     for (const look of [...LOOKS.slice(1), ...LOOKS]) {
       await swapTo(page, look);
       await expect(page.getByRole('radio', { name: 'High' })).toBeChecked();
       await expect(page.getByRole('button', { name: 'Wind' })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('switch', { name: 'Motion' })).toBeChecked();
       await expect(page.getByRole('tabpanel', { name: 'Week' })).toBeVisible();
-      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true]);
+      expect(await page.locator('#grid [data-board-tiles] details').evaluateAll(all => all.map(e => (e as HTMLDetailsElement).open))).toEqual([false, true, false]); // the two disclosures, and the table of a chart
       await expect(page.locator('[data-part="pager"] output')).toHaveText('3 of 5');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveValue('99');
       await expect(page.getByRole('textbox', { name: 'Day', exact: true })).toHaveAttribute('aria-invalid', 'true');
       await expect(page.locator('#grid [data-cell="toast"] [data-el="note"]')).toBeVisible();
       await expect(page.locator('#saved')).toContainText('Saved to Friday');
     }
-    expect(await page.locator('#grid').evaluate(host => { const is = new Set(host.shadowRoot!.querySelectorAll('[data-el]')), was = (window as any).was; return was.length === is.size && was.every((e: Element) => is.has(e)); })).toBe(true);
+    expect(await page.locator('#grid').evaluate((host, own) => { const is = new Set(host.shadowRoot!.querySelectorAll(own)), was = (window as any).was; return was.length === is.size && was.every((e: Element) => is.has(e)); }, OWN)).toBe(true);
   });
 }
 

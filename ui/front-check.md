@@ -26,6 +26,8 @@ A line is: look, part, mode, state, rule, element, reason. Your look is also com
 | the looks of this repo beside it, `tint` | they are beside it | no | yes |
 | WebKit, the page of pictures | no | no | yes |
 
+On GitHub the job `front` checks the looks that the base draws, and the jobs `board` the others (`tests/lib-looks.spec.ts`). A pull request looks at the parts that it reaches (`touched.mjs`), and main at all of them.
+
 `--part` takes the name of an instrument too. `--page <file>` writes the page without `--all`.
 
 | Rule | It fails when | How it is measured |
@@ -129,6 +131,8 @@ An instrument that a look does not draw is a note and no fault.
 **Picture row** is drawn there too, by the base in each theme with a `theme.css`. It is looked at at its beginning, and with a button at its end. The piece of its line that is in view must have 3:1. Its words that are heard and not seen are left out.
 
 **QR code** is drawn there too, by the base in each theme with a `theme.css`. It is looked at with its code, while it waits, when it is too old, when a phone has read it, and with a text that is too long. In each mode the squares must be dark on light with 7:1.
+
+**Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.
 
 **At name, and a foot bar** are drawn there too, by the base in each theme with a `theme.css`. At name is looked at closed and open, with a name marked, while the names are on their way, and with none found. In the foot bar the open place must be told from the others with no colour.
 
