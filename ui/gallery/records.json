@@ -1,7 +1,7 @@
 {
  "looks": 15,
- "shown": 125,
- "parts": 98,
+ "shown": 120,
+ "parts": 93,
  "libraries": 1,
  "library": {
   "lines": 548,
@@ -9,7 +9,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 76.2,
+   "kB": 68.6,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,15 +37,15 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 87.1,
+   "kB": 86.1,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 89.9,
+   "kB": 82.3,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 278.0,
+   "kB": 218.6,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -70,13 +70,13 @@
   }
  },
  "swap": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "cpu": 6,
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 87,
-  "worst": 408,
+  "median": 79,
+  "worst": 126,
   "limit": 200
  }
 }

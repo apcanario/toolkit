@@ -1,0 +1,28 @@
+<div data-part="multiselect" data-el="multiselect" data-text="{count} picked">
+<label data-el="label" for="stops">Stops</label>
+<div data-part="tag-field" data-el="tag-field" data-says="{words} is gone">
+<ul data-el="tags" aria-label="Stops that are picked">
+<li data-part="tag" data-el="tag" data-value="bga" hidden><span data-el="words">Braga</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="evr" hidden><span data-el="words">Évora</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="fao"><span data-el="words">Faro</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="opo"><span data-el="words">Porto</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>
+<input data-el="input" id="stops" type="text" autocomplete="off">
+<button type="button" data-el="open" aria-label="Show the stops"></button>
+<span data-el="count">2 picked</span>
+<p data-el="told"></p>
+</div>
+<textarea data-el="value" name="stops" autocomplete="off" hidden>fao
+opo</textarea>
+<p data-el="hint">An arrow key goes to the tags</p>
+<p data-el="error" hidden>Choose stops from the list.</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="bga">Braga</li>
+<li data-el="option" data-value="evr">Évora</li>
+<li data-el="option" data-value="fao">Faro</li>
+<li data-el="option" data-value="opo">Porto</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>No stop has these letters</p></div>
+</div>
+</div>

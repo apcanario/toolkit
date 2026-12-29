@@ -10,6 +10,23 @@
 [data-part="cut-words"] { line-height: 1.35; }
 /* two facts stand beside each other on a phone of 390 px: a column needs 9.5 of these letters, and 16.5 px was 8 px too much */
 [data-part="record-facts"] { --a-size: calc(16px - 2px * var(--a-dense)); }
+/* AR-21.4: what one fills in */
+:root {
+  --a-size-label: 12px; --a-weight-label: 700; --a-case-label: uppercase; --a-track-label: .06em; --a-ink-label: var(--ink); --a-font-hint: var(--sans); --a-weight-name: 700;
+  --a-field-line: var(--row-rule); --a-size-field: calc(17px - 3px * var(--a-dense)); --a-field-wrong: var(--orange); --a-on-field-wrong: var(--on-orange); --a-drop-line: var(--row-rule); --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); --a-chosen-over: var(--orange); --a-mark-line: 2px; --a-step: var(--orange);
+  --a-thumb: var(--orange); --a-thumb-line: 2px; --a-corner-thumb: 0px; --a-way-high: var(--band-rule);
+}
+/* a wrong value stands on the orange, and all in its box is in the ink of that, but for the list that opens from it; Save turns round there, or it is not seen */
+:is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]) > :not([data-el="box"]) { --a-ink: var(--on-orange); --a-quiet: var(--on-orange); --a-line: var(--on-orange); --a-accent: var(--on-orange); --a-on-accent: var(--orange); }
+/* a radio that is on is full, with its point in the ink */
+[data-part="radio"] [data-el="box"]:checked { background: var(--orange); color: var(--on-orange); }
+/* what is wrong is said in the heavy letters, and a file that comes has the orange at its head */
+[data-part="edit-in-place"] [data-el="failed"] { font-weight: 700; } :is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"]), [data-part="switch-field"]) > [data-el="error"] { font-weight: 700; }
+@media (forced-colors: none) { [data-part="upload"] [data-el="bar"] { --a-mark: var(--orange); } }
+/* a time that is not given yet is four thin strokes, so these letters are heavier */
+[data-part="time-field"] > [data-el="input"] { font-weight: 700; }
+/* the tile of the board stands between two bands */
+[data-cell] > [data-place]::before { border-width: var(--band-rule) 0; }
 /* AR-18.38: the stars that a person gives stand on the orange, as what is counted */
 [data-part="stars"] [data-el="item"]:is(:has(> :checked), :has(~ [data-el="item"] > :checked)):not(:active, :has(~ [data-el="item"]:active)) { background: var(--orange); color: var(--on-orange); --a-mark: var(--on-orange); --a-focus: var(--on-orange); }
 /* layout: the orange begins at the margin, where the words begin */

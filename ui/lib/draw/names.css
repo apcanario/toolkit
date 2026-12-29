@@ -50,3 +50,25 @@
 }
 /* AR-18.17, month and date: these names stand apart, for this row only. What one has chosen, and a point on it; a chevron of 9 by 16, and a calendar on a square of 18 */
 :root { --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-mark-chosen: var(--a-on-chosen); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%); --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); }
+/* AR-21.4, what one fills in: these names stand apart, for this row only */
+:root {
+  /* the name over a field and the line under it */
+  --a-font-label: var(--a-font-data); --a-size-label: var(--a-size-small); --a-weight-label: 400; --a-style-label: normal; --a-ink-label: var(--a-quiet); --a-font-hint: var(--a-font-data); --a-track-hint: normal;
+  /* the box that one writes in: its relief, and what it is while the words are wrong or it is off */
+  --a-field-shadow: none; --a-field-wrong: var(--a-field); --a-on-field-wrong: var(--a-ink); --a-off-field: var(--a-off); --a-drop-line: 1px;
+  /* what one has chosen: a tick, a day, a time. --a-chosen-over: the colour of the days between two, on the opaque ground. --a-mark-chosen: a point on the chosen ground */
+  --a-chosen: var(--a-full); --a-on-chosen: var(--a-on-full); --a-chosen-over: var(--a-ink); --a-mark-chosen: var(--a-on-chosen);
+  /* the box of a tick, the ring of a radio and the way of a switch; and the knob and the way of a slider */
+  --a-mark-ground: var(--a-over); --a-mark-edge: var(--a-ink); --a-mark-line: 1px;
+  --a-thumb: var(--a-over); --a-thumb-edge: var(--a-ink); --a-thumb-line: 1px; --a-thumb-shadow: none; --a-corner-thumb: 50%; --a-way: var(--a-ink); --a-way-high: 1px; --a-way-full: var(--a-ink); --a-step: var(--a-ink);
+  /* the name of a group, the month of a calendar, and the step where one is */
+  --a-size-name: calc(17px - 3px * var(--a-dense)); --a-weight-name: 400; --a-weight-month: 400; --a-weight-now: var(--a-weight-control);
+  /* signs on a square of 14: it opens; on 16: a lens, a pen, a step for later; and a chevron of 9 by 16 */
+  --a-sign-open: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%); --a-sign-more: polygon(0 0, 100% 0, 50% 100%); --a-sign-back: polygon(0 50%, 78% 0, 100% 12%, 34% 50%, 100% 88%, 78% 100%);
+  --a-sign-lens: path(evenodd, "M6.500 0a6.500 6.500 0 1 0 3.900 11.700l4 4 1.400-1.400-4-4A6.500 6.500 0 0 0 6.500 0zm0 2a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z");
+  --a-sign-pen: path("M0 16V12.500L9 3.500L12.500 7L3.500 16zM10.100 2.400L12 .5L15.500 4L13.600 5.900z"); --a-sign-later: path(evenodd, "M8 0a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM8 1.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 1 1 0-13z");
+  /* on 18: a calendar, a clock; 18 by 20: again; 20: send a file; 22 by 16: an eye, and the stroke through it */
+  --a-sign-calendar: path(evenodd, "M4 0h1.500v2h7V0H14v2h4v16H0V2h4zM1.500 7v9.500h15V7zM4 9.500h2.500V12H4z"); --a-sign-clock: path(evenodd, "M0 0h18v18H0V0zM1.500 1.500v15h15v-15zM8.250 4h1.500v4.500H13V10H8.250z");
+  --a-sign-again: path("M9 3.250A7.750 7.750 0 1 0 16.750 11H15.250A6.250 6.250 0 1 1 9 4.750V8L13.500 4L9 0z"); --a-sign-send: path("M9.250 14V3.900L5.500 7.600L4.400 6.500L10 .9L15.600 6.500L14.500 7.600L10.750 3.900V14zM1 12.500H2.500V17.500H17.500V12.500H19V19H1z");
+  --a-sign-eye: path(evenodd, "M0 8Q5 1 11 1T22 8Q17 15 11 15T0 8zM2.600 8Q6.500 13 11 13T19.400 8Q15.500 3 11 3T2.600 8z"); --a-sign-strike: path("M3.300 0 4.700 0 19.700 16 17.300 16 2.300 0z");
+}

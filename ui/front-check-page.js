@@ -376,6 +376,11 @@ const shape = (name, v) => name === 'boxShadow' ? v.replace(/(?:rgba?|color|oklc
 const styles = () => Object.fromEntries(all('[data-el]').map((el, i) => { const s = getComputedStyle(el); return [`${i} ${el.dataset.el}`, STYLES.map(n => shape(n, s[n]))]; }));
 
 const EDGE = 1.5; // half a pixel of layout and the round of a glyph
+// the place of a sign that the look paints over the input in ::before or ::after of the part: in the row of the input, at the side that justify-self says
+function painted(input, pseudo) {
+  const s = getComputedStyle(input.parentElement, pseudo), i = box(input), w = parseFloat(s.width), rtl = s.direction === 'rtl', atEnd = /end$/.test(s.justifySelf);
+  return { w, h: parseFloat(s.height), y: i.y + (i.h - parseFloat(s.height)) / 2, x: atEnd !== rtl ? i.x + i.w - w - parseFloat(s.marginRight) : i.x + parseFloat(s.marginLeft) };
+}
 function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
@@ -391,10 +396,10 @@ function fits(limit, where) {
     if (over > EDGE) bad(w.el, `"${w.text}" is cut or goes ${Math.round(over)} px out of its box`);
   }
   // a sign in an input stands beside its words
-  if (['select', 'search'].includes(part)) for (const w of list.filter(w => w.el.matches('select, input'))) for (const sign of w.el.parentElement.children) {
-    const s = box(sign), long = Math.max(w.full.w, w.el.localName === 'input' ? w.el.clientWidth - parseFloat(getComputedStyle(w.el).paddingLeft) - parseFloat(getComputedStyle(w.el).paddingRight) : 0);
+  if (['select', 'search'].includes(part)) for (const w of list.filter(w => w.el.matches('select, input'))) for (const sign of [...w.el.parentElement.children, '::before', '::after'].filter(s => typeof s !== 'string' || getComputedStyle(w.el.parentElement, s).content !== 'none')) {
+    const s = typeof sign === 'string' ? painted(w.el, sign) : box(sign), i = box(w.el), long = Math.max(w.full.w, w.el.localName === 'input' ? w.el.clientWidth - parseFloat(getComputedStyle(w.el).paddingLeft) - parseFloat(getComputedStyle(w.el).paddingRight) : 0);
     const from = getComputedStyle(w.el).direction === 'rtl' ? w.full.x + w.full.w - long : w.full.x; // the words grow away from the side where they begin
-    if (sign !== w.el && seen(sign) && s.w && Math.min(s.x + s.w, from + long) - Math.max(s.x, from) > EDGE) bad(w.el, `a sign lies on the place of "${w.text}"`);
+    if (sign !== w.el && (typeof sign === 'string' || seen(sign)) && s.w && s.y < i.y + i.h - EDGE && s.y + s.h > i.y + EDGE && Math.min(s.x + s.w, from + long) - Math.max(s.x, from) > EDGE) bad(w.el, `a sign lies on the place of "${w.text}"`);
   }
   const gone = [];
   for (const el of where.querySelectorAll('[data-el]')) {

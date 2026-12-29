@@ -1,11 +1,6 @@
-<div class="tile">
-  <div data-el="field" class="entry">
-    <div class="win says-what">
-      <label data-el="label" class="asks"></label>
-      <i class="steps"></i>
-      <p data-el="hint" class="hint"></p>
-      <p data-el="error" class="hint bad"></p>
-    </div>
-    <input data-el="input" class="number">
-  </div>
+<div data-part="field" data-el="field">
+<label data-el="label" for="day">Day</label>
+<input data-el="input" id="day" type="text" inputmode="numeric" pattern="[1-9]|[12][0-9]|3[01]" required value="24" autocomplete="off">
+<p data-el="hint">1 to 31</p>
+<p data-el="error" hidden>Write 1 to 31.</p>
 </div>

@@ -128,7 +128,7 @@ class Board(unittest.TestCase):
                 hidden = ' style="display:none"'
                 self.assertIn(f'<div data-item="{n}" data-board-plain><div data-board-undrawn{"" if off else hidden}><slot name="undrawn-{n}"></slot></div><div data-cell="{n}"{" data-board-waits" if off else ""}>', page)
                 self.assertIn(f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>', page)
-        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, app-message, breadcrumbs, cells-to-edit, combobox, commands, date-range, edit-in-place, error-page, field-extras, form, form-steps, grey-forms, history, huge-table, list-to-select, many-tabs, message-to-close, move-by-hand, multiselect, number-field, open-rows, own-columns, page-head, pagination, pick-in-levels, pick-rows, product-menu, progress, range-slider, side-nav, switch-field, table-bar, tag-field, time-field, top-bar, tour, tree, two-panes, upload, used-space, waiting, work-table", board_build.under(self.board, esc))
+        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, app-message, breadcrumbs, cells-to-edit, commands, error-page, grey-forms, history, huge-table, list-to-select, many-tabs, message-to-close, move-by-hand, open-rows, own-columns, page-head, pagination, pick-in-levels, pick-rows, product-menu, progress, side-nav, table-bar, top-bar, tour, tree, two-panes, used-space, waiting, work-table", board_build.under(self.board, esc))
         self.assertNotIn("Not drawn yet", board_build.under(self.board, rcl))
         self.assertNotIn('data-cell="menu"', board_build.form(self.board, rcl, ""), "a page with the old calls shows the old order")
 

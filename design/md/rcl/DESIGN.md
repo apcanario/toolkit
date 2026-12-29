@@ -96,11 +96,11 @@ components:
     textColor: "{colors.light.mut}"
   disclosure-summary:
     typography: "{typography.t-mono}"
+  field:
+    textColor: "{colors.light.fg}"
   field-label:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
-  field-input:
-    textColor: "{colors.light.fg}"
   field-hint:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"

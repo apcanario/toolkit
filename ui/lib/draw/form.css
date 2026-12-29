@@ -1,0 +1,17 @@
+/* The default drawing of a form: the name of a group stands on its weak line, and one line is free under each field. The list of what is wrong has a full line all round and the sign of a fault. */
+[data-part="form"] { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); min-width: 0; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-part="form"] > [data-el="note"] { margin: 0; color: inherit; }
+[data-part="form"] > [data-el="group"] { margin: 0; padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) 0 0; border: 0; border-top: var(--a-hair) solid var(--a-line); } [data-part="form"] > [data-el="group"] > [data-el="name"] { padding: 0; padding-inline-end: 12px; color: inherit; font: var(--a-weight-name) var(--a-size-name)/1.3 var(--a-font); }
+[data-part="form"] [data-el="fields"] { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc((24 - 4 * var(--a-dense)) * var(--a-unit)); }
+[data-part="form"] [data-el="mark"] { letter-spacing: 0; text-transform: none; white-space: nowrap; }
+[data-part="form"] > [data-el="errors"] { padding: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) calc((16 - 4 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-field); } [data-part="form"] > [data-el="errors"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+[data-part="form"] > [data-el="errors"] > [data-el="heading"] { display: flex; align-items: baseline; gap: 9px; margin: 0; color: inherit; font: var(--a-weight-name) var(--a-size-name)/1.3 var(--a-font); text-wrap: balance; }
+[data-part="form"] > [data-el="errors"] > [data-el="heading"]::before { content: ""; flex: none; width: 14px; height: 14px; translate: 0 2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+[data-part="form"] > [data-el="errors"] > [data-el="list"] { margin: calc((4 - 2 * var(--a-dense)) * var(--a-unit)) 0 0; padding: 0; list-style: none; } [data-part="form"] > [data-el="errors"] > [data-el="list"] > li { margin: 0; padding: 0; color: inherit; }
+[data-part="form"] [data-el="to"] { box-sizing: border-box; display: flex; align-items: center; min-height: var(--a-hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
+[data-part="form"] [data-el="to"]:active { background: var(--a-soft); text-decoration-thickness: 3px; }
+/* a line whose field is right now: struck out, and in its place */
+[data-part="form"] [data-mended] > [data-el="to"] { color: color-mix(in srgb, var(--a-ink) 66%, var(--a-ground)); text-decoration: line-through; }
+@media (hover: hover) { [data-part="form"] [data-el="to"]:hover:not(:active) { text-decoration-thickness: calc(var(--a-hair) + 1px); } } [data-part="form"] [data-el="to"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="form"] > [data-el="send"] { justify-self: start; }
+@media (forced-colors: active) { [data-part="form"] > [data-el="errors"] > [data-el="heading"]::before { forced-color-adjust: none; background: Highlight; } }
