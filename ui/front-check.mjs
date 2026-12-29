@@ -809,15 +809,14 @@ async function look(tab, job) {
       await tab.load(front, part, mode);
     }
   }
-  if (part === 'chart') { // four lines, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
-    const lines = [], signs = await tab.do('chartIs', 'four lines');
-    for (const [i, sign] of signs.entries()) {
+  if (part === 'chart') { // four lines and then the same as bars, each seen, and each told from the others with no colour; a foot that is not 0; and what stands there while no number does
+    for (const kind of ['line', 'bar']) { const lines = [], signs = await tab.do('chartIs', `four ${kind}s`); for (const [i, sign] of signs.entries()) {
       const one = grow(sign, 0), there = await tab.shot(one), gone = await tab.do('chartLine', i, false) && await tab.shot(one), r = change(there, gone, whole(one), SIGN_AREA); await tab.do('chartLine', i, true);
-      if (r < SHAPE - ROUND) say('contrast', `line ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: 'line', box: sign });
-      for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour line ${i + 1} looks as line ${n + 1}`, { state: 'rest', element: 'line', box: sign });
+      if (r < SHAPE - ROUND) say('contrast', `${kind} ${i + 1} has ${said(r)}:1, not ${SHAPE}:1`, { state: 'rest', element: kind, box: sign });
+      for (const [n, other] of lines.entries()) if (greyed(there, other) < DRAWN) say('state', `with no colour ${kind} ${i + 1} looks as ${kind} ${n + 1}`, { state: 'rest', element: kind, box: sign });
       lines.push(there);
-    }
-    await snap(); await tab.load(front, part, mode);
+    } await snap(); }
+    await tab.load(front, part, mode);
     const plot = await tab.do('chartPlot'), rest = await tab.shot(grow(plot, 0)); await tab.page.mouse.move(plot.x + plot.w * .4, plot.y + plot.h / 2); await tab.do('chartPlot');
     if (changed(await tab.shot(grow(plot, 0)), rest, whole(grow(plot, 0))) < DRAWN) say('state', 'nothing shows which row is read', { state: 'a row is read', element: 'plot', box: plot });
     await tab.page.mouse.move(0, 0);

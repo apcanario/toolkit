@@ -61,3 +61,5 @@
 :is([data-part="product-menu"], [data-part="pick-in-levels"]) > [data-el="box"], [data-part="commands"], [data-part="tour"], [data-part="side-nav"][popover], [data-part="side-nav"] [data-el="body"][popover], [data-part="top-bar"] > [data-el="fold"][popover], [data-part="breadcrumbs"] [data-el="fold"][popover], [data-part="page-head"] [data-el="fold"][popover] { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
 /* its light and its shade would fall on the thing that it speaks of */
 [data-part="tour"][data-lit] { box-shadow: none; }
+/* AR-18.44: an empty bar is glass: the ground goes on in it */
+[data-part="chart"] svg [data-el="bar"]:not([data-main]) { fill: transparent; }

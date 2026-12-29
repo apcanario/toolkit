@@ -133,3 +133,6 @@
 [data-part="commands"] [data-el="option"][aria-disabled="true"][data-now] { color: color-mix(in srgb, var(--ink) 62%, var(--key)); }
 /* layout: on the smallest phone the words keep 8 px to the side of their key, and the name gives that room */
 @media (max-width: 340px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
+/* the loud bar is orange with an edge of ink: a line in orange has under 3:1 by day, and a ground with this edge has it */
+[data-part="chart"] svg [data-main][data-el="bar"] { fill: var(--orange); stroke: var(--a-ink); }
+@media (forced-colors: active) { [data-part="chart"] svg [data-main][data-el="bar"] { fill: Highlight; stroke: CanvasText; } }

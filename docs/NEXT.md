@@ -1,5 +1,14 @@
 # Next
 
+**Charts: bars (2026-12-29, step AR-18.44):** the component `chart` with `data-kind="bars"`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.44. Built on AR-18.43. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-44.jpg`, `desktop-44.jpg` and `themes-44.jpg`, and the merge.
+- Next: AR-18.45 points, AR-18.46 a plan with bars over time.
+- Backlog: the sum over a pile, and the number at the end of a bar that lies. Today the words over the plot and the table have them.
+- Backlog: one row that is loud among quiet ones, as this month beside the others.
+- Backlog, a find: in the table of a chart on a page from right to left, a minus stands behind its number. The words of the axis and over the plot are repaired.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` stop, for they read a markup in `ui/fronts/esc/markup/` that is not there any more. No test runs them. Their pages are as they were.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-43.jpg`, `desktop-43.jpg` and `themes-43.jpg`, and the merge.
 - Next: AR-18.44 bars, AR-18.45 points, AR-18.46 a plan with bars over time.

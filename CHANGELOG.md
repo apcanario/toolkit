@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-18.44: charts, bars (no version)
+AR-18.44 · 2026-12-29 · 07:22 to 08:19 UTC · 57 min
+- **`chart` with `data-kind="bars"`:** the second kind, on the table, scale, words and keys of the lines. Beside each other, in a pile (`data-pile`), or lying (`data-lying`), where a long name is whole.
+- **Honest:** a bar begins at 0, always. No number is an empty place, 0 is a thick line on the ground, and under 0 a bar goes the other way. A pile that lacks a number has a broken line over it.
+- **Right with no colour:** the main bar is full, the others have a filling of their own. The front check measures it.
+- **By key:** in bars that lie, down is the next row.
+- **A repair for lines too:** a minus on a page from right to left stands before its number.
+- **Drawn in** rcl, esc, portfolio and grv, with one markup. No limit of a check changed.
+- To press: `docs/plans/ar-18/bars.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
 AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
 - **`chart`:** the numbers of a table as lines. The native table stands in the component, closed under the picture, and is the only place of the numbers. With no script it is there, open.

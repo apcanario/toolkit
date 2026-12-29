@@ -1693,6 +1693,50 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.44: charts, bars
+
+To press: `bars.html`, one file (`build-44.py`). A bakery again: orders beside each other, with a month that has no number and one that has 0; what was sold, with long names, as bars that lie; all orders in a pile; and money that goes under 0. A switch for the four themes that the base draws. The address picks: `bars.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=May&open=1&grey=1&lying=1` (what each does: the head of `build-44.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px, light and dark: with no colour, long names, a pile, under 0, by key, lying, the table open, from right to left, at 320 px and dense | `phone-44.jpg` |
+| Before and after at 1440 px, dense, with no colour too, and at 1024 px with all bars lying | `desktop-44.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-44.jpg` |
+
+What was read stands under AR-18.43; read again on 2026-12-29: [slider of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), for a hand that goes up and down (`aria-orientation`). Two public guides on bar charts, of the ONS and of the British civil service, were refused by the network here: the rules on zero, gaps and names come from the row.
+
+## Decided
+
+- **A second kind, `data-kind="bars"`,** with the table, the words over the plot, the hand, the keys and the states of the lines. Two words on the part change how they stand: `data-pile` and `data-lying`, and both can be there. Lost: four kinds, with one name each.
+- **Bars for things, lines for a time.** A person who compares five shops gets no line that goes from one to the next.
+- **A bar begins at 0,** and `data-from` is not read. The line at 0 is the only full one; under 0 a bar goes the other way.
+- **No number is an empty place, and 0 is a thick line on the ground.** The place stays free, so the others do not move into it. A pile that lacks a number, or a fifth column that is not drawn, is not the whole: a broken line stands over it. The line of 0 is thicker than a bar of 1 on a scale to 1,000: that 0 is not taken for a gap counts more.
+- **Told apart by the filling:** the main one is full, the others have the same edge and in it nothing, slanting lines, points or level lines. The filling is drawn as lines in each bar. Lost: `pattern` of SVG, which needs an `id`, and two charts in one page would share it.
+- **The main one is on the ground in a pile,** for only what stands on the ground can be compared by eye.
+- **Bars that lie are as high as their rows,** so there is no height to set. A name stands beside its bars, or over them when it is longer than four tenths of the width, on as many lines as it needs, and is never cut. Lost: names that are turned, which nobody reads.
+- **In bars that lie, down is the next row.** The slider of the W3C says that down is less. Here the number is that of a row, and a person sees the next one below.
+- **What is read has a box round it,** of one thin line, behind the bars. Lost: the line of the other kind, which would go through the bar.
+- **Each row has the same room,** also when it has a date: a bar is of a whole month, and not of one moment. So a month with no number needs its row, with an empty cell.
+- **Orange in portfolio and grv.** A line in orange has under 3:1 there by day; a ground with an edge of ink has it. In esc an empty bar is glass.
+
+## Left out, with its reason
+
+- The sum over a pile, and the number at the end of each bar: the words over the plot and the table have the numbers. In the backlog.
+- Shares of a hundred: the app writes them into its table, and a pile draws them.
+- A tile of its own on the board: it is the same component. The site shows it as an example, with its code.
+
+## For AR-18.45 (points)
+
+`KINDS` has two functions now, and `stand()` draws the axes of both; what is of bars alone stands behind `bars`. A kind that wants a scale along the foot can look at `flat()`: it fits the words of a scale into a width.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-chart
+cd ui && npx playwright test front-check -g "chart"
+node docs/plans/ar-18/faults-44.mjs                             # 26 planted faults of the library, each is found
+```
+
 # AR-18.43: charts, lines
 
 To press: `chart.html`, one file (`build-43.py`). The numbers of a bakery: orders as three lines with a gap, and the price of flour, whose scale does not start at 0 and whose days are not equally far apart. A switch for the four themes that the base draws. The address picks: `chart.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&at=May&is=work&open=1&grey=1` (what each does: the head of `build-43.py`).

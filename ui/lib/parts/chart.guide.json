@@ -1,6 +1,10 @@
 {
   "part": "chart",
-  "is": "Numbers of a table as lines: a person sees how they went, and reads each one.",
+  "is": "Numbers of a table as lines or as bars: a person sees their shape, and reads each one.",
+  "forms": [
+    { "name": "lines", "is": "How some numbers went over a time: each column is a line." },
+    { "name": "bars", "is": "How much of each: bars that stand, that lie when the names are long, or that stand on each other as parts of a whole." }
+  ],
   "use_when": [
     {
       "say": "a person asks how some numbers went over a time, and where one passed another",
@@ -9,6 +13,10 @@
     {
       "say": "the page says something about numbers, and a person wants to see if it is so",
       "seen": "docs/plans/ar-17/short-list.md, the line \"Charts\": lines, bars"
+    },
+    {
+      "say": "things with no order are compared, as five shops: take bars, and let them lie when the names are long",
+      "seen": "docs/plans/ar-18/README.md, AR-18.44: bars for things, lines for a time"
     }
   ],
   "not_when": [
@@ -23,9 +31,9 @@
       "why": "on a line one sees about how much, and in a table how much"
     },
     {
-      "say": "things with no order are compared, as five shops",
-      "instead": "none",
-      "why": "a line says that there is a way from one to the next. Bars do it, and the library has none yet"
+      "say": "parts of a whole that change by a little, as shares of 24 and 26 in a hundred",
+      "instead": "table",
+      "why": "in a pile only the one on the ground begins at 0, so a person cannot compare the others by eye"
     },
     {
       "say": "the lines follow what happens now, many times a second",
@@ -43,14 +51,15 @@
     "an empty cell where there is no number, or a word that says why, and never a 0",
     "the unit, in words",
     "one or two sentences that say what one sees",
-    "the time of each row, when the rows are not equally far apart",
+    "the time of each row, when the rows of a line are not equally far apart; for bars a row for each month, also for one with no number",
     "the words of the scale, of a gap, of no numbers, and of a try that failed"
   ],
   "words": [
     "the name says what is counted and when: \"Orders each month, 2026\"",
     "the sentence says what one sees: \"From May on the shop has more orders than the market\", and not \"The chart shows orders\"",
     "the unit is written out: \"Euros for a kilogram\", and not \"Price\"",
-    "the name of a line is short, one or two words"
+    "the name of a line is short, one or two words",
+    "the names of things that bars compare are whole: let the bars lie, and nothing is cut"
   ],
   "examples": [
     {
@@ -58,6 +67,12 @@
       "good": true,
       "markup": "chart.orders.html",
       "why": "two lines that one tells apart with no colour, a gap in the month when the market was closed, a sentence that says what one sees, and the numbers below"
+    },
+    {
+      "name": "what a bakery sold",
+      "good": true,
+      "markup": "chart.sold.html",
+      "why": "things with long names, so the bars lie and each name is whole; the largest first; one that nobody bought has 0, and a line on the ground"
     },
     {
       "name": "a gap that is a zero",
@@ -69,14 +84,20 @@
   "access": [
     "the sentence and the table say all of it with no picture",
     "the plot is one stop of the keyboard, a slider with the name of what a row is: with each step a screen reader hears the row and the number of each line",
-    "a line has a stroke, a point and a name of its own, so nobody needs the colours",
+    "a line has a stroke, a point and a name of its own, and a bar a filling, so nobody needs the colours",
     "what a mouse finds, the keyboard and a finger find too, and it stands over the plot, so it covers nothing",
     "with forced colours the lines have the colours of the system"
   ],
   "limits": [
     "no app has it yet, and four themes draw it (ui/lib/undrawn.json)",
-    "it draws lines alone: bars and points come later",
-    "four lines at most. A fifth column stands in the table and is not drawn; the main one always is",
+    "it draws lines and bars: points come later",
+    "with three bars for each row there is room for some 12 rows on a phone and 30 on a wide page. For more take lines, or let the bars lie",
+    "standing bars show as many names of rows as have room, as each second month. Things with no order need all of their names: let the bars lie",
+    "a piece of a pile that is under 4 px high shows no filling, so only the words over the plot say which one it is",
+    "a number that is far under one pixel looks as 0: the words over the plot have it",
+    "a pile of more than four columns shows four of them, with a broken line over it: add up the small ones in one column",
+    "a pile does not write its sum. When the sum is the point, give it a column of its own",
+    "four lines at most, and four bars for a row. A fifth column stands in the table and is not drawn; the main one always is",
     "it was made for up to some hundred rows, for it reads the whole table each time",
     "numbers that differ only after the twelfth digit stand on one line",
     "a line cannot be hidden by a press: with four at most each can be seen",

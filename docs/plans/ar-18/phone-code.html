@@ -584,7 +584,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="name"]) { font-size: calc(24px - 5px * var(--a-dense)); font-weight: var(--display-weight); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="product-menu"] [data-el="name"]) { font-size: calc(23px - 3px * var(--a-dense)); font-weight: var(--display-weight); }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="product-menu"], [data-part="pick-in-levels"]) > [data-el="box"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="commands"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="tour"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="side-nav"][popover]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="side-nav"] [data-el="body"][popover]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="fold"][popover]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="breadcrumbs"] [data-el="fold"][popover]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="page-head"] [data-el="fold"][popover]) { background: var(--sheet-light), linear-gradient(165deg, color-mix(in srgb, var(--c1) 37%, var(--b1)), color-mix(in srgb, var(--c2) 28%, color-mix(in srgb, var(--b1), var(--b2))) 60%, color-mix(in srgb, var(--c3) 20%, var(--b2))); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="tour"][data-lit]) { box-shadow: none; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="tour"][data-lit]) { box-shadow: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-el="bar"]:not([data-main])) { fill: transparent; }</style>
 <style data-look="portfolio" media="not all">:host {
 --orange: #FF5A1F;
 --s1: 4px;
@@ -793,7 +794,11 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="list-to-select"]) { --a-size: calc(16px - 2px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"]:not(:active)) { --a-quiet: var(--on-orange); --a-quiet-soft: var(--on-orange); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="many-tabs"] > [data-part="tabs"]) { margin-inline-start: 0; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"])) { --a-size: calc(15px - 1px * var(--a-dense)); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="many-tabs"] > :is([data-part="tabs"], [data-el="more"])) { --a-size: calc(15px - 1px * var(--a-dense)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: var(--orange); stroke: var(--a-ink); }
+@media (forced-colors: active) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: Highlight; stroke: CanvasText; }
+}</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -1137,6 +1142,10 @@
 @media (max-width: 340px) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="open"]:not([data-sign])) { padding-inline: 8px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="top-bar"] > [data-el="name"]) { padding-inline: 8px; }
+}
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: var(--orange); stroke: var(--a-ink); }
+@media (forced-colors: active) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="chart"] svg [data-main][data-el="bar"]) { fill: Highlight; stroke: CanvasText; }
 }</style>
 <style>.root > [data-place="page"] { border-radius: 0 !important; }
 [data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 32px; min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
