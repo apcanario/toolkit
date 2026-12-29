@@ -1168,6 +1168,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the update that the changelog names deleted 88 markups when a user ran it with the `take.py` they have. A fresh reviewer tried it that way; the first trial had used the new one. The changelog said 27 times that only four themes draw a new component. That was true when each line was written, and not any more after AR-21.8. And in the public folder the check of a look had not started since TK-40: two files that it imports were not in the build, and no test ran it there. A trial from outside found both before the merge.
 - **Picture:** none.
 
+### TK-54: the unit tests do no work two times
+- **Changed:** nothing that a person sees. The tests of the library, of the distance to the standard and of the releases read each page one time, and what needs nothing of each other runs side by side.
+- **Decision:** to keep what was read, by the whole text of a page, so a page with one letter changed is read anew. Lost: fewer planted faults, or a small site for them, for then the check would no longer be asked over the real one; and another split of the jobs, which is not needed.
+- **Numbers:** one test of 51 planted faults read 495 pages each time, and took 421 of about 800 s. On GitHub the step took 974 to 1044 s on a slow machine, and 296 s after it. The old check and the new one say the same over 64 planted sites (`docs/plans/tk-54/README.md`).
+- **Went wrong:** a new function had the name of one that was there, and one of the checks became weaker with all tests green. Only an odd time of another test led to it. A planted fault holds it now.
+
 ### TK-55: the frame in which a pad was not there
 - **Changed:** nothing that a person sees. The test of the sound waits until a finger reaches the pad.
 - **Decision:** the repair is in the test. Lost: to change the tile on the board, which would cost each change of look time, for one frame that nobody can hit.
