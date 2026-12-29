@@ -2226,8 +2226,8 @@ function settle(el) {
 /** The field with its list, from words and answers. Put it into the page, or into a form. */
 function make({ label, name, options, none, open: opens, value, hint, error, required, id }) {
   needs(PART, { label, name, options, none }, 'label', 'name', 'options', 'none');
-  // the value of an answer is always written: read from the words it would lose its spaces
-  const answers = options.map(one => { const { words, value, off } = Object(one) === one ? one : { words: one }; needs(PART, { words }, 'words'); return { words, value: value ?? words, off }; }), was = value == null ? null : answers.find(one => String(one.value) === String(value));
+  // the value of an answer is always written: read from the words it would lose its spaces, and a blank one is no value
+  const answers = options.map(one => { const { words, value, off } = Object(one) === one ? one : { words: one }; needs(PART, { words }, 'words'); return { words, value: has(value) ? value : words, off }; }), was = value == null ? null : answers.find(one => String(one.value) === String(value));
   const input = node('input', { 'data-el': 'input', id, type: 'text', value: was?.words, required });
   const title = node('label', { 'data-el': 'label', for: idOf(input, document) }, label);
   return node('div', { 'data-part': PART, 'data-el': PART },
