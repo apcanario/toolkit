@@ -1,7 +1,7 @@
 // The switchboard: `python3 ui/gallery/board_build.py --one-file` first, then `cd ui && npx playwright test swap`.
 import { writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { DESK, FEW, FORM, LOOKS, MODES, PARTS, WHOLE, drawnNew } from './looks';
+import { DESK, FEW, FORM, LOOKS, MODES, PARTS, REACHED, WHOLE, drawnNew } from './looks';
 import { selector } from './each';
 import { CAP, LIMIT, MOST, NORMAL, fixedWork, judge, judgeRounds, type Again } from './swap-judge';
 
@@ -170,6 +170,66 @@ test('the copy that is drawn out of sight goes away, and nobody reaches it', asy
   await page.goto(`${FEW}?theme=esc`);
   await expect.poll(() => page.evaluate(() => (window as any).copy?.[0].isConnected)).toBe(false);
   expect(await page.evaluate(() => { const [el, mode] = (window as any).copy; return [el.inert, el.ariaHidden, mode]; })).toEqual([true, 'true', 'closed']);
+});
+
+// what waits for a pause is a hundred parts, and as long as ten changes: 1.8 to 2 s at CPU 6x on 28 December 2026, when a frame took more than the 300 ms that began with the tap
+test('a frame that is late does not take the pause away: what waits is not drawn in it, nor just after it', async ({ page }) => {
+  await page.goto(`${FILE}?theme=esc`);
+  await page.locator('.played [data-cell="picked-card"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  // it is dressed when the board knows that the instruments are near: before that nothing of them waits
+  await expect(page.locator('.played [data-cell="picked-card"] > [data-part]')).toHaveClass(/pool-/);
+  const waits = () => [document.getElementById('grid')!.shadowRoot!, ...[...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('*')].flatMap(e => e.shadowRoot ?? []))].map(r => [...r.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.contentVisibility === 'hidden').length).reduce(([grid, played], n, i) => i ? [grid, played + n] : [n, 0], [0, 0]);
+  await expect.poll(() => page.evaluate(waits), 'the page is at rest').toEqual([0, 0]);
+  const late = await page.evaluate(async waits => {
+    const now = new Function(`return (${waits})()`), slow = (ms: number) => { const from = performance.now(); while (performance.now() - from < ms); };
+    document.querySelector<HTMLElement>('#themes [value="portfolio"]')!.click();
+    const first = now();
+    await new Promise<void>(done => requestAnimationFrame(() => { slow(450); setTimeout(done, 100); })); // after its script the frame is made; then what is due comes, and then this
+    return { first, then: now() };
+  }, String(waits));
+  expect(late.first[0], 'the tiles of the parts wait').toBeGreaterThan(50);
+  expect(late.first[1], 'the instruments out of view wait').toBeGreaterThan(5);
+  expect(late.then, 'all that waited waits still').toEqual(late.first);
+  await expect.poll(() => page.evaluate(waits), 'and comes in the pause').toEqual([0, 0]);
+});
+
+test('in the frame of a change the board wears the drawings of what is in view alone, and each part looks as with all of them', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // nothing may be on its way in one of the two measures
+  await page.goto(`${WHOLE}?theme=esc&mode=light`);
+  await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  const said = await page.evaluate(async () => {
+    const root = document.getElementById('grid')!.shadowRoot!, based = ['esc', 'portfolio', 'rcl', 'grv'], wrong: string[] = [], seen = new Set<string>(), rules: number[][] = [];
+    // after the library, the frame of the board and what the look draws by hand
+    const count = () => root.adoptedStyleSheets.slice(3).reduce((n, s) => n + s.cssRules.length, 0), frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
+    const look = (cells: Element[]) => new Map(cells.flatMap(c => [c, ...c.querySelectorAll('*')]).flatMap(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return [`${(el.closest('[data-cell]') as HTMLElement).dataset.cell} ${el.localName} ${(el as HTMLElement).dataset?.el ?? ''}${p}`, el, p, p && s.content === 'none' ? '' : [...s].filter(n => !/^(transition|animation)/.test(n)).map(n => `${n}:${s.getPropertyValue(n)}`).join(';')] as const; })).map(([name, el, p, css], i) => [`${i} ${name}`, css] as const));
+    const tiles = [...root.querySelectorAll<HTMLElement>('[data-cell]')], names = tiles.map(t => t.dataset.cell!);
+    let at = 0;
+    for (const name of names) {
+      const cell = tiles[names.indexOf(name)];
+      if (seen.has(name)) continue;
+      cell.parentElement!.scrollIntoView({ block: 'start' });
+      await frames(2);
+      document.querySelector<HTMLElement>(`#themes [value="${based[++at % based.length]}"]`)!.click();
+      for (let i = 0; i < 5; i++) await null; // what the library does with new markup
+      const cells = tiles.filter(t => t.style.contentVisibility !== 'hidden' && t.parentElement!.style.display !== 'none' && t.querySelector('[data-place]'));
+      for (const c of cells) seen.add(c.dataset.cell!);
+      const few = count(), worn = root.adoptedStyleSheets.slice(0, -1); // the last is the cut: nothing moves
+      await frames(1); // settled(): the whole sheet, and no pause yet
+      const all = [...root.adoptedStyleSheets], whole = look(cells);
+      rules.push([few, count()]);
+      root.adoptedStyleSheets = worn; // the same moment, with the sheets of the frame
+      const first = look(cells);
+      root.adoptedStyleSheets = all;
+      for (const [k, css] of first) if (css !== whole.get(k)) { const other = new Set(whole.get(k)?.split(';')); wrong.push(`${based[at % based.length]} ${k}: ${css.split(';').filter(x => !other.has(x)).slice(0, 4)}`); }
+    }
+    return { wrong, seen: seen.size, rules };
+  });
+  expect(said.wrong.slice(0, 20)).toEqual([]);
+  expect(said.seen, 'each part that the base draws there, on main more than 80').toBeGreaterThan(REACHED ? Object.keys(DESK).length : 80);
+  const middle = said.rules.map(([few, all]) => few / all).sort((a, b) => a - b)[said.rules.length >> 1];
+  console.log(`${said.seen} parts, ${said.rules.length} changes, the rules of the base in the frame are ${(middle * 100).toFixed(0)} % of all in the middle, ${(Math.max(...said.rules.map(([f, a]) => f / a)) * 100).toFixed(0)} % at most`);
+  expect(middle, 'a third of the rules, in the middle').toBeLessThan(.34);
 });
 
 test('the swap changes its sheets together', async ({ page }) => {
