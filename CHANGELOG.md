@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-18.45: charts, points (no version)
-AR-18.45 · 2026-12-29 · 08:28 to TIME
+AR-18.45 · 2026-12-29 · 08:28 to 08:48 UTC · 20 min
 - **`chart` with `data-kind="points"`:** the third kind, for two numbers of each thing. A column with `data-kind="along"` on its head says where each row stands along the foot, and gives that scale its name.
 - **Honest:** no line joins the points. A row with no place is not drawn and is counted in words. Two rows at one point make a larger one.
 - **Right with no colour:** four forms, the main one full and the others open. The front check measures it.
