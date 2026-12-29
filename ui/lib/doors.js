@@ -52,7 +52,7 @@ function draw(el, root, to) {
 /** Under each other the one that closes can stand over the one that opens, and pulls its name up and out of the window. When the slide is over the name is brought back; one that is in view stays where it is. */
 function keep(el, name) {
   if (!el.hasAttribute('data-under')) return;
-  const slides = doorsOf(el).flatMap(door => door.getAnimations()), over = new AbortController(), left = new AbortController();
+  const slides = doorsOf(el).flatMap(door => [door, child(door, 'body')]).flatMap(one => one?.getAnimations() ?? []), over = new AbortController(), left = new AbortController();
   // a person who goes on in the meantime is not pulled back
   for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => left.abort(), { capture: true, passive: true, signal: over.signal });
   Promise.allSettled(slides.map(one => one.finished)).then(() => { over.abort(); if (!left.signal.aborted && name.isConnected && name.getAttribute('aria-expanded') === 'true') name.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });

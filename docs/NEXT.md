@@ -1,5 +1,14 @@
 # Next
 
+**How doors, compare and file preview move (2026-12-29, step AR-23.9):** a theme sets it by one name for each: `--doors-slide`, `--compare-glide`, `--preview-come`. What was decided: the end of `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the merge. No picture is new, for no pixel changed.
+- **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.
+- Backlog, a find: `large-picture` has the same zoom as `compare`, and no name of its own for how it glides.
+- Backlog, a find: some older drawings have a fixed time, as `commands` with 160 ms. The last test of `lib-theme-movement.spec.ts` can read them too, when a row takes them.
+- Backlog: `lib-theme-movement` has no time in `ui/tests/times.json` yet.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox. WebKit runs the new tests in the nightly run.
+
 **Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
 - **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.

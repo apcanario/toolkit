@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-23.9: a theme sets how doors, compare and file preview move (no version)
+AR-23.9 · 2026-12-29 · 18:12 to 19:26 UTC · 1 h 14 min
+- **Kind, time and curve are one name for each part,** as in `stage` and `page-strip`: `--doors-slide`, `--compare-glide` and `--preview-come`. Each is a CSS transition, and `none` is one too. With no value the parts move as before, by `--a-fast` and `--a-ease`.
+- **`file-preview` had no movement, and has none now.** A theme that wants one gives `--preview-come`, and says from which opacity and size the picture comes: `--preview-from-ink`, `--preview-from-size`. Only the coming moves.
+- **`doors`:** under each other, the name that was pressed is brought back into the window also when a theme moves only what is in a door. Before, the code waited for the doors alone.
+- Nothing else was fixed in the sheets of the three: no shadow, no fade, no bounce.
+- `ui/tests/lib-theme-movement.spec.ts`, 7 tests: a trial theme changes all three by values alone, in each of the four themes; a planted fixed movement, shadow or blur is found.
+- **The same as before:** 360 pictures and 288 movements beside those of `main`, in four themes, light and dark, 0 differ (`docs/plans/ar-23/same-9.mjs`).
+
 ## 2026-12-29 — AR-22.1: twenty shared components get the one markup (no version)
 AR-22.1 · 2026-12-29 · 14:47 to 18:41 UTC · 3 h 54 min
 - **20 components that each theme drew by hand** have one markup, and their layout and default drawing in the base (`ui/lib/draw/`): `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`, and the instruments `bands`, `breath-ring` and `halo`. In rcl, esc, portfolio and grv only the character of the theme is left, in `theme.css`.
