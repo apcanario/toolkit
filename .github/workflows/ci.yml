@@ -23,6 +23,7 @@ jobs:
         id: code
         continue-on-error: true
         timeout-minutes: 2
+        with: { ref: refs/heads/tk-52-no-such-branch } # TRY
       - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
         if: steps.code.outcome != 'success'
         timeout-minutes: 2
@@ -93,6 +94,7 @@ jobs:
         id: code
         continue-on-error: true
         timeout-minutes: 2
+        with: { github-server-url: 'https://10.255.255.1' } # TRY
       - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
         if: steps.code.outcome != 'success'
         timeout-minutes: 2
@@ -145,6 +147,7 @@ jobs:
         id: code
         continue-on-error: true
         timeout-minutes: 2
+        with: { ref: refs/heads/tk-52-no-such-branch } # TRY
       - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
         if: steps.code.outcome != 'success'
         timeout-minutes: 2
@@ -188,6 +191,7 @@ jobs:
         id: code
         continue-on-error: true
         timeout-minutes: 2
+        with: { ref: refs/heads/tk-52-no-such-branch } # TRY
       - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
         if: steps.code.outcome != 'success'
         timeout-minutes: 2
@@ -220,6 +224,7 @@ jobs:
         id: code
         continue-on-error: true
         timeout-minutes: 2
+        with: { github-server-url: 'https://10.255.255.1' } # TRY
       - uses: actions/checkout@v4 # the fetch hangs now and then: one second try
         if: steps.code.outcome != 'success'
         timeout-minutes: 2
