@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased — TK-47: two touch tests that came and went (no version)
-TK-47 · 2026-12-29 · 11:33 to @@READY@@ UTC · @@MIN@@ min
+TK-47 · 2026-12-29 · 11:33 to 11:56 UTC · 23 min
 - **Both were faults of the test; no component changed.** Chromium multiplies the places of a test's fingers by the size of the page in its last frame, so a pinch was larger or smaller with each frame between two moves (`lib-steps.spec.ts`). And the page ran for 0.3 s after the stroke of the test, so on a busy machine the finger came to a page that stood, and that is a tap (`lib-radar.spec.ts`).
 - **Now:** the page grows in the last move of the pinch alone, 1.600 times with any wait; and the stroke is always a throw of 2 s, with the radar under the finger and a line that says when the page ran no more. No limit changed.
 - `LATE=1` makes the machine late at the right place in both tests. Two planted faults are new: a pinch that is held, and a mark that turns when a finger stops the page. The causes: `docs/plans/tk-47/README.md`.
