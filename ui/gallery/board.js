@@ -69,6 +69,8 @@ import './compare.js';
 import './stage.js';
 import './handles.js';
 import './undo.js';
+import './page-strip.js';
+import './signature.js';
 import './any-colour.js';
 import './month.js';
 import './date.js';

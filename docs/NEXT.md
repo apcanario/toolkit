@@ -1,5 +1,16 @@
 # Next
 
+**Page strip and signature (2026-12-29, step AR-23.5):** the components `page-strip` and `signature`, drawn by the base in rcl, esc, portfolio and grv. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-5.jpg`, `desktop-5.jpg` and `themes-5.jpg`, and the merge.
+- **For TK-43:** when it is in main, the lines of the two in the shared lists can go to `ui/each/page-strip.json` and `ui/each/signature.json`. The old lists still work.
+- **An element with more than one group of words** (`data-moved`, `data-moved-one`) takes them from `wordsFor(el, count, 'moved')` in `ui/lib/plural.js`.
+- Backlog: a signature that is missing in a form, with an error of its own, as `field` has it.
+- Backlog: to take back the last stroke of a signature, and not all of it.
+- Backlog: pages that come from another document into a strip, between two pages.
+- Backlog: `page-strip` and `move-by-hand` each have about ten lines for the scroll near an edge. One helper would do for both.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Stage (2026-12-29, step AR-23.6):** the component `undo`, the steps of a whole tool back and forward, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-23/README.md`, "Undo". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-6.jpg`, `desktop-6.jpg` and `themes-6.jpg`, and the merge.
 - It stands in the shared lists. When #200 (TK-43) is in main its lines there can go into one file, `ui/each/undo.json`.

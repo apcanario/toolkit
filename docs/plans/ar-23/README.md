@@ -139,3 +139,48 @@ Step AR-23.6, 2026-12-29. One new component of the base, drawn in rcl, esc, port
 - **The last step of `edit-list`, `several-notes` and `text-editor` is as it was.** Not one line of their code changed.
 - **The arrow has corners,** and its mirror is the way forward. From right to left the two change.
 - From memory, for `www.w3.org` was not asked in this step: that a message is said without the focus (WCAG 2.2, 4.1.3).
+
+# Page strip and signature
+
+Step AR-23.5, 2026-12-29. Two new components of the base, drawn in rcl, esc, portfolio and grv. To press: `pages-sign.html`, one file, with the same words in its address, and `pages=200` and `long=1` (each word 40 % longer). The pictures: `phone-5.jpg`, `desktop-5.jpg`, `themes-5.jpg`, made by `pictures-5.mjs`. The time with 200 pages: `frames-5.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Page strip** | Small pages in a grid, to tick, move, turn, delete. It is made for 200 pages, and what is ticked goes together | ticked, in the hand, between two, turned, deleted, no page left |
+| **Signature** | They draw it or type it, and clear it. The app gets it as a picture; the part keeps and sends nothing itself | empty, drawn, typed, a stroke on its way, off |
+
+## What was decided
+
+- **Nothing moves until it is put down.** A line between two pages says where they go. Lost: pages that step aside, as the rows of `move-by-hand` do. In a grid each step moves whole rows, and three pages that go together leave three holes.
+- **A finger takes a page by its grip, the mouse takes it anywhere.** The rest of a page is for the scroll and for the tick. Lost: a long press, which nobody sees.
+- **What goes together comes together,** also when others stood between them: the drag, the arrows and the place that one types do the same.
+- **A place to type.** From page 180 to 3 is one number, and not 177 presses.
+- **The way back is in the part.** A delete is one press, so its way back must be one too. A deleted page is `hidden` and stays in the markup until the app takes it out.
+- **One line says what is ticked and what was done,** to the eye and to the ear. Lost: words for a screen reader alone.
+- **A page stands in a square,** so it has the same room when it is turned.
+- **Two ways to sign, kept apart.** Lost: a field under the paper, where the first letter takes a drawing away.
+- **The strokes are one path in an svg,** on a paper of 600 by 300 units. It has the ink of the theme by day and by night, and is the same on a phone and on a large screen. Lost: a canvas, which has to be drawn again for each change of look and of width.
+- **The picture is black on nothing,** also when the page is dark, for it goes on paper.
+- **The letters of a typed name are those of the device,** `--a-hand`. A face of the library would be one look for all themes. A theme or an app sets `--signature-face`.
+- **A no of the app that comes late takes back its own step,** and what was done since then stays. Lost: the whole state of before, which took accepted steps away too.
+- **The field for the place and the two ways to sign are of no form** (`form=""`): a tool must not stop a form, and must not go out with it.
+
+## 200 pages, measured
+
+At CPU 6x in Chromium here, a window of 1200 by 900 px: `node docs/plans/ar-23/frames-5.mjs`, one run with nothing beside it, 2026-12-29. The time from the press until the next frame is painted.
+
+| Act | rcl | esc |
+|---|---|---|
+| One page from place 3 to 200 | 205 ms | 227 ms |
+| Back again | 180 ms | 194 ms |
+| All ticked | 123 ms | 162 ms |
+| All turned | 240 ms | 250 ms |
+| One tick | 92 ms | 98 ms |
+| One deleted | 181 ms | 183 ms |
+| Dragged for 170 frames, and scrolled by 720 px: the longest frame, and how many over 50 ms | 117 ms, 1 | 117 ms, 1 |
+
+- **Only what moves leaves the page.** One page that goes from one end to the other is one element that is taken out and put in; a test counts it.
+- **Where the pages stand is read one time,** when they are taken up: that is the one long frame. Then a step of the hand changes one or two elements.
+- The pictures here are small drawings. Real ones cost more; `loading="lazy"` brings them when they are near.

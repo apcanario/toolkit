@@ -256,7 +256,7 @@ for (const width of [390, 1440]) test(`from an address with a part, the way back
 for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony pad']]) test(`the ${name.toLowerCase()} in all looks: each tile is its look, with all its words, and plays alone; one mode for all, and the way back`, async ({ page }) => {
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator('#compare-list > li > .one [data-part="touch-pad"]')).toHaveCount(LOOKS.length);
   expect(new URL(page.url()).searchParams.get('part')).toBe(pad);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), s = root.querySelector('[data-el="surface"]')!.getBoundingClientRect(), low = [...root.querySelectorAll('[data-el="lane"]')].map(l => l.getBoundingClientRect().height);
@@ -271,14 +271,14 @@ for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony 
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeInViewport();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeInViewport();
 });
 
 for (const [dial, name] of [['dial', 'Dial'], ['number-drag', 'Number drag'], ['fader', 'Fader']]) test(`the ${name.toLowerCase()} in all looks: each tile is its look, in one place, and turns alone; the fader has its meter; one mode for all, and the way back`, async ({ page }) => {
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator('#compare-list > li > .one [data-part="dial"]')).toHaveCount(LOOKS.length);
   expect(new URL(page.url()).searchParams.get('part')).toBe(dial);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), part = root.querySelector('[data-part]')!, s = part.querySelector('[data-el="surface"]')!.getBoundingClientRect(), wide = part.getBoundingClientRect().width; return { dress: part.className, name: part.querySelector('[data-el="label"]')!.textContent, off: [Math.round(Math.abs((s.x + s.right) / 2 - (box.x + box.right) / 2) * 100 / wide), Math.round((s.y - box.y) * 25 / box.height)].join(), meter: part.querySelectorAll('[data-part="meter"]').length }; }));
@@ -293,13 +293,13 @@ for (const [dial, name] of [['dial', 'Dial'], ['number-drag', 'Number drag'], ['
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 for (const [part, name, count] of [['step-grid', 'Step grid', 24], ['queued-switch', 'Queued switch', 4]] as const) test(`the ${name.toLowerCase()} in all looks: each tile is its look, in one place, with targets of 44 px, and plays alone; one mode for all, and the way back`, async ({ page }) => {
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), hit = [...root.querySelectorAll('[data-el="step"], [data-el="switch"]')].map(s => s.getBoundingClientRect()); return { dress: root.querySelector('[data-part]')!.className, count: hit.length, large: hit.every(r => Math.min(r.width, r.height) >= 43.9), inside: hit.every(r => r.x >= box.x && r.right <= box.right && r.y >= box.y && r.bottom <= box.bottom), place: hit.flatMap(r => [(r.x - box.x) * 100 / box.width, (r.y - box.y) * 100 / box.height]) }; }));
   expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count, large: true, inside: true })));
@@ -310,7 +310,7 @@ for (const [part, name, count] of [['step-grid', 'Step grid', 24], ['queued-swit
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 test('the ball and the thread have the garden of the page in each look: the ball is drawn when one comes to it, and again after a change of the mode; a choice and an open year stay in a change of look', async ({ page }) => {
@@ -428,7 +428,7 @@ for (const [part, name] of [['sphere', 'Sphere'], ['thread', 'Thread']] as const
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), hit = [...root.querySelectorAll('[data-group], [data-open]')].map(s => s.getBoundingClientRect()), first = root.querySelector('[data-el="stage"], [data-disc]')!.getBoundingClientRect(); return { dress: root.querySelector('[data-part]')!.className, count: hit.length, large: hit.every(r => Math.min(r.width, r.height) >= 43.9), place: [first.x - box.x, first.y - box.y] }; }));
   expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count, large: true })));
@@ -440,7 +440,7 @@ for (const [part, name] of [['sphere', 'Sphere'], ['thread', 'Thread']] as const
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 test('the parts of the handbook: a card, a stage and a choice stay in a change of look, the filter shows its tasks, and its sheet is over the page', async ({ page }) => {
@@ -470,7 +470,7 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-el="${part}"][data-part="${part}"]${part === 'task-cards' ? '.tk' : ''}`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll((all, first) => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), at = [...root.querySelectorAll(first)].filter(x => x.checkVisibility()), r = at[0].getBoundingClientRect(); return { dress: root.querySelector('[data-part]')!.className, count: at.length, place: [r.x - box.x, r.y - box.y] }; }), first);
   expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count })));
@@ -482,7 +482,7 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 test('the parts for reading: the page that is read, the words, the lines and the steps stay in a change of look, and the source is over the page', async ({ page }) => {
@@ -515,7 +515,7 @@ for (const [part, name, first, change] of [['trail-reader', 'Trail reader', '[da
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll((all, first) => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), at = [...root.querySelectorAll(first)].filter(x => x.checkVisibility()), r = at[0].getBoundingClientRect(); return { dress: root.querySelector('[data-cell]')!.firstElementChild!.className, count: at.length, place: [r.x - box.x, r.y - box.y] }; }), first);
   expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count })));
@@ -530,7 +530,7 @@ for (const [part, name, first, change] of [['trail-reader', 'Trail reader', '[da
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.locator('#compare-close').focus(); await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 for (const safari of [false, true]) test(`${safari ? 'with no moveBefore, as in Safari: ' : ''}a change of look costs only what one sees: a tile out of view or behind the bar waits, and is left out by the browser; its copies are seen; with the focus in it, it stays`, async ({ page }) => {
@@ -592,7 +592,7 @@ for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Pi
   await tap(own); await expect(own.locator(says)).not.toHaveText(was!);
   const now = await own.locator(says).textContent();
   await theme(page, 'ram').click(); await expect.poll(() => dress(page)).toBe(dressOf('ram')); await expect(own.locator(says), 'what a person did stays in another look').toHaveText(part === 'film' && browserName === 'webkit' ? was! : now!); // Safari has no moveBefore: it loads a frame again that moves, so the film goes back to its still, and says so
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   const tiles = page.locator('#compare-list > li > .one');
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   expect(await tiles.evaluateAll(all => all.map(e => e.shadowRoot!.querySelector('[data-part]')!.className))).toEqual(LOOKS.map(look => classIn(look, part)));
@@ -601,7 +601,7 @@ for (const [part, name] of [['glossary', 'Glossary'], ['picture-dictionary', 'Pi
   await tap(tiles.nth(3)); await expect(tiles.nth(3).locator(says)).not.toHaveText(was!);
   expect((await states()).flatMap((v, i) => v === first[i] ? [] : [i])).toEqual([3]);
   expect(asked).toEqual([]);
-  await page.locator('#compare-close').click(); await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await page.locator('#compare-close').click(); await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 test('the large view of the signs lies over the whole board, the page stays where it is behind it, and Escape goes back to the sign and not out of the view of all looks', async ({ page }) => {
   await page.goto(`${FILE}?part=picture-dictionary&theme=esc&mode=light`);
@@ -639,7 +639,7 @@ test('the clock of the page: it stands until a hand is on the grid or on a switc
 for (const [part, name] of [['radar', 'Radar'], ['bloom', 'Bloom'], ['strip', 'Strip']] as const) test(`the ${name.toLowerCase()} in all looks: each tile is its look, drawn, in one place, and plays alone; one mode for all, and the way back`, async ({ page }) => {
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(); return { dress: root.querySelector('[data-cell]')!.firstElementChild!.className, place: [...root.querySelectorAll('[data-part], [data-el="mark"], [data-el="surface"]')].flatMap(s => { const r = s.getBoundingClientRect(); return [(r.x - box.x) * 100 / box.width, (r.y - box.y) * 100 / box.height, r.width * 100 / box.width]; }) }; }));
   expect(tiles.map(t => t.dress)).toEqual(LOOKS.map(look => classIn(look, part)));
@@ -654,7 +654,7 @@ for (const [part, name] of [['radar', 'Radar'], ['bloom', 'Bloom'], ['strip', 'S
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 test('a change of the mode in esc, which holds its colours back for 0.7 s: at rest the canvas has them too when they are there', async ({ page }) => {
@@ -737,7 +737,7 @@ test('less motion: a hit and a finger on the board move nothing from place to pl
 for (const [part, name] of [['sphere-swap', 'Sphere swap'], ['picked-card', 'Picked card'], ['filter-rail', 'Filter rail']] as const) test(`the ${name.toLowerCase()} in all looks: each tile is its look, and works alone; one mode for all, and the way back`, async ({ page }) => {
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
-  await page.getByRole('button', { name: `${name} in all looks` }).click();
+  await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
   await expect(page.locator(`#compare-list > li > .one [data-part="${part}"]`)).toHaveCount(LOOKS.length);
   expect(await page.locator('#compare-list > li > .one').evaluateAll((all, part) => all.map(e => e.shadowRoot!.querySelector(`[data-part="${part}"]`)!.className), part)).toEqual(LOOKS.map(look => classIn(look, part)));
   const third = page.locator('#compare-list > li').nth(3), others = (selector: string) => page.locator('#compare-list > li').evaluateAll((all, selector) => all.flatMap((li, i) => li.querySelector('.one')!.shadowRoot!.querySelector(selector) ? [i] : []), selector);
@@ -765,7 +765,7 @@ for (const [part, name] of [['sphere-swap', 'Sphere swap'], ['picked-card', 'Pic
   await page.locator('#mode').click();
   expect(new Set(await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.mode)))).toEqual(new Set(['dark']));
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: `${name} in all looks` })).toBeFocused();
+  await expect(page.getByRole('button', { name: `${name} in all looks`, exact: true })).toBeFocused();
 });
 
 /** The contrast of each word in the group: its colour against what is behind it, in the middle of all its points. The words are taken away for the picture: they can lie on glass, on a flame or on a drawing. */

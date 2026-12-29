@@ -121,6 +121,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | reads the small print of a page, a slide or a poster that lies in the page | stage |
 | puts a logo, a stamp or a text on a page, or chooses what stays of a picture | handles |
 | knows a file by how it looks, and opens it | file-preview |
+| puts the pages of a scan in order, turns some and deletes others | page-strip |
+| writes their name under something, by hand or typed | signature |
 | goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
@@ -360,6 +362,11 @@ Ask the question. The first answer is the part at the left.
 | stage, file-preview | Is the file chosen already? | stage: one works on it | file-preview: one looks for it |
 | handles, stage | Does a person change something on the work? | handles: it has a box with a place and a size | stage: one only looks |
 | handles, move-by-hand | Is it a place in px? | handles | move-by-hand: a place in a list |
+| page-strip, move-by-hand | Does one know them by how they look? | page-strip: small pages in a grid | move-by-hand: rows with a name |
+| page-strip, pick-rows | Are they pages, or records with values? | page-strip: pages | pick-rows: records in a table |
+| page-strip, stage | Is it about the order, or about what is in one? | page-strip: all of them, small | stage: one, to read |
+| signature, field | Must it be a picture of the name? | signature: for a paper | field: the name as text |
+| signature, checkbox | Is a yes enough? | checkbox | signature |
 | qr-code, copy | On which device does the person need it? | qr-code: on the phone | copy: on this one |
 | picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
 | picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |
