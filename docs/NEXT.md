@@ -5,7 +5,7 @@
 - **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
 - Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
 - **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
-- Backlog: the front check looks at `link` and `table` of these 20 alone. The other 18 are in the test of the app and in their own tests.
+- For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
 - Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
 - Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
 - Backlog, a find: "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then, also on 400b744e (3 of 10 runs there, at the first test of a worker). The cause is not known.

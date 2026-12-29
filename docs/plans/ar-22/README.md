@@ -26,7 +26,8 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 4. Delete its markup in the four, and take its rules out of their sheets: `docs/plans/ar-21/dead.py`.
 5. A place in `ui/gallery/board_places.css`, and what only one theme has in its `theme.css`.
 6. Add it to `SHARED` in `ui/tests/lib-example.spec.ts`: the app holds it in 14 themes, by day and by night, at 390, 1024 and 1440 px, large and dense, under a hand and a press, with words 40 percent longer.
-7. The pixels before and after: `dump.py`, `same.mjs` and `pictures.mjs` here. Add the name in `dump.py` and in `page.mjs`.
+7. The state `dense` in the contract, the name in `HANDLED` of `ui/front-check.mjs`, and then the front check in the four: `node front-check.mjs fronts/<look> --part <name>`. It looks at each component. For these 20 it found 63 faults that the test of the app did not see: targets under 24 px in the dense size, a press that did not show in the loud link of the reader, a drawer that left its tile.
+8. The pixels before and after: `dump.py`, `same.mjs` and `pictures.mjs` here. Add the name in `dump.py` and in `page.mjs`.
 
 **What `take.py` does now.** In the four, and in the ten themes from values alone, it gives the one markup. The ten get their old drawing beside it, for a page made before that has it in a `[data-cell]`. "Make your kit" does not know themes of values alone yet, so it asks for the drawing by hand (`by_hand`).
 

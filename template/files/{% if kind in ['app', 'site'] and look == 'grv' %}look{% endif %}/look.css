@@ -3768,6 +3768,9 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root:root :where([data-part="table"]:not([data-part="work-table"] *)):where(:not([class])) { --a-line: var(--wline); --a-soft: color-mix(in srgb, var(--wtx) 5%, transparent); --a-hit: calc(44px - 16px * var(--a-dense)); }
 :root:root:root :where([data-cell] > [data-place="table"]):where(:not([class])) { --a-focus: var(--wtx); }
 :root:root:root :where([data-part="edit-list"]):where(:not([class])) { --a-field: var(--body); }
+:root:root:root :where([data-part="edit-list"] :is([data-el="name"], [data-el="field"]):focus-visible):where(:not([class])) { outline-offset: 1.5px; }
+:root:root:root :where(:is([data-part="contents"] + [data-el="pane"], [data-part="wide"]):focus-visible):where(:not([class])) { outline-color: var(--ink); outline-offset: 1.5px; }
+:root:root:root :where([data-part="tick-row"][aria-pressed="true"]):where(:not([class])) { --a-focus: var(--on); }
 :root:root:root :where([data-part="grouped-list"] [data-el="rows"]):where(:not([class])) { --a-line: var(--wline); }
 :root:root:root :where([data-part="drawer"]):where(:not([class])) { --a-size-large: calc(22px - 4px * var(--a-dense)); }
 :root:root:root :where(:is([data-part="hidden-controls"] > button, [data-part="reader"] > [data-el="step"] > [data-el="link"])):where(:not([class])) { --a-ink: var(--ink); }
