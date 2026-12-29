@@ -36,7 +36,7 @@ curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
 ```
 <!-- /ready -->
 
-**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there, for each theme has another one. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
+**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
 
 ```html
 <!doctype html>
@@ -87,7 +87,11 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 
 `scenes` is another case: its page says how it is drawn.
 
-**5. Know the box, or the page breaks.** The markup of each component stands in a `<div data-cell="…">`. The theme draws only what is in one. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
+**5. Know the box, or the page breaks.** Look at the first line of the markup.
+
+**No `<div data-cell`:** the component stands in the page as any element. Leave out the box, and give it no `height`: it grows with what is in it. Keep each `data-part` and `data-el`. It takes its colours, corners and typefaces from names that begin with `--a-`, the same in each theme: `:root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff }`, after `look.css`. One that stands in the box of another component needs `data-place` on itself. Another theme needs no new markup for it, when its file there has no `<div data-cell` too. An app made of these alone can take the ground and the letters of its page from the same names: `body { background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.45 var(--a-font) }`.
+
+**A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
 - **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.

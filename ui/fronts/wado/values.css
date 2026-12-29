@@ -1,0 +1,8 @@
+/* wado over the base, from values alone: a quiet sheet with soft corners, heavy words, and the red of the belt. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--bg); --a-over: var(--bg-card); --a-ink: var(--text-primary); --a-quiet: var(--text-secondary); --a-line: var(--border-active); --a-edge: var(--text-muted); --a-control: var(--bg-card); --a-field-edge: var(--text-muted); --a-quiet-soft: var(--text-primary);
+  --a-accent: var(--accent-red); --a-on-accent: var(--bg); --a-full: var(--text-primary); --a-on-full: var(--bg); --a-mark: var(--accent-red); --a-mark-main: var(--bg); --a-focus: var(--accent-ink); --a-bad: var(--accent-ink);
+  --a-font: var(--sans); --a-font-data: var(--sans); --a-weight-control: 700; --a-weight-head: 800; --a-weight-number: 800; --a-size-head: calc(30px - 7px * var(--a-dense)); --a-size-number: calc(40px - 10px * var(--a-dense)); --a-track-head: -.02em;
+  --a-corner: var(--tile-radius); --a-corner-control: 999px; --a-inset: 14px;
+}
+[data-mode="light"] { --a-on-accent: var(--on-accent); --a-mark-main: var(--on-accent); }

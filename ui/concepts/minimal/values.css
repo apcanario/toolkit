@@ -1,0 +1,6 @@
+/* minimal over the base, from values alone: one face, one weight, two sizes, no box, and black acts first. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--paper); --a-ink: var(--ink); --a-quiet: color-mix(in srgb, var(--ink) 72%, var(--paper)); --a-line: var(--thin); --a-edge: transparent; --a-edge-box: var(--ink); --a-control: color-mix(in srgb, var(--ink) 7%, var(--paper)); --a-field: transparent; --a-field-edge: var(--ink); --a-quiet-soft: var(--ink);
+  --a-accent: var(--ink); --a-on-accent: var(--paper); --a-full: var(--ink); --a-on-full: var(--paper); --a-mark: var(--hand); --a-mark-main: var(--hand); --a-focus: var(--hand); --a-fault: var(--hand); --a-on-fault: var(--on-hand); --a-bad: var(--hand);
+  --a-font: var(--face); --a-weight: var(--weight); --a-weight-control: var(--weight); --a-weight-head: var(--weight); --a-weight-number: var(--weight); --a-size-head: calc(52px - 22px * var(--a-dense)); --a-leading-head: .96; --a-track-head: -.045em; --a-size-title: calc(28px - 8px * var(--a-dense)); --a-size-number: calc(56px - 22px * var(--a-dense)); --a-track-number: -.05em;
+}
