@@ -4,7 +4,6 @@
   "source": "Technique G1 of WCAG 2.2, and the comparison with other kits of 28 December 2026 (AR-24.9): Carbon has it. The element `skip` of `top-bar` did the same before, for that bar alone",
   "elements": {
     "skip-link": "a native link to the id of the content (href=\"#content\"), the first thing in the page that takes the focus. It is the part",
-    "nav": "not of the part: what the link jumps past, as a side-nav or a head with links",
     "content": "not of the part: what the link names, as a rule a native main with that id. It needs no tabindex"
   },
   "layout": "skip-link.css: over the start of the page, on top of a bar that stays there. It takes no room",
