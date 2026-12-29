@@ -1693,6 +1693,35 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.41: a text editor
+
+To press: `day-report.html`, one file (`build-41.py`). The report of a day in a bakery, and beside it the same text as the next shift reads it, with a switch for the four themes that the base draws. The address picks: `day-report.html?look=esc&mode=dark&size=dense&paste=1` (all of it: the head of `build-41.py`).
+
+| | |
+|---|---|
+| On a phone, light and dark, before and after | `phone-41.jpg` |
+| At 1024 and 1440 px | `desktop-41.jpg` |
+| In esc, portfolio and grv | `themes-41.jpg` |
+
+## Decided
+
+- **What comes in is read as data and drawn anew.** No list of what is bad, for such a list has a hole one day. `read()` takes words and nine tags from nodes that lie in no page; `draw()` makes new ones. Lost: to clean the HTML as a string.
+- **The value stands in a native textarea,** and not in the area. So a text that was saved is read before it is in the page, and `required`, a reset and a list of errors work with no code of their own.
+- **The browser types the letters, and all else is a change of the data.** The old commands of the browser (`execCommand`) give other nodes in each one. The price: a way back of our own.
+- **Nine tags.** No pictures, tables, colours or quotes: each needs a drawing in each theme and a rule of its own.
+- **An address is http, https, mailto or tel, and whole.** One such as `/logout` was right on another page, and would lead into the app here.
+- **The box for a link hangs on its words** and not on its tool: on a phone it lay over them.
+- **A tool by key keeps the focus, by press the text has it.** Escape in the bar goes back to the text.
+- **An editor that was finished by others,** as the short list of AR-17 said, was not taken: the library has no package of others in it.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-text-editor
+cd ui && npx playwright test front-check -g "text editor"
+node docs/plans/ar-18/faults-41.mjs                             # 42 planted faults of the library, each is found
+```
+
 # AR-18.39: a name with @, and a foot bar
 
 To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with a switch for the four themes that the base draws. The address picks: `name-foot.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&text=Ask%20%40mi&at=orders` (what each does: the head of `build-39.py`).

@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.41: a text editor
+- **Changed:** `text-editor`, a field for a text with headings, lists, bold, italic and links, with its tools in a bar.
+- **Decision:** what is pasted is read as data and drawn anew, with new nodes of nine kinds. Lost: a list of what is bad, which has a hole one day. The value stands in a native textarea, so a text that was saved is cleaned before it is in the page.
+- **Numbers:** 42 pieces of foreign code, each by a paste, a drop, a keyboard and a saved text (`ui/tests/lib-text-editor.spec.ts`): none ran, none was fetched. 42 planted faults in the code (`docs/plans/ar-18/faults-41.mjs`) and 4 in the look, each found. A letter in a text of 1,000 lines takes 7 ms, and 1 ms in the browser alone. No theme adds a rule.
+- **Went wrong:** a letter took 58 ms at first: the browser broke the hidden value into lines one letter wide. The box for a link lay over the words that it was for, on a phone. And "Heading" stayed marked in the bar when one had gone on: a picture showed it, no test did, and now one does.
+- **Picture:** `docs/plans/ar-18/phone-41.jpg`, `docs/plans/ar-18/desktop-41.jpg`, `docs/plans/ar-18/themes-41.jpg`
+
 ### AR-18.39: a name with @, and a foot bar
 - **Changed:** `at-name`, a text in which a sign opens a list of people or things; and `foot-bar`, the main places of an app at the foot of a phone.
 - **Decision:** the list hangs on the field, as wide as it is, and stands still while one writes. Lost: a list at the letter, which jumps with each word and has no room on a phone. A name is plain words in the text, read again at each letter. Lost: hidden marks in the text, which break when a person changes a letter.

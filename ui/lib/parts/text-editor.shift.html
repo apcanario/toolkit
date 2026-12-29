@@ -55,5 +55,5 @@ mount(document);
 const part = document.querySelector('[data-part="text-editor"]'), state = document.getElementById('state');
 let late;
 // an invented app: it keeps the text a second after the last letter, and says so
-part.addEventListener('input', () => { state.textContent = 'Not saved yet'; clearTimeout(late); late = setTimeout(() => { sessionStorage.setItem('report', htmlOf(part)); state.textContent = 'Draft saved'; }, 1000); });
+part.querySelector('[data-el="area"]').addEventListener('input', () => { state.textContent = 'Not saved yet'; clearTimeout(late); late = setTimeout(() => { sessionStorage.setItem('report', htmlOf(part)); state.textContent = 'Draft saved'; }, 1000); });
 </script>

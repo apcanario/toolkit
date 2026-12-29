@@ -43,7 +43,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
-    "input": "at the area, for each change. The value is read with htmlOf()",
+    "input": "at the area, for each change. The value is read with htmlOf(). The address in the box says input too, so listen at the area",
     "change": "at the input, when the person leaves the part and the text is another one",
     "partchange": "{html, lost, files}, before a paste or a drop goes in: html is clean already, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
     "sync(part)": "the app calls it after it writes the value of the input in code"

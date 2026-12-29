@@ -1,5 +1,15 @@
 # Next
 
+**Text editor (2026-12-29, step AR-18.41):** the component `text-editor`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.41. Built on AR-18.39. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-41.jpg`, `desktop-41.jpg` and `themes-41.jpg`, and the merge.
+- Backlog: "- " and "1. " at the beginning of a line make a list, and `**` makes bold.
+- Backlog: words that one drags to another place in the text. Today nothing can be dragged out of it.
+- Backlog: a paste in a page with the rule `require-trusted-types-for 'script'`. The browser refuses to read HTML there, so nothing comes in.
+- Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
+- Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A name with @, and a foot bar (2026-12-29, step AR-18.39):** the components `at-name` and `foot-bar`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.39. Built on AR-18.38 and AR-18.17. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-39.jpg`, `desktop-39.jpg` and `themes-39.jpg`, and the merge.
 - Backlog: a button that writes the sign, for one who does not find `@` on a phone.

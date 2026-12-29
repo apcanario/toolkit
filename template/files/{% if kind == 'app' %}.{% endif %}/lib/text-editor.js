@@ -292,7 +292,7 @@ define(PART, {
     beforeinput(e) { const el = inArea(e); if (el && !e.defaultPrevented) before(el, e); },
     input(e) { const el = inArea(e); if (!el || worldOf(el).quiet || worldOf(el).composing || e.isComposing) return; hideIt(named(el, 'lost'), true); typed(el, e.inputType, e.data); },
     // letters that are put together, as in Japanese or on a phone: nothing is drawn under the hand
-    compositionstart(e) { const el = inArea(e); if (!el) return; const w = worldOf(el); if (!w.start) begin(el, look(el)); w.composing = true; },
+    compositionstart(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = true; },
     compositionend(e) { const el = inArea(e); if (!el) return; worldOf(el).composing = false; typed(el, 'insertCompositionText'); },
     paste(e) { const el = inArea(e); if (!el || e.defaultPrevented || !e.clipboardData) return; e.preventDefault(); if (can(el)) come(el, e.clipboardData, look(el)); },
     dragstart(e) { if (inArea(e)) e.preventDefault(); },
@@ -357,6 +357,7 @@ define(PART, {
       shared.beforetoggle(e, root);
       if (e.target.matches?.(BOX) && e.newState === 'closed') { globalThis.CSS?.highlights?.delete(LIT); }
     },
-    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of [...all(target, MINE), ...outside(target, MINE)]) load(el); }); },
+    // core.js brings those in the form in line; one can stand outside of it
+    reset(e) { const { target } = e; setTimeout(() => { if (!e.defaultPrevented) for (const el of outside(target, MINE)) load(el); }); },
   },
 });

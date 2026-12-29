@@ -77,7 +77,7 @@ look(asked.get('look') ?? 'rcl'); root.addEventListener('click', e => {{ const t
 $core.mount(root);
 // the reader gets clean nodes too: from the same function, and not from the area
 const show = () => $('reads').replaceChildren($rich_text.cleanNodes($text_editor.htmlOf(part)));
-part.addEventListener('input', () => {{ show(); $('says').textContent = 'Not saved yet'; }}); show();
+area.addEventListener('input', () => {{ show(); $('says').textContent = 'Not saved yet'; }}); show();
 $('send').addEventListener('click', () => {{ if (input.checkValidity()) $('says').textContent = 'Saved'; else area.focus(); }}); // an invented app: it stores nothing
 const mark = words => {{ const walk = document.createTreeWalker(area, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.includes(words)) {{ area.focus(); (root.getSelection?.() ?? getSelection()).setBaseAndExtent(n, n.data.indexOf(words), n, n.data.indexOf(words) + words.length); return; }} }};
 if (asked.has('mark')) mark(asked.get('mark'));

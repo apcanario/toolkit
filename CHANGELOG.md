@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-18.41: a text editor (no version)
+AR-18.41 · 2026-12-29 · 02:34 to TIME
+- **`text-editor`:** a field for a longer text with headings, lists, bold, italic and links, with the tools in a `toolbar` over it. By key too: Ctrl B, I, K, Z. A word, a tool and a paste are each one step of the way back.
+- **A paste brings no foreign code into the page.** It is read as data and drawn anew, with new nodes: nine tags, and no attribute but the address of a link. The same holds for a drop, for a keyboard that puts in more than letters, and for a text that was saved. Nothing is fetched. A picture is left out, and a line says so.
+- **The value** is that of a native textarea that nobody sees: it goes with the form, can be required, and comes back with a reset. `cleanNodes()` of `rich-text.js` gives clean nodes for a page that shows such a text.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. No theme has a line of its own. The 11 others and the starter say "not drawn yet".
+- **`take.py`** keeps a rule for `::highlight(name)`; before, the browser dropped it. **The front check** knows the editor.
+- To press, with a switch for the four themes: `docs/plans/ar-18/day-report.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
 AR-18.39 · 2026-12-29 · 01:38 to 02:28 UTC · 50 min
 - **`at-name`:** while a person writes, `@` opens a list of people under the field, and another sign, as `#`, a list of things. The letters make it shorter, the first name is marked, and Enter or Tab puts it into the text. The form gets the text, and beside it the values of those who are named. The names are in the markup, or the app finds them.
