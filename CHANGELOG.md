@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-21.6: the thirteen of the frame (no version)
-AR-21.6 · 2026-12-29 · 02:29 to 06:32 UTC · 243 min (122 min of it a wait for the checks, for TK-37 and for AR-21.5)
+AR-21.6 · 2026-12-29 · 02:29 to 07:05 UTC · 276 min (141 min of it a wait for the checks, for TK-37 and for AR-21.5)
 - **One markup in rcl, esc, portfolio and grv** for `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour`. Until now rcl alone drew them. With them a whole page changes its theme with one line: `docs/plans/ar-21/frame.mjs` puts one together and takes its picture.
 - **New in the markup:** the first act of `page-head`, and `Next` and `Done` of `tour`, say `data-kind="main"`. The button "More" of `page-head` is a `data-part="button"`. The button of `top-bar` that shows a lens and no word says `data-sign="lens"`.
 - **New names for a theme:** the quiet ink on the soft ground (`--a-quiet-soft`), nine squares and a step up as signs.

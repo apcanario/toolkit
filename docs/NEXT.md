@@ -6,6 +6,7 @@
 - For AR-21.8: `docs/plans/ar-21/frame.mjs` puts a page together from eleven of these with `take.py`, and with `TABLE=1` the tables too. The example app can begin there.
 - Backlog, a find: an app with `p { text-transform: uppercase }` changes the hint and the error of a `field`: they have no `text-transform` of their own in `ui/lib/draw/field.css`.
 - Backlog, a find: with one level at a time `pick-in-levels` keeps the line at the side of a level that has none beside it. rcl had it before.
+- Backlog, a find: the test "one part in all looks: a list at 390 px" of `board.spec.ts` goes through all components in one go and may take 120 s. Alone it takes 78 s, on GitHub 72, and with four tests beside it on one machine it was over. With each new component it takes longer; by halves, as `swap-layout.spec.ts`, it would have room.
 - For who compares with `same.mjs`: `pick-in-levels` with the views 8 and 9 in one call can stop at a line that is not there. One call for each of the two goes through.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
