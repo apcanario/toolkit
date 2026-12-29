@@ -844,3 +844,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the release is built from a commit before the base (AR-21), and not from `main`: with eight of the components on the new markup a user would have to change a page two times. Lost: to wait for the whole base, for the search and the menu were ready.
 - **Numbers:** 121 components in 15 looks, taken with 0.4.0 and updated: 0 files gone, 0 markups changed, 13 of 15 style sheets the same (`CHANGELOG.md`).
 - **Went wrong:** the first text said "Nothing breaks", as in 0.4.0, and again a fresh reviewer read a script and found one: a repair of `message.js` frees a button that an app with progress in its message wants busy. The first trial of the update said that no file at all had changed. It had compared 0.4.0 with itself, for `take.py` in a clone takes the files of the commit and not of the folder. Two repairs that a user sees stood in no line of the changelog of the library.
+
+## 2026-12-29
+
+### TK-36: the board does not move when its letters come late
+- **Changed:** the board of the library, and no component. The first look is drawn in stand-in letters as wide as its own until those come, and the first picture waits until all switches are there.
+- **Decision:** letters of the same width, for they help however late the real ones come. Lost: to ask for the letters first, which makes the time shorter and leaves the fault; and to let the script wait for them, for then no part answers a hand on a slow line. For the switches lost: a width kept free in the CSS, which helps at one width of the page alone.
+- **Numbers:** with the letters 700 ms late 80 of 80 loads over the limit of 0.01 before, 0 of 80 after; the largest 0.01255 before and 0.00166 after (`CHANGELOG.md`). The limit is the same.
+- **Went wrong:** the first measurements showed nothing, for the machine had Inter, the letters of the look, as those of its system. The first repair left one load at 0.0078, which was a second fault. The repair of that one did nothing at first: the browser goes on at the start of the element that `rel="expect"` names, and not at its end.
+- **Picture:** none, for the last picture is the same to the pixel.

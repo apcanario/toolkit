@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — TK-36: the board does not move when its letters come late (no version)
+TK-36 · 2026-12-29 · 01:07 to @@ UTC · @@ min
+- **Why `board.spec.ts` ("no cell moves while the looks change in one page", 1440 px) was red now and then, with 0.010732827620643648:** the first look was measured in the letters of the system. "Approve, Send back, Decline" had no room in a line then, and `button-group` put them under each other (0.0070281). When Inter came, they went back (0.0037047). The sum is the number of GitHub, to the last digit. A machine that has Inter does not show it.
+- **Stand-in letters:** Arial, Liberation Sans or Roboto, and Times New Roman or Liberation Serif, made as wide and as high as the two families of esc, stand behind them on the board (`STAND_INS` in `ui/gallery/board_build.py`). No component and no theme changed.
+- **A second fault in the same number:** in a page that comes in pieces the first group of the switches took the room of the second, and gave it back (up to 0.0094 alone). The first picture waits until both are there: `<link rel="expect">` in `ui/gallery/board.template`.
+- **Numbers,** 1440 px, on a machine with no Inter, the letters 700 ms late: before, 80 of 80 loads were over the limit of 0.01, at most 0.01255; after, 0 of 80, at most 0.00166 (40 with the CPU as it is, 40 with it 4 times slower). No limit changed. The last picture is the same to the pixel at 390 and 1440 px, in both forms.
+- **Six new tests** hold the letters back, and stop the page in the middle of its switches, at three widths each. A tile that was moved on purpose is found, by the old test too (0.0256).
+
 ## 2026-12-28 — AR-21.3: the twelve that open over the page (no version)
 AR-21.3 · 2026-12-28 · 18:20 to 22:44 UTC · 4 h 24 min (in it about 100 min of wait for checks)
 - **Twelve more with one markup:** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar`. With the eight of AR-21.2 that is 20 in rcl, esc, portfolio and grv. The twelve files of markup went out of rcl, and 51 lines of its CSS.
