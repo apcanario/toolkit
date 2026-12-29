@@ -27,14 +27,15 @@ for name in sorted(at.there):
     if not kind or "." in kind[2] or f"ui/concepts/{look}/{'markup' if kind[1] == 'parts' else 'instruments'}/{kind[2]}.html" not in at.there: continue
     parts = sorted(set(re.findall(r'data-part="([\\w-]+)"', text(name)))) if kind[1] == "instruments" else [kind[2]]
     got = take.look_of(look, parts, at)
-    one = got[f"look/markup/{kind[2]}.html"].decode()
+    # what the base draws too has the one markup now (AR-22). An older page has the drawing by hand in its cell: that markup, with the CSS that a person gets today
+    one = take.look_of(look, parts, at, by_hand=True)[f"look/markup/{kind[2]}.html"].decode()
     layout = "".join(text(n) for n in ["ui/lib/lib.css", "ui/lib/instruments/instruments.css", *(f"ui/lib/{folder}{p}.css" for folder in ("", "instruments/") for p in parts)] if n in at.there)
     contract = f"ui/lib/instruments/{kind[2]}.json"
     shared = json.loads(text(contract)).get("drawn_in", kind[2]) if contract in at.there else kind[2]
     drawn = next((s for s in (f"ui/concepts/{look}/instruments/{n}.css" for n in (kind[2], parts[0], shared)) if s in at.there), None) if kind[1] == "instruments" else None
     # a part that holds another one (two spheres) has the CSS of that one too, as ui/gallery/board_build.py gives it
     held = [s for p in parts if p != kind[2] and f'<div data-el="{p}"></div>' in text(f"ui/concepts/{look}/instruments/{kind[2]}.html") and (s := f"ui/concepts/{look}/instruments/{p}.css") in at.there] if kind[1] == "instruments" else []
-    out[kind[2]] = {"html": got[f"look/markup/{kind[2]}.html"].decode(), "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (extra if "x-g" in one else "") + (reading if "r-g" in one else "") + "".join(take.apart(text(s))[1] for s in [*held, drawn] if s)}
+    out[kind[2]] = {"html": one, "css": re.sub(r"@import [^;]*;", "", got["look/look.css"].decode()), "layout": layout, "gallery": whole + (extra if "x-g" in one else "") + (reading if "r-g" in one else "") + "".join(take.apart(text(s))[1] for s in [*held, drawn] if s)}
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 
