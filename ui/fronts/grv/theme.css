@@ -62,6 +62,8 @@
 [data-part="radio"] [data-el="box"]:checked { background: var(--win); color: var(--teal); }
 @media (forced-colors: none) { [data-part="switch-field"] [data-el="input"] { background: var(--win); } [data-part="switch-field"] [data-el="input"]::before { background: var(--cap); } [data-part="switch-field"] [data-el="input"]:checked { background: var(--teal); } }
 [data-part="switch-field"] [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
+/* AR-23.2: a button of grv has no edge, and in a row it has no ground either */
+[data-part="upload"] [data-el="save"] { --a-edge: var(--a-ink); }
 /* what one takes from a list, a day and a time are keys on a plate; one that is on has its colour, and one that is off is a hole in the plate. With forced colours they are as the base has them */
 @media (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"], :is([data-part="date-range"], [data-part="month"]) [data-el="day"], [data-part="time-field"] [data-el="option"] { border-color: transparent; border-radius: var(--r); background: var(--key); box-shadow: inset 0 0 0 1.5px var(--body); } }
 @media (hover: hover) and (forced-colors: none) { :is([data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) [data-el="option"]:hover, :is([data-part="date-range"], [data-part="month"]) [data-el="day"]:hover, [data-part="time-field"] [data-el="option"]:hover { background: linear-gradient(var(--a-soft) 0 0), var(--key); } }

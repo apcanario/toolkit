@@ -7,6 +7,7 @@
     { "say": "the first page of an app shows its places, each with a picture and some words", "seen": "wado-ryu site/index.html: NavTile(), at 5b5b03a" }
   ],
   "not_when": [
+    { "say": "it is a file, with a name and a size and no words of its own", "instead": "file-preview", "why": "it shows the picture or the first page, and says when there is none" },
     { "say": "there are many, and a person looks for one by its name or its number", "instead": "row", "why": "in lines the names stand under each other, and the eye goes down; cards make it jump" },
     { "say": "one of them stays chosen", "instead": "choice", "why": "a card has no state that says which of them it is. The items of a choice can hold a picture" },
     { "say": "more of it opens in the same place", "instead": "disclosure", "why": "nothing in a card is folded" },
@@ -42,6 +43,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["row", "choice", "disclosure"],
+  "related": ["row", "choice", "disclosure", "file-preview"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }

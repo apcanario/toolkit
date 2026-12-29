@@ -11,6 +11,28 @@
 - Backlog, a find: "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then, also on 400b744e (3 of 10 runs there, at the first test of a worker). The cause is not known.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**Stage (2026-12-29, step AR-23.3):** the component `stage`, the place where the work lies, drawn by the base in rcl, esc, portfolio and grv. It stands on `ui/lib/zoom.js`. What was decided and measured: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-3.jpg`, `desktop-3.jpg` and `themes-3.jpg`, and the merge.
+- **A component whose work has many words** writes its place on the two elements that move, and by no name that goes down. `node docs/plans/ar-23/frames-3.mjs` says what each way costs.
+- **`stage` is a component and an engine too** (`engines/stage/`, a canvas with its frames). `take.py stage` brings the component, and the engine with `--engines`. Backlog: another name for the engine, with the next version.
+- Backlog: links that can be pressed and words that can be marked on the work.
+- Backlog: more than one page under each other on one stage, of which those that one sees are drawn.
+- Backlog: a turn by 90 degrees, as `large-picture` has it.
+- Backlog, a find: `bloom: a swipe that begins on the live part` in `ui/tests/lib-docs.spec.ts` is red now and then, on the commit before this row too. The page ends 61 to 109 px under the place where the test begins, and it asks for 100.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run, but for the one that counts elements, which only Chromium tells.
+
+**File preview, and what upload and progress got (2026-12-29, step AR-23.2):** the component `file-preview`, drawn by the base in rcl, esc, portfolio and grv; one file that fills an `upload`, a paste, a function that saves, a progress outside its row; and `--at` on `progress`. What was decided: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-2.jpg`, `desktop-2.jpg` and `themes-2.jpg`, and the merge.
+- **A number or a size in the words of the page** comes from `number()` and `sizeOf()` of `ui/lib/file-preview.js`. `upload` takes them there, so `take.py upload` brings that component too.
+- **`progress` is drawn in the four themes since AR-21.7,** so a drawing of your own from `--at` stands beside it, and not in its place.
+- Backlog: a button "Paste" for a phone, which has no key for it. The browser asks the person first.
+- Backlog: the small picture in the rows of an upload with many files. The code fills a `file-preview` in any row; the drawing has a place for it only where one file fills the area.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` look for a markup file of esc that went away with AR-21.4, so they stop.
+- Backlog, a find: planted fault 2 of `docs/plans/ar-18/faults-8.mjs` finds nothing to change in `said.js`.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **One app, 14 themes (2026-12-29, step AR-21.8):** the last part of AR-21. An example app of 20 components in `ui/example/`, ten themes from values alone (`values.css`), and one test in all 14. The report: `docs/plans/ar-21/report.md`. No version.
 - **Waits for Pedro:** the page `docs/plans/ar-21/app.html`, the pictures `phone-8.jpg`, `middle-8.jpg`, `desktop-8.jpg` and `themes-8.jpg` beside it, and the merge.
 - **To decide, for Pedro:** nine of 180 comparisons say that two of the ten are one look (the highest: `top-bar` of minimal and scifi, 88 %, where 80 % is the limit; colour does not count). Is that right for a client's theme, or does each get a few rules of its own?
