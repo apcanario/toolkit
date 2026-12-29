@@ -56,6 +56,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-el="entire"][hidden], [data-el="every"][hidden]')) continue;
           // the button for a first rule comes when there is none, and a test that asks for no value has no field
           if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
+          // what stands in the place of a list with nothing in it
+          if (e.matches('[data-part="two-lists"] [hidden]')) continue;
           // what is said about a write that is on its way or failed, and a list with nothing in it
           if (e.closest('[data-part="comments"] [hidden]')) continue;
           // the word "New" at a note that was seen, and the words for a list with none
