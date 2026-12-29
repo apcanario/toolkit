@@ -28,7 +28,9 @@ BODY = f"""<main data-place="page"><div class="over"><p>Mill Bakery</p><div clas
 <div class="foot"><button type="button" data-part="button" data-kind="main" id="send">Send</button><p id="who" class="new"></p></div></section>
 <section><h2>Goes out today</h2><ul class="flat">{"".join(f'<li><span><b>{n}</b><span>{what}</span></span><time>{at}</time></li>' for n, what, at in ORDERS)}</ul></section></main>
 <div class="new" id="bar">{bare("foot-bar")}</div>"""
-OWN = """[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 16px * var(--a-dense)); min-height: 100vh; padding: 32px 32px calc(32px + var(--foot, 0px)); background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+OWN = """/* the page is no tile of the board: it has no corner */
+.root > [data-place="page"] { border-radius: 0 !important; }
+[data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(48px - 16px * var(--a-dense)); min-height: 100vh; padding: 32px 32px calc(32px + var(--foot, 0px)); background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
 :is(h1, h2) { margin: 0 0 16px; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 .foot { display: flex; align-items: center; gap: 16px; margin-top: 8px; } .foot p { margin: 0; color: var(--a-quiet); }

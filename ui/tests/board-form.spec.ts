@@ -9,8 +9,9 @@ const theme = (page: Page, name: string) => page.locator(`#themes [value="${name
 let noise: string[] = [];
 test.beforeEach(({ page }) => { noise = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); }); page.on('pageerror', e => noise.push(String(e))); });
 test.afterEach(() => { expect(noise).toEqual([]); });
-/** The class of the first input: that of the look that dresses the group now. */
-const dress = (page: Page) => page.locator('#grid').evaluate(h => h.shadowRoot!.querySelector('[data-item="text-field"] [data-el="input"]')!.className);
+/** What the look put into the tile of the text field: its classes, or the place of a look that the base draws, which has no class. Two looks of the base have the same. */
+const DRESS = `[...tile.querySelectorAll('[data-cell] *')].map(e => e.className + (e.dataset.place ?? '')).join('|')`;
+const dress = (page: Page) => page.locator('#grid').evaluate((h, sign) => new Function('tile', `return ${sign}`)(h.shadowRoot!.querySelector('[data-item="text-field"]')) as string, DRESS);
 
 for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`${width} px: in ${columns} columns, one place in each look and mode, and each control is 44 px or more and in its tile`, async ({ page }) => {
   test.slow();
@@ -36,6 +37,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.closest('[popover]:not(:popover-open), dialog:not([open])') || cell.hasAttribute('data-board-waits')) continue;
           // the value of a combobox: an input that nobody sees
           if (e.matches('[data-el="value"][hidden]')) continue;
+          // the button for a new QR code: it comes when the code is too old. The front check measures it then
+          if (e.matches('[data-part="qr-code"] [data-el="again"][hidden]')) continue;
           // the value of a pick in levels: an input that nobody sees and no key reaches. The button in the same field is measured
           if (e.matches('[data-part="pick-in-levels"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // a tool with no room in the row is in the menu
@@ -58,6 +61,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) test(`
           if (e.matches('[data-part="filter-rules"] [hidden]')) continue;
           // the values that go with the form: an input that nobody sees
           if (e.matches('[data-part="two-lists"] > [data-el="value"][type="hidden"]')) continue;
+          // the value of a text editor: a textarea that nobody sees; the area under it is what one writes in
+          if (e.matches('[data-part="text-editor"] > [data-el="input"][aria-hidden="true"][tabindex="-1"]')) continue;
           // what is said about a write that is on its way or failed, and a list with nothing in it
           if (e.closest('[data-part="comments"] [hidden]')) continue;
           // the word "New" at a note that was seen, and the words for a list with none
@@ -83,7 +88,7 @@ test('the states are native, and a screen reader hears them', async ({ page }) =
   await page.goto(FILE);
   const form = page.locator('#grid');
   expect(await form.locator('[data-board-plain]').count()).toBe(Object.keys(TILES).length + Object.keys(DESK).length);
-  await expect(form.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
+  await expect(form.locator('[data-item="text-field"]').getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Slow water');
   await expect(form.getByRole('textbox', { name: 'Place' })).toHaveAttribute('placeholder', 'Town or beach');
   await expect(form.getByRole('textbox', { name: 'Password' })).toHaveAttribute('type', 'password');
   await expect(form.locator('[data-item="typed-fields"] [type="date"]')).toHaveValue('2026-12-24');
@@ -111,14 +116,14 @@ test('out of view a tile waits: a change of look dresses it when it comes near, 
   await drawnAfter(page, 100);
   const own = await dress(page);
   // the change, what the far tile is directly after it, and what it is when it comes near before the pause is over
-  const swap = (look: string, near: boolean) => page.evaluate(async ([look, near]) => {
-    const grid = document.getElementById('grid')!.shadowRoot!, tile = grid.querySelector('[data-item="text-field"]')!, say = () => [tile.querySelector('[data-el="input"]')!.className, tile.querySelector<HTMLElement>('[data-cell]')!.style.contentVisibility];
+  const swap = (look: string, near: boolean) => page.evaluate(async ([look, near, sign]) => {
+    const grid = document.getElementById('grid')!.shadowRoot!, tile = grid.querySelector('[data-item="text-field"]')!, of = new Function('tile', `return ${sign}`), say = () => [of(tile), tile.querySelector<HTMLElement>('[data-cell]')!.style.contentVisibility];
     document.querySelector<HTMLElement>(`#themes [value="${look}"]`)!.click();
     const first = say(), from = performance.now();
     if (near) tile.scrollIntoView();
     while (say()[1] && performance.now() - from < 5000) await new Promise(requestAnimationFrame);
     return { first, then: say(), seen: near || tile.getBoundingClientRect().top > innerHeight };
-  }, [look, near] as const);
+  }, [look, near, DRESS] as const);
   const rest = await swap(LOOKS[1], false);
   expect(rest.seen, 'it is out of view').toBe(true);
   expect(rest.first, 'far below: it waits, and nobody sees the look before').toEqual([own, 'hidden']);
@@ -232,8 +237,8 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   await page.goto(`${FILE}?theme=esc`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual(['undrawn-act-on-many', 'undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-cells-to-edit', 'undrawn-combobox', 'undrawn-commands', 'undrawn-date-range', 'undrawn-edit-in-place', 'undrawn-error-page', 'undrawn-field-extras', 'undrawn-form', 'undrawn-form-steps', 'undrawn-grey-forms', 'undrawn-history', 'undrawn-huge-table', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-multiselect', 'undrawn-number-field', 'undrawn-open-rows', 'undrawn-own-columns', 'undrawn-page-head', 'undrawn-pagination', 'undrawn-pick-in-levels', 'undrawn-pick-rows', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-range-slider', 'undrawn-side-nav', 'undrawn-switch-field', 'undrawn-table-bar', 'undrawn-tag-field', 'undrawn-time-field', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-upload', 'undrawn-used-space', 'undrawn-waiting', 'undrawn-work-table']);
-  await expect(page.locator('#grid [data-item="combobox"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
+  expect((await seen()).sort()).toEqual(['undrawn-app-message', 'undrawn-breadcrumbs', 'undrawn-commands', 'undrawn-error-page', 'undrawn-grey-forms', 'undrawn-list-to-select', 'undrawn-many-tabs', 'undrawn-message-to-close', 'undrawn-move-by-hand', 'undrawn-page-head', 'undrawn-pick-in-levels', 'undrawn-product-menu', 'undrawn-progress', 'undrawn-side-nav', 'undrawn-top-bar', 'undrawn-tour', 'undrawn-tree', 'undrawn-two-panes', 'undrawn-used-space', 'undrawn-waiting']);
+  await expect(page.locator('#grid [data-item="top-bar"] input').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);

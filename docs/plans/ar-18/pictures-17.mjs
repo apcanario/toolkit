@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The pictures of AR-18.17 from one-day.html, in rcl by day and by night, and of each other theme: node docs/plans/ar-18/pictures-17.mjs [<folder>]     VERIFY_CHROMIUM: another Chromium
-// The script stops when the page is wider than the window, when the box that was asked for is not open or goes out of the window, when another day is picked, and when a letter is smaller than 14 px. The clock stands at 9 December 2026.
+// The script stops when the page is wider than the window, when the box that was asked for is not open or goes out of the window, when another day is picked, and when a letter is smaller than 14 px; the name over a field has 12 px or more, as the themes have it since AR-21.4. The clock stands at 9 December 2026.
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +18,7 @@ async function piece({ ask = '', wide, high, visit, begins, on, keys = [], hand,
   await page.waitForTimeout(500);
   const is = await page.evaluate(() => {
     const root = document.getElementById('host').shadowRoot, texts = [...root.querySelectorAll('main *')].filter(e => e.checkVisibility() && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())), box = root.querySelector('[data-el="box"]:popover-open')?.getBoundingClientRect();
-    return { box: box && box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight, visit: root.querySelector('[name="visit"]').value, begins: root.getElementById('begins').value, small: texts.map(e => [parseFloat(getComputedStyle(e).fontSize), e.textContent.trim().slice(0, 30)]).filter(([n]) => n < 14), fits: document.documentElement.scrollWidth <= innerWidth };
+    return { box: box && box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight, visit: root.querySelector('[name="visit"]').value, begins: root.getElementById('begins').value, small: texts.map(e => [parseFloat(getComputedStyle(e).fontSize) + (e.matches('[data-part="field"] > [data-el="label"]') ? 2 : 0), e.textContent.trim().slice(0, 30)]).filter(([n]) => n < 14), fits: document.documentElement.scrollWidth <= innerWidth };
   });
   must(is.fits, `${name}: the page is wider than the window`); must(!is.small.length, `${name}: letters under 14 px: ${JSON.stringify(is.small[0])}`); must(is.box === (opened || /open=/.test(ask) ? true : undefined), `${name}: the box is not open, or goes out of the window`); if (visit) must(is.visit === visit, `${name}: ${is.visit}, not ${visit}`); if (begins) must(is.begins === begins, `${name}: ${is.begins}, not ${begins}`);
   const png = await page.screenshot(); await page.close();

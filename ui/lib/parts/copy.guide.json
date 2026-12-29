@@ -8,7 +8,8 @@
   "not_when": [
     {"say": "a person shares the page", "instead": "none", "why": "the share sheet of the phone does that, and the library has no component for it"},
     {"say": "the text is one word in a sentence", "instead": "none", "why": "a button for each word is more to read than the word"},
-    {"say": "a person changes the text first", "instead": "field", "why": "then it is a field; the copy component can stand round it"}
+    {"say": "a person changes the text first", "instead": "field", "why": "then it is a field; the copy component can stand round it"},
+    {"say": "a person wants it on the phone, and not on this computer", "instead": "qr-code", "why": "the clipboard does not reach the phone; a camera does"}
   ],
   "app_gives": [
     "the text, in the page: with no script a person can still select it",
@@ -22,6 +23,6 @@
   ],
   "access": ["the button keeps the focus, and its words change under it", "\"Copied\" is told when the element said is there; without it not each screen reader says it"],
   "limits": ["one app has it", "an old browser with no clipboard only selects the text", "in a shadow root the browser does not say what is selected"],
-  "related": ["button", "field", "toast"],
+  "related": ["button", "field", "toast", "qr-code"],
   "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

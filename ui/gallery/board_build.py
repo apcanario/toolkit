@@ -106,6 +106,25 @@ def for_document(css: str) -> tuple[str, str]:
     return "".join(rule.findall(css)), rule.sub("", css)
 
 
+SANS, SERIF = ("Arial", "Liberation Sans", "Roboto"), ("Times New Roman", "Liberation Serif")
+# family -> (weight and style, letters of the reader's machine, width, ascent, descent in % of the size): measured over the words that the look draws on the board
+STAND_INS = {
+    "esc/Inter": [("font-weight: 400", SANS, 106.3, 96.9, 24.1), ("font-weight: 500", SANS, 107.2, 96.9, 24.1)],
+    "esc/Instrument Serif": [("font-weight: 400", SERIF, 80.4, 99, 31), ("font-style: italic; font-weight: 400", tuple(f"{n} Italic" for n in SERIF), 88.1, 99, 31)],
+}
+
+
+def with_stand_ins(css: str, faces: str) -> tuple[str, str]:
+    """The look that is there first is drawn before its letters come, and a part that measures its words (button-group, toolbar) would take another form for the system font and change back.
+    So letters as wide as its own stand behind each family here. A look that comes later waits for its letters (board.js, `faces`). Only for signs that the look's own files have: any other one comes from where it came before."""
+    for family, all_of_it in STAND_INS.items():
+        if f'"{family}"' in faces:
+            css = css.replace(f'"{family}",', f'"{family}", "stand-in {family}",')
+            faces += "".join(f'\n@font-face {{ font-family: "stand-in {family}"; {kind}; src: {", ".join(f"local({chr(34)}{n}{chr(34)})" for n in names)}; size-adjust: {wide}%; ascent-override: {up / wide:.1%}; descent-override: {down / wide:.1%}; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }}'
+                             for kind, names, wide, up, down in all_of_it)
+    return css, faces
+
+
 def inside(look: Look) -> str:
     """The faces of a look with the font files in them."""
     return re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode((look.folder / m[1]).read_bytes()).decode(), look.faces)
@@ -166,11 +185,22 @@ def based(front: Path, names=None) -> tuple[dict, str]:
         return {}, ""
     ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
     read = lambda name: (ui.parent / name).read_text("utf-8")      # an absolute name stays what it is: a look can stand outside
-    parts = [p for p in board_base.based([f"{board_base.DRAW}/{f.name}" for f in (ui / "lib" / "draw").glob("*.css")]) if not (front / "markup" / f"{p}.html").exists()]
-    parts = [p for p in parts if names is None or p in names]
-    nested = [p.stem for p in (ui / "lib" / "draw").glob("*.css") if p.stem != "names" and any(f'data-part="{p.stem}"' in (ui / "lib" / "parts" / f"{q}.html").read_text("utf-8") for q in parts)]
-    css = board_base.base_of(str(front.resolve()), sorted({*parts, *nested}), read, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
-    return {p: board_base.stamp(p, (ui / "lib" / "parts" / f"{p}.html").read_text("utf-8")) for p in parts}, css
+    there = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (ui / "lib" / "draw").glob("*.css")])
+    bare = {p: (ui / "lib" / "parts" / f"{p}.html").read_text("utf-8") for p in there}
+    # the tiles of a form are parts too, in the states that an app has them in
+    bare |= {n: html for n, html in tiles_of(ui).items() if {*re.findall(r'data-part="([\w-]+)"', html)} <= {*there}}
+    parts = [p for p in bare if not (front / "markup" / f"{p}.html").exists() and (names is None or p in names)]
+    if not parts:
+        return {}, ""
+    nested = [p for p in there if any(f'data-part="{p}"' in bare[q] for q in parts)]
+    css = board_base.base_of(str(front.resolve()), sorted({*(p for p in parts if p in there), *nested}), read, page=False) + board_base.weighed((HERE / "board_places.css").read_text("utf-8"), page=False)
+    return {p: board_base.stamp(p, bare[p]) for p in parts}, css
+
+
+def tiles_of(ui: Path) -> dict:
+    """The tiles of the group "Form" that are no part of their own: board_form.html."""
+    path = ui / "gallery" / "board_form.html"
+    return dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', path.read_text("utf-8"), re.S)) if path.exists() else {}
 
 
 def read_front(front: Path) -> str:
@@ -193,12 +223,13 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
         faces.append(for_document(book.read_text("utf-8"))[0])
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
-    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())]}
-    new, base = based(front, desk) if desk else ({}, "")
+    new, base = based(front, [*parts, *tiles, *desk])
+    markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())] if p not in new}
     markup |= new
     if base:
         css[1:] = ["\n".join([*css[1:], base])]
-    return Look(front.name, app["name"], front, app, f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)), markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
+    styles, faces = with_stand_ins(f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small, css[1:])]), small("".join(faces)))
+    return Look(front.name, app["name"], front, app, styles, faces, markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:
@@ -226,7 +257,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
             if silent := [p for p in order.get("desk", {}) if p not in k.markup and k.folder.parents[1] == ui and n in [*order["looks"], *order["concepts"]] and p not in board.undrawn.get(n, [])]:
                 print(f"{n} does not draw {', '.join(silent)}, and ui/lib/undrawn.json does not say so", file=sys.stderr)
     if words := order.get("form", {}) | order.get("desk", {}):
-        tiles = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', (ui / "gallery" / "board_form.html").read_text("utf-8"), re.S))
+        tiles = tiles_of(ui)
         # a tile with no template there is a part of the library, with a contract
         own = {n: ui / "lib" / "parts" / f"{n}.html" for n in words if n not in tiles}
         board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own, "desk": n in order.get("desk", {})} for n, word in words.items()}
@@ -419,9 +450,9 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
 
 
 def joined(paths: list) -> str:
-    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js, room.js, pick-list.js, said.js, calendar.js, letters.js, plural.js, scale.js, message.js): no part, so no list names it. And long-press.js, a part that right-click.js takes its end of a hold from."""
+    """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js, room.js, pick-list.js, said.js, calendar.js, letters.js, plural.js, scale.js, rich-text.js, message.js): no part, so no list names it. And long-press.js, a part that right-click.js takes its end of a hold from."""
     out, texts = [], {p: p.read_text("utf-8") for p in paths}
-    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang", "room", "pick-list", "said", "calendar", "long-press", "letters", "plural", "scale", "message") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in (*texts.values(), *([core.with_name("message.js").read_text("utf-8")] if n == "said" and any("/message.js'" in t for t in texts.values()) else [])))]  # message.js takes said.js
+    shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang", "room", "pick-list", "said", "calendar", "long-press", "letters", "plural", "scale", "rich-text", "message") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in (*texts.values(), *([core.with_name("message.js").read_text("utf-8")] if n == "said" and any("/message.js'" in t for t in texts.values()) else [])))]  # message.js takes said.js
     for path in [q for p in paths for q in ([p, *shared] if p.name == "core.js" else [p])]:
         code = path.read_text("utf-8")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)

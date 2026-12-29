@@ -39,7 +39,7 @@ const compare = async ([a, b, words, scale]) => {
   const [A, B] = await Promise.all([read(a), read(b)]), lin = new Float64Array(256).map((_, i) => { const v = i / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
   const light = (r, g, b) => .2126 * lin[r] + .7152 * lin[g] + .0722 * lin[b];
   return words.map(w => {
-    const [x, y, wide, high] = w.box.map(v => Math.round(v * scale)), found = [];
+    const [x, y] = w.box.map(v => Math.round(v * scale)), [wide, high] = [0, 1].map(i => Math.round((w.box[i] + w.box[i + 2]) * scale) - Math.round(w.box[i] * scale)), found = []; // to the edge as the browser rounds it, or a line there is missed
     if (!w.ink) {
       const at = (i, j) => { const k = (Math.min(B.height - 1, Math.max(0, j)) * B.width + Math.min(B.width - 1, Math.max(0, i))) * 4; return light(B.data[k], B.data[k + 1], B.data[k + 2]); }, round = [];
       for (let i = x; i < x + wide; i += 2) round.push(at(i, y - 3), at(i, y + high + 3));

@@ -33,6 +33,15 @@ APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
 CELLED = "[data-cell]:has(> [data-place])"
 BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
 
+# these stand in other parts, so their drawing comes first
+INNER = ["button", "field", "menu", "nothing-here", "popover", "tag", "toolbar", "work-table"]
+
+
+# these ask for something as a field does, and have its rows: the drawing of the field comes with them
+ASKS = {"select", "search", "combobox", "multiselect"}
+# the base draws these in some looks, and the other looks draw them by hand
+SHARED = {"field", "select", "search", "checkbox", "radio"}
+
 
 def based(there) -> list[str]:
     """The parts that the base draws, in a look that has a theme.css."""
@@ -40,8 +49,11 @@ def based(there) -> list[str]:
 
 
 def stamp(part: str, bare: str) -> str:
-    """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them."""
-    return f'<div data-place="{part}">' + "".join(f'<i data-el="{n[1]["data-el"]}"></i>' for n in Tree(bare).top[2] if not isinstance(n, str)) + "</div>"
+    """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them.
+    A part of SHARED has a place for each element in it, for a look that draws it by hand has boxes of its own round them: else such a box would go with what is in it."""
+    deep = set(re.findall(r'data-part="([\w-]+)"', bare)) <= SHARED
+    place = lambda n: f'<i data-el="{n[1]["data-el"]}">' + ("".join(place(c) for c in n[2] if not isinstance(c, str) and "data-el" in c[1]) if deep else "") + "</i>"
+    return f'<div data-place="{part}">' + "".join(place(n) for n in Tree(bare).top[2] if not isinstance(n, str)) + "</div>"
 
 
 def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART) -> str:
@@ -62,13 +74,17 @@ def weighed(css: str, theme: bool = False, page: bool = True, apart: str = APART
         else:
             each = []
             for one in re.findall(r"(?:[^,()\[\]]|\[[^\]]*\]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+", name):
-                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+)?", one.strip(), re.S).groups()
+                sel, tail = re.fullmatch(r"(.*?)(::[\w-]+(?:\([\w-]+\))?)?", one.strip(), re.S).groups()
                 each.append(f"{before}:where({sel}){apart if page else ''}{tail or ''}")
             out += f"{', '.join(each)} {{{body}}}\n"
     return out
 
 
+def drawings(parts) -> list[str]:
+    """The files of draw/ for these parts, in their order. What stands in other parts comes first, so the part round it has the last word."""
+    return sorted({*parts, *(["field"] if ASKS & {*parts} else [])}, key=lambda p: (INNER.index(p) if p in INNER else len(INNER), p))
+
+
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART) -> str:
-    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it.
-    The button and the field stand in other parts, so they come first and the part round them has the last word."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *sorted(dict.fromkeys(parts), key=lambda p: p not in ("button", "field"))]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)
+    """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
+    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/theme.css"), theme=True, page=page, apart=apart)

@@ -52,7 +52,6 @@ typography:
   t-mono:
     fontFamily: "\"Space Mono\", ui-monospace, monospace"
     fontSize: "14px"
-    fontWeight: 400
   t-text:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "16px"
@@ -68,7 +67,6 @@ typography:
   t-head:
     fontFamily: "\"Archivo\", system-ui, sans-serif"
     fontSize: "26px"
-    fontWeight: 400
 spacing:
   edge: "12px"
   hit: "44px"
@@ -96,11 +94,11 @@ components:
     textColor: "{colors.light.mut}"
   disclosure-summary:
     typography: "{typography.t-mono}"
+  field:
+    textColor: "{colors.light.fg}"
   field-label:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
-  field-input:
-    textColor: "{colors.light.fg}"
   field-hint:
     textColor: "{colors.light.mut}"
     typography: "{typography.t-mono}"
@@ -193,7 +191,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.3`, `w-text t-text/1.4`, `400 t-text/1.2`.
+- `sans`: "Archivo", system-ui, sans-serif. Set most often in the parts as `w-text t-text/1.4`, `w-text t-text/1.3`, `400 t-text/1.2`.
 - `mono`: "Space Mono", ui-monospace, monospace. Set most often in the parts as `400 t-mono/1.3`, `400 t-mono/1`, `400 t-mono/1.2`.
 
 Weights:
@@ -334,6 +332,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.
@@ -360,6 +359,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/rcl/markup
 - **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
 - **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
 - **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
 - **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
 - **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.

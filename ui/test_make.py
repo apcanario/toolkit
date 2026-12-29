@@ -53,14 +53,32 @@ class Kit(unittest.TestCase):
                 css = look.pop("look/look.css").decode()
                 self.assertEqual(ours["imports"], [n.replace('"../', '"../lib/') for n in re.findall(r"^@import .*$", css, re.M)])
                 # the values stand before the first sheet: a kit writes its own
-                css = re.sub(r"@(?:font-face|property)[^{]*\{[^}]*\}\s*", "", css.split(take.CELL)[1])
+                # the base has a test of its own, below: in a kit it stands in a box as each other part does, and take.py gives it to a page
+                css = re.sub(r"@(?:font-face|property)[^{]*\{[^}]*\}\s*", "", css.split(take.CELL)[1] if take.CELL in css else "")
                 css = re.sub(r"\A(?:\s*:where\(\[data-[^{]*\{[^}]*\})*", "", css)
                 same = lambda text: re.sub(r"\s+|;(?=\s*\})", "", text)
                 self.assertEqual(same(re.sub(r"@property[^{]*\{[^}]*\}\s*", "", ours["css"]).replace(maker.PLAIN, "div:where([data-cell])")), same(css))
-                self.assertEqual(ours["look"], {n: b.decode() for n, b in look.items() if n.endswith((".html", ".js"))})
+                boxed = lambda n, html: f'<div data-cell="{n}"><div data-place="{n}">\n{html.strip()}\n</div></div>\n' if "data-cell" not in html else html
+                self.assertEqual(ours["look"], {n: boxed(Path(n).stem, b.decode()) if n.endswith(".html") else b.decode() for n, b in look.items() if n.endswith((".html", ".js"))})
                 self.assertEqual(sorted(ours["lib"]), sorted(take.files_of(parts, source)))
                 if name != "starter":
                     self.assertEqual([n for n in look if n.endswith((".txt", ".woff2")) and n not in ours["names"]], [])
+
+    def test_the_base_in_a_kit_is_that_of_take(self):
+        """What the base draws, rule for rule, in each look that has a theme.css, with the names on the box of the part."""
+        code = """import { readFileSync } from 'node:fs'; import { basis, madeOf } from './make/pack.js'; import { unmark } from './make/effects.js';
+            const data = JSON.parse(readFileSync(process.argv[1], 'utf8')), out = {}; for (const [n, l] of Object.entries(data.looks)) for (const p of [['field'], ['checkbox'], ['search', 'radio'], ['tabs']]) out[`${n} ${p}`] = unmark(basis(l, madeOf(data, p)), false);
+            console.log(JSON.stringify(out));"""
+        got, source = json.loads(node(code, str(self.tmp / "data.json"))), maker.Drawn()
+        self.addCleanup(source.tmp.cleanup)
+        text = lambda n: source.read(n).decode()
+        themes = {n.split("/")[2]: n[:-10] for n in source.there if re.fullmatch(r"ui/(fronts|concepts)/[^/]+/theme\.css", n)}
+        self.assertGreaterEqual(len(themes), 4)
+        for key, css in got.items():
+            name, parts = key.split(" ")
+            with self.subTest(look=name, parts=parts):
+                there = [p for p in parts.split(",") if name in themes and p in take.based(source.there)]
+                self.assertEqual(css, take.in_page(take.base_of(themes[name], there, text, page=False) + take.weighed(text("ui/gallery/board_places.css"), page=False)) if there else "")
 
     def test_what_may_not_go_out_does_not(self):
         """The emblem of a style and the names that ui/product/looks.json changes: a kit has what the public folder has."""
