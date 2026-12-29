@@ -47,7 +47,16 @@ One test of `board-form:16` took 1.8 s on 27 December and 38 s on the 29th. Thre
 
 The base stands on the board since 28 December: 1,900 rules, each `[data-cell]:has(> [data-place]) :where(...)`. A browser sorts its rules by the last element that they name, but WebKit does not look into `:where()`. So it asked each of them of each of 3,500 elements. `keyed()` of `board_build.py` writes a piece of that last name outside too, and takes the weight for it from the cell. About 1,750 of 2,100 selectors have one, by look.
 
-The rest is growth, from about 25 parts to 100, and is not repaired here: `docs/NEXT.md`.
+The rest is growth, from about 25 parts to 100, and is not repaired here. Tried in `rcl`, one pass each, three times:
+
+| | ms |
+|---|---|
+| as it is now | 1,372, 1,380, 1,336 |
+| a plain attribute in the place of `:has()` | 1,164, 1,128, 1,317 |
+| no transitions | 1,374, 1,364, 1,335 |
+| all tiles but eight on `display: none` | 123, 124, 123 |
+
+So these are still red here, for time alone: `board-instruments:60`, `:134`, `:674`, `:781`, `:814`, `board-rstr:30`, `board-text:82` in the looks of the base and `:100`, `board:84`, `swap-layout:106`, `:156`, `swap:166`, `:263`, `:291`, `lib-base:293`. The night was not started by hand, for it would not have been green.
 
 ## The parts of the night
 
