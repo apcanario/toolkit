@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-21.7: the seven that say how it goes (no version)
-AR-21.7 · 2026-12-29 · 07:22 to 08:59 UTC · 1 h 37 min
+AR-21.7 · 2026-12-29 · 07:22 to 09:27 UTC · 2 h 5 min
 - **One markup in rcl, esc, portfolio and grv** for `progress`, `waiting`, `grey-forms`, `message-to-close`, `app-message`, `error-page` and `used-space`. Until now rcl alone drew them. With them the four themes draw each component of a desktop app.
 - **New in the markup:** the two ways of `error-page` are buttons of the library: `Try again` says `data-kind="main"`, and the link beside it has `data-part="button"`.
 - **New names for a theme:** `--a-fault` and `--a-on-fault`, the ground of what went wrong and the sign on it; `--a-empty`, the grey of what is free or not there yet; `--a-used` and `--a-used-over`, the full part of a bar; `--a-weak`, how strong the quiet words of a message are.
@@ -14,6 +14,27 @@ AR-21.7 · 2026-12-29 · 07:22 to 08:59 UTC · 1 h 37 min
   - `upload`, `open-rows` and `pick-rows`: none. `work-table` at 595 px: the edge of one word, which falls on another state in each run.
 - **`ui/fronts/rcl/desk.css` is gone,** for the base draws all that stood in it. The pages of `docs/plans/ar-18/` have their old rules in `desk-by-hand.css`.
 - **Tests:** the planted faults of the seven in `front-check.spec.ts` stand in the theme now, with the same results; none went away. `lib-base.spec.ts` has the seven in three tests of the frame and no new test. The tests for a part that a look does not draw look at ram, for esc draws all. The loops of `test_desk.py` over `desk.css` hold for a look that brings one.
+
+## 2026-12-29 — TK-40: the checks do not grow with each component (no version)
+TK-40 · 2026-12-29 · 06:52 to 08:33 UTC · 1 h 41 min (about 45 min of it a wait for checks and for 178)
+- **A pull request that changes one component checks that one, and those that take something from it** (`ui/touched.mjs`): in the front check, its planted faults, the files of tests with the name of a component, and the pages of the site and of the guides. The log of each job says what was left out and why. main checks all, as before.
+- **On any doubt all is checked:** a push to main, the night, a person at a machine, no base, another base than main, a file that is new, gone or renamed, and each file that nobody wrote down as harmless. So the drawings of the base, the tokens and the CSS of a look, the helpers of the library and of the tests, the check itself and a style sheet whose rules can reach another component start all. A job of `board` that cannot fetch the base is red, for the other parts would be cut from another list. `ui/touched.test.mjs` plants a fault for each of these.
+- **The four parts of `board` end together.** Playwright cut them by the number of tests, so one took 18 minutes and another 6. Now by the time of the tests (`ui/tests/times.json`).
+- **The front check of the 12 looks that the base does not draw runs on the four machines of `board`** (`ui/tests/lib-looks.spec.ts`), and `front` checks the other four and compares all 16 with each other. A person who runs the command has all 16 in one run, as before.
+- **What was done two times is done once:** the board at each width, the room for the words and the view of one part open a page one time for all widths (each width is still the first one of some pages, but no longer of each look and mode); axe reads the whole board while all is closed, and with the sheet, the note and the error open it reads those three, what opened them and the bar; the page of a part that is on no board is not opened to see that; a look that is only here to be compared is asked for no part that nobody holds against it.
+- **One test is gone:** "a tint that says so is no fault". "Two tints of one look stand beside each other" holds the same: with the fault planted that the check does not read what `app.toml` says, both were red.
+- **`node ui/times.mjs`** says where the time of the three jobs goes, in the newest run of main beside the one 12 runs before it, for each step and each file of tests.
+- **A test that was red on main** (`at-name`, two with one name) wrote into the field in the same moment as the reset. It waits one task now, as the part does.
+- **No part, look, state, width, rule or limit is left out on main.**
+
+## 2026-12-29 — TK-38: the tests of the front check run side by side (no version)
+TK-38 · 2026-12-29 · 05:18 to 08:04 UTC · 166 min
+- **The step "The front check finds one planted fault per rule" takes about 70 % of its time:** 449 s, and 604 and 680 s before, on one machine with 4 processors. On GitHub 8 min 18 s, and 10 min 17 s before, one run each. The 60 % that were asked for are not reached.
+- **The machine stood 42 % idle:** each of the four workers waited for the next frame of a screen with one tab. Now the runs of a group go on side by side (`ui/tests/front-check/side-by-side.ts`): 12 tabs in all for the short ones. The long ones keep one tab in each worker: beside others they passed the 30 s of a test on GitHub.
+- **A run is one step for the test runner.** It wrote a step and read the stack for each of the hundreds of calls to the browser: half of the work in Node.
+- **The instruments keep the load they had:** the check looks at a hit by the clock, and with 12 tabs on GitHub it missed a planted flash of 0.4 s.
+- **No test, fault, part, state, width, look or limit changed,** and `ui/front-check.mjs` is the same file. A run that began before its test is held to the 30 s of a test as a whole.
+
 
 ## 2026-12-29 — AR-18.43: charts, lines (no version)
 AR-18.43 · 2026-12-29 · 03:49 to 08:02 UTC · 253 min
