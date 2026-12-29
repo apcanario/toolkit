@@ -62,6 +62,20 @@ test('under each other the name that was pressed stays in the window, though the
   await open(page, HTML(5).replace('Mix: what one does there', `Mix:<span style="display:block;height:900px"></span>`), at(358, `${SLIDE} body { padding-bottom: 2000px } * { overflow-anchor: none }`)); await name(page, 'Sell').scrollIntoViewIfNeeded(); await page.evaluate(() => scrollTo(0, 500));
   await name(page, 'Sell').click(); await expect.poll(async () => (await name(page, 'Sell').boundingBox())!.y).toBeLessThan(400); await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished))); await page.waitForTimeout(50); await expect.poll(async () => (await name(page, 'Sell').boundingBox())!.y).toBeGreaterThanOrEqual(-1);
 });
+test('a person who goes on in the meantime is not pulled back', async ({ page }) => {
+  await open(page, HTML(5).replace('Mix: what one does there', `Mix:<span style="display:block;height:900px"></span>`), at(358, `${SLIDE} body { padding-bottom: 3000px } * { overflow-anchor: none }`)); await page.evaluate(() => scrollTo(0, 500));
+  await name(page, 'Sell').click(); await page.mouse.move(100, 300); await page.mouse.wheel(0, 900); await expect.poll(() => page.evaluate(() => scrollY)).toBe(1400); await page.waitForTimeout(700); expect(await page.evaluate(() => scrollY)).toBe(1400);
+});
+test('a slide that is broken off by another press leaves no gap in the row', async ({ page }) => {
+  await open(page, HTML(3), at(600, SLIDE)); await page.evaluate(() => { const w = window as any, el = w.one('#part'), names = el.querySelectorAll('[data-el="name"]'); w.gaps = []; names[1].click(); setTimeout(() => { names[2].click(); const to = performance.now() + 550, look = () => { w.gaps.push(Math.abs(el.getBoundingClientRect().right - el.lastElementChild.getBoundingClientRect().right)); if (performance.now() < to) requestAnimationFrame(look); else w.done = true; }; requestAnimationFrame(look); }, 120); });
+  await page.waitForFunction(() => (window as any).done); const gaps: number[] = await page.evaluate(() => (window as any).gaps); expect(gaps.length).toBeGreaterThan(5); expect(Math.max(...gaps)).toBeLessThan(2); expect(await opened(page)).toEqual([2]);
+});
+test('a long word in the name of the open door is whole', async ({ page }) => {
+  for (const w of [288, 200]) { await open(page, HTML(2).replace('>Mix<', '>Donaudampfschifffahrtsgesellschaft<'), at(w, 'button { font-size: 24px }')); const [d] = await doors(page); expect(await page.evaluate(() => { const range = document.createRange(); range.selectNodeContents((window as any).root.querySelector('[data-el="name"]')); return range.getBoundingClientRect().right; }), `${w} px`).toBeLessThanOrEqual(d.door.right + .5); await page.unrouteAll(); }
+});
+test('the rules of a page for its headings and buttons do not make a strip narrow', async ({ page }) => {
+  await open(page, HTML(3), at(700, 'h3 { margin: 20px; padding: 10px } button { margin: 8px }')); for (const d of (await doors(page)).slice(1)) { expect(d.name.w).toBeCloseTo(44, 0); expect(d.name.h).toBeCloseTo(d.door.h, 0); }
+});
 test('the app says no; it opens one in code; a focus in the one that closes goes to its name', async ({ page }) => {
   await open(page, HTML(3), at(700)); await page.evaluate(() => { (window as any).no = () => true; }); await name(page, 'Rest').click(); expect(await opened(page)).toEqual([0]); expect(await told(page)).toHaveLength(1);
   await page.evaluate(() => { (window as any).no = null; }); await page.locator('a').first().focus(); await page.evaluate(() => { const w = window as any; w.lib.doors.show(w.one('#part'), w.one('#part').children[1]); }); expect(await opened(page)).toEqual([1]); expect(await focused(page)).toBe('Mix'); expect(await told(page)).toEqual([]);

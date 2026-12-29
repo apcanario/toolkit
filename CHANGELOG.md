@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.1: doors, and compare (no version)
+AR-23.1 · 2026-12-29 · 10:38 to READY UTC · DURATION
+- **`doors`:** panels side by side of which one is open. The others stay in view as strips with their names, and a press slides them. What is in a door is as wide as the open one from the beginning, so no word breaks anew on the way. With less than 220 px for the open one they lie under each other: in 358 px that is so for 5, and not for 2 or 3.
+- **`compare`:** two states of one thing on each other and a line between them. The line is a native range, and a finger, the mouse and a press on the picture write it too. A press on a name shows all of that state, the next one brings the line back. Two pictures of different size lie on each other and none is stretched.
+- **All that is dragged has a key and a single press:** the line, and the picture when it is nearer (four buttons). One finger never takes the scroll of the page: up and down it is the page's, nearer too.
+- **Zoom is one file,** `ui/lib/zoom.js`, taken out of `large-picture`, which does what it did. Its 21 tests are the same, and its planted faults follow the lines that moved.
+- **The front check reads words that stand on their side,** and takes a line over a picture as something that must have 3:1 on dark and on light.
+- `rcl`, `esc`, `portfolio` and `grv` draw both; the other looks say "not drawn yet". Two rules in the file of rcl, none in the others.
+- `lib-doors.spec.ts` and `lib-compare.spec.ts` test the two alone, 24 tests in 10 s here. FAULTS planted faults in the code and 6 in the look are found. No new test opens the board.
+
 ## 2026-12-29 — TK-41: a reset lets go at once, and a stall is no slow list (no version)
 TK-41 · 2026-12-29 · 07:02 to 08:54 UTC · 112 min
 - **What comes right after a reset of a form stays.** The parts let go of what they kept in a timer, so a script that writes after its `reset()`, and on a busy machine the letter of a person, came before it. That was the red test of `at-name` on `main`, and an app can meet it: `at-name` kept the old pick, `combobox` took words away that were written again, `combobox` and `multiselect` never asked the app, `upload` had the old file back and not the new one, `text-editor` undid the reset, and an error, a step of `form-steps`, a move in `two-lists` or a month that came after it went away.

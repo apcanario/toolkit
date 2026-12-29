@@ -24,10 +24,10 @@ export const FAULTS = [
   { name: "a hidden door counts", in: 'lib-doors', file: "doors.js", from: " && !one.hidden)", to: ")", test: "that is hidden" },
   { name: "one inside of another is taken for its own", in: 'lib-doors', file: "doors.js", from: "[...el.children].filter(one => one.dataset.el === 'door'", to: "all(el, '[data-el=\"door\"]').filter(one => true", test: "one in another" },
   { name: "words break anew on the way", in: 'lib-doors', file: "doors.css", from: "grid-area: 2 / 1; width: var(--door-wide);", to: "grid-area: 2 / 1;", test: "it slides" },
-  { name: "a page has a least width for its buttons", in: 'lib-doors', file: "doors.css", from: "{ min-width: 0; min-height", to: "{ min-height", test: "one is open, each name" },
+  { name: "a page has a least width for its buttons", in: 'lib-doors', file: "doors.css", from: "margin: 0; min-width: 0; min-height", to: "margin: 0; min-height", test: "one is open, each name" },
   { name: "a strip is as high as its name alone", in: 'lib-doors', file: "doors.css", from: "grid-area: 1 / 1 / 3 / 2; display: flex;", to: "grid-area: 1 / 1; display: flex;", test: "one is open, each name" },
   { name: "no script, and all but one is away", in: 'lib-doors', file: "doors.css", from: "[data-part=\"doors\"] > [data-el=\"door\"] { grid-template-rows: auto auto; }", to: "[data-part=\"doors\"] > [data-el=\"door\"] { grid-template-rows: auto 0; }", test: "with no script" },
-  { name: "the second picture has the size of its file", in: 'lib-compare', file: "compare.css", from: "[data-part=\"compare\"] [data-el=\"second\"] > * { height: 100%; max-height: none; }", to: "[data-part=\"compare\"] [data-el=\"second\"] > * { width: auto; }", test: "lie on each other" },
+  { name: "the second picture has the size of its file", in: 'lib-compare', file: "compare.css", from: "picture > img { height: 100%; max-height: none; }", to: "picture > img { width: auto; }", test: "lie on each other" },
   { name: "it is stretched", in: 'lib-compare', file: "compare.css", from: "object-fit: contain; translate", to: "translate", test: "lie on each other" },
   { name: "the second one does not come nearer", in: 'lib-compare', file: "compare.js", from: "['first', 'second'].map(name => named(el, name)?.firstElementChild)", to: "['first'].map(name => named(el, name)?.firstElementChild)", test: "lie on each other" },
   { name: "the words of the line stay", in: 'lib-compare', file: "compare.js", from: "set(input, 'aria-valuetext', words);", to: "give(input, 'aria-valuetext', words);", test: "the line by key" },
@@ -47,6 +47,15 @@ export const FAULTS = [
   { name: "off, and a finger moves it", in: 'lib-compare', file: "compare.js", from: "return !input || isOff(input);", to: "return !input;", test: "off the line stays" },
   { name: "the app does it, and the library too", in: 'lib-compare', file: "compare.js", from: "if (!isControlled(el)) drawLine(el);", to: "drawLine(el);", test: "off the line stays" },
   { name: "no script, and the second one lies on the first", in: 'lib-compare', file: "compare.css", from: "[data-part=\"compare\"] [data-el=\"second\"] { position: static;", to: "[data-part=\"compare\"] [data-el=\"second\"] {", test: "no script" },
+  { name: "an img in a picture has the size of its file", in: 'lib-compare', file: "compare.css", from: "[data-el=\"second\"]) > picture > img { box-sizing", to: "[data-el=\"second\"]) > picture > svg { box-sizing", test: "in a picture" },
+  { name: "a second finger leaves the drag open", in: 'lib-compare', file: "compare.js", from: "put(el, partOfLine(inputOf(el)), true); }", to: "}", test: "ends the drag" },
+  { name: "it is held for ever", in: 'lib-compare', file: "compare.js", from: "if (what === 'line') { el.removeAttribute('data-held');", to: "if (what === 'line') {", test: "ends the drag" },
+  { name: "the names of a line that is off can be pressed", in: 'lib-compare', file: "compare.js", from: "set(button, 'aria-disabled', isOff(input));", to: "", test: "off the line stays" },
+  { name: "a person is pulled back", in: 'lib-doors', file: "doors.js", from: "!left.signal.aborted && ", to: "", test: "goes on in the meantime" },
+  { name: "a gap when a slide is broken off", in: 'lib-doors', file: "doors.css", from: "flex-grow: 1000;", to: "flex-grow: 1;", test: "broken off" },
+  { name: "a long word is cut", in: 'lib-doors', file: "doors.css", from: "min-height: var(--door-strip); overflow-wrap: anywhere;", to: "min-height: var(--door-strip);", test: "long word" },
+  { name: "a page has a margin for each heading", in: 'lib-doors', file: "doors.css", from: "z-index: 1; margin: 0; padding: 0;", to: "z-index: 1;", test: "rules of a page" },
+  { name: "a page has a margin for each button", in: 'lib-doors', file: "doors.css", from: "{ margin: 0; min-width: 0;", to: "{ min-width: 0;", test: "rules of a page" },
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

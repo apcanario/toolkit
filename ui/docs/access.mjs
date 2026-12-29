@@ -96,9 +96,9 @@ const ROWS_BY_KEY = 'the rows by key: up and down, Right opens, Left closes and 
 const TALK_BY_KEY = 'say something, answer, change it and take it away; the focus is never lost', PICTURE_BY_KEY = 'open, nearer, over it, turned, whole again, the next one, and back to that one', PICTURE_TAB = 'Tab stays in it, and the buttons do what the keys do; one at its end is off and keeps the focus';
 // the parts of step AR-18.41
 const WRITE_BY_KEY = 'bold, italic, a heading, a list and a new paragraph', LINK_BY_KEY = 'a link: Ctrl K, a wrong address is told, Enter sets it and sends no form, and it can be changed and taken away', STEPS_BY_KEY = 'the way back: a word is a step, each tool and each paste too; and forth again';
-// the part of step AR-18.40
 // the parts of step AR-23.1
 const DOORS_BY_KEY = 'all by key: Tab goes to each name, the arrows go round and open nothing, Enter and Space open', LINE_BY_KEY = 'the line by key: the arrows, the page keys, Home and End', LINE_WHOLE = 'a name shows all of its state, and the next press brings the line back', LINE_NEAR = 'nearer by key and by single presses: the size, the four ways, and back';
+// the part of step AR-18.40
 const ROW_BY_KEY = 'all by key: Tab goes to each link, the arrows to the next one, Home and End to the ends', ROW_PRESS = 'the buttons go on by as many as are in view, the focus stays, and what is in view is said one time';
 // the part of step AR-18.43
 const CHART_BY_KEY = 'all by key: Tab goes to the plot, the arrows go from row to row, Home and End to the ends, Escape back';

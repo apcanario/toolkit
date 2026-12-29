@@ -1,5 +1,15 @@
 # Next
 
+**Doors, and compare (2026-12-29, step AR-23.1):** the components `doors` and `compare`, drawn by the base in rcl, esc, portfolio and grv, and `ui/lib/zoom.js`, which `large-picture` uses too. What was decided: `docs/plans/ar-23/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-23/phone-1.jpg`, `desktop-1.jpg` and `themes-1.jpg`, and the merge.
+- **A picture that comes nearer** takes `hands()`, `zoomed()` and `lay()` of `ui/lib/zoom.js`. A third one does not write them again.
+- Backlog: a `compare` whose line goes up and down, for a wide picture that changes from top to bottom.
+- Backlog: a small map of the piece that one sees in `compare`, as `large-picture` has it.
+- Backlog: a door whose words the search of the browser finds while it is closed (`hidden="until-found"`).
+- Backlog, a find: in `ui/guide-check.test.mjs` two planted faults name a place in the list `related` of `tabs`, so a new name in that list makes them red. The way to `doors` stands in `not_when` of `tabs` for that.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
+
 **A reset, and the tests of time (2026-12-29, step TK-41):** `afterReset()` in `ui/lib/core.js`, and `ui/tests/steady.ts`. No version.
 - **A part that keeps something of its own** lets go of it with `afterReset(e, run)` in its listener of `reset`, and not with a `setTimeout`; its case goes into `ui/tests/lib-reset.spec.ts`.
 - **A new test of time** takes `steady(page, limit, open, acts, brake)`, and not one number.

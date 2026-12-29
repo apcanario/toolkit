@@ -5,7 +5,7 @@
   "elements": {
     "compare": "any element with a name (aria-label or aria-labelledby); it is the part",
     "names": "round the two names, over the picture. No word stands on the picture, or the line would run through it",
-    "first-name": "the name of the first state: a native button, which shows all of it. Or a span: then it only names",
+    "first-name": "the name of the first state: a native button, which shows all of it, with data-controlled when it has data-part=\"button\", for its state is that of the line. Or a span: then it only names",
     "second-name": "the same for the second state",
     "stage": "round first, second and line, and only them",
     "first": "round one img, picture or svg with its words: the state that is seen before the line. It gives the stage its shape, so write width and height on the img",
@@ -36,7 +36,7 @@
     "all of one": "aria-pressed=\"true\" on its name",
     "near": "data-moves on the stage: a piece is seen, and moves is there",
     "at an end": "aria-disabled=\"true\" on less, more, left, up, down or right",
-    "disabled": "line:disabled: the line stays, and one can still come nearer",
+    "disabled": "line:disabled, and aria-disabled=\"true\" on the names: the line stays, and one can still come nearer",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
@@ -44,7 +44,8 @@
   },
   "events": {
     "input": "native, on the line, for each step of a key, of a finger or of the mouse",
-    "change": "native, on the line, when the finger leaves, and after a press"
+    "change": "native, on the line, when the finger leaves or a second one comes, and after a press",
+    "partchange": "{on}, at a name with data-part=\"button\": the component button says that it was pressed. It stops nothing: to hold the line, disable the range"
   },
   "calls": {
     "place(el, value)": "puts the line there in code, and sends nothing",
@@ -72,12 +73,12 @@
   "sets": [
     "value on the line, when a finger, the mouse or a press moves it",
     "--compare-at on the part, 0 to 1, and data-held",
-    "aria-valuetext on the line, aria-pressed on the names",
+    "aria-valuetext on the line, aria-pressed and aria-disabled on the names",
     "data-moves on the stage, and the --picture-... of zoom.js on the two pictures",
     "the text of size, hidden on moves, aria-disabled on the buttons",
     "role=\"group\" on the part"
   ],
-  "controlled": "the app writes --compare-at, aria-valuetext, and aria-pressed on the names. The library still moves the value of the range, sends its native events, and does the zoom",
+  "controlled": "the app writes --compare-at, aria-valuetext, and aria-pressed and aria-disabled on the names. The library still moves the value of the range, sends its native events, and does the zoom",
   "front_draws": [
     "a line that one sees on each picture, light or dark",
     "a grip on it that says it goes to the side",
