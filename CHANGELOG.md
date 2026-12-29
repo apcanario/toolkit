@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
+TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min
+- **`chart` takes about 70 ms less of a change of look at CPU 6x:** between the four looks that draw it, in turns on one machine, 258 ms before and 182 now in the middle. The limit is 200, as before. The picture is the same: 210 pictures as markup, 70 of them and 16 pairs of the tile dot by dot.
+- **The cause:** the chart measured its words one by one, with something new in the page between two of them, so the browser worked out styles and layout 9 times and more in one change. It put each mark into the page by itself, and it had a closed table laid out to ask if it scrolls. Now 3 rounds are left: the new look, the words, the picture (`docs/plans/tk-49/README.md`).
+- **It was in all four looks that draw a chart,** and not in two. After a look with no chart, the chart comes one frame later, and no test held that time.
+- **`ui/tests/swap.spec.ts` asks it of the chart too,** each of the four looks straight after another one of them, and in each run it finds a slow chart that is planted. `ui/tests/lib-chart.spec.ts` counts the rounds, with no clock. Nine more planted faults, each found.
+- **On a normal runner of GitHub** the four looks have 118 to 132 ms (job 162780463919). On the machine of this session, which was not quiet, five runs in a row of the last code were green, three of them only in the second measure of the judge, for one of three times was a stall. A series before it had one red of five, with grv at 204.
+
 ## 2026-12-29 — TK-53: the checks hold their times (no version)
 TK-53 · 2026-12-29 · 18:46 to 20:39 UTC · 1 h 53 min
 - **The check of 13 looks is one run, and was 14 tests.** Each of them opened all looks after it again, only to be compared, up to 78 visits. `node ui/front-check.mjs --apart` opens each look one time, `esc` one time more for its pieces, and compares all pairs. It runs in the job `units (design)` (`design/test_looks.py`), which ended after 5 minutes, and no more in `board`.

@@ -33,7 +33,7 @@ export const FAULTS = [
   { name: "all bars are alike", in: CHART, file: "chart.js", from: "line.main ? '' : FILLS[i % FILLS.length](l, t, r, b)", to: "''", test: "the bars of four lines" },
   { name: "the key has other fillings", in: CHART, file: "chart.js", from: "sign = isBars(el) ?", to: "sign = false ?", test: "the bars of four lines" },
   { name: "the filling goes out of its bar", in: CHART, file: "chart.js", from: "Math.min(l + c, r)", to: "(l + c)", test: "the bars of four lines" },
-  { name: "lying bars know no page from right to left", in: CHART, file: "chart.js", from: "rtl = isRtl(plot), turn = x", to: "rtl = false, turn = x", test: "lying bars: a long name is whole" },
+  { name: "lying bars know no page from right to left", in: CHART, file: "chart.js", from: "{ rtl } = v, turn = x", to: "rtl = false, turn = x", test: "lying bars: a long name is whole" },
   { name: "a pile that is cut at four looks whole", in: CHART, file: "chart.js", from: "(there.length < lines.length || cut)", to: "there.length < lines.length", test: "a pile: the main" },
   { name: "a thin piece has no filling", in: CHART, file: "chart.js", from: "b - Math.min(4, (b - t) / 2); y > t + 1; y -= 5", to: "b - 4; y > t + 2; y -= 5", test: "the bars of four lines" },
 ];

@@ -11,7 +11,8 @@
 :where([data-part="chart"]) :where([data-el="tick"], [data-el="value"]) { unicode-bidi: plaintext; } :where([data-part="chart"] [data-el="value"]:dir(rtl)) { text-align: right; }
 /* as wide as the longest number of the table: so nothing moves while one goes along */
 :where([data-part="chart"] [data-el="value"]) { min-width: calc(var(--wide, 0) * 1ch); }
-:where([data-part="chart"] [data-el="plot"]) { position: relative; height: var(--chart-high, 220px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* what is in the plot moves nothing outside it, and its size is written here: so for a new picture the browser lays out the plot alone, and not the page round it */
+:where([data-part="chart"] [data-el="plot"]) { position: relative; height: var(--chart-high, 220px); contain: layout size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 @container (min-width: 560px) { :where([data-part="chart"] [data-el="plot"]) { height: var(--chart-high, 300px); } }
 :where([data-part="chart"] [data-el="frame"]) { position: absolute; inset: 0; }
 :where([data-part="chart"] [data-el="frame"] > svg) { position: absolute; inset: 0; display: block; overflow: visible; }
@@ -31,4 +32,5 @@
 /* 24 rows or so, and then it scrolls */
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
 :where([data-part="chart"] [data-el="table"]) { width: 100%; }
-@media print { :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }
+/* on paper the plot counts for the page again: Chromium makes a page smaller until a picture that is too wide fits, and can cut a high one between two pages */
+@media print { :where([data-part="chart"] [data-el="plot"]) { contain: none; } :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }
