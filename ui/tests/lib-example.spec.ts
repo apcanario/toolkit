@@ -107,8 +107,8 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   // one invoice beside the list, gone, and back
   await page.getByRole('button', { name: 'Actions for invoice 1053' }).click(); await look(page, theme, 'the menu of a row'); await page.locator('#row-actions').getByRole('menuitem', { name: 'Open' }).click(); const panel = page.locator('#invoice'); await expect(panel.getByRole('heading', { name: 'Invoice 1053' })).toBeVisible(); await expect(panel).toContainText('2,360.00');
   await panel.getByRole('button', { name: 'Delete' }).click(); await expect(page.getByText('Delete invoice 1053?')).toBeVisible(); await look(page, theme, 'the panel, with its question'); await page.locator('#sure').getByRole('button', { name: 'Delete it' }).click(); await expect(count).toHaveText('16 of 16 invoices'); await expect(panel).toBeHidden(); await note('Invoice 1053 is deleted').getByRole('button', { name: 'Undo' }).click(); await expect(count).toHaveText('17 of 17 invoices');
-  // the same page dense, and in the middle
-  await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
+  // the same page in the middle, and dense
+  await page.setViewportSize({ width: 1024, height: 900 }); await look(page, theme, '1024 px'); await page.evaluate(() => { document.documentElement.dataset.size = 'dense'; }); for (const width of [1024, 390]) { await page.setViewportSize({ width, height: 900 }); await look(page, theme, `dense, ${width} px`); }
   expect(errors).toEqual([]);
 });
 

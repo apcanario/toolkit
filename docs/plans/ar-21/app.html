@@ -342,7 +342,7 @@
   --a-sign-nine: path("M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"); --a-sign-rise: polygon(50% 18%, 100% 68%, 90% 78%, 50% 38%, 10% 78%, 0 68%);
 }
 :where(:root, [data-mode], [data-size]) { --a-fault: var(--a-full); --a-on-fault: var(--a-on-full); --a-empty: var(--a-line); --a-used: var(--a-ink); --a-used-over: var(--a-fault); --a-weak: 70%; }
-:where(:root, [data-mode], [data-size]) { --a-size-search: calc(17px - 3px * var(--a-dense)); }
+:where(:root, [data-mode], [data-size]) { --a-size-search: calc(17px - 3px * var(--a-dense)); --a-band: 2px; }
 :root:root :where([data-part="button"]):where(:not([data-cell] *), [data-place] *, [data-place]) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([data-cell] *), [data-place] *, [data-place]) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
 :root:root :where([data-part="button"][data-kind="danger"]):where(:not([data-cell] *), [data-place] *, [data-place]) { border: 3px solid var(--a-ink); }
@@ -352,9 +352,10 @@
 :root:root :where([data-part="button"][aria-pressed="true"]):where(:not([data-cell] *), [data-place] *, [data-place]) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
 @media (hover: hover) {
 :root:root :where([data-part="button"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --tint: linear-gradient(var(--a-soft) 0 0); }
-:root:root :where([data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --tint: linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0); }
+:root:root :where([data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --tint: linear-gradient(var(--a-on-accent) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) var(--a-band) no-repeat, linear-gradient(oklch(from var(--a-on-accent) calc(1 - l) 0 0 / .16) 0 0); }
 }
 :root:root :where([data-part="button"]:active:not(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); }
+:root:root :where([data-part="button"][data-kind="main"]:active:not(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { --tint: linear-gradient(var(--a-on-full) 0 0) 50% calc(100% - 4px) / calc(100% - 12px) calc(2 * var(--a-band)) no-repeat; }
 :root:root :where([data-part="button"]:is(:disabled, [aria-disabled="true"])):where(:not([data-cell] *), [data-place] *, [data-place]) { opacity: var(--a-off); cursor: default; }
 :root:root :where([data-part="button"]:focus-visible):where(:not([data-cell] *), [data-place] *, [data-place]) { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 :root:root :where([data-part="button"][data-sign]):where(:not([data-cell] *), [data-place] *, [data-place])::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--sign); }
@@ -1151,6 +1152,7 @@
   --theme-a9: #d9c9a0;
 }
 :where(:root, [data-mode], [data-size]) {
+  --a-band: 0px;
   --a-ground: var(--theme-bg); --a-ink: var(--theme-fg); --a-quiet: var(--theme-mut); --a-line: var(--theme-line); --a-soft: var(--theme-soft); --a-soft-more: var(--theme-line); --a-hair: var(--theme-hair); --a-control: transparent;
   --a-accent: var(--theme-fg); --a-on-accent: var(--theme-bg); --a-edge-main: var(--theme-fg); --a-mark: var(--theme-dot); --a-mark-main: var(--theme-dot); --a-focus: var(--theme-red); --a-bad: var(--theme-red);
   --a-font: var(--theme-sans); --a-font-control: var(--theme-mono); --a-font-data: var(--theme-mono); --a-size-small: var(--theme-t-mono); --a-size-control: var(--theme-t-mono);
@@ -1389,6 +1391,7 @@
   --theme-slider-thumb-shadow: 5px 7px 14px rgba(8, 66, 90, .4), -3px -3px 8px rgba(255, 255, 255, .7);
 }
 :where(:root, [data-mode], [data-size]) {
+  --a-band: 0px;
   --a-ground: var(--theme-b1); --a-over: color-mix(in srgb, var(--theme-c2) 22%, var(--theme-b1)); --a-page: radial-gradient(90% 60% at 92% 4%, color-mix(in srgb, var(--theme-c1) 45%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 60%, color-mix(in srgb, var(--theme-c2) 30%, transparent), transparent 70%), linear-gradient(var(--theme-b1), var(--theme-b2));
   --a-ink: var(--theme-fg); --a-quiet: color-mix(in srgb, var(--theme-fg) 88%, var(--theme-b1)); --a-line: var(--theme-line-sunk); --a-edge: var(--theme-line); --a-control: var(--theme-surface-calm); --a-soft: color-mix(in srgb, var(--theme-fg) 5%, transparent);
   --a-accent: var(--theme-lit); --a-on-accent: var(--theme-on-lit); --a-full: var(--theme-lit); --a-on-full: var(--theme-on-lit); --a-picked: var(--theme-chip-on-bg); --a-on-picked: var(--theme-accent); --a-mark: var(--theme-accent); --a-focus: var(--theme-focus); --a-bad: var(--theme-alert);
@@ -1521,6 +1524,7 @@
   --theme-topo-ai: .85;
 }
 :where(:root, [data-mode], [data-size]) {
+  --a-band: 0px;
   --a-ground: var(--theme-ground); --a-ink: var(--theme-ink); --a-quiet: var(--theme-quiet); --a-line: var(--theme-ink); --a-hair: var(--theme-row-rule); --a-control-line: var(--theme-band-rule);
   --a-accent: var(--theme-orange); --a-on-accent: var(--theme-on-orange); --a-mark: var(--theme-hi-fg); --a-picked: var(--theme-ink); --a-on-picked: var(--theme-ground);
   --a-font: var(--theme-sans); --a-font-data: var(--theme-mono); --a-size: calc(16.5px - 2.5px * var(--a-dense)); --a-size-small: calc(15px - 1px * var(--a-dense)); --a-size-control: calc(16px - 2px * var(--a-dense)); --a-weight-control: 700; --a-weight-head: 900; --a-weight-number: 900; --a-stretch-head: 70%; --a-leading-head: .95; --a-case-head: uppercase; --a-track-head: -.02em; --a-size-head: calc(32px - 8px * var(--a-dense)); --a-size-number: calc(44px - 12px * var(--a-dense)); --a-fast: var(--theme-press);
@@ -1661,6 +1665,7 @@
   --theme-rim: #97938a;
 }
 :where(:root, [data-mode], [data-size]) {
+  --a-band: 0px;
   --a-ground: var(--theme-body); --a-over: var(--theme-body); --a-control: var(--theme-key); --a-ink: var(--theme-ink); --a-quiet: var(--theme-mut); --a-line: var(--theme-led); --a-edge: transparent; --a-edge-box: var(--theme-ink); --a-hair: var(--theme-stroke-hair);
   --a-accent: var(--theme-orange); --a-on-accent: var(--theme-on); --a-full: var(--theme-win); --a-on-full: var(--theme-wtx); --a-picked: var(--theme-teal); --a-on-picked: var(--theme-on); --a-mark: var(--theme-ink);
   --a-font: var(--theme-sans); --a-size: calc(15px - 1px * var(--a-dense)); --a-size-head: calc(var(--theme-type-22) - 4px * var(--a-dense)); --a-weight: 500; --a-weight-control: var(--theme-weight-semibold); --a-weight-head: var(--theme-weight-bold); --a-track-head: -.02em; --a-case-control: lowercase; --a-weight-number: var(--theme-weight-semibold); --a-hit: calc(var(--theme-hit) - 20px * var(--a-dense)); --a-inset: 14px; --a-corner: var(--theme-r); --a-field: var(--theme-key); --a-field-edge: var(--theme-mut); --a-field-line: 1.5px; --a-size-field: calc(16px - 2px * var(--a-dense));

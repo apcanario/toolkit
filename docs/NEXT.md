@@ -1,5 +1,17 @@
 # Next
 
+**One app, 14 themes (2026-12-29, step AR-21.8):** the last part of AR-21. An example app of 20 components in `ui/example/`, ten themes from values alone (`values.css`), and one test in all 14. The report: `docs/plans/ar-21/report.md`. No version.
+- **Waits for Pedro:** the page `docs/plans/ar-21/app.html`, the pictures `phone-8.jpg`, `middle-8.jpg`, `desktop-8.jpg` and `themes-8.jpg` beside it, and the merge.
+- **To decide, for Pedro:** nine of 180 comparisons say that two of the ten are one look (the highest: `top-bar` of minimal and scifi, 88 %, where 80 % is the limit; colour does not count). Is that right for a client's theme, or does each get a few rules of its own?
+- Next: AR-22, the components that each look still draws by hand, `tabs` and `table` first, for an app needs them.
+- Backlog: the ten on the board and in the front check. Four looks take 13.5 of 30 minutes there, so the check needs more machines first. Then `values.css` becomes `theme.css` and the lines go out of `ui/lib/undrawn.json`.
+- Backlog, a find: in `record-facts` a title beside its button does not wrap, and goes out of the box: rlx at each width, minimal and eightbit at 320 px.
+- Backlog, a find: the name of the current page in a folded `top-bar` is cut at 320 px in academy, rdr and wado, and has no room at all in eightbit.
+- Backlog, a find: eight drawings of the base write a size of letters themselves: `commands`, `date-range`, `error-page`, `month`, `product-menu`, `progress`, `range-slider` and `top-bar`. A theme with a face that needs large letters cannot change them.
+- Backlog: "Make your kit" (`ui/make/`) knows a look with a `theme.css` alone, so it does not give the parts of the base in the ten.
+- Backlog, as before: the guides of the older parts say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). With `take.py` 14 looks do.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new test in the nightly run.
+
 **A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-46.jpg`, `desktop-46.jpg` and `themes-46.jpg`, and the merge.
 - Backlog: lines from one piece of work to the next, and a warning when one begins before the one it needs is done.
