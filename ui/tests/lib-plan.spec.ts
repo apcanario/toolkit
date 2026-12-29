@@ -41,13 +41,13 @@ for (const [name, opts] of [['a phone', { css: CSS }], ['a wide page', { css: wi
   const today = await page.evaluate(() => +(window as any).one('[data-el="today"]').style.getPropertyValue('--at') * 14); expect(today).toBeCloseTo(3.5, 2);
   await expect(page.locator('[data-el="today"]')).toHaveText('Today');
   // what goes on now is read first: the clay is done and the kiln should be
-  expect(await now(page)).toEqual(['Make 40 bowls', 'January 8 – 13', '6 days', 'Ana']);
+  expect(await now(page)).toEqual(['Make 40 bowls', 'January 8 – 13', '6 days', 'Potter']);
 });
 
 test('all by key: the arrows go from bar to bar, Enter takes one, the arrows move it, Escape brings it back', async ({ page }) => {
   await open(page, PART, { css: CSS });
   await page.keyboard.press('Tab'); await expect(bar(page, 'Make 40 bowls')).toBeFocused(); // one stop, where the work goes on
-  await page.keyboard.press('ArrowDown'); await expect(bar(page, 'Fire the bowls')).toBeFocused(); expect(await now(page)).toEqual(['Fire the bowls', 'January 14 – 15', '2 days', 'Tom']);
+  await page.keyboard.press('ArrowDown'); await expect(bar(page, 'Fire the bowls')).toBeFocused(); expect(await now(page)).toEqual(['Fire the bowls', 'January 14 – 15', '2 days', 'Kiln team']);
   await page.keyboard.press('End'); await expect(bar(page, 'Market day')).toBeFocused(); await page.keyboard.press('ArrowDown'); await expect(bar(page, 'Market day')).toBeFocused();
   await page.keyboard.press('Home'); await expect(bar(page, 'Order the clay')).toBeFocused(); await page.keyboard.press('ArrowUp'); await expect(bar(page, 'Order the clay')).toBeFocused();
   // an arrow to the side does nothing to a bar that is not in the hand: a person who only looks round changes no plan
@@ -71,6 +71,7 @@ test('all by key: the arrows go from bar to bar, Enter takes one, the arrows mov
   await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight');
   for (let i = 0; i < 6; i++) await page.keyboard.press('Tab'); // the six buttons
   await expect(tool(page, 'Cancel')).toBeFocused(); expect(await told(page)).toEqual([]);
+  await page.keyboard.press('Enter'); await expect(bar(page, 'Fire the bowls')).toBeFocused(); expect(await told(page)).toEqual([]); // the button is gone, and the focus is not lost
 });
 
 test('a key that is held takes it one time, and a key with Ctrl is of the browser', async ({ page }) => {
@@ -133,7 +134,7 @@ test('a press that trembles is a press, and one beside the bar drags nothing', a
 
 test('a mouse over a row reads it, and gives back what was read', async ({ page }) => {
   await open(page, PART, { css: CSS });
-  await bar(page, 'Fire the bowls').hover(); expect(await now(page)).toEqual(['Fire the bowls', 'January 14 – 15', '2 days', 'Tom']); await expect(page.locator('[data-shown]')).toHaveCount(1);
+  await bar(page, 'Fire the bowls').hover(); expect(await now(page)).toEqual(['Fire the bowls', 'January 14 – 15', '2 days', 'Kiln team']); await expect(page.locator('[data-shown]')).toHaveCount(1);
   await page.mouse.move(700, 5); expect((await now(page))[0]).toBe('Make 40 bowls');
   await bar(page, 'Make 40 bowls').click(); await bar(page, 'Fire the bowls').hover(); expect((await now(page))[0]).toBe('Make 40 bowls'); // what is in the hand stays there
 });
@@ -202,6 +203,48 @@ test('the app writes its list again in its answer: the days are right and the fo
   await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); expect(await item(page, 'bowls')).toEqual(['2026-01-10', '2026-01-15', 'January 10 – 15']);
 });
 
+/** Three moves of a person by key: into the hand, one day later, down. */
+const later = async (page: Page) => { await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); };
+test('writes that fail one after the other: the days go back to the last ones that were kept, also with the bar in the hand', async ({ page }) => {
+  await open(page, PART, { css: CSS, app: "window.ends = []; root.addEventListener('partchange', e => { e.detail.until = new Promise((yes, no) => ends.push({ yes, no })); });" });
+  const end = (n: number, how: 'yes' | 'no') => page.evaluate(([n, how]) => { (window as any).ends[n as number][how as string](); return new Promise(r => setTimeout(r)); }, [n, how] as const), days = async () => (await item(page, 'bowls')).slice(0, 2);
+  await bar(page, 'Make 40 bowls').focus(); await later(page); await later(page); expect(await days()).toEqual(['2026-01-10', '2026-01-15']);
+  await end(0, 'no'); await end(1, 'no'); expect(await days()).toEqual(['2026-01-08', '2026-01-13']); await expect(heard(page)).toHaveText('Make 40 bowls stays January 8 – 13');
+  await later(page); await later(page); await end(2, 'yes'); await end(3, 'no'); expect(await days()).toEqual(['2026-01-09', '2026-01-14']);
+  await later(page); await later(page); await end(4, 'no'); await end(5, 'yes'); expect(await days()).toEqual(['2026-01-11', '2026-01-16']);
+  await later(page); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight'); await end(6, 'no'); expect((await now(page))[1]).toBe('January 13 – 18'); // the hand is not emptied
+  await page.keyboard.press('Escape'); expect(await days()).toEqual(['2026-01-11', '2026-01-16']); expect((await drawn(page))[2][1]).toBe(dayOf('2026-01-11'));
+});
+
+test('the app takes the work away, or moves it, while a person has it', async ({ page }) => {
+  await open(page, PART, { css: CSS, app: "root.addEventListener('partchange', () => one('[data-el=\"item\"][data-value=\"fire\"]').remove());" });
+  await bar(page, 'Make 40 bowls').click(); await page.keyboard.press('ArrowRight'); await bar(page, 'Fire the bowls').click(); await expect(bar(page, 'Fire the bowls')).toHaveCount(0); await expect(page.locator('[data-held]')).toHaveCount(0);
+  // somebody else moved it: their days count, and the hand lets go
+  await open(page, PART, { css: CSS }); await bar(page, 'Make 40 bowls').click(); await page.keyboard.press('ArrowRight');
+  await page.evaluate(() => { const w = window as any, li = w.one('[data-el="item"][data-value="bowls"]'); li.dataset.from = '2026-01-12'; w.sync(w.one('[data-part="plan"]')); });
+  await expect(page.locator('[data-held]')).toHaveCount(0); expect(await told(page)).toEqual([]); expect(await item(page, 'bowls')).toEqual(['2026-01-12', '2026-01-13', 'January 12 – 13']);
+});
+
+test('a browser that gives a button no focus by a press: the buttons and a second press on the bar work', async ({ page }) => {
+  // as Safari on a Mac: a press on a button takes the focus from what had it, unless the page says no to it
+  await open(page, PART, { css: CSS, app: "addEventListener('mousedown', e => { if (!e.defaultPrevented) { root.activeElement?.blur(); e.preventDefault(); } });" });
+  const press = async (what: ReturnType<typeof tool>) => { await what.hover(); await page.mouse.down(); await page.waitForTimeout(60); await page.mouse.up(); };
+  await press(bar(page, 'Make 40 bowls')); await press(tool(page, 'A day later')); expect((await now(page))[1]).toBe('January 9 – 14'); await press(tool(page, 'Cancel')); expect(await told(page)).toEqual([]); expect((await now(page))[1]).toBe('January 8 – 13');
+  await press(bar(page, 'Make 40 bowls')); await press(tool(page, 'A day later')); await press(bar(page, 'Make 40 bowls')); expect((await told(page)).length).toBe(1); await expect(page.locator('[data-held]')).toHaveCount(0);
+});
+
+test('a bar that lies past the days of the app goes back and never on', async ({ page }) => {
+  await open(page, PART.replace('data-today=', 'data-most="2026-01-10" data-today='), { css: CSS }); await bar(page, 'Make 40 bowls').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight'); expect((await now(page))[1]).toBe('January 8 – 13');
+  await open(page, PART.replace('data-today=', 'data-least="2026-01-10" data-today='), { css: CSS }); await bar(page, 'Make 40 bowls').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowLeft'); expect((await now(page))[1]).toBe('January 8 – 13');
+});
+
+test('the browser takes a finger away: what the keys did before stays in the hand', async ({ page }) => {
+  await open(page, PART, { css: wide }); await bar(page, 'Fire the bowls').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight');
+  await drag(page, 'Fire the bowls', 1, { up: false }); expect((await now(page))[1]).toBe('January 16 – 17');
+  await page.evaluate(() => { const b = (window as any).one('[data-el="bar"][data-held]'); b.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, composed: true, pointerId: 1 })); });
+  expect((await now(page))[1]).toBe('January 15 – 16'); await expect(bar(page, 'Fire the bowls')).toHaveAttribute('aria-pressed', 'true'); await page.mouse.up();
+});
+
 test('work comes and goes: the bars follow, and the focus goes to the next one', async ({ page }) => {
   await open(page, PART, { css: CSS }); await bar(page, 'Make 40 bowls').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight');
   await page.evaluate(() => (window as any).one('[data-value="bowls"][data-el="item"]').remove());
@@ -261,7 +304,7 @@ test('no script: the list says all of it', async ({ browser }) => {
 test('what a screen reader hears, and axe finds nothing', async ({ page }) => {
   await open(page, PART, { css: CSS });
   await expect(page.getByRole('figure', { name: 'Pottery, work in January' })).toBeVisible(); await expect(page.getByRole('group', { name: 'The work, each with its days' }).getByRole('button')).toHaveCount(5);
-  await expect(page.getByRole('button', { name: 'Repair the kiln. Late. January 5 – 7, 3 days. Tom' })).toBeVisible(); await expect(page.getByRole('status')).toHaveText('');
+  await expect(page.getByRole('button', { name: 'Repair the kiln. Late. January 5 – 7, 3 days. Kiln team' })).toBeVisible(); await expect(page.getByRole('status')).toHaveText('');
   await expect(page.locator('[data-el="facts"]')).not.toHaveAttribute('open'); await page.locator('summary').click(); await expect(page.getByRole('listitem')).toHaveCount(5);
   const calm = async () => expect((await new AxeBuilder({ page }).disableRules(['color-contrast', 'region', 'landmark-one-main', 'page-has-heading-one', 'heading-order']).analyze()).violations.map(v => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   await calm(); await bar(page, 'Make 40 bowls').click(); await calm();

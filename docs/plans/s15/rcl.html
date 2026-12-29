@@ -2874,13 +2874,14 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"]:active) { --row: var(--a-soft-more); background: var(--row); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]) { --row: var(--a-full); background: var(--row); color: var(--a-on-full); --a-focus: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="word"]) { color: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="label"]) { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="way"])::before { --ink: var(--a-on-full); --fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]:focus-visible) { outline-offset: -4px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-grip="bar"]) { cursor: grab; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-grip="end"]) { cursor: ew-resize; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]) { cursor: grabbing; }
-[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="now"] > *) { display: inline-block; }
+[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="now"] > *) { display: inline-block; unicode-bidi: plaintext; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="desk"]) { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); min-height: var(--a-hit); padding-block: calc(6 * var(--a-unit)); border-block-start: var(--a-hair) solid var(--a-ink); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="what"]) { font-weight: var(--a-weight-control); margin-inline-end: 8px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] :is([data-el="when"], [data-el="long"])) { margin-inline-end: 8px; }

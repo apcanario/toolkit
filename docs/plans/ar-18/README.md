@@ -1702,15 +1702,18 @@ To press: `plan.html`, one file (`build-46.py`). The work of a pottery: three we
 | Before and after at 390 px, light and dark: in the hand, by key, with no colour, the list, a year, no work, from right to left, at 320 px, dense, and a plan that gets longer. `pictures-46.mjs` stops when other days stand under the plan, when a day of the scale lies on another or goes out, and when a letter is under 14 px | `phone-46.jpg` |
 | Before and after at 1440 px, dense, one in the hand, and at 1024 px for a finger with no colour | `desktop-46.jpg` |
 
-## What it stands on
+## What was read, on 2026-12-29
 
 | Source | What it decided |
 |---|---|
-| "Plan with bars over time" in `docs/plans/ar-17/README.md` | The states: today, late, done, a point in time, one that is fixed. No system there has such a plan, and none has keys for it |
-| `move-by-hand` of this library, with the pages of the W3C that its code names | The keys: Enter takes and puts down, the arrows move, Escape goes back, each step is said. A person who knows one knows the other |
-| WCAG 2.2, 2.5.7, as `ui/lib/move-by-hand.js` read it | What a drag does, a press does too: six buttons |
+| "Plan with bars over time" in `docs/plans/ar-17/README.md` | The states: today, late, done, a point in time, one that is fixed. No system there has such a plan, and the W3C has no pattern for one |
+| [WCAG 2.2, 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | A way by key is not enough beside a drag: one press must do it too. So there are six buttons, for the days and for the length |
+| [A list that one puts in order, of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) | Each move is said, and the focus stays at what moved |
+| [Button of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/) | Enter and Space, and `aria-pressed` for the one in the hand |
+| [Keys, of the W3C](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) | One stop for all bars, and the arrows between them. No Alt with an arrow to the side: that is the way back of a browser |
+| `move-by-hand` of this library | Enter takes and puts down, Escape goes back. A person who knows one knows the other |
 
-No page was read anew for this row.
+The pages were read after the first code of this row, and not before it, as `plan.md` of AR-17 asks. They changed nothing in it.
 
 ## Decided
 
@@ -1735,7 +1738,7 @@ No page was read anew for this row.
 ```
 cd ui && npx playwright test lib-plan
 cd ui && npx playwright test front-check -g "plan"
-node docs/plans/ar-18/faults-46.mjs                             # 64 planted faults of the library, each is found
+node docs/plans/ar-18/faults-46.mjs                             # 73 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

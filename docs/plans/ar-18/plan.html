@@ -200,13 +200,14 @@
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"]:active) { --row: var(--a-soft-more); background: var(--row); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]) { --row: var(--a-full); background: var(--row); color: var(--a-on-full); --a-focus: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="word"]) { color: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="label"]) { background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held] [data-el="way"])::before { --ink: var(--a-on-full); --fill: var(--a-on-full); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"]:focus-visible) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]:focus-visible) { outline-offset: -4px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-grip="bar"]) { cursor: grab; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-grip="end"]) { cursor: ew-resize; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="bar"][data-held]) { cursor: grabbing; }
-[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="now"] > *) { display: inline-block; }
+[data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="now"] > *) { display: inline-block; unicode-bidi: plaintext; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="desk"]) { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); min-height: var(--a-hit); padding-block: calc(6 * var(--a-unit)); border-block-start: var(--a-hair) solid var(--a-ink); background: var(--a-over); }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] [data-el="what"]) { font-weight: var(--a-weight-control); margin-inline-end: 8px; }
 [data-cell]:has(> [data-place]) :where([data-part="plan"] :is([data-el="when"], [data-el="long"])) { margin-inline-end: 8px; }
@@ -382,13 +383,13 @@ h1 { margin: 0; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-he
 <p data-el="told" data-taken="{name} is in your hand. {when}, {long}" data-text="{when}, {long}" data-put="{name} is {when} now, {long}. It was {was}" data-back="{name} stays {when}" data-no="{name} cannot be moved"></p>
 <details data-el="facts" open><summary data-el="summary">The plan as a list</summary>
 <ul data-el="list" role="list">
-<li data-el="item" data-value="clay" data-from="2026-01-05" data-to="2026-01-06" data-is="done"><b data-el="name">Order the clay</b> <span data-el="days">January 5 – 6</span> <span data-el="who">Ana</span> <span data-el="state">Done</span></li>
-<li data-el="item" data-value="kiln" data-from="2026-01-05" data-to="2026-01-07" data-is="late"><b data-el="name">Repair the kiln</b> <span data-el="days">January 5 – 7</span> <span data-el="who">Tom</span> <span data-el="state">Late</span></li>
-<li data-el="item" data-value="bowls" data-from="2026-01-08" data-to="2026-01-13"><b data-el="name">Make 40 bowls</b> <span data-el="days">January 8 – 13</span> <span data-el="who">Ana</span></li>
-<li data-el="item" data-value="photo" data-from="2026-01-09" data-to="2026-01-09"><b data-el="name">Take photos for the shop</b> <span data-el="days">January 9</span> <span data-el="who">Mia</span></li>
-<li data-el="item" data-value="fire" data-from="2026-01-14" data-to="2026-01-15"><b data-el="name">Fire the bowls</b> <span data-el="days">January 14 – 15</span> <span data-el="who">Tom</span></li>
-<li data-el="item" data-value="glaze" data-from="2026-01-16" data-to="2026-01-21"><b data-el="name">Glaze and fire again</b> <span data-el="days">January 16 – 21</span> <span data-el="who">Ana</span></li>
-<li data-el="item" data-value="boxes" data-from="2026-01-19" data-to="2026-01-22"><b data-el="name">Fold 40 boxes</b> <span data-el="days">January 19 – 22</span> <span data-el="who">Mia</span></li>
+<li data-el="item" data-value="clay" data-from="2026-01-05" data-to="2026-01-06" data-is="done"><b data-el="name">Order the clay</b> <span data-el="days">January 5 – 6</span> <span data-el="who">Potter</span> <span data-el="state">Done</span></li>
+<li data-el="item" data-value="kiln" data-from="2026-01-05" data-to="2026-01-07" data-is="late"><b data-el="name">Repair the kiln</b> <span data-el="days">January 5 – 7</span> <span data-el="who">Kiln team</span> <span data-el="state">Late</span></li>
+<li data-el="item" data-value="bowls" data-from="2026-01-08" data-to="2026-01-13"><b data-el="name">Make 40 bowls</b> <span data-el="days">January 8 – 13</span> <span data-el="who">Potter</span></li>
+<li data-el="item" data-value="photo" data-from="2026-01-09" data-to="2026-01-09"><b data-el="name">Take photos for the shop</b> <span data-el="days">January 9</span> <span data-el="who">Shop</span></li>
+<li data-el="item" data-value="fire" data-from="2026-01-14" data-to="2026-01-15"><b data-el="name">Fire the bowls</b> <span data-el="days">January 14 – 15</span> <span data-el="who">Kiln team</span></li>
+<li data-el="item" data-value="glaze" data-from="2026-01-16" data-to="2026-01-21"><b data-el="name">Glaze and fire again</b> <span data-el="days">January 16 – 21</span> <span data-el="who">Potter</span></li>
+<li data-el="item" data-value="boxes" data-from="2026-01-19" data-to="2026-01-22"><b data-el="name">Fold 40 boxes</b> <span data-el="days">January 19 – 22</span> <span data-el="who">Shop</span></li>
 <li data-el="item" data-value="market" data-from="2026-01-24" data-fixed><b data-el="name">Market day</b> <span data-el="days">January 24</span> <span data-el="state">Fixed</span></li>
 </ul></details>
 </figure></div><div><figure data-part="plan" data-el="plan" id="shop" aria-labelledby="shop-name" data-today="2026-01-08">
@@ -400,27 +401,27 @@ h1 { margin: 0; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-he
 <p data-el="told" data-taken="{name} is in your hand. {when}, {long}" data-text="{when}, {long}" data-put="{name} is {when} now, {long}. It was {was}" data-back="{name} stays {when}" data-no="{name} cannot be moved"></p>
 <details data-el="facts" open><summary data-el="summary">The plan as a list</summary>
 <ul data-el="list" role="list">
-<li data-el="item" data-value="rooms" data-from="2025-10-06" data-to="2025-12-19" data-is="done"><b data-el="name">Find new rooms</b> <span data-el="days">October 6 – December 19, 2025</span> <span data-el="who">Ana</span> <span data-el="state">Done</span></li>
-<li data-el="item" data-value="money" data-from="2025-11-03" data-to="2026-01-16" data-is="late"><b data-el="name">Ask the bank for money</b> <span data-el="days">November 3, 2025 – January 16, 2026</span> <span data-el="who">Ana</span> <span data-el="state">Late</span></li>
+<li data-el="item" data-value="rooms" data-from="2025-10-06" data-to="2025-12-19" data-is="done"><b data-el="name">Find new rooms</b> <span data-el="days">October 6 – December 19, 2025</span> <span data-el="who">Potter</span> <span data-el="state">Done</span></li>
+<li data-el="item" data-value="money" data-from="2025-11-03" data-to="2026-01-16" data-is="late"><b data-el="name">Ask the bank for money</b> <span data-el="days">November 3, 2025 – January 16, 2026</span> <span data-el="who">Potter</span> <span data-el="state">Late</span></li>
 <li data-el="item" data-value="builder" data-from="2026-02-02" data-to="2026-05-29"><b data-el="name">Work of the builder</b> <span data-el="days">February 2 – May 29, 2026</span></li>
-<li data-el="item" data-value="move" data-from="2026-06-08" data-to="2026-06-12"><b data-el="name">Move the kiln</b> <span data-el="days">June 8 – 12, 2026</span> <span data-el="who">Tom</span></li>
+<li data-el="item" data-value="move" data-from="2026-06-08" data-to="2026-06-12"><b data-el="name">Move the kiln</b> <span data-el="days">June 8 – 12, 2026</span> <span data-el="who">Kiln team</span></li>
 <li data-el="item" data-value="open" data-from="2026-09-01"><b data-el="name">The new shop opens</b> <span data-el="days">September 1, 2026</span></li>
 </ul></details>
 </figure></div></section>
 <section class="old"><div><h2 id="january-old">Work in January</h2><ul aria-labelledby="january-old">
-<li><b>Order the clay</b> <span>January 5 – 6</span> <span>Ana</span> <span>Done</span></li>
-<li><b>Repair the kiln</b> <span>January 5 – 7</span> <span>Tom</span> <span>Late</span></li>
-<li><b>Make 40 bowls</b> <span>January 8 – 13</span> <span>Ana</span></li>
-<li><b>Take photos for the shop</b> <span>January 9</span> <span>Mia</span></li>
-<li><b>Fire the bowls</b> <span>January 14 – 15</span> <span>Tom</span></li>
-<li><b>Glaze and fire again</b> <span>January 16 – 21</span> <span>Ana</span></li>
-<li><b>Fold 40 boxes</b> <span>January 19 – 22</span> <span>Mia</span></li>
+<li><b>Order the clay</b> <span>January 5 – 6</span> <span>Potter</span> <span>Done</span></li>
+<li><b>Repair the kiln</b> <span>January 5 – 7</span> <span>Kiln team</span> <span>Late</span></li>
+<li><b>Make 40 bowls</b> <span>January 8 – 13</span> <span>Potter</span></li>
+<li><b>Take photos for the shop</b> <span>January 9</span> <span>Shop</span></li>
+<li><b>Fire the bowls</b> <span>January 14 – 15</span> <span>Kiln team</span></li>
+<li><b>Glaze and fire again</b> <span>January 16 – 21</span> <span>Potter</span></li>
+<li><b>Fold 40 boxes</b> <span>January 19 – 22</span> <span>Shop</span></li>
 <li><b>Market day</b> <span>January 24</span> <span>Fixed</span></li>
 </ul></div><div><h2 id="shop-old">The new shop</h2><ul aria-labelledby="shop-old">
-<li><b>Find new rooms</b> <span>October 6 – December 19, 2025</span> <span>Ana</span> <span>Done</span></li>
-<li><b>Ask the bank for money</b> <span>November 3, 2025 – January 16, 2026</span> <span>Ana</span> <span>Late</span></li>
+<li><b>Find new rooms</b> <span>October 6 – December 19, 2025</span> <span>Potter</span> <span>Done</span></li>
+<li><b>Ask the bank for money</b> <span>November 3, 2025 – January 16, 2026</span> <span>Potter</span> <span>Late</span></li>
 <li><b>Work of the builder</b> <span>February 2 – May 29, 2026</span></li>
-<li><b>Move the kiln</b> <span>June 8 – 12, 2026</span> <span>Tom</span></li>
+<li><b>Move the kiln</b> <span>June 8 – 12, 2026</span> <span>Kiln team</span></li>
 <li><b>The new shop opens</b> <span>September 1, 2026</span></li>
 </ul></div></section></main></div></template></div>
 <script>
@@ -743,10 +744,10 @@ const { wordsFor } = $plural;
 const PART = 'plan', DAY = 864e5, WEEK = 7, MONDAY = 4, STILL = 5, NEAR = 12, AIR = 12, LONG = 120; // 5 January 1970 was a Monday; px: a press may tremble; so near to a bar a drag takes it, and at its end it changes the length; between two words of the scale; days: from here on the plan begins and ends with a month, and not with a week
 /** The steps of the scale, the first one that has room: so many days, or so many months. */
 const STEPS = [{ days: 1 }, { days: WEEK }, { days: 2 * WEEK }, { months: 1 }, { months: 2 }, { months: 3 }, { months: 6 }, ...[1, 2, 5, 10, 20, 50, 100].map(y => ({ months: 12 * y }))];
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { works: [], bars: new Map(), axis: null, at: null, hover: null, told: '', scale: '', plot: null, first: true, tick: null }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { works: [], bars: new Map(), axis: null, at: null, hover: null, told: '', scale: '', plot: null, first: true, tick: null, writes: new Map() }); return views.get(el); };
 /** The bar in the hand: { el, root, key, from, to, was: { from, to }, by }. One in the whole page. */
 let hand = null;
-/** A pointer on a bar: { id, el, key, x: where it came down, end: it holds the end, on: it moves, from, to }. */
+/** A pointer on a bar: { id, el, key, x: where it came down, end: it holds the end, on: it moves, from, to: the days as it came, had: they were in the hand already }. */
 let drag = null;
 let skip = false, over = null; // the click that ends a drag is no press; the pointer whose drag Escape has ended, and that is still down
 
@@ -884,7 +885,8 @@ function draw(el) {
   hideIt(stage, empty); hideIt(facts, bare); hideIt(named(el, 'none'), !bare);
   // the list is open in the markup, for a page with no script; now the picture is there. After that it is the person's
   if (v.first && !empty) { v.first = false; if (facts) facts.open = facts.hasAttribute('data-open'); }
-  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed)) letGo(); // the app took it away
+  // the app took it away, or it has other days there now: those count
+  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed && w.from === hand.was.from && w.to === hand.was.to)) letGo();
   if (empty) { v.works = works; return; }
   let box = named(plot, 'scale');
   if (!box) { box = make('div', 'scale', make('span', 'today')); box.setAttribute('aria-hidden', 'true'); named(box, 'today').hidden = true; plot.prepend(box); }
@@ -914,10 +916,13 @@ function draw(el) {
 // ---- the hand
 function take(el, key, root) {
   putDown(true);
-  const v = viewOf(el), { from, to } = workOf(el, key);
+  const v = viewOf(el), work = workOf(el, key);
+  if (!el.isConnected || !work || work.fixed) return false; // the app answered with another list
+  const { from, to } = work;
   hand = { el, root, key, from, to, was: { from, to }, by: 'key' };
   v.at = key; v.hover = null;
   redraw();
+  return true;
 }
 const redraw = () => { const { el, key } = hand, v = viewOf(el), long = JSON.stringify(v.axis); v.axis = axisOf([hand], v.axis); if (long === JSON.stringify(v.axis)) paint(el, v, workOf(el, key)); else { v.works.forEach(w => paint(el, v, w)); scale(el, v); } tell(el, v); };
 /** Other days for the bar in the hand, as near to these as it can have. False: nothing changed. */
@@ -930,8 +935,12 @@ function move(from, to) {
   redraw();
   return true;
 }
-/** Steps of the keys and the buttons: each is said. */
-function step(days, long) { if (long && workOf(hand.el, hand.key).point) return; if (move(hand.from + (long ? 0 : days), hand.to + days)) say(hand.el, 'text', seenOf(hand.el, workOf(hand.el, hand.key))); }
+/** Steps of the keys and the buttons: each is said. One that lies past the days of the app already goes only back to them. */
+function step(days, long) {
+  const { least, most } = limitsOf(hand.el);
+  if (long && workOf(hand.el, hand.key).point || (days > 0 ? hand.to >= most : !long && hand.from <= least)) return;
+  if (move(hand.from + (long ? 0 : days), hand.to + days)) say(hand.el, 'text', seenOf(hand.el, workOf(hand.el, hand.key)));
+}
 function letGo() { if (drag?.on) over = drag.id; drag = null; hand = null; }
 const write = (li, { from, to }) => { li.dataset.from = textOf(from); if (li.dataset.to !== undefined) li.dataset.to = textOf(to); };
 /** The bar is put down where it is (keep), or goes back. */
@@ -953,10 +962,22 @@ function putDown(keep) {
   const own = days => { write(workOf(el, key)?.li ?? now.li, days); v.told = JSON.stringify(worksOf(el).map(w => [w.key, w.from, w.to])); draw(el); };
   v.works = v.works.map(w => w.key === key ? now : w);
   own({ from, to }); say(el, 'put', workOf(el, key), was);
-  if (detail.until) {
-    const back = () => { const is = el.isConnected && workOf(el, key); if (!is || is.from !== from || is.to !== to || hand?.el === el && hand.key === key) return; own(was); say(el, 'back', workOf(el, key)); };
-    Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
-  }
+  // some writes of one bar can be on their way. When the last answer is there, the bar has the days of the last one that was kept
+  const w = v.writes.get(key) ?? { kept: was, order: 0, open: 0, last: 0 }, mine = ++w.last;
+  if (!detail.until && !w.open) return;
+  v.writes.set(key, w); w.open++;
+  const end = ok => {
+    w.open--;
+    if (ok && mine > w.order) Object.assign(w, { kept: { from, to }, order: mine });
+    if (w.open) return;
+    v.writes.delete(key);
+    const is = el.isConnected && workOf(el, key), { kept } = w;
+    if (!is || w.order === w.last || is.from !== w.now.from || is.to !== w.now.to) return; // or the app wrote other days there since
+    if (hand?.el === el && hand.key === key) hand.was = kept;
+    own(kept); say(el, 'back', workOf(el, key));
+  };
+  w.now = { from, to };
+  Promise.resolve(detail.until).then(kept => end(kept !== false), () => end(false));
 }
 /** Go to the bar of this work, as an li or by its data-value, and draw the list as it is now: for your own code. It sends nothing. */
 function show(el, item) {
@@ -999,9 +1020,9 @@ define(PART, {
       v.hover = null;
       if (held) return putDown(true);
       putDown(true);
-      bar.focus({ preventScroll: true }); // Safari gives a button no focus by a press
+      bar.focus({ preventScroll: true }); // a press gives no focus here: see mousedown
       if (!canMove(el) || work.fixed) { v.at = key; tell(el, v); if (canMove(el)) say(el, 'no', work); return; }
-      take(el, key, root); say(el, 'taken', seenOf(el, workOf(el, key)));
+      if (take(el, key, root)) say(el, 'taken', seenOf(el, workOf(el, key)));
     },
     keydown(e) {
       const el = partOf(e, PART);
@@ -1026,11 +1047,13 @@ define(PART, {
     focusin(e) { const at = barOf(e); if (at) { at.v.at = at.key; at.v.hover = null; tell(at.el, at.v); } },
     // a person goes on: it is put down where it is, as one sees it. Another window takes no focus from the page
     focusout(e, root) { if (partOf(e, PART) && hand) setTimeout(() => { const to = root.activeElement; if (hand && !drag?.on && hand.root === root && !(to && hand.el.contains(to))) putDown(true); }); },
+    // the focus stays at the bar: Safari would take it away for a press on a button, and then the bar is put down before the press is one
+    mousedown(e) { if (partOf(e, PART) && !e.button && e.target.closest('[data-el="bar"], [data-el="tools"]')) e.preventDefault(); },
     pointerdown(e) {
       const at = barOf(e), what = at && !e.button && e.isPrimary && under(at.el, at.bar, e.clientX);
       if (!what) return;
       const { from, to } = seenOf(at.el, workOf(at.el, at.key)), { day, rtl } = boxOf(at.el, at.bar);
-      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, from, to, day, rtl };
+      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, had: hand?.el === at.el && hand.key === at.key, from, to, day, rtl };
     },
     pointermove(e, root) {
       const at = barOf(e);
@@ -1045,7 +1068,7 @@ define(PART, {
         if (Math.abs(e.clientX - drag.x) <= STILL) return;
         const mine = drag, { el, key } = mine, bar = viewOf(el).bars.get(key);
         if (!bar) { drag = null; return; }
-        if (hand?.el !== el || hand.key !== key) { drag = null; take(el, key, root); drag = mine; }
+        if (hand?.el !== el || hand.key !== key) { drag = null; if (!take(el, key, root)) return; drag = mine; }
         hand.by = e.pointerType === 'touch' ? 'finger' : 'mouse'; drag.on = true;
         bar.focus({ preventScroll: true, focusVisible: false });
         try { bar.setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ }
@@ -1053,16 +1076,16 @@ define(PART, {
       shift(e);
     },
     pointerup: e => lift(e, true),
-    pointercancel: e => lift(e, false), // the browser took the finger away: as if nobody had moved it
+    pointercancel: e => lift(e, false), // the browser took the finger away: as if it had not come
     pointerout(e) { const at = barOf(e); if (at && at.v.hover !== null && !at.bar.contains(e.relatedTarget)) { at.v.hover = null; tell(at.el, at.v); } },
   },
 });
 function lift(e, keep) {
-  const mine = drag?.id === e.pointerId, on = mine && drag.on;
+  const mine = drag?.id === e.pointerId ? drag : null, on = mine?.on;
   if (on || over === e.pointerId) { skip = true; setTimeout(() => { skip = false; }); }
   if (mine) drag = null;
   over = null;
-  if (on) putDown(keep);
+  if (on && !keep && mine.had) { Object.assign(hand, { from: mine.from, to: mine.to }); redraw(); } else if (on) putDown(keep);
 }
 return { show };
 })();

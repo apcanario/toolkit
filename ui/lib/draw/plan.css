@@ -25,11 +25,11 @@
 [data-part="plan"] [data-el="bar"][data-shown] { --row: var(--a-soft); background: var(--row); }
 @media (hover: hover) { [data-part="plan"] [data-el="bar"]:hover { --row: var(--a-soft); background: var(--row); } }
 [data-part="plan"] [data-el="bar"]:active { --row: var(--a-soft-more); background: var(--row); }
-[data-part="plan"] [data-el="bar"][data-held] { --row: var(--a-full); background: var(--row); color: var(--a-on-full); --a-focus: var(--a-on-full); } [data-part="plan"] [data-el="bar"][data-held] [data-el="word"] { color: inherit; } [data-part="plan"] [data-el="bar"][data-held] [data-el="way"]::before { --ink: var(--a-on-full); --fill: var(--a-on-full); }
+[data-part="plan"] [data-el="bar"][data-held] { --row: var(--a-full); background: var(--row); color: var(--a-on-full); --a-focus: var(--a-on-full); } [data-part="plan"] [data-el="bar"][data-held] [data-el="word"] { color: inherit; } [data-part="plan"] [data-el="bar"][data-held] [data-el="label"] { background: none; } [data-part="plan"] [data-el="bar"][data-held] [data-el="way"]::before { --ink: var(--a-on-full); --fill: var(--a-on-full); }
 [data-part="plan"] [data-el="bar"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; } [data-part="plan"] [data-el="bar"][data-held]:focus-visible { outline-offset: -4px; }
 [data-part="plan"] [data-el="bar"][data-grip="bar"] { cursor: grab; } [data-part="plan"] [data-el="bar"][data-grip="end"] { cursor: ew-resize; } [data-part="plan"] [data-el="bar"][data-held] { cursor: grabbing; }
 /* what is read, and the buttons. Each is a block, so on a page from right to left they stand from right to left in any language */
-[data-part="plan"] [data-el="now"] > * { display: inline-block; }
+[data-part="plan"] [data-el="now"] > * { display: inline-block; unicode-bidi: plaintext; }
 [data-part="plan"] [data-el="desk"] { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); min-height: var(--a-hit); padding-block: calc(6 * var(--a-unit)); border-block-start: var(--a-hair) solid var(--a-ink); background: var(--a-over); }
 [data-part="plan"] [data-el="what"] { font-weight: var(--a-weight-control); margin-inline-end: 8px; } [data-part="plan"] :is([data-el="when"], [data-el="long"]) { margin-inline-end: 8px; } [data-part="plan"] :is([data-el="long"], [data-el="more"]) { color: var(--a-quiet); }
 [data-part="plan"] [data-el="tools"] { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); } [data-part="plan"] [data-el="tools"] [data-el="word"] { margin: 0; margin-inline-end: 4px; } [data-part="plan"] [data-el="ends"] { gap: calc(8 * var(--a-unit)); }

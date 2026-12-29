@@ -19,9 +19,9 @@ import board_build  # noqa: E402
 
 PARTS = ("button", "plan")
 bare = (UI / "lib" / "parts" / "plan.html").read_text("utf-8").strip()
-WORK = (("clay", "Order the clay", "2026-01-05", "2026-01-06", "done", "Ana", "Done"), ("kiln", "Repair the kiln", "2026-01-05", "2026-01-07", "late", "Tom", "Late"), ("bowls", "Make 40 bowls", "2026-01-08", "2026-01-13", "", "Ana", ""), ("photo", "Take photos for the shop", "2026-01-09", "2026-01-09", "", "Mia", ""),
-        ("fire", "Fire the bowls", "2026-01-14", "2026-01-15", "", "Tom", ""), ("glaze", "Glaze and fire again", "2026-01-16", "2026-01-21", "", "Ana", ""), ("boxes", "Fold 40 boxes", "2026-01-19", "2026-01-22", "", "Mia", ""), ("market", "Market day", "2026-01-24", None, "fixed", "", "Fixed"))
-YEAR = (("rooms", "Find new rooms", "2025-10-06", "2025-12-19", "done", "Ana", "Done"), ("money", "Ask the bank for money", "2025-11-03", "2026-01-16", "late", "Ana", "Late"), ("builder", "Work of the builder", "2026-02-02", "2026-05-29", "", "", ""), ("move", "Move the kiln", "2026-06-08", "2026-06-12", "", "Tom", ""), ("open", "The new shop opens", "2026-09-01", None, "", "", ""))
+WORK = (("clay", "Order the clay", "2026-01-05", "2026-01-06", "done", "Potter", "Done"), ("kiln", "Repair the kiln", "2026-01-05", "2026-01-07", "late", "Kiln team", "Late"), ("bowls", "Make 40 bowls", "2026-01-08", "2026-01-13", "", "Potter", ""), ("photo", "Take photos for the shop", "2026-01-09", "2026-01-09", "", "Shop", ""),
+        ("fire", "Fire the bowls", "2026-01-14", "2026-01-15", "", "Kiln team", ""), ("glaze", "Glaze and fire again", "2026-01-16", "2026-01-21", "", "Potter", ""), ("boxes", "Fold 40 boxes", "2026-01-19", "2026-01-22", "", "Shop", ""), ("market", "Market day", "2026-01-24", None, "fixed", "", "Fixed"))
+YEAR = (("rooms", "Find new rooms", "2025-10-06", "2025-12-19", "done", "Potter", "Done"), ("money", "Ask the bank for money", "2025-11-03", "2026-01-16", "late", "Potter", "Late"), ("builder", "Work of the builder", "2026-02-02", "2026-05-29", "", "", ""), ("move", "Move the kiln", "2026-06-08", "2026-06-12", "", "Kiln team", ""), ("open", "The new shop opens", "2026-09-01", None, "", "", ""))
 MONTHS = "January February March April May June July August September October November December".split()
 
 

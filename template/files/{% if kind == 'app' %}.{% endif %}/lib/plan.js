@@ -10,10 +10,10 @@ import { wordsFor } from './plural.js';
 const PART = 'plan', DAY = 864e5, WEEK = 7, MONDAY = 4, STILL = 5, NEAR = 12, AIR = 12, LONG = 120; // 5 January 1970 was a Monday; px: a press may tremble; so near to a bar a drag takes it, and at its end it changes the length; between two words of the scale; days: from here on the plan begins and ends with a month, and not with a week
 /** The steps of the scale, the first one that has room: so many days, or so many months. */
 const STEPS = [{ days: 1 }, { days: WEEK }, { days: 2 * WEEK }, { months: 1 }, { months: 2 }, { months: 3 }, { months: 6 }, ...[1, 2, 5, 10, 20, 50, 100].map(y => ({ months: 12 * y }))];
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { works: [], bars: new Map(), axis: null, at: null, hover: null, told: '', scale: '', plot: null, first: true, tick: null }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { works: [], bars: new Map(), axis: null, at: null, hover: null, told: '', scale: '', plot: null, first: true, tick: null, writes: new Map() }); return views.get(el); };
 /** The bar in the hand: { el, root, key, from, to, was: { from, to }, by }. One in the whole page. */
 let hand = null;
-/** A pointer on a bar: { id, el, key, x: where it came down, end: it holds the end, on: it moves, from, to }. */
+/** A pointer on a bar: { id, el, key, x: where it came down, end: it holds the end, on: it moves, from, to: the days as it came, had: they were in the hand already }. */
 let drag = null;
 let skip = false, over = null; // the click that ends a drag is no press; the pointer whose drag Escape has ended, and that is still down
 
@@ -151,7 +151,8 @@ function draw(el) {
   hideIt(stage, empty); hideIt(facts, bare); hideIt(named(el, 'none'), !bare);
   // the list is open in the markup, for a page with no script; now the picture is there. After that it is the person's
   if (v.first && !empty) { v.first = false; if (facts) facts.open = facts.hasAttribute('data-open'); }
-  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed)) letGo(); // the app took it away
+  // the app took it away, or it has other days there now: those count
+  if (hand?.el === el && !works.some(w => w.key === hand.key && !w.fixed && w.from === hand.was.from && w.to === hand.was.to)) letGo();
   if (empty) { v.works = works; return; }
   let box = named(plot, 'scale');
   if (!box) { box = make('div', 'scale', make('span', 'today')); box.setAttribute('aria-hidden', 'true'); named(box, 'today').hidden = true; plot.prepend(box); }
@@ -181,10 +182,13 @@ function draw(el) {
 // ---- the hand
 function take(el, key, root) {
   putDown(true);
-  const v = viewOf(el), { from, to } = workOf(el, key);
+  const v = viewOf(el), work = workOf(el, key);
+  if (!el.isConnected || !work || work.fixed) return false; // the app answered with another list
+  const { from, to } = work;
   hand = { el, root, key, from, to, was: { from, to }, by: 'key' };
   v.at = key; v.hover = null;
   redraw();
+  return true;
 }
 const redraw = () => { const { el, key } = hand, v = viewOf(el), long = JSON.stringify(v.axis); v.axis = axisOf([hand], v.axis); if (long === JSON.stringify(v.axis)) paint(el, v, workOf(el, key)); else { v.works.forEach(w => paint(el, v, w)); scale(el, v); } tell(el, v); };
 /** Other days for the bar in the hand, as near to these as it can have. False: nothing changed. */
@@ -197,8 +201,12 @@ function move(from, to) {
   redraw();
   return true;
 }
-/** Steps of the keys and the buttons: each is said. */
-function step(days, long) { if (long && workOf(hand.el, hand.key).point) return; if (move(hand.from + (long ? 0 : days), hand.to + days)) say(hand.el, 'text', seenOf(hand.el, workOf(hand.el, hand.key))); }
+/** Steps of the keys and the buttons: each is said. One that lies past the days of the app already goes only back to them. */
+function step(days, long) {
+  const { least, most } = limitsOf(hand.el);
+  if (long && workOf(hand.el, hand.key).point || (days > 0 ? hand.to >= most : !long && hand.from <= least)) return;
+  if (move(hand.from + (long ? 0 : days), hand.to + days)) say(hand.el, 'text', seenOf(hand.el, workOf(hand.el, hand.key)));
+}
 function letGo() { if (drag?.on) over = drag.id; drag = null; hand = null; }
 const write = (li, { from, to }) => { li.dataset.from = textOf(from); if (li.dataset.to !== undefined) li.dataset.to = textOf(to); };
 /** The bar is put down where it is (keep), or goes back. */
@@ -220,10 +228,22 @@ function putDown(keep) {
   const own = days => { write(workOf(el, key)?.li ?? now.li, days); v.told = JSON.stringify(worksOf(el).map(w => [w.key, w.from, w.to])); draw(el); };
   v.works = v.works.map(w => w.key === key ? now : w);
   own({ from, to }); say(el, 'put', workOf(el, key), was);
-  if (detail.until) {
-    const back = () => { const is = el.isConnected && workOf(el, key); if (!is || is.from !== from || is.to !== to || hand?.el === el && hand.key === key) return; own(was); say(el, 'back', workOf(el, key)); };
-    Promise.resolve(detail.until).then(kept => { if (kept === false) back(); }, back);
-  }
+  // some writes of one bar can be on their way. When the last answer is there, the bar has the days of the last one that was kept
+  const w = v.writes.get(key) ?? { kept: was, order: 0, open: 0, last: 0 }, mine = ++w.last;
+  if (!detail.until && !w.open) return;
+  v.writes.set(key, w); w.open++;
+  const end = ok => {
+    w.open--;
+    if (ok && mine > w.order) Object.assign(w, { kept: { from, to }, order: mine });
+    if (w.open) return;
+    v.writes.delete(key);
+    const is = el.isConnected && workOf(el, key), { kept } = w;
+    if (!is || w.order === w.last || is.from !== w.now.from || is.to !== w.now.to) return; // or the app wrote other days there since
+    if (hand?.el === el && hand.key === key) hand.was = kept;
+    own(kept); say(el, 'back', workOf(el, key));
+  };
+  w.now = { from, to };
+  Promise.resolve(detail.until).then(kept => end(kept !== false), () => end(false));
 }
 /** Go to the bar of this work, as an li or by its data-value, and draw the list as it is now: for your own code. It sends nothing. */
 export function show(el, item) {
@@ -266,9 +286,9 @@ define(PART, {
       v.hover = null;
       if (held) return putDown(true);
       putDown(true);
-      bar.focus({ preventScroll: true }); // Safari gives a button no focus by a press
+      bar.focus({ preventScroll: true }); // a press gives no focus here: see mousedown
       if (!canMove(el) || work.fixed) { v.at = key; tell(el, v); if (canMove(el)) say(el, 'no', work); return; }
-      take(el, key, root); say(el, 'taken', seenOf(el, workOf(el, key)));
+      if (take(el, key, root)) say(el, 'taken', seenOf(el, workOf(el, key)));
     },
     keydown(e) {
       const el = partOf(e, PART);
@@ -293,11 +313,13 @@ define(PART, {
     focusin(e) { const at = barOf(e); if (at) { at.v.at = at.key; at.v.hover = null; tell(at.el, at.v); } },
     // a person goes on: it is put down where it is, as one sees it. Another window takes no focus from the page
     focusout(e, root) { if (partOf(e, PART) && hand) setTimeout(() => { const to = root.activeElement; if (hand && !drag?.on && hand.root === root && !(to && hand.el.contains(to))) putDown(true); }); },
+    // the focus stays at the bar: Safari would take it away for a press on a button, and then the bar is put down before the press is one
+    mousedown(e) { if (partOf(e, PART) && !e.button && e.target.closest('[data-el="bar"], [data-el="tools"]')) e.preventDefault(); },
     pointerdown(e) {
       const at = barOf(e), what = at && !e.button && e.isPrimary && under(at.el, at.bar, e.clientX);
       if (!what) return;
       const { from, to } = seenOf(at.el, workOf(at.el, at.key)), { day, rtl } = boxOf(at.el, at.bar);
-      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, from, to, day, rtl };
+      drag = { id: e.pointerId, el: at.el, key: at.key, x: e.clientX, y: e.clientY, end: what === 'end', on: false, had: hand?.el === at.el && hand.key === at.key, from, to, day, rtl };
     },
     pointermove(e, root) {
       const at = barOf(e);
@@ -312,7 +334,7 @@ define(PART, {
         if (Math.abs(e.clientX - drag.x) <= STILL) return;
         const mine = drag, { el, key } = mine, bar = viewOf(el).bars.get(key);
         if (!bar) { drag = null; return; }
-        if (hand?.el !== el || hand.key !== key) { drag = null; take(el, key, root); drag = mine; }
+        if (hand?.el !== el || hand.key !== key) { drag = null; if (!take(el, key, root)) return; drag = mine; }
         hand.by = e.pointerType === 'touch' ? 'finger' : 'mouse'; drag.on = true;
         bar.focus({ preventScroll: true, focusVisible: false });
         try { bar.setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ }
@@ -320,14 +342,14 @@ define(PART, {
       shift(e);
     },
     pointerup: e => lift(e, true),
-    pointercancel: e => lift(e, false), // the browser took the finger away: as if nobody had moved it
+    pointercancel: e => lift(e, false), // the browser took the finger away: as if it had not come
     pointerout(e) { const at = barOf(e); if (at && at.v.hover !== null && !at.bar.contains(e.relatedTarget)) { at.v.hover = null; tell(at.el, at.v); } },
   },
 });
 function lift(e, keep) {
-  const mine = drag?.id === e.pointerId, on = mine && drag.on;
+  const mine = drag?.id === e.pointerId ? drag : null, on = mine?.on;
   if (on || over === e.pointerId) { skip = true; setTimeout(() => { skip = false; }); }
   if (mine) drag = null;
   over = null;
-  if (on) putDown(keep);
+  if (on && !keep && mine.had) { Object.assign(hand, { from: mine.from, to: mine.to }); redraw(); } else if (on) putDown(keep);
 }
