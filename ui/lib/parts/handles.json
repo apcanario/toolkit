@@ -1,0 +1,89 @@
+{
+  "part": "handles",
+  "group": "reading",
+  "source": "docs/plans/ar-23/README.md, the line \"Box with handles\", and WCAG 2.2, 2.5.7: a way with one press for each thing that is dragged. No app has it yet. The box lies over the work of a `stage`, which has the zoom",
+  "elements": {
+    "handles": "any element, round the stage and the numbers; it is the part",
+    "stage": "the part `stage` in it, with all of its contract. A box stands in its view, after the work",
+    "box": "in the view, one for each thing: any element with a name (aria-label) that says what it is: \"The logo\". It takes the focus and is one stop of the Tab key",
+    "thing": "optional, first in the box: what lies there, an img, a text or a canvas. The library makes it as wide and as high as the box says, in px of the work, and as large as the work is. A crop frame has none",
+    "grips": "in the box, with aria-hidden=\"true\": round the handles. They are for a hand alone: by key and by number one does the same",
+    "grip": "in grips, empty, with data-way: one of the eight. An app leaves out what a box must not do: with the four corners alone, and data-keep, a picture is never stretched",
+    "turn": "optional, in grips, empty: the handle that turns it",
+    "numbers": "a group with a name, round a `field` with a `number-field` for each number. With no numbers nobody can place it who cannot drag",
+    "told": "optional: an empty element, what a screen reader hears of a change: data-text, with {name}, {x}, {y}, {wide}, {high} and {turn}"
+  },
+  "takes": {
+    "data-x, data-y": "on the box: its left upper corner, in px of the work itself, as wide as the work says it is: offsetWidth, and not as wide as one sees it. With none 0",
+    "data-wide, data-high": "on the box: its size in the same px. With none it goes to the edge of the work, so a frame with no numbers is all of it",
+    "data-turn": "on the box: degrees, 0 to 359, as a clock goes, round its middle. The four numbers above are those of the box as it lies with no turn. With none 0",
+    "data-way on grip": "top, right, bottom, left, or a corner: \"top left\"",
+    "data-number on an input": "x, y, wide, high or turn: this field has that number. step=\"any\", and data-by for one press",
+    "data-kind=\"crop\"": "on the box: it says what stays of a picture, and the rest lies under a veil",
+    "data-keep": "on the box: its form stays, wide against high",
+    "data-free": "on the box: it may go over the edge of the work, with its middle in it. With none all of it stays in",
+    "data-least": "on the box: the least width and height, in px of the work. With none 8",
+    "--handles-hit": "how large a handle is to the hand: of the look, 44 px or more, and 24 or more when dense"
+  },
+  "layout": "handles.css: the numbers beside the stage, and under it when there is less than 600 px. A handle has one size on the screen, however near the work is. A side can be taken at each of its points. Round a box of less than two handles they stand further out, and near the edge of the place they come in; the one that turns goes to a side that has room. The stage leaves half a handle free round the work",
+  "states": {
+    "rest": "",
+    "hover": "a handle: :hover",
+    "focus": "box:focus-visible, an input: :focus-visible",
+    "pressed": "a handle or a button: :active",
+    "held": "data-held on the box: a hand moves, sizes or turns it",
+    "on": "data-on on the box: its handles are shown, and the numbers are its own. The last one that had a hand or the focus, and one is always on. Its line and its handles lie over all boxes; what is in it keeps its place in the order",
+    "crop": "data-kind=\"crop\" on the box",
+    "at an end": "aria-disabled=\"true\" on a minus or a plus, of number-field",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{box, x, y, wide, high, turn, from}, at the part, when a hand has gone up, after a key and after a number. from has the five numbers of before. preventDefault() puts it back there. Not on the way, and not after put(). The stage and the number fields in it send their own: ask for detail.box"
+  },
+  "calls": {
+    "boxOf(box)": "the five numbers of a box: {x, y, wide, high, turn}",
+    "put(box, {x, y, wide, high, turn})": "the app puts it there, with one number or with more. It is made to fit the work, and nothing is sent. While nobody sees the box the numbers wait, and fit when it is seen",
+    "sync(el)": "of core.js, after the app has written an attribute of a box itself"
+  },
+  "keys": {
+    "Tab": "native: one stop at the place, one at each box, one at each number",
+    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "on a box: 10 px of the work this way. The work goes along, so that the box stays in view, and also when the focus comes to it",
+    "Shift+ArrowRight, Shift+ArrowLeft": "on a box: 10 px wider, narrower, at its right side",
+    "Shift+ArrowDown, Shift+ArrowUp": "on a box: 10 px higher, lower, at its foot",
+    "R, Shift+R": "on a box: turned by 5 degrees, and back",
+    "+, -, 0, W": "on a box: the size of the work, as in `stage`",
+    "Escape": "while a hand has it: back to where it was",
+    "Enter": "native, in a number: it counts now"
+  },
+  "gestures": {
+    "drag of the box": "moves it. When there is no way to go, as for a frame round all of the work, the hand is the stage's",
+    "drag of a side or a corner": "sizes it. What is on the other side stays where it is, also when the box is turned. With Shift the form stays, and with data-keep it is let go",
+    "drag of the turn": "turns it round its middle, by one degree, and with Shift by 15",
+    "two taps, or two clicks": "nothing on a box; beside it, and on a frame that has no way to go, nearer, as in `stage`",
+    "two fingers": "the stage's, also when the first one is on the box: what that one did is taken back"
+  },
+  "rule": "the numbers are the truth, and they are of the work: at each zoom the same place has the same numbers. A drag gives whole px and whole degrees. All that a hand does has a key, and a single press on a minus or a plus. Nothing goes out of the work without a word of the app",
+  "sets": [
+    "data-x, data-y, data-wide, data-high, data-turn, data-on, data-held and data-laid on a box; role=\"group\" and tabindex=\"0\" there, when they are not in the markup",
+    "width, height, left and top on the box, in its style, with --handles-turn and --handles-far, how far a veil must reach; width, height, translate, rotate and scale on the thing",
+    "translate on grips, data-side on the turn, and the cursor of a handle",
+    "value, min and max of the numbers",
+    "the text of told, and its role=\"status\""
+  ],
+  "controlled": "a hand still moves the box; at the end the app hears partchange, and the box goes back until the app says put(). After it has added a box the app says sync(part)",
+  "front_draws": [
+    "the line and the handles so that they are seen on a dark work and on a light one, with 3:1",
+    "which box is on, in more than colour",
+    "a focus mark round the box, whatever lies under it",
+    "a handle that is under a hand, or in it",
+    "a crop frame: what goes away, told from what stays",
+    "a hit area of 44 by 44 px or more; 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "cuts a picture, or writes into the work: the app takes the numbers",
+    "moves the box by itself, but to keep it in a work that has changed its size: it sends nothing then, and in a work that is large enough again the box has its first numbers again",
+    "makes a handle smaller or larger with the zoom",
+    "changes the order of the boxes: it is that of the markup, and a press gets the upper one, that one sees"
+  ]
+}

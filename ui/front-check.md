@@ -140,6 +140,8 @@ An instrument that a look does not draw is a note and no fault.
 
 **Stage** is drawn there too. It is looked at two steps nearer: there each of its buttons can be pressed. The two lines that say which piece one sees must have 3:1 against the room they stand in, and what lies on the stage is not asked for: it is of the app.
 
+**Handles** is drawn there too, a box on a stage. Its line, a handle and the disc that turns it are looked at on a work that is all dark and on one that is all light, each beside the same place with none: 3:1 on both. What lies on the stage is cut by it on purpose, and is not asked for. The buttons of the stage and of the numbers are looked at in each state in their own tiles; here it is their size, their room and their words. That a handle has 44 px at each size of the work is asked in `lib-handles.spec.ts`.
+
 **Plan** is drawn by the base in each theme with a `theme.css`. Four pieces of work get the same days, one done, one late, one that waits and one that is a point in time: each bar must have 3:1, and be told from the three others with no colour. Then it is looked at with one in the hand, where its buttons are measured too, with its list open, and with no work at all.
 
 **Chart** is drawn there too, by the base in each theme with a `theme.css`. It gets four lines: each must have 3:1, and be told from the three others with no colour. The same is asked of its four bars and its four points. Points get a scale along the foot too, and its words are read. A foot that is not 0 must look like another one than 0. Then it is looked at with its table open, with new numbers on their way, after a try that failed, and with no number at all.

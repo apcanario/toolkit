@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — AR-23.4: a box with handles (no version)
+AR-23.4 · 2026-12-29 · 14:47 to 15:38 UTC · 51 min
+- **`handles`:** a thing on a `stage` that a person moves, sizes and turns: a picture, a text, or, with `data-kind="crop"`, the frame that says what stays of a picture.
+- **Five numbers in and out,** in px of the work and in degrees: `boxOf()`, `put()`, five attributes, and `partchange` with the numbers of before. At each zoom the same place has the same numbers; a test drags at seven sizes, 100 to 800 %.
+- **A handle is 44 px to the finger at each zoom,** round a large box, a small one and in each corner of the work. A test presses round each of the nine, at four sizes and with five boxes.
+- **Nobody has to drag:** each number has a field with a minus and a plus, and a box with the focus goes by key: the arrows, with Shift the size, R turns it.
+- **`stage` got `over()`,** for what lies over the work: it leaves half a handle free round it, tells where it is, and gives a hand that comes down on it. Two fingers are the stage's, also when the first is on the box. A stage with no box is as before.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- 19 tests in `lib-handles.spec.ts`. None opens the board. 60 planted faults in the code (`docs/plans/ar-23/faults-4.mjs`) and 3 in the look. The front check asks for 3:1 of the line and the handles, on a dark work and on a light one.
+
 ## Unreleased — TK-45, a repair: a year that is not drawn holds its real height (no version)
 TK-45 · 2026-12-29 · 15:24 to 15:52 UTC · 28 min
 - **The list of `thread` gets no shorter while a person scrolls.** A year that was not drawn yet was held at 128 px and drawn at 112, so the list lost 16 px with each small year that came near, and the scroll bar moved. It holds the height that it is drawn with now, a full year too (`--thread-high` in `ui/lib/instruments/thread.css`), in each look, also dense.

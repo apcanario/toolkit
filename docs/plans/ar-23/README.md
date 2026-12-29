@@ -82,3 +82,33 @@ A page of 12,000 words, 200 % near, at CPU 6x in Chromium here: `node docs/plans
 - **Written on two elements, by no name.** `large-picture` and `compare` write four names (`--picture-x`) on an img, which has nothing in it. On a page each word hears of them, for each step of a finger.
 - **A sheet of its own for the graphics chip,** and the size in it: a pull paints nothing anew. While a hand comes nearer the sheet is made larger as it is, and it is painted sharp when the hand rests.
 - **No `:has()` and no rule for all that is in the place.** Each made the browser ask all words again when a hand came down. A test counts the elements. The hand of the mouse that closes went down to each word too: 83 to 100 ms at the begin and at the end of a pull, until it stopped at the work.
+
+# Box with handles
+
+Step AR-23.4, 2026-12-29. One new component of the base, drawn in rcl, esc, portfolio and grv. To press: `handles.html`, one file, with the same words in its address; `&long=1` makes each word 40 percent longer. The pictures: `phone-4.jpg`, `desktop-4.jpg`, `themes-4.jpg`, made by `pictures-4.mjs`.
+
+## What was asked
+
+| Line | What a person does | States |
+|---|---|---|
+| **Box with handles** | A thing on the stage that one places, moves, sizes and turns. A crop frame is the same component in another use | at rest, on, held, with the focus, a crop frame |
+
+## What was decided
+
+- **It is round a stage, and does not make one.** The part holds a `stage`, the boxes in its place, and the numbers. So the zoom, two fingers and the four ways are there already.
+- **The box lies over the work and not in it.** In it the handles would grow with the zoom. The stage tells where the work is, in each frame of a glide too, so a theme can set any glide.
+- **The numbers are px of the work and degrees,** as wide as the work says it is. Lost: a share from 0 to 1, which a person cannot read, and px of the screen, which change with the zoom. An app that has points or millimetres does one sum.
+- **The four numbers are those of the box with no turn,** and the turn goes round its middle. So a turn changes one number. Lost: the corner as one sees it, which changes two more.
+- **A drag gives whole numbers.** Who needs half a px types it.
+- **The other side stays where it is** when a side or a corner is pulled, also when the box is turned.
+- **It stays in the work.** With `data-free` its middle does, for a picture that goes over the edge of a page.
+- **Five fields are the way with no drag.** Each has a minus and a plus, so one press moves by 10 px and turns by 5 degrees. Lost: a button at each handle, 16 of them over the work.
+- **The handles are for a hand alone,** and are not said aloud. A box is one stop of the Tab key. Lost: nine stops for each box.
+- **Round a small box the handles stand further out,** so that no two lie on each other and one can still take the box between them. Lost: handles that go away, for then a small box cannot be made larger by finger.
+- **A side can be taken at each of its points,** so there is something to take when a corner is out of view.
+- **The stage leaves half a handle free round the work.** Else a handle at the edge of a page is cut in half, and has 22 px. A stage with no box gives nothing away.
+- **A finger on a box that has no way to go is the page's.** A crop frame begins as large as the picture, and would else hold the page.
+- **Two lines beside each other, one in the ink and one in the ground of the theme.** One of them is seen on each work, dark or light.
+- **Nothing in it moves by itself,** so it has no name for a movement. It goes along with the stage, whose `--stage-glide` a theme can set.
+- **Two boxes that lie on each other keep the order of the markup,** and the handles of the one that is on lie over both. Lost: a box that is lifted while it is on, for then one sees another order than the app saves.
+- **The app cuts the picture.** The library says where.

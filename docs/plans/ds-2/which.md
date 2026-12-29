@@ -118,6 +118,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks into a few rooms, floors or steps one after the other, and sees the row of them | doors |
 | sees one thing before and after a change, from the same place | compare |
 | reads the small print of a page, a slide or a poster that lies in the page | stage |
+| puts a logo, a stamp or a text on a page, or chooses what stays of a picture | handles |
 | knows a file by how it looks, and opens it | file-preview |
 | goes between the three to five main places of an app on a phone | foot-bar |
 | picks a colour that nobody could foresee, or types its code | any-colour |
@@ -356,6 +357,8 @@ Ask the question. The first answer is the part at the left.
 | stage, large-picture | Is the work what the page is for? | stage: it stays in the page | large-picture: it opens over all of it, and closes again |
 | stage, compare | Is there one thing? | stage | compare: two states of it |
 | stage, file-preview | Is the file chosen already? | stage: one works on it | file-preview: one looks for it |
+| handles, stage | Does a person change something on the work? | handles: it has a box with a place and a size | stage: one only looks |
+| handles, move-by-hand | Is it a place in px? | handles | move-by-hand: a place in a list |
 | qr-code, copy | On which device does the person need it? | qr-code: on the phone | copy: on this one |
 | picture-row, gallery | Do the pictures show one thing? | gallery: one is large, a small one brings it | picture-row: each is a thing of its own |
 | picture-row, pager | Do some stand in view beside each other? | picture-row | pager: one page at a time, in an order |
