@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-23.6: undo, the steps of a whole tool (no version)
-AR-23.6 · 2026-12-29 · 16:00 to 17:07 UTC · 1 h 7 min
+AR-23.6 · 2026-12-29 · 16:00 to 17:29 UTC · 1 h 29 min
 - **`undo`:** steps back and forward by two buttons and by Ctrl Z, Ctrl Shift Z and Ctrl Y (on a Mac the command key). The app calls `did(part, { words, back, forward })` for each thing that a person did, and the component holds the order. `back()`, `forward()`, `clear()` and `stepsOf()` are for the app.
 - **In a field the keys take back the typing,** outside it the step of the tool. No key goes on to the browser there, for Chrome would take back the typing in a field that was left.
 - **What went back is said aloud,** and stands beside the buttons. The same sentence two times is heard two times.
@@ -9,7 +9,7 @@ AR-23.6 · 2026-12-29 · 16:00 to 17:07 UTC · 1 h 7 min
 - A step can give a promise: its button is busy so long, no second one starts, and one that fails stays where it was.
 - `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet". `edit-list`, `several-notes` and `text-editor` keep their own last step, and no line of their code changed.
 - 17 tests in `lib-undo.spec.ts`. None opens the board. 46 planted faults in the code (`docs/plans/ar-23/faults-6.mjs`) and 4 in the look.
-- **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "the live one plays in its tile"), also on two other branches this day. When a press did not reach its button at once, Playwright scrolled the page for its next try, and the test took that for a jump of the page. It reaches the button one time before it measures. A real jump is still found in each of the ten.
+- **A test that was red now and then is repaired** (`lib-docs.spec.ts`, "drawer: the live one plays in its tile"), red on two other branches this day too. It pressed "Close" while the drawer was still gliding in, and Playwright scrolls the page when a press does not reach its button at once. It waits now until the drawer is at rest. What it asks for is the same.
 
 ## 2026-12-29 — TR-4: a train of four, TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 (no version)
 TR-4 · 2026-12-29 · 14:13 to 15:53 UTC · 1 h 40 min
