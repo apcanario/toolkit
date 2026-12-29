@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — TR-5: a train of four, TR-4, the repair of TK-45, AR-23.4 and TK-43 (no version)
+TR-5 · 2026-12-29 · 15:59 to READY UTC · DUR
+- Four pull requests that were done come to main in one; TR-4 (#199) went ahead of it on the way. Nothing new is built, and their entries are below as they were.
+- **TK-43 met the rows that came after it.** `file-preview`, `stage` and `handles` keep their lines in the old lists, and `qr-code` stands in its own file alone. The lists are one line of many words, so each was put together again word by word from both sides and their common beginning, and then read.
+- **Code that TK-43 moved had been changed in its old place,** and git says nothing of that. Two changes went along: a font of the machine may be away while a test waits for the letters (TK-46, now in `ui/tests/words.ts`), and a planted fault names the scenes that it needs (TK-48, now in `ui/tests/front-check/planted.ts` and `lib-planted.spec.ts`).
+- The page of TK-45 about its measures has the newer words of TK-45 where TR-4 had put a note beside the older ones.
+
 ## Unreleased — TK-43: a new component starts its own checks (no version)
 TK-43 · 2026-12-29 · 09:23 to 15:12 UTC · 5 h 49 min
 - **A new component changes no shared list.** What the board, the check, the site and the tests ask of each component stands in `ui/each/<name>.json`, and before in a line in each of ten lists. `qr-code` is the first one. A line in an old list still works, and starts all; the log says so and names the file. How to add one: `ui/lib/README.md`, "A new component".
