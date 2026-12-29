@@ -39,11 +39,14 @@ for (const mode of ['light', 'dark']) for (const part of ['board', 'instruments,
     return words.filter(w => { const { data } = c.getImageData(w.x, w.y, Math.max(1, w.w), Math.max(1, w.h)); let low = 765, high = 0; for (let k = 0; k < data.length; k += 4) { const v = data[k] + data[k + 1] + data[k + 2]; low = Math.min(low, v); high = Math.max(high, v); } return high - low < 90; }).map(w => w.name);
   }, [(await page.screenshot()).toString('base64'), words] as const);
   await expect.poll(empty, { message: 'words that are not in the picture', timeout: 20_000 }).toEqual([]);
+  // 200 times: Chromium writes the same pixels into a larger file that is made three times as fast, and the caret and the letters are at rest here
+  const cdp = page.context().browser()!.browserType().name() === 'chromium' ? await page.context().newCDPSession(page) : null;
+  const shoot = async () => cdp ? (await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true })).data : (await page.screenshot({ type: 'png' })).toString('base64');
   let first: string | null = null; const found = new Map<string, number>();
   for (let i = 1; i <= 200; i++) {
     // only what is in the picture gets the seed: the others would be drawn 200 times for nobody
     await page.evaluate(([seed, where]) => { for (const e of where === 'board' ? [document.getElementById('grid')!] : [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).filter(d => d.shadowRoot && d.checkVisibility())) (e as HTMLElement).dataset.seed = seed; }, [(Math.imul(i, 0x9E3779B1) >>> 0).toString(16), part] as const);
-    const shot = (await page.screenshot({ type: 'png' })).toString('base64');
+    const shot = await shoot();
     for (const name of await page.evaluate(async ([shot, words, keep]) => {
       const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d', { willReadFrequently: true })!; c.drawImage(i, 0, 0);
       const all = words.map(w => c.getImageData(w.x, w.y, Math.max(1, w.w), Math.max(1, w.h)).data), old = (window as any).firstWords;
