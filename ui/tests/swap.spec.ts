@@ -288,7 +288,7 @@ for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
 }
 
 // the nodes of the markup. The drawing of a chart is no markup: another look has other letters, and then the script draws it again
-const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]), ' + selector('by_script') + ')';
+const OWN = '[data-el]:not([data-part="chart"] :is([data-el="key"], [data-el="plot"]) [data-el]:not([data-el="hand"]), [data-part="plan"] [data-el="tick"], ' + selector('by_script') + ')'; // and the days over a plan: how many have room is a matter of the letters. Its bars stay
 for (const way of ['moveBefore', 'insertBefore (the Safari path)']) {
   test(`the state of each other part stays, on the same nodes: ${way}`, async ({ page }) => {
     if (way !== 'moveBefore') await page.addInitScript(() => { delete (Element.prototype as any).moveBefore; });

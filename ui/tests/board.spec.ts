@@ -232,7 +232,7 @@ test('the build dresses the grid as the browser does', async ({ browser, page })
   // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
   const dress = (p: Page) => p.locator('#grid').evaluate((host, own) => {
     // `own`: what the script of a component draws, as its file says (ui/each/). A chart is drawn from its table by the script: what it writes into these four is empty in a page with no script. lib-chart.spec.ts holds what is in them
-    const drawn = '[data-part="chart"] :is([data-el="at"], [data-el="key"], [data-el="from"], [data-el="plot"]), ' + own;
+    const drawn = '[data-part="chart"] :is([data-el="at"], [data-el="key"], [data-el="from"], [data-el="plot"]), [data-part="plan"] :is([data-el="plot"], [data-el="now"]), ' + own; // a plan too: its bars are drawn from its list, and lib-plan.spec.ts holds them
     const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches(drawn) || e.matches('[data-part="text-editor"] > [data-el="area"]') ? [] /* the script draws the text from the value */ : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
     return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   }, selector('by_script'));

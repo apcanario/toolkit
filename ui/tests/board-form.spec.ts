@@ -165,11 +165,11 @@ test('the search counts what it finds', async ({ page }) => {
 
 test('the parts of a desktop app: a look that does not draw one says so in its tile, in the view of one part too; one that does opens it, and a change of look keeps the size of the page', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
-  await page.goto(`${WHOLE}?theme=esc`); await allDressed(page);
+  await page.goto(`${WHOLE}?theme=ram`); await allDressed(page);
   const seen = () => page.locator('#grid .undrawn').evaluateAll(all => all.filter(e => e.getClientRects().length).map(e => (e as HTMLElement).slot));
   const high = () => page.evaluate(() => document.getElementById('grid')!.getBoundingClientRect().height);
-  expect((await seen()).sort()).toEqual((undrawn().esc as string[]).filter(n => n in DESK).map(n => `undrawn-${n}`).sort()); expect(await seen()).toContain('undrawn-message-to-close');
-  await expect(page.locator('#grid [data-item="message-to-close"] button').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="menu"] [data-el="opener"]')).toBeVisible();
+  expect((await seen()).sort()).toEqual((undrawn().ram as string[]).filter(n => !n.startsWith('*') && n in DESK).map(n => `undrawn-${n}`).sort()); expect(await seen()).toContain('undrawn-message-to-close');
+  await expect(page.locator('#grid [data-item="message-to-close"] button').first()).not.toBeVisible(); await expect(page.locator('#grid [data-item="select"] select').first()).toBeVisible();
   const was = await high();
   await theme(page, 'rcl').evaluate((e: HTMLElement) => e.click()); await allDressed(page);
   expect(await seen()).toEqual([]); expect(await high()).toBe(was);

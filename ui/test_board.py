@@ -122,16 +122,14 @@ class Board(unittest.TestCase):
         self.assertNotIn("display:none", board_build.groups(self.board, esc, "").split("<div data-board>")[1].split("data-cell")[0])
 
     def test_a_part_that_waits_for_its_drawing_keeps_its_tile_and_says_so(self):
-        esc, rcl = self.board.looks["esc"], self.board.looks["rcl"]
-        based = {f.stem for f in (UI / "lib" / "draw").glob("*.css")}      # what the base draws is there in each look that has a theme.css
-        for look, waits in ((esc, True), (rcl, False)):
+        ram, rcl = self.board.looks["ram"], self.board.looks["rcl"]      # ram has no theme.css, so it draws none of these
+        for look, off in ((ram, True), (rcl, False)):
             page = board_build.groups(self.board, look, "")
             for n in ("menu", "popover", "tooltip", "toolbar", "form", "combobox", "tag", "multiselect", "top-bar", "side-nav", "breadcrumbs", "many-tabs", "pagination", "dialog", "side-panel", "progress", "waiting", "nothing-here", "work-table", "pick-rows", "act-on-many", "table-bar", "record-facts", "state", "help-button", "split-button", "right-click", "field-extras", "number-field", "switch-field", "tag-field", "date-range", "range-slider", "edit-in-place", "upload", "page-head", "form-steps", "tree", "two-panes", "small-question", "open-rows", "own-columns", "cells-to-edit", "huge-table", "list-to-select", "move-by-hand", "count", "large-number", "history", "person", "cut-words", "message-to-close", "app-message", "several-notes", "grey-forms", "button-group", "time-field", "commands", "tour", "pick-in-levels", "product-menu", "error-page", "used-space"):
-                off = waits and n not in based
                 hidden = ' style="display:none"'
                 self.assertIn(f'<div data-item="{n}" data-board-plain><div data-board-undrawn{"" if off else hidden}><slot name="undrawn-{n}"></slot></div><div data-cell="{n}"{" data-board-waits" if off else ""}>', page)
                 self.assertIn(f'<p class="undrawn" slot="undrawn-{n}">Not drawn yet in this look.</p>', page)
-        self.assertIn("Not drawn yet</dt><dd>the dense size, app-message, error-page, grey-forms, message-to-close, progress, used-space, waiting", board_build.under(self.board, esc))
+        self.assertIn("Not drawn yet</dt><dd>the dense size, act-on-many, any-colour, app-message, at-name, breadcrumbs, button-group, ", board_build.under(self.board, ram))
         self.assertNotIn("Not drawn yet", board_build.under(self.board, rcl))
         self.assertNotIn('data-cell="menu"', board_build.form(self.board, rcl, ""), "a page with the old calls shows the old order")
 

@@ -118,6 +118,9 @@ class Base(unittest.TestCase):
             self.assertGreater(len(block), 500)
             self.assertIn(block + "\n", theirs)
 
+    def test_the_strip_over_the_app_brings_the_cells_of_a_message(self):
+        self.assertEqual(take.drawings(["app-message"]), ["message-to-close", "app-message"])
+
     def test_the_weight(self):
         """A look wins over the base and a rule of a page with one element does not win, in a page and in a shadow root."""
         css = '[data-part="tag"]:hover::before, a:not(:is(b, i)) { color: var(--a-ink); } :root { --a-ink: red; } [data-size="dense"] { --a-dense: 1; }'
