@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — AR-18.39: a name with @, and a foot bar (no version)
+AR-18.39 · 2026-12-29 · 01:38 to TT:TT UTC · NN min
+- **`at-name`:** while a person writes, `@` opens a list of people under the field, and another sign, as `#`, a list of things. The letters make it shorter, the first name is marked, and Enter or Tab puts it into the text. The form gets the text, and beside it the values of those who are named. The names are in the markup, or the app finds them.
+- **Safe in a chat:** an app that sends with Enter does not hear the Enter that takes a name. One Ctrl Z takes a name back.
+- **`foot-bar`:** the three to five main places of an app at the foot of a phone, as native links. The open one has a line, stronger words and a stronger sign. In a wide bar the sign stands beside the words. The bar says how high it is as `--foot`, so the last row of the page, a floating button and what has the focus are clear of it.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. rcl has no line of its own; portfolio and grv give the mark their orange. The 11 others and the starter say "not drawn yet".
+- **The front check** knows both. No limit changed.
+- To press, with a switch for the four themes: `docs/plans/ar-18/name-foot.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.38: any colour, and stars (no version)
 AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
 - **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.

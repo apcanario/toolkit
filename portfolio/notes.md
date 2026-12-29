@@ -859,6 +859,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first sign was a punched card, and on the picture it was a small house. The list kept nothing from a toast at first: the code looked at the event a moment after it, and by then the event has no target; the page to press showed it. And when the last note went, the focus went with the list; a test found it. A fresh reviewer found the worst one: when the app took the view away while the box was open, notes that nobody had seen counted as seen. And the title of the mark took two lines in portfolio in a tile of 288 px, so its tile on the board was 4 px too low: a test on GitHub found it.
 - **Picture:** `docs/plans/ar-18/phone-36.jpg`, `docs/plans/ar-18/desktop-36.jpg`, `docs/plans/ar-18/themes-36.jpg`
 
+### AR-18.39: a name with @, and a foot bar
+- **Changed:** `at-name`, a text in which a sign opens a list of people or things; and `foot-bar`, the main places of an app at the foot of a phone.
+- **Decision:** the list hangs on the field, as wide as it is, and stands still while one writes. Lost: a list at the letter, which jumps with each word and has no room on a phone. A name is plain words in the text, read again at each letter. Lost: hidden marks in the text, which break when a person changes a letter.
+- **Numbers:** 60 planted faults in the code (`docs/plans/ar-18/faults-39.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, portfolio and grv one each.
+- **Went wrong:** 12 of the first 62 planted faults were not found. Ten showed a test that asked too little, and two showed code that did nothing, which went out. The front check found the quiet words beside a name too weak on the marked line, 3.9:1 in grv, which nobody had seen in the pictures.
+- **Picture:** `docs/plans/ar-18/phone-39.jpg`, `docs/plans/ar-18/desktop-39.jpg`, `docs/plans/ar-18/themes-39.jpg`
+
 ### AR-18.38: any colour, and stars
 - **Changed:** `any-colour`, a field where one types a colour or picks it by hand; and `stars`, which a person gives or reads.
 - **Decision:** the code stands in the page and the box is an extra, for typing is the way that hits. Lost: a box that must be opened first. The stars are native radios with a button that takes them back. Lost: a second press on the same star, which nobody finds.

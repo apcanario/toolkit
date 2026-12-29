@@ -1693,6 +1693,51 @@ node docs/plans/ar-18/faults-36.mjs                             # 44 planted fau
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 
+# AR-18.39: a name with @, and a foot bar
+
+To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with a switch for the four themes that the base draws. The address picks: `name-foot.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&text=Ask%20%40mi&at=orders` (what each does: the head of `build-39.py`).
+
+| | |
+|---|---|
+| On a phone, light and dark, before and after | `phone-39.jpg` |
+| At 1024 and 1440 px | `desktop-39.jpg` |
+| In esc, portfolio and grv | `themes-39.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Combobox of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | The keys, and a list whose first answer is marked at once. The focus stays in the field, and `aria-activedescendant` says which one is marked. No role `combobox`: HTML allows none on a text area, so a line that is heard says that there is a list |
+| [Ant Design, Mentions](https://ant.design/components/mentions/) | More than one sign, names that come late, a field for one line or many |
+| [Apple, tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | Places and no acts, words always there, no place off or away, the sign beside the words where it is wide |
+| [WCAG 2.2, 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | A bar that stays must not cover what has the focus; `scroll-padding` is the way |
+| Material 3, navigation bar | Its page has no words without its script. What the plan took from it stands in `docs/plans/ar-17/README.md` |
+
+## Decided
+
+- **The list hangs on the field and not on the letter.** It stands still while one writes, and is as wide as the field on a phone. Lost: a list at the letter, which jumps, and which needs a hidden copy of the text to be measured.
+- **The first name is marked at once,** so `@mi` and Enter is enough. With no answer Enter is a new line, as ever.
+- **The key that takes a name is the list's alone.** A chat that sends with Enter hears it on the field, before the library would; so the library listens on the way down.
+- **A name is words.** Who is named is read from the text at each letter, so the way back, a paste and a changed letter need no code of their own. Two people with one name count by the one that was picked last.
+- **Words after a space must go on with the name.** Else "#1 priority" would become an order at the next Enter.
+- **The name is put in as if it was typed** (`execCommand`), so one Ctrl Z takes it back. Browsers call that way old, and there is no other one that keeps the way back; with none of it the text is set by hand.
+- **The foot bar is measured,** for larger letters take a second line. A fixed number in CSS would be wrong there.
+- **In a wide window the app takes it away.** The library cannot know which other menu there is.
+
+## Left out, with its reason
+
+- A name with a ground of its own in the text: a native text area has one drawing for all. An editor of rich text is another component.
+- "More" in the foot bar: Apple advises against it. In the backlog.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-at-name lib-foot-bar
+cd ui && npx playwright test front-check -g "at name|foot bar"
+node docs/plans/ar-18/faults-39.mjs                             # 60 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
 # AR-18.38: any colour, and stars
 
 To press: `paint-stars.html`, one file (`build-38.py`). The page of a bakery, with a switch for the four themes that the base draws. The address picks: `paint-stars.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=1&paint=teal&stars=0` (what each does: the head of `build-38.py`).

@@ -1,5 +1,15 @@
 # Next
 
+**A name with @, and a foot bar (2026-12-29, step AR-18.39):** the components `at-name` and `foot-bar`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.39. Built on AR-18.38. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-39.jpg`, `desktop-39.jpg` and `themes-39.jpg`, and the merge.
+- Backlog: a button that writes the sign, for one who does not find `@` on a phone.
+- Backlog: `at-name` in the field of `comments`. The two were not tried together.
+- Backlog: a named person drawn in another way in the text while one writes. A native text area cannot do it.
+- Backlog: a place "More" in `foot-bar`, with a menu for the rest, and a second press on the open place that goes to the top of the page.
+- Backlog, a find: a test that takes a component with `take.py` reads the last commit and not the working folder, so `lib-base.spec.ts` is red for a new component until it is committed.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
+
 **Any colour, and stars (2026-12-29, step AR-18.38):** the components `any-colour` and `stars`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.38. Built on AR-18.35. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-38.jpg`, `desktop-38.jpg` and `themes-38.jpg`, and the merge.
 - Backlog: a colour that is seen through, a gradient, and a way to take a colour from the screen (`EyeDropper`, in Chromium alone).
