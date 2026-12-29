@@ -80,7 +80,7 @@
     "a row that goes gives the focus to the one in its place"
   ],
   "limits": [
-    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one row at a time, and no groups in the list",
     "no button, link or field in a row: what one does with the chosen one stands beside the list",
     "it sends nothing with a form",

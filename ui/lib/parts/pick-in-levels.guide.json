@@ -69,7 +69,7 @@
     "on a phone there is one level at a time, with a button for the way back"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one thing alone is taken, and only an end",
     "no search in all levels: a letter looks in the level that one is in",
     "with some thousand options in the page each step reads all of them again, and that was not measured. Let the levels come when they are asked for",

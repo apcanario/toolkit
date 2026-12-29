@@ -236,6 +236,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
 - **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
 - **button**: Something to do here and now, or a tool that stays on while a person works with it.
 - **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
@@ -243,6 +244,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
 - **combobox**: One of many known answers, found by typing some letters of it.
+- **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
 - **contents**: A list of links to the places of one page, that marks the place where a person reads.
 - **continue**: A link back to the last page that a person read, or a way to begin when there is none.
@@ -272,20 +274,26 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **large-number**: One number that matters, large, with its name and how it changed.
 - **large-picture**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
 - **link**: Words that take a person to another place: a page, a part of a page, another site.
+- **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
+- **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - **menu**: A few actions for one thing, behind one button.
+- **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
+- **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
 - **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
+- **pick-in-levels**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
+- **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
 - **range-slider**: A least and a most on one line, each with a thumb of its own.
@@ -297,6 +305,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **select**: One of many known answers, from a list that the browser opens.
 - **several-notes**: Short notes over the page that something is done, one over the other, each with its own way back.
 - **sheet**: One task or one question over the page, which waits under it until a person is done.
+- **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
@@ -318,7 +327,11 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
 - **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
 - **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
+- **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
+- **tour**: Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
+- **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
 - **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
+- **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 - **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 - **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.

@@ -38,7 +38,7 @@
     "what has the focus on the page does not stand under the bar"
   ],
   "limits": [
-    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
     "one level of pages: no page opens a list of more pages",
     "the name and the tools at the end never fold: with a long name and five tools a phone has no room",
     "the last thing that can fold goes first; the app says by the order what stays longer",
