@@ -94,6 +94,14 @@ test('the words of the axes stand clear of each other and in the part, at each w
 test('larger letters while it stands: the axis gives them their room', async ({ page }) => {
   await open(page, PART, { css: CSS }); const start = () => hand(page).boundingBox().then(b => b!.x), was = await start(); await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await expect.poll(start).toBeGreaterThan(was + 15);
 });
+// a change of look with a chart in view took 220 ms and more at CPU 6x: each word was measured by itself, after something new in the picture (step TK-49)
+for (const [name, html, css, most] of [['lines', PART, CSS, 3], ['lines with their names at the ends', PART, wide, 3], ['bars', bare('chart.orders'), CSS, 3], ['lying bars', bare('chart.sold'), CSS, 4], ['points', bare('chart.drinks'), CSS, 4]] as const) test(`other letters: the browser lays the words out ${most} times at the most, and not once for each word: ${name}`, async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium says how often it lays out');
+  await open(page, html, { css }); await page.waitForTimeout(150);
+  const cdp = await page.context().newCDPSession(page), layouts = async () => (await cdp.send('Performance.getMetrics')).metrics.find(m => m.name === 'LayoutCount')!.value; await cdp.send('Performance.enable');
+  const again = (px: number) => page.evaluate(px => { const w = window as any, was = w.one('[data-el="frame"]'), sheet = new CSSStyleSheet(); sheet.replaceSync(`:is([data-el="tick"], [data-el="day"], [data-el="name"], [data-el="plot"]) { font-size: ${px}px !important }`); w.root.adoptedStyleSheets = [...w.root.adoptedStyleSheets, sheet]; w.sync(w.one('[data-part]')); return was !== w.one('[data-el="frame"]'); }, px);
+  const from = await layouts(); expect(await again(15), 'it is drawn again').toBe(true); expect(await layouts() - from).toBeLessThanOrEqual(most);
+});
 test('far out of view: it is measured again only when a person comes near, and new numbers are there at once', async ({ page }) => {
   await open(page, `<div style="height: 4000px"></div>${PART}`, { css: CSS }); await page.waitForTimeout(150); const start = () => page.locator('[data-el="hand"]').evaluate(e => parseFloat((e as HTMLElement).style.left)), was = await start();
   await page.addStyleTag({ content: '[data-el="tick"] { font-size: 28px !important }' }); await page.evaluate(() => { const w = window as any; w.sync(w.one('[data-part]')); }); await page.waitForTimeout(150); expect(await start(), 'it waits').toBe(was);

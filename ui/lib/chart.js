@@ -5,12 +5,11 @@ import { define, isControlled, named, partOf, send, set } from './core.js';
 import { apart, everyOf, nearest, numbersOf, placeOf, scaleOf, wordsOf } from './scale.js';
 import { hideIt, say } from './said.js';
 
-const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps
+const PART = 'chart', SVG = 'http://www.w3.org/2000/svg', WAIT = 400, BESIDE = 560, TICK = 52, EDGE = 7, AIR = 8, POINT = 14, SLIDE = 6, MOST = 10, TAKEN = 34; // ms before "on its way" is said; px: from this width on the names stand at the ends; between two lines of the axis; from the axis to the first point; between a word and a line; so much room for each row, and each has its point; a finger that went so far to the side goes along, and does not scroll; no axis has more steps; of the height of the plot so much is not the scale, until the words were measured
 const THICK = 44, FLAT = 16, FLATS = 12, ROOMY = .72, BETWEEN = 2, SIDE = .4, NAME = 4, TWICE = 4, ALONE = 1.25; // px: no standing bar is wider; a lying bar alone, and one of some; a row of standing bars takes this part of its room; between two bars of one row; names of rows stand beside lying bars up to this part of the width, and over them when they are longer; from such a name to its bar; so many rows at one place make their point larger, and more do not; a point with no line is so much larger than one on a line
-const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, near: true, late: false, words: false, hover: null, down: null, plot: null, told: '', first: true }); return views.get(el); };
+const views = new WeakMap(), viewOf = el => { if (!views.has(el)) views.set(el, { was: '', data: null, places: [], rest: true, row: null, near: true, late: false, words: false, hover: null, down: null, plot: null, told: '', first: true, rtl: false, taken: TAKEN }); return views.get(el); };
 const make = (name, on = {}, ...inside) => { const el = document.createElement(name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
 const mark = (name, on = {}, ...inside) => { const el = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(on)) el.setAttribute(k, v); el.append(...inside); return el; };
-const isRtl = el => getComputedStyle(el).direction === 'rtl';
 
 /** The form of a point, one for each line: a circle, a square, a triangle, a square on its corner. All of about the same size, round 0 0. */
 const FORMS = ['M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z', 'M-3.500 -3.500h7v7h-7z', 'M0 -4.700L4.700 3.700H-4.700z', 'M0 -5L5 0L0 5L-5 0z'];
@@ -36,9 +35,12 @@ const reachOf = (el, rows) => rows.flatMap(({ cells }) => { const all = cells.ma
 
 /** Where the row that a person went to is now. By its tr and its name, for two rows can have one name, and an app can use its tr again for another row; then by its name and its place, by its name, and by its tr. -1: gone. */
 const rowOf = (v, rows) => { const is = [r => r.el === v.row?.el && r.name === v.row.name, r => r.name === v.row?.name && r.at === v.row.at, r => r.name === v.row?.name, r => r.el === v.row?.el]; for (const one of is) { const n = rows.findIndex(one); if (n >= 0) return n; } return -1; };
+/** How many steps an axis has that is so high. */
+const stepsOf = room => Math.max(2, Math.min(MOST, Math.floor(room / TICK)));
 /** The language of the numbers, also in a shadow root. */
 const langOf = el => el.closest('[lang]')?.lang || document.documentElement.lang;
-/** The size of a word in the units of the layout, also in a box that is growing as it opens. With no style sheet yet a span has no width of its own. */
+/** The size of a word in the units of the layout, also in a box that is growing as it opens. With no style sheet yet a span has no width of its own.
+    After each new thing in the page the browser works out styles and layout again to answer this, 15 to 30 ms on a slow phone. So all words are put there first, then all are measured, and nothing is written in between. */
 const size = e => { const s = getComputedStyle(e); return [parseFloat(s.width) || e.offsetWidth, parseFloat(s.height) || e.offsetHeight]; };
 /** Each draws its marks in frame.svg. frame: { lines, rows, x(row number), y(value), points: is there room for a point at each place }. For bars, that stand or lie: { room(row number): from where to where its bars can stand, at(place along the rows, value): [x, y], out: a small step away from 0, pile }. */
 const KINDS = {
@@ -107,34 +109,35 @@ function read(el) {
 const lay = (el, ...inside) => { const layer = make('div', { 'data-el': 'frame', 'aria-hidden': 'true' }, ...inside); named(el, 'frame')?.remove(); named(el, 'plot').prepend(layer); return layer; };
 /** The scale along the foot: as many steps as have room for their words. `ends` gives where it begins and ends, for the widths of its words; `side`: no word goes further. */
 function scaleAlong(values, { text, layer, least, room, ends, side, lang }) {
-  for (let many = Math.max(2, Math.min(MOST, Math.floor(room / TICK))); ; many--) {
+  for (let many = stepsOf(room); ; many--) {
     const scale = scaleOf(values, { many, least }), tell = wordsOf(scale, lang), ticks = scale.ticks.map(n => text(tell(n))); layer.append(...ticks);
-    const widths = ticks.map(t => size(t)[0]), [start, end] = ends(widths), x = placeOf(scale.from, scale.to, start, end);
-    if (many <= 1 || everyOf(scale.ticks.map(x), widths, side) === 1) return { scale, tell, ticks, x, end };
+    const sizes = ticks.map(size), widths = sizes.map(s => s[0]), [start, end] = ends(widths), x = placeOf(scale.from, scale.to, start, end);
+    if (many <= 1 || everyOf(scale.ticks.map(x), widths, side) === 1) return { scale, tell, ticks, sizes, x, end };
     ticks.forEach(t => t.remove());
   }
 }
 /** Lying bars: a row under the other, each as high as it needs, so a long name has room: beside its bars, or over them. The scale lies under them. */
 function flat(el, v, wide) {
-  const plot = named(el, 'plot'), { lines, rows } = v.data, rtl = isRtl(plot), turn = x => rtl ? wide - x : x, text = (name, words) => make('span', { 'data-el': name }, words), pile = isPile(el);
+  const plot = named(el, 'plot'), { lines, rows } = v.data, { rtl } = v, turn = x => rtl ? wide - x : x, text = (name, words) => make('span', { 'data-el': name }, words), pile = isPile(el);
   const names = rows.map(r => text('day', r.name)), svg = mark('svg', { width: wide }), layer = lay(el, svg, ...names);
-  const want = Math.ceil(Math.max(...names.map(n => size(n)[0]))), beside = want <= wide * SIDE;
+  const own = names.map(size), want = Math.ceil(Math.max(...own.map(s => s[0]))), beside = want <= wide * SIDE;
   if (!beside) for (const n of names) { n.dataset.wraps = ''; n.style.width = `${wide}px`; }
-  const tall = names.map(n => size(n)[1]), values = reachOf(el, rows), start = beside ? want + 2 * AIR : 0;
-  const { scale, tell, ticks, x, end } = scaleAlong(values, { text: words => text('tick', words), layer, least: 0, room: wide - start, ends: widths => [start, wide - Math.ceil(Math.max(EDGE, widths.at(-1) / 2))], side: wide, lang: langOf(el) });
+  const values = reachOf(el, rows), start = beside ? want + 2 * AIR : 0;
+  const { scale, tell, ticks, sizes: tickSizes, x, end } = scaleAlong(values, { text: words => text('tick', words), layer, least: 0, room: wide - start, ends: widths => [start, wide - Math.ceil(Math.max(EDGE, widths.at(-1) / 2))], side: wide, lang: langOf(el) });
+  const tall = (beside ? own : names.map(size)).map(s => s[1]); // names that go over their bars take some lines: measured together with the scale
   const thick = pile || lines.length === 1 ? FLAT : FLATS * lines.length, spans = []; let foot = 0;
   names.forEach((name, i) => {
     const high = beside ? Math.max(tall[i], thick) : tall[i] + NAME + thick, top = foot + AIR, from = beside ? top + (high - thick) / 2 : top + tall[i] + NAME;
-    name.style.top = `${(beside ? top + (high - tall[i]) / 2 : top).toFixed(1)}px`; name.style.left = `${beside && rtl ? wide - size(name)[0] : 0}px`;
+    name.style.top = `${(beside ? top + (high - tall[i]) / 2 : top).toFixed(1)}px`; name.style.left = `${beside && rtl ? wide - own[i][0] : 0}px`;
     spans.push([from, from + thick]); foot = top + high + AIR;
   });
   scale.ticks.forEach((n, i) => {
-    const at = turn(Math.round(x(n)) + (n ? .5 : 0)), [w] = size(ticks[i]), left = Math.max(0, Math.min(wide - w, x(n) - w / 2));
+    const at = turn(Math.round(x(n)) + (n ? .5 : 0)), [w] = tickSizes[i], left = Math.max(0, Math.min(wide - w, x(n) - w / 2));
     ticks[i].style.left = `${(rtl ? wide - left - w : left).toFixed(1)}px`; ticks[i].style.top = `${foot + AIR}px`;
     // beside a name the line goes through; under a name it would go through the words
     svg.append(mark('path', { 'data-el': n ? 'grid' : 'base', d: beside ? `M${at} 0V${foot}` : spans.map(([a, b]) => `M${at} ${a - NAME}V${b + NAME}`).join('') }));
   });
-  const high = Math.ceil(foot + AIR + size(ticks[0])[1]); svg.setAttribute('height', high); plot.style.setProperty('--chart-rows', `${high}px`);
+  const high = Math.ceil(foot + AIR + tickSizes[0][1]); svg.setAttribute('height', high); plot.style.setProperty('--chart-rows', `${high}px`);
   v.places = spans.map(([a, b], i) => beside ? (a + b) / 2 : (a - NAME - tall[i] + b) / 2);
   const l = turn(rtl ? end : start), r = turn(rtl ? start : end);
   v.frame = { svg, lines, rows, scale, tell, pile, cut: isCut(el, lines), room: n => spans[n], at: (along, value) => [turn(x(value)), along], out: [rtl ? -5 : 5, 0], around: n => [l, spans[n][0] - NAME, r, spans[n][1] + NAME] };
@@ -149,21 +152,25 @@ function frame(el, v, wide, high) {
   const from = named(el, 'from'); if (from) { const { scale, tell } = v.frame, says = scale.from > 0; hideIt(from, !says); const words = says ? (from.dataset.text ?? '').replace('{n}', tell(scale.from)) : ''; if (from.textContent !== words) from.textContent = words; }
 }
 function stand(el, v, wide, high) {
-  const plot = named(el, 'plot'), { lines, rows } = v.data, rtl = isRtl(plot), text = (name, words, more) => make('span', { 'data-el': name, ...more }, words);
+  const plot = named(el, 'plot'), { lines, rows } = v.data, { rtl } = v, text = (name, words, more) => make('span', { 'data-el': name, ...more }, words);
   const bars = isBars(el), dots = isPoints(el), counts = dots && v.data.counts, values = reachOf(el, rows), least = parseFloat(el.dataset.from);
   const ends = lines.map((_, i) => rows.at(-1).cells[i].value), names = !bars && !dots && wide >= BESIDE && lines.length > 1 ? lines.map((l, i) => ends[i] === null ? null : text('name', l.name)) : [];
-  let days = counts ? [] : rows.map(r => text('day', r.short)); const title = counts && v.data.along ? text('along', v.data.along, { style: `max-width: ${wide}px` }) : null, svg = mark('svg', { width: wide, height: high }), layer = lay(el, svg, ...days, ...title ? [title] : [], ...names.filter(Boolean));
-  let sizes = days.map(size), line = Math.max(0, ...sizes.map(s => s[1])); const under = title ? size(title) : [0, 0]; if (title) { const word = text('day', '0'); layer.append(word); line = size(word)[1]; word.remove(); }
+  let days = counts ? [] : rows.map(r => text('day', r.short)); const title = counts && v.data.along ? text('along', v.data.along, { style: `max-width: ${wide}px` }) : null, svg = mark('svg', { width: wide, height: high });
+  // how many steps the scale has is a matter of how high the words are. So it is made with what they took the last time, and measured with them; only when that was wrong it is made again
+  const axisOf = many => { const scale = scaleOf(values, { many, least: bars ? 0 : least }), tell = wordsOf(scale, langOf(el)); return { many, scale, tell, ticks: scale.ticks.map(n => text('tick', tell(n))) }; }; let axis = axisOf(stepsOf(high - v.taken));
+  const zero = title && text('day', '0'), layer = lay(el, svg, ...days, ...title ? [title] : [], ...names.filter(Boolean), ...axis.ticks, ...zero ? [zero] : []);
+  let sizes = days.map(size), tickSizes = axis.ticks.map(size); const line = zero ? size(zero)[1] : Math.max(0, ...sizes.map(s => s[1])), under = title ? size(title) : [0, 0], nameSizes = names.map(n => n ? size(n) : [0, 0]); zero?.remove();
   const top = Math.ceil(line / 2), foot = Math.floor(high - line - AIR - (title ? under[1] + AIR / 2 : 0)) - .5;
-  const scale = scaleOf(values, { many: Math.max(2, Math.min(MOST, Math.floor((foot - top) / TICK))), least: bars ? 0 : least }), tell = wordsOf(scale, langOf(el)), ticks = scale.ticks.map(n => text('tick', tell(n))); layer.append(...ticks);
-  const start = Math.ceil(Math.max(...ticks.map(t => size(t)[0]))) + AIR, wanted = Math.max(0, ...names.map(n => n ? size(n)[0] : 0)), beside = wanted > 0 && wanted < wide / 4, end = wide - (beside ? Math.ceil(wanted) + EDGE + AIR : 0);
+  v.taken = high - (foot - top);
+  if (stepsOf(foot - top) !== axis.many) { axis.ticks.forEach(t => t.remove()); axis = axisOf(stepsOf(foot - top)); layer.append(...axis.ticks); tickSizes = axis.ticks.map(size); }
+  const { scale, tell, ticks } = axis, start = Math.ceil(Math.max(...tickSizes.map(s => s[0]))) + AIR, wanted = Math.max(0, ...nameSizes.map(s => s[0])), beside = wanted > 0 && wanted < wide / 4, end = wide - (beside ? Math.ceil(wanted) + EDGE + AIR : 0);
   if (!beside) for (const n of names) n?.remove();
   // all is counted from where the page begins, and turned round at the end
-  const feet = counts ? scaleAlong(rows.map(r => r.at), { text: words => text('day', words), layer, least: Math.min(...rows.map(r => r.at)), room: end - start, ends: widths => [Math.max(EDGE, widths[0] / 2), end - start - Math.max(EDGE, widths.at(-1) / 2)], side: end - start, lang: langOf(el) }) : null; if (feet) { days = feet.ticks; sizes = days.map(size); }
+  const feet = counts ? scaleAlong(rows.map(r => r.at), { text: words => text('day', words), layer, least: Math.min(...rows.map(r => r.at)), room: end - start, ends: widths => [Math.max(EDGE, widths[0] / 2), end - start - Math.max(EDGE, widths.at(-1) / 2)], side: end - start, lang: langOf(el) }) : null; if (feet) { days = feet.ticks; sizes = feet.sizes; }
   const turn = x => rtl ? wide - x : x, x = feet ? n => start + feet.x(n) : placeOf(rows[0].at, rows.at(-1).at, start + EDGE, end - EDGE), each = (end - start) / rows.length, y = placeOf(scale.from, scale.to, foot, top), places = rows.map((r, n) => +turn(bars ? start + each * (n + .5) : x(r.at)).toFixed(1)); // a bar is of a thing or a whole month: each has the same room
   const put = (e, left, up) => { e.style.left = `${left.toFixed(1)}px`; e.style.top = `${up.toFixed(1)}px`; };
   scale.ticks.forEach((n, i) => {
-    const [w, h] = size(ticks[i]), at = Math.round(y(n)) + (n === scale.from ? 0 : .5), base = n === 0 || n === scale.from && !bars;
+    const [w, h] = tickSizes[i], at = Math.round(y(n)) + (n === scale.from ? 0 : .5), base = n === 0 || n === scale.from && !bars;
     put(ticks[i], rtl ? wide - start + AIR : start - AIR - w, at - h / 2);
     svg.append(mark('path', { 'data-el': base ? 'base' : 'grid', ...n === scale.from && n > 0 && { 'data-broken': '' }, d: `M${turn(start)} ${at}H${turn(end)}` }));
   });
@@ -180,9 +187,9 @@ function stand(el, v, wide, high) {
   });
   if (title) put(title, rtl ? wide - end : end - under[0], foot + AIR + line + AIR / 2);
   if (beside) {
-    const there = names.flatMap((n, i) => n ? [i] : []), tall = size(names[there[0]])[1], heights = there.map(i => y(ends[i])), moved = apart(heights, tall, foot + tall / 2);
+    const there = names.flatMap((n, i) => n ? [i] : []), tall = nameSizes[there[0]][1], heights = there.map(i => y(ends[i])), moved = apart(heights, tall, foot + tall / 2);
     there.forEach((i, k) => {
-      put(names[i], rtl ? wide - end - EDGE / 2 - size(names[i])[0] : end + EDGE / 2, moved[k] - tall / 2);
+      put(names[i], rtl ? wide - end - EDGE / 2 - nameSizes[i][0] : end + EDGE / 2, moved[k] - tall / 2);
       if (Math.abs(moved[k] - heights[k]) > 3) svg.append(mark('path', { 'data-el': 'lead', d: `M${turn(end - EDGE + 6)} ${heights[k].toFixed(1)}L${turn(end + EDGE / 2 - 2)} ${moved[k].toFixed(1)}` }));
     });
   }
@@ -233,7 +240,7 @@ function draw(el) {
   if (was === v.was && named(el, 'frame') && letterOf(el) === v.letter) { data.rows.forEach((r, i) => { v.data.rows[i].el = r.el; }); return; } // the same table, and its tr can be new ones
   // a person stays at the row that they read, also when others came before it; at the end they stay at the end
   const last = data.rows.length - 1, same = v.rest ? -1 : rowOf(v, data.rows);
-  Object.assign(v, { was, told, data, hover: null });
+  Object.assign(v, { was, told, data, rtl: s.direction === 'rtl', hover: null });
   set(hand, 'min', 0); set(hand, 'max', last); hand.step = 1; if (lying) set(hand, 'aria-orientation', 'vertical'); else hand.removeAttribute('aria-orientation'); stay(v, hand, data.rows, same < 0 ? last : same);
   keys(el, data); frame(el, v, wide, high); read(el);
   v.letter = letterOf(el); sizes.observe(named(el, 'tick'));

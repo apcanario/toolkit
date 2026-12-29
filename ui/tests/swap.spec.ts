@@ -10,6 +10,8 @@ import { fontsHere } from './drawn';
 test.describe.configure({ timeout: 90_000 });
 // all tiles, on each machine: the time of a change of look is asked of the page that people have. The other tests take the page that has what they look at (looks.ts)
 const FILE = new URL('../gallery/out/switchboard.html', import.meta.url).href;
+// the looks that draw a chart. A look after one that has none draws its chart in the frame after the change, when the browser says that it is in view again; portfolio and rcl come after one that has it
+const CHARTED = ['esc', 'grv', 'portfolio', 'rcl'];
 // each look comes up seven times
 const RUNS = 7 * LOOKS.length;
 const theme = (page: Page, name: string) => page.locator(`#themes [value="${name}"]`);
@@ -83,7 +85,21 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail']) test(`with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+/** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
+const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
+  const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
+  new MutationObserver(list => {
+    if (!list.some(m => [...m.addedNodes].some(n => (n as HTMLElement).dataset?.el === 'frame'))) return;
+    const frame = cell.querySelector<HTMLElement>('[data-el="frame"]')!, tick = frame.querySelector<HTMLElement>('[data-el="tick"]')!;
+    for (let i = 0; i < rounds; i++) { const word = tick.cloneNode(true) as HTMLElement; frame.append(word); void word.offsetWidth; word.remove(); }
+    (window as any).slowed = ((window as any).slowed ?? 0) + 1;
+  }).observe(cell, { childList: true, subtree: true });
+}, rounds);
+
+// the chart is a tile of the grid, and the looks that do not draw it have no measure of it: what is asked of it is asked of the others. The last one is the proof that a slow one is found, in each run
+const SEEN = ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail', 'chart'].map(seen => ({ seen, planted: false }));
+for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: true }]) test(slowPart ? `a planted slow ${seen} is found: a change of look at CPU 6x is over ${LIMIT} ms with it` : `with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
+  test.skip(slowPart && browserName !== 'chromium', 'there is no brake, so the planted work is short');
   test.setTimeout(240_000); // a second measure on a slow runner must end in the judge, not in the clock
   // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
@@ -95,9 +111,11 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
     await fontsHere(page);
     await page.waitForTimeout(1500); // the looks are drawn one time out of sight
     if (SWAP_PLANT && planted) await plant(page, +SWAP_PLANT);
+    if (slowPart) await slowChart(page, 12);
   };
   const look = async () => {
     if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
+    else if (seen === 'chart') { await page.locator('#grid [data-cell="chart"]').evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator('#grid [data-cell="chart"] [data-el="frame"]')).toBeInViewport(); await page.waitForTimeout(1500); }
     else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`.played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
   };
   /** The times of each look, in the order of LOOKS, and the runner before and after them. One round more goes first and does not count: it warms the page. */
@@ -105,7 +123,8 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
     await slow(+SWAP_RATE); const before = await runner(); await slow(1);
     await look();
     await slow(+SWAP_RATE);
-    const times = await page.evaluate(async ({ names, rounds }) => {
+    const { out: times, away } = await page.evaluate(async ({ names, rounds, chart }) => {
+      const away: string[] = [];
       // the canvas of a look is drawn in the frame after the tap: two frames
       const frame = () => new Promise<void>(done => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => done(); c.port2.postMessage(0); })), out: Record<string, number[]> = {};
       for (let round = 0; round <= rounds; round++) for (const name of [...names.slice(1), names[0]]) {
@@ -113,10 +132,13 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
         document.querySelector<HTMLElement>(`#themes [value="${name}"]`)!.click();
         await frame();
         if (round) (out[name] ??= []).push(performance.now() - from);
+        // the tile has another height in a look that does not draw it: is the chart still what a person sees?
+        if (chart.includes(name)) { const box = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"] [data-el="plot"]')!.getBoundingClientRect(); if (!box.height || box.bottom < 0 || box.top > innerHeight) away.push(name); }
         await new Promise(done => setTimeout(done, 60));
       }
-      return out;
-    }, { names: LOOKS, rounds });
+      return { out, away };
+    }, { names: LOOKS, rounds, chart: seen === 'chart' ? CHARTED : [] });
+    expect(away, 'the looks in whose frame the chart was not in view').toEqual([]);
     return { rounds: LOOKS.map(name => times[name]), work: (before + await runner()) / 2 };
   };
   await open(true);
@@ -124,6 +146,7 @@ for (const seen of ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere
   const line = ({ runner, work, by, times }: typeof one) => `the runner ${runner.toFixed(2)}x slower, fixed work ${work.toFixed(1)} ms, ${by.toFixed(2)}x corrected: ${LOOKS.map((name, i) => `${name} ${(times[i] / by).toFixed(0)}`).join(', ')}`;
   const said = `swap with the ${seen} in view, the middle of three; ${line(one)}${two ? `; over the limit, corrected: ${one.slow.map(i => `${LOOKS[i]} ${one.rounds[i].map(t => (t / one.by).toFixed(0)).join(' ')}`).join(', ')}; so all of it again on a new page, the middle of five; ${line(two)}` : ''}`;
   console.log(said);
+  if (slowPart) { expect(await page.evaluate(() => (window as any).slowed), 'the chart was drawn again').toBeGreaterThan(5); expect(red.map(i => LOOKS[i]).filter(look => ['portfolio', 'rcl'].includes(look)), `the slow chart is found. ${said}`).toEqual(['portfolio', 'rcl']); expect(red.map(i => LOOKS[i]).filter(look => !CHARTED.includes(look)), `and no look without it. ${said}`).toEqual([]); return; }
   // the limit is asked first of the corrected times: a runner beyond the cap is red only when it matters
   expect(red.map(i => LOOKS[i]), tooSlow ? `over the limit in both measures, and the runner too slow to judge: ${slower.toFixed(2)}x, the most is ${CAP}x. ${said}` : `over the limit in both measures. ${said}`).toEqual([]);
 });
