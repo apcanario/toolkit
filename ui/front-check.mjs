@@ -7,7 +7,6 @@
 import { chromium, webkit } from '@playwright/test';
 import { execFile, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { cpus, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -306,31 +305,24 @@ class Tab {
   /** The page is another one from here. Each change that does not go through do() calls it. */
   touch() { this.kept.length = 0; this.fresh = null; }
   static async open(browser) {
-    // the files come from a server that is the proxy of this tab alone: so the address is that of the site, and what never changes the browser keeps. Nothing goes out: what is of no file here is cut
-    const tab = new Tab(), chrome = browser.browserType().name() === 'chromium', server = createServer((ask, answer) => tab.answer(ask, answer)).on('connect', (_, socket) => socket.destroy());
-    await new Promise(done => server.listen(0, '127.0.0.1', done));
-    const context = await browser.newContext({ viewport: SCREEN, deviceScaleFactor: 1, proxy: { server: `http://127.0.0.1:${server.address().port}` } });
-    context.on('close', () => { server.close(); server.closeAllConnections(); });
+    const tab = new Tab(), chrome = browser.browserType().name() === 'chromium', context = await browser.newContext({ viewport: SCREEN, deviceScaleFactor: 1 });
     const page = tab.page = await context.newPage();
     // WebKit has no such session: there a state that only a pointer gives is not looked at
     tab.cdp = chrome ? await context.newCDPSession(page) : null;
     tab.noise = [];
     page.on('pageerror', e => tab.noise.push({ rule: 'script', reason: String(e).split('\n')[0] }));
-    page.on('request', r => { const url = new URL(r.url()); if (/^(?:http|ws)s?:$/.test(url.protocol) && url.origin !== SITE) tab.noise.push({ rule: 'network', reason: `asks the network for ${url.href}` }); });
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== SITE) { tab.noise.push({ rule: 'network', reason: `asks the network for ${url.href}` }); return route.abort(); }
+      if (url.pathname === '/front/page.html') return route.fulfill({ contentType: 'text/html', body: tab.html });
+      const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: tab.folder, lib: LIB }[where];
+      const file = { '/check.js': join(UI, 'front-check-page.js'), '/instruments.js': join(UI, 'front-check-instruments-page.js') }[url.pathname] ?? (base && normalize(join(base, ...rest)));
+      if (file && existsSync(file)) return route.fulfill({ contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
+      tab.noise.push({ rule: 'network', reason: `asks for ${url.pathname.replace('/front/', '')}, which is not in the folder of the look` });
+      return route.fulfill({ status: 404, body: '' });
+    });
     if (chrome) await Promise.all(['DOM.enable', 'CSS.enable', 'Animation.enable'].map(m => tab.cdp.send(m)));
     return tab;
-  }
-  /** A file of the look or of the library, for the page. */
-  answer(ask, answer) {
-    const url = new URL(ask.url, SITE);
-    if (url.origin !== SITE) return ask.socket.destroy();
-    if (url.pathname === '/front/page.html') return answer.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' }).end(this.html);
-    const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: this.folder, lib: LIB }[where];
-    const file = { '/check.js': join(UI, 'front-check-page.js'), '/instruments.js': join(UI, 'front-check-instruments-page.js') }[url.pathname] ?? (base && normalize(join(base, ...rest)));
-    // the next look has other files at the same places: only what is of the library is kept
-    if (file && existsSync(file)) return answer.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': where === 'front' ? 'no-store' : 'max-age=3600' }).end(readFileSync(file));
-    this.noise.push({ rule: 'network', reason: `asks for ${url.pathname.replace('/front/', '')}, which is not in the folder of the look` });
-    answer.writeHead(404, { 'cache-control': 'no-store' }).end();
   }
   async load(front, part, mode) {
     const same = [front.folder, part, mode].join(' '), { width, height } = screenOf(part), now = this.page.viewportSize();
