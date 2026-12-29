@@ -6,7 +6,7 @@ AR-24.1 · 2026-12-29 · 21:24 to @@END@@
 - **A script writes them from the contracts** (`node ui/types.mjs`). 136 contracts have one entry more, `types`; no other word of them is changed, but for `sheet`, whose `events` say now that it sends `partchange` with `data-controlled`. Before, only its `controlled` said it.
 - **`node ui/check.mjs` is red when four things part:** the words of a contract, its types, the names that the code sends, and the file. It takes 0.3 s more. `ui/tests/types-kit.spec.ts` plants nine faults and finds each, and builds a small app; it runs in the job `ui`, and nothing is new in `units (ui drift release)` but one short test.
 - **`take.py`, the folder of a version and a kit of "Make your kit" bring the types,** also for the script with which a look draws an instrument.
-- **Looked at against what is really sent:** @@SEEN@@
+- **Looked at against what is really sent:** the browser tests ran on a copy of the library that wrote down each `detail`, 1,082 different ones from all 123 components that send `partchange`, and `tsc` compared them with the types. Four components had a wrong type and are right now: `commands`, `filter-rail`, `multiselect` and `upload`. What is left is in `docs/NEXT.md`.
 
 ## 2026-12-29 — TK-49: a change of look with the chart in view (no version)
 TK-49 · 2026-12-29 · 18:12 to 20:57 UTC · 2 h 45 min

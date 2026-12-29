@@ -56,7 +56,7 @@
     "formdata": "native, at the form: the library puts one entry for each value in the place of the lines, so formData.getAll(name) gives them all, as with a native select"
   },
   "types": {
-    "partchange": ["{ value: string, on: boolean, values: string[], words: string, option: HTMLElement | null }", "{ values: string[], on: boolean, option: null }", "{ text: string, signal: AbortSignal }"],
+    "partchange": ["{ value: string, on: boolean, values: string[], words: string | undefined, option: HTMLElement | null }", "{ values: string[], on: boolean, option: null }", "{ text: string, signal: AbortSignal }"],
     "of": ["field"],
     "calls": { "open": "(el: Element) => boolean" }
   },

@@ -1,6 +1,6 @@
 // Made by ui/types.mjs from parts/upload.json. Do not edit.
 import type { OneOf } from './core.js';
-export type UploadItem = { file: File, row: HTMLElement | null, why: string };
+export type UploadItem = { file: File | null, row: HTMLElement | null, why: string };
 export type UploadShare = (share?: number) => void;
 /** {what: "add", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: "save", items}, before they are saved. {what: "remove", item} and {what: "again", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is */
 export type UploadDetail = OneOf<

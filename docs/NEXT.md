@@ -7,7 +7,7 @@
 - **For AR-24.4 (npm):** the `.d.ts` files stand beside the scripts, so a package has them with no more work.
 - **For AR-24.3 (React):** `PartDetail<'tabs'>` and `PartElement<'tabs'>` of `core.d.ts` are the types to build on.
 - Backlog, a find: the check knows the names that the code sends when they stand in the call of `send`. It does not see the kind of a value, and not a detail that is made in another file, as in `message.js`. A test that listens to what the browser tests really send would hold both.
-- Backlog, a find: `error-page` sends `message` in its detail, and its contract does not say so.
+- Backlog, a find: four things are sent that no contract of the sender says, so no type has them: `message` of `error-page`, `span` of `pick-rows` (the contract of `huge-table` has it), `tried` in an item of `upload`, and `{hold}` of a component with `data-hold` on itself, as a `tick-row`.
 - Backlog, a find: the ball that a look of `sphere` gets has no types of its own names. Only who draws a look needs them.
 - Backlog, a find: `ui/breaking.mjs` does not tell an app when the functions of a contract (`calls`) or its `types` change.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
