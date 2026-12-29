@@ -1,0 +1,77 @@
+{
+  "part": "date",
+  "group": "inputs",
+  "source": "The line \"Date\" of docs/plans/ar-17/README.md, and the date picker dialog of WAI-ARIA. No app has it yet",
+  "elements": {
+    "field": "the part `field` round it: its label, its hint and its error, with all of its contract. The words of the error stand for a day that is not free too",
+    "date": "any element in the field, round the input, the button and the box; it is the part",
+    "input": "in it: a native input with type=\"date\". min, max and required as in any such input",
+    "opener": "optional: a native button with type=\"button\" and a name. The library ties it to the box. With none the date is typed, and a day that is not free is still held back",
+    "box": "a native popover (the attribute popover) in the part, with aria-label",
+    "month": "in the box: the part `month` with no input of its own, with all of its contract"
+  },
+  "takes": {
+    "data-off": "on the month: the days that are not free, as in `month`. They hold for what is typed too",
+    "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+  },
+  "layout": "date.css: the input takes the room that the button at its end leaves. hang.css: the place of the box. month.css: the days",
+  "states": {
+    "rest": "",
+    "hover": ":hover, of each control",
+    "focus": ":focus-visible, of each control",
+    "pressed": ":active, of a button",
+    "closed": "box:not(:popover-open)",
+    "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+    "opening": "@starting-style",
+    "closing": "transition-behavior: allow-discrete",
+    "empty": "an input with no value",
+    "not valid": "input[aria-invalid=\"true\"]",
+    "disabled": "input:disabled; the opener has aria-disabled",
+    "read only": "input:read-only; the opener has aria-disabled",
+    "picked": "in the month: day[data-is=\"picked\"]",
+    "today": "in the month: day[aria-current=\"date\"]",
+    "not free": "in the month: day[data-is=\"taken\"]",
+    "off": "in the month: a day out of min and max, and before and after when there is no such month",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "input, opener": "as one reads: the button is after the date"
+  },
+  "events": {
+    "partchange": "from the month in it: {value}, the day as \"2026-12-28\", before it is written, and preventDefault() leaves the field as it is; {month}, as in `month`. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+    "input, change": "native, and the same two after a day was picked in the box",
+    "sync(part)": "the app calls it after it writes value, min, max, readOnly or data-off in code"
+  },
+  "keys": {
+    "Tab": "native: through the day, the month and the year of the input, and to the button. In the box the two buttons of the month and one stop in the days; when the focus leaves the box, it closes",
+    "Enter, Space": "on the button: opens the box, with the focus on the day of the input, or on today. On a day: picks it, and the box closes",
+    "Space, F4, Alt+ArrowDown": "in the input: opens the box, where the browser would open its own",
+    "ArrowLeft, ArrowRight": "in the box: a day back or on",
+    "ArrowUp, ArrowDown": "in the box: a week back or on",
+    "Home, End": "in the box: the first or the last day of the week",
+    "PageUp, PageDown": "in the box: a month back or on. The same number, or the last day of a shorter month",
+    "Shift+PageUp, Shift+PageDown": "in the box: a year back or on",
+    "Escape": "closes the box, and the date stays as it was. The focus goes back to the button, or to the input when a key in it opened the box"
+  },
+  "rule": "the value is that of the native input: it goes with the form under its name, and a reset brings the first one back. What a person types is judged and never changed: a day out of min and max, or one that is not free, is not valid, and no form goes out with it. The box begins at the date of the input, or at today",
+  "sets": [
+    "value on the input, after a day was picked",
+    "setCustomValidity() on the input, when a day that is not free was typed; an error that the app wrote there stays",
+    "autofocus on one day, while the box opens",
+    "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+    "role dialog on the box, and what hang.js sets there: left, top, data-hangs",
+    "all that `month` sets"
+  ],
+  "controlled": "with data-controlled on the part the app writes the value, the role of the box and aria-expanded, and ties the opener to the box. The library sends partchange, and draws the days",
+  "front_draws": [
+    "what `field` and `month` ask for",
+    "a sign on the opener",
+    "the edge of the field round the input and the opener",
+    "a mark on the opener while the box is open"
+  ],
+  "library_never": [
+    "makes a node, or a word",
+    "changes a day that a person typed",
+    "writes a day in words: the browser shows the date in the way of the person"
+  ]
+}

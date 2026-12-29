@@ -8,5 +8,5 @@
 @container (min-width: 600px) { :where([data-part="foot-bar"] [data-el="link"]) { flex-direction: row; } }
 /* the last row of the page is not under it, and neither is what has the focus: the browser scrolls it clear. A padding of the app wins, and a floating button has a rule of its own */
 :where(body:has(> [data-part="foot-bar"])) { padding-block-end: calc(var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); }
-:where(:root:has([data-part="foot-bar"]):not(:has([data-part="floating-button"]))) { scroll-padding-block-end: calc(var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); }
+:where(:root:has([data-part="foot-bar"]):not(:has([data-part="floating-button"]:not([data-in])))) { scroll-padding-block-end: calc(var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); }
 @media print { :where([data-part="foot-bar"]) { display: none; } :where(body:has(> [data-part="foot-bar"])) { padding-block-end: 0; } }

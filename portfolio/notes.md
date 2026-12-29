@@ -862,9 +862,16 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### AR-18.39: a name with @, and a foot bar
 - **Changed:** `at-name`, a text in which a sign opens a list of people or things; and `foot-bar`, the main places of an app at the foot of a phone.
 - **Decision:** the list hangs on the field, as wide as it is, and stands still while one writes. Lost: a list at the letter, which jumps with each word and has no room on a phone. A name is plain words in the text, read again at each letter. Lost: hidden marks in the text, which break when a person changes a letter.
-- **Numbers:** 67 planted faults in the code (`docs/plans/ar-18/faults-39.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, portfolio and grv one each.
+- **Numbers:** 69 planted faults in the code (`docs/plans/ar-18/faults-39.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. rcl adds no rule over the base, portfolio and grv one each.
 - **Went wrong:** 12 of the first 62 planted faults were not found. Ten showed a test that asked too little, and two showed code that did nothing, which went out. The front check found the quiet words beside a name too weak on the marked line, 3.9:1 in grv, which nobody had seen in the pictures. A fresh reviewer found the worst one left: a saved note whose names the app looks up later lost all who were named in it, with no sign of it.
 - **Picture:** `docs/plans/ar-18/phone-39.jpg`, `docs/plans/ar-18/desktop-39.jpg`, `docs/plans/ar-18/themes-39.jpg`
+
+### AR-18.17: a month, and a date
+- **Changed:** `month`, the days of one month to pick one from; and `date`, one day that is typed or picked from that same month. One markup, four themes.
+- **Decision:** the value stays in a native date input, also where nobody sees one, so the form and the reset are the browser's. Lost: a value of our own. `date-range` keeps its markup, for its new drawing waits for its merge. What is not free is struck out, and what is out of reach is only faint.
+- **Numbers:** 41 planted faults in the code (`docs/plans/ar-18/faults-17.mjs`) and 7 in the look (`ui/tests/front-check.spec.ts`), each found. The keys and the days are the 60 lines of `ui/lib/calendar.js` that `date-range` had already.
+- **Went wrong:** 82 % of the styles of the month were the same in rcl and in portfolio, and the check calls more than 80 % one look. The title got the letters of the titles of each theme, and portfolio its full line under the names of the days. Four planted faults were not found: two showed code that did nothing, and it went out; two showed a test that was missing. A fresh reviewer found two real ones: the box stayed open when an app drew the days again as it heard the day, and a year of five digits, which a browser takes, threw an error and left the box empty.
+- **Picture:** `docs/plans/ar-18/phone-17.jpg`, `docs/plans/ar-18/desktop-17.jpg`, `docs/plans/ar-18/themes-17.jpg`
 
 ### AR-18.38: any colour, and stars
 - **Changed:** `any-colour`, a field where one types a colour or picks it by hand; and `stars`, which a person gives or reads.

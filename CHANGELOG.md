@@ -9,6 +9,17 @@ AR-18.39 · 2026-12-29 · 01:38 to TT:TT UTC · NN min
 - **The front check** knows both. No limit changed.
 - To press, with a switch for the four themes: `docs/plans/ar-18/name-foot.html`. No version, no tag.
 
+## 2026-12-29 — AR-18.17: a month, and a date (no version)
+AR-18.17 · 2026-12-29 · 01:07 to 01:49 UTC · 42 min
+- **`month`:** the days of one month in the page, to pick one from. The arrows go through the days, a month and a year; Enter takes one. A day that is not free (`data-off`: a date, or a day of the week) is struck out: the arrows reach it, and nothing picks it. The app hears of another month before it comes, and can write which days of it are not free.
+- **`date`:** one day in a field, typed into the browser's own date input or picked from the same `month` in a box beside it. A day that is not free is held back when it is typed too.
+- **The words, and the first day of the week,** come from the app. The value is that of a native date input in both, so it goes with a form and a reset brings it back.
+- **`date-range` stays as it is.** It has the same code for the days (`ui/lib/calendar.js`), and not yet the same markup: that change is in the backlog.
+- **Drawn in four themes** by the base, with one markup: rcl, esc, portfolio and grv. The 11 others and the starter say "not drawn yet".
+- **What the guides say of a day:** `field`, `date-range`, `time-field`, `field-extras` and `select` send a person to `date`, and not to the input of the browser alone.
+- **The front check** knows both. One measure of the board changed (`ui/tests/swap-layout.spec.ts`): a day of `month` in a tile of 288 px may be 36 px wide or more, for seven stand in a row. Its height stays 44 px.
+- To press, with a switch for the four themes: `docs/plans/ar-18/one-day.html`. No version, no tag.
+
 ## 2026-12-29 — AR-18.38: any colour, and stars (no version)
 AR-18.38 · 2026-12-29 · 00:00 to 00:55 UTC · 55 min
 - **`any-colour`:** a field for any colour. One types a code (`#2f6f8f`, `2f6f8f`, `abc`, `rgb()`, `hsl()`) or a name, and the form gets `#rrggbb`. A button beside it shows the colour and opens a box: an area for how strong and how light, the hue, and the ready colours of the app with their names. What is no colour is not valid, and the field says so when one leaves it.

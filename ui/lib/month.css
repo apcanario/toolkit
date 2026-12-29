@@ -1,0 +1,10 @@
+/* The layout of a month, one for all looks: seven days in a row as wide as there is room, and never wider than seven of --day. Each month has the height of six weeks, so the buttons do not move. No colour: a look gives it. */
+:where([data-part="month"]) { box-sizing: border-box; width: 100%; max-width: calc(7 * var(--day, 44px)); min-width: 0; }
+:where([data-part="month"] > [data-el="top"]) { display: flex; align-items: center; }
+:where([data-part="month"] [data-el="title"]) { flex: 1; min-width: 0; text-align: center; }
+:where([data-part="month"] [data-el="days"]) { width: 100%; table-layout: fixed; }
+/* the place of a day of another month stays free, for the cell has the height */
+:where([data-part="month"] [data-el="days"] td) { height: var(--day, 44px); }
+:where([data-part="month"] [data-el="day"]) { display: block; width: 100%; height: var(--day, 44px); }
+/* it has the value, and the days are what one sees */
+[data-part="month"] > [data-el="input"] { display: none !important; }

@@ -14,8 +14,8 @@
   "not_when": [
     {
       "say": "there is one day",
-      "instead": "native:input[type=date]",
-      "why": "the browser has a calendar for one day, and a field round it has the label and the error"
+      "instead": "date",
+      "why": "it has one field, and one press picks the day"
     },
     {
       "say": "nearly all take the same few spans: today, this week, this month",

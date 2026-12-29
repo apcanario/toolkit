@@ -60,6 +60,8 @@ import './old-notes.js';
 import './at-name.js';
 import './foot-bar.js';
 import './any-colour.js';
+import './month.js';
+import './date.js';
 import './stars.js';
 import './two-panes.js';
 import './floating-button.js';

@@ -444,6 +444,14 @@ const DESK: [string, string[], Change[], string[], string[]?][] = [
   ['foot bar: the open place is told by its colour alone', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"][aria-current]:not(:active, :hover) { font-weight: var(--a-weight); color: color-mix(in srgb, var(--a-quiet) 97%, var(--red)); } [data-part="foot-bar"] [data-el="link"][aria-current]::before { display: none; } [data-part="foot-bar"] [data-el="link"][aria-current] svg { stroke-width: 1.2 !important; }']], ['state / foot-bar / current']],
   ['foot bar: no focus mark', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / foot-bar / current, focus', 'focus / foot-bar / dense, focus', 'focus / foot-bar / focus']],
   ['foot bar: words that are cut', ['foot-bar'], [['theme.css', null, '[data-part="foot-bar"] [data-el="link"] > [data-el="words"] { width: 30px; overflow: hidden; white-space: nowrap; }']], ['fit / foot-bar / at 320, 360, 390, 1000, 1920 px', 'fit / foot-bar / dense']],
+  ['a month, and a date', ['month', 'date'], [], []],
+  ['a month: the picked day looks as the others', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="picked"]:not(:active, :hover) { background: none; color: var(--fg); }']], ['state / month / picked']],
+  ['a month: a day that is not free looks as a free one', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][data-is="taken"] { color: var(--fg); text-decoration: none; }']], ['state / month / not free']],
+  ['a month: today looks as each other day', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"][aria-current]::after { background: none; }']], ['state / month / today']],
+  ['a month: days that are too small for a finger', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"] { height: 40px; }']], ['hit size / month']],
+  ['a month: nobody sees which day has the focus', ['month'], [['theme.css', null, '[data-part="month"] [data-el="day"]:focus-visible { outline: none; box-shadow: none; }']], ['focus / month / dense, focus', 'focus / month / focus']],
+  ['a date: the button does not say that its box is open', ['date'], [['theme.css', null, '[data-part="date"] > [data-el="opener"][aria-expanded="true"]:not(:active) { background: none; color: var(--fg); }']], ['state / date / open']],
+  ['a date: nobody sees that its button has the focus', ['date'], [['theme.css', null, '[data-part="date"] > [data-el="opener"]:focus-visible { outline: none; }']], ['focus / date / dense, focus', 'focus / date / focus']],
   ['any colour, and stars', ['any-colour', 'stars'], [], []],
   ['any colour: no focus mark on the area', ['any-colour'], [['theme.css', null, '[data-part="any-colour"] [data-el="area"]:focus-visible { outline: 1px solid var(--fg); outline-offset: 0; }']], ['focus / any-colour / dense, open, focus', 'focus / any-colour / focus']],
   ['any colour: no colour looks as white', ['any-colour'], [['theme.css', null, '[data-part="any-colour"][data-none] > [data-el="opener"]::before { background: white; }']], ['state / any-colour / empty']],
@@ -651,14 +659,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 115 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 117 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 115]);
+  expect([said.faults, said.parts.length]).toEqual([[], 117]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

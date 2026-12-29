@@ -116,6 +116,8 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | picks a colour that nobody could foresee, or types its code | any-colour |
 | says how good a thing was, or reads what others said of it | stars |
 | begins the usual new thing from any place of a long page on a phone | floating-button |
+| gives one day: types it, or picks it from a month | date |
+| looks for a day that suits, and sees which ones are free | month |
 | takes some of many things into a list of their own, and puts them in order | two-lists |
 | sees at once how things stand: sales, late invoices | large-number |
 | does a thing from a list of recipes, repairs or lessons, step by step | task-cards |
@@ -286,7 +288,9 @@ Ask the question. The first answer is the part at the left.
 | number-field, field | Is one more or one less a likely answer? | number-field: "Guests, 4" | field: a phone, a post code, a year of birth |
 | number-field, field-extras | Does a person press to get the number? | number-field: a minus and a plus | field-extras: typed, with its unit in the line |
 | number-field, slider | Does the exact number matter? | number-field | slider: about the right amount |
-| date-range, field | Are there two days, a first and a last? | date-range: one calendar for both | field: round one native date input |
+| date-range, date | Are there two days, a first and a last? | date-range: one calendar for both | date: one field, and one press |
+| date, month | Is it one field of many? | date: the month waits behind a button | month: the day is the main thing, and it is open |
+| date, field | Is what one gives a day? | date | field: any other value |
 | range-slider, slider | Is there a least and a most? | range-slider: two thumbs that do not cross | slider: one amount |
 | range-slider, number-field | Is about right enough? | range-slider | number-field: two of them, for exact numbers |
 | range-slider, facets | Is it an amount, from this to that? | range-slider | facets: answers that are on or off |
@@ -387,7 +391,6 @@ Ask the question. The first answer is the part at the left.
 
 | A person | Take | |
 |---|---|---|
-| picks a date | native:input[type=date] | |
 | picks a colour | native:input[type=color] | |
 | picks one of some named values, and it waits for the bar | none | the queued switch knows only on and off |
 | looks for a command by typing | none | a few commands behind a button are a menu |

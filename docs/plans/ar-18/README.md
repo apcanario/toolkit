@@ -1734,7 +1734,52 @@ To press: `name-foot.html`, one file (`build-39.py`). The day of a bakery, with 
 ```
 cd ui && npx playwright test lib-at-name lib-foot-bar
 cd ui && npx playwright test front-check -g "at name|foot bar"
-node docs/plans/ar-18/faults-39.mjs                             # 67 planted faults of the library, each is found
+node docs/plans/ar-18/faults-39.mjs                             # 69 planted faults of the library, each is found
+python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
+```
+
+# AR-18.17: a month, and a date
+
+To press: `one-day.html`, one file (`build-17.py`). A repair shop asks for the day of a visit, and writes down the first day of work of a new colleague, with a switch for the four themes that the base draws. The address picks: `one-day.html?look=esc&mode=dark&size=dense&dir=rtl&old=1&open=1&week=7&lang=pt&typed=2026-12-20` (what each does: the head of `build-17.py`).
+
+| | |
+|---|---|
+| Before and after at 390 px: the month and the date, the box open, by key, on a day that is not free, under a hand, typed wrong, with a week from Sunday in Portuguese, and from right to left, light and dark. `pictures-17.mjs` stops when a box is not open or goes out of the window, when another day is picked, and when a letter is under 14 px | `phone-17.jpg` |
+| Before and after at 1440 px, dense, and at 1024 px for a finger | `desktop-17.jpg` |
+| The same page in esc, portfolio and grv, at 1440, 1024 and 390 px | `themes-17.jpg` |
+
+## What was read, on 2026-12-29
+
+| Page | What it decided |
+|---|---|
+| [Date picker dialog of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) | The box opens at the day of the field, or at today. Picking closes it. The month is a live region, and the names of the days are whole for a screen reader |
+| [Grid of the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | One stop for all days, and the arrows in it |
+| [Calendar of Atlassian](https://atlassian.design/components/calendar/usage) | The arrows reach a day that is off too, and the reason stands in the text before it |
+
+`calendar.js`, which `date-range` has since AR-18.15, had the days and the keys already. It got two things: one day in the place of two, and days that are not free.
+
+## Decided
+
+- **The value is that of a native date input,** in `month` one that nobody sees. So the form, the reset, min and max are of the browser. Lost: a value in an attribute, with a second truth beside the form.
+- **The part `month` stands in the box of `date` as it stands alone.** One markup, one drawing, one set of keys.
+- **`date-range` is not changed.** Its box would get another markup, and AR-21.4 draws the old one now. In the backlog.
+- **A day that is not free is struck out, and one out of min and max is only faint.** With both struck out a month at the end of the range is a wall of lines.
+- **`data-off` has dates and days of the week in one list,** `"7 2026-12-24"`. Lost: a function of the app, which markup cannot carry.
+- **A day that is not free is wrong when it is typed too.** The words are those of the error of the field.
+- **The picked day has the loud colour of the theme:** the ink in rcl, the green of esc, the orange of portfolio, the green of a key that is on in grv. Nothing else on the days is loud but the point of today.
+
+## Left out, with its reason
+
+- Numbers of the weeks, a list of years, events on the days: no case has them. In the backlog (`docs/NEXT.md`).
+- A button "Today": the box begins there when the field is empty.
+- A press on the picked day that takes it back: in a form that must have a day it goes wrong by accident.
+
+## Checks
+
+```
+cd ui && npx playwright test lib-month.spec lib-date.spec lib-date-range
+cd ui && npx playwright test front-check -g "a month|a date"
+node docs/plans/ar-18/faults-17.mjs                             # 41 planted faults of the library, each is found
 python3 ui/test_undrawn.py; python3 ui/test_base.py; python3 ui/test_desk.py
 ```
 

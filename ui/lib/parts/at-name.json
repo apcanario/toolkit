@@ -6,7 +6,7 @@
     "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
     "at-name": "any element in the field, round the input, the box and the line that is heard; it is the part",
     "input": "a native textarea, or an input with type=\"text\", with an id and a name: the text goes out as one wrote it",
-    "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form. What the app wrote there for a name that it has not offered stays for as long as that text stands",
+    "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form. What the app wrote there for a name that it has not offered stays for as long as the text stands as it was, from its first sign on. Of two with one name it says which one",
     "box": "a native popover with popover=\"manual\", for the lists and the words under them",
     "list": "in the box: a ul with an aria-label, one for each sign",
     "option": "in a list: one answer, 0 to about 500, with data-value; with none its value is its words. aria-disabled=\"true\": it is there and cannot be picked",

@@ -246,6 +246,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
 - **cut-words**: A text that is cut after some lines, with a button that shows all of it.
 - **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **date**: One day: typed as in any field, or picked from a month that opens beside it.
 - **dialog**: A box in the middle that stops the page until a person answers or closes it.
 - **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -265,6 +266,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **menu**: A few actions for one thing, behind one button.
+- **month**: The days of one month in the page, to pick one from.
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - **pager**: One on, one back: a person goes through things in their order and sees at which one they are.

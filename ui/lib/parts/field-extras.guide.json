@@ -10,7 +10,7 @@
     { "say": "the button empties what one looks for", "instead": "search", "why": "it has that button, and says how much was found" },
     { "say": "it is a number that one changes a little with minus and plus", "instead": "number-field", "why": "it counts in steps between a least and a most; a unit is then in the label" },
     { "say": "a person picks the unit", "instead": "select", "why": "a unit here is fixed: write a select beside the field, with a label of its own" },
-    { "say": "the sign opens a list or a calendar", "instead": "combobox", "why": "a list has its own keys and is heard as a list. A date is a native input" },
+    { "say": "the sign opens a list or a calendar", "instead": "combobox", "why": "a list has its own keys and is heard as a list. For a day there is the component date" },
     { "say": "the words beside it explain something", "instead": "field", "why": "a sentence is a hint and stands under the input" }
   ],
   "app_gives": [

@@ -42,19 +42,24 @@ export function namesIn(el) {
   }
   return found;
 }
-/** One value on each line, each one time. What the app wrote there for names that it has not offered yet, as in a saved note, stays for as long as that text stands. */
+/** One value on each line, each one time. What the app wrote there for names that it has not offered yet, as in a saved note, stays for as long as its text stands from the first sign on. */
 function carry(el) {
   const carrier = carrierOf(el), w = worldOf(el), now = inputOf(el).value, known = knownOf(el);
   if (isControlled(el)) return;
   // the note was sent: who was picked for it is not picked for the next one
   if (!now) unpick(el);
   if (!carrier) return;
-  if (carrier.value !== (w.carried ?? '')) w.given = { text: now.trim(), values: carrier.value.split('\n').filter(Boolean) };
-  const offered = new Set([...known.values()].flatMap(one => [...one.values])), kept = w.given?.text && now.includes(w.given.text) ? w.given.values.filter(value => !offered.has(value)) : [];
+  if (carrier.value !== (w.carried ?? '')) w.given = { text: now.slice(Math.max(0, firstSign(el, now))).trim(), values: carrier.value.split('\n').filter(Boolean) };
+  const stands = !!w.given?.text && now.includes(w.given.text);
+  // two have this name, and the app says which one it is
+  if (stands) for (const one of known.values()) if (one.values.size > 1 && !one.picked) one.picked = w.given.values.find(value => one.values.has(value)) ?? '';
+  const offered = new Set([...known.values()].flatMap(one => [...one.values])), kept = stands ? w.given.values.filter(value => !offered.has(value)) : [];
   const text = [...new Set([...namesIn(el).map(one => one.value), ...kept])].join('\n');
   w.carried = text;
   if (carrier.value !== text) carrier.value = text;
 }
+/** Where the first name of a text can begin: what stands before it has nothing to do with who is named. */
+const firstSign = (el, text) => { const signs = listsOf(el).map(signOf); return text.split('').findIndex((letter, i) => signs.includes(letter) && startsHere(text, i)); };
 const unpick = el => { for (const one of knownOf(el).values()) one.picked = ''; };
 
 const ends = (text, words) => text.toLowerCase().startsWith(words.toLowerCase()) && text.length > words.length && !LETTER.test(text[words.length]);

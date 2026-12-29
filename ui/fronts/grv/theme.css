@@ -49,3 +49,5 @@
 [data-part="table-in-levels"], [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { --a-over: var(--key); }
 /* AR-18.39: the place that is open, and the name that Enter takes, have the orange. */
 [data-part="foot-bar"] [data-el="link"], [data-part="at-name"] > [data-el="box"] { --a-mark: var(--orange); }
+/* AR-18.17: the day that one has chosen has the colour of a key that is on */
+:root { --a-chosen: var(--teal); --a-on-chosen: var(--on); }

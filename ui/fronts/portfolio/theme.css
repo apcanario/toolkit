@@ -16,3 +16,7 @@
 [data-part="stars"] [data-el="row"] { margin-inline-start: 0; }
 /* AR-18.39: the place that is open, and the name that Enter takes, have the orange */
 [data-part="foot-bar"] [data-el="link"], [data-part="at-name"] > [data-el="box"] { --a-mark: var(--orange); }
+/* AR-18.17: the day that one has chosen stands on the orange */
+:root { --a-chosen: var(--orange); --a-on-chosen: var(--on-orange); }
+/* its lines are full: one under the names of the days too, which are heavy */
+[data-part="month"] [data-el="weekday"] { border-bottom: var(--a-hair) solid var(--a-ink); color: var(--a-ink); font-weight: 700; }
