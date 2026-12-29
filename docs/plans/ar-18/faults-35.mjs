@@ -54,7 +54,7 @@ export const FAULTS = [
   { name: "the wheel goes to the page", in: LARGE, file: "zoom.js", from: "e.preventDefault(); const { x, y } = spot(e);", to: "const { x, y } = spot(e);", test: "by mouse" },
   { name: "it comes nearer in the middle alone", in: LARGE, file: "zoom.js", from: "v.x = x - (x - v.x) * by;", to: "v.x *= by;", test: "by mouse" },
   { name: "a press takes the focus", in: LARGE, file: "large-picture.js", from: "mousedown(e) { if (", to: "mousedown(e) { if (false && ", test: "by mouse" },
-  { name: "two presses do nothing", in: LARGE, file: "large-picture.js", from: "last = { ...at, time: e.timeStamp };", to: "last = null;", test: "by mouse" },
+  { name: "two presses do nothing", in: LARGE, file: "zoom.js", from: "last = at && !is ? { ...at, time } : null;", to: "last = null;", test: "by mouse" },
   { name: "two fingers do not come nearer", in: LARGE, file: "zoom.js", from: "to(next.far / two.far", to: "to(1", test: "by finger" },
   { name: "a wipe up brings the next one", in: LARGE, file: "large-picture.js", from: " && Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)", to: "", test: "by finger" },
   { name: "a drag of a near one brings the next one", in: LARGE, file: "large-picture.js", from: "if (!('moves' in stage.dataset) && e.pointerType", to: "if (e.pointerType", test: "by finger" },

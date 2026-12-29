@@ -67,6 +67,7 @@ import './plan.js';
 import './qr-code.js';
 import './doors.js';
 import './compare.js';
+import './stage.js';
 import './any-colour.js';
 import './month.js';
 import './date.js';

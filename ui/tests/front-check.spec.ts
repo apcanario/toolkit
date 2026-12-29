@@ -494,6 +494,12 @@ const DESK: [string, string[], Change[], string[], string[]?, string[]?][] = [
   ['compare: a line that one sees on dark pictures alone', ['compare'], [['theme.css', null, '[data-part="compare"] > [data-el="stage"]::before { background: #fff; }']], ['contrast / compare / near']],
   ['compare: nobody sees that the line has the focus', ['compare'], [['theme.css', null, '[data-part="compare"] > [data-el="stage"]::after { outline: none !important; box-shadow: none !important; }']], ['focus / compare / dense, focus', 'focus / compare / focus']],
   ['compare: the name that is shown whole looks as the other', ['compare'], [['theme.css', null, '[data-part="compare"] [data-part="button"][aria-pressed="true"] { --fill: transparent; --on-fill: var(--a-ink); }']], ['focus / compare / on, focus', 'state / compare / on']],
+  // step AR-23.3
+  ['a stage', ['stage'], [], []],
+  ['stage: nobody sees which piece one sees', ['stage'], [['theme.css', null, '[data-part="stage"] > [data-el="seen"]::before { background: var(--line); }']], ['contrast / stage / near']],
+  ['stage: no focus mark round the place', ['stage'], [['theme.css', null, '[data-part="stage"] > [data-el="view"]:focus-visible { outline: none; }']], ['focus / stage / dense, focus', 'focus / stage / focus']],
+  ['stage: a button at its end looks as the others', ['stage'], [['theme.css', null, '[data-part="stage"] > [data-el="foot"] [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / stage / at an end']],
+  ['stage: buttons that are too small for a finger', ['stage'], [['theme.css', null, '[data-part="stage"] > [data-el="foot"] [data-part="button"][data-sign] { width: 30px; min-width: 0; }']], ['hit size / stage']],
   ['a picture row', ['picture-row'], [], []],
   ['picture row: a button at its end looks as the other', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] > [data-el="foot"] > [data-part="button"][aria-disabled="true"] { --on-fill: var(--a-ink); border-color: var(--a-edge); }']], ['state / picture-row / at an end']],
   ['picture row: no focus mark on a picture', ['picture-row'], [['theme.css', null, '[data-part="picture-row"] [data-el="link"]:focus-visible { outline: none; }']], ['focus / picture-row / dense, focus', 'focus / picture-row / focus']],
@@ -792,14 +798,14 @@ test('the list of known faults: a new fault fails, a repaired one must leave the
   expect(sift([], [line('hover')], ['ram']).fresh).toEqual([]);
 });
 
-test('the command: a clean look, all 125 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
+test('the command: a clean look, all 126 parts and both modes: exit 0; a fault: exit 1 and one line; a wrong folder: exit 2', async ({}, info) => {
   test.setTimeout(60_000);
   const broken = copy(info.outputDir, [css(null, ':root { --x: 1px; }')]);
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [TOOL, ...args], (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   const [clean, bad, none] = await Promise.all([run(TIDY, '--json'), run(broken, '--part', 'row'), run('no/such/look')]);
   expect(clean.code, clean.out).toBe(0);
   const said = JSON.parse(clean.out);
-  expect([said.faults, said.parts.length]).toEqual([[], 125]);
+  expect([said.faults, said.parts.length]).toEqual([[], 126]);
   expect(bad.code).toBe(1);
   expect(bad.out.trim().split('\n').filter(Boolean)).toHaveLength(2);
   expect(none.code).toBe(2);

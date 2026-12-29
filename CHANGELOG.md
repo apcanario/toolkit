@@ -6,6 +6,16 @@ TR-4 · 2026-12-29 · 14:13 to 15:03 UTC · 50 min
 - **Two of them met in `ui/front-check.mjs`:** `states()` takes the name of a scene since TK-48, and the elements to look at since AR-23.2. It takes both now, and the two forms of an upload are scenes with the names `saves` and `fills`, by day and by night. One test more holds that.
 - **Repaired in the records:** in `portfolio/notes.md` the line of the picture of TK-41 was lost on the way, and is back. In `ui/product/CHANGELOG.md` `doors` and `compare` stood twice, and stand one time. The blocks of `portfolio/notes.md` stand in the order of the merges again.
 - **TK-45 has reached its aim,** in the one run of its last code on GitHub: 104 to 124 ms in all 15 looks, where 140 was asked. Its own words, written before that run, say that it is not reached.
+## 2026-12-29 — AR-23.3: stage, the place where the work lies (no version)
+AR-23.3 · 2026-12-29 · 13:44 to 14:33 UTC · 49 min
+- **`stage`:** one piece of work that is larger than its room lies whole in its place: a page, a slide, a picture, a poster. A person moves it and comes nearer, up to 800 %, by finger, mouse, wheel, key and button. "Width" brings a page to the width of the place, at its top.
+- **One finger has a way out:** it moves the work while there is more of it on that side, and else it scrolls the page. So does the wheel, and an arrow key.
+- **Zoom stands one time,** in `ui/lib/zoom.js`: `large-picture`, `compare` and `stage` use it. The two taps moved there from `large-picture`, which does what it did.
+- **A large page moves with no stop:** 12,000 words at CPU 6x, pulled: no frame over 50 ms in three runs, and 950 to 2,117 ms with the way that `large-picture` writes its place. `docs/plans/ar-23/frames-3.mjs`.
+- The app hears `{zoom, x, y, scale}` when the work rests, to draw a canvas sharper. `place()` puts it there.
+- `rcl`, `esc`, `portfolio` and `grv` draw it, with no rule in a theme; the other looks say "not drawn yet".
+- `take.py` takes a name that is a component and an engine too as the component, and as the engine with `--engines`: `stage` is both.
+- 16 tests in `lib-stage.spec.ts`. None opens the board. 44 planted faults in the code (`docs/plans/ar-23/faults-3.mjs`) and 4 in the look. The front check asks for 3:1 of the two lines that say which piece one sees.
 
 ## 2026-12-29 — AR-23.2: file preview, and what upload and progress got (no version)
 AR-23.2 · 2026-12-29 · 12:23 to 14:49 UTC · 2 h 26 min (46 min of it a wait for the checks on GitHub)
