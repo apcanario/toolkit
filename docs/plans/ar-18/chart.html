@@ -36,7 +36,7 @@
 :where([data-part="chart"] [data-el="hand"])::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; opacity: 0; }
 :where([data-part="chart"] [data-el="hand"])::-moz-range-thumb { width: 1px; height: 1px; opacity: 0; }
 :where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
-:where([data-part="chart"] [data-el="table"]) { width: 100%; border-collapse: collapse; }
+:where([data-part="chart"] [data-el="table"]) { width: 100%; }
 @media print { :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }</style>
 <style data-look="rcl" media="all">:host {
 --bg: #efeee9;
@@ -199,7 +199,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="summary"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="scroll"]:focus-visible) { outline-offset: -2px; }
-[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; font: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; border-collapse: collapse; font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td)) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td):first-child) { padding-inline-start: 0; text-align: start; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] thead th) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }
@@ -510,7 +510,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="summary"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="scroll"]:focus-visible) { outline-offset: -2px; }
-[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; font: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; border-collapse: collapse; font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td)) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td):first-child) { padding-inline-start: 0; text-align: start; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] thead th) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }
@@ -706,7 +706,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="summary"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="scroll"]:focus-visible) { outline-offset: -2px; }
-[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; font: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; border-collapse: collapse; font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td)) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td):first-child) { padding-inline-start: 0; text-align: start; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] thead th) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }
@@ -926,7 +926,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="summary"]:active) { text-decoration: underline 2px var(--a-mark); }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="scroll"]:focus-visible) { outline-offset: -2px; }
-[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; font: inherit; }
+[data-cell]:has(> [data-place]) :where([data-part="chart"] [data-el="table"]) { margin: 0; border-collapse: collapse; font: inherit; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td)) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] :is(th, td):first-child) { padding-inline-start: 0; text-align: start; }
 [data-cell]:has(> [data-place]) :where([data-part="chart"] thead th) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }

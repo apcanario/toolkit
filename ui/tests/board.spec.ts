@@ -189,7 +189,9 @@ test('the page of one look has live parts and no swap', async ({ page }) => {
 test('the build dresses the grid as the browser does', async ({ browser, page }) => {
   // names that the library gives, the marks it writes, and the space between two tags are not part of the dress
   const dress = (p: Page) => p.locator('#grid').evaluate(host => {
-    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
+    // a chart is drawn from its table by the script: what it writes into these four is empty in a page with no script. lib-chart.spec.ts holds what is in them
+    const drawn = '[data-part="chart"] :is([data-el="at"], [data-el="key"], [data-el="from"], [data-el="plot"])';
+    const say = (e: Element): unknown => [e.localName, e.getAttribute('class') ?? '', (e as HTMLElement).dataset.el ?? '', e.matches(drawn) ? [] : [...e.childNodes].flatMap(n => n.nodeType === 1 ? [say(n as Element)] : n.textContent!.trim() ? [n.textContent!.trim()] : [])];
     return [...host.shadowRoot!.querySelectorAll('[data-cell]:not([data-board-waits])')].map(say); // one that waits for its drawing shows nothing
   });
   const plain = await browser.newContext({ javaScriptEnabled: false }), still = await plain.newPage();

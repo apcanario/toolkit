@@ -1228,7 +1228,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="chart"] [data-el="summary"]:active):where(:not([class])) { text-decoration: underline 2px var(--a-mark); }
 :root:root :where([data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 :root:root :where([data-part="chart"] [data-el="scroll"]:focus-visible):where(:not([class])) { outline-offset: -2px; }
-:root:root :where([data-part="chart"] [data-el="table"]):where(:not([class])) { margin: 0; font: inherit; }
+:root:root :where([data-part="chart"] [data-el="table"]):where(:not([class])) { margin: 0; border-collapse: collapse; font: inherit; }
 :root:root :where([data-part="chart"] :is(th, td)):where(:not([class])) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; }
 :root:root :where([data-part="chart"] :is(th, td):first-child):where(:not([class])) { padding-inline-start: 0; text-align: start; }
 :root:root :where([data-part="chart"] thead th):where(:not([class])) { border-color: var(--a-ink); font-weight: var(--a-weight-control); }
