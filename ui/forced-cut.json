@@ -1,0 +1,52 @@
+{
+ "esc": [
+  "card: meta, cut above or below",
+  "card: text, cut above or below",
+  "card: title, cut above or below",
+  "danger: act, cut above or below",
+  "dial: label, on value",
+  "fader: label, on value",
+  "harmony-pad: next, cut above or below",
+  "harmony-pad: now, cut above or below",
+  "tabs: tab, cut above or below",
+  "tabs: tab, on tab",
+  "tabs: tab, out of its box",
+  "tabs: title, cut above or below",
+  "tiles: text, cut above or below",
+  "toast: opener, out of its box",
+  "trail-reader: beside, on link"
+ ],
+ "grv": [
+  "danger: act, cut above or below",
+  "slider: output, cut at the side",
+  "tiles: text, cut above or below"
+ ],
+ "portfolio": [
+  "button: button, out of its box",
+  "card: meta, cut above or below",
+  "card: text, cut above or below",
+  "card: title, cut at the side",
+  "danger: act, cut above or below",
+  "disclosure: body, cut above or below",
+  "disclosure: summary, cut above or below",
+  "harmony-pad: now, cut above or below",
+  "pager: output, cut above or below",
+  "queued-switch: label, on state",
+  "row: meta, cut above or below",
+  "row: name, cut at the side",
+  "row: name, out of its box",
+  "tabs: text, cut above or below",
+  "tiles: close, cut above or below",
+  "tiles: title, cut above or below"
+ ],
+ "rcl": [
+  "card: text, cut above or below",
+  "danger: act, cut above or below",
+  "disclosure: body, cut above or below",
+  "disclosure: body, on summary",
+  "harmony-pad: now, cut above or below",
+  "slider: output, cut at the side",
+  "tiles: text, cut above or below",
+  "tiles: title, cut above or below"
+ ]
+}

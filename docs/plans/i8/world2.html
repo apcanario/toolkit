@@ -111,9 +111,9 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -135,7 +135,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -524,9 +524,9 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -548,7 +548,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -939,9 +939,9 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -963,7 +963,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -1352,9 +1352,9 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1376,7 +1376,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -1655,9 +1655,9 @@ background: var(--ground);
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1679,7 +1679,7 @@ background: var(--ground);
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -1959,9 +1959,9 @@ background: var(--ground);
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1983,7 +1983,7 @@ background: var(--ground);
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -2261,9 +2261,9 @@ background: var(--ground);
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -2285,7 +2285,7 @@ background: var(--ground);
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -2656,9 +2656,9 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -2680,7 +2680,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -3053,9 +3053,9 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3077,7 +3077,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -3447,9 +3447,9 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3471,7 +3471,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -3842,9 +3842,9 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3866,7 +3866,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -4238,9 +4238,9 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -4262,7 +4262,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -4632,9 +4632,9 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -4656,7 +4656,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -5001,9 +5001,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5025,7 +5025,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -5371,9 +5371,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5395,7 +5395,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -5739,9 +5739,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5763,7 +5763,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -6016,9 +6016,9 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6040,7 +6040,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -6294,9 +6294,9 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6318,7 +6318,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -6574,9 +6574,9 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6598,7 +6598,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -6996,9 +6996,9 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7020,7 +7020,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -7420,9 +7420,9 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7444,7 +7444,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -7841,9 +7841,9 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7865,7 +7865,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -8148,9 +8148,9 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8172,7 +8172,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -8456,9 +8456,9 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8480,7 +8480,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -8761,9 +8761,9 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8785,7 +8785,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -9100,9 +9100,9 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -9124,7 +9124,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -9440,9 +9440,9 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -9464,7 +9464,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -9778,9 +9778,9 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -9802,7 +9802,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -10028,9 +10028,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -10052,7 +10052,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -10280,9 +10280,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -10304,7 +10304,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -10530,9 +10530,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -10554,7 +10554,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -10746,9 +10746,9 @@ h2, h3 { font: inherit; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -10770,7 +10770,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -10963,9 +10963,9 @@ h2, h3 { font: inherit; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -10987,7 +10987,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -11178,9 +11178,9 @@ h2, h3 { font: inherit; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -11202,7 +11202,7 @@ h2, h3 { font: inherit; }
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -11391,9 +11391,9 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -11415,7 +11415,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -11604,9 +11604,9 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -11628,7 +11628,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -11817,9 +11817,9 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -11841,7 +11841,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -12111,9 +12111,9 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -12135,7 +12135,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -12407,9 +12407,9 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -12431,7 +12431,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -12701,9 +12701,9 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -12725,7 +12725,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -12927,9 +12927,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -12951,7 +12951,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -13154,9 +13154,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -13178,7 +13178,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -13379,9 +13379,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -13403,7 +13403,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -13613,9 +13613,9 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -13637,7 +13637,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }
@@ -13847,9 +13847,9 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -13871,7 +13871,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 [data-part="sphere-swap"] > [data-part="sphere"][inert] [data-el="list"] { display: none; }
 :where([data-part="sphere-swap"] > [data-el="swap"]) { appearance: none; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; }
 [data-part="sphere-swap"] > [data-el="swap"] { position: absolute; z-index: 2; left: var(--swap-x, 0); top: var(--swap-y, 0); width: var(--swap-size, 44px); height: var(--swap-size, 44px); margin: 0; padding: 0; translate: -50% -50%; touch-action: manipulation; cursor: pointer; }
-[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
+[data-part="sphere-swap"] [data-el="to"] { position: absolute; right: 0; top: calc(100% + 2px); max-width: 132px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 20px; pointer-events: none; }
 [data-part="sphere-swap"][data-moving] [data-el="to"] { visibility: hidden; }
 [data-part="sphere-swap"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="picked-card"][data-el="picked-card"] { position: relative; box-sizing: border-box; display: grid !important; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; height: 100%; margin: 0; padding: 12px !important; text-align: start; }

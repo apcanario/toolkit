@@ -110,9 +110,9 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -134,7 +134,7 @@ figure { width: 100%; max-width: 448px; } figcaption { padding-bottom: 6px; colo
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -509,9 +509,9 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -533,7 +533,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -910,9 +910,9 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -934,7 +934,7 @@ transition: opacity var(--time-state) ease, transform var(--motion-sheet), displ
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1198,9 +1198,9 @@ background: var(--ground);
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1222,7 +1222,7 @@ background: var(--ground);
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1489,9 +1489,9 @@ background: var(--ground);
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1513,7 +1513,7 @@ background: var(--ground);
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -1870,9 +1870,9 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -1894,7 +1894,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -2253,9 +2253,9 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -2277,7 +2277,7 @@ background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -2633,9 +2633,9 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -2657,7 +2657,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3016,9 +3016,9 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3040,7 +3040,7 @@ clip-path: inset(0 50%); transition: clip-path var(--time-scope) var(--turn), di
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3370,9 +3370,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3394,7 +3394,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3727,9 +3727,9 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -3751,7 +3751,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -3989,9 +3989,9 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -4013,7 +4013,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -4253,9 +4253,9 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -4277,7 +4277,7 @@ opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete,
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -4661,9 +4661,9 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -4685,7 +4685,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5072,9 +5072,9 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5096,7 +5096,7 @@ clip-path: polygon(0 9px, 3px 9px, 3px 3px, 9px 3px, 9px 0, calc(100% - 9px) 0, 
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5364,9 +5364,9 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5388,7 +5388,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5659,9 +5659,9 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -5683,7 +5683,7 @@ transform: translateY(calc(100% + 40px)); transition: transform calc(2 * var(--w
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -5983,9 +5983,9 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6007,7 +6007,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6310,9 +6310,9 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6334,7 +6334,7 @@ button.picture:hover:not(:disabled, [aria-pressed="true"]) .inner { scale: 1.15;
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6546,9 +6546,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6570,7 +6570,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6784,9 +6784,9 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -6808,7 +6808,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -6985,9 +6985,9 @@ h2, h3 { font: inherit; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7009,7 +7009,7 @@ h2, h3 { font: inherit; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7188,9 +7188,9 @@ h2, h3 { font: inherit; }
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7212,7 +7212,7 @@ h2, h3 { font: inherit; }
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7385,9 +7385,9 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7409,7 +7409,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7585,9 +7585,9 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7609,7 +7609,7 @@ button, summary { font: inherit; letter-spacing: inherit; color: inherit; backgr
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -7863,9 +7863,9 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -7887,7 +7887,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8145,9 +8145,9 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8169,7 +8169,7 @@ path, circle { fill: none; stroke: var(--soft); vector-effect: non-scaling-strok
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8356,9 +8356,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8380,7 +8380,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8571,9 +8571,9 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8595,7 +8595,7 @@ font: var(--t-1)/16px var(--block); color: var(--fg); -webkit-font-smoothing: no
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
@@ -8789,9 +8789,9 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
 [data-part="search"] input::-webkit-search-cancel-button { display: none; }
 :where([data-part="sphere"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: 28px 18px minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
+[data-part="sphere"][data-el="sphere"] { position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template: minmax(28px, auto) minmax(18px, auto) minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; text-align: left; height: 100%; padding: 12px !important; }
 [data-part="sphere"] > :is([data-el="title"], [data-el="note"]) { z-index: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
-[data-part="sphere"] > [data-el="title"] { height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { height: 18px; line-height: 18px; }
+[data-part="sphere"] > [data-el="title"] { min-height: 34px; margin-bottom: -6px; line-height: 28px; } [data-part="sphere"] > [data-el="note"] { min-height: 18px; line-height: 18px; }
 [data-part="sphere"] > [data-el="stage"] { position: relative; min-width: 0; min-height: 0; margin: 0 -12px; padding: 0; overflow: hidden; cursor: default; }
 [data-part="sphere"] [data-el="ball"] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-part="sphere"] [data-el="grip"] { position: absolute; left: 50%; top: 50%; width: var(--sphere-grip, 0); height: var(--sphere-grip, 0); translate: -50% -50%; border-radius: 50%; touch-action: none; cursor: grab; } [data-part="sphere"][data-down] [data-el="grip"] { cursor: grabbing; } [data-part="sphere"][data-over]:not([data-down]) [data-el="grip"] { cursor: pointer; }
@@ -8813,7 +8813,7 @@ i.leaf { --go: calc(var(--n) - var(--now, 1)); --deep-by: max(var(--go), -1 * va
 [data-part="thread"] [data-el="years"] > li { position: relative; margin: 0 0 -16px; padding: 8px 0; content-visibility: auto; --thread-high: max(96px, 2 * var(--thread-r) + 34px); contain-intrinsic-size: auto var(--thread-high); }
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
