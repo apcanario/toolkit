@@ -88,7 +88,7 @@ def flat(text: str) -> str:
 
 
 @lru_cache(maxsize=2048)
-def named(text: str) -> frozenset:
+def parts_in(text: str) -> frozenset:
     """The parts whose pages this text names, as `parts/<part>.html"`."""
     return frozenset(re.findall(r'parts/([\w-]+)\.html"', text))
 
@@ -99,7 +99,7 @@ def menu_of(text: str) -> tuple[str, dict, frozenset]:
     nav = m[0] if (m := re.search(r'<nav class="side".*?</nav>', text, flags=re.S)) else ""
     groups = {}
     for head, _, piece in re.findall(r"<h2><button[^>]*>([^<]*) <small>(\d+)</small></button></h2>(.*?)</section>", nav, flags=re.S):
-        for part in named(piece):
+        for part in parts_in(piece):
             groups.setdefault(part, []).append(head)
     return nav, groups, frozenset(re.findall(r'parts/([\w-]+)\.html"[^>]*>[^<]*</a>(<span class="sign [^"]*">[^<]*</span>)', nav))
 
@@ -280,7 +280,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         if listed.get(part) != json.loads(text.get(f"parts/{part}.json", "null")):
             say(f"parts/{part}.json", "is not what parts.json says of it")
         for name in ours:
-            if part not in named(text[name]):
+            if part not in parts_in(text[name]):
                 say(name, f"its list of parts has no {part}")
         have = {"./lib/" + f for f in listed.get(part, {}).get("files", [])}
         for e in (guide or {}).get("examples", []):

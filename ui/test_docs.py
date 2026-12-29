@@ -339,6 +339,7 @@ class Site(unittest.TestCase):
             ("the search has a part in another group", text("search.json", '"group":"Music"', '"group":"Navigation"'), "search.json: does not find"),
             ("the data have other groups", text("parts.json", '"name": "Music"', '"name": "Musik"'), "has other groups"),
             ("a menu with no part", text("parts/tabs.html", 'parts/handpan.html"', 'parts/tabs.html"'), "its list of parts has no handpan"),
+            ("a page names a part and has no link to it", lambda at: (at / "which.html").write_text((at / "which.html").read_text("utf-8").replace('parts/tabs.html"', 'parts/card.html" title="tabs"'), "utf-8"), "which.html: its list of parts has no tabs"),
             ("the code of an example is another one", text("parts/tabs.html", "Three days are free.&lt;", "Two days are free.&lt;"), "is another one"),
             ("the example that runs is another one", text("try/tabs.views.html", "Three days are free", "Two days are free"), "byte for byte"),
             ("a bad example looks good", text("parts/tabs.html", 'class="example bad"', 'class="example"'), "is not marked as bad"),
