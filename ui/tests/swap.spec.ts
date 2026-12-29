@@ -443,3 +443,64 @@ test('reduced motion: no slide, no spring, no fade of the palette', async ({ pag
     expect(await page.evaluate(() => document.getAnimations().map(a => (a as CSSTransition).transitionProperty).filter(p => !['opacity', 'display', 'overlay'].includes(p))), look).toEqual([]);
   }
 });
+
+/** The tiles with no box, and those that a person sees or nearly sees: [name, in view]. Not one that the look leaves out. */
+const boxes = (page: Page, press: string) => page.evaluate(async press => {
+  const cells = [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.parentElement!.style.display !== 'none'), none = () => cells.filter(c => getComputedStyle(c).display === 'none');
+  const foot = document.getElementById('bar')!.getBoundingClientRect().top; // on a phone the bar stands over the foot of the page
+  const seen = (c: HTMLElement) => { const b = c.parentElement!.getBoundingClientRect(); return b.bottom > 0 && b.top < foot; }, high = () => document.documentElement.scrollHeight;
+  const before = [none().length, high()];
+  document.querySelector<HTMLElement>(press)!.click();
+  return { before, now: none().length, seen: none().filter(seen).map(c => c.dataset.cell), of: cells.filter(c => c.parentElement!.style.display !== 'none').length, high: high() };
+}, press);
+const REST = (page: Page) => expect.poll(() => page.evaluate(() => [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.display === 'none' || c.style.contentVisibility === 'hidden').length), 'at rest each tile is there').toBe(0);
+
+// WebKit works out the styles of a tile that content-visibility leaves out: 1.4 s for all of them, and twenty tests of the nightly run out of time (docs/plans/tk-50/README.md)
+test('Safari: while the look or the mode changes the tiles that nobody sees have no box, and at rest each has it again; another browser takes none away', async ({ page, browserName }) => {
+  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await REST(page);
+  for (const press of ['#themes [value="rcl"]', '#mode']) {
+    const { before, now, seen, of, high } = await boxes(page, press);
+    expect(before[0], press).toBe(0);
+    if (browserName === 'webkit') expect(now, `${press}: of ${of}`).toBeGreaterThan(of * .8); else expect(now, press).toBe(0);
+    expect(seen, `${press}: what a person sees stays`).toEqual([]);
+    expect(high, `${press}: the page keeps its height`).toBe(before[1]);
+    await REST(page);
+  }
+});
+
+test('a key that goes on, or opens the search of the browser, finds each tile right after a change of look', async ({ page }) => {
+  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await REST(page);
+  for (const key of ['Tab', 'Control+f']) {
+    for (const press of ['#themes [value="rcl"]', '#mode', '#themes [value="esc"]']) {
+      const at = page.locator('#grid').evaluate((host, press) => new Promise<number>(done => {
+        document.querySelector<HTMLElement>(press)!.click();
+        (window as any).ready = true;
+        // after the listeners of the page, and before the browser does what the key says
+        addEventListener('keydown', e => { if (e.key !== 'Control') done([...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.display === 'none').length); });
+      }), press);
+      await page.waitForFunction(() => (window as any).ready);
+      await page.keyboard.press(key);
+      expect(await at, `${key} after ${press}`).toBe(0);
+      await page.evaluate(() => { (window as any).ready = false; });
+      await REST(page);
+    }
+  }
+});
+
+test('a tile far down keeps its words, its place in a list and its focus order over a change of look and of mode', async ({ page }) => {
+  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await REST(page);
+  // what a search, a screen reader and Tab go by: the words that are shown, the names and roles, and the controls that can have the focus
+  const reach = () => page.locator('#grid').evaluate(host => { const root = host.shadowRoot!, shown = (e: Element) => (e as any).checkVisibility({ visibilityProperty: true }); return { found: window.find('Used space', false, false, true), tiles: [...root.querySelectorAll('[data-cell]')].filter(c => shown(c)).length, stops: [...root.querySelectorAll<HTMLElement>('button, input, select, textarea, summary, a[href], [tabindex="0"]')].filter(e => shown(e) && !e.matches(':disabled')).length }; });
+  // a list that scrolls, in the last tile that has one
+  const place = await page.locator('#grid').evaluateHandle(host => { const e = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[data-cell] *')].filter(e => e.scrollHeight > e.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(e).overflowY)).at(-1)!; e.scrollTop = 20; return e; });
+  const was = await reach();
+  expect(was.tiles).toBeGreaterThan(80); expect(was.stops).toBeGreaterThan(300);
+  await page.locator('#mode').evaluate((e: HTMLElement) => e.click()); await REST(page);
+  expect(await place.evaluate(e => e.scrollTop), 'the place in a list').toBe(20);
+  expect(await reach(), 'the other mode').toEqual(was);
+  await swapTo(page, 'rcl'); await REST(page); await swapTo(page, 'esc'); await REST(page);
+  expect(await reach(), 'there and back').toEqual(was);
+});
