@@ -109,12 +109,12 @@ for (const theme of THEMES) test(`${theme}: a small question on its way can be r
 });
 
 // a theme can give a box that opens a ground of its own, and names go down to all that stands in it
-test('what stands in a box that opens can be read: each kind of button, a field with its help, tools and a menu, on, off and on its way', async ({ page }) => {
+for (const theme of THEMES) test(`${theme}: what stands in a box that opens can be read: each kind of button, a field with its help, tools and a menu, on, off and on its way`, async ({ page }) => {
   const b = (more: string, words: string) => `<button type="button" data-part="button" ${more}>${words}</button>`, all = ['', 'data-kind="main"', 'data-kind="danger"', 'data-kind="quiet"', 'aria-pressed="true"', 'aria-busy="true"'].map((k, i) => b(k, `Word ${i}`)).join('');
   const body = `<main><div data-part="popover" popover="manual"><h3 data-el="heading">Name</h3><p data-el="text">Text</p>${all}<div data-part="field"><label data-el="label">Label</label><input data-el="input" value="Value"><div data-part="help-button"><button type="button" data-el="opener">?</button></div></div>
     <div data-part="toolbar">${b('data-el="tool"', 'Tool')}${b('data-el="tool" aria-pressed="true"', 'On')}</div><div data-part="menu" popover="manual"><button type="button" data-el="item">Item</button><button type="button" data-el="item" aria-checked="true">Item on</button></div></div>
     <div data-part="small-question" popover="manual"><p data-el="ask">Ask</p><p data-el="text">Text</p><div data-el="foot">${b('aria-disabled="true"', 'Keep')}${b('aria-disabled="true" data-kind="danger"', 'Act')}${b('aria-disabled="true" data-kind="main"', 'Loud')}</div></div></main>`;
-  for (const theme of THEMES) for (const mode of ['light', 'dark']) {
+  for (const mode of ['light', 'dark']) {
     await app(page, theme, { body, mode }); await page.evaluate(() => { for (const e of document.querySelectorAll<HTMLElement>('[popover]')) e.showPopover(); }); await page.waitForTimeout(400);
     const weak = await page.evaluate(() => {
       const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
@@ -252,14 +252,14 @@ for (const theme of THEMES) test(`${theme}: with forced colours the signs of the
 });
 
 /** What the review of AR-22.2 found: the parts stand in each other, and in the forms that their contracts allow. */
-test('a part in the panel of tabs, in a tile, an alert or a sheet can be read; and each form of a contract stands right', async ({ page }) => {
+for (const theme of THEMES) test(`${theme}: a part in the panel of tabs, in a tile, an alert or a sheet can be read; and each form of a contract stands right`, async ({ page }) => {
   const own = (part: string) => readFileSync(join(UI, 'lib/parts', `${part}.html`), 'utf8').replace(/ (?:id|aria-controls|for|name)="[^"]*"/g, ''), all = ['choice', 'switch', 'disclosure', 'tiles', 'button', 'field'].map(own).join('');
   const body = `<div data-part="tabs" aria-label="Views"><button data-el="tab" type="button" aria-controls="one" aria-selected="true">One</button></div><div data-el="panel" id="one">${all}<div data-part="tabs" id="inner" aria-label="In it"><button data-el="tab" type="button" aria-selected="true">In</button></div></div>
     <div data-part="tiles" id="flat"><button type="button" data-el="tile" value="a" aria-controls="t-a" aria-expanded="true"><span data-el="name">Tent</span></button><button type="button" data-el="tile" value="b" aria-controls="t-b" aria-expanded="false"><span data-el="name">Stove</span></button><button type="button" data-el="tile" aria-controls="t-c" aria-expanded="false"><span data-el="name">Lamp</span></button><article data-el="panel" id="t-a"><h3 data-el="title">Tent</h3>${own('switch')}</article></div>
     <ul data-el="list"><li data-part="row" id="beside"><span data-el="name">Stretch</span><button type="button" data-part="button">Go</button></li><li data-part="row"><a href="#x" id="whole"><span data-el="name">Write</span><span data-el="meta">09:00</span></a></li></ul>
     <div data-part="disclosure" id="by-button" data-open><button type="button" data-el="head" aria-expanded="true">Sound</button><div data-el="body">Rain</div></div>
     <dialog data-part="sheet" id="two"><h2 data-el="heading">Settings</h2><button type="button" data-part="button" data-el="close">Cancel</button><button type="button" data-part="button" data-el="close">Done</button><div data-el="body">${own('choice')}${own('tiles')}</div></dialog>`;
-  for (const theme of THEMES) for (const mode of ['light', 'dark']) {
+  for (const mode of ['light', 'dark']) {
     await page.setViewportSize({ width: 390, height: 900 }); await page.emulateMedia({ reducedMotion: 'reduce' }); await app(page, theme, { body, mode }); await page.locator('#two').evaluate((d: HTMLDialogElement) => d.show());
     const got = await page.evaluate(() => {
       const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!, px = (colours: string[]) => { paint.clearRect(0, 0, 1, 1); for (const c of colours) { paint.fillStyle = c; paint.fillRect(0, 0, 1, 1); } return [...paint.getImageData(0, 0, 1, 1).data]; };
