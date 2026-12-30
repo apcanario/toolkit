@@ -218,7 +218,17 @@ print(take.look_of(sys.argv[2], ["disclosure", "facets", "find-all", "glossary",
     expect(await page.locator('[data-el="row"]').evaluateAll(all => all.map(e => getComputedStyle(e).borderInlineStartWidth === '6px')), theme).toEqual([true, false]);
     // and the focus can be seen on both: a page by day on a system by night
     await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
-    for (const one of [...['glossary', 'picture-dictionary', 'language'].map(p => `[data-part="${p}"] > [aria-current="true"]`), '[data-el="row"][aria-current="true"]']) { const at = page.locator(one), line = () => at.evaluate((e: HTMLElement) => { const i = document.body.appendChild(document.createElement('i')); i.style.cssText = 'forced-color-adjust: none; background: Canvas'; const s = getComputedStyle(e), got = [s.outlineStyle, s.outlineColor === getComputedStyle(i).backgroundColor]; i.remove(); return got; }); await page.keyboard.press('Tab'); await at.focus(); const [style, hidden] = await line(); expect(style, `${theme}, ${one}`).not.toBe('none'); expect(hidden, `${theme}, ${one}`).toBe(false); expect(await at.evaluate((e: HTMLElement) => { const c = getComputedStyle(e).outlineColor.match(/[\d.]+/g)!.slice(0, 3).map(Number); return Math.max(...c); }), `${theme}, ${one}: light on black`).toBeGreaterThan(140); }
+    // a line inside the control stands on its ground, and one outside on that of the page (ui/lib/forced.css draws it inside on what is picked)
+    for (const one of [...['glossary', 'picture-dictionary', 'language'].map(p => `[data-part="${p}"] > [aria-current="true"]`), '[data-el="row"][aria-current="true"]']) {
+      const at = page.locator(one); await page.keyboard.press('Tab'); await at.focus();
+      const [style, contrast] = await at.evaluate((e: HTMLElement) => {
+        const i = document.body.appendChild(document.createElement('i')); i.style.cssText = 'forced-color-adjust: none; background: Canvas';
+        const s = getComputedStyle(e), inside = parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset) <= 0, own = s.backgroundColor, ground = inside && !/, 0\)$/.test(own) ? own : getComputedStyle(i).backgroundColor;
+        const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!, light = (...all: string[]) => { for (const one of all) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+        const page = getComputedStyle(i).backgroundColor, [x, y] = [light(page, ground), light(page, ground, s.outlineColor)].sort((p, q) => q - p); i.remove(); return [s.outlineStyle, (x + .05) / (y + .05)] as const;
+      });
+      expect(style, `${theme}, ${one}`).not.toBe('none'); expect(contrast, `${theme}, ${one}: the line of the focus on its ground`).toBeGreaterThanOrEqual(3);
+    }
   }
 });
 
