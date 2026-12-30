@@ -1,12 +1,13 @@
 'use client';
 // React: what each component of this folder is made with. Written by hand; the others are made from the contracts by ui/react.mjs.
 // An element gets the attributes that its contract and its markup name, and yours. What it does is done by the script of the component, the same one as in a page without React: here is no second markup and no second behaviour.
-import { createElement, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { createElement, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, version } from 'react';
 import { createPortal } from 'react-dom';
 import { mount, sync } from '../core.js';
 
 const ROOTS = Symbol.for('toolkit.lib.roots');
 const useCommit = typeof document === 'undefined' ? useEffect : useLayoutEffect; // on a server neither runs, and React 18 warns of the second one
+const LOWER = version.startsWith('18.') ? { popoverTarget: 'popovertarget', popoverTargetAction: 'popovertargetaction' } : {}; // names that React knows from 19 on
 const isWord = child => typeof child === 'string' || typeof child === 'number' || typeof child === 'bigint';
 
 /** The library hears one root: the document, or a shadow root. An app that has called mount() itself keeps that one. It waits until React is through with the drawing: only then are the templates full. */
@@ -30,7 +31,7 @@ function ease(parent) {
 /** true and false of a data- attribute are "there" and "not there", as in HTML. */
 function given(props) {
   const out = {};
-  for (const [name, value] of Object.entries(props)) out[name] = typeof value === 'boolean' && name.startsWith('data-') ? value ? '' : undefined : value;
+  for (const [name, value] of Object.entries(props)) out[LOWER[name] ?? name] = typeof value === 'boolean' && name.startsWith('data-') ? value ? '' : undefined : value;
   return out;
 }
 /** {at} of {count} is one text in the page: the library writes into the first one that it finds. The places of the others stay, so React finds each child again. */
