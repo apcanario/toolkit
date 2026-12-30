@@ -249,6 +249,16 @@ class Each(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "no such tile: button, nobody"):
             board_build.fewer(self.board, ["nobody", "button"])
 
+    def test_a_tile_is_as_wide_with_fewer_tiles_as_with_all(self):
+        """On a phone a small tile is half of a row beside another small one. What stood between them is left out with fewer tiles, and that makes no tile narrower (TK-58)."""
+        wide = lambda board: re.findall(r'<div data-item="([\w-]+)" data-board-wide', board_build.groups(board, next(iter(board.looks.values())), ""))
+        desk = [n for n, f in self.board.form.items() if f["desk"]]
+        self.assertTrue(wide(self.board))
+        for some in ([], board_build.few(self.ui), ["stars"], desk[::2], desk):
+            self.assertEqual(wide(board_build.fewer(self.board, some)), wide(self.board), some)
+        # and two times fewer is as wide as all
+        self.assertEqual(wide(board_build.fewer(board_build.fewer(self.board, desk[::2]), [])), wide(self.board))
+
 
 class Begin(unittest.TestCase):
     def test_a_page_with_a_frame_and_a_script_of_its_own_can_move(self):
