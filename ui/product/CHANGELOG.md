@@ -2,6 +2,17 @@
 
 What is new for a person who uses the library, the newest version first. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with one group more: **Breaks**, which says what you must do. [VERSIONS.md](VERSIONS.md) says what the numbers mean.
 
+## [Unreleased]
+
+### Breaks
+
+- **`academy`, `fantasy` and `tube` draw all components from their values alone.** The markup that they drew by hand has lost its drawing: copy the markup of these components into your page again, as for `rcl`, `esc`, `portfolio` and `grv` in 0.7.0. A page that stays at the version it has does not change.
+
+### Changed
+
+- **The look of `academy`, `fantasy` and `tube`:** the ornaments drawn by hand are gone. Each keeps its typefaces, its ground, its large main key and one loud colour.
+- The pages here show the three live, with all components.
+
 ## [0.7.0] - 2026-12-30
 
 ### Breaks
@@ -11,9 +22,9 @@ What is new for a person who uses the library, the newest version first. The for
 - **A cell with `data-long` in `work-table` is whole from the start** when the table has no button `whole`: its column takes the free room and the words wrap. With the button nothing changes. Rows can be higher.
 - **There are 8 px between two things to press,** and 4 px with `data-size="dense"`, in `top-bar`, `side-nav`, `menu`, `toolbar`, `text-editor`, `page-head`, `pagination`, `dialog`, `side-panel`, `small-question` and the tables. They can be higher, and `pagination` can take one line more on a phone. For another space write `:root, [data-mode], [data-size] { --a-press-gap: 4px }`.
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
-  - In `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi` and `eightbit` your old markup stays as it is.
-  - In `rcl`, `esc`, `portfolio`, `grv`, `academy`, `fantasy` and `tube` it has lost its drawing. A page that stays at the version it has does not change.
-- **21 instruments have one markup in 14 themes,** all but `rstr`: `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. For them it is as for the twelve above: copy them into your page again after an update, and `take.py` names the files. Until then your old markup stays as it is in the seven themes that still draw it, and has lost its drawing in `academy`, `esc`, `fantasy`, `grv`, `portfolio`, `rcl` and `tube`. A page that stays at the version it has does not change.
+  - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
+  - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
+- **21 instruments have one markup in 14 themes,** all but `rstr`: `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. For them it is as for the twelve above: copy them into your page again after an update, and `take.py` names the files. Until then your old markup stays as it is in the ten themes, and has lost its drawing in `rcl`, `esc`, `portfolio` and `grv`. A page that stays at the version it has does not change.
   - Their scripts, their data and their events are the same as before.
   - A dial shows its value with two names of its own, `--at` and `--angle`, and needs no element for its hand or its ring any more.
 - **Twelve more have one markup in 14 themes,** all but `rstr`: `slider`, `pager` and `card`, and the instruments `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`. For them it is as for the twelve above: copy them into your page again. With them each component that all themes share has one markup.
@@ -89,16 +100,16 @@ What is new for a person who uses the library, the newest version first. The for
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
 - **20 more components have one markup in 14 themes,** all but `rstr`: `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, the slider with ticks, `table`, `theme`, `tick-row`, `wide`, `bands`, `breath-ring` and its small form. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files.
-  - Until you copy it: in `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi` and `eightbit` your old markup stays as it is; in `rcl`, `esc`, `portfolio`, `grv`, `academy`, `fantasy` and `tube` it has lost its drawing.
+  - Until you copy it: in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is; in `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
   - A colour of the new markup is changed with a name that begins with `--a-`, and not on `[data-cell]`.
   - A `breath-ring` fills a box of yours that says `container-type: size`, and has a height. The small form is as large as its outer line now, and not as its ring.
-- **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes.** Your old markup stays as it is there too, but not in `academy`, `fantasy` and `tube`, which have lost that drawing.
+- **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes.** Your old markup stays as it is there too.
 - **All themes but `rcl` and `rstr` draw the 63 components now** that only `rcl` drew before. If you wrote CSS of your own for one of them, or for a `data-part="button"`, a field or a box to tick outside a `data-cell`, the theme draws over it. Say it with the names that begin with `--a-`, or write `!important` in your rule.
 - Nothing else breaks since 0.5.0.
 
 ### Added
 
-- **One markup in 14 themes,** for 115 components: the 63 of `rcl` and the 25 after them under "Breaks", and the 27 new ones below. Change the theme, and that part of your page stays as it is. In `esc`, `portfolio` and `grv` the 63 are new. So they are in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube`, which draw them from their values alone: colours, typefaces, sizes, lines and corners. The pages here show `academy`, `fantasy` and `tube` live, and not yet the other seven; `take.py --look <theme>` brings them. Only `rstr` is without them.
+- **One markup in 14 themes,** for 115 components: the 63 of `rcl` and the 25 after them under "Breaks", and the 27 new ones below. Change the theme, and that part of your page stays as it is. In `esc`, `portfolio` and `grv` the 63 are new. So they are in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube`, which draw them from their values alone: colours, typefaces, sizes, lines and corners. The pages here do not show these ten live yet; `take.py --look <theme>` brings them. Only `rstr` is without them.
 - **`ui/example/`,** an app of 20 components. Another theme is one command, and no line of the app changes.
 - **`plan`,** pieces of work as bars on a line of time. The list of the work is in the component and is the only place of the days. A person moves a bar and changes its length by key, by button, by mouse or by finger, and the app hears it one time. All themes but `rstr` have it.
 - **`chart`,** numbers of a table as lines. The table is in the component and is the only place of the numbers. Lines differ in stroke, point and thickness, so nobody needs the colours. A gap in the numbers is a gap in the line, and a scale that does not start at 0 says so. One goes from row to row by mouse, finger or key. All themes but `rstr` have it.

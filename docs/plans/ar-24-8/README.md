@@ -35,7 +35,9 @@ An app that takes one of the ten with a `values.css` had all components from the
    - words that do not fit: `--a-size` of 14.5 to 17, `--a-size-head` of 27, `--a-size-page` of 34 to 36, `--a-main-high` of 50 to 52;
    - too near to another theme: a size of the letters that no other theme has, then a corner, then rows as frames (`--a-row-edge`). `--a-unit` with a part of a pixel puts signs of 2 px between two pixels, and they get weak: leave it at 1 where you can;
    - contrast: `--a-weak`, `--a-faint-over`, `--a-field-edge`.
-   A theme with a `theme.css` goes from the shares into the job `front` of GitHub, which has 30 minutes. Read its time before the next three go in: `left()` in `ui/front-check.mjs` can send some to the shares.
+   - `components.css`: `move.py` keeps the rule for `button`. If it has `white-space: nowrap`, take that out: words of every button stay in one line and are cut.
+   - the browser: `VERIFY_CHROMIUM=/opt/pw-browsers/chromium_headless_shell`, as on GitHub. Give at least four themes in one command, or "too alike" is not asked against the others. `ui/forced.mjs` and `lib-base.spec.ts` read a commit: commit first.
+   A theme with a `theme.css` goes from the shares into the job `front` of GitHub, which has 30 minutes. It took 24 minutes with six themes. Before the next three go in: `left()` in `ui/front-check.mjs` can send some to the shares.
 6. The pages of older plans that show it: the tests name the `build.py`.
 7. `pictures.mjs`, before beside after.
 
