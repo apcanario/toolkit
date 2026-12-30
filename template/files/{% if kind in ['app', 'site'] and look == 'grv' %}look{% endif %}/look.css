@@ -5151,7 +5151,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root:root :where([data-part="many-tabs"] > [data-part="tabs"]):where(:not([class])) { margin-inline-start: 0; }
 :root:root:root :where([data-part="pick-in-levels"] [data-el="option"][aria-selected="true"]):where(:not([class]))::before { content: none; }
 :root:root:root :where([data-part="commands"] [data-el="option"][aria-disabled="true"][data-now]):where(:not([class])) { color: color-mix(in srgb, var(--ink) 62%, var(--key)); }
-@media (max-width: 340px) {
+@media (max-width: 380px) {
 :root:root:root :where([data-part="top-bar"] > [data-el="open"]:not([data-sign])):where(:not([class])) { padding-inline: 8px; }
 :root:root:root :where([data-part="top-bar"] > [data-el="name"]):where(:not([class])) { padding-inline: 8px; }
 }
