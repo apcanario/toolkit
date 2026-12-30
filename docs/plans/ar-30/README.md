@@ -30,6 +30,7 @@ What it found, and what became of it:
 
 ## Ways that lost
 
+- **The code for art in `core.js`.** Each app and each page of the documentation paid for it, and two pages came over their limits. It is `ui/lib/art.js` now, which comes when a theme asks. Beside it stood a rule in the sheet of each theme of the board, and then in no list of its pieces: `based()` in `ui/gallery/board_build.py` has it again, and `less_art()` takes it out for a page whose fixed sheet has it.
 - **An element for art in the markup.** Each page that is there would have to copy it, and most themes leave it empty.
 - **The place in a shadow root.** A button and a dialog can have none.
 - **The place as a neighbour of the component.** Then it does not move with the component and is not cut at its edge.
