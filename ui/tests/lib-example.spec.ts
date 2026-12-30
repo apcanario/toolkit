@@ -168,7 +168,7 @@ for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)
       await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); const bad: string[] = [], seen = new Set<string>();
       for (const one of await page.locator(SHARED.map(p => `#${p} :is(button, a, summary)`).join()).all()) if (await one.isVisible() && await one.isEnabled()) {
         // a list of forty rows is one row for this question: one of each kind, by its part, its element and its state
-        const kind = slice === 'AR-22.3' ? await one.evaluate(e => [e.closest('section')!.id, e.parentElement!.dataset.el, e.localName, ...[...e.attributes].filter(a => /^(data-(?!role|id|to|page|item|name|text|key)|aria-(?:pressed|checked|expanded|current))/.test(a.name)).map(a => a.name + (a.value.length < 8 ? a.value : ''))].join(' ')) : String(seen.size); if (seen.has(kind)) continue; seen.add(kind);
+        const kind = slice === 'AR-22.3' ? await one.evaluate(e => [e.closest('main > section')!.id, e.parentElement!.dataset.el, e.localName, ...[...e.attributes].filter(a => /^(data-(?!role|id|to|page|item|name|text|key)|aria-(?:pressed|checked|expanded|current))/.test(a.name)).map(a => a.name + (a.value.length < 8 ? a.value : ''))].join(' ')) : String(seen.size); if (seen.has(kind)) continue; seen.add(kind);
         await one.scrollIntoViewIfNeeded(); await one.hover({ force: true }); const here = slice === 'AR-22.3' ? `#${kind.split(' ')[0]}` : 'body'; bad.push(...(await wrong(page, here)).bad.map(b => `a hand: ${b}`)); await page.mouse.down(); bad.push(...(await wrong(page, here)).bad.map(b => `a press: ${b}`)); await page.mouse.move(0, 0); await page.mouse.up();
       }
       expect([...new Set(bad)], `${theme}, ${mode}`).toEqual([]);
