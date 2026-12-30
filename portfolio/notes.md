@@ -1298,3 +1298,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 4,193 tests before and after; a part took 11.4 to 19.8 minutes in the five green runs of main before. The new cut: `ui/tests/times.json`.
 - **Went wrong:** with the old seconds the longest of the six parts had 1.4 times the work of the shortest, for seven files of tests had no time yet. The parts are cut again by five runs.
 - **Picture:** none.
+
+### AR-24.3: React with no second markup
+- **Changed:** the library has components for React, one for each element, made by a script. A page of the documentation shows Vue and Svelte with the plain markup.
+- **Decision:** thin components over the same script. Lost: components that draw each state in React, for that is a second behaviour to keep right; and one component that takes words alone, for most parts have more than words in them.
+- **Numbers:** 154 components and 154 examples; three of them add 2.6 kB with gzip to the 5.4 kB of the same three without React.
+- **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component.
+- **Picture:** none, for no drawing changed.

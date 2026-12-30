@@ -1,5 +1,15 @@
 # Next
 
+**Components for React (2026-12-30, step AR-24.3):** 154, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
+- **Next:** when AR-22.4 is in main, take the line `WAITS` out of `ui/react.mjs`, give `touch-pad` its `types.tags`, make `sphere.js` load without a document, run `node ui/react.mjs`, and look at `lib-react.spec.ts`.
+- **Waits for Pedro:** the merge, and the new words of "Use in a framework".
+- **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.
+- **For AR-24.19 (server):** a `Suspense` boundary that is taken over late has the marks of the library by then. React warns, and draws `chart` and `text-editor` again.
+- **After a change of a contract or its markup:** `node ui/react.mjs`, as `node ui/types.mjs`.
+- Backlog, a find: `sheet` tells `partchange` with `data-controlled` alone, and `dialog` always. In React `sheet` is followed by `onClose`.
+- Backlog, a find: the library does not look at `data-open` when an app writes it (`cut-words`, `drawer`). React tells it; a page without React calls `sync()`.
+- Not seen: Preact, WebKit, Safari, Firefox. Of 11 components the test sends the event by hand, for a clock, a scroll or a finger makes it: `BY_HAND` in the test.
+
 **`board` in six parts (2026-12-30, step TK-65):** six machines in the place of four, cut by the seconds of five runs of main. No version.
 - **Waits for Pedro:** the merge.
 - **After a slice with many tests:** `node ui/times.mjs --write` with three runs or more of main, as before. The command takes the number of parts from the job.
