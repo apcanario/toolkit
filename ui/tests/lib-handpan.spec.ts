@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/i1/faults.mjs';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
+import { BASED, bareOf, clean, contrast, openTaken } from './taken';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const read = (path: string) => {
@@ -429,5 +430,23 @@ test.describe('all looks', () => {
     await page.keyboard.press('ArrowRight');
     expect(await field.evaluate((f: HTMLElement) => f.matches(':focus-visible'))).toBe(true);
     expect(await pixels(page, look), 'the focus').not.toBe(plain);
+  });
+});
+
+// data-hit-as="plate": the round field itself is the target and the hit
+test.describe('the plate as the hit', () => {
+  test.afterAll(clean);
+  const PLATE = bareOf('instruments/handpan.plate.html') + `<script type="module">import './lib/instruments/handpan.js'; import { mount } from './lib/core.js'; window.hits = []; addEventListener('partchange', e => hits.push(e.detail.value)); mount(document); window.ready = 1</script>`;
+  test('its edge hits and the corner beside it does not; all of it is lit, and it does not get smaller', async ({ page }) => {
+    await openTaken(page, 'rcl', ['handpan'], PLATE); await page.waitForFunction(() => (window as any).ready);
+    const field = page.locator('[data-centre]'), box = (await field.boundingBox())!, hits = () => page.evaluate(() => (window as any).hits.splice(0));
+    await page.mouse.click(box.x + 4, box.y + 4); expect(await hits()).toEqual([]);
+    await page.mouse.click(box.x + 3, box.y + box.height / 2); expect(await hits()).toEqual(['50']);
+    const hit = () => field.evaluate(el => { const s = getComputedStyle(el, '::after'), a = document.getAnimations().find(a => (a.effect as KeyframeEffect).pseudoElement === '::after' && (a.effect as KeyframeEffect).target === el); return { wide: parseFloat(s.width) - el.offsetWidth, frames: (a!.effect as KeyframeEffect).getKeyframes().map(k => k.scale) }; });
+    const lit = await hit(); expect(Math.abs(lit.wide)).toBeLessThan(1); expect(lit.frames).toEqual(['1', '1']);
+    await field.focus(); await page.keyboard.press('Enter'); expect(await hits()).toEqual(['50']);
+  });
+  for (const theme of BASED) test(`${theme}: a name can be read on a plate that is lit`, async ({ page }) => {
+    for (const mode of ['light', 'dark']) { await openTaken(page, theme, ['handpan'], PLATE, { mode }); expect(await contrast(page, '[data-el="field"]', 'var(--a-ink)', ['color-mix(in srgb, var(--a-ink-loud) 24%, var(--a-over))']), mode).toBeGreaterThanOrEqual(4.5); }
   });
 });

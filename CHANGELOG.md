@@ -1,12 +1,22 @@
 # Changelog
 
 ## 2026-12-30 — AR-25: a theme from values alone draws all components (no version)
-AR-25 · 2026-12-30 · 14:19 to 15:03 UTC · 30 min, no work from 14:48 to 15:02
+AR-25 · 2026-12-30 · 14:19 to 15:12 UTC · 31 min, no work from 14:48 to 15:02 and from 15:04 to 15:12
 - **"Your own" in "Make your kit",** and the page begins with it: a colour, a ground, corners, lines, spaces, letters, a typeface. The base draws each component from these values, and the page shows them by their group, by day and by night. The finished themes are there as before.
 - **The kit has all components,** each with the one markup, no class and no box. `index.html` shows them all, and what gets its data from an app has a small example.
 - **The theme is one file,** `look/theme.css`, with its typeface in `look/fonts/`. Another theme takes its place, and the rest of the kit is the same but for the two texts that tell of it.
 - **The words of all components are measured** in pixels with two themes that are hard to read, in `ui/tests/lib-make.spec.ts`.
 - **The plan** for the short code, the command and the comparison with shadcn: `docs/plans/ar-25/README.md`.
+
+## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
+TK-66 · 2026-12-30 · 13:42 to 14:51 UTC · 69 min
+- **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
+- **`breath-ring`:** `data-el="level"`, a meter that stands still behind the ring. `follow()` reads `level`, 0 to 1.
+- **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
+- **`choice`:** `data-el="picture"` and `data-el="name"` in each item: equal cells, and with `data-many` a tick on the picture.
+- **No new component, no new name of a theme.** grv has one rule of its own: a round key with the tick, for its lamp was lost on a picture. Four examples in the documentation, tests in the 14 themes of the base, `docs/plans/tk-66/`.
+- **The front check knows three states more** (`opens`, `open` of a row, `level` of the ring), as it asks for each new state of a contract. `ui/tests/lib-row.spec.ts` and `lib-breath-ring.spec.ts` look at them.
+- **The tiles of the board keep their markup,** and no limit is another one. 56 pictures of the old markup in 14 themes are the same as before, pixel by pixel (`docs/plans/tk-66/same.mjs`).
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16

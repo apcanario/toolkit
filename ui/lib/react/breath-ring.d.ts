@@ -10,3 +10,5 @@ export declare const BreathRingRing: PartElementComponent<'breath-ring', 'button
 export declare const BreathRingWord: PartElementComponent<'breath-ring', 'b'>;
 /** optional: a line of the app, as its name and the time left */
 export declare const BreathRingText: PartElementComponent<'breath-ring', 'span'>;
+/** optional, before the ring: any element with an aria-label. An amount that stands in the ring while the breath goes on, as how loud it is or how much of the time is over. aria-valuenow, 0 to 100, is the level at the start; not in the small form */
+export declare const BreathRingLevel: PartElementComponent<'breath-ring', 'span'>;
