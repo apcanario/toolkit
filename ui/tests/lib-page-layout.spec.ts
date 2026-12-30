@@ -70,6 +70,9 @@ test('the headings of a text go down in size by their level, and a component in 
   await page.locator('article').evaluate(a => a.setAttribute('style', '--a-size: 18px; --a-size-head: 20px; --a-size-title: 14px; --a-size-lead: 30px'));
   const odd = await Promise.all(['h1', 'h2', 'h3', 'h4'].map(async h => parseFloat(await style(`article > ${h}`, 'font-size'))));
   expect(odd).toEqual([...odd].sort((a, b) => b - a)); expect(new Set(odd).size, 'each level its own size').toBe(4);
+  // a theme with light headings: from the third level on they are small, and there they are not lighter than the text
+  await page.locator('article').evaluate(a => a.setAttribute('style', '--a-weight-head: 300'));
+  expect(await Promise.all(['h2', 'h3', 'h4'].map(h => style(`article > ${h}`, 'font-weight')))).toEqual(['300', '400', '400']);
   await page.locator('article').evaluate(a => a.removeAttribute('style'));
   expect(await style('[data-part="card"] h2', 'font-size'), 'the title of a card is not of the text').toBe('24px');
   expect(await style('[data-part="card"] h2', 'text-wrap-style')).toBe('auto');
