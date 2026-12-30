@@ -97,7 +97,7 @@ class Clone:
         return git(self.folder, "show", f"{self.commit}:{name}")
 
 
-FORMS = (1, 2)       # of a list. 2: a version with the base, for which a take.py that knows 1 alone would take markup away and bring none
+FORMS = (1, 2, 3)    # of a list. 2: a version with the base, for which a take.py that knows 1 alone would take markup away and bring none. 3: the instruments ask for draw/, and one that knows 2 would not bring it
 
 
 class Folder:
