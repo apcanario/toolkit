@@ -950,5 +950,7 @@ if (start) {
   log.disconnect();
 }
 if (played) await import('/instruments.js');
+// what draw.js of the look draws in the place for art stands there before the first picture
+if (cell.querySelector('[data-art]')) { await import('/lib/art.js'); await new Promise(done => setTimeout(done)); }
 await Promise.allSettled([...document.fonts].map(f => f.load()));
 window.ready = true;

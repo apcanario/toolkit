@@ -2,7 +2,7 @@
 
 The library knows what each component does. A theme says how it is drawn. A theme is one folder, and it can be anywhere on your disk. You begin with a copy of the starter, which is plain on purpose: it is there to be left.
 
-There are two ways, and they are not the same thing. **A tint** is a theme that exists, in your colours and your typeface: an hour. **A theme** is your own drawing of each component: some days, or some hours for an agent.
+There are three ways, and they are not the same thing. **A wild theme** gives values, drawings and rules to the components that the library draws, and no markup: some hours. It stands [below](#a-wild-theme-with-no-markup). **A tint** is a theme that exists, in your colours and your typeface: an hour. **A theme** is your own drawing of each component: some days, or some hours for an agent.
 
 You need a clone of this repo (`<toolkit>` below; run `npm ci` in it one time), Node 22, Python 3.11, and Chromium: `npx playwright install chromium webkit` in the clone. You have a Chromium already? `export VERIFY_CHROMIUM=<its path>`.
 
@@ -69,4 +69,109 @@ You can begin with another theme of this repo in place of the starter. Then its 
 
 **The rule of the signature.** Your strongest trait is loud on a few components (three or four, the large ones: card, sheet, tabs, an instrument) and speaks by small means on the others: an edge, a corner, a texture, a letter, the way it moves. The same motif on each component is wallpaper. A small control is never made large to show it: a switch is as large as a switch needs, in a target of 44 px.
 
-**Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three components with no words can tell your sentence. The check does not see everything: look at the row of states in its page for a focus mark that your shadow covers, and for words that left their plate.
+## A wild theme, with no markup
+
+Most components have one markup for all themes, and the library draws them from names. A theme can go as far as you like on top of that, and the page of the app stays as it is. It is one file, `theme.css`, and perhaps a second one, `draw.js`. Begin with the starter, as above, and take out what it draws by hand and the library can draw:
+
+```sh
+for f in <toolkit>/ui/lib/draw/*.css; do n=$(basename $f .css); rm -f my-look/markup/$n.html my-look/instruments/$n.html; done
+rm -f my-look/markup/text-field.html my-look/markup/typed-fields.html my-look/markup/fixed-fields.html my-look/markup/form-buttons.html
+```
+
+What is left in `markup/` and `instruments/` you draw as in level 2. For the others you have four things:
+
+| You want | You write | Where |
+|---|---|---|
+| another colour, letter, corner, line | a name that begins with `--a-` | `:root { ... }` in `theme.css`. All names: `ui/lib/draw/names.css` |
+| a drawing behind the words, still or moving | `--a-art: sheet, button[data-kind="main"];` and then rules for `[data-art]`, or a function in `draw.js` | below |
+| a large key, a sign in it, another arrangement | `--a-main-...`, `--a-sheet-plan`, `--a-head-way`, `--a-keys-full` | below |
+| all else | a rule of your own: `[data-part="sheet"] > [data-el="heading"] { ... }` | `theme.css`. Sizes, places and spaces are free |
+
+### One example
+
+A sheet with a title of 120 px, rings that turn slowly behind it, and a main key over the full width. `theme.css`:
+
+```css
+:root {
+  --a-ground: var(--ground); --a-ink: var(--text); --a-font: var(--face); --a-accent: var(--accent); --a-on-accent: var(--ground);
+  /* the title, and where its key stands: under it */
+  --a-size-sheet: clamp(52px, 15vw, 120px); --a-leading-head: .9; --a-sheet-wide: 760px; --a-sheet-plan: var(--a-plan-stack);
+  /* the main key */
+  --a-main-wide: 100%; --a-main-high: 88px; --a-size-main: 28px; --a-corner-main: 0px; --a-main-spread: space-between; --a-main-sign: "";
+  /* these components get a place for art */
+  --a-art: sheet, nothing-here;
+}
+/* the drawing of draw.js: at the end of the sheet, larger than the sheet, and weak, for words stand on it */
+[data-part="sheet"] > [data-art] { inset: 0 -30% -20% 30%; color: color-mix(in srgb, var(--line) 40%, var(--ground)); }
+[data-part="sheet"] > [data-art] svg { width: 100%; height: 100%; animation: turn 60s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+/* a drawing with no script: a dial of 60 lines at the side */
+[data-part="nothing-here"] > [data-art] { inset: 8px 8px 8px auto; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(var(--line) 0 1deg, transparent 1deg 6deg); mask: radial-gradient(closest-side, transparent 80%, #000 81%); }
+```
+
+`draw.js`, beside it:
+
+```js
+// the name of a component, and what is drawn in its place
+export default {
+  sheet(place) {
+    const rings = [20, 34, 48, 62, 76, 90].map(r => `<circle r="${r}" pathLength="100" stroke-dasharray="${r / 2} 4"/>`);
+    place.innerHTML = `<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor">${rings.join('')}</svg>`;
+  },
+};
+```
+
+### The place for art
+
+`--a-art` stands at `:root` and is a list of components. A word is a component, and what stands behind it says which ones: `button[data-kind="main"]`. Each of them gets one element, `<i data-art>`, as its last child. The app writes nothing for it.
+
+- **It lies behind the words and over the ground,** as large as the component. `inset` makes it larger or smaller. It cuts what goes out of its own box, and `overflow: visible` lets it out. A sheet and a dialog cut at their edge.
+- **Nobody has to know of it.** A screen reader skips it, no key goes into it, and a press goes through it to what lies behind. No rule of yours can change that.
+- **CSS is enough for most:** a background, `::before`, `::after`, an animation. The states of the component are there: `[data-part="switch"][aria-checked="true"] > [data-art]`. So are its values: a slider has `--at`, from 0 to 1.
+- **`draw.js` is one file that imports nothing.** Its default export has a function for each component: `sheet(place, part, { signal })`. Draw in `place`. Read `part`, and change nothing in it. Give back a function, and it is called when the state of the component changes. A loop of your own stops at `signal`, and asks `matchMedia('(prefers-reduced-motion: reduce)')` first. A drawing that breaks says so in the console, and the component works on.
+- **Who asked for less movement** gets your drawing with its CSS standing still. With forced colours it is gone.
+- **A `disclosure`** has it behind what opens, and a group of fields (`checkbox`, `radio`) under its name. `scenes` has none that one sees, for it is a canvas.
+- **You change the CSS of a page that runs?** Call `sync(document)` after it.
+
+### The names for a voice
+
+| Name | What it does | Without it |
+|---|---|---|
+| `--a-font-head`, `--a-weight-head`, `--a-leading-head` | the letters of each title | the letters of the text |
+| `--a-size-sheet`, `--a-size-head`, `--a-size-page`, `--a-size-error`, `--a-size-panel`, `--a-size-title` | how large: in a sheet; in a dialog, a panel and an empty place; at the head of a page; on an error page; in tabs; in smaller things | 30, 26, 34, up to 48, 26 and 21 px |
+| `--a-main-wide`, `--a-main-high`, `--a-corner-main`, `--a-main-pad` | the width, height, shape and air of the main button. In a row of tools it stays as wide as its words | as each button |
+| `--a-font-main`, `--a-size-main`, `--a-weight-main`, `--a-main-spread` | its letters; `space-between` puts the words at one end and the sign at the other | as each button, in the middle |
+| `--a-main-sign: "";`, `--a-sign-main`, `--a-main-sign-size`, `--a-main-sign-at` | a sign in it; its form, a `polygon()` or a `path()` for 16 px; its size; `-1` for before the words | no sign |
+| `--a-sheet-plan` | `var(--a-plan-line)`: the title with its key at the end of the line. `var(--a-plan-stack)`: the title over the full width, the key under it. `var(--a-plan-side)`: both in a column beside the rest, and on a phone as `stack` | `line` |
+| `--a-head-way: column` | the same for a dialog and a side panel: the key under the title | `row` |
+| `--a-page-words: 100%` | at the head of a page the buttons stand under the name | beside it, where there is room |
+| `--a-keys-full: 1` | the keys at the foot of a dialog, a panel, a question and a tour stand under each other, each over the full width | beside each other |
+
+### What can still break
+
+```sh
+python3 <toolkit>/ui/theme_check.py my-look       # the rules that can break a component, in words. It reads the CSS alone
+node <toolkit>/ui/front-check.mjs my-look --all   # the same on the page, in pixels
+```
+
+| It breaks | When | Who finds it |
+|---|---|---|
+| **reach** | a control goes away, a press does not get to it, or it is under 44 px (24 in the dense size) | both |
+| **contrast** | words have less than 4.5:1 on what is behind them, your drawing too. From 24 px 3:1 is enough | the front check |
+| **the order of reading** | what one sees stands in another order than what one hears and what Tab does: `order`, `row-reverse` | both |
+| **words that are cut** | a fixed height, `overflow: hidden`, three points in the place of a word. Test it with words that are 40 % longer | both |
+
+All else is free. You must do one of these? Write why before the rule: `/* layout: the row turns, and its keys do too */`. One thing more, from level 2: the front check counts the drawings that say nothing, in the place for art too. Three of them are the most, and in a button one is 52 px at the most. A ring of CSS (`conic-gradient`) in `::before` or `::after` of a button is no picture and is free.
+
+### Take it into your app
+
+```sh
+node <toolkit>/tokens/build.mjs my-look/design/tokens.json my-look/design/tokens.css
+python3 <toolkit>/ui/take.py --look ./my-look --into lib      # with the components in front, the first time
+```
+
+The `/` says that it is a folder of yours and not a theme of the library. `take.py` brings `draw.js` too, and the page needs no line for it.
+
+## Done when
+
+The check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three components with no words can tell your sentence. The check does not see everything: look at the row of states in its page for a focus mark that your shadow covers, and for words that left their plate.

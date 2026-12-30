@@ -255,7 +255,7 @@ function readFront(folder, parts, full = false, list = inside(folder) ? UNDRAWN[
   }
   const dense = sheets.some(([f, text]) => f !== 'theme.css' && DENSE.test(text ?? ''));
   if (dense && undrawn.has('*.dense')) say('undrawn', `it is drawn: take "*.dense" out of the list of ${look} in ui/lib/undrawn.json`);
-  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, based, broken, faults, script: !!script, full, undrawn, lacks, dense: dense || !!list && !undrawn.has('*.dense') };
+  return { look, folder, css, sheets: Object.fromEntries(sheets), markup, based, broken, faults, script: !!script, draws: existsSync(join(folder, 'draw.js')), full, undrawn, lacks, dense: dense || !!list && !undrawn.has('*.dense') };
 }
 
 /** The tokens as CSS, and what app.toml says is the same on purpose. */
@@ -311,7 +311,7 @@ function pageOf(front, part) {
   const sheets = own ? '' : [data.lib, data.frame, data.front].map(css => `<style>:host{}${css.replace(/<\/(?=style)/gi, '<\\/')}</style>`).join('');
   if (!own) delete data.lib, delete data.frame, delete data.front;
   // the ground of the page is a grey that no look has: a tile that is not drawn is seen
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); }); ${STANDS(!!front.script || !!own)}</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${part}</title><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script>addEventListener('error', () => { window.hurt ??= performance.now(); }); ${STANDS(!!front.script || front.draws || !!own)}</script><style>body { margin: 0; background: #8b8b8b } #host { position: absolute; left: ${AT.x}px; top: ${AT.y}px }\n${(css.match(FACES) ?? []).join('\n')}</style>
 <main id="host"><template shadowrootmode="open">${sheets}<div style="display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%"><div data-cell="${part}"></div></div></template></main>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script type="module" src="/check.js"></script></html>`;
 }
@@ -340,6 +340,8 @@ class Tab {
       if (url.origin !== SITE) { tab.noise.push({ rule: 'network', reason: `asks the network for ${url.href}` }); return route.abort(); }
       if (url.pathname === '/front/page.html') return route.fulfill({ contentType: 'text/html', body: tab.html });
       const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: tab.folder, lib: LIB, each: join(UI, 'each') }[where];
+      // the drawings of the look for the place for art, as take.py gives them to an app
+      if (url.pathname === '/lib/art.js' && tab.front.draws) return route.fulfill({ contentType: 'text/javascript', body: "export { default } from '/front/draw.js';" });
       const file = { '/check.js': join(UI, 'front-check-page.js'), '/instruments.js': join(UI, 'front-check-instruments-page.js') }[url.pathname] ?? (base && normalize(join(base, ...rest)));
       if (file && existsSync(file)) return route.fulfill({ contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
       tab.noise.push({ rule: 'network', reason: `asks for ${url.pathname.replace('/front/', '')}, which is not in the folder of the look` });
@@ -355,8 +357,8 @@ class Tab {
     this.noise.length = 0; this.forced = []; this.known = false; this.alive = !!front.played?.[part]; // an instrument moves with nobody there: no picture of it is kept
     Object.assign(this, { front, part, mode, folder: front.folder, html: pageOf(front, part).replace('id="host"', `id="host" data-mode="${mode}"`) });
     await this.page.setViewportSize(screenOf(part));
-    // what front.js draws moves: the pictures are taken where it stands still
-    await this.page.emulateMedia({ reducedMotion: front.script ? 'reduce' : 'no-preference' });
+    // what front.js and draw.js draw moves: the pictures are taken where it stands still
+    await this.page.emulateMedia({ reducedMotion: front.script || front.draws ? 'reduce' : 'no-preference' });
     await this.page.goto(`${SITE}/front/page.html`);
     // a script that breaks says so at once: nobody waits for the end of the time
     await this.page.waitForFunction(() => window.ready || performance.now() - window.hurt > 1500, null, { timeout: 15000 }).catch(() => {});
