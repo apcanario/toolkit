@@ -23,6 +23,8 @@
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"],
   [data-part="tabs"] [data-el="tab"][aria-selected="true"],
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"], [data-part="pagination"] [data-el="page"])[aria-current]:not([aria-current="false"]) { forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none; box-shadow: none !important; }
+  /* a theme with no point before the row that one is at gives it a frame there: it stays, in the ink on that ground, at the edge. The focus is another line, further in */
+  [data-part="row"][aria-current]:not([aria-current="false"], :focus-visible) { outline: 2px solid HighlightText; outline-offset: -2px; }
   :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"])[aria-pressed="true"] *,
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"] *,
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
