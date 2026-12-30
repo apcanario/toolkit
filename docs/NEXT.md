@@ -1,10 +1,27 @@
 # Next
 
+**The 21 instruments of part 3 in the base (2026-12-30, step AR-22.3):** each has one markup and a drawing in `ui/lib/draw/`, and 14 themes draw them. `docs/plans/ar-22/README.md`, "Part 3", says what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/3-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
+- **Next:** part 4 of AR-22: `slider`, `pager` and `card`, the last standard components drawn by hand in the four, and nine instruments with a script.
+- **For AR-30:** `ornaments.md` has each ornament that waits for a place for art, with its theme and what stands there now. The old drawings are in `docs/plans/ar-22/by-hand/`; the pages of the plans `i5` to `i11` read them too, so a file goes only when its page goes.
+- **For who draws an instrument in the base:** its layout in `ui/lib/instruments/<name>.css` wins over `draw/<name>.css`. A height that a theme may change is a name that is read there.
+- **For who moves a part:** `docs/plans/ar-22/titles.mjs` names each title and key whose letters, ground or size are another one than before.
+- Backlog, finds that were there before: the front check with `--part thread,film` says that the head of `thread` goes out of its box at 320 px, and that the text of `film` goes out of its tile at 1000 px. It says the same of the drawings by hand; the full run does not look at instruments. `docs/plans/ds-2/build.py` cannot run since AR-22.2, for it reads `markup/button.html` of the four.
+- **The 13 of AR-22.2** may get their title sizes and main keys back in the same way; that is a later row.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
 **A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **When a test is red and its log says "what stands still?":** read the lines under it, then "When it comes again" in that README. It says which line means a loop of ours and which one Chromium.
 - **For a file of tests where a page hung:** one line, `saysWhatStandsStill()`. Not in a file that measures time.
 - Not tried: the pinned Chromium 161. A session cannot load it (`cdn.playwright.dev` is not allowed there), so the search ran on 159.
+
+**Coloured code (2026-12-30, step AR-31):** `code-block`, in four themes. What was decided and what lost: `docs/plans/ar-31/README.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/ar-31/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
+- **Next of AR-24.9:** layout and typography, chat. The ten other themes draw `code-block` from their values when the board knows them; the contrast of their colours is not measured yet.
+- **A mark of the Highlight API keeps its colour** when the front check takes the words away, so `ui/each/code-block.page.js` takes the marks away and asks the colours from their names. A second component that marks words needs the same.
+- **The defaults of the names of a kind** are in `ui/lib/draw/names.css`. A theme that changes `--a-source-ground` on the part, as grv, gives each other name there too: a name that stands at `:root` is worked out there.
+- Not seen: Firefox, a real Safari, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
 **A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
@@ -85,7 +102,7 @@
 
 **Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
-- **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
+- **Next:** part 3 is done, see above. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
 - **For AR-24.11 to .13:** `button`, `tabs` and `sheet` are now the same in 14 themes. A change of theme needs no new markup for them. The guides (`first-component`, `steps`, `frameworks`, `themes`) say so.
 - **For who gives a size to a part in a theme:** at `:root`, by a name, and not on the part. The small tiles of the board set the name nearer.
 - `ui/fronts/{rcl,esc,portfolio,grv}/extra.css` and `plain.css` are one line each: the builders of old pages in `docs/plans/` read them.

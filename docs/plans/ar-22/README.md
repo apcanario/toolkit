@@ -10,7 +10,7 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 |---|---|---|
 | **1, done in AR-22.1:** the same in the four themes but for the outer box | 20 | `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`; `bands`, `breath-ring`, `halo` |
 | **2, done in AR-22.2:** standard components with ornaments or other classes, and `tabs` | 13 | `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tabs`, `tiles`, `toast` |
-| **3:** instruments with other classes or ornaments | 21 | `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps` |
+| **3, done in AR-22.3:** instruments with other classes or ornaments | 21 | `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps` |
 | **4:** the elements in another order | 3 | `card`, `pager`, `slider` |
 | **4 too:** what draws with a script | 9 | `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip`, `touch-pad` |
 
@@ -136,6 +136,93 @@ The pictures: `2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg`, and the open sh
 | esc | The ground of the tile is the three pools of light of the base. A row is lit when it is now, and has its point. The name of the sheet is in the letters of a title. The note is at the right and was in the middle, and on a phone it goes from edge to edge |
 | portfolio | The words of a button are "Start" in 16 px, and were "START" in 70 px with an arrow. Rows and names are a third smaller, and the time still stands first. The sheet has one column and not three on a wide window; it still comes down from the top edge. A button in a component is that of the theme |
 | grv | Words are as the app wrote them, and only those on keys are in small letters. The loud key is orange and was violet in a form and in the sheet. The tabs have no signs. The windows show no notes, and a switch is smaller. The key that is off in `form-buttons` is a weak orange. The note is at the right and was in the middle |
+
+## Part 3: before and after
+
+`same-3.json` has all of it: 21 components, 1728 pairs of pictures (`SLICE=3`; at rest, under a hand, pressed and with the focus), counted as for part 1: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground. 0 pairs are equal to the last pixel.
+
+| | rcl, light | esc | portfolio | grv | rcl, dense | esc | portfolio | grv |
+|---|---|---|---|---|---|---|---|---|
+| `cited-answer` | 12.3 | 12.2 | 13.4 | 12.7 | 11 | 12 | 12.4 | 12.4 |
+| `dial` | 5.4 | 34.9 | 15.4 | 1.8 | 5.4 | 34.9 | 15.4 | 1.8 |
+| `facets` | 11.9 | 29.3 | 20.3 | 24.3 | 14.4 | 34.4 | 20.5 | 27.8 |
+| `fader` | 1.6 | 5.7 | 6.3 | 0.5 | 1.6 | 5.7 | 6.3 | 0.5 |
+| `film` | 9.7 | 12.8 | 14.6 | 11.2 | 13.7 | 13.9 | 16.5 | 13.1 |
+| `filter-rail` | 0.9 | 11 | 1.5 | 2.4 | 0.9 | 10.3 | 1.7 | 2.3 |
+| `find-all` | 9 | 46.8 | 10.3 | 28 | 9.3 | 45.5 | 11.8 | 48.4 |
+| `glossary` | 14.5 | 24.7 | 17.5 | 70.1 | 15.1 | 25.3 | 18.5 | 70.5 |
+| `ladder` | 11.8 | 13.6 | 17.3 | 13.2 | 12.7 | 16.2 | 18.4 | 16.2 |
+| `language` | 22 | 29.3 | 26.1 | 21.5 | 23.8 | 28.4 | 26.6 | 20.6 |
+| `line-in-place` | 9 | 34.7 | 13.6 | 7.5 | 13.1 | 39.1 | 16 | 21.6 |
+| `number-drag` | 2.3 | 3.3 | 1.7 | 1.2 | 2.3 | 3.3 | 1.7 | 1.2 |
+| `picked-card` | 5.5 | 57.4 | 13.1 | 15 | 9.5 | 55.5 | 16 | 26 |
+| `picture-dictionary` | 40.3 | 49.1 | 53.8 | 52.7 | 49.7 | 56.6 | 58.9 | 58.7 |
+| `queued-switch` | 3.1 | 24.1 | 12.3 | 19.9 | 3.6 | 24.2 | 13.1 | 20 |
+| `role-rows` | 3.3 | 12.4 | 15.1 | 11.7 | 12.5 | 11.7 | 14.6 | 11.6 |
+| `step-grid` | 13.9 | 61.1 | 17.3 | 24.6 | 13.9 | 61.1 | 17.8 | 24.6 |
+| `task-cards` | 11.7 | 27.1 | 18.2 | 24.8 | 14.8 | 29.1 | 21.1 | 25.4 |
+| `thread` | 8.7 | 16.7 | 9.4 | 14.2 | 5.9 | 14.7 | 12 | 10.4 |
+| `trail-reader` | 5.4 | 75.9 | 16.1 | 15.3 | 14.2 | 75.9 | 18.4 | 13.4 |
+| `work-steps` | 13.9 | 16.3 | 17.7 | 15.8 | 14.3 | 21 | 16.5 | 19.4 |
+
+The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, and `3-<theme>-<light or dark>-<1024 or 1440>.jpg`, where a tile is 480 and 595 px wide. What went away or became simpler: `ornaments.md`; the old drawings stand in `by-hand/` until AR-30 has a place for them.
+
+**What stayed as it was, on purpose:** the size of the title letters and the main key of each theme. `titles.mjs` measures the letters, the ground and the size of each key before and after, and names what is another one.
+
+**Differences in all four, each on purpose**
+
+- **The sign that opens** (`task-cards`, `facets`, `ladder`, `role-rows`, `find-all`, `work-steps`) is the chevron. In rcl and portfolio it was a plus.
+- **What one picked in a strip or a row of keys** (`glossary`, `picture-dictionary`, `language`) is the picked cell of the theme with a mark in it, as `choice` in part 2.
+- **Small words** (a date, a count, a kind, a tag) are in the letters of the data and in the quiet ink. Tags are words with a point between them.
+- **A hand** gives a row and a key the soft ground, and what is quiet on it gets darker, so it can be read. A press gives the full tone.
+- **`dial`:** the ring is one picture cut by a mask, larger than before in portfolio. What the value has passed is full, the rest weak.
+- **`number-drag`:** strokes and a line in the loud colour are the scale.
+- **`step-grid`:** the number is in the middle of a step, and the step that sounds now has a ring.
+- **`queued-switch`:** what waits has a dashed line over it and under it, and a dashed ring with a point where the knob will be.
+- **`role-rows`:** the line under a name is in the ink of a text, and was quiet in portfolio.
+- **Dense is dense,** also in these 21, which had no such size.
+
+**In one theme**
+
+| Theme | What |
+|---|---|
+| rcl | The globe of the dial stands still. The steps are discs with no thread between them. A strip has a full cell with a red mark, and had a line with a red point. The ring round the thumb of the fader is gone |
+| esc | Pearls and discs are flat, with no light on them: the row asks for no shine. The chosen key of a strip is sunk, and was full of green. A line that was found has a green bar on a light plate. The reader has the ground of a sheet |
+| portfolio | "Filter", "More of the log" and "Oldest first" are in the letters of a button and not in small capitals. The chosen key of a strip is ink, and was orange. The steps are cells with room between them, and were one table. The way of the ladder is one line |
+| grv | Words are as the app wrote them, and only those on keys are in small letters. A card has a point in the colour of its group, and had a bar at its edge. The search is a key and was a window. A warning is a line and was a yellow plate. In a card that one picked the bar at the top is gone |
+
+**How the instruments stand in the base**
+
+- **The board** gets their drawing with each instrument (`played_by_base()` in `ui/gallery/board_build.py`), and the names and the rules of the theme come with the plain set of the look.
+- **The front check** looked at an instrument only when the look had a file for it. It takes the one markup of the base now, with the same limits (`readInstruments()` in `ui/front-check-instruments.mjs`), and found on its first run that a switch that waits looked the same as one that does not.
+- **A property in `ui/lib/instruments/<name>.css` wins over one in `draw/`,** for it is no part of `weighed()` and can name more. So a height that a theme may change is read there from a name: `height: var(--rung, 10px)` in the ladder.
+- **The pages of the plans `i5` to `i11`** keep the drawings by hand of the four, from `by-hand/`: byte for byte as before.
+
+### What the checks on GitHub found in part 3
+
+- **The rules of a page came in.** `button, input { ... }` and `p { color: ... }` reached 24 kinds of element of the 21, for a drawing that does not name a property leaves it to the page. Each of 12 files names them now, at the value that they had (`ui/tests/lib-base.spec.ts`).
+- **A change of look took too long with the diary in view.** Each instrument wore the whole plain set of its theme, 2,560 rules, and about five of them were of the diary. The board gives it the names, the rules of the theme and the drawings of its own parts. In ms, corrected, `ui/tests/swap.spec.ts` at CPU 6x, one machine:
+
+| | before part 3 | with the whole set | now |
+|---|---|---|---|
+| esc | 147 | 179 | 174 |
+| grv | 180 | 184 | 164 |
+| portfolio | 136 | 174 | 156 |
+| rcl | 129 | 201 | 146 |
+
+  The styles are the same with the whole set and with its part: 36,144 boxes in four themes, by day and by night, and 8 differ, all of them rows of the diary that are in view or just out of it.
+- **Four tests knew a dressed instrument by the class of a theme,** and the one markup has none. They ask for its place too.
+- **The measure of words on their ground** took the knob of a switch, beside the words, for the ground under them. It asks now if the box lies under a word.
+- **"No cell moves while the looks change in one page, 1440 px"** was red by its limit of 30 s. Alone it takes 17.5 and 18.1 s with part 3, and 15.9 and 18.4 before it (173aa548). Four of it beside each other take 25 s, and 25 to 27 before it. So the machine was full, and it is not this row.
+
+### High contrast and text at 200 % (AR-24.5) on the 21
+
+`ui/forced.test.mjs` came to main while this row waited for its checks, and it asks the one markup now, in the four themes.
+
+- **One find in the drawing:** the number of a source stood out of its mark in `cited-answer` with text at 200 %. The mark grows with it.
+- **Four finds that were known are gone,** for the base draws those parts now: the label of `dial` and `fader` on the value in esc, the list under `trail-reader` in esc, and the label of `queued-switch` in portfolio (`ui/forced-cut.json`). `ui/fronts/rcl/forced.css` is gone too: it had rules for the old step grid alone.
+- **Two repairs of the check:** a section that grew by a part of a pixel moved the letters under it, and that counted for a state that is drawn. The same with a day of `month` that stood at half a pixel: red on GitHub alone, with a newer browser, so the cause is a reading of the numbers and was not made to happen here. And words of a list that scrolls under a solid sheet are not words on words.
+- **One planted fault has another place:** no control in grv hangs on the line round a `button` at rest any more. The fault takes the rule for what is on and cannot be changed. There are ten, as before.
 
 ## Not seen
 

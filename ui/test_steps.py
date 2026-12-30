@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI))
+import drawn  # noqa: E402
+
 PLAN = UI.parent / "docs" / "plans" / "i6"
 LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -21,21 +24,23 @@ class Steps(unittest.TestCase):
 
     def test_each_look_has_its_files_the_places_of_the_part_and_its_model(self):
         for part in PARTS:
-            looks = sorted(p.parent for p in UI.glob(f"*/*/instruments/{part}.css"))
-            self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]), part)
-            for look in looks:
-                markup, text = (look / f"{part}.html").read_text("utf-8"), (look / f"{part}.css").read_text("utf-8")
+            looks = drawn.looks(part, [part])
+            self.assertEqual(sorted(look.parent.name for look, *_ in looks), sorted(ORDER["concepts"] + ORDER["starters"] + ORDER["looks"]), part)
+            for look, files, css, first in looks:
+                markup = files[part]
                 for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
                     self.assertIn(f'data-el="{name}"', markup, f"{look} {part}")
-                if look.parent.name not in ORDER["starters"]:  # a starter has plain names of its own
+                based = (look.parent / "theme.css").exists()
+                if based:       # the base knows no class: it asks for the element that PARTS stands for
+                    self.assertRegex(css, {"step-grid": r'\[data-el="step"\]::before', "queued-switch": r"\[data-lamp\]::before"}[part], look)
+                elif look.parent.name not in ORDER["starters"]:  # a starter has plain names of its own
                     self.assertIn(PARTS[part], markup, look)
-                css = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
                 # the colours of a look are those of its tokens, but for the black and the white of a light or a shade
                 self.assertNotRegex(css, r":[^;{}]*#[0-9a-fA-F]{3,8}\b(?<!#000)|url\(", look)
                 # the places and the sizes of what a finger holds are of the part
-                self.assertNotRegex(css, r'--step-\w+:|--item-\w+:|data-el="(?:step|switch|row|channel)"', look)
+                self.assertNotRegex(css, r"--step-\w+:|--item-\w+:" + ("" if based else r'|data-el="(?:step|switch|row|channel)"'), look)
+                self.assertEqual([r for name in ("step", "switch", "row", "channel") for r in drawn.held(css, name)], [], look)
                 # what the drawing is made of: a file with a line of the app, or a part of this look by its name
-                first = re.match(r"(?s)/\*.*?\*/", text)[0]
                 self.assertRegex(first, r"github\.com/apcanario/[\w-]+ at [0-9a-f]{7}[\s\S]*:\d+" if look.parent.name in ORDER["looks"] and look.parent.name not in OWN else r"components\.css", look)
 
     def test_the_lines_of_the_models_that_are_here_are_there(self):

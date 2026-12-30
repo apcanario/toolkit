@@ -46,6 +46,25 @@ class Rcl(unittest.TestCase):
                 if thin and "src:" not in rule:
                     self.assertTrue(size or "font-size: calc(var(--pan) * .15)" in rule, f"{file.name}: {rule}")  # the middle of the handpan is always large
                     self.assertGreaterEqual(float(size[1]) if size else 18, 18, f"{file.name}: {rule}")
+        # what the base draws has its size from a name: each one that a drawing uses, with the value of rcl or of the base. A name that one part alone gets counts too
+        given = lambda css: re.findall(r"(--a-size[\w-]*): ([^;}]+)", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+        theme, base = (given(f.read_text("utf-8")) for f in (RCL / "theme.css", UI / "lib" / "draw" / "names.css"))
+        names = dict(base) | {n: v for n, v in theme if n not in dict(base)}
+
+        def least(value: str) -> float:
+            if m := re.fullmatch(r"var\(--(t-\w+)\)", value):
+                return sizes[m[1]]
+            if m := re.fullmatch(r"var\((--a-size[\w-]*)\)", value):
+                return min(least(v) for n, v in [*theme, (m[1], names[m[1]])] if n == m[1])
+            m = re.fullmatch(r"(?:calc\()?([\d.]+)px(?: - ([\d.]+)px \* var\(--a-dense\)\))?", value)
+            self.assertIsNotNone(m, value)
+            return float(m[1]) - float(m[2] or 0)
+        for name, value in theme:
+            self.assertGreaterEqual(least(value), 14, f"theme.css: {name}")
+        for file in sorted((UI / "lib" / "draw").glob("*.css")):
+            for name in re.findall(r"font(?:-size)?:[^;}]*?var\((--a-size[\w-]*)\)", file.read_text("utf-8")):
+                self.assertGreaterEqual(least(f"var({name})"), 14, f"{file.name}: {name}")
+                seen += 1
         self.assertGreater(seen, 100)
 
     def test_the_two_tones_have_no_shading(self):

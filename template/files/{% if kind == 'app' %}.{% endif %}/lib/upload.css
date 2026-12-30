@@ -18,3 +18,7 @@
 /* what one can do here is said by the input; the name of the file in its progress is heard, for one sees it in the place */
 [data-part="upload"] [data-el="area"]:has(> [data-el="rows"]:not([hidden])) > [data-el="call"], [data-part="upload"]:has([data-el="area"] > [data-el="rows"]) > [data-part="progress"] > [data-el="label"] { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="upload"] > [data-part="progress"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a file that waits for "Save" has the room of its bar, its percent and its line before they come: the line comes a moment after the press, and "Save all" would go away from under the finger, with "Save" of another file in its place. A drawing that gives the bar a height gives it as --bar-high. A file that did not get in has no way */
+:where([data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused])) [data-part="progress"]:has(> [data-el="bar"][hidden])::after { content: ""; grid-column: 1 / -1; height: var(--bar-high, 1em); }
+:where([data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused])) :where([data-el="said"]) { min-height: 1lh; }
+:where([data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused])) :where([data-el="value"]):empty::before { content: "\200b"; }
