@@ -9,6 +9,13 @@ AM-13 · 2026-12-30 · 16:34 to 17:01 UTC · 27 min
 - **Texts that one markup for all made wrong:** the README, "Themes", "Your first component", the steps for an agent and the page of the example app said that `slider`, `pager`, `card` and the instruments have a markup for each theme. The backlog said that words are cut at 200 % in seven components: asked again in four themes, none is. The review found the title of `thread`, which the check does not see on its wider page; that is in the backlog, and out of the changelog.
 - **The page of the README** has room between its components again: its rule asked for a `[data-cell]`, and there is none any more.
 
+## 2026-12-30 — TK-68: the test of React does not hang on the light of a hit (no version)
+TK-68 · 2026-12-30 · 16:20 to 16:47 UTC · 27 min
+- **The fault was in the test.** A hit of `bands` shines for 1.4 s, and now and then its clock ended between the two pictures that the test compares. React takes nothing back: an app that draws again in that moment keeps the light.
+- **The clocks stand while the test compares,** for all components in one place (`STAND` in `ui/tests/lib-react.spec.ts`). `handpan`, `copy` and `hidden-controls` had the same fault.
+- **The test sees more:** `hidden-controls` and the words for a screen reader were left out because of their clocks, and are compared now.
+- **The proof:** `node docs/plans/tk-68/prove.mjs` is red before and green after, and finds two planted faults.
+
 ## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
 AR-27 · 2026-12-30 · 12:17 to 16:15 UTC · 3 h 41 min, and 17 min parked
 - **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.
