@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/range-slider.json and parts/range-slider.html. Do not edit.
-import type {} from '../range-slider.js';
+import type {  } from '../range-slider.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part, and it is heard as a group */

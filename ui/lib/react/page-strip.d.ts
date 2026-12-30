@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/page-strip.json and parts/page-strip.html. Do not edit.
-import type {} from '../page-strip.js';
+import type {  } from '../page-strip.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. data-name: the name of a page for a screen reader, "Page {at}". With an id when the app draws all of it again in its listener */

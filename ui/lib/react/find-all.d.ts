@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/find-all.json and instruments/find-all.html. Do not edit.
-import type {} from '../instruments/find-all.js';
+import type { fill } from '../instruments/find-all.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an aria-label; it is the part */
-export declare const FindAll: PartComponent<'find-all', 'div'>;
+export declare const FindAll: PartComponent<'find-all', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** the field, input type=search */
 export declare const FindAllInput: PartElementComponent<'find-all', 'input'>;
 /** role=status, always there: the counts, for a screen reader alone */

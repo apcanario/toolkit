@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from parts/commands.json and parts/commands.html. Do not edit.
-import '../commands.js';
-import { element } from './part.js';
+import { show, hide } from '../commands.js';
+import { element, shows } from './part.js';
 
-export const Commands = /* @__PURE__ */ element('Commands', 'dialog', { 'data-part': 'commands', 'data-el': 'commands' });
+export const Commands = /* @__PURE__ */ element('Commands', 'dialog', { 'data-part': 'commands', 'data-el': 'commands' }, { shown: shows(show, hide) });
 export const CommandsOpener = /* @__PURE__ */ element('CommandsOpener', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'opener' });
 export const CommandsKeys = /* @__PURE__ */ element('CommandsKeys', 'kbd', { 'data-el': 'keys' });
 export const CommandsHead = /* @__PURE__ */ element('CommandsHead', 'div', { 'data-el': 'head' });

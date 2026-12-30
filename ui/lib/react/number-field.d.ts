@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/number-field.json and parts/number-field.html. Do not edit.
-import type {} from '../number-field.js';
+import type {  } from '../number-field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input and its two buttons; it is the part */

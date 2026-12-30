@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/act-on-many.json and parts/act-on-many.html. Do not edit.
-import type {} from '../act-on-many.js';
+import type {  } from '../act-on-many.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-count */

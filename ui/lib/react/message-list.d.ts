@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/message-list.json and parts/message-list.html. Do not edit.
-import type {} from '../message-list.js';
+import type {  } from '../message-list.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

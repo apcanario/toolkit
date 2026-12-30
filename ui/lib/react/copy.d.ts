@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/copy.json and parts/copy.html. Do not edit.
-import type {} from '../copy.js';
+import type {  } from '../copy.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the two; it is the part */

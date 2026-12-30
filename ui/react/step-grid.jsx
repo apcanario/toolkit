@@ -3,7 +3,7 @@ import { StepGrid, StepGridName, StepGridRow, StepGridStep } from './lib/react/s
 
 export function Example() {
   return (
-    <StepGrid data-beat="2" data-text={"{row}, step {step}"} aria-label="Beat">
+    <StepGrid data-beat="2" data-text={"{row}, step {step}"} aria-label="Beat" now={2}>
       <StepGridRow>
         <StepGridName>Kick</StepGridName>
         <StepGridStep aria-pressed="true">1</StepGridStep>

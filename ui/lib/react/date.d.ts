@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/date.json and parts/date.html. Do not edit.
-import type {} from '../date.js';
+import type {  } from '../date.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input, the button and the box; it is the part */

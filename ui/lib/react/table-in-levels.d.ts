@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/table-in-levels.json and parts/table-in-levels.html. Do not edit.
-import type {} from '../table-in-levels.js';
+import type {  } from '../table-in-levels.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. With an id when the app draws it again in its listener */

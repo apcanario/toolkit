@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/switch-field.json and parts/switch-field.html. Do not edit.
-import type {} from '../switch-field.js';
+import type {  } from '../switch-field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

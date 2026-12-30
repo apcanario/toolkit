@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/toast.json and parts/toast.html. Do not edit.
-import type {} from '../toast.js';
+import type {  } from '../toast.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an id, always in the page, one per page; it is the part and the live region. data-time in ms (6000); 0: it stays */

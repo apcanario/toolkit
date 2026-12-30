@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from parts/commands.json and parts/commands.html. Do not edit.
-import type {} from '../commands.js';
+import type {  } from '../commands.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native dialog with an id; it is the part */
-export declare const Commands: PartComponent<'commands', 'dialog'>;
+export declare const Commands: PartComponent<'commands', 'dialog', { shown?: boolean }>;
 /** optional, for the app can open it in code, and needed by each person with no keyboard: a native button outside it with data-opens="<id of the list>": for a finger, and for a person who does not know the key. More than one can open it */
 export declare const CommandsOpener: PartElementComponent<'commands', 'button'>;
 /** optional: a kbd in the opener or in an option: the keys as words, such as "Ctrl K". On a Mac the library writes ⌘ for Ctrl. It is told and not heard: the keys of a command are the app's work */

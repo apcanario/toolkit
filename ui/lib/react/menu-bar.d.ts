@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/menu-bar.json and parts/menu-bar.html. Do not edit.
-import type {} from '../menu-bar.js';
+import type {  } from '../menu-bar.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with a name (aria-label); it is the part */

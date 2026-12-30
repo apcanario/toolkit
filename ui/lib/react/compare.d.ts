@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/compare.json and parts/compare.html. Do not edit.
-import type {} from '../compare.js';
+import type {  } from '../compare.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with a name (aria-label or aria-labelledby); it is the part */

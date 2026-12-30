@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/help-button.json and parts/help-button.html. Do not edit.
-import type {} from '../help-button.js';
+import type {  } from '../help-button.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element that can hold a div; it is the part. It stands beside the name that it explains, or in a field after the input, and never in the label */

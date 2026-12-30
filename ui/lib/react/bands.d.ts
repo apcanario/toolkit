@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from instruments/bands.json and instruments/bands.html. Do not edit.
-import type {} from '../instruments/bands.js';
+import type {  } from '../instruments/bands.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an aria-label; it is the part. data-still: less motion. data-ring: how long a hit is seen, in seconds */

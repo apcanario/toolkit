@@ -1,14 +1,16 @@
 // Made by ui/react.mjs from parts/commands.html. Do not edit.
+import { useState } from 'react';
 import { Commands, CommandsClose, CommandsFound, CommandsGroup, CommandsHead, CommandsInput, CommandsKeys, CommandsLabel, CommandsList, CommandsName, CommandsNone, CommandsOpener, CommandsOption, CommandsSaid, CommandsWait, CommandsWhy, CommandsWord } from './lib/react/commands.js';
 
 export function Example() {
+  const [open, setOpen] = useState(false);
   return (
     <>
       <CommandsOpener data-opens="commands">
         {"Commands "}
         <CommandsKeys>Ctrl K</CommandsKeys>
       </CommandsOpener>
-      <Commands id="commands" data-key="k">
+      <Commands id="commands" data-key="k" shown={open} onPartchange={e => { if (e.detail.open !== undefined) setOpen(e.detail.open); }}>
         <CommandsHead>
           <CommandsLabel htmlFor="command">Find a command or a page</CommandsLabel>
           <CommandsInput id="command" />

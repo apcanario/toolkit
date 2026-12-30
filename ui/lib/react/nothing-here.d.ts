@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/nothing-here.json and parts/nothing-here.html. Do not edit.
-import type {} from '../nothing-here.js';
+import type {  } from '../nothing-here.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. A native section with aria-labelledby, or a div */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/machine-mark.json and parts/machine-mark.html. Do not edit.
-import type {} from '../machine-mark.js';
+import type {  } from '../machine-mark.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element that can hold a div; it is the part. It stands in or right after what the machine made. In a p take a span for it and for its box, and only spans in the box */

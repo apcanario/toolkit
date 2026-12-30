@@ -14,7 +14,7 @@ export function Example() {
             <EditInPlaceSign role="img" aria-label="Change" />
           </EditInPlaceShow>
           <EditInPlaceEdit hidden>
-            <FieldInput id="company" defaultValue="North Mill" required maxLength={60} />
+            <FieldInput id="company" type="text" defaultValue="North Mill" required maxLength={60} autoComplete="off" />
             <EditInPlaceSave aria-label="Save" />
             <EditInPlaceCancel aria-label="Cancel" />
           </EditInPlaceEdit>
@@ -35,7 +35,7 @@ export function Example() {
             <EditInPlaceSign role="img" aria-label="Change" />
           </EditInPlaceShow>
           <EditInPlaceEdit>
-            <FieldInput id="contact" defaultValue="Front desk" />
+            <FieldInput id="contact" type="text" defaultValue="Front desk" autoComplete="off" />
             <EditInPlaceSave aria-label="Save" />
             <EditInPlaceCancel aria-label="Cancel" />
           </EditInPlaceEdit>

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/picture-row.json and parts/picture-row.html. Do not edit.
-import type {} from '../picture-row.js';
+import type {  } from '../picture-row.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with role="group", named by aria-labelledby or aria-label; it is the part */

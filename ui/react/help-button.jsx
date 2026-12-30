@@ -6,7 +6,7 @@ export function Example() {
   return (
     <Field>
       <FieldLabel htmlFor="vat">VAT number</FieldLabel>
-      <FieldInput id="vat" />
+      <FieldInput id="vat" type="text" autoComplete="off" />
       <HelpButton>
         <HelpButtonOpener popoverTarget="vat-help" aria-label="Help: VAT number">?</HelpButtonOpener>
         <HelpButtonBox id="vat-help" data-from="end">

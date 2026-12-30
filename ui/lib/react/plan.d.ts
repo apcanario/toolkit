@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/plan.json and parts/plan.html. Do not edit.
-import type {} from '../plan.js';
+import type {  } from '../plan.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a figure, named by aria-labelledby or aria-label; it is the part */

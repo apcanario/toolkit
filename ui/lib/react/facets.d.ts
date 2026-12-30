@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/facets.json and instruments/facets.html. Do not edit.
-import type {} from '../instruments/facets.js';
+import type { fill } from '../instruments/facets.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an aria-label; it is the part. data-wide-from: from how many px the groups stand beside the list, 680 when it is not there */
-export declare const Facets: PartComponent<'facets', 'div'>;
+export declare const Facets: PartComponent<'facets', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** the line over the list */
 export declare const FacetsBar: PartElementComponent<'facets', 'div'>;
 /** the button of the sheet; the library names it and opens the sheet */

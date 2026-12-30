@@ -1,13 +1,15 @@
 // Made by ui/react.mjs from parts/pick-in-levels.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { PickInLevels, PickInLevelsBack, PickInLevelsBox, PickInLevelsEmpty, PickInLevelsFault, PickInLevelsHead, PickInLevelsInput, PickInLevelsLast, PickInLevelsLevel, PickInLevelsList, PickInLevelsOpener, PickInLevelsOption, PickInLevelsSaid, PickInLevelsUp, PickInLevelsWait, PickInLevelsWay } from './lib/react/pick-in-levels.js';
 
 export function Example() {
+  const [value, setValue] = useState('flores');
   return (
     <Field>
       <FieldLabel htmlFor="street">Street</FieldLabel>
       <PickInLevels>
-        <PickInLevelsInput id="street" name="street" defaultValue="flores" required />
+        <PickInLevelsInput id="street" name="street" required value={value} onInput={e => setValue(e.target.value)} />
         <PickInLevelsOpener>
           <PickInLevelsEmpty hidden>Choose a street</PickInLevelsEmpty>
           <PickInLevelsWay>Portugal, Porto,</PickInLevelsWay>

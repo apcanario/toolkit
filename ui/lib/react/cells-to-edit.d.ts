@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/cells-to-edit.json and parts/cells-to-edit.html. Do not edit.
-import type {} from '../cells-to-edit.js';
+import type {  } from '../cells-to-edit.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, round one `work-table`. Round `pick-rows` or `open-rows` when the rows have ticks or open */

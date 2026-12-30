@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/undo.json and parts/undo.html. Do not edit.
-import type {} from '../undo.js';
+import type {  } from '../undo.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with a name (aria-label or aria-labelledby): "Steps". It is the part */

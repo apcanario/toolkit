@@ -3,7 +3,7 @@ import { Stage, StageDown, StageFoot, StageLeft, StageLess, StageMore, StageMove
 
 export function Example() {
   return (
-    <Stage>
+    <Stage place={{ zoom: 1.5 }}>
       <StageSeen aria-hidden="true" />
       <StageView role="group" tabIndex={0} aria-label="The poster of the open house">
         <StageWork>

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/list-to-select.json and parts/list-to-select.html. Do not edit.
-import type {} from '../list-to-select.js';
+import type {  } from '../list-to-select.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a ul with a name (aria-label, or aria-labelledby). It is the part. With an id when the app draws it again in its listener */

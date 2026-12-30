@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from parts/side-panel.json and parts/side-panel.html. Do not edit.
-import type {} from '../side-panel.js';
+import type {  } from '../side-panel.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native dialog with an id, after the page; it is the part */
-export declare const SidePanel: PartComponent<'side-panel', 'dialog'>;
+export declare const SidePanel: PartComponent<'side-panel', 'dialog', { shown?: boolean }>;
 /** any element with the page and the panel in it, and nothing else: it puts them in one row. Not in the part */
 export declare const SidePanelFrame: PartElementComponent<'side-panel', 'div'>;
 /** what stays in use: an element of the frame, before the panel. Not in the part */

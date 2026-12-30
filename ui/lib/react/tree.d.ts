@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/tree.json and parts/tree.html. Do not edit.
-import type {} from '../tree.js';
+import type {  } from '../tree.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a ul with a name (aria-label). It is the part. With an id when the app draws it again in its listener */

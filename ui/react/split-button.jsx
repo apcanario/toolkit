@@ -7,7 +7,7 @@ export function Example() {
     <SplitButton>
       <SplitButtonMain data-part="button" data-kind="main">Send</SplitButtonMain>
       <SplitButtonMore data-part="button" data-kind="main" popoverTarget="ways" aria-label="Other ways to send" />
-      <Menu id="ways">
+      <Menu data-el="menu" id="ways">
         <MenuItem value="later">Send tomorrow</MenuItem>
         <MenuItem value="copy">Send with a copy to me</MenuItem>
         <MenuLine />

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/small-question.json and parts/small-question.html. Do not edit.
-import type {} from '../small-question.js';
+import type {  } from '../small-question.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native popover with an id: the attribute popover, with no value. It is the part. One for all things of a kind: it hangs on the button that was pressed. For a button in a dialog it stands in that dialog */

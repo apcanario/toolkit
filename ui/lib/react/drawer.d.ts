@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/drawer.json and parts/drawer.html. Do not edit.
-import type {} from '../drawer.js';
+import type {  } from '../drawer.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an id, best an aside with a name; it is the part */

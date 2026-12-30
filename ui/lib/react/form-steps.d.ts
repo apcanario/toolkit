@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/form-steps.json and parts/form-steps.html. Do not edit.
-import type {} from '../form-steps.js';
+import type {  } from '../form-steps.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a div round the steps and the form. It is the part. With an id when the app draws it again in its listener: by that the library finds the new one and brings the focus to its step */

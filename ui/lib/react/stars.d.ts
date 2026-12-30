@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/stars.json and parts/stars.html. Do not edit.
-import type {} from '../stars.js';
+import type {  } from '../stars.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** to give: a fieldset. To show: any element with data-kind="shown". It is the part */

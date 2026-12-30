@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/tag.json and parts/tag.html. Do not edit.
-import type {} from '../tag.js';
+import type {  } from '../tag.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. It can stand alone, or in a set. data-value: what it is for the app; with none it is its words */

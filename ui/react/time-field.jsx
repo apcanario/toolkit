@@ -1,13 +1,15 @@
 // Made by ui/react.mjs from parts/time-field.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { TimeField, TimeFieldBox, TimeFieldInput, TimeFieldList, TimeFieldOpener, TimeFieldOption } from './lib/react/time-field.js';
 
 export function Example() {
+  const [value, setValue] = useState('09:30');
   return (
     <Field>
       <FieldLabel htmlFor="pick-up">Pick-up</FieldLabel>
       <TimeField>
-        <TimeFieldInput id="pick-up" name="pick-up" min="08:00" max="17:00" defaultValue="09:30" required />
+        <TimeFieldInput id="pick-up" name="pick-up" min="08:00" max="17:00" required value={value} onInput={e => setValue(e.target.value)} />
         <TimeFieldOpener aria-label="Show the times" />
         <TimeFieldBox data-from="end">
           <TimeFieldList>

@@ -5,11 +5,11 @@ export function Example() {
   return (
     <>
       <MenuOpener data-part="button" popoverTarget="actions">Actions</MenuOpener>
-      <Menu id="actions">
+      <Menu data-el="menu" id="actions">
         <MenuItem value="rename">Rename</MenuItem>
         <MenuItem value="move" aria-disabled="true">Move</MenuItem>
         <MenuItem popoverTarget="send-to">Send to</MenuItem>
-        <Menu id="send-to">
+        <Menu data-el="menu" id="send-to">
           <MenuItem value="print">Printer</MenuItem>
           <MenuItem value="mail">Email</MenuItem>
         </Menu>

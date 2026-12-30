@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/theme.json and parts/theme.html. Do not edit.
-import type {} from '../theme.js';
+import type {  } from '../theme.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a button; it is the part */

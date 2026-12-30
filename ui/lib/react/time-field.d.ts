@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/time-field.json and parts/time-field.html. Do not edit.
-import type {} from '../time-field.js';
+import type {  } from '../time-field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input, the button and the box; it is the part */

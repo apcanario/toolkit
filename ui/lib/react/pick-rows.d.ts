@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/pick-rows.json and parts/pick-rows.html. Do not edit.
-import type {} from '../pick-rows.js';
+import type {  } from '../pick-rows.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-total */

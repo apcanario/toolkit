@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from parts/stage.json and parts/stage.html. Do not edit.
-import '../stage.js';
+import { place } from '../stage.js';
 import { element } from './part.js';
 
-export const Stage = /* @__PURE__ */ element('Stage', 'div', { 'data-part': 'stage', 'data-el': 'stage' });
+export const Stage = /* @__PURE__ */ element('Stage', 'div', { 'data-part': 'stage', 'data-el': 'stage' }, { place });
 export const StageSeen = /* @__PURE__ */ element('StageSeen', 'div', { 'data-el': 'seen' });
 export const StageView = /* @__PURE__ */ element('StageView', 'div', { 'data-el': 'view' });
 export const StageWork = /* @__PURE__ */ element('StageWork', 'div', { 'data-el': 'work' });

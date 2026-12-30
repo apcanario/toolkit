@@ -1,7 +1,9 @@
 // Made by ui/react.mjs from parts/checkbox.html. Do not edit.
+import { useState } from 'react';
 import { Checkbox, CheckboxBox, CheckboxItem, CheckboxLabel, CheckboxWords } from './lib/react/checkbox.js';
 
 export function Example() {
+  const [on, setOn] = useState(true);
   return (
     <Checkbox>
       <CheckboxLabel>Remind me of</CheckboxLabel>
@@ -10,7 +12,7 @@ export function Example() {
         <CheckboxWords>All three</CheckboxWords>
       </CheckboxItem>
       <CheckboxItem>
-        <CheckboxBox name="remind" value="stretch" defaultChecked />
+        <CheckboxBox name="remind" value="stretch" checked={on} onChange={e => setOn(e.target.checked)} />
         <CheckboxWords>Stretch</CheckboxWords>
       </CheckboxItem>
       <CheckboxItem>

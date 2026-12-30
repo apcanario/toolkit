@@ -1,10 +1,12 @@
 // Made by ui/react.mjs from parts/contents.html. Do not edit.
+import { useState } from 'react';
 import { Contents, ContentsLink, ContentsPane } from './lib/react/contents.js';
 
 export function Example() {
+  const [at, setAt] = useState(1);
   return (
     <>
-      <Contents data-at="1" data-follow aria-label="On this page">
+      <Contents data-follow aria-label="On this page" data-at={at} onPartchange={e => setAt(e.detail.at)}>
         <ContentsLink href="#c-land">The land</ContentsLink>
         <ContentsLink href="#c-river">The river</ContentsLink>
         <ContentsLink href="#c-city">The city</ContentsLink>

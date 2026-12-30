@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/any-colour.json and parts/any-colour.html. Do not edit.
-import type {} from '../any-colour.js';
+import type {  } from '../any-colour.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the button, the box and the input; it is the part */

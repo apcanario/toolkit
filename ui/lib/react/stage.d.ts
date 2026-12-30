@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from parts/stage.json and parts/stage.html. Do not edit.
-import type {} from '../stage.js';
+import type { place } from '../stage.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */
-export declare const Stage: PartComponent<'stage', 'div'>;
+export declare const Stage: PartComponent<'stage', 'div', { place?: Parameters<typeof place>[1] }>;
 /** optional: an empty element with aria-hidden="true", before view: the edge round the place, and the two lines that say which piece one sees */
 export declare const StageSeen: PartElementComponent<'stage', 'div'>;
 /** any element with a name (aria-label or aria-labelledby) that says what lies there: "The report, page 3 of 12". It is the place, takes the focus and is one stop of the Tab key */

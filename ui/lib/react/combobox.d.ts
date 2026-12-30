@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/combobox.json and parts/combobox.html. Do not edit.
-import type {} from '../combobox.js';
+import type {  } from '../combobox.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with an input, its list, and the value that goes out */

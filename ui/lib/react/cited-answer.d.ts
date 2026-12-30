@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/cited-answer.json and instruments/cited-answer.html. Do not edit.
-import type {} from '../instruments/cited-answer.js';
+import type { fill } from '../instruments/cited-answer.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** an article with an aria-label; it is the part */
-export declare const CitedAnswer: PartComponent<'cited-answer', 'article'>;
+export declare const CitedAnswer: PartComponent<'cited-answer', 'article', { fill?: Parameters<typeof fill>[1] }>;
 /** the text; the library writes it, or the app has it there */
 export declare const CitedAnswerText: PartElementComponent<'cited-answer', 'div'>;
 /** optional: a dialog, the part sheet, in which a source opens; with none the app opens it in a way of its own */

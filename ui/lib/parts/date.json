@@ -42,7 +42,7 @@
     "input, change": "native, and the same two after a day was picked in the box",
     "sync(part)": "the app calls it after it writes value, min, max, readOnly or data-off in code"
   },
-  "types": { "partchange": ["{ open: boolean }"], "of": ["month", "field"] },
+  "types": { "partchange": ["{ open: boolean }"], "of": ["month", "field"], "value": {"in": "input", "name": "value", "is": "input"} },
   "keys": {
     "Tab": "native: through the day, the month and the year of the input, and to the button. In the box the two buttons of the month and one stop in the days; when the focus leaves the box, it closes",
     "Enter, Space": "on the button: opens the box, with the focus on the day of the input, or on today. On a day: picks it, and the box closes",

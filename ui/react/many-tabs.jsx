@@ -1,22 +1,24 @@
 // Made by ui/react.mjs from parts/many-tabs.html. Do not edit.
+import { useState } from 'react';
 import { ManyTabs, ManyTabsMore, ManyTabsPanel } from './lib/react/many-tabs.js';
 import { Tabs, TabsTab } from './lib/react/tabs.js';
 import { Menu, MenuItem } from './lib/react/menu.js';
 
 export function Example() {
+  const [value, setValue] = useState('facts');
   return (
     <>
-      <ManyTabs>
+      <ManyTabs onPartchange={e => { if (e.detail.value !== undefined) setValue(e.detail.value); }}>
         <Tabs aria-label="Mill Bakery">
-          <TabsTab value="facts" aria-controls="of-facts" aria-selected="true">Facts</TabsTab>
-          <TabsTab value="people" aria-controls="of-people">People</TabsTab>
-          <TabsTab value="invoices" aria-controls="of-invoices">Invoices</TabsTab>
-          <TabsTab value="orders" aria-controls="of-orders">Orders</TabsTab>
-          <TabsTab value="prices" aria-controls="of-prices">Prices</TabsTab>
-          <TabsTab value="letters" aria-controls="of-letters">Letters</TabsTab>
+          <TabsTab value="facts" aria-controls="of-facts" aria-selected={value === 'facts'}>Facts</TabsTab>
+          <TabsTab value="people" aria-controls="of-people" aria-selected={value === 'people'}>People</TabsTab>
+          <TabsTab value="invoices" aria-controls="of-invoices" aria-selected={value === 'invoices'}>Invoices</TabsTab>
+          <TabsTab value="orders" aria-controls="of-orders" aria-selected={value === 'orders'}>Orders</TabsTab>
+          <TabsTab value="prices" aria-controls="of-prices" aria-selected={value === 'prices'}>Prices</TabsTab>
+          <TabsTab value="letters" aria-controls="of-letters" aria-selected={value === 'letters'}>Letters</TabsTab>
         </Tabs>
         <ManyTabsMore popoverTarget="more-tabs" data-away>More</ManyTabsMore>
-        <Menu id="more-tabs">
+        <Menu data-el="menu" id="more-tabs">
           <MenuItem value="facts">Facts</MenuItem>
           <MenuItem value="people">People</MenuItem>
           <MenuItem value="invoices">Invoices</MenuItem>

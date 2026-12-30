@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/alert.json and parts/alert.html. Do not edit.
-import type {} from '../alert.js';
+import type {  } from '../alert.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-kind */

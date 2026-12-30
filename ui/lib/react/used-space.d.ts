@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/used-space.json and parts/used-space.html. Do not edit.
-import type {} from '../used-space.js';
+import type {  } from '../used-space.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

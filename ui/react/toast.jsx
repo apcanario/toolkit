@@ -5,12 +5,12 @@ import { Toast, ToastAction, ToastClose, ToastNote, ToastText } from './lib/reac
 export function Example() {
   return (
     <>
-      <Button data-el="opener" data-toasts="saved" data-text="Saved to Friday">Save</Button>
+      <Button type="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday">Save</Button>
       <Toast id="saved">
         <ToastNote>
           <ToastText>Saved</ToastText>
-          <ToastAction>Undo</ToastAction>
-          <ToastClose data-kind="quiet" data-sign="cross" aria-label="Close" />
+          <ToastAction data-part="button">Undo</ToastAction>
+          <ToastClose data-part="button" data-kind="quiet" data-sign="cross" aria-label="Close" />
         </ToastNote>
       </Toast>
     </>

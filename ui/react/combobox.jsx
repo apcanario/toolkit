@@ -1,13 +1,15 @@
 // Made by ui/react.mjs from parts/combobox.html. Do not edit.
+import { useState } from 'react';
 import { Combobox, ComboboxBox, ComboboxError, ComboboxHint, ComboboxInput, ComboboxLabel, ComboboxList, ComboboxNone, ComboboxOpen, ComboboxOption, ComboboxSaid, ComboboxValue, ComboboxWait } from './lib/react/combobox.js';
 
 export function Example() {
+  const [value, setValue] = useState('opo');
   return (
-    <Combobox>
+    <Combobox onPartchange={e => { if (e.detail.value !== undefined) setValue(e.detail.value); }}>
       <ComboboxLabel htmlFor="town">Town</ComboboxLabel>
       <ComboboxInput id="town" defaultValue="Porto" required />
       <ComboboxOpen aria-label="Show the towns" />
-      <ComboboxValue name="town" defaultValue="opo" hidden />
+      <ComboboxValue name="town" hidden value={value} />
       <ComboboxHint>Type a few letters.</ComboboxHint>
       <ComboboxError hidden>Choose a town from the list.</ComboboxError>
       <ComboboxBox id="towns">

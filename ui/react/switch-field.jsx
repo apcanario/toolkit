@@ -1,13 +1,15 @@
 // Made by ui/react.mjs from parts/switch-field.html. Do not edit.
+import { useState } from 'react';
 import { SwitchField, SwitchFieldError, SwitchFieldHint, SwitchFieldInput, SwitchFieldItem, SwitchFieldWords } from './lib/react/switch-field.js';
 
 export function Example() {
+  const [on, setOn] = useState(true);
   return (
     <>
       <SwitchField>
         <SwitchFieldItem>
           <SwitchFieldWords>Someone is at home</SwitchFieldWords>
-          <SwitchFieldInput role="switch" name="home" required defaultChecked />
+          <SwitchFieldInput role="switch" name="home" required checked={on} onChange={e => setOn(e.target.checked)} />
         </SwitchFieldItem>
         <SwitchFieldHint>The driver rings one time</SwitchFieldHint>
         <SwitchFieldError hidden>Someone must be there to sign</SwitchFieldError>

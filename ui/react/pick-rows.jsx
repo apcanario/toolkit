@@ -105,11 +105,11 @@ export function Example() {
         <ActOnManyClear aria-label="Take all ticks away" />
         <ActOnManyEvery hidden>All 214</ActOnManyEvery>
         <Toolbar aria-label="For the ticked invoices">
-          <Button data-el="tool" value="remind">Remind</Button>
-          <Button data-el="tool" value="paid">Mark as paid</Button>
-          <Button data-el="tool" value="void">Make void</Button>
-          <Button data-el="more" popoverTarget="pick-rest" data-away>More</Button>
-          <Menu id="pick-rest">
+          <Button type="button" data-el="tool" value="remind">Remind</Button>
+          <Button type="button" data-el="tool" value="paid">Mark as paid</Button>
+          <Button type="button" data-el="tool" value="void">Make void</Button>
+          <Button type="button" data-el="more" popoverTarget="pick-rest" data-away>More</Button>
+          <Menu data-el="menu" id="pick-rest">
             <MenuItem value="remind">Remind</MenuItem>
             <MenuItem value="paid">Mark as paid</MenuItem>
             <MenuItem value="void">Make void</MenuItem>

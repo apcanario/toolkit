@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/month.json and parts/month.html. Do not edit.
-import type {} from '../month.js';
+import type {  } from '../month.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part, and it is heard as a group. aria-label says what the day is for; with none it has the name of the month */

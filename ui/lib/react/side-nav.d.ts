@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/side-nav.json and parts/side-nav.html. Do not edit.
-import type {} from '../side-nav.js';
+import type {  } from '../side-nav.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native nav with an id and a name of its own (aria-label). It is the part */

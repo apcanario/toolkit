@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/trail-reader.json and instruments/trail-reader.html. Do not edit.
-import type {} from '../instruments/trail-reader.js';
+import type { fill } from '../instruments/trail-reader.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** an aside with an aria-label, and hidden; it is the part */
-export declare const TrailReader: PartComponent<'trail-reader', 'aside'>;
+export declare const TrailReader: PartComponent<'trail-reader', 'aside', { fill?: Parameters<typeof fill>[1] }>;
 /** the box round the list and the reader; the library gives it its place, the app its height */
 export declare const TrailReaderStage: PartElementComponent<'trail-reader', 'div'>;
 /** what stays: the list or the map of the app */

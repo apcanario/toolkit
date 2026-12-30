@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/code-block.json and parts/code-block.html. Do not edit.
-import type {} from '../code-block.js';
+import type {  } from '../code-block.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the box, as a figure; it is the part. data-language: what the code is. data-numbers: with a number for each line */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/app-message.json and parts/app-message.html. Do not edit.
-import type {} from '../app-message.js';
+import type {  } from '../app-message.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a div; it is the part and the place, one for a page, the first thing in body. It is in the page from the start, also when there is nothing to say */

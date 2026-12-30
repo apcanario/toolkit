@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/foot-bar.json and parts/foot-bar.html. Do not edit.
-import type {} from '../foot-bar.js';
+import type {  } from '../foot-bar.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a nav with an aria-label; it is the part. As a child of the body, there the page keeps its last row clear of it */

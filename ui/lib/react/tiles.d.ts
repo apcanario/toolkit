@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/tiles.json and parts/tiles.html. Do not edit.
-import type {} from '../tiles.js';
+import type {  } from '../tiles.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the tiles; it is the part */

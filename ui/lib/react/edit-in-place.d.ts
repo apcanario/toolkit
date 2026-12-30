@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/edit-in-place.json and parts/edit-in-place.html. Do not edit.
-import type {} from '../edit-in-place.js';
+import type {  } from '../edit-in-place.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part */

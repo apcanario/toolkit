@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/upload.json and parts/upload.html. Do not edit.
-import type {} from '../upload.js';
+import type {  } from '../upload.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part */

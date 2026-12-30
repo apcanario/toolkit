@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/row.json and parts/row.html. Do not edit.
-import type {} from '../row.js';
+import type {  } from '../row.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** li; it is the part. One that acts has one a or button in it */

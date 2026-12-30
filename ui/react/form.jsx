@@ -22,7 +22,7 @@ export function Example() {
         <FormFields data-columns="2">
           <Field>
             <FieldLabel htmlFor="firm">Name</FieldLabel>
-            <FieldInput id="firm" name="firm" required />
+            <FieldInput id="firm" name="firm" type="text" required autoComplete="off" />
             <FieldError hidden>Write the name</FieldError>
           </Field>
           <Field>
@@ -30,7 +30,7 @@ export function Example() {
               {"Number "}
               <FormMark>(optional)</FormMark>
             </FieldLabel>
-            <FieldInput id="ref" name="ref" />
+            <FieldInput id="ref" name="ref" type="text" autoComplete="off" />
           </Field>
         </FormFields>
       </FormGroup>
@@ -39,7 +39,7 @@ export function Example() {
         <FormFields>
           <Field>
             <FieldLabel htmlFor="mail">Email</FieldLabel>
-            <FieldInput id="mail" name="mail" type="email" required />
+            <FieldInput id="mail" name="mail" type="email" required autoComplete="off" />
             <FieldError hidden>Write the whole address, with its @</FieldError>
           </Field>
         </FormFields>

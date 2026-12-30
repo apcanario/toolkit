@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/disclosure.json and parts/disclosure.html. Do not edit.
-import type {} from '../disclosure.js';
+import type {  } from '../disclosure.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native details; it is the part. The same `name` on some of them: one is open at a time */

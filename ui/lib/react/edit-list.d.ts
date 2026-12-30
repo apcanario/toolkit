@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/edit-list.json and parts/edit-list.html. Do not edit.
-import type {} from '../edit-list.js';
+import type {  } from '../edit-list.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element, named by aria-label; it is the part */

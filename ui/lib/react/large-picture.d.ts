@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/large-picture.json and parts/large-picture.html. Do not edit.
-import type {} from '../large-picture.js';
+import type {  } from '../large-picture.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

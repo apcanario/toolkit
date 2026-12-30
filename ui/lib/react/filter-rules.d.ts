@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/filter-rules.json and parts/filter-rules.html. Do not edit.
-import type {} from '../filter-rules.js';
+import type {  } from '../filter-rules.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with role="group" and a name (aria-label); it is the part */

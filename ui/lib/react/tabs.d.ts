@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/tabs.json and parts/tabs.html. Do not edit.
-import type {} from '../tabs.js';
+import type {  } from '../tabs.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, named by aria-label */

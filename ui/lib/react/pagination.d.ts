@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/pagination.json and parts/pagination.html. Do not edit.
-import type {} from '../pagination.js';
+import type {  } from '../pagination.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native nav with a name (aria-label). It is the part: data-at, from 1, and data-count, how many pages there are. With no data-count nobody knows how many */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/error-page.json and parts/error-page.html. Do not edit.
-import type {} from '../error-page.js';
+import type {  } from '../error-page.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a section, or a div in main; it is the part, with data-kind */

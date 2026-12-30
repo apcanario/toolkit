@@ -3,4 +3,4 @@
 import '../button.js';
 import { element } from './part.js';
 
-export const Button = /* @__PURE__ */ element('Button', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'button' });
+export const Button = /* @__PURE__ */ element('Button', 'button', { 'data-part': 'button' });

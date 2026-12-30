@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/danger.json and parts/danger.html. Do not edit.
-import type {} from '../danger.js';
+import type {  } from '../danger.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

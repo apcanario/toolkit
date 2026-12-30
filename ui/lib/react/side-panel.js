@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from parts/side-panel.json and parts/side-panel.html. Do not edit.
-import '../side-panel.js';
-import { element } from './part.js';
+import { show, hide } from '../side-panel.js';
+import { element, shows } from './part.js';
 
-export const SidePanel = /* @__PURE__ */ element('SidePanel', 'dialog', { 'data-part': 'side-panel', 'data-el': 'side-panel' });
+export const SidePanel = /* @__PURE__ */ element('SidePanel', 'dialog', { 'data-part': 'side-panel', 'data-el': 'side-panel' }, { shown: shows(show, hide) });
 export const SidePanelFrame = /* @__PURE__ */ element('SidePanelFrame', 'div', { 'data-el': 'frame' });
 export const SidePanelPage = /* @__PURE__ */ element('SidePanelPage', 'div', { 'data-el': 'page' });
 export const SidePanelHead = /* @__PURE__ */ element('SidePanelHead', 'div', { 'data-el': 'head' });

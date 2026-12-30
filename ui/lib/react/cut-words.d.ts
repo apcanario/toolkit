@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/cut-words.json and parts/cut-words.html. Do not edit.
-import type {} from '../cut-words.js';
+import type {  } from '../cut-words.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any block; it is the part */

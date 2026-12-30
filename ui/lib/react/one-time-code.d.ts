@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/one-time-code.json and parts/one-time-code.html. Do not edit.
-import type {} from '../one-time-code.js';
+import type {  } from '../one-time-code.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input and its cells; it is the part. Optional: data-takes="letters" for a code of letters and digits */

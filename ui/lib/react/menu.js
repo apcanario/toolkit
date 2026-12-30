@@ -3,7 +3,7 @@
 import '../menu.js';
 import { element } from './part.js';
 
-export const Menu = /* @__PURE__ */ element('Menu', 'div', { popover: '', 'data-part': 'menu', 'data-el': 'menu' });
+export const Menu = /* @__PURE__ */ element('Menu', 'div', { popover: '', 'data-part': 'menu' });
 export const MenuOpener = /* @__PURE__ */ element('MenuOpener', 'button', { type: 'button', 'data-el': 'opener' });
 export const MenuItem = /* @__PURE__ */ element('MenuItem', 'button', { type: 'button', 'data-el': 'item' });
 export const MenuLine = /* @__PURE__ */ element('MenuLine', 'hr', { 'data-el': 'line' });

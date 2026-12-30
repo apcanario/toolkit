@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/line-in-place.json and instruments/line-in-place.html. Do not edit.
-import type {} from '../instruments/line-in-place.js';
+import type { fill } from '../instruments/line-in-place.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a section with an aria-label; it is the part */
-export declare const LineInPlace: PartComponent<'line-in-place', 'section'>;
+export declare const LineInPlace: PartComponent<'line-in-place', 'section', { fill?: Parameters<typeof fill>[1] }>;
 /** what scrolls when the part stands in a box with a height */
 export declare const LineInPlaceScroll: PartElementComponent<'line-in-place', 'div'>;
 /** empty: the library writes the lines in it */

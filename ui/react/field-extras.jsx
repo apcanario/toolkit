@@ -1,8 +1,10 @@
 // Made by ui/react.mjs from parts/field-extras.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { FieldExtras, FieldExtrasAfter, FieldExtrasBefore, FieldExtrasInput, FieldExtrasShow } from './lib/react/field-extras.js';
 
 export function Example() {
+  const [value, setValue] = useState('240.00');
   return (
     <>
       <Field>
@@ -15,8 +17,8 @@ export function Example() {
             inputMode="decimal"
             pattern={"[0-9]+([.,][0-9]{1,2})?"}
             required
-            defaultValue="240.00"
             autoComplete="off"
+            value={value} onInput={e => setValue(e.target.value)}
           />
         </FieldExtras>
         <FieldHint>With or without cents</FieldHint>

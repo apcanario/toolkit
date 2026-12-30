@@ -9,7 +9,7 @@ export function Example() {
         <CodeBlockName>hi.js</CodeBlockName>
         <CodeBlockBox dir="ltr" tabIndex={0} role="group" aria-label="Code, hi.js">
           <CodeBlockNumbers aria-hidden="true" />
-          <CodeBlockText>{"// greet by name function hi(n) { return `Hi, ${n}`; } hi('Pedro'); // 1 "}</CodeBlockText>
+          <CodeBlockText>{"// greet by name\nfunction hi(n) {\n  return `Hi, ${n}`;\n}\nhi('Pedro'); // 1\n"}</CodeBlockText>
         </CodeBlockBox>
       </CodeBlock>
       <CopyButton>Copy code</CopyButton>

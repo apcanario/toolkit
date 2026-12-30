@@ -26,7 +26,7 @@
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": { "partchange": "at the part, before it changes. {value, open, item}: a branch opens or closes. {value, on: true, item}: one is chosen; not when it was chosen already. preventDefault() keeps it as it is. To bring what is in a branch when it opens: set aria-busy=\"true\" on item, write the nodes into its group, which comes after item, and take aria-busy away" },
-  "types": { "partchange": ["{ value: string, open: boolean, item: HTMLElement }", "{ value: string, on: true, item: HTMLElement }"] },
+  "types": { "partchange": ["{ value: string, open: boolean, item: HTMLElement }", "{ value: string, on: true, item: HTMLElement }"], "value": {"in": "line", "name": "aria-selected", "is": "value"} },
   "keys": {
     "Tab": "one stop: at the chosen one, or at the closed branch that holds it, or at the first one",
     "ArrowDown, ArrowUp": "to the next one that is in view, and to the one before; at the ends it stops",

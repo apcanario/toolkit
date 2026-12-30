@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/field-extras.json and parts/field-extras.html. Do not edit.
-import type {} from '../field-extras.js';
+import type {  } from '../field-extras.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input and what stands beside it; it is the part */

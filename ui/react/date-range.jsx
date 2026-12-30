@@ -1,14 +1,16 @@
 // Made by ui/react.mjs from parts/date-range.html. Do not edit.
+import { useState } from 'react';
 import { DateRange, DateRangeAfter, DateRangeBefore, DateRangeBox, DateRangeDay, DateRangeDays, DateRangeFrom, DateRangeMonth, DateRangeName, DateRangeOpener, DateRangePickFrom, DateRangePickTo, DateRangeSaid, DateRangeTo, DateRangeWeekday } from './lib/react/date-range.js';
 import { FieldError, FieldInput, FieldLabel } from './lib/react/field.js';
 
 export function Example() {
+  const [value, setValue] = useState('2026-12-07');
   return (
     <DateRange>
       <DateRangeName>Report</DateRangeName>
       <DateRangeFrom>
         <FieldLabel htmlFor="report-from">From</FieldLabel>
-        <FieldInput id="report-from" name="from" type="date" min="2026-01-01" max="2027-12-31" defaultValue="2026-12-07" />
+        <FieldInput id="report-from" name="from" type="date" min="2026-01-01" max="2027-12-31" value={value} onInput={e => setValue(e.target.value)} />
         <FieldError hidden>Write a day in 2026 or 2027</FieldError>
       </DateRangeFrom>
       <DateRangeTo>

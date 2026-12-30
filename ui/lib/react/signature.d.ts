@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/signature.json and parts/signature.html. Do not edit.
-import type {} from '../signature.js';
+import type {  } from '../signature.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a fieldset; it is the part. disabled when nobody may sign now */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/reader.json and parts/reader.html. Do not edit.
-import type {} from '../reader.js';
+import type {  } from '../reader.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the text and its bar; it is the part */

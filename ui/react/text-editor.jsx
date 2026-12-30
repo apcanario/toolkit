@@ -1,20 +1,17 @@
 // Made by ui/react.mjs from parts/text-editor.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { TextEditor, TextEditorAddress, TextEditorArea, TextEditorBox, TextEditorInput, TextEditorLost, TextEditorMore, TextEditorPut, TextEditorRefused, TextEditorRemove, TextEditorTool } from './lib/react/text-editor.js';
 import { Toolbar, ToolbarLine } from './lib/react/toolbar.js';
 import { Menu, MenuItem, MenuLine } from './lib/react/menu.js';
 
 export function Example() {
+  const [html, setHtml] = useState('<h3>Morning shift</h3><p>The new oven is <strong>two degrees too hot</strong>. Bake ten minutes less.</p><ul><li>Rye bread: sold out at ten</li><li>Oat rolls: <a href="https://mill.example/oats">order more flour</a></li></ul>');
   return (
     <Field>
       <FieldLabel htmlFor="report">Report of the day</FieldLabel>
-      <TextEditor>
-        <TextEditorInput
-          id="report"
-          name="report"
-          required
-          defaultValue={"<h3>Morning shift</h3><p>The new oven is <strong>two degrees too hot</strong>. Bake ten minutes less.</p><ul><li>Rye bread: sold out at ten</li><li>Oat rolls: <a href=\"https://mill.example/oats\">order more flour</a></li></ul>"}
-        />
+      <TextEditor onPartchange={e => { if (e.detail.html !== undefined) setHtml(e.detail.html); }}>
+        <TextEditorInput id="report" name="report" required value={html} />
         <Toolbar aria-label="Form of the text">
           <TextEditorTool value="bold" aria-pressed="false">Bold</TextEditorTool>
           <TextEditorTool value="italic" aria-pressed="false">Italic</TextEditorTool>
@@ -27,7 +24,7 @@ export function Example() {
           <TextEditorTool value="undo" aria-disabled="true">Undo</TextEditorTool>
           <TextEditorTool value="redo" aria-disabled="true">Redo</TextEditorTool>
           <TextEditorMore popoverTarget="report-more" data-away>More</TextEditorMore>
-          <Menu id="report-more">
+          <Menu data-el="menu" id="report-more">
             <MenuItem value="italic" aria-checked="false">Italic</MenuItem>
             <MenuLine />
             <MenuItem value="heading" aria-checked="false">Heading</MenuItem>

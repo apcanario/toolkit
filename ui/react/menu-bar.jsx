@@ -6,12 +6,12 @@ export function Example() {
   return (
     <MenuBar aria-label="Drawing">
       <MenuBarOpener popoverTarget="file">File</MenuBarOpener>
-      <Menu id="file">
+      <Menu data-el="menu" id="file">
         <MenuItem value="open">Open…</MenuItem>
         <MenuItem popoverTarget="save-as">Save as</MenuItem>
-        <Menu id="save-as">
+        <Menu data-el="menu" id="save-as">
           <MenuItem popoverTarget="picture">Picture</MenuItem>
-          <Menu id="picture">
+          <Menu data-el="menu" id="picture">
             <MenuItem value="small">Small</MenuItem>
             <MenuItem value="large">Large</MenuItem>
           </Menu>
@@ -19,12 +19,12 @@ export function Example() {
         </Menu>
       </Menu>
       <MenuBarOpener popoverTarget="edit">Edit</MenuBarOpener>
-      <Menu id="edit">
+      <Menu data-el="menu" id="edit">
         <MenuItem value="undo" aria-disabled="true">Undo</MenuItem>
         <MenuItem value="copy">Copy</MenuItem>
       </Menu>
       <MenuBarOpener popoverTarget="view">View</MenuBarOpener>
-      <Menu id="view">
+      <Menu data-el="menu" id="view">
         <MenuItem value="grid" aria-checked="true">Show the grid</MenuItem>
         <MenuItem value="rulers" aria-checked="false">Show the rulers</MenuItem>
       </Menu>

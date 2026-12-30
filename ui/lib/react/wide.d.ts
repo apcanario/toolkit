@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/wide.json and parts/wide.html. Do not edit.
-import type {} from '../wide.js';
+import type {  } from '../wide.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. Give it a name (aria-label): then it is a stop for the keyboard when there is more */

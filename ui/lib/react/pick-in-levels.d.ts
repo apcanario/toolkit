@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/pick-in-levels.json and parts/pick-in-levels.html. Do not edit.
-import type {} from '../pick-in-levels.js';
+import type {  } from '../pick-in-levels.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input, the button and the box; it is the part */

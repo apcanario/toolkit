@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/grey-forms.json and parts/grey-forms.html. Do not edit.
-import type {} from '../grey-forms.js';
+import type {  } from '../grey-forms.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a block round all of it; it is the part, with data-is */

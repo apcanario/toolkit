@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/popover.json and parts/popover.html. Do not edit.
-import type {} from '../popover.js';
+import type {  } from '../popover.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native popover with an id: the attribute popover, with no value. It is the part. It can stand anywhere in the page; for a button in a dialog it stands in that dialog */

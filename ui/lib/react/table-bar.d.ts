@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/table-bar.json and parts/table-bar.html. Do not edit.
-import type {} from '../table-bar.js';
+import type {  } from '../table-bar.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with a name (aria-label) that says of what */

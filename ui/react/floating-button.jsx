@@ -6,10 +6,10 @@ import { Menu, MenuItem } from './lib/react/menu.js';
 export function Example() {
   return (
     <FloatingButton data-shrinks>
-      <Button data-kind="main" data-sign="plus" popoverTarget="begin">
+      <Button type="button" data-kind="main" data-sign="plus" data-el="button" popoverTarget="begin">
         <FloatingButtonWords>New</FloatingButtonWords>
       </Button>
-      <Menu id="begin" data-side="over" data-from="end">
+      <Menu data-el="menu" id="begin" data-side="over" data-from="end">
         <MenuItem value="order">Order</MenuItem>
         <MenuItem value="invoice">Invoice</MenuItem>
         <MenuItem value="customer">Customer</MenuItem>

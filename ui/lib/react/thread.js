@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/thread.json and instruments/thread.html. Do not edit.
-import '../instruments/thread.js';
+import { fill } from '../instruments/thread.js';
 import { element } from './part.js';
 
-export const Thread = /* @__PURE__ */ element('Thread', 'div', { 'data-part': 'thread', 'data-el': 'thread' });
+export const Thread = /* @__PURE__ */ element('Thread', 'div', { 'data-part': 'thread', 'data-el': 'thread' }, { fill });
 export const ThreadHead = /* @__PURE__ */ element('ThreadHead', 'div', { 'data-el': 'head' });
 export const ThreadTitle = /* @__PURE__ */ element('ThreadTitle', 'p', { 'data-el': 'title' });
 export const ThreadTurn = /* @__PURE__ */ element('ThreadTurn', 'button', { type: 'button', 'data-el': 'turn' });

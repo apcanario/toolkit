@@ -15,11 +15,11 @@ export function Example() {
           <SearchClear aria-label="Clear the search" />
         </Search>
         <Toolbar aria-label="Tools for the invoices">
-          <Button data-el="tool" value="filter">Filters</Button>
-          <Button data-el="tool" value="columns">Columns</Button>
-          <Button data-el="tool" value="export">Export</Button>
-          <Button data-el="more" popoverTarget="bar-rest" data-away>More</Button>
-          <Menu id="bar-rest">
+          <Button type="button" data-el="tool" value="filter">Filters</Button>
+          <Button type="button" data-el="tool" value="columns">Columns</Button>
+          <Button type="button" data-el="tool" value="export">Export</Button>
+          <Button type="button" data-el="more" popoverTarget="bar-rest" data-away>More</Button>
+          <Menu data-el="menu" id="bar-rest">
             <MenuItem value="columns">Columns</MenuItem>
             <MenuItem value="export">Export</MenuItem>
           </Menu>

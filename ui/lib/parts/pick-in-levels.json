@@ -58,7 +58,8 @@
   "types": {
     "partchange": ["{ value: string, way: string[], item: HTMLElement }", "{ into: string, way: string[], item: HTMLElement | null }", "{ open: boolean }"],
     "of": ["field"],
-    "listener": "{ until?: PromiseLike<unknown> }"
+    "listener": "{ until?: PromiseLike<unknown> }",
+    "value": {"in": "input", "name": "value", "is": "input"}
   },
   "keys": {
     "Tab": "native: one stop for the field. In the box one stop for all options, and one for back where it is there; when the focus leaves the box, it closes",

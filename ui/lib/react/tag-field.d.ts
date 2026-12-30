@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/tag-field.json and parts/tag-field.html. Do not edit.
-import type {} from '../tag-field.js';
+import type {  } from '../tag-field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in it, round the tags, the input and the button of the list; it is the part */

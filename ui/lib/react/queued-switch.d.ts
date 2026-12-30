@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from instruments/queued-switch.json and instruments/queued-switch.html. Do not edit.
-import type {} from '../instruments/queued-switch.js';
+import type {  } from '../instruments/queued-switch.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. aria-label: its name. data-words: "Off|On|Next bar", the three words */

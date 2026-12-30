@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/search.json and parts/search.html. Do not edit.
-import type {} from '../search.js';
+import type {  } from '../search.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a form with the role search, or a search element; it is the part */

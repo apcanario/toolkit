@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/filter-rail.json and instruments/filter-rail.html. Do not edit.
-import type {} from '../instruments/filter-rail.js';
+import type { fill } from '../instruments/filter-rail.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */
-export declare const FilterRail: PartComponent<'filter-rail', 'div'>;
+export declare const FilterRail: PartComponent<'filter-rail', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** the button that opens the list */
 export declare const FilterRailRail: PartElementComponent<'filter-rail', 'button'>;
 /** in rail, empty: the library writes a mark for each group */

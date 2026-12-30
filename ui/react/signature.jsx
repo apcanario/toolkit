@@ -1,7 +1,9 @@
 // Made by ui/react.mjs from parts/signature.html. Do not edit.
+import { useState } from 'react';
 import { Signature, SignatureClear, SignatureFoot, SignatureHint, SignatureInput, SignatureLabel, SignatureLine, SignatureName, SignaturePaper, SignatureTold, SignatureWay, SignatureWays, SignatureWords } from './lib/react/signature.js';
 
 export function Example() {
+  const [value, setValue] = useState('');
   return (
     <Signature>
       <SignatureLabel>Your signature</SignatureLabel>
@@ -30,7 +32,7 @@ export function Example() {
         <SignatureHint>Write on the line, with a finger, a pen or the mouse. Or type your name.</SignatureHint>
         <SignatureName>
           <span>Your name</span>
-          <SignatureInput maxLength={60} spellCheck="false" />
+          <SignatureInput maxLength={60} spellCheck="false" value={value} onInput={e => setValue(e.target.value)} />
         </SignatureName>
         <SignatureClear aria-disabled="true">Clear</SignatureClear>
       </SignatureFoot>

@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/film.json and instruments/film.html. Do not edit.
-import type {} from '../instruments/film.js';
+import type { fill } from '../instruments/film.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, and has the name of the film */
-export declare const Film: PartComponent<'film', 'div'>;
+export declare const Film: PartComponent<'film', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** what holds the place and the text */
 export declare const FilmBox: PartElementComponent<'film', 'div'>;
 /** empty: the place of the film */

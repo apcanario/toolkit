@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/handles.json and parts/handles.html. Do not edit.
-import type {} from '../handles.js';
+import type {  } from '../handles.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element, round the stage and the numbers; it is the part */

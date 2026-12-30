@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/several-notes.json and parts/several-notes.html. Do not edit.
-import type {} from '../several-notes.js';
+import type {  } from '../several-notes.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a section with an id and a name (aria-label), always in the page, one per page; it is the part. Put it soon after what opens it */

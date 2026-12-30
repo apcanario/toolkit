@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/history.json and parts/history.html. Do not edit.
-import type {} from '../history.js';
+import type {  } from '../history.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element, with a name (aria-labelledby or aria-label); it is the part */

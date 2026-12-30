@@ -19,7 +19,7 @@ export function Example() {
           <RightClickOpener value="rent" popoverTarget="file-actions" aria-label="Actions for Rent for March" />
         </RightClickThing>
       </ul>
-      <Menu id="file-actions">
+      <Menu data-el="menu" id="file-actions">
         <MenuItem value="open">Open</MenuItem>
         <MenuItem value="copy">Make a copy</MenuItem>
         <MenuLine />

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/count.json and parts/count.html. Do not edit.
-import type {} from '../count.js';
+import type {  } from '../count.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a span in its thing; it is the part. The app writes the number in data-count. With no `number` in it, it is a point */

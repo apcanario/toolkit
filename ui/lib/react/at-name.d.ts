@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/at-name.json and parts/at-name.html. Do not edit.
-import type {} from '../at-name.js';
+import type {  } from '../at-name.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field, round the input, the box and the line that is heard; it is the part */

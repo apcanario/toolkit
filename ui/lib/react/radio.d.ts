@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/radio.json and parts/radio.html. Do not edit.
-import type {} from '../radio.js';
+import type {  } from '../radio.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a fieldset; it is the part */

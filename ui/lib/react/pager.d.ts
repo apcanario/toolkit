@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/pager.json and parts/pager.html. Do not edit.
-import type {} from '../pager.js';
+import type {  } from '../pager.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, named by aria-label. data-at, and data-count when there is a last place */

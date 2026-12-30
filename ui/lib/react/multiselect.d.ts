@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/multiselect.json and parts/multiselect.html. Do not edit.
-import type {} from '../multiselect.js';
+import type {  } from '../multiselect.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with an input, its list, and the values that go out */

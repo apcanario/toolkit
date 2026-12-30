@@ -1,14 +1,16 @@
 // Made by ui/react.mjs from parts/date.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { Date, DateBox, DateInput, DateOpener } from './lib/react/date.js';
 import { Month, MonthAfter, MonthBefore, MonthDay, MonthDays, MonthTitle, MonthTop, MonthWeekday } from './lib/react/month.js';
 
 export function Example() {
+  const [value, setValue] = useState('2026-12-14');
   return (
     <Field>
       <FieldLabel htmlFor="begins">First day of work</FieldLabel>
       <Date>
-        <DateInput id="begins" name="begins" min="2026-01-01" max="2027-12-31" defaultValue="2026-12-14" />
+        <DateInput id="begins" name="begins" min="2026-01-01" max="2027-12-31" value={value} onInput={e => setValue(e.target.value)} />
         <DateOpener aria-label="Show the calendar" />
         <DateBox aria-label="First day of work" data-from="end">
           <Month aria-label="Calendar" data-off="6 7">

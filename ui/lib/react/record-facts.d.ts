@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/record-facts.json and parts/record-facts.html. Do not edit.
-import type {} from '../record-facts.js';
+import type {  } from '../record-facts.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. A section with aria-labelledby, or a div */

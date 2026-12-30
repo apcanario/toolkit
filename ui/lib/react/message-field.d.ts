@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/message-field.json and parts/message-field.html. Do not edit.
-import type {} from '../message-field.js';
+import type {  } from '../message-field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a form; it is the part */

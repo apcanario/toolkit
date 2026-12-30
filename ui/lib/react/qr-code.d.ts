@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/qr-code.json and parts/qr-code.html. Do not edit.
-import type {} from '../qr-code.js';
+import type {  } from '../qr-code.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a figure, named by aria-labelledby; it is the part */

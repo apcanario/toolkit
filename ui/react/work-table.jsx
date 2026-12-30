@@ -87,7 +87,7 @@ export function Example() {
       <WorkTableNone hidden>
         <NothingHereTitle>No invoices this year</NothingHereTitle>
         <NothingHereText>The first one comes with the first order.</NothingHereText>
-        <Button data-el="offer">Write an invoice</Button>
+        <Button type="button" data-el="offer">Write an invoice</Button>
       </WorkTableNone>
       <WorkTableFoot>
         <Waiting>
@@ -101,7 +101,7 @@ export function Example() {
         <WorkTableAgain hidden>Load again</WorkTableAgain>
         <WorkTableWhole aria-pressed="false">Whole words</WorkTableWhole>
       </WorkTableFoot>
-      <Menu id="row-actions">
+      <Menu data-el="menu" id="row-actions">
         <MenuItem value="open">Open</MenuItem>
         <MenuItem value="remind">Send a reminder</MenuItem>
         <MenuLine />

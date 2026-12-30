@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/form.json and parts/form.html. Do not edit.
-import type {} from '../form.js';
+import type {  } from '../form.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native form; it is the part */

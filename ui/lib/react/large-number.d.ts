@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/large-number.json and parts/large-number.html. Do not edit.
-import type {} from '../large-number.js';
+import type {  } from '../large-number.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element, as a div; it is the part. One that leads to its list is a native a, all of it */

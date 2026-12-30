@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/product-menu.json and parts/product-menu.html. Do not edit.
-import type {} from '../product-menu.js';
+import type {  } from '../product-menu.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element, as the first or the last one in the head of the app; it is the part */

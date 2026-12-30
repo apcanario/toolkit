@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/file-preview.json and parts/file-preview.html. Do not edit.
-import type {} from '../file-preview.js';
+import type {  } from '../file-preview.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part */

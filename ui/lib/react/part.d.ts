@@ -15,8 +15,8 @@ type Shared<T extends Tag, N extends PartName, E> = Omit<ComponentPropsWithoutRe
   [data: `data-${string}`]: string | number | boolean | null | undefined;
 };
 /** The component itself. */
-export interface PartComponent<N extends PartName, D extends Tag> {
-  <T extends Tag = D>(props: Shared<T, N, PartElement<N>>): ReactElement | null;
+export interface PartComponent<N extends PartName, D extends Tag, Own = {}> {
+  <T extends Tag = D>(props: Omit<Shared<T, N, PartElement<N>>, keyof Own> & Own): ReactElement | null;
   displayName?: string;
 }
 /** An element in it. */
@@ -24,4 +24,5 @@ export interface PartElementComponent<N extends PartName, D extends Tag> {
   <T extends Tag = D>(props: Shared<T, N, ElementOf<T>>): ReactElement | null;
   displayName?: string;
 }
-export declare function element(name: string, tag: Tag, fixed: Record<string, string>): PartComponent<PartName, Tag>;
+export declare function element(name: string, tag: Tag, fixed: Record<string, string>, calls?: Record<string, (el: never, value: never) => unknown>): PartComponent<PartName, Tag>;
+export declare function shows(show: (el: HTMLDialogElement, opener: Element | null) => unknown, hide?: (el: HTMLDialogElement) => unknown): (el: HTMLDialogElement, on: boolean) => void;

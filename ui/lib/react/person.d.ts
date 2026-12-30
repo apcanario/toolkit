@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/person.json and parts/person.html. Do not edit.
-import type {} from '../person.js';
+import type {  } from '../person.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a span; it is the part. With an id when the app draws all of it again */

@@ -1,9 +1,11 @@
 // Made by ui/react.mjs from parts/pagination.html. Do not edit.
+import { useState } from 'react';
 import { Pagination, PaginationGap, PaginationGo, PaginationInput, PaginationLabel, PaginationOutput, PaginationPage, PaginationPages, PaginationRows, PaginationSize, PaginationStep, PaginationTake } from './lib/react/pagination.js';
 
 export function Example() {
+  const [at, setAt] = useState(2);
   return (
-    <Pagination data-at="2" data-count="400" aria-label="Pages of invoices">
+    <Pagination data-count="400" aria-label="Pages of invoices" data-at={at} onPartchange={e => setAt(e.detail.at)}>
       <PaginationStep data-step="-1" aria-label="Page before" />
       <PaginationStep data-step="1" aria-label="Page after" />
       <PaginationPages data-text={"Page {at}"}>

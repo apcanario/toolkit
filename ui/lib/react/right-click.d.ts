@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/right-click.json and parts/right-click.html. Do not edit.
-import type {} from '../right-click.js';
+import type {  } from '../right-click.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the things and their menu; it is the part */

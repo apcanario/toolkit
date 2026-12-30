@@ -50,19 +50,19 @@ export function Example() {
         </StageView>
         <StageFoot>
           <div>
-            <Button data-el="less" data-sign="minus" aria-label="Smaller" />
+            <Button type="button" data-el="less" data-sign="minus" aria-label="Smaller" />
             <StageSize data-text={"{n} %"}>100 %</StageSize>
-            <Button data-el="more" data-sign="plus" aria-label="Larger" />
+            <Button type="button" data-el="more" data-sign="plus" aria-label="Larger" />
           </div>
           <div>
-            <Button data-el="whole">Whole</Button>
-            <Button data-el="wide">Width</Button>
+            <Button type="button" data-el="whole">Whole</Button>
+            <Button type="button" data-el="wide">Width</Button>
           </div>
           <StageMoves role="group" aria-label="Move the work">
-            <Button data-el="left" data-sign="left" aria-label="To the left" />
-            <Button data-el="up" data-sign="up" aria-label="Up" />
-            <Button data-el="down" data-sign="down" aria-label="Down" />
-            <Button data-el="right" data-sign="right" aria-label="To the right" />
+            <Button type="button" data-el="left" data-sign="left" aria-label="To the left" />
+            <Button type="button" data-el="up" data-sign="up" aria-label="Up" />
+            <Button type="button" data-el="down" data-sign="down" aria-label="Down" />
+            <Button type="button" data-el="right" data-sign="right" aria-label="To the right" />
           </StageMoves>
         </StageFoot>
       </Stage>

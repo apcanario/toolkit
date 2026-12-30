@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/continue.json and parts/continue.html. Do not edit.
-import type {} from '../continue.js';
+import type {  } from '../continue.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the links; it is the part */

@@ -3,7 +3,7 @@ import { Meter, MeterLevel, MeterPeak } from './lib/react/meter.js';
 
 export function Example() {
   return (
-    <Meter aria-label="Level">
+    <Meter aria-label="Level" level={0.4}>
       <MeterLevel />
       <MeterPeak />
     </Meter>

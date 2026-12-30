@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/split-button.json and parts/split-button.html. Do not edit.
-import type {} from '../split-button.js';
+import type {  } from '../split-button.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

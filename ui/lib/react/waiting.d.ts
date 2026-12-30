@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/waiting.json and parts/waiting.html. Do not edit.
-import type {} from '../waiting.js';
+import type {  } from '../waiting.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-is. In the page before the wait begins, and beside what loads, not in it */

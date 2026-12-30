@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/grouped-list.json and parts/grouped-list.html. Do not edit.
-import type {} from '../grouped-list.js';
+import type {  } from '../grouped-list.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. data-show: how many rows of a group are in view, 5 when it says nothing */

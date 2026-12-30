@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/chart.json and parts/chart.html. Do not edit.
-import type {} from '../chart.js';
+import type {  } from '../chart.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a figure with data-kind="lines", "bars" or "points", named by aria-labelledby or aria-label; it is the part */

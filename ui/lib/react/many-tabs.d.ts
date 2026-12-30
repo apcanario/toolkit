@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/many-tabs.json and parts/many-tabs.html. Do not edit.
-import type {} from '../many-tabs.js';
+import type {  } from '../many-tabs.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, a frame round the part tabs and the button of its menu */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/questions.json and parts/questions.html. Do not edit.
-import type {} from '../questions.js';
+import type {  } from '../questions.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** an ol; it is the part */

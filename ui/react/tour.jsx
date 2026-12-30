@@ -1,12 +1,14 @@
 // Made by ui/react.mjs from parts/tour.html. Do not edit.
+import { useState } from 'react';
 import { Tour, TourBack, TourClose, TourCount, TourDone, TourFoot, TourForward, TourHead, TourHeading, TourOpener, TourStep, TourSteps, TourText, TourThing } from './lib/react/tour.js';
 
 export function Example() {
+  const [open, setOpen] = useState(false);
   return (
     <>
       <TourOpener data-opens="round" id="show-round">Tour</TourOpener>
       <TourThing data-kind="main" id="new-order">New order</TourThing>
-      <Tour id="round">
+      <Tour id="round" shown={open} onPartchange={e => { if (e.detail.open !== undefined) setOpen(e.detail.open); }}>
         <TourHead>
           <TourCount data-text={"{at} of {all}"} />
           <TourClose aria-label="End the tour" />

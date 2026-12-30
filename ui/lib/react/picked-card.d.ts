@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from instruments/picked-card.json and instruments/picked-card.html. Do not edit.
-import type {} from '../instruments/picked-card.js';
+import type {  } from '../instruments/picked-card.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, and the place in which the card stands */

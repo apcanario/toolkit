@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/work-steps.json and instruments/work-steps.html. Do not edit.
-import '../instruments/work-steps.js';
+import { fill } from '../instruments/work-steps.js';
 import { element } from './part.js';
 
-export const WorkSteps = /* @__PURE__ */ element('WorkSteps', 'div', { 'data-part': 'work-steps', 'data-el': 'work-steps' });
+export const WorkSteps = /* @__PURE__ */ element('WorkSteps', 'div', { 'data-part': 'work-steps', 'data-el': 'work-steps' }, { fill });
 export const WorkStepsFold = /* @__PURE__ */ element('WorkStepsFold', 'details', { 'data-part': 'disclosure', 'data-el': 'fold' });
 export const WorkStepsHead = /* @__PURE__ */ element('WorkStepsHead', 'summary', { 'data-el': 'head' });
 export const WorkStepsSteps = /* @__PURE__ */ element('WorkStepsSteps', 'ol', { 'data-el': 'steps' });

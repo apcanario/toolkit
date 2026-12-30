@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/top-bar.json and parts/top-bar.html. Do not edit.
-import type {} from '../top-bar.js';
+import type {  } from '../top-bar.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native header, and a child of the body or of what holds the whole page: then it is the banner. It is the part */

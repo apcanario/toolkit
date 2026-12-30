@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/state.json and parts/state.html. Do not edit.
-import type {} from '../state.js';
+import type {  } from '../state.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element that holds words, as a span or an li; it is the part. Its words say the state, and data-kind says how a person should take it */

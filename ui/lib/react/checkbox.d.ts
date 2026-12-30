@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/checkbox.json and parts/checkbox.html. Do not edit.
-import type {} from '../checkbox.js';
+import type {  } from '../checkbox.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a fieldset; it is the part. For one box alone any element */

@@ -1,10 +1,19 @@
 // Made by ui/react.mjs from parts/month.html. Do not edit.
+import { useState } from 'react';
 import { Month, MonthAfter, MonthBefore, MonthDay, MonthDays, MonthInput, MonthTitle, MonthTop, MonthWeekday } from './lib/react/month.js';
 
 export function Example() {
+  const [value, setValue] = useState('2026-12-16');
   return (
     <Month aria-label="Day of the visit" data-off="7 2026-12-24 2026-12-25">
-      <MonthInput name="visit" min="2026-01-01" max="2027-12-31" defaultValue="2026-12-16" aria-label="Day of the visit" hidden />
+      <MonthInput
+        name="visit"
+        min="2026-01-01"
+        max="2027-12-31"
+        aria-label="Day of the visit"
+        hidden
+        value={value} onInput={e => setValue(e.target.value)}
+      />
       <MonthTop>
         <MonthBefore aria-label="Month before" />
         <MonthTitle aria-live="polite">December 2026</MonthTitle>

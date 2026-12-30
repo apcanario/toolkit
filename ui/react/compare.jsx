@@ -1,7 +1,9 @@
 // Made by ui/react.mjs from parts/compare.html. Do not edit.
+import { useState } from 'react';
 import { Compare, CompareDown, CompareFirst, CompareFirstName, CompareFoot, CompareLeft, CompareLess, CompareLine, CompareMore, CompareMoves, CompareNames, CompareRight, CompareSecond, CompareSecondName, CompareSize, CompareStage, CompareUp } from './lib/react/compare.js';
 
 export function Example() {
+  const [value, setValue] = useState('50');
   return (
     <Compare aria-label="The house at the corner">
       <CompareNames>
@@ -25,7 +27,7 @@ export function Example() {
             height={240}
           />
         </CompareSecond>
-        <CompareLine min="0" max="100" defaultValue="50" aria-label="How much of each one sees" />
+        <CompareLine min="0" max="100" aria-label="How much of each one sees" value={value} onInput={e => setValue(e.target.value)} />
       </CompareStage>
       <CompareFoot>
         <div>

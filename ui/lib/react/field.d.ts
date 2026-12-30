@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/field.json and parts/field.html. Do not edit.
-import type {} from '../field.js';
+import type {  } from '../field.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

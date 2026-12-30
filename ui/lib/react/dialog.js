@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from parts/dialog.json and parts/dialog.html. Do not edit.
-import '../dialog.js';
-import { element } from './part.js';
+import { show } from '../dialog.js';
+import { element, shows } from './part.js';
 
-export const Dialog = /* @__PURE__ */ element('Dialog', 'dialog', { 'data-part': 'dialog', 'data-el': 'dialog' });
+export const Dialog = /* @__PURE__ */ element('Dialog', 'dialog', { 'data-part': 'dialog', 'data-el': 'dialog' }, { shown: shows(show) });
 export const DialogHead = /* @__PURE__ */ element('DialogHead', 'div', { 'data-el': 'head' });
 export const DialogHeading = /* @__PURE__ */ element('DialogHeading', 'h2', { 'data-el': 'heading' });
 export const DialogBody = /* @__PURE__ */ element('DialogBody', 'div', { 'data-el': 'body' });

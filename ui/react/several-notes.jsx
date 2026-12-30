@@ -5,7 +5,7 @@ import { SeveralNotes, SeveralNotesAction, SeveralNotesBox, SeveralNotesClose, S
 export function Example() {
   return (
     <>
-      <Button data-el="opener" data-notes="news" data-text="Milk is off the list" data-value="milk">Take milk off</Button>
+      <Button type="button" data-el="opener" data-notes="news" data-text="Milk is off the list" data-value="milk">Take milk off</Button>
       <SeveralNotes id="news" aria-label="Notes">
         <SeveralNotesTold role="status" />
         <SeveralNotesBox>

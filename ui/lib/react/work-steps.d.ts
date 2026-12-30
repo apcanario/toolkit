@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/work-steps.json and instruments/work-steps.html. Do not edit.
-import type {} from '../instruments/work-steps.js';
+import type { fill } from '../instruments/work-steps.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an aria-label; it is the part */
-export declare const WorkSteps: PartComponent<'work-steps', 'div'>;
+export declare const WorkSteps: PartComponent<'work-steps', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** a details, the part disclosure, hidden at the start */
 export declare const WorkStepsFold: PartElementComponent<'work-steps', 'details'>;
 /** its summary; the library writes the count in it */

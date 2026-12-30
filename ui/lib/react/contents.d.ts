@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/contents.json and parts/contents.html. Do not edit.
-import type {} from '../contents.js';
+import type {  } from '../contents.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the links, best a nav or an ol with a name; it is the part */

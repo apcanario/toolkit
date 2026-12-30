@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/work-table.json and parts/work-table.html. Do not edit.
-import type {} from '../work-table.js';
+import type {  } from '../work-table.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-is */

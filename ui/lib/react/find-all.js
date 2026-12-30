@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/find-all.json and instruments/find-all.html. Do not edit.
-import '../instruments/find-all.js';
+import { fill } from '../instruments/find-all.js';
 import { element } from './part.js';
 
-export const FindAll = /* @__PURE__ */ element('FindAll', 'div', { 'data-part': 'find-all', 'data-el': 'find-all' });
+export const FindAll = /* @__PURE__ */ element('FindAll', 'div', { 'data-part': 'find-all', 'data-el': 'find-all' }, { fill });
 export const FindAllInput = /* @__PURE__ */ element('FindAllInput', 'input', { type: 'search', autoComplete: 'off', 'data-el': 'input' });
 export const FindAllCount = /* @__PURE__ */ element('FindAllCount', 'p', { 'data-el': 'count' });
 export const FindAllList = /* @__PURE__ */ element('FindAllList', 'div', { 'data-el': 'list' });

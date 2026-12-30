@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/comments.json and parts/comments.html. Do not edit.
-import type {} from '../comments.js';
+import type {  } from '../comments.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with a name (aria-label or aria-labelledby); it is the part. data-gone: what stands in the place of words that went while answers to them are there. Not in another form: it has forms of its own */

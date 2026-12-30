@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/breadcrumbs.json and parts/breadcrumbs.html. Do not edit.
-import type {} from '../breadcrumbs.js';
+import type {  } from '../breadcrumbs.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native nav with a name (aria-label="Breadcrumb"). It is the part */

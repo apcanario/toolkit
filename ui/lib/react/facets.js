@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/facets.json and instruments/facets.html. Do not edit.
-import '../instruments/facets.js';
+import { fill } from '../instruments/facets.js';
 import { element } from './part.js';
 
-export const Facets = /* @__PURE__ */ element('Facets', 'div', { 'data-part': 'facets', 'data-el': 'facets' });
+export const Facets = /* @__PURE__ */ element('Facets', 'div', { 'data-part': 'facets', 'data-el': 'facets' }, { fill });
 export const FacetsBar = /* @__PURE__ */ element('FacetsBar', 'div', { 'data-el': 'bar' });
 export const FacetsOpener = /* @__PURE__ */ element('FacetsOpener', 'button', { type: 'button', 'data-el': 'opener' });
 export const FacetsLeft = /* @__PURE__ */ element('FacetsLeft', 'p', { 'data-el': 'left' });

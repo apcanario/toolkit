@@ -1,8 +1,10 @@
 // Made by ui/react.mjs from parts/any-colour.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { AnyColour, AnyColourArea, AnyColourBox, AnyColourHue, AnyColourInput, AnyColourOpener, AnyColourOption, AnyColourReady } from './lib/react/any-colour.js';
 
 export function Example() {
+  const [value, setValue] = useState('#2f6f8f');
   return (
     <Field>
       <FieldLabel htmlFor="paint">Colour of the shop</FieldLabel>
@@ -26,7 +28,14 @@ export function Example() {
             <AnyColourOption value="#efe8da">Flour</AnyColourOption>
           </AnyColourReady>
         </AnyColourBox>
-        <AnyColourInput id="paint" name="paint" defaultValue="#2f6f8f" dir="ltr" autoCapitalize="off" spellCheck="false" />
+        <AnyColourInput
+          id="paint"
+          name="paint"
+          dir="ltr"
+          autoCapitalize="off"
+          spellCheck="false"
+          value={value} onInput={e => setValue(e.target.value)}
+        />
       </AnyColour>
       <FieldHint>A code as #2f6f8f, or a name as teal</FieldHint>
       <FieldError hidden>This is no colour. Write a code as #2f6f8f</FieldError>

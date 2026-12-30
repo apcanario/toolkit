@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/text-editor.json and parts/text-editor.html. Do not edit.
-import type {} from '../text-editor.js';
+import type {  } from '../text-editor.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element in the field; it is the part */

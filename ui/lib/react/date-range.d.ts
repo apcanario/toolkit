@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/date-range.json and parts/date-range.html. Do not edit.
-import type {} from '../date-range.js';
+import type {  } from '../date-range.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round all of it; it is the part, and it is heard as a group */

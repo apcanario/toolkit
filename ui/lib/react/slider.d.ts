@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/slider.json and parts/slider.html. Do not edit.
-import type {} from '../slider.js';
+import type {  } from '../slider.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. data-ticks: into how many equal steps its values are cut, as "10"; with none it sends no tick and is never held */

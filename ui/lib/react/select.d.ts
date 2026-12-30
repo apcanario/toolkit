@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/select.json and parts/select.html. Do not edit.
-import type {} from '../select.js';
+import type {  } from '../select.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

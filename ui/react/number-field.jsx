@@ -1,14 +1,16 @@
 // Made by ui/react.mjs from parts/number-field.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { NumberField, NumberFieldInput, NumberFieldLess, NumberFieldMore } from './lib/react/number-field.js';
 
 export function Example() {
+  const [value, setValue] = useState('3');
   return (
     <>
       <Field>
         <FieldLabel htmlFor="boxes">Boxes</FieldLabel>
         <NumberField>
-          <NumberFieldInput id="boxes" name="boxes" min="1" max="12" required defaultValue="3" />
+          <NumberFieldInput id="boxes" name="boxes" min="1" max="12" required value={value} onInput={e => setValue(e.target.value)} />
           <NumberFieldLess tabIndex={-1} aria-label="One box less" />
           <NumberFieldMore tabIndex={-1} aria-label="One box more" />
         </NumberField>

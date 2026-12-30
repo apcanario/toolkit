@@ -15,7 +15,8 @@
       "WORDS": "CitedWords",
       "fill": "(part: Element, data: { text?: string | Node | Node[], sources?: CitedSource[], show: (id: string, page: HTMLElement) => unknown, words?: Partial<CitedWords> }) => void",
       "open": "(part: Element, id: Id) => void"
-    }
+    },
+    "given": {"fill": "{ text: 'The blue room was painted in 1911 [2].', sources: [{ n: 2, id: 's2', name: 'letter of the painter' }], show: (id, page) => page.append(`This is the page of ${id}.`) }"}
   },
   "calls": { "fill(part, data)": "writes the text and the marks. Again with no text: other sources for the text that is there", "open(part, id)": "opens a source, by the app; no event" },
   "gestures": { "tap": "on a number, or near it: where the boxes of two numbers lie over each other, the nearest one opens" },

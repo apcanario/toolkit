@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from parts/dialog.json and parts/dialog.html. Do not edit.
-import type {} from '../dialog.js';
+import type {  } from '../dialog.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native dialog with an id; it is the part. role="alertdialog" makes it a question that must be answered */
-export declare const Dialog: PartComponent<'dialog', 'dialog'>;
+export declare const Dialog: PartComponent<'dialog', 'dialog', { shown?: boolean }>;
 /** holds the heading, and best a close button. It stays in view */
 export declare const DialogHead: PartElementComponent<'dialog', 'div'>;
 /** h2 or h3: it names the dialog */

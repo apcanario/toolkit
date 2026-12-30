@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/two-lists.json and parts/two-lists.html. Do not edit.
-import type {} from '../two-lists.js';
+import type {  } from '../two-lists.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a div with role="group" and a name (aria-label or aria-labelledby); it is the part */

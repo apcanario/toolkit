@@ -47,7 +47,8 @@
       "picture": "(el: Element, how?: { wide?: number, ink?: string, ground?: string, type?: string, air?: number }) => Promise<Blob | null>",
       "signatureOf": "(el: Element) => Signature",
       "put": "(el: Element, that?: Partial<Signature> | null) => void"
-    }
+    },
+    "value": {"in": "input", "name": "value", "is": "input"}
   },
   "calls": {
     "picture(el, {wide, ink, ground, type, air})": "a promise of a Blob, or of null when it is empty: a PNG cut to its ink, black, with nothing behind it. wide: px for the whole paper, 1200 with none; ink and ground: colours; type: \"image/jpeg\" with a ground; air: what is free round it",

@@ -1,8 +1,10 @@
 // Made by ui/react.mjs from parts/comments.html. Do not edit.
+import { useState } from 'react';
 import { Comments, CommentsActs, CommentsAnswer, CommentsAnswers, CommentsBy, CommentsCancel, CommentsChange, CommentsComment, CommentsEdited, CommentsEntry, CommentsFailed, CommentsField, CommentsFoot, CommentsForm, CommentsHead, CommentsLabel, CommentsList, CommentsNew, CommentsNone, CommentsOnly, CommentsRemove, CommentsSaid, CommentsSend, CommentsStart, CommentsTitle, CommentsWhen, CommentsWords, CommentsWrite } from './lib/react/comments.js';
 import { Person, PersonFace, PersonLetters, PersonMore, PersonName, PersonText } from './lib/react/person.js';
 
 export function Example() {
+  const [value, setValue] = useState('');
   return (
     <Comments aria-label="Comments on order 1042" data-gone="These words were taken away">
       <CommentsTitle>Comments</CommentsTitle>
@@ -96,7 +98,7 @@ export function Example() {
       </CommentsList>
       <CommentsWrite>
         <CommentsLabel>Say something</CommentsLabel>
-        <CommentsField rows={3} />
+        <CommentsField rows={3} value={value} onInput={e => setValue(e.target.value)} />
         <CommentsFoot>
           <CommentsSend data-part="button" data-kind="main">Add comment</CommentsSend>
         </CommentsFoot>

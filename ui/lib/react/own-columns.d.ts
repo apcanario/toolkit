@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/own-columns.json and parts/own-columns.html. Do not edit.
-import type {} from '../own-columns.js';
+import type {  } from '../own-columns.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, round one `work-table`. Round `pick-rows`, `open-rows` or `cells-to-edit` when the table has one of them */

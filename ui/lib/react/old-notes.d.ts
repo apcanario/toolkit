@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/old-notes.json and parts/old-notes.html. Do not edit.
-import type {} from '../old-notes.js';
+import type {  } from '../old-notes.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element that can hold a div; it is the part */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from instruments/dial.json and instruments/dial.html. Do not edit.
-import type {} from '../instruments/dial.js';
+import type {  } from '../instruments/dial.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. data-form: none is the dial, "number", "fader". data-text: "{value} %", the words. data-way: px from one end to the other, when 220 (a number 400, a fader its track) is not right; "surface": the height of the surface, for a fader with no thumb. data-plain: the bare drag of groovebox: the first px counts, no fine drag, and a tap never changes a value, for a control that is played on a stage. data-last: a second finger on the same one takes it. data-hue: 1 to 6, for a look that has a colour for each voice */

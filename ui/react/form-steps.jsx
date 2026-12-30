@@ -54,7 +54,7 @@ export function Example() {
           <FormStepsTitle tabIndex={-1}>Customer</FormStepsTitle>
           <Field>
             <FieldLabel htmlFor="buyer">Who orders</FieldLabel>
-            <FieldInput id="buyer" name="buyer" defaultValue="Mill Bakery" required />
+            <FieldInput id="buyer" name="buyer" type="text" defaultValue="Mill Bakery" required autoComplete="off" />
             <FieldError hidden>Write the name</FieldError>
           </Field>
         </FormStepsPage>
@@ -62,7 +62,7 @@ export function Example() {
           <FormStepsTitle tabIndex={-1}>Delivery</FormStepsTitle>
           <Field>
             <FieldLabel htmlFor="street">Street</FieldLabel>
-            <FieldInput id="street" name="street" required />
+            <FieldInput id="street" name="street" type="text" required autoComplete="off" />
             <FieldError hidden>Write where it goes</FieldError>
           </Field>
         </FormStepsPage>
@@ -70,7 +70,7 @@ export function Example() {
           <FormStepsTitle tabIndex={-1}>Payment</FormStepsTitle>
           <Field>
             <FieldLabel htmlFor="bill-to">Bill goes to</FieldLabel>
-            <FieldInput id="bill-to" name="bill-to" type="email" required />
+            <FieldInput id="bill-to" name="bill-to" type="email" required autoComplete="off" />
             <FieldError hidden>Write the whole address, with its @</FieldError>
           </Field>
         </FormStepsPage>

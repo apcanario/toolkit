@@ -1,13 +1,15 @@
 // Made by ui/react.mjs from parts/at-name.html. Do not edit.
+import { useState } from 'react';
 import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
 import { AtName, AtNameBox, AtNameInput, AtNameList, AtNameMore, AtNameName, AtNameNone, AtNameOption, AtNameSaid, AtNameTold, AtNameValue, AtNameWait } from './lib/react/at-name.js';
 
 export function Example() {
+  const [value, setValue] = useState('The oven is ready at six. @Night Shift ');
   return (
     <Field>
       <FieldLabel htmlFor="note">Note for the team</FieldLabel>
       <AtName>
-        <AtNameInput id="note" name="note" rows={3} defaultValue={"The oven is ready at six. @Night Shift "} />
+        <AtNameInput id="note" name="note" rows={3} value={value} onInput={e => setValue(e.target.value)} />
         <AtNameValue name="named" hidden />
         <AtNameBox id="named">
           <AtNameList data-sign="@" aria-label="People">

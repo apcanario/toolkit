@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/page-head.json and parts/page-head.html. Do not edit.
-import type {} from '../page-head.js';
+import type {  } from '../page-head.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native header at the start of the main part of the page. It is the part. One for a page */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/toolbar.json and parts/toolbar.html. Do not edit.
-import type {} from '../toolbar.js';
+import type {  } from '../toolbar.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with a name (aria-label or aria-labelledby) */

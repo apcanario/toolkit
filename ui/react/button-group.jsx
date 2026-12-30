@@ -5,9 +5,9 @@ import { Button } from './lib/react/button.js';
 export function Example() {
   return (
     <ButtonGroup id="answer" aria-label="Your answer">
-      <Button data-kind="main" value="yes">Approve</Button>
-      <Button value="back">Send back</Button>
-      <Button value="no">Decline</Button>
+      <Button type="button" data-kind="main" data-el="button" value="yes">Approve</Button>
+      <Button type="button" data-el="button" value="back">Send back</Button>
+      <Button type="button" data-el="button" value="no">Decline</Button>
     </ButtonGroup>
   );
 }

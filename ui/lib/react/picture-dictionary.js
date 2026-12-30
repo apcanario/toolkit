@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/picture-dictionary.json and instruments/picture-dictionary.html. Do not edit.
-import '../instruments/picture-dictionary.js';
+import { fill } from '../instruments/picture-dictionary.js';
 import { element } from './part.js';
 
-export const PictureDictionary = /* @__PURE__ */ element('PictureDictionary', 'div', { 'data-part': 'picture-dictionary', 'data-el': 'picture-dictionary' });
+export const PictureDictionary = /* @__PURE__ */ element('PictureDictionary', 'div', { 'data-part': 'picture-dictionary', 'data-el': 'picture-dictionary' }, { fill });
 export const PictureDictionaryBox = /* @__PURE__ */ element('PictureDictionaryBox', 'div', { 'data-el': 'box' });
 export const PictureDictionaryHead = /* @__PURE__ */ element('PictureDictionaryHead', 'div', { 'data-el': 'head' });
 export const PictureDictionaryFind = /* @__PURE__ */ element('PictureDictionaryFind', 'div', { 'data-el': 'find' });

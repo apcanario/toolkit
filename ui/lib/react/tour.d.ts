@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from parts/tour.json and parts/tour.html. Do not edit.
-import type {} from '../tour.js';
+import type {  } from '../tour.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native dialog with an id; it is the part */
-export declare const Tour: PartComponent<'tour', 'dialog'>;
+export declare const Tour: PartComponent<'tour', 'dialog', { shown?: boolean }>;
 /** a native button outside it with data-opens="<id of the tour>", with an id of its own: a person can see it again */
 export declare const TourOpener: PartElementComponent<'tour', 'button'>;
 /** optional: what a step speaks of, anywhere in the page, with an id */

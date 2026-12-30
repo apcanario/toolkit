@@ -51,7 +51,8 @@
   "types": {
     "element": "HTMLDialogElement",
     "partchange": ["{ open: true, item: HTMLElement }", "{ step: string, at: number, all: number }", "{ open: false, done?: boolean }"],
-    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => boolean", "hide": "(el: HTMLDialogElement, done?: boolean) => void" }
+    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => boolean", "hide": "(el: HTMLDialogElement, done?: boolean) => void" },
+    "value": {"in": "tour", "name": "shown", "is": "open"}
   },
   "keys": {
     "Enter, Space": "presses back, forward, done or close (native). The focus is on forward at the start and stays there, and goes to done at the last step",

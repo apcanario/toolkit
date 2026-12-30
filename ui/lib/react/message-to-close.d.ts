@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/message-to-close.json and parts/message-to-close.html. Do not edit.
-import type {} from '../message-to-close.js';
+import type {  } from '../message-to-close.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a div; it is the part and the place. It is in the page from the start, also when there is nothing to say: what comes into it is heard. For a fault that stops the person the app writes role="alert" on it */

@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/doors.json and parts/doors.html. Do not edit.
-import type {} from '../doors.js';
+import type {  } from '../doors.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part. It needs a width: it does not take that of its words */

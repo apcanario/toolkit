@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/gallery.json and parts/gallery.html. Do not edit.
-import type {} from '../gallery.js';
+import type {  } from '../gallery.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */

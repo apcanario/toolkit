@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/language.json and instruments/language.html. Do not edit.
-import type {} from '../instruments/language.js';
+import type { fill } from '../instruments/language.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part */
-export declare const Language: PartComponent<'language', 'div'>;
+export declare const Language: PartComponent<'language', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** what holds the switch */
 export declare const LanguageBar: PartElementComponent<'language', 'div'>;
 /** empty: a button for each language */

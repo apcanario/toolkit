@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/progress.json and parts/progress.html. Do not edit.
-import type {} from '../progress.js';
+import type {  } from '../progress.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element; it is the part, with data-is */

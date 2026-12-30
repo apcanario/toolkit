@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/move-by-hand.json and parts/move-by-hand.html. Do not edit.
-import type {} from '../move-by-hand.js';
+import type {  } from '../move-by-hand.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element round the list; it is the part. With an id when the app draws all of it again in its listener */

@@ -1,15 +1,18 @@
 'use client';
 // React: what each component of this folder is made with. Written by hand; the others are made from the contracts by ui/react.mjs.
 // An element gets the attributes that its contract and its markup name, and yours. What it does is done by the script of the component, the same one as in a page without React: here is no second markup and no second behaviour.
-import { createElement, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
+import { createElement, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { mount, sync } from '../core.js';
 
 const ROOTS = Symbol.for('toolkit.lib.roots');
 const useCommit = typeof document === 'undefined' ? useEffect : useLayoutEffect; // on a server neither runs, and React 18 warns of the second one
 const isWord = child => typeof child === 'string' || typeof child === 'number' || typeof child === 'bigint';
 
-/** The library hears one root: the document, or a shadow root. An app that has called mount() itself keeps that one. */
+/** The library hears one root: the document, or a shadow root. An app that has called mount() itself keeps that one. It waits until React is through with the drawing: only then are the templates full. */
 function start(node) {
+  if (!node.isConnected) return;
+  if (!node.ownerDocument.defaultView) return; // in a template: it is no page
   const top = node.getRootNode(), root = top.nodeType === 9 || top.host ? top : node.ownerDocument;
   if (!globalThis[ROOTS]?.has(root)) mount(root);
 }
@@ -38,7 +41,8 @@ function joined(children) {
   return out;
 }
 
-const isField = el => el.localName === 'input' || el.localName === 'textarea' || el.localName === 'select';
+const FIELDS = ['input', 'textarea', 'select'], isField = el => FIELDS.includes(el.localName);
+const silent = () => {}; // a value with no listener of its own: the component tells it with partchange
 const stateOf = el => `${el.checked ?? ''} ${el.value}`;
 /** React hears no change of a field that a script has written: it knows the value already. The library writes values (a pick in a list, a step), so React is made to forget it, in the one way that needs no name of its inside. */
 function forget(el) {
@@ -58,22 +62,54 @@ function tell(el) {
   late.add(part);
 }
 
-/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. */
-export function element(name, tag, fixed) {
+const isPlain = one => one !== null && typeof one === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(one));
+/** The same data as before, also when the app wrote it again in this drawing. A function of the app is a new one each time, so at the top it does not count: the newest is called. */
+function same(a, b, top = true) {
+  if (Object.is(a, b) || top && typeof a === 'function' && typeof b === 'function') return true;
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((one, i) => same(one, b[i], false));
+  if (!isPlain(a) || !isPlain(b)) return false;
+  const names = Object.keys(a);
+  return names.length === Object.keys(b).length && names.every(n => n in b && (top && typeof a[n] === 'function' && typeof b[n] === 'function' || same(a[n], b[n], false)));
+}
+/** What the component gets: the functions in it stand for the newest ones of the app. */
+function lasting(value, now) {
+  if (typeof value === 'function') return (...all) => now()(...all);
+  if (!isPlain(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([n, one]) => [n, typeof one === 'function' ? (...all) => now()[n](...all) : one]));
+}
+/** `shown` of a dialog: true opens it, false closes it, and neither does a thing when a person was first. */
+export const shows = (show, hide = el => el.close()) => (el, on) => {
+  if (!!on === el.open) return;
+  const { activeElement: at, body } = el.ownerDocument;
+  if (on) show(el, at === body ? null : at); else hide(el);
+};
+
+/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. calls: the functions of its script that are props of it, fill={data} for fill(element, data). */
+export function element(name, tag, fixed, calls = {}) {
+  const names = Object.keys(calls);
   const Element = forwardRef(function Part({ as = tag, children, onPartchange, ...props }, ref) {
-    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null);
+    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({});
+    const gives = {};
+    for (const one of names) { gives[one] = props[one]; delete props[one]; }
     useImperativeHandle(ref, () => at.current, [as]);
     useCommit(() => { hears.current = onPartchange; });
     useCommit(() => {
       const el = at.current, hear = e => hears.current?.(e);
-      const typed = e => { if (e.target !== el) return; const now = stateOf(el); if (!e.isTrusted && now !== known.current) forget(el); known.current = now; };
+      const typed = e => { if (e.target !== el) return; const now = stateOf(el); if (writes.current && !e.isTrusted && now !== known.current) forget(el); known.current = now; };
       ease(el.parentNode);
       ease(el);
       el.addEventListener('partchange', hear);
       if (isField(el)) for (const type of ['input', 'change']) el.addEventListener(type, typed);
-      start(el);
+      queueMicrotask(() => start(el));
+      if (as === 'template') setPlace(el.content);
       return () => { el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
     }, [as]);
+    useCommit(() => {
+      const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n])));
+      gave.current = { el: at.current, now: gives };
+      // after start(), as on a page without React
+      if (due.length) queueMicrotask(() => { const { el: here, now: newest } = gave.current; if (here?.isConnected) for (const n of due) if (newest[n] !== undefined) calls[n](here, lasting(newest[n], () => gave.current.now[n])); });
+    });
     useCommit(() => {
       const el = at.current;
       if (!isField(el)) return;
@@ -81,7 +117,10 @@ export function element(name, tag, fixed) {
       known.current = now;
       if (was !== null && was !== now) tell(el);
     });
-    return createElement(as, { ...fixed, ...given(props), ref: at }, joined(children));
+    const own = { ...fixed, ...given(props), ref: at };
+    if (FIELDS.includes(as) && (props.value ?? props.checked) !== undefined) { own.onChange ??= props.onInput ? undefined : silent; writes.current = !!props.onChange; }
+    // what is in a template stands beside the page, in its `content`: there the library takes a copy of it. A server draws it empty
+    return createElement(as, own, as === 'template' ? place && createPortal(children, place) : joined(children));
   });
   Element.displayName = name;
   return Element;

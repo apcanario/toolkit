@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/thread.json and instruments/thread.html. Do not edit.
-import type {} from '../instruments/thread.js';
+import type { fill } from '../instruments/thread.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with an aria-label; it is the part. data-gaps: years with nothing between two others are shown, as high as they are long. data-still: less motion */
-export declare const Thread: PartComponent<'thread', 'div'>;
+export declare const Thread: PartComponent<'thread', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** optional: the line over the years */
 export declare const ThreadHead: PartElementComponent<'thread', 'div'>;
 /** optional: the name */

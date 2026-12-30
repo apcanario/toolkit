@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/glossary.json and instruments/glossary.html. Do not edit.
-import type {} from '../instruments/glossary.js';
+import type { fill } from '../instruments/glossary.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with data-finder and an aria-label; it is the part */
-export declare const Glossary: PartComponent<'glossary', 'div'>;
+export declare const Glossary: PartComponent<'glossary', 'div', { fill?: Parameters<typeof fill>[1] }>;
 /** what holds head and list */
 export declare const GlossaryBox: PartElementComponent<'glossary', 'div'>;
 /** what stays when the list scrolls. In a page that scrolls it stays at --finder-top, for a bar of the site */

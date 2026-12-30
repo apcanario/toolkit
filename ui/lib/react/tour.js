@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from parts/tour.json and parts/tour.html. Do not edit.
-import '../tour.js';
-import { element } from './part.js';
+import { show, hide } from '../tour.js';
+import { element, shows } from './part.js';
 
-export const Tour = /* @__PURE__ */ element('Tour', 'dialog', { 'data-part': 'tour', 'data-el': 'tour' });
+export const Tour = /* @__PURE__ */ element('Tour', 'dialog', { 'data-part': 'tour', 'data-el': 'tour' }, { shown: shows(show, hide) });
 export const TourOpener = /* @__PURE__ */ element('TourOpener', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'opener' });
 export const TourThing = /* @__PURE__ */ element('TourThing', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'thing' });
 export const TourHead = /* @__PURE__ */ element('TourHead', 'div', { 'data-el': 'head' });

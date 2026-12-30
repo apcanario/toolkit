@@ -1,5 +1,5 @@
 // Made by ui/react.mjs from parts/skip-link.json and parts/skip-link.html. Do not edit.
-import type {} from '../skip-link.js';
+import type {  } from '../skip-link.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** a native link to the id of the content (href="#content"), the first thing in the page that takes the focus. It is the part */

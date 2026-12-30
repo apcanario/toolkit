@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/trail-reader.json and instruments/trail-reader.html. Do not edit.
-import '../instruments/trail-reader.js';
+import { fill } from '../instruments/trail-reader.js';
 import { element } from './part.js';
 
-export const TrailReader = /* @__PURE__ */ element('TrailReader', 'aside', { 'data-part': 'trail-reader', 'data-el': 'trail-reader' });
+export const TrailReader = /* @__PURE__ */ element('TrailReader', 'aside', { 'data-part': 'trail-reader', 'data-el': 'trail-reader' }, { fill });
 export const TrailReaderStage = /* @__PURE__ */ element('TrailReaderStage', 'div', { 'data-el': 'stage' });
 export const TrailReaderBeside = /* @__PURE__ */ element('TrailReaderBeside', 'div', { 'data-el': 'beside' });
 export const TrailReaderTop = /* @__PURE__ */ element('TrailReaderTop', 'header', { 'data-el': 'top' });

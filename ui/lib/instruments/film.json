@@ -20,7 +20,8 @@
       "play": "(part: Element) => boolean",
       "stop": "(part: Element) => boolean",
       "state": "(part: Element) => string | undefined"
-    }
+    },
+    "given": {"fill": "{ name: 'The paper boat', src: 'https://films.example/paper-boat', host: 'films.example', length: '0:09', text: 'One sheet, five folds.', steps: ['Fold the sheet in half.', 'Fold both upper corners to the middle.'] }"}
   },
   "calls": {"fill(part, data)": "the film; the same call again with the same src, in another language, does not stop it", "play(part), stop(part)": "as a tap does. A browser plays with sound only after a tap", "state(part)": "the word of data-state"},
   "gestures": {"tap": "anywhere on the still: the film begins"},
