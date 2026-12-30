@@ -53,11 +53,13 @@ const AT_ONCE = new CSSStyleSheet();
 AT_ONCE.replaceSync(':host { transition: none !important; }');
 // In that frame the years of a thread that are out of view are left out. With `auto` Chromium works out those near the box too, 17 for the 4 that one sees, in a round of their own (docs/plans/tk-45/README.md).
 // None while the focus is in the list: a change of look can bring that year into view, and the rows there are not told yet. None while no year is in view: then the tile itself was out of view, and no row is told
+// with the focus in the list none is left out. A list that moves into another box (from a look by hand to one of the base) has the focus and no :focus-within for a frame, so the element is asked too
+const holds = root => { const thread = root.querySelector('[data-part="thread"]'); return !!thread && !thread.contains(root.activeElement); };
 const YEARS = new CSSStyleSheet();
 YEARS.replaceSync('[data-part="thread"] [data-el="years"]:not(:focus-within):has(> [data-view="in"]) > [data-view="out"] { content-visibility: hidden !important; }');
 /** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
 export function cut(root, sheets) {
-  root.adoptedStyleSheets = [...sheets, ...root.querySelector('[data-part="thread"]') ? [YEARS] : [], AT_ONCE];
+  root.adoptedStyleSheets = [...sheets, ...holds(root) ? [YEARS] : [], AT_ONCE];
   // one task later than the end of the cut in board.js: that one reads a colour of the page, and after a change of the sheets the read would work out these tiles too
   requestAnimationFrame(() => setTimeout(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE && s !== YEARS); })));
 }

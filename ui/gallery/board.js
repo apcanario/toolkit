@@ -166,6 +166,7 @@ function spread(html, bare) {
   for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry', 'sphere'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = own.content.querySelector(at);
     if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue; // the ring of a ball is one, and comes with its ball
+    if (own.content.querySelectorAll(at).length > 1) continue; // the one markup of the base has them all
     const many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
@@ -253,7 +254,8 @@ function inFrame(root, name, form, shown) {
   return [...sheets(name), ...pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css))];
 }
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
-export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
+// what the base draws needs its names and the rules of the theme too, and those stand in the plain set
+export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name, placed(name, part)), fronts[name].worn[part]];
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;

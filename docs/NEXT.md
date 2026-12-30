@@ -1,14 +1,18 @@
 # Next
 
-**The 21 instruments of part 3 in the base, not done yet (2026-12-30, step AR-22.3):** each has its one markup and its drawing in `ui/lib/draw/`, and the four themes have only names and a few rules for them. The tests and the pages that read the old files are not moved, so the checks are red. No version.
-- **Next, in this order:** 1. `ui/test_base.py`: two colours in `film.css` and one size in `picked-card.css` need a name; a theme that sets a size on a part needs `/* layout: why */` or a name (rcl, portfolio, grv); a dial is no part by hand any more, so the test of the ten themes needs another example. 2. The tests that ask for files by hand: `test_take`, `test_dials`, `test_tasks`, `test_reading`, `test_steps`, `test_world`, `test_world2`, `test_learn`. 3. The generated pages (`docs/plans/*/build*.py`), the board, the template, `design/md`. 4. The slice in `ui/tests/lib-example.spec.ts`, with data in each component. 5. `HANDLED` and `PLAYED` of `ui/front-check.mjs`, the state `dense` in the contracts, the front check in the four. 6. `docs/plans/ar-22/README.md`, `same-3.json`, the changelogs, `portfolio/notes.md`, and the review by a fresh agent.
-- **The character of a theme is also the size of its title letters and the shape and colour of its main key** (the wide orange key of portfolio, the violet key of grv). Hold each of the 21 against its old picture for that, and bring it back by names and in the file of the theme. The 13 of AR-22.2 are for a later row.
-- **No ornament goes without a line in `docs/plans/ar-22/ornaments.md`.** The old drawings stand in `docs/plans/ar-22/by-hand/` until AR-30 has a place for them.
-- `SLICE=3` for `docs/plans/ar-22/page.mjs` and `pictures.mjs`, and a 3 at the end of `dump.py`. In the old pictures `step-grid` and `queued-switch` have only their first row dressed: a fault of `dump.py` and not of the old drawing.
+**The 21 instruments of part 3 in the base (2026-12-30, step AR-22.3):** each has one markup and a drawing in `ui/lib/draw/`, and 14 themes draw them. `docs/plans/ar-22/README.md`, "Part 3", says what differs from before. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/3-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
+- **Next:** part 4 of AR-22: `slider`, `pager` and `card`, the last standard components drawn by hand in the four, and nine instruments with a script.
+- **For AR-30:** `ornaments.md` has each ornament that waits for a place for art, with its theme and what stands there now. The old drawings are in `docs/plans/ar-22/by-hand/`; the pages of the plans `i5` to `i11` read them too, so a file goes only when its page goes.
+- **For who draws an instrument in the base:** its layout in `ui/lib/instruments/<name>.css` wins over `draw/<name>.css`. A height that a theme may change is a name that is read there.
+- **For who moves a part:** `docs/plans/ar-22/titles.mjs` names each title and key whose letters, ground or size are another one than before.
+- Backlog, finds that were there before: the front check with `--part thread,film` says that the head of `thread` goes out of its box at 320 px, and that the text of `film` goes out of its tile at 1000 px. It says the same of the drawings by hand; the full run does not look at instruments. `docs/plans/ds-2/build.py` cannot run since AR-22.2, for it reads `markup/button.html` of the four.
+- **The 13 of AR-22.2** may get their title sizes and main keys back in the same way; that is a later row.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
 **Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
-- **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
+- **Next:** part 3 is done, see above. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
 - **For AR-24.11 to .13:** `button`, `tabs` and `sheet` are now the same in 14 themes. A change of theme needs no new markup for them. The guides (`first-component`, `steps`, `frameworks`, `themes`) say so.
 - **For who gives a size to a part in a theme:** at `:root`, by a name, and not on the part. The small tiles of the board set the name nearer.
 - `ui/fronts/{rcl,esc,portfolio,grv}/extra.css` and `plain.css` are one line each: the builders of old pages in `docs/plans/` read them.

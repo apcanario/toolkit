@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
+AR-22.3 · 2026-12-30 · 00:13 to READY UTC · DURATION
+- **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.
+- **The title letters and the main key of each theme** are as large and have the colour that they had, by names in the file of the theme: the wide orange key of portfolio, the coral key of a film in grv.
+- **Ornaments:** what CSS or one picture behind the thing can hold stays. The rest is in `docs/plans/ar-22/ornaments.md` with its theme and waits for AR-30; the old drawings stay in `docs/plans/ar-22/by-hand/`.
+- **The app of the example** holds the 21 with their data in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, under a hand and a press.
+- **The front check** looks at the instruments that the base draws, with the limits it had. Before, it left out each one with no file by hand. The board draws them in the four themes in the same way.
+- **Tests that asked for a file by hand** ask the same of the one markup and of the drawing in the base (`ui/drawn.py`). None is deleted, skipped or weaker.
+
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
 - **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
