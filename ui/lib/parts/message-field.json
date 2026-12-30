@@ -1,0 +1,59 @@
+{
+  "part": "message-field",
+  "group": "inputs",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui and @ant-design/x have chat components",
+  "elements": {
+    "message-field": "a form; it is the part",
+    "label": "in it: the label of the field",
+    "box": "in it: the field and the button",
+    "field": "in the box: a textarea with a name and rows=\"1\"",
+    "send": "in the box: the button that sends, a button of the form",
+    "hint": "optional: what the keys do"
+  },
+  "layout": "message-field.css: the button at the end of the field, on the line of the last words; with no room it goes under the field. The most height: --message-field-high",
+  "states": {
+    "rest": "",
+    "hover": "field:hover, send:hover",
+    "focus": "field:focus-visible",
+    "disabled": "field:disabled",
+    "read only": "field:read-only",
+    "off": "send[aria-disabled=\"true\"]: the app is busy, and the words stay",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+    "field, send": "as one reads: the field is before the button"
+  },
+  "events": {
+    "partchange": "{text}: send it. The text has no spaces or lines at its ends. The field is empty right after it; preventDefault() keeps the words",
+    "input": "native, with each character"
+  },
+  "types": {
+    "partchange": [
+      "{ text: string }"
+    ]
+  },
+  "keys": {
+    "Enter": "sends",
+    "Shift+Enter": "a new line (native)",
+    "Tab": "to the field, then to the button (native)"
+  },
+  "rule": "the field grows with its words up to --message-field-high, then it scrolls. Enter sends, and not while a person composes letters (IME), with a key that is held, or with Ctrl, Alt or Meta. Nothing is sent when there are spaces alone, when the field is disabled or read only, or the button is off. The form never loads a page",
+  "sets": [
+    "the height of the field, in its style",
+    "value of the field: empty after it was taken",
+    "the focus: on the field after a send"
+  ],
+  "controlled": "the app writes value; the component sets the height and the focus",
+  "front_draws": [
+    "the edge and the ground of a field",
+    "the main button beside it",
+    "the focus with 3:1 against the ground",
+    "44 px or more high, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "sends a message to a server",
+    "saves a draft",
+    "makes a list of the messages"
+  ]
+}

@@ -412,7 +412,7 @@ function painted(input, pseudo) {
 }
 function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
-  const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
+  const inPane = el => ['wide', 'contents', 'reader', 'message-list'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"], [data-part="message-list"] > [data-el="log"]'); // a log scrolls
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
   const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)); // it is cut on purpose: opened, it is asked
   for (const w of list) {

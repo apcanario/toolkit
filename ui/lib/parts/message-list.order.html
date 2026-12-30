@@ -1,0 +1,70 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/message-list.css">
+<link rel="stylesheet" href="./lib/message-field.css">
+<style>[data-part="message-list"] { --message-list-high: 260px } [data-el="list"] { gap: 12px } [data-el="head"] { gap: 8px } [data-mine] [data-el="words"] { border-inline-end: 3px solid; padding-inline-end: 8px }</style>
+
+<div data-part="message-list" data-el="message-list">
+<div data-el="log" role="log" aria-live="off" aria-label="Messages with Mill Bakery">
+<ol data-el="list" role="list">
+<li data-el="day"><time datetime="2026-12-24">Today</time></li>
+<li data-el="message" data-value="m1">
+<p data-el="head"><span data-el="by">Mill Bakery</span><time datetime="2026-12-24T08:12">08:12</time></p>
+<p data-el="words">Twelve rye loaves are on the way.</p></li>
+</ol></div>
+<button type="button" data-el="more" hidden>New messages</button>
+<p data-el="said" role="status"></p>
+</div>
+<form data-part="message-field" data-el="message-field">
+<label data-el="label" for="message">Message to Mill Bakery</label>
+<div data-el="box"><textarea data-el="field" id="message" name="message" rows="1" autocomplete="off"></textarea>
+<button data-el="send">Send</button></div>
+<p data-el="hint">Enter sends. Shift and Enter make a new line. A message with "no" in it does not go out the first time</p>
+</form>
+
+<template id="one"><li data-el="message">
+<p data-el="head"><span data-el="by"></span><time></time></p>
+<p data-el="words"></p>
+<p data-el="state"><span data-el="sent">Sent</span><span data-el="waits" hidden>Waits to go out</span><span data-el="failed" hidden>Not sent</span><button type="button" data-el="again" hidden>Send again</button></p></li></template>
+
+<script type="module">
+import './lib/message-list.js';
+import './lib/message-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const list = document.querySelector('[data-part="message-list"]'), form = document.querySelector('[data-part="message-field"]');
+const later = ms => new Promise(done => setTimeout(done, ms));
+
+// your server takes a message, and answers this
+const failed = new Set();
+const write = async text => {
+  await later(300);
+  if (/\bno\b/i.test(text) && !failed.has(text)) { failed.add(text); return false; }
+  return true;
+};
+
+// each word goes in as text, so nothing in it is run
+function add(by, words, mine) {
+  const li = document.getElementById('one').content.firstElementChild.cloneNode(true);
+  li.querySelector('[data-el="by"]').textContent = by;
+  li.querySelector('[data-el="words"]').textContent = words;
+  li.querySelector('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (mine) li.setAttribute('data-mine', ''); else li.querySelector('[data-el="state"]').remove();
+  list.querySelector('[data-el="list"]').append(li);
+  return li;
+}
+
+async function answer() {
+  const li = add('Mill Bakery', '', false), words = li.querySelector('[data-el="words"]');
+  li.dataset.is = 'grows';
+  for (const word of 'Good. The driver is at your door at nine.'.split(' ')) { await later(60); words.textContent += `${word} `; }
+  li.removeAttribute('data-is');
+}
+
+form.addEventListener('partchange', async e => {
+  const li = add('You', e.detail.text, true);
+  li.dataset.is = 'waits';
+  if (await write(e.detail.text)) { li.removeAttribute('data-is'); answer(); } else li.dataset.is = 'failed';
+});
+list.addEventListener('partchange', e => { if (e.detail.does === 'again') e.detail.until = write(e.detail.text); });
+</script>

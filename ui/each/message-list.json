@@ -1,0 +1,13 @@
+{
+  "word": "Messages",
+  "height": 520,
+  "states": "rest hover focus dense|waits|failed|grows|new messages",
+  "takes": { "log": ["focus"], "again": ["PRESS"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "search": "chat conversation bubble thread messenger inbox assistant ai streaming log",
+  "access": { "file": "lib-message-list", "wcag": "a screen reader hears a log, and axe finds nothing", "keys": {
+      "Tab": "by key: the list takes the focus and scrolls, send again is pressed, and the focus is not lost",
+      "ArrowUp, ArrowDown, PageUp, PageDown, Home, End": "by key: the list takes the focus and scrolls, send again is pressed, and the focus is not lost",
+      "Enter, Space": "by key: the list takes the focus and scrolls, send again is pressed, and the focus is not lost"
+    } }
+}
