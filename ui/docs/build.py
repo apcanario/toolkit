@@ -19,6 +19,7 @@ from dataclasses import replace
 from functools import partial
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -27,8 +28,13 @@ from words import changed  # noqa: E402
 
 REPO = "https://github.com/apcanario/toolkit"
 KIT = "make-your-kit.html"      # the page of ui/make/: an app of its own in this frame
-SITE = "https://apcanario.github.io/portfolio/systems/library/"  # where it is public: what a person gives to an AI has the whole address
+SITE = "https://armory-kit.com/"  # where it is public: what a person gives to an AI has the whole address
+PRIVACY = "https://pedrocanario.info/privacy.html"
 TITLE, CLAIM = "armory", "Free components for your website or app."
+# what a search engine and a link that somebody sends say of the home
+ABOUT = f"{CLAIM} The usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things."
+PICTURE, SEEN = "link.png", "A handpan in four themes"  # link.mjs makes it
+LOST = "404.html"               # GitHub Pages gives it for each address that is not there, in any folder: so its own addresses begin at the root
 # the first words of the home, approved by the owner of the library: not to be changed here
 IS = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
 GIVE, ASK = "Give your AI this address and tell it what you want.", f"Read {SITE}llms.txt and use armory to build: [what you want]"
@@ -181,10 +187,13 @@ def named_in(entry: dict, part: Part) -> bool:
 class Library:
     """All that the pages are made of."""
 
-    def __init__(self, ui: Path, found: bool = False, commit: str | None = None):
+    def __init__(self, ui: Path, found: bool = False, commit: str | None = None, at_root: bool = False):
         self.ui, self.lib, self.kit = ui, ui / "lib", board_of(ui)
         self.lacking = {}  # of lacks(): { look: the parts }
         self.commit = commit_of(ui) if commit is None else commit
+        self.at_root = at_root
+        # as the portfolio says it: nobody takes the pages for text and data mining. The components stay under MIT
+        self.reserve = '<meta name="tdm-reservation" content="1">\n' if at_root else ""
         self.robots = "" if found else '<meta name="robots" content="noindex, nofollow">\n'
         board = self.kit.read(ui, check=False)
         # a look that a person can take comes first: the pages are dressed in it, and the board begins with the first one
@@ -637,6 +646,12 @@ def filled(lib: Library, text: str) -> str:
     return re.sub(r"\{\{(\w+)\}\}", lambda m: markdown(fill[m[1]]()).strip() if m[1] in fill else m[0], text)
 
 
+def lost() -> list:
+    """The page for an address that is not there."""
+    return [H(1, "There is no page at this address"), P("The address can be old, or have a mistake in it. The search at the top finds each component.", "is"),
+            List([[Link("Home", "/index.html")], [Link("All components", f"/{ALL}")], [Link("Choose a component", "/which.html"), ": from what a person does to the component"]])]
+
+
 # ---- the frame of the site -----------------------------------------------------------------------------------------------------------------
 
 def commit_of(ui: Path) -> str:
@@ -650,13 +665,18 @@ def commit_of(ui: Path) -> str:
     return got.stdout.strip() if not got.returncode else ""
 
 
-# what a person opened and closed in the menu stays so on the next page (page.js keeps it). Here and not in page.js, so that nothing moves after the first picture
-KEPT = "<script>try { for (const [id, open] of Object.entries(JSON.parse(sessionStorage.getItem('library menu')) ?? {})) document.querySelector(`.side [aria-controls=\"${id}\"]`)?.setAttribute('aria-expanded', open); } catch { /* private: all is as it comes */ }</script>"
+# what a person opened and closed in the menu stays so on the next page (page.js keeps it). Here and not in page.js, so that nothing moves after the first picture. In a private window all is as it comes
+KEPT = "<script>try { for (const [id, open] of Object.entries(JSON.parse(sessionStorage.getItem('library menu')) ?? {})) document.querySelector(`.side [aria-controls=\"${id}\"]`)?.setAttribute('aria-expanded', open); } catch {}</script>"
+
+
+def to_top(path: str) -> str:
+    """From a page to the folder of the site."""
+    return "/" if path == LOST else "../" * path.count("/")
 
 
 def menu(lib: Library, path: str, blocks: list) -> str:
     """The one menu of the site, a side-nav of the library: at the side of a wide screen, over the page on a phone. The section of the page is open, and under the page stand its headings. Sections, groups and the page itself open and close."""
-    up = "../" * path.count("/")
+    up = to_top(path)
     word = lambda to: MENU_SAYS.get(to) or BY_HAND.get(to[:-5], pretty(to[:-5]))
     has = lambda to: to != KIT or lib.kits
     own = [(i, name) for i, name in heads(blocks)] if path.startswith("parts/") or path[:-5] in lib.pages else []
@@ -690,20 +710,22 @@ def moved(path: str, blocks: list) -> str:
 
 
 def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: str = "", about: str = "") -> str:
-    up = "../" * path.count("/")
+    up = to_top(path)
+    of_file = path.split("/")[-1][:-5]
+    twin, twin_link = ("", "") if path == LOST else (f'<link rel="alternate" type="text/markdown" href="{of_file}.md">\n', f' <a href="{of_file}.md">This page as Markdown</a>.')
     foot = [("index.html", "Home"), ("install.html", "Get started"), (ALL, "Components"), ("themes.html", "Themes"), ("build-with-ai.html", "Build with AI"), ("changes.html", "Changelog")]
+    privacy = f'<a href="{PRIVACY}">Privacy</a>' if lib.at_root else ""
     here = lambda to: ' aria-current="page"' if to == path else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{lib.reserve}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{escape(about or CLAIM)}">
 <meta name="theme-color" content="#f4f4f4">
 {lib.robots}<title>{escape(title)}</title>
-<link rel="icon" href="data:,">
-<link rel="alternate" type="text/markdown" href="{path.split('/')[-1][:-5]}.md">
-<link rel="stylesheet" href="{up}site.css">
+{shared(lib, path, title, about or CLAIM)}<link rel="icon" href="data:,">
+{twin}<link rel="stylesheet" href="{up}site.css">
 {head}<script src="{up}{script}" defer></script>
 </head>
 <body{' class="first"' if path == "index.html" else ' class="making"' if path == KIT else ""}>
@@ -713,16 +735,31 @@ def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: 
 <main id="main" tabindex="-1">
 {moved(path, blocks)}{html(blocks)}
 </main>
-<footer><nav aria-label="Foot">{"".join(f'<a href="{up}{to}"{here(to)}>{name}</a>' for to, name in foot)}</nav><p>{lib.stand()}</p><p>MIT licence. <a href="{REPO}">The code</a>. <a href="{path.split('/')[-1][:-5]}.md">This page as Markdown</a>.</p></footer>
+<footer><nav aria-label="Foot">{"".join(f'<a href="{up}{to}"{here(to)}>{name}</a>' for to, name in foot)}{privacy}</nav><p>{lib.stand()}</p><p>MIT licence. <a href="{REPO}">The code</a>.{twin_link}</p></footer>
 </div>
 </body>
 </html>
 """
 
 
+def shared(lib: Library, path: str, title: str, about: str) -> str:
+    """At its own address: which address a page has, and what a link to it shows when somebody sends it. The page for a wrong address has none, and no search lists it."""
+    if not lib.at_root:
+        return ""
+    if path == LOST:
+        return '<meta name="robots" content="noindex">\n'
+    at = address(path)
+    og = {"type": "website", "title": title, "description": about, "url": at, "image": SITE + PICTURE, "image:alt": SEEN}
+    return f'<link rel="canonical" href="{at}">\n' + "".join(f'<meta property="og:{k}" content="{escape(v)}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n'
+
+
+def address(path: str) -> str:
+    return SITE + ("" if path == "index.html" else path)
+
+
 def tried(lib: Library, e: dict, part: Part) -> str:
     """An example alone in the empty page, byte for byte as a person copies it, with lib/ beside it. More than that: light and dark, and what tells the page of the part how high it is."""
-    more = f'{lib.robots}<link rel="icon" href="data:,">\n<style>:root {{ color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }} body {{ margin: 16px; }}</style>\n<script src="../js/try.js"></script>\n'
+    more = f'{lib.reserve}{lib.robots}<link rel="icon" href="data:,">\n<style>:root {{ color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }} body {{ margin: 16px; }}</style>\n<script src="../js/try.js"></script>\n'
     return EMPTY.replace("<title>A page</title>\n", f'<title>{escape(part.word)}: {escape(e["name"])}</title>\n{more}').replace("<!-- the example -->", e["code"]) + "\n"
 
 
@@ -910,10 +947,11 @@ def script_module(path: Path, name: str):
     return made
 
 
-def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = None, taken: dict | None = None) -> dict:
+def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = None, taken: dict | None = None, at_root: bool = False) -> dict:
     """The whole site in one folder. Gives back { path: blocks } of its pages. found: a search engine may list it; else each page says noindex.
-    commit: for the line at the foot, when neither PIN.toml nor git can say it. taken: {repo, tag} of a version, for the lock of a kit that a person makes on the page."""
-    lib = Library(Path(ui).resolve(), found, commit)
+    commit: for the line at the foot, when neither PIN.toml nor git can say it. taken: {repo, tag} of a version, for the lock of a kit that a person makes on the page.
+    at_root: the folder is the root of SITE. It names that domain (CNAME), each page its address there, and it has a sitemap, robots.txt, a picture for a link and a page for an address that is not there. A search engine may list it."""
+    lib = Library(Path(ui).resolve(), found or at_root, commit, at_root)
     lib.version = taken["tag"].removeprefix("ui-v") if taken else "0"
     if out.exists():
         shutil.rmtree(out)
@@ -949,8 +987,10 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
         if path == KIT:
             head = '<link rel="stylesheet" href="make/maker.css">\n<script src="make/data.js" defer></script>\n'
         script = "js/make.js" if path == KIT else "js/which.js" if path == "which.html" else "js/page.js" if not live else f"js/{part.sheet}.js" if part and part.beside else f"js/part-{part.name}.js" if part and part.in_grid else "js/play.js"
-        (out / path).write_text(frame(lib, path, title if title == TITLE else f"{title} · {TITLE}", blocks, script, head, changed(part.one) if path.startswith("parts/") else ""), "utf-8")
+        (out / path).write_text(frame(lib, path, f"{TITLE}: {CLAIM[0].lower()}{CLAIM[1:-1]}" if path == "index.html" else f"{title} · {TITLE}", blocks, script, head, changed(part.one) if path.startswith("parts/") else ABOUT if path == "index.html" else ""), "utf-8")
         (out / path[:-5]).with_suffix(".md").write_text(f"{markdown(blocks)}\n{lib.stand(True)}\n", "utf-8")
+    if at_root:
+        at_home(lib, out, pages)
     data = parts_json(lib)
     (out / "parts.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
     for p in data["parts"]:
@@ -961,6 +1001,15 @@ def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = No
     (out / "SKILL.md").write_text(skill, "utf-8")
     (out / "search.json").write_text(json.dumps(index_of(lib, site), ensure_ascii=False, separators=(",", ":")), "utf-8")
     return {path: blocks for path, (_, blocks) in pages.items()}
+
+
+def at_home(lib: Library, out: Path, pages: dict) -> None:
+    """What a site has at an address of its own. With no CNAME in the folder, GitHub Pages takes the domain away."""
+    (out / "CNAME").write_text(urlsplit(SITE).hostname + "\n", "utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8")
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{escape(address(p))}</loc></url>\n" for p in sorted(pages)) + "</urlset>\n", "utf-8")
+    (out / LOST).write_text(frame(lib, LOST, f"No page here · {TITLE}", lost(), "js/page.js"), "utf-8")
+    shutil.copyfile(HERE / PICTURE, out / PICTURE)
 
 
 def first_line(blocks: list) -> str:
@@ -977,8 +1026,9 @@ def main() -> None:
     args.add_argument("out", nargs="?", type=Path, default=HERE / "out" / "site")
     args.add_argument("--ui", type=Path, default=HERE.parent, help="another copy of ui/")
     args.add_argument("--found", action="store_true", help="search engines may list it: no page says noindex")
+    args.add_argument("--at-root", action="store_true", help=f"as it stands at {SITE}: with its domain, sitemap, page for a wrong address and picture for a link")
     a = args.parse_args()
-    pages = write_site(a.ui, a.out, a.found)
+    pages = write_site(a.ui, a.out, a.found, at_root=a.at_root)
     files = [p for p in a.out.rglob("*") if p.is_file()]
     print(f"{a.out}: {len(pages)} pages, {len(files)} files, {sum(p.stat().st_size for p in files) / 1e6:.1f} MB")
 
