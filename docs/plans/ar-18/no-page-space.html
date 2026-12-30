@@ -448,7 +448,7 @@ function adorn(el, root) {
   } else drawn(own.again);
   // "alone": nothing else is in the part, as in a button that has a sign for its words
   set(own.art, ART, [...el.childNodes].some(n => n !== own.art && (n.nodeType === 1 || n.data?.trim())) ? '' : 'alone');
-  if (el.lastElementChild !== own.art) el.append(own.art);
+  if (el.lastChild !== own.art) el.append(own.art);
 }
 /** A drawing that breaks says so, and the part goes on. */
 const drawn = draw => { try { const again = draw?.(); return typeof again === 'function' ? again : null; } catch (error) { reportError(error); } };

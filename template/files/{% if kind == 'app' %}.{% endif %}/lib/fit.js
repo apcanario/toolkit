@@ -11,7 +11,7 @@ function over(el) {
   const words = document.createRange(), s = getComputedStyle(el), sum = sides => sides.reduce((all, side) => all + parseFloat(s[side]), 0);
   const edge = sum(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']), own = parseFloat(s.width), place = s.boxSizing === 'border-box' ? own - edge : own;
   words.selectNodeContents(el);
-  if (art) words.setEndBefore(art);
+  if (art) { if (el.lastChild !== art) el.append(art); words.setEndBefore(art); } // words that the app put after it a moment ago count too
   // how large it is seen: a parent can scale it
   const scale = el.getBoundingClientRect().width / (place + edge);
   return words.getBoundingClientRect().width > place * scale + 0.01;

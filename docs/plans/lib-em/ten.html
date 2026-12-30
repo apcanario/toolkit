@@ -235,7 +235,7 @@ function adorn(el, root) {
   } else drawn(own.again);
   // "alone": nothing else is in the part, as in a button that has a sign for its words
   set(own.art, ART, [...el.childNodes].some(n => n !== own.art && (n.nodeType === 1 || n.data?.trim())) ? '' : 'alone');
-  if (el.lastElementChild !== own.art) el.append(own.art);
+  if (el.lastChild !== own.art) el.append(own.art);
 }
 /** A drawing that breaks says so, and the part goes on. */
 const drawn = draw => { try { const again = draw?.(); return typeof again === 'function' ? again : null; } catch (error) { reportError(error); } };
@@ -677,7 +677,7 @@ function over(el) {
   const words = document.createRange(), s = getComputedStyle(el), sum = sides => sides.reduce((all, side) => all + parseFloat(s[side]), 0);
   const edge = sum(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']), own = parseFloat(s.width), place = s.boxSizing === 'border-box' ? own - edge : own;
   words.selectNodeContents(el);
-  if (art) words.setEndBefore(art);
+  if (art) { if (el.lastChild !== art) el.append(art); words.setEndBefore(art); } // words that the app put after it a moment ago count too
   // how large it is seen: a parent can scale it
   const scale = el.getBoundingClientRect().width / (place + edge);
   return words.getBoundingClientRect().width > place * scale + 0.01;
