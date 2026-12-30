@@ -1,0 +1,73 @@
+{
+  "part": "grid",
+  "is": "Equal columns, as many as have room.",
+  "use_when": [
+    {
+      "say": "cards or tiles of one kind stand in equal columns on a page or in a panel",
+      "seen": "docs/plans/ar-32/README.md, Cases: grid"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the cells have columns with names, as a price list has",
+      "instead": "table",
+      "why": "a screen reader says the name of the column, and a grid does not"
+    },
+    {
+      "say": "the facts of one thing, as names and values",
+      "instead": "record-facts",
+      "why": "it ties each value to its name"
+    },
+    {
+      "say": "a few buttons side by side",
+      "instead": "stack",
+      "why": "equal columns would pull them apart"
+    },
+    {
+      "say": "the content is pictures that open large",
+      "instead": "gallery",
+      "why": "it has that, and the keys for it"
+    }
+  ],
+  "app_gives": [
+    "the cells in the order that one reads them",
+    "what a cell looks like: the grid draws no box"
+  ],
+  "words": [
+    "none: it has no words of its own"
+  ],
+  "examples": [
+    {
+      "name": "cards of one kind",
+      "good": true,
+      "markup": "grid.cards.html",
+      "why": "three equal cards and one over the whole width; on a phone all stand under each other"
+    },
+    {
+      "name": "a table made of a grid",
+      "good": false,
+      "markup": "grid.bad-table.html",
+      "why": "nobody hears which column a number is in, and on a phone the columns fall apart; take a table"
+    }
+  ],
+  "access": [
+    "a screen reader reads the cells in the order of the markup, which is the order on the screen",
+    "it has no role: it is not a table and not an ARIA grid"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no fixed number of columns, and no cell that spans two of three",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "stack",
+    "table",
+    "record-facts"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "dff6b89a",
+    "reviewed": null
+  }
+}

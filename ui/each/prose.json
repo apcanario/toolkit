@@ -1,0 +1,26 @@
+{
+  "word": "Text",
+  "tile": 400,
+  "height": 420,
+  "states": "rest dense|a link",
+  "undrawn": [
+    "ram",
+    "wado",
+    "rdr",
+    "academy",
+    "rstr",
+    "rlx",
+    "minimal",
+    "fantasy",
+    "scifi",
+    "eightbit",
+    "tube",
+    "starter"
+  ],
+  "search": "typography heading headings paragraph list quote blockquote code small divider article markdown",
+  "access": {
+    "file": "lib-page-layout",
+    "wcag": "headings, lists and a quote are heard, and axe finds nothing",
+    "keys": {}
+  }
+}

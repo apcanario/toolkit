@@ -1,0 +1,7 @@
+/* The layout of a grid of equal columns, one for all looks: as many as have room, with no size of the window in it, so it is right in a panel too. A column is never wider than the grid.
+   The order on the screen is the order of the markup. No colour and no gap: a look gives them. :where() has no weight, so one class of an app wins. */
+:where([data-part="grid"]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr)); min-width: 0; overflow-wrap: break-word; }
+:where([data-part="grid"][data-min="small"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10em), 1fr)); }
+:where([data-part="grid"][data-min="large"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24em), 1fr)); }
+:where([data-part="grid"]) > :where(:not(dialog, [popover])) { min-width: 0; margin: 0; }
+:where([data-part="grid"]) > :where([data-wide]:not([data-part="prose"])) { grid-column: 1 / -1; }

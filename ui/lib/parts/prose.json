@@ -1,0 +1,32 @@
+{
+  "part": "prose",
+  "group": "reading",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9), and the row AR-32: Ant Design (Typography), MUI (Typography) and shadcn/ui (Typography) have it",
+  "elements": {
+    "prose": "an article, a section or a div; it is the part. In it native h1 to h6, p, ul, ol, li, blockquote, code, pre, small, a, hr, figure and img, with no data-el: they are the app's text. A component in it keeps its own drawing"
+  },
+  "takes": {
+    "data-wide": "optional: the whole width, and not a line of 40em at most"
+  },
+  "layout": "prose.css: a line is never longer than 40em, a long word breaks, pre wraps, an img is never wider than the text",
+  "states": {
+    "rest": "",
+    "a link": "an a in the text: with a line under it, and the focus mark of the theme by key",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "roles": "those of the native elements. The app writes the levels of the headings in one order: the library changes none",
+  "sets": [],
+  "front_draws": [
+    "a heading so that its level is told by its size",
+    "a quote so that it is told from the text around it in more than its colour",
+    "a link in a line of text: told from the words in more than its colour, and a focus mark",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file and its layout",
+    "changes the level of a heading",
+    "draws an element of a component that stands in the text"
+  ],
+  "types": {}
+}

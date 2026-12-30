@@ -1,5 +1,9 @@
 # Next
 
+**Layout and the text of a page (2026-12-30, step AR-32):** `stack`, `grid` and `prose`, CSS alone. `docs/plans/ar-32/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
+- **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
+
 **All 74 shared components in the base (2026-12-30, step AR-22.4):** the last twelve have one markup, and the base draws the canvases in the names of the theme. `docs/plans/ar-22/README.md`, "Part 4". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/4-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
 - **AR-22 is done.** The four themes have no folder `markup/` and no folder `instruments/`. The six other looks of the board (`academy`, `ram`, `rdr`, `rlx`, `rstr`, `wado`) still draw by hand there; an app of five of them gets the base from their `values.css`.

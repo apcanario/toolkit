@@ -62,7 +62,7 @@ class Desk(unittest.TestCase):
                 self.assertNotRegex(rule, r"(?:^|[\s;])(?:position|inset|left|top|right|bottom|max-height|overflow|margin)\s*:", look)
 
     def test_the_library_makes_no_node_writes_no_word_and_stores_nothing(self):
-        for name in ("hang.js", "calendar.js", "message.js", *(f"{p}.js" for p in PARTS if p not in ("nothing-here", "record-facts", "state", "large-number"))):
+        for name in ("hang.js", "calendar.js", "message.js", *(f"{p}.js" for p in PARTS if p not in ("nothing-here", "record-facts", "state", "large-number", "stack", "grid", "prose"))):
             for word in ("createElement", "className", "classList", "innerHTML", "Storage", "setInterval", "history."):
                 self.assertNotIn(word, code(name), name)
 
