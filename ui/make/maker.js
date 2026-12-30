@@ -115,7 +115,7 @@ function address() { try { history.replaceState(null, '', `#${write(kit)}`); } c
 
 // ---- the controls ----
 const part = (v, none) => v === 0 ? none : `${v}`;
-const words = { ground: v => v === 0 ? 'as drawn' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => v === start(kit.look).corner && kit.look !== 'starter' ? 'as drawn' : `${v} px`, line: v => `${v} of 3`, space: v => `${v} %`, size: v => `${v} %`, height: v => v, strength: v => v, tilt: v => part(v, 'none'), lean: v => part(v, 'none'), thick: v => v ? `${v} px` : 'flat', edge: v => part(v, 'none') };
+const words = { ground: v => v === 0 ? 'as drawn' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => v === start(kit.look).corner && kit.look !== 'starter' && !bareValues(kit) ? 'as drawn' : `${v} px`, line: v => `${v} of 3`, space: v => `${v} %`, size: v => `${v} %`, height: v => v, strength: v => v, tilt: v => part(v, 'none'), lean: v => part(v, 'none'), thick: v => v ? `${v} px` : 'flat', edge: v => part(v, 'none') };
 /** Many moves of a finger are one drawing in a frame. */
 let next = null;
 const soon = some => { if (!next) requestAnimationFrame(() => { const all = next; next = null; change(all, false); }); next = { ...next, ...some }; };
@@ -213,6 +213,7 @@ function draw() {
   if (document.activeElement !== $('k-hex')) $('k-hex').value = nowMain();
   $('k-seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('k-seed').textContent = `Seed ${seed}`;
   list();
+  $('k-again').textContent = bareValues(kit) ? 'Back to the first values' : 'Back to the theme as drawn';
   told = said(kit, made).join(' ');
   if ($('k-said').textContent !== told) tell(told, false);
 }
@@ -221,12 +222,15 @@ function choose(box, value) { for (const item of box.children) item.setAttribute
 // ---- take it ----
 const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked && !b.disabled).map(b => b.value);
 let listed_ = null;
+const ticks = {};
 /** The parts that this theme draws. Those of "Your own" come with it, and all of them are ticked there. */
 function list() {
   const all = Object.entries(data.parts), look = data.looks[kit.look];
   for (const [name, part] of all) if (!$(`t-${name}`)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', id: `t-${name}`, value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
   const own = bareValues(kit);
-  for (const b of boxes()) { b.disabled = b.parentElement.hidden = !draws(look, b.value); if (own !== listed_) b.checked = own || data.shown.includes(b.value); }
+  for (const b of boxes()) { b.disabled = b.parentElement.hidden = !draws(look, b.value); }
+  // two lists of ticks: a visit to "Your own" leaves those of the other themes as they were
+  if (own !== listed_) { if (listed_ !== null) ticks[listed_] = new Set(boxes().filter(b => b.checked).map(b => b.value)); for (const b of boxes()) b.checked = ticks[own] ? ticks[own].has(b.value) : own || data.shown.includes(b.value); }
   listed_ = own;
   count();
 }

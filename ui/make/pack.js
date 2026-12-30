@@ -360,11 +360,12 @@ ${tops.map(([name, of]) => `<h2>${name}</h2>\n<div>\n${of.map(f => `<section dat
 </html>
 `);
   const one = all[0], needs = [look.forms[one].of].flat();
-  put('own-page.html', `${head('My page')}\n</style>\n${mode}<main>\n<!-- from look/markup/${one}.html -->\n${look.forms[one].html}</main>
+  const box = look.forms[one].played, gives = needs.filter(p => look.given[p] && p !== 'scenes');     // the frames of scenes come from an engine of the app
+  put('own-page.html', `${head('My page')}${box ? `\n/* an instrument fills its box, so the box has a height */\n.room { ${ROOM} }` : ''}\n</style>\n${mode}<main>\n<!-- from look/markup/${one}.html -->\n${box ? `<div class="room">\n${look.forms[one].html}</div>\n` : look.forms[one].html}</main>
 <script type="module">
 ${needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}import { mount } from './lib/core.js';
-mount(document);
-document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+${gives.map(p => `import * as ${p.replaceAll('-', '_')} from './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}mount(document);
+${gives.map(p => `// an example, so that it shows something. Your app gives its own\nfor (const el of document.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${p.replaceAll('-', '_')}; ${look.given[p].map(([call, value]) => `${p.replaceAll('-', '_')}.${call}(el, ${value});`).join(' ')} }\n`).join('')}document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
 </script>
 </body>
 </html>

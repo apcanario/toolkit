@@ -29,7 +29,7 @@ const small = (page: Page) => page.evaluate(() => {
   const roots = [document, ...[...document.querySelectorAll('.host')].map(h => h.shadowRoot!)];
   const bad = roots.flatMap(root => [...root.querySelectorAll<HTMLElement>('button, input, summary, select, a')].flatMap(el => {
     if (!el.checkVisibility() || el.matches('.skip')) return [];
-    const r = (el.matches('[type="checkbox"], [type="radio"]') ? el.closest('label')! : el).getBoundingClientRect();
+    const r = (el.matches('[type="checkbox"], [type="radio"]') ? el.closest('label') ?? el : el).getBoundingClientRect();
     return r.width < 43.9 || r.height < 43.9 ? [`${el.tagName} ${el.id || el.textContent} ${r.width.toFixed(1)} x ${r.height.toFixed(1)}`] : [];
   }));
   return [...bad, ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls to the side'] : []];
@@ -372,9 +372,9 @@ test('another look keeps the colour and the effects, and what a drawing cannot c
   await expect(page.getByRole('slider', { name: 'Corner' })).toBeVisible();
 });
 
-for (const part of ['tabs', 'handpan']) test(`own-page.html of a kit works from a server: ${part}`, async ({ page }) => {
+for (const [part, look] of [['tabs', 'wado'], ['handpan', 'wado'], ['line-in-place', 'own']]) test(`own-page.html of a kit works from a server: ${part}, ${look}`, async ({ page }) => {
   const kit = join(tmp, `own-${part}`), types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-  execFileSync('node', [join(MAKE, 'make.mjs'), 'look=wado&tilt=4', kit, part]);
+  execFileSync('node', [join(MAKE, 'make.mjs'), `look=${look}&tilt=4`, kit, part]);
   const server = createServer((q, r) => { try { const body = readFileSync(join(kit, q.url!)); r.writeHead(200, { 'content-type': types[extname(q.url!)] ?? 'text/plain' }).end(body); } catch { r.writeHead(404).end(); } });
   await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
   try {
@@ -383,6 +383,7 @@ for (const part of ['tabs', 'handpan']) test(`own-page.html of a kit works from 
     await page.goto(`http://127.0.0.1:${(server.address() as { port: number }).port}/own-page.html`);
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
     if (part === 'tabs') { await page.getByRole('tab', { name: 'Week' }).click(); await expect(page.getByText('Three days are free.')).toBeVisible(); }
+    else if (look === 'own') { await expect(page.getByText('The horn is broken.')).toBeVisible(); expect((await page.locator(`[data-part="${part}"]`).boundingBox())!.height).toBeGreaterThan(200); }     // an instrument has a height, and something to show
     else { const field = page.locator('[data-el="field"]').first(); await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' }); await expect(field).toHaveAttribute('data-hit'); }
     noise = noise.filter(n => !n.includes('favicon') && !n.includes('404'));
   } finally { server.close(); }
@@ -390,6 +391,7 @@ for (const part of ['tabs', 'handpan']) test(`own-page.html of a kit works from 
 
 // four components are as high as a part of the window, and this window has them all
 const TALL = 'body { grid-template-columns: repeat(10, 280px) !important; } [data-cell] { contain: layout; } [data-cell]:is([data-cell="doors"], [data-cell="side-nav"], [data-cell="handles"], [data-cell="stage"]) { height: 700px; overflow: hidden; } [data-part="doors"] { height: 680px !important; }';
+const OUT_OF_SIGHT = new Set(['find-all', 'code-block', 'copy', 'count', 'cut-words', 'grey-forms', 'huge-table', 'message-list', 'person', 'pick-rows', 'picture-row', 'stars', 'table', 'text-editor', 'wide', 'work-table']);
 // the pixels are asked for a word, and for a control in the box of its own. These are for the ear alone (1 px), or their edge is drawn by the box round them, in the colour of the edge that ui/make/colour.js holds at 3:1
 const NOT_BY_ITSELF = /^(count "(3 new|something new|Notices)"|person "(Night Shift|Front Desk)"|bloom "\(range|signature "\(radio|(date|edit-in-place|field-extras|handles|number-drag|number-field|signature|tag-field|time-field) "\((text|number|date|time|password) )/;
 // "Your own": values alone, and each component that has a drawing. One page with all of them, and colours that are hard to read
@@ -401,10 +403,15 @@ for (const [mode, kit] of [['light', 'look=own&main=ffd400&lead=main&ground=10&c
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(10500);          // measure() sees what is in the window
   expect(await page.locator('[data-cell]').count()).toBe(forms.length);
-  const bad = (await measure(page, eye)).filter((w: { ratio: number, least: number }) => w.ratio && w.ratio < w.least - .2).map((w: { cell: string, text: string, ratio: number, least: number }) => `${w.cell} "${w.text}" ${w.ratio.toFixed(2)} of ${w.least}`).filter((w: string) => !NOT_BY_ITSELF.test(w));
+  const all = await measure(page, eye);
+  // a word with no pixel to see: scrolled out of its box, for the ear alone, folded, or the space at the end of a line. In another component it is a word that has the colour of its ground
+  expect(all.filter((w: { ratio: number, cell: string }) => !w.ratio && !OUT_OF_SIGHT.has(w.cell)).map((w: { cell: string, text: string }) => `${w.cell} "${w.text}"`)).toEqual([]);
+  const bad = all.filter((w: { ratio: number, least: number, ink?: number[] }) => w.ratio && w.ratio < w.least - (w.ink ? 0 : .2)).map((w: { cell: string, text: string, ratio: number, least: number }) => `${w.cell} "${w.text}" ${w.ratio.toFixed(2)} of ${w.least}`).filter((w: string) => !NOT_BY_ITSELF.test(w));
   expect(bad).toEqual([]);
 });
 
+// a link in a line of words is as high as the line, and the one input is what a form sends: nobody presses it. A point of the radar is 24 px, as the library has it
+const IN_WORDS = /^(A .* x 2\d\.\d$|BUTTON  24\.0 x 24\.0$|INPUT street-pick-in-levels 1\.0 x 1\.0)/;
 test('"Your own" is what the page begins with: a group of the components, a colour, and all of them in the zip', async ({ page }) => {
   await go(page, '');
   expect(await page.evaluate(() => document.documentElement.dataset.kit)).toBe('look=own');
@@ -414,7 +421,15 @@ test('"Your own" is what the page begins with: a group of the components, a colo
   await tab(page, 'Colour');
   await page.getByLabel('Main colour as a number').fill('#0a7a4b');
   await expect.poll(() => stage.locator('.page').evaluate(el => getComputedStyle(el).getPropertyValue('--a-loud'))).toBe('#0a7a4b');
-  expect((await page.locator('#k-group').boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  for (const group of await page.locator('#k-group option').evaluateAll(all => all.map(o => (o as HTMLOptionElement).value))) { await page.locator('#k-group').selectOption(group); expect((await small(page)).filter(w => !IN_WORDS.test(w)), group).toEqual([]); }
   await page.getByRole('button', { name: 'Take it' }).click();
   await expect(page.locator('#k-sum')).toHaveText(`${await page.locator('#k-take input').count()} components`);
+  // the ticks of the other themes are a list of their own
+  const start = async (name: string) => { await page.keyboard.press('Escape'); await tab(page, 'Theme'); await page.locator('#k-start').getByRole('radio', { name }).click(); await expect.poll(() => page.evaluate(() => document.documentElement.dataset.kit)).toContain(`look=${name === 'Your own' ? 'own' : name.toLowerCase()}`); await page.getByRole('button', { name: 'Take it' }).click(); };
+  await start('Minimal');
+  await page.locator('#t-card').uncheck();
+  await start('Your own');
+  await expect(page.locator('#t-card')).toBeChecked();
+  await start('Minimal');
+  await expect(page.locator('#t-card')).not.toBeChecked();
 });
