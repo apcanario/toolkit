@@ -1,13 +1,25 @@
 # Changelog
 
+<<<<<<< HEAD
 ## 2026-12-30 — WP-4: armory has its icon (no version)
-WP-4 · 2026-12-30 · 14:41 to @@READY@@
+WP-4 · 2026-12-30 · 14:41 to 15:16 UTC · 35 min
 - **The icon stands at the root of armory-kit.com:** `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, two sizes and one with a margin for a phone, and `manifest.webmanifest`. The files are in `ui/docs/icons/`, and `at_home()` copies them. Each page asks for them, and `404.html` from the root.
 - **A search engine reads of the site and of the library** on the home alone (JSON-LD), in the words that the home has already.
 - **Only with `--at-root`.** The examples in `try/` and a site in a folder of another one keep the empty icon.
 - **`check.py` holds it:** each file as it is in `ui/docs/icons/`, the four lines of each page, and the words for a search engine beside those for a person. Eleven planted faults, each found.
 - **`ui/product/build.py` lets these files out** by their names. A picture with another name is still a fault.
 - **Weight:** a full Chromium asks for the icon, 0.6 kB, and the headless one of GitHub does not. With it a page of a component came to 89.9 kB with gzip and "Foundations" to 29.5, and the test, which rounds, was red at 90 and 30. No limit went up. The scripts of the site go out without the room at the start of a line, without types and without the reason of an empty block (`bare()`), and `site.css` without the room beside a brace or a colon. Now it is 89.3 before and 89.4 after for a component, 28.9 and 29.2 for "Foundations". A parser finds the same scripts, and the browser the same rules.
+=======
+## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
+TK-66 · 2026-12-30 · 13:42 to 14:51 UTC · 69 min
+- **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
+- **`breath-ring`:** `data-el="level"`, a meter that stands still behind the ring. `follow()` reads `level`, 0 to 1.
+- **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
+- **`choice`:** `data-el="picture"` and `data-el="name"` in each item: equal cells, and with `data-many` a tick on the picture.
+- **No new component, no new name of a theme.** grv has one rule of its own: a round key with the tick, for its lamp was lost on a picture. Four examples in the documentation, tests in the 14 themes of the base, `docs/plans/tk-66/`.
+- **The front check knows three states more** (`opens`, `open` of a row, `level` of the ring), as it asks for each new state of a contract. `ui/tests/lib-row.spec.ts` and `lib-breath-ring.spec.ts` look at them.
+- **The tiles of the board keep their markup,** and no limit is another one. 56 pictures of the old markup in 14 themes are the same as before, pixel by pixel (`docs/plans/tk-66/same.mjs`).
+>>>>>>> 03e3cc72333dcaf86c538ed7747c587c2c19b218
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16

@@ -12,6 +12,13 @@ const write = (el, text) => { if (el && el.textContent !== text) el.textContent 
 // --at in steps of 0.0002: a look that draws the ring from half its size to its whole size gets a scale with four places, as esc wrote it
 const stepped = at => (2 * +(0.5 + 0.5 * Math.min(1, Math.max(0, at))).toFixed(4) - 1).toFixed(4);
 
+/** The level in the ring: aria-valuenow, 0 to 100, is what is true, and --level is what a look draws. A new picture only at a new percent. */
+function fill(level, value = +(level.getAttribute('aria-valuenow') ?? 0)) {
+  const now = Math.round(Math.min(100, Math.max(0, value || 0))), at = String(now / 100);
+  set(level, 'aria-valuenow', now);
+  if (level.style.getPropertyValue('--level') !== at) level.style.setProperty('--level', at);
+}
+
 function frame(part) {
   const m = rings.get(part);
   if (!m) return;
@@ -19,6 +26,7 @@ function frame(part) {
   try {
     const now = m.read() ?? {}, runs = typeof now.at === 'number', ring = named(part, 'ring'), word = named(part, 'word'), at = runs ? stepped(now.at) : '0';
     if (ring && at !== m.at) ring.style.setProperty('--at', m.at = at);
+    if (typeof now.level === 'number') { const level = named(part, 'level'); if (level) fill(level, now.level * 100); }
     if (!runs) { m.key = null; write(word, ''); write(named(part, 'text'), now.text ?? ''); return; }
     // a new run of the app (it gives another `run`): its first phase is no change
     if (now.run !== m.run) { m.run = now.run; m.key = null; }
@@ -32,7 +40,7 @@ function frame(part) {
   } catch { return; } // a clock or a frame that fails stops this ring alone, until the app calls follow() again
   m.raf = requestAnimationFrame(() => frame(part));
 }
-/** The clock of the ring, and a look at it now. read() gives { at: 0 to 1, key: a name of the phase, word, text, run } while the breath runs, and { text } at rest.
+/** The clock of the ring, and a look at it now. read() gives { at: 0 to 1, key: a name of the phase, word, text, run } while the breath runs, and { text } at rest. With level: 0 to 1 in either, the level in the ring is that.
     The app calls it again each time its own state changes: a ring at rest asks then, one that runs goes on. */
 export function follow(part, read) {
   const m = rings.get(part) ?? { raf: 0, key: null, run: undefined, at: undefined };
@@ -45,5 +53,5 @@ export function phase(part, kind) { if (kind) set(part, 'data-phase', kind); els
 
 define('breath-ring', {
   // the word is said when it changes, and waits for what is said now
-  sync(part) { const word = named(part, 'word'); if (word) give(word, 'aria-live', 'polite'); },
+  sync(part) { const word = named(part, 'word'); if (word) give(word, 'aria-live', 'polite'); const level = named(part, 'level'); if (level) { give(level, 'role', 'meter'); fill(level); } },
 });

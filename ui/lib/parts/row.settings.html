@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the line. With no theme this one does */
+[data-part="row"] > button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; }
+</style>
+
+<ul data-el="list" role="list">
+<li data-part="row" data-el="row"><button type="button" id="length" aria-haspopup="dialog" aria-expanded="false" aria-controls="length-sheet"><span data-el="name">Length</span> <span data-el="value">10 min</span></button></li>
+<li data-part="row" data-el="row"><button type="button" id="pace"><span data-el="name">Pace</span> <span data-el="value">Slow</span></button></li>
+<li data-part="row" data-el="row"><button type="button" disabled><span data-el="name">Voice</span> <span data-el="value">None</span></button></li>
+</ul>
+<dialog data-part="sheet" data-el="sheet" id="length-sheet" aria-labelledby="length-title">
+<h2 data-el="title" id="length-title">Length</h2>
+<div data-part="choice" data-el="choice" aria-label="Length">
+<button type="button" data-el="item" value="5 min">5</button>
+<button type="button" data-el="item" value="10 min" aria-checked="true">10</button>
+<button type="button" data-el="item" value="20 min">20</button>
+</div>
+<button type="button" data-part="button" data-el="close">Done</button>
+</dialog>
+
+<script type="module">
+import './lib/sheet.js';
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+const [length, pace] = document.querySelectorAll('[data-part="row"] > button'), sheet = document.querySelector('dialog');
+const write = (row, value) => { row.querySelector('[data-el="value"]').textContent = value; };
+// this one opens a place to choose, and has a sign after its value
+length.addEventListener('click', () => { sheet.showModal(); length.setAttribute('aria-expanded', 'true'); });
+sheet.addEventListener('close', () => length.setAttribute('aria-expanded', 'false'));
+sheet.addEventListener('partchange', e => { if (e.target.dataset.part === 'choice') write(length, e.detail.value); });
+// this one has three values, and each tap brings the next
+const paces = ['Slow', 'Even', 'Fast'];
+pace.addEventListener('click', () => write(pace, paces[(paces.indexOf(pace.querySelector('[data-el="value"]').textContent) + 1) % 3]));
+mount(document);
+</script>
