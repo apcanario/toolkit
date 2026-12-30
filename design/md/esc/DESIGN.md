@@ -103,6 +103,8 @@ components:
   card:
     textColor: "{colors.dark.fg}"
     rounded: "{rounded.more-radius}"
+  card-meta:
+    textColor: "{colors.dark.fg}"
   disclosure:
     textColor: "{colors.dark.fg}"
   disclosure-summary:
