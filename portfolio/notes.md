@@ -1259,3 +1259,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the main thread in one change with the chart in view 35.3 ms before and 17.3 after, with no brake; 273,871 questions of the browser about a rule before and 27,467 after (`docs/plans/tk-59/README.md`). The limit of 200 ms is the same. Every computed style of 69,388 elements at rest is as before (`docs/plans/tk-59/rest.mjs`).
 - **Went wrong:** the row said that the time had grown since TK-49, and it had not: that step had its numbers from a fast machine, and the check says only when one is slow. The first repair, fewer rules, took a sixth and not a third as the trial had promised. The largest part was not in the rules at all: a margin of 10 % round the screen, there since the first board, brought two tiles that nobody saw into each change. The first try at that dressed all 117 tiles in one frame, for a tile that the browser leaves out says that it has no box. The third part, whole groups left out, took the focus from the name of a tile far away, and a fresh reviewer found it with one key. And the planted slow chart was no longer slow, so the check would have been blind; its test said so.
 - **Picture:** none, for no drawing changed.
+
+### TK-61: the page that hangs says where
+- **Changed:** nothing that a person sees. When a page hangs in a test, the log names the function that goes round, or the piece of the browser that waits.
+- **Decision:** the test arms the page before it hangs, for a page that hangs takes no new order. Lost: a debugger from outside, for the browser has no names in it; and to ask only after the hang, which gave no answer.
+- **Numbers:** about 2,000 opens of the note and the sheet on a full machine, and no hang (`docs/plans/tk-61/README.md`).
+- **Went wrong:** the cause is still not known. Four steps looked for it by now. The first form of the tool read the whole trace of a loop, which took longer than the test had; and it called a loop on a full machine a wait, for it got a fifth of a processor there. It counts the time in the queue too now.
+- **Picture:** none.
