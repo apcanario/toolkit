@@ -1,8 +1,10 @@
 {
   "part": "choice",
   "group": "inputs",
-  "elements": {"choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items", "item": "a button, 2 or more; its value is `value`, data-value, id or its words", "picture": "optional, in each item of the part or in none: an img with alt=\"\" or an svg with aria-hidden, before the name. It is cut to 4 by 3", "name": "optional: the word of an item that has a picture"},
-  "takes": {"--choice-move": "how the colours of an item change, as a transition of background-color, color and border-color: of the look",
+  "elements": {"choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items", "item": "a button, 2 or more; its value is `value`, data-value, id or its words"},
+  "takes": {"data-el=\"name\"": "optional: the word of an item that has a picture",
+    "data-el=\"picture\"": "optional, in each item of the part or in none: an img with alt=\"\" or an svg with aria-hidden, before the name. It is cut to 4 by 3",
+    "--choice-move": "how the colours of an item change, as a transition of background-color, color and border-color: of the look",
     "data-el=\"value\"": "optional: a textarea in the part, with a name and with hidden: what is chosen then goes out with the form. One value on each line, the same as the state at the start; when it is empty the library writes the state into it. A value has no line break. With no name, or with none of it, the part sends nothing"},
   "states": {"rest": "", "hover": "item:hover", "focus": "item:focus-visible", "pressed": "item:active", "chosen": "item[aria-checked=\"true\"], with data-many item[aria-pressed=\"true\"]", "disabled": "item:disabled, item[aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "order": {"item": "left to right: low before high. What does not fit goes on in the next line"},

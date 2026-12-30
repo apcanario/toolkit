@@ -10,5 +10,3 @@ export declare const RowList: PartElementComponent<'row', 'ul'>;
 export declare const RowName: PartElementComponent<'row', 'span'>;
 /** optional: a time or a count */
 export declare const RowMeta: PartElementComponent<'row', 'span'>;
-/** optional, in the place of meta: what a setting is now. It stands in the button of the row, after the name, so both are its name. The app writes the new one */
-export declare const RowValue: PartElementComponent<'row', 'span'>;
