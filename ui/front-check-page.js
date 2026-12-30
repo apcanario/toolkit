@@ -411,11 +411,13 @@ function painted(input, pseudo) {
   const s = getComputedStyle(input.parentElement, pseudo), i = box(input), w = parseFloat(s.width), rtl = s.direction === 'rtl', atEnd = /end$/.test(s.justifySelf);
   return { w, h: parseFloat(s.height), y: i.y + (i.h - parseFloat(s.height)) / 2, x: atEnd !== rtl ? i.x + i.w - w - parseFloat(s.marginRight) : i.x + parseFloat(s.marginLeft) };
 }
+/** Words that nobody sees, in a box of one pixel: a line that a screen reader says. */
+const unseen = el => { const s = getComputedStyle(el); return s.position === 'absolute' && s.overflowX === 'hidden' && el.offsetWidth <= 1 && el.offsetHeight <= 1; };
 function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
-  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)); // it is cut on purpose: opened, it is asked
+  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)) /* it is cut on purpose: opened, it is asked */.filter(w => !unseen(w.el)); // for a screen reader alone
   for (const w of list) {
     if (w.el.matches('select')) { if (w.full.w > w.el.clientWidth - 40) bad(w.el, `"${w.text}" is wider than its place`); continue; }
     if (TABLES.includes(part) && w.el.closest('table')) { if (w.rect.w > 2 && !w.el.closest('caption') && (!w.el.closest('[data-long]') || w.el.closest('[data-whole]')) && w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its column`); continue; } // the box of a table scrolls

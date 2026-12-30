@@ -1,5 +1,6 @@
 // The radar, the bloom and the strip of ui/lib/instruments/: the behaviour on the bare markup, in the document and in a shadow root; the drawing of each look, with data that the test gives; then the page of docs/plans/lib-r/.
 // FAULT=<n> plants one fault of docs/plans/lib-r/faults.mjs in the files that the page gets: then a test here must be red.
+import { based } from './based';
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { FAULTS } from '../../docs/plans/lib-r/faults.mjs';
@@ -360,24 +361,24 @@ test('loop(): one picture at the start, one for each go(), more as long as the d
 const RINGS = [[0.1], [0.35, 0.85], [0.6], [0.05, 0.4], [0.24, 0.9]];
 /** One part in one look and mode, 328 px wide, in a shadow root. draw(change) draws one moment: all is as it was but for `change`. */
 async function stand(page: Page, look: string, mode: string, part: Part, wide = 328) {
-  const dir = folder(look), html = read(`${dir}/instruments/${part}.html`), notes = ['Voice 1', 'Voice 2', 'Voice 3', 'Voice 4', 'Bass'];
-  await page.evaluate(async ([dir, part, mode, html, notes, rings, wide]) => {
+  const dir = folder(look), base = based(dir, part), html = base?.html ?? read(`${dir}/instruments/${part}.html`), notes = ['Voice 1', 'Voice 2', 'Voice 3', 'Voice 4', 'Bass'];
+  await page.evaluate(async ([dir, part, mode, html, notes, rings, wide, base]) => {
     const w = window as any, css = async (f: string) => (await fetch(`/${f}`)).text(), host = Object.assign(document.createElement('div'), { id: 'host' }), root = host.attachShadow({ mode: 'open' });
     w.stop?.(); document.getElementById('host')?.remove();
     host.dataset.mode = mode; host.style.cssText = `width:${wide}px;height:${part === 'strip' ? 64 : wide}px`;
-    const sheet = new CSSStyleSheet(); sheet.replaceSync([...await Promise.all(['lib/lib.css', `lib/instruments/${part}.css`, `${dir}/design/tokens.css`, `${dir}/components.css`, `${dir}/instruments/${part}.css`].map(css))].join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
-    root.adoptedStyleSheets = [sheet]; root.innerHTML = html.replace(/(data-el="(radar|bloom|strip)")/, '$1 data-part="$2" aria-label="It"');
-    for (const [name, many] of [['mark', 8], ['entry', 5]] as const) { const one = root.querySelector(`[data-el="${name}"]`); for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true)); }
+    const sheet = new CSSStyleSheet(); sheet.replaceSync([...await Promise.all(['lib/lib.css', `lib/instruments/${part}.css`, `${dir}/design/tokens.css`, `${dir}/components.css`, ...base === null ? [`${dir}/instruments/${part}.css`] : []].map(css)), base ?? ''].join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
+    root.adoptedStyleSheets = [sheet]; root.innerHTML = base === null ? html.replace(/(data-el="(radar|bloom|strip)")/, '$1 data-part="$2" aria-label="It"') : html;
+    if (base === null) for (const [name, many] of [['mark', 8], ['entry', 5]] as const) { const one = root.querySelector(`[data-el="${name}"]`); for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true)); }
     root.querySelectorAll('[data-el="mark"]').forEach((m, i) => { m.setAttribute('aria-label', `Mark ${i + 1}`); m.setAttribute('type', 'button'); });
-    root.querySelectorAll('[data-el="entry"]').forEach((m, i) => { m.prepend(notes[i] + ' '); m.toggleAttribute('data-other', i === 4); });
+    if (base === null) root.querySelectorAll('[data-el="entry"]').forEach((m, i) => { m.prepend(notes[i] + ' '); m.toggleAttribute('data-other', i === 4); });
     root.querySelectorAll('input').forEach(i => { i.type = 'range'; i.setAttribute('aria-label', i.dataset.el!); });
     document.body.append(host);
-    const [kind, { look }, { mount }] = await Promise.all([import(`/lib/instruments/${part}.js`), import(`/${dir}/instruments/${part}.js`), import('/lib/core.js')]), own = root.querySelector('[data-part]') as HTMLElement;
+    const [kind, { look }, { mount }] = await Promise.all([import(`/lib/instruments/${part}.js`), base === null ? import(`/${dir}/instruments/${part}.js`) : { look: null }, import('/lib/core.js')]), own = root.querySelector('[data-part]') as HTMLElement;
     const BASE: any = { radar: { rings: rings.map(dots => dots), hits: [], time: 10, life: 2 }, bloom: { turn: 2.5, length: 1, stages: 6, lines: 4, low: 0, high: 100, at: (t: number) => [20, 40, 60, 80].map((v, k) => v + 6 * Math.sin(t * 2 + k)) }, strip: { low: 33, high: 72, notes: [50, 55, 60, 66, 38], on: (n: number) => n % 5 === 0, name: (n: number) => `n${n}` } };
     let now: any = {}; kind.feed(own, () => ({ w: own.clientWidth, h: own.clientHeight, ...BASE[part], ...now })); w.stop = mount(root); kind.wear(own, look);
     Object.assign(w, { own, kind, shadow: root, drawn: (change: any = {}, at = 0) => { now = change; if (now.flat) now.at = () => [20, 40, 60, 80]; kind.draw(own, at); } });
     w.drawn();
-  }, [dir, part, mode, html, notes, RINGS, wide] as const);
+  }, [dir, part, mode, html, notes, RINGS, wide, base?.css ?? null] as const);
 }
 const drawn = (page: Page, change: object = {}, at = 0) => page.evaluate(([c, at]) => (window as any).drawn(c, at), [change, at] as const);
 const shot = async (page: Page) => (await page.locator('#host').screenshot({ scale: 'css', animations: 'disabled' })).toString('base64');

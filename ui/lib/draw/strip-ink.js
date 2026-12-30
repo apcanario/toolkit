@@ -7,7 +7,7 @@ export const plain = {
     if (!g) return;
     const { w, h, ticks, notes } = view, mid = h / 2, other = [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
     g.fillStyle = c.line; g.fillRect(0, mid - c.thin / 2, w, c.thin);
-    for (const on of [false, true]) { g.fillStyle = on ? c.ink : c.quiet; for (const t of ticks) if (t.on === on) g.fillRect(t.x - 0.5, mid - (on ? 9 : 3), 1, on ? 18 : 6); }
+    for (const on of [false, true]) { g.fillStyle = on ? c.ink : c.quiet; for (const t of ticks) if (t.on === on) g.fillRect(t.x - (on ? 1 : 0.5), mid - (on ? 11 : 3), on ? 2 : 1, on ? 22 : 6); }
     for (const { i, x } of notes) {
       fill(g, c.under, () => disc(g, x, mid, 9.5));
       if (other[i]) line(g, c.ink, 2.5, () => disc(g, x, mid, 6)); else spot(g, c, x, mid, 6.5);
