@@ -1,10 +1,11 @@
 // Opens the note and the sheet of the board again and again, till a page stands still, and says what stands-still.ts says of it.
+// After a hang it writes down one second of all that the compositor says of itself, packed in lines of the log that begin with DUMP; dump.py reads them.
 // python3 ui/gallery/board_build.py --files; node docs/plans/tk-62/hunt.mjs <fast|test> <look,look> <seconds> [browser]
 // a look can lose a part: rlx-scrim (a flat scrim, no dots), rlx-cut (no clip-path on the sheet), rlx-font (letters of the machine), rlx-note (the note is not pressed). small: a page with the sheet of rlx and its scrim alone
 // fast: the presses from a script, as fast as frames come. test: as swap-layout.spec.ts does it, with axe, and a new page for each four opens.
 import { chromium } from '@playwright/test';
-import { createServer } from 'node:http'; import { readFileSync } from 'node:fs'; import { extname } from 'node:path'; import { createRequire } from 'node:module';
-import { arm, begin, standsStill } from '../../../ui/tests/stands-still.ts';
+import { createServer } from 'node:http'; import { readFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { extname } from 'node:path'; import { createRequire } from 'node:module';
+import { arm, begin, finish, standsStill } from '../../../ui/tests/stands-still.ts';
 const [how = 'fast', looks = 'rlx', seconds = '50', exe] = process.argv.slice(2), end = Date.now() + seconds * 1000, LOOKS = looks.split(','), OUT = new URL('../../../ui/gallery/out', import.meta.url).pathname, rest = ms => new Promise(r => setTimeout(r, ms));
 const LESS = { scrim: '.sheet::backdrop { background: #0007 !important; }', cut: '.sheet { clip-path: none !important; }', font: '* { font-family: sans-serif !important; }' };
 const SMALL = () => { const css = readFileSync(new URL('../../../ui/fronts/rlx/components.css', import.meta.url), 'utf8').split('\n').filter(l => /^(\.sheet|\s+clip-path: polygon\(0 9px|@media \(min-width: 720px\) \{ \.sheet|@media \(prefers-reduced-motion)/.test(l)).join('\n'), names = readFileSync(new URL('../../../ui/fronts/rlx/design/tokens.css', import.meta.url), 'utf8'); return `<!doctype html><meta charset="utf-8"><title>small</title><style>${names + css}</style><div id="grid"></div><p id="group-inputs">A page</p><script>const g = document.getElementById('grid').attachShadow({ mode: 'open' }); g.innerHTML = '<style>' + document.querySelector('style').textContent + '</style><button data-toasts>note</button><button data-opens="sheet">sheet</button><dialog class="sheet"><h2>A sheet</h2><button>Close</button><p>Some words</p></dialog>'; g.querySelector('[data-opens]').onclick = () => g.querySelector('dialog').showModal();<\/script>`.replace('<\\/', '</'); };
@@ -40,6 +41,11 @@ for (let load = 0; Date.now() < end; load++) {
   hangs[look] = (hangs[look] ?? 0) + 1;
   console.log(`HANG in ${look} after ${n} opens of this page`);
   await standsStill(page, line => console.log(line));
+  await finish(browser);
+  await begin(browser, ['*', 'disabled-by-default-cc.debug.scheduler', 'disabled-by-default-cc.debug']);
+  await rest(1000);
+  const dump = gzipSync(await finish(browser, true)).toString('base64'), name = `${look}-${process.pid}-${load}`;
+  for (let i = 0; i < dump.length; i += 30000) console.log(`DUMP ${name} ${dump.slice(i, i + 30000)}`);
   await Promise.race([browser.close(), rest(3000)]);
   browser = await chromium.launch(exe ? { executablePath: exe } : {});
 }

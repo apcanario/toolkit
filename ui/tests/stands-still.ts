@@ -14,14 +14,14 @@ const KINDS = ['toplevel', 'cc', 'loading', 'devtools.timeline', 'base'];
 const traces = new WeakMap<Browser, CDPSession>(), stops = new WeakMap<Page, CDPSession>();
 const isChromium = (browser: Browser | null) => browser?.browserType().name() === 'chromium';
 /** The browser writes a trace into a ring from now on; nobody reads it when all is green. */
-export async function begin(browser: Browser) {
+export async function begin(browser: Browser, kinds = KINDS) {
   if (!isChromium(browser) || traces.has(browser)) return;
   const cdp = await browser.newBrowserCDPSession();
-  await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: 8192, includedCategories: KINDS } });
+  await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: 8192, includedCategories: kinds } });
   traces.set(browser, cdp);
 }
 /** The end of the trace, and its text when it is asked for. */
-async function finish(browser: Browser, read = false) {
+export async function finish(browser: Browser, read = false) {
   const cdp = traces.get(browser); let text = '';
   if (!cdp) return text;
   traces.delete(browser);
