@@ -1,5 +1,10 @@
 # Next
 
+**armory 0.7.0 (2026-12-30, step AM-13):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.7.0.md`. It is built from the merge commit of this pull request on `main`.
+- **Waits for Pedro:** Publish, with the filled-in form in `docs/plans/ds-5/release-0.7.0-form.txt`, when `main` of armory has the build.
+- **For a change of `ui/take.py` that brings a new kind of file:** try the `take.py` of the last version on the new one. When it does harm, raise the form of the list (`FORMS` in `ui/take.py`, and `ui/product/build.py`). It is 3 now.
+- **For a row that changes `ui/`:** a line in "Unreleased" of `ui/product/CHANGELOG.md` for a user, and no note of the row there: the file goes out as it is.
+
 **Menus, spacing and long texts (2026-12-30, step AR-27):** one hamburger on a phone, 8 px between two things to press, and no text that is cut, in 14 themes. `docs/plans/ar-27/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-27/phone-1.jpg`, `phone-2.jpg`, `menu.jpg`, `1024.jpg` and `1440.jpg`, and the merge.
 - **For AR-24.3 (React):** three contracts are changed: `top-bar` (`data-menu` on a fold, `data-sign="menu"` on a tool), `side-nav` (`data-over` on a group or an entry); `top-bar` writes `data-away` on a fold with `data-menu`, `work-table` (with no button `whole` it writes `data-whole`).

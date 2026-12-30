@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — AM-13: armory 0.7.0 (the library; no version of the toolkit)
+AM-13 · 2026-12-30 · 16:34 to TT:TT UTC · NN min
+- **The version:** `ui/product/VERSION` is 0.7.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.7.0]`. The text of the release, and the address of its form: `docs/plans/ds-5/release-0.7.0.md` and `release-0.7.0-form.txt`, made by `form.py` beside them, which stops at a sentence that the changelog does not have.
+- **The `take.py` of 0.6.0 stops at this version.** An update with it left out `lib/draw/`, which seven instruments import, and took eight scripts of a theme away that a page imports. The list of armory has form 3 now, which it refuses, with the address of the new one. The new one reads all three forms.
+- **What breaks for a user of 0.6.0:** 45 markups to copy again in 14 themes. Tried with all names of 0.6.0 in 15 themes, updated to a build of this branch: no file gone, no export gone. Each component with its old markup, dot by dot on the old and the new library: in the ten themes of values the 45 are as before, in rcl, esc, portfolio and grv they have lost their drawing, and in rstr nothing differs.
+- **The changelog of the library lacked** the components for React, the names of a theme that are gone from `[data-cell]`, the drawing that lies over CSS of a user, the new character of four themes, and three faults that are repaired. Two notes of work in it are gone.
+- **Texts that one markup for all made wrong:** the README, "Themes", "Your first component", the steps for an agent and the page of the example app said that `slider`, `pager`, `card` and the instruments have a markup for each theme. The backlog said that words are cut at 200 % in seven components: asked again in four themes, none is.
+- **The page of the README** has room between its components again: its rule asked for a `[data-cell]`, and there is none any more.
+
 ## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
 AR-27 · 2026-12-30 · 12:17 to 16:15 UTC · 3 h 41 min, and 17 min parked
 - **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.

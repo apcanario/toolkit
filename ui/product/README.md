@@ -49,7 +49,7 @@ The components and the theme are now in `my-page/lib/`, with a file `lock.json` 
 <title>My page</title>
 <style>
   body { max-width: 480px; margin: 0 auto; padding: 16px; background: var(--a-page); color: var(--a-ink) }
-  [data-cell] { margin-top: 16px }
+  body > [data-part], [data-cell] { margin-top: 16px }
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 
