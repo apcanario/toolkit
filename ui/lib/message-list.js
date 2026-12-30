@@ -1,11 +1,11 @@
 // Message list: the messages of a talk, the newest at the end. Each has who wrote it, when, and how it stands: on its way, not sent with a way to send it again, or still growing word by word. The list stays at its end for a person who is at its end; else a key says that there are new messages.
 // The app writes the messages, and writes each word as text (textContent), never as HTML. The component shows and tells: it sends nothing and saves nothing. The rule: parts/message-list.json.
 import { all, define, give, isOff, named, partOf, send, set } from './core.js';
-import { hideIt } from './said.js';
 
 const PART = 'message-list', MESSAGE = '[data-el="message"]', NEAR = 24; // px from the end that still counts as the end
 const lists = new WeakMap(); // the part -> what is known of it
 
+const hideIt = (el, off) => { if (el && el.hidden !== off) el.hidden = off; };
 const boxOf = el => named(el, 'log'), listOf = el => named(el, 'list');
 const messages = el => all(el, MESSAGE);
 const stateOf = message => message.dataset.is ?? '';
