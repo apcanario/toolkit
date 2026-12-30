@@ -197,7 +197,10 @@ class Look:
             for body in re.findall(r"(?m)^:root \{([^}]*)\}", sheet):
                 names |= dict(re.findall(r"(--a-[\w-]+):\s*([^;]+);", body))
         text = read(UI / "lib/draw" / f"{part}.css") + theme
-        while (more := re.sub(r"var\((--a-[\w-]+)\)", lambda m: names.get(m[1], m[0]), text)) != text:
+        one = lambda m: names.get(m[1], m[0])
+        # a name whose value is `initial` says nothing, and then what stands beside it counts: var(--a-corner-main, var(--a-corner-control))
+        other = lambda m: m[2] if names.get(m[1], "initial") == "initial" else names[m[1]]
+        while (more := re.sub(r"var\((--a-[\w-]+), ((?:[^()]|\([^()]*\))*)\)", other, re.sub(r"var\((--a-[\w-]+)\)", one, text))) != text:
             text = more
         return text
 
