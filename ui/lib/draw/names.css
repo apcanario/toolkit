@@ -136,3 +136,25 @@
   /* a button that works: how long its point goes one way, and how */
   --a-busy: 2.4s ease;
 }
+/* AR-22.3, the instruments of a book, of tasks and of a hand: these names stand apart, for this row only */
+:root {
+  /* the colour of each of six groups, and the form of its mark. With no form of the theme each group has its own form (--sign of the component), so a theme with one ink tells them apart too */
+  --a-role-1: var(--a-ink); --a-role-2: var(--a-ink); --a-role-3: var(--a-ink); --a-role-4: var(--a-ink); --a-role-5: var(--a-ink); --a-role-6: var(--a-ink); --a-role-form: initial;
+  /* the name of a thing in a list: its face and how close it is. A mark of a scale, full or empty: how wide, how high, its corners; and the corners of a word on a ground, of a meter and of a way */
+  --a-size-thing: var(--a-size-lead); --a-font-lead: var(--a-font-head); --a-track-lead: normal; --a-pip-wide: 10px; --a-pip-high: 10px; --a-corner-pip: min(var(--a-corner), 5px); --a-corner-word: min(var(--a-corner), 5px);
+  /* the number of a source in a text; the line that was found and the bar at its side; the ground of a page beside a list; the head of an open card; the point in what one picked in a strip */
+  --a-cite: transparent; --a-on-cite: var(--a-ink); --a-found: var(--a-soft); --a-found-bar: var(--a-mark); --a-reader: var(--a-over); --a-card-top: transparent; --a-mark-picked: currentColor;
+  /* work that goes on: how its point moves, or none */
+  --a-work-run: a-work-run 1.3s ease-in-out infinite alternate;
+  /* a way in stages: how high a mark is, the corners of a stage, and where one is */
+  --a-rung-high: 10px; --a-corner-rung: min(var(--a-corner), 50%); --a-here: var(--a-accent); --a-on-here: var(--a-on-accent);
+  /* the line of the years, and a year on it */
+  --a-spine: 1px; --a-body: var(--a-ink); --a-body-shade: none;
+  /* a step of a grid: its edge, its corners, and one that is on */
+  --a-step-edge: var(--a-faint); --a-corner-step: min(var(--a-corner), 8px); --a-step-on: var(--a-picked); --a-on-step-on: var(--a-on-picked);
+  /* a dial: what lies under it, its ring as a mask, what is in the middle of that mask, the part that the value has passed, how much farther that goes, the rest, and the hand, which points up and turns */
+  --a-mark-loud: var(--a-accent); --a-dial-face: none; --a-dial-form: radial-gradient(closest-side, transparent 80%, #000 80.5%); --a-dial-middle: none; --a-dial-full: var(--a-ink); --a-dial-more: 0deg; --a-dial-rest: var(--a-faint); --a-dial-hand: linear-gradient(var(--a-mark-loud) 0 0) 50% 0 / 6px 34% no-repeat;
+  /* a fader: how wide its way and its thumb are, their grounds and corners; the meter beside it; the box of a number that one drags */
+  --a-fader-wide: 28px; --a-fader: var(--a-over); --a-fader-full: var(--a-ink); --a-corner-fader: min(var(--a-corner), 14px); --a-fader-thumb: 44px; --a-thumb-face: var(--a-thumb); --a-corner-knob: min(var(--a-corner), 14px); --a-meter: var(--a-line); --a-meter-full: var(--a-ink);
+  --a-number: transparent; --a-on-number: var(--a-ink); --a-number-line: 1px; --a-number-side: 0px;
+}
