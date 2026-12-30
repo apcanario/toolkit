@@ -65,7 +65,12 @@ test('the headings of a text go down in size by their level, and a component in 
   await show(page, `<article data-part="prose" data-el="prose"><h1>A</h1><h2>B</h2><h3>C</h3><h4>D</h4><p>Text</p>${card}<div data-part="stack" data-el="stack"><h2>In a stack</h2></div></article><h2 id="out">Outside</h2><ul id="list"><li>Outside</li></ul>`);
   const style = (s: string, p: string) => page.locator(s).first().evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), p);
   const sizes = await Promise.all(['h1', 'h2', 'h3', 'h4'].map(async h => parseFloat(await style(`article > ${h}`, 'font-size'))));
-  expect(sizes).toEqual([26, 21, 19, 16]);
+  expect(sizes).toEqual([26, 21.6, 18.4, 16]);
+  // a theme gives its names for titles for other places too: the order of the levels holds whatever they are
+  await page.locator('article').evaluate(a => a.setAttribute('style', '--a-size: 18px; --a-size-head: 20px; --a-size-title: 14px; --a-size-lead: 30px'));
+  const odd = await Promise.all(['h1', 'h2', 'h3', 'h4'].map(async h => parseFloat(await style(`article > ${h}`, 'font-size'))));
+  expect(odd).toEqual([...odd].sort((a, b) => b - a)); expect(new Set(odd).size, 'each level its own size').toBe(4);
+  await page.locator('article').evaluate(a => a.removeAttribute('style'));
   expect(await style('[data-part="card"] h2', 'font-size'), 'the title of a card is not of the text').toBe('24px');
   expect(await style('[data-part="card"] h2', 'text-wrap-style')).toBe('auto');
   expect(await style('[data-part="card"] ul', 'padding-inline-start'), 'and its list is the one of the browser').toBe('40px');

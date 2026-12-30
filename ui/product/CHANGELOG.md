@@ -17,6 +17,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **`stack`, `grid` and `prose`:** the layout and the text of a page, with no CSS of your own. `stack` puts things under each other or side by side with the same space between two; `grid` makes as many equal columns as have room; `prose` draws plain headings, paragraphs, lists, a quote, code, small text and links. A native `<hr>` in `stack` or `prose` divides. No script.
 - **`one-time-code`:** the field for a code from a message or an app. One real field, with a cell for each character. It takes a paste of the whole code, also out of a sentence, and the phone can put it in. A wrong digit is typed over. `refuse(part, words)` shows what the server said.
 - **`skip-link`:** the first link of a page, that leads past the navigation to the content. `top-bar` has one of its own as before; this one is for a page with a side menu or a head of its own.
 - **`menu-bar`:** a row of names with a menu behind each, as at the top of a program, with as many levels as you write. It uses `menu`. It is not for the pages of a site, and not for a phone beside another menu: its guide says what to take there.

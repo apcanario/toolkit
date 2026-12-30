@@ -14,7 +14,7 @@ const FAULTS = [
   { file: 'draw/grid.css', from: '[data-part="grid"] { gap', to: '[data-part="grid"] { padding-inline-start: 2000px; gap', name: 'the grid goes out of the window' },
   { file: 'draw/stack.css', from: 'width: 0; height: auto;', to: 'width: 100%; height: 0;', name: 'the line of a row lies flat' },
   { file: 'draw/prose.css', from: ':is(ul, ol):not([data-el], [data-part="prose"] [data-part]:not([data-part="prose"], [data-part="stack"], [data-part="grid"]) *)', to: ':is(ul, ol)', name: 'a list in a component in the text is redrawn' },
-  { file: 'draw/prose.css', from: 'font-size: var(--a-size-title);', to: 'font-size: var(--a-size);', name: 'a second heading is no larger than the text' },
+  { file: 'draw/prose.css', from: 'font-size: calc(var(--a-size) * 1.35);', to: 'font-size: var(--a-size);', name: 'a second heading is no larger than the text' },
   { file: 'prose.css', from: 'overflow-wrap: break-word; }', to: '}', name: 'a long word does not break' },
   { file: 'draw/prose.css', from: 'text-decoration: underline;', to: 'text-decoration: none;', name: 'a link is told by colour alone' },
 ];
