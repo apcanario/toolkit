@@ -212,7 +212,7 @@ test('main, the night, another base and a commit that is no merge start all', ()
 test('a job that cannot fetch the base says that it stands alone, and a part of the board is red then: the other parts could be cut from another list', () => {
   const alone = pull(append('lib/stars.js'), { lost: true });
   assert.deepEqual([alone.all, alone.apart], [true, true]);
-  const list = answer => { try { return execFileSync('npx', ['playwright', 'test', 'lib-stars', '--list', '--shard', '1/4'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: 'pipe', env: { ...process.env, TOUCHED_ANSWER: JSON.stringify(answer) } }); } catch (e) { return `red: ${e.stdout}${e.stderr}`; } };
+  const list = answer => { try { return execFileSync('npx', ['playwright', 'test', 'lib-stars', '--list', '--shard', '1/6'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: 'pipe', env: { ...process.env, TOUCHED_ANSWER: JSON.stringify(answer) } }); } catch (e) { return `red: ${e.stdout}${e.stderr}`; } };
   assert.match(list(alone), /^red: [^]*run it again/);
   assert.match(list({ all: true, why: 'a test' }), /Total: \d+ test/);
 });

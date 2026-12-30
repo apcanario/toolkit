@@ -12,17 +12,17 @@ if (first) console.log(told());
 // the name of this run, for all its workers: they share one documentation site (tests/docs-site.ts)
 process.env.DOCS_RUN ??= `${Date.now()}-${process.pid}`;
 
-// The library and the switchboard run in parts (`--shard 1/4`). Playwright cuts them by the number of tests, and the tests of the board are the long ones: one part took 18 minutes and another 6.
+// The library and the switchboard run in parts (`--shard 1/6`). Playwright cuts them by the number of tests, and the tests of the board are the long ones: one part took 18 minutes and another 6.
 // So each part gets as many tests as have the same time, by the last times that `node ui/times.mjs --write` wrote. A wrong time makes a part longer, and leaves out no test: the parts are cut from one list.
 const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0);
-// Each part is cut by a job of its own. One that cannot read the base would cut another list than the other three, and some tests would be in no part: then it is red, and is run again
+// Each part is cut by a job of its own. One that cannot read the base would cut another list than the others, and some tests would be in no part: then it is red, and is run again
 if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
 if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
   // in WebKit the board takes longer, and the first part has the tests with "CPU 6x" after its own (webkit-nightly.yml): about 300 s, of one worker and not of three
   const webkit = !!process.env.UI_WEBKIT, times = JSON.parse(readFileSync(new URL(webkit ? 'tests/times-webkit.json' : 'tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
   // the tests as they are now, asked of Playwright itself (8 seconds): the same command, with no part, that lists them
   const [node, cli, ...args] = process.argv, list = execFileSync(node, [cli, ...args.filter((a, i) => !/^--shard/.test(a) && args[i - 1] !== '--shard'), '--list'], { encoding: 'utf8', maxBuffer: 1 << 28 }), now = counted(list);
-  // Playwright reads whole numbers: with three tests or fewer all four would be 0, and each part would be empty and green
+  // Playwright reads whole numbers: with fewer tests than parts all would be 0, and each part would be empty and green
   if (Object.keys(now).length) process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, webkit ? 900 : 0, now).map(n => Math.round(n * 1000)).join(':');
 }
 
