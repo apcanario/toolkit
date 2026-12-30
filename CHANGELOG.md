@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — TK-64: the unit jobs do less work (no version)
+TK-64 · 2026-12-30 · 08:37 to @END@ UTC · @MIN@ min
+- **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
+- **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. Three `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
+- **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
+- **The job `design` takes about 13 minutes** and no more 3.
+- The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
+
 ## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
 AR-22.4 · 2026-12-30 · 08:00 to 10:11 UTC · 131 min
 - **Twelve components have one markup:** `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`, and the last three standard ones, `slider`, `pager` and `card`. So all 74 shared components have moved. The four themes have no markup of their own any more, and a test holds that (`test_each_component_has_moved`).

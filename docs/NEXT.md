@@ -1,5 +1,11 @@
 # Next
 
+**The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a new test that takes long:** `units` jobs take 7 to 10 minutes. Look at the job times before it goes into one. The job `design` has the rest of the work and no limit.
+- Backlog, a find: `package.json` has no `files`, so each product gets all of `docs/` (280 MB of `docs/plans`) in `node_modules/toolkit`, and each `npm ci` of a product takes the time for it.
+- Backlog: the three wrappers in `verify/tests/looks.spec.ts` test `ui/`. A job of their own in `ci.yml` is their place.
+
 **All 74 shared components in the base (2026-12-30, step AR-22.4):** the last twelve have one markup, and the base draws the canvases in the names of the theme. `docs/plans/ar-22/README.md`, "Part 4". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/4-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
 - **AR-22 is done.** The four themes have no folder `markup/` and no folder `instruments/`. The six other looks of the board (`academy`, `ram`, `rdr`, `rlx`, `rstr`, `wado`) still draw by hand there; an app of five of them gets the base from their `values.css`.
