@@ -9,6 +9,11 @@
 - Backlog: a message with a link or bold words, a menu on a message, and older messages that a list asks for at its start.
 - Not seen: a real phone and its keyboard, Safari, Firefox, a person with a screen reader.
 
+**The browser that does not start (2026-12-30, step TK-63):** the cause of its one red on GitHub is not found, and it is not speed. No code of the command changed. The numbers: the changelog. No version.
+- **Waits for Pedro:** the merge.
+- Backlog, open: why job 163103569742 got code 0 from `one browser of some that does not start` (`ui/tests/front-check-outside.spec.ts`).
+- **When `one browser of some that does not start` is red again:** read `asked` in its log. Only `started`: the command asked for one browser, look at the processors in the line above. `started` two times: the folder `first` was not there for the second one. `refused` and `started` with code 0: the command took a browser that did not start for one that did.
+
 **The 21 instruments of part 3 in the base (2026-12-30, step AR-22.3):** each has one markup and a drawing in `ui/lib/draw/`, and 14 themes draw them. `docs/plans/ar-22/README.md`, "Part 3", says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/3-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
 - **Next:** part 4 of AR-22: `slider`, `pager` and `card`, the last standard components drawn by hand in the four, and nine instruments with a script.
