@@ -12,6 +12,8 @@ const shared = listens(BODY);
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
 const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
+/** What of a bar the menu holds too, while it lies over the page: data-menu, the id of the menu. */
+const besideOf = (el, root) => el.id ? all(root, `[data-menu="${CSS.escape(el.id)}"]`) : [];
 const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
 /** What hang.js wrote on a box that is none any more. The rest of its style is of the app. */
 function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
@@ -20,10 +22,11 @@ const startOf = el => [...all(el, NOW), ...all(el, '[data-el="link"], [data-el="
 
 /** At the side, or over the page and closed. The focus stays with the menu. */
 function stand(el, root) {
-  const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
+  const side = isSide(el), openers = openersOf(el, root), others = besideOf(el, root), at = root.activeElement, held = !!at && el.contains(at), lost = !side && !!at && others.some(one => one.contains(at) || one.id && at.getAttribute('popovertarget') === one.id), turns = el.hasAttribute('popover') === side;
   if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
   for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
-  if (!turns || !held && !openers.includes(at)) return;
+  for (const one of others) if (one.hasAttribute(AWAY) === side) one.toggleAttribute(AWAY, !side);
+  if (!turns || !held && !lost && !openers.includes(at)) return;
   const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
   if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
 }

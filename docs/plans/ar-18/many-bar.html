@@ -2159,7 +2159,9 @@ function fit(el) {
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
   for (const [box, button] of list) fold(box, button, false);
-  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  // what the menu of the app holds just now (side-nav, data-menu) is not here, and its button neither
+  for (const [box, button] of list) if (box.hasAttribute(AWAY)) put(button, true);
+  for (const [box, button] of list.filter(([box]) => !box.hasAttribute(AWAY)).toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
   // the focus stays with the pages, or with the search
   if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }

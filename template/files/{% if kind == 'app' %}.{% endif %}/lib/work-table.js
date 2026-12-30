@@ -58,6 +58,8 @@ function show(el, root) {
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
   if (whole) { give(whole, 'aria-pressed', false); put(el, 'data-whole', whole.getAttribute('aria-pressed') === 'true'); }
+  // with no button to show them whole, long words are never cut: nobody could read them. The huge table has rows of one height
+  else if (!el.closest('[data-part="huge-table"]') && el.querySelector('td[data-long]')) put(el, 'data-whole', true);
   if (wait) { give(wait, 'data-region', idOf(named(el, 'grid'), root)); if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
   const acts = rove(el), menu = menuOf(el), { stop } = worldOf(el);
   follow(el, acts, root);

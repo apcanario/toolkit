@@ -6,6 +6,8 @@
 /* over the page. With its weight: the browser puts a popover in the middle */
 [data-part="side-nav"][popover] { position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; width: min(86%, 360px); height: auto; max-height: none; }
 [data-part="side-nav"][popover]:not(:popover-open), [data-el="opener"][data-away] { display: none !important; }
+/* data-over: a group or an entry that the menu has over the page alone, for beside the page its places stand in the bar at the top */
+[data-part="side-nav"]:not([popover]) [data-over] { display: none !important; }
 /* the button of the rail is for the place at the side, and the one that closes is for the place over the page */
 [data-part="side-nav"][popover] [data-el="rail"], [data-part="side-nav"]:not([popover]) [data-el="close"] { display: none !important; }
 /* a head can stand in a heading: only siblings and children, for WebKit in a shadow root sees no change that a :has() finds deeper */
