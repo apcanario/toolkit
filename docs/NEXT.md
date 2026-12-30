@@ -1,19 +1,17 @@
 # Next
 
-<<<<<<< HEAD
 **The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
 - **Waits for Pedro:** the merge, then the next version of armory, which brings it to the site; and his look at one value. What a search engine reads names the repo of the toolkit in the approved text, and the repo of armory on the site: `ui/product/build.py` writes each address of the source anew.
 - `ui/product/CHANGELOG.md` has no line for the icon: it would be a new text.
 - Backlog, a find: a page of a component weighs 89.44 kB with the icon, and the test rounds: from 89.5 it is red in a full Chromium. The headless one of GitHub asks for no icon and reads 0.6 less. Room comes first, before each page gets one thing more: `look.css` is asked for two times there, 5.6 kB each (the find of AM-11).
 - Not seen: Safari, Firefox, a real phone with the icon on its first screen, the page at the real domain.
-=======
+
 **What esc still lacked (2026-12-30, step TK-66):** a value in `row`, a level in `breath-ring`, the plate as the hit of `handpan`, pictures in `choice`. `docs/plans/tk-66/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/tk-66/before-after.jpg`, `390.jpg` and `1440.jpg`, and the merge.
 - **For esc:** the markup is in `row.settings.html`, `breath-ring.level.html`, `handpan.plate.html` and `choice.pictures.html`. The app was not read here: if its level is another thing than an amount from 0 to 100, say so before it takes the part.
 - **For a test of what an app gets:** `ui/tests/taken.ts` makes a page with `take.py`, and `contrast()` in it paints the names of a theme over each other.
 - Backlog: the board has no tile for the four, so the looks that draw by hand there do not show them.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader.
->>>>>>> 03e3cc72333dcaf86c538ed7747c587c2c19b218
 
 **The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
 - **Waits for Pedro:** the merge.
