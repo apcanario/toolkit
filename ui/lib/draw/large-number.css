@@ -10,7 +10,7 @@ a[data-part="large-number"] > [data-el="name"] { color: var(--a-ink); text-decor
 [data-part="large-number"] > [data-el="value"][data-none], [data-part="large-number"][data-is="work"] > [data-el="value"] { padding: calc((14 - 5 * var(--a-dense)) * var(--a-unit)) 0 calc((9 - 4 * var(--a-dense)) * var(--a-unit)); color: var(--a-quiet); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); letter-spacing: 0; }
 [data-part="large-number"] > [data-el="trend"] { position: relative; padding-inline-start: 20px; --sign: var(--a-sign-up); }
 [data-part="large-number"] > [data-el="trend"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 7px); width: 14px; height: 14px; background: currentColor; clip-path: var(--sign); }
-[data-part="large-number"] > [data-el="trend"], [data-part="large-number"] > [data-el="value"]:last-child { padding-bottom: calc((16 - 7 * var(--a-dense)) * var(--a-unit)); }
+[data-part="large-number"] > [data-el="trend"], [data-part="large-number"] > [data-el="value"]:is(:last-child, :has(+ [data-art])) { padding-bottom: calc((16 - 7 * var(--a-dense)) * var(--a-unit)); }
 [data-part="large-number"] > [data-way="down"] { --sign: var(--a-sign-down); } [data-part="large-number"] > [data-way="same"] { --sign: var(--a-sign-same); }
 [data-part="large-number"] > [data-bad] { --sign: var(--a-sign-up-bad); } [data-part="large-number"] > [data-bad][data-way="down"] { --sign: var(--a-sign-down-bad); }
 [data-part="large-number"] > [data-bad]::before { background: var(--a-bad); }

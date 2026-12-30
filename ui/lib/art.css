@@ -1,0 +1,9 @@
+/* These rules of the base stand right after its names (base_of() in ui/take.py), in a layer, so each other rule wins over them: the place that a part has in its layout, and the width that an app gives to a button, in a layer of its own too (revert-layer).
+   The place for art, which art.js puts into a part when the look asks for it: it takes no room and no press, and stands behind the words. And how wide the main button is */
+@layer art {
+  [data-art] { position: absolute !important; pointer-events: none !important; inset: 0; z-index: -1; display: block; margin: 0; overflow: clip; contain: layout style; }
+  [data-with-art] { position: relative; isolation: isolate; }
+  [data-part="button"][data-kind="main"] { width: var(--a-main-wide, revert-layer); }
+  @media (prefers-reduced-motion: reduce) { [data-art], [data-art]::before, [data-art]::after, [data-art] *, [data-art] *::before, [data-art] *::after { animation: none !important; transition: none !important; } }
+  @media (forced-colors: active) { [data-art] { display: none !important; } }
+}

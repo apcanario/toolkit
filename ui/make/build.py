@@ -195,7 +195,7 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
         weighed = lambda css, theme=False: take.in_page(take.weighed(css, theme=theme, page=False))
         draws = {f: [d for d in take.drawings(re.findall(r'data-part="([\w-]+)"', text(take.bare_of(f, source.there))) + [f]) if d in take.based(source.there)] for f in sorted(moved)}
         places = board_each.places(UI).replace("background: var(--a-page)", "background: «ti»var(--a-page)")
-        base = {"names": weighed(text(f"{take.DRAW}/names.css")), "draw": {d: weighed(text(f"{take.DRAW}/{d}.css")) for d in take.drawings({d for f in moved for d in draws[f]})},
+        base = {"names": weighed(text(f"{take.DRAW}/names.css") + text(f"{take.PATH}/art.css")), "draw": {d: weighed(text(f"{take.DRAW}/{d}.css")) for d in take.drawings({d for f in moved for d in draws[f]})},
                 "of": draws, "theme": weighed(text(f"{home}/theme.css"), True) + weighed(places)}
         for f in sorted(moved):
             forms[f]["html"] = f'<div data-cell="{f}"><div data-place="{f}">\n{forms[f]["html"].strip()}\n</div></div>\n'
