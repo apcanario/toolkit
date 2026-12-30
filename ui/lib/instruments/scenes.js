@@ -21,7 +21,7 @@ const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
  *   stage: the engine. read(): a new object for each frame, { name, colours, ...what the drawings need }; colours: lists of numbers, as [r, g, b]. The part writes w, h (the box
  *   in CSS pixels) and c (the colours of this frame) into it, and gives it to the drawings. drawings: by name. under: drawn first in each frame, under each scene; one that
  *   throws is left out of that frame alone. fade: seconds from the old colours to the new. failed: told one time, when a drawing is dropped. scale, fps, box: for the stage.
- * @returns {{ run: (shown: boolean, live?: boolean) => void, draw: (now?: number) => void, cut: () => void, stats: { frames: number, ms: number, times: number[] }, failed: Set<string> } | null} null where there is no canvas to draw on
+ * @returns {{ run: (shown: boolean, live?: boolean) => void, draw: (now?: number) => void, cut: () => void, off: () => void, stats: { frames: number, ms: number, times: number[] }, failed: Set<string> } | null} null where there is no canvas to draw on
  */
 export function scenes(canvas, { stage, read, drawings = {}, under = [], fade = 2.5, failed: tell, ...how }) {
   const failed = new Set(), stats = { frames: 0, ms: 0, times: [] }; // times: the script time of each drawn frame, the last 900
@@ -57,16 +57,20 @@ export function scenes(canvas, { stage, read, drawings = {}, under = [], fade = 
     stats.frames++; stats.ms += ms; stats.times.push(ms); if (stats.times.length > 900) stats.times.shift();
   }
   // the window has another size: a scene that stands still is drawn again
-  addEventListener('resize', () => { if (shown) frames.poke(); });
-  return {
+  const again = () => { if (shown) frames.poke(); };
+  addEventListener('resize', again);
+  const show = {
     // shown: the canvas is on the screen. live: it moves. Shown and live, it draws as often as the stage allows; shown and not live, one still frame.
     // Not shown, it draws nothing, and the last frame stays for a fade of the look.
     run(now, live = true) { shown = now; if (shown && live) frames.start(); else { frames.stop(); if (shown) frames.poke(); } },
     draw,
     /** The next colours come at once, with no fade. */
     cut() { given = null; to = ''; col = null; },
+    /** The canvas goes: it stops, and the window is let go of. */
+    off() { show.run(false); removeEventListener('resize', again); },
     stats, failed,
   };
+  return show;
 }
 
 define('scenes', {

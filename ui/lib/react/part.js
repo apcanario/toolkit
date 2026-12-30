@@ -70,7 +70,7 @@ const silent = () => {}; // a value with no listener of its own: the component t
 const stateOf = el => `${el.checked ?? ''} ${el.value}`;
 /** React hears no change of a field that a script has written: it knows the value already. The library writes values (a pick in a list, a step), so React is made to forget it, in the one way that needs no name of its inside. */
 function forget(el) {
-  if (!Object.hasOwn(el, 'value') || el.localName === 'select') return;
+  if (!Object.hasOwn(el, 'value') || el.localName === 'select' || el.type === 'file') return;
   const { value } = el, own = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value'), from = el.selectionStart, to = el.selectionEnd;
   el.value = value === '' ? '1' : ''; // through React, which keeps this one
   own.set.call(el, value); // past React
@@ -113,9 +113,7 @@ export const feeds = (feed, draw, loop) => {
   const loops = new WeakMap();
   return Object.assign((el, ask) => {
     feed(el, ask);
-    sync(el); // what the data says of the fields, as how many there are
     if (!loops.has(el)) loops.set(el, loop(el, now => draw(el, now)));
-    loops.get(el).go();
   }, { again: el => loops.get(el)?.go() });
 };
 /** What runs in a canvas from the moment that it is there until it goes: make(canvas, how) gives back { run }. The drawings can be new ones each time, and it goes on. */
@@ -124,7 +122,7 @@ export const runs = make => {
   return Object.assign((el, how) => {
     let one = all.get(el);
     if (!one || !same(plain(one.how), plain(how))) {
-      one?.show?.run(false);
+      one?.show?.off();
       one = { how, drawings: {}, under: [] };
       one.show = make(el, { ...how, drawings: one.drawings, under: one.under });
       all.set(el, one);
@@ -133,7 +131,7 @@ export const runs = make => {
     Object.assign(one.drawings, how.drawings);
     one.under.splice(0, Infinity, ...how.under ?? []);
     one.show?.run(true);
-  }, { off: el => all.get(el)?.show?.run(false) });
+  }, { off: el => { all.get(el)?.show?.off(); all.delete(el); } });
 };
 
 const said = new WeakMap(); // element -> the props with which React has drawn it
@@ -161,7 +159,7 @@ function hold(part, { in: name, name: one, many }) {
 export function element(name, tag, fixed, calls = {}, told = null) {
   const names = Object.keys(calls);
   const Element = forwardRef(function Part({ as = tag, children, onPartchange, ...props }, ref) {
-    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({}), kept = useRef({}), heard = useRef({}), marksNow = useRef(null), [turn, setTurn] = useState(0), checked = useRef(0);
+    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({}), kept = useRef({}), heard = useRef({}), marksNow = useRef(null), [turn, setTurn] = useState(0), checked = useRef(0), stopped = useRef(false);
     const gives = {};
     for (const one of names) { gives[one] = props[one]; delete props[one]; }
     useImperativeHandle(ref, () => at.current, [as]);
@@ -184,16 +182,19 @@ export function element(name, tag, fixed, calls = {}, told = null) {
       let gone = false, root = null;
       queueMicrotask(() => whenThere(el, () => { if (!gone) root = start(el); }));
       if (as === 'template') setPlace(el.content);
-      return () => { gone = true; for (const n of names) if (calls[n].off) { calls[n].off(el); delete gave.current.now?.[n]; } waits.delete(el); if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
+      return () => { gone = true; for (const n of names) if (calls[n].off) { calls[n].off(el); stopped.current = true; } waits.delete(el); if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
     }, [as]);
     useCommit(() => {
-      const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n]) || n === told?.name && turn !== checked.current && !same(heard.current[n], gives[n])));
+      const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || stopped.current && calls[n].off || !(n in now) || !same(now[n], gives[n]) || n === told?.name && turn !== checked.current && !same(heard.current[n], gives[n])));
       gave.current = { el: at.current, now: gives };
-      for (const n of names) if (gives[n] !== undefined && !due.includes(n)) calls[n].again?.(at.current);
+      stopped.current = false;
+      const again = names.filter(n => gives[n] !== undefined && calls[n].again), settle = el => { sync(el); if (told?.name === 'value') hold(el, told); for (const n of again) calls[n].again(el); };
       // what comes back is what the component said a moment ago: it has it, and a person can be further by now, as with one more space in a search
       for (const n of [...due]) if (n in heard.current && !fresh && same(heard.current[n], gives[n])) due.splice(due.indexOf(n), 1); else delete heard.current[n];
       // after start(), as on a page without React
       if (due.length) queueMicrotask(() => whenThere(at.current ?? document.head, () => { const { el: here, now: newest } = gave.current; if (here?.isConnected && here === at.current) for (const n of due) if (newest[n] !== undefined) calls[n](here, lasting(newest[n], () => gave.current.now[n])); }));
+      // the data says how far a field goes, and React wrote the value before that
+      if (again.length) queueMicrotask(() => whenThere(at.current ?? document.head, () => { if (at.current?.isConnected) settle(at.current); }));
     });
     useCommit(() => {
       const el = at.current;

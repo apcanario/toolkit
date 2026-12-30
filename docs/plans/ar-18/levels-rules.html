@@ -2443,7 +2443,8 @@ function mount(root = document) {
   } };
   PARTS.forEach(hear);
   // a part that comes later: its file is still being read, so its elements wait until that is done
-  const join = part => { hear(part); queueMicrotask(() => { if (!signal.aborted) sync(root); }); };
+  let soon = false;
+  const join = part => { hear(part); if (!soon) queueMicrotask(() => { soon = false; if (!signal.aborted) sync(root); }); soon = true; };
   JOIN.add(join);
   root.addEventListener('keydown', turned, { signal });
   sync(root);

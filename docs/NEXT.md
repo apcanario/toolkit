@@ -1,13 +1,14 @@
 # Next
 
-**Components for React (2026-12-30, step AR-24.3):** 154, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
-- **Next:** when AR-22.4 is in main, take the line `WAITS` out of `ui/react.mjs`, give `touch-pad` its `types.tags`, make `sphere.js` load without a document, run `node ui/react.mjs`, and look at `lib-react.spec.ts`.
+**Components for React (2026-12-30, step AR-24.3):** 162, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
 - **Waits for Pedro:** the merge, and the new words of "Use in a framework".
 - **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.
 - **For AR-24.19 (server):** a `Suspense` boundary that is taken over late has the marks of the library by then. React warns, and draws `chart` and `text-editor` again.
 - **After a change of a contract or its markup:** `node ui/react.mjs`, as `node ui/types.mjs`.
 - Backlog, a find: `sheet` tells `partchange` with `data-controlled` alone, and `dialog` always. In React `sheet` is followed by `onClose`.
 - Backlog, a find: the library does not look at `data-open` when an app writes it (`cut-words`, `drawer`). React tells it; a page without React calls `sync()`.
+- Backlog, a find: `touch-pad` with `data-release="home"` reads its home from the attribute `value`, and React writes that one with the state. The documentation says `defaultValue`; a home of its own would be better.
+- Backlog, a find: `thread` has no prop for the day that is chosen, as `sphere` has `select`.
 - Not seen: Preact, WebKit, Safari, Firefox. Of 11 components the test sends the event by hand, for a clock, a scroll or a finger makes it: `BY_HAND` in the test.
 
 **All 74 shared components in the base (2026-12-30, step AR-22.4):** the last twelve have one markup, and the base draws the canvases in the names of the theme. `docs/plans/ar-22/README.md`, "Part 4". No version.

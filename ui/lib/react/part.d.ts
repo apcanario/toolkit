@@ -31,5 +31,5 @@ export declare function element(name: string, tag: Tag, fixed: Record<string, st
 /** `feed` of a component that draws when it is told to; loop is that of instruments/frames.js. */
 export declare function feeds(feed: (el: never, ask: never) => void, draw: (el: never, now?: number) => void, loop: (el: never, draw: (now: number) => unknown) => { go(): void }): (el: never, ask: never) => void;
 /** What runs in a canvas as long as it is there. */
-export declare function runs(make: (el: never, how: never) => { run(shown: boolean): void } | null): (el: never, how: never) => void;
+export declare function runs(make: (el: never, how: never) => { run(shown: boolean): void, off(): void } | null): (el: never, how: never) => void;
 export declare function shows(show: (el: HTMLDialogElement, opener: Element | null) => unknown, hide?: (el: HTMLDialogElement) => unknown): (el: HTMLDialogElement, on: boolean) => void;

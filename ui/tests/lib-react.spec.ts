@@ -303,6 +303,10 @@ test('the instruments that draw: new data, a value from outside, and an app that
   const picture = (id: string) => page.locator(`#${id} > canvas`).evaluate((c: HTMLCanvasElement) => { const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height); let sum = 0; for (let i = 0; i < data.length; i++) sum = (sum * 31 + data[i]) | 0; return data.some(v => v) ? sum : 0; });
   const changes = async (id: string, by: () => Promise<unknown>) => { await expect.poll(() => picture(id)).not.toBe(0); const was = await picture(id); await by(); await expect.poll(() => picture(id), id).not.toBe(was); };
 
+  await test.step('a scene runs from the start, before the app is drawn again', async () => {
+    const reads = () => page.evaluate(() => (window as any).known.reads), was = await reads();
+    await expect.poll(reads).toBeGreaterThan(was + 5);
+  });
   await test.step('radar, bloom and strip draw by themselves, and again with new data', async () => {
     await changes('radar', () => press('dots'));
     await changes('bloom', () => press('turn'));
@@ -327,6 +331,11 @@ test('the instruments that draw: new data, a value from outside, and an app that
     await stage.press('ArrowRight');
     await knows({ pick: { stage: 2, line: 0 } });
     await expect(stage).toHaveValue('3');
+    await press('more'); // the data and the value in one drawing: the value is higher than the range went before
+    await expect(line).toHaveAttribute('max', '8');
+    await expect(line).toHaveValue('7');
+    await line.press('ArrowUp');
+    await knows({ pick: { stage: 1, line: 7 } });
   });
   await test.step('a scene runs as long as it is there, with the drawings of now', async () => {
     await knows({ drawn: 'red' });
@@ -363,6 +372,20 @@ test('the instruments that draw: new data, a value from outside, and an app that
     await knows({ at: { x: 10, y: 50 } });
     await expect(y).toHaveValue('50');
     await expect(page.locator('#pad')).toHaveAttribute('style', /--y: 0.5/);
+  });
+  await test.step('touch-pad with lanes: a key says the lane, also when the lanes are other ones', async () => {
+    const note = page.getByRole('slider', { name: 'Note' });
+    await note.press('ArrowUp');
+    await knows({ lane: 'D' });
+    await press('lanes');
+    await note.press('End');
+    await knows({ lane: 'G' });
+  });
+  await test.step('upload: the files that a person picks are heard, and stay', async () => {
+    const field = page.getByLabel('Bills');
+    await field.setInputFiles([{ name: 'may.pdf', mimeType: 'application/pdf', buffer: Buffer.from('may') }]);
+    await knows({ files: ['may.pdf'] });
+    expect(await field.evaluate((el: HTMLInputElement) => [...el.files!].map(f => f.name))).toEqual(['may.pdf']);
   });
   await test.step('handpan: a tap is heard, and the app plays', async () => {
     await page.locator('#pan').getByRole('button', { name: 'D' }).press('Enter');
