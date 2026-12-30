@@ -29,7 +29,7 @@ for (const theme of BASED) test(`${theme}: pictures stand in equal cells, and a 
   }
 });
 
-for (const theme of DRAWN) test(`${theme}: the tick stands on a ground of its own, on a dark picture and a pale one, and with forced colours`, async ({ page }) => {
+for (const theme of DRAWN) test(`${theme}: the tick stands on an opaque ground of its own, by day, by night and with forced colours`, async ({ page }) => {
   for (const [mode, forcedColors] of [['light', 'none'], ['dark', 'none'], ['light', 'active']] as const) {
     await page.emulateMedia({ forcedColors });
     await openTaken(page, theme, ['choice'], example('parts/choice.pictures.html'), { mode });

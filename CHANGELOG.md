@@ -7,7 +7,8 @@ TK-66 · 2026-12-30 · 13:42 to @@ UTC · ## min
 - **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
 - **`choice`:** `data-el="picture"` and `data-el="name"` in each item: equal cells, and with `data-many` a tick on the picture.
 - **No new component, no new name of a theme.** grv has one rule of its own: a round key with the tick, for its lamp was lost on a picture. Four examples in the documentation, tests in the 14 themes of the base, `docs/plans/tk-66/`.
-- **The tiles of the board keep their markup,** and no limit is another one.
+- **The front check knows three states more** (`opens`, `open` of a row, `level` of the ring), as it asks for each new state of a contract. `ui/tests/lib-row.spec.ts` and `lib-breath-ring.spec.ts` look at them.
+- **The tiles of the board keep their markup,** and no limit is another one. 56 pictures of the old markup in 14 themes are the same as before, pixel by pixel (`docs/plans/tk-66/same.mjs`).
 
 ## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
 AR-29 · 2026-12-30 · 10:43 to 13:01 UTC · 138 min
