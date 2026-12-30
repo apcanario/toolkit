@@ -221,7 +221,7 @@ The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, a
 
 - **One find in the drawing:** the number of a source stood out of its mark in `cited-answer` with text at 200 %. The mark grows with it.
 - **Four finds that were known are gone,** for the base draws those parts now: the label of `dial` and `fader` on the value in esc, the list under `trail-reader` in esc, and the label of `queued-switch` in portfolio (`ui/forced-cut.json`). `ui/fronts/rcl/forced.css` is gone too: it had rules for the old step grid alone.
-- **Two repairs of the check:** a section that grew by a part of a pixel moved the letters under it, and that counted for a state that is drawn. And words of a list that scrolls under a solid sheet are not words on words.
+- **Two repairs of the check:** a section that grew by a part of a pixel moved the letters under it, and that counted for a state that is drawn. The same with a day of `month` that stood at half a pixel: red on GitHub alone, with a newer browser, so the cause is a reading of the numbers and was not made to happen here. And words of a list that scrolls under a solid sheet are not words on words.
 - **One planted fault has another place:** no control in grv hangs on the line round a `button` at rest any more. The fault takes the rule for what is on and cannot be changed. There are ten, as before.
 
 ## Not seen
