@@ -13,6 +13,8 @@ import { promisify } from 'node:util';
 
 const UI = fileURLToPath(new URL('.', import.meta.url)), KIND = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 export const THEMES = readdirSync(join(UI, 'fronts')).filter(n => existsSync(join(UI, 'fronts', n, 'theme.css'))).sort();
+/** The browser that `ask` needs. The letters are grey: where the system smooths them in colour (GitHub does), Chromium does that in one picture and not in the next, and then a day counted for a state that is drawn, and a tick for none. */
+export const launch = () => chromium.launch({ args: ['--disable-lcd-text'], ...process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {} });
 /** All components, with their forms, in a folder of their own. */
 export async function take(theme, at) {
   const names = ['parts', 'instruments'].flatMap(d => readdirSync(join(UI, 'lib', d)).filter(f => /^[\w-]+\.json$/.test(f)).map(f => f.slice(0, -5))), to = mkdtempSync(join(tmpdir(), 'forced-'));
@@ -95,7 +97,6 @@ export async function states(browser, view) {
     await page.emulateMedia({ forcedColors: mode === 'none' ? 'none' : 'active', colorScheme: mode === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce' }); if (mode === 'dark') await put('on', true); const before = await look('before'), colours = await page.evaluate(system);
     for (const kind of ['on', 'disabled', 'focus']) {
       const over = mode === 'dark' && kind === 'on'; await put(kind, !over); const after = await look('after'); await put(kind, over); places[kind] ??= before[kind];
-      if (process.env.CI && kind === 'on') for (const want of ['month: td, aria-selected', 'menu: item, aria-checked']) { const i = names.on.indexOf(want); if (i < 0) continue; const box = before.on[i], box2 = after.on[i]; console.log(`PROBE ${want} ${mode} ${box} | ${box2}`, await eye.evaluate(async ([a, b]) => { const c = new OffscreenCanvas(720, 200), g = c.getContext('2d'); g.putImageData(window.pictures.before, -(a[0] - 60), -(a[1] - 60), a[0] - 60, a[1] - 60, 350, 200); g.putImageData(window.pictures.after, 360 - (b[0] - 60), -(b[1] - 60), b[0] - 60, b[1] - 60, 350, 200); const d = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: .8 })).arrayBuffer()); return btoa(String.fromCharCode(...d)); }, [box, box2])); }
       const { forced } = await page.evaluate(system); if (forced !== (mode !== 'none')) throw new Error('the page is not in the colours that were asked');
       if (kind === 'on' && mode !== 'dark') there[mode] = await eye.evaluate(([boxes, { ground }, forced]) => { // a control at rest: what stands on its ground inside its edge
         const { data, width, height } = window.pictures.before; return boxes.map(([x, y, w, h]) => { const n = new Map(); let all = 0; for (let j = Math.max(0, y + 3); j < Math.min(height, y + h - 3); j++) for (let i = Math.max(0, x + 3), p = (j * width + i) * 4; i < Math.min(width, x + w - 3); i++, p += 4) { const k = data[p] >> 4 << 8 | data[p + 1] >> 4 << 4 | data[p + 2] >> 4; n.set(k, (n.get(k) ?? 0) + 1); }
@@ -169,7 +170,7 @@ const KNOWN = JSON.parse(readFileSync(join(UI, 'forced-cut.json'), 'utf8'));
 export const isNew = (theme, dir) => cut => !(KNOWN[theme]?.includes(cut.split(' "')[0]) && readFileSync(join(dir, 'look/markup', `${cut.split(':')[0]}.html`), 'utf8').includes('data-cell='));
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2), i = args.indexOf('--at'), at = i < 0 ? undefined : args.splice(i, 2)[1], themes = args.length ? args : THEMES, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}); let red = 0;
+  const args = process.argv.slice(2), i = args.indexOf('--at'), at = i < 0 ? undefined : args.splice(i, 2)[1], themes = args.length ? args : THEMES, browser = await launch(); let red = 0;
   for (const theme of themes) { const t = Date.now(), dir = await take(theme, at); try { const { asked, bad, cut } = await ask(browser, dir), now = cut.filter(isNew(theme, dir)), late = cut.filter(c => !now.includes(c)); red += bad.length + now.length; console.log(`${theme}: ${asked} states looked at, ${bad.length} not seen; at 200 % ${now.length} cut, and ${late.length} that are known; ${Date.now() - t} ms${[...bad, ...now].map(b => `\n  ${b}`).join('')}${late.map(b => `\n  known: ${b}`).join('')}`); } finally { rmSync(dir, { recursive: true }); } }
   await browser.close(); process.exitCode = red ? 1 : 0;
 }
