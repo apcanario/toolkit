@@ -36,3 +36,37 @@ test('the findings stand in the order of the blocks, not of the lines on the scr
   expect(r.findings.map(f => f.replace(/:.*/, ''))).toEqual([
     'p#c "third" and p#d "fourth"', 'p#a "first" and p#b "second"', 'p#e "fifth" and p#c "third"']);
 });
+
+// Framed boxes placed by hand, so no font gives a number: what each sort of the rule is for.
+const box = (id: string, top: number, inner = id) =>
+  `<p id="${id}" style="position: absolute; top: ${top}px; left: 0; width: 200px; height: 16px; background: #eee">${inner}</p>`;
+const piece = (text: string, top = 0, left = 0) =>
+  `<b style="display: inline-block; position: relative; vertical-align: top; top: ${top}px; left: ${left}px; width: 40px; height: 16px; background: #eee">${text}</b>`;
+const bare = (id: string, top: number, inner: string) => `<p id="${id}" style="position: absolute; top: ${top}px; left: 0; width: 200px">${inner}</p>`;
+const found = async (page: Page, html: string) => {
+  await page.setContent(style + html);
+  return (await check(page, opts)).findings.map(f => f.replace(/ "[^"]*"/g, ''));
+};
+
+test('boxes over each other: the pairs of a block stand by the block below, not by its top', async ({ page }) => {
+  expect((await found(page, box('a', 0) + box('b', 19) + box('c', 17))).map(f => f.replace(/:.*/, '')))
+    .toEqual(['p#a and p#b', 'p#a and p#c', 'p#c and p#b']);
+});
+
+test('a block of two lines: the pairs stand by the block below, not by the line above', async ({ page }) => {
+  expect((await found(page, bare('a', 0, piece('one') + '<br>' + piece('two', 24)) + box('b', 58) + box('c', 18))).map(f => f.replace(/:.*/, '')))
+    .toEqual(['p#a and p#b', 'p#a and p#c']);
+});
+
+test('two lines equally near: the first one in the block gives the reason, not the upper one', async ({ page }) => {
+  // the first piece stands lower, under a border line 2 px below "a"; the second stands 2 px below "a"
+  const line = '<div style="position: absolute; top: 18px; left: 0; width: 10px; border-top: 1px solid"></div>';
+  expect(await found(page, box('a', 0) + bare('b', 18, piece('low', 3) + piece('high', 0, 60)) + line))
+    .toEqual(['p#a and p#b: a rule 2.0 px from a line of text, under 6 px']);
+});
+
+test('border lines that stand in another order in the document than on the screen', async ({ page }) => {
+  const line = (top: number) => `<div style="position: absolute; top: ${top}px; left: 0; width: 200px; border-top: 1px solid"></div>`;
+  expect(await found(page, box('a', 0) + box('b', 21) + [300, 200, 17, 0].map(line).join('')))
+    .toEqual(['p#a and p#b: a rule 1.0 px from a line of text, under 6 px']);
+});
