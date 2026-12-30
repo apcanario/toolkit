@@ -59,7 +59,8 @@
       "{ does: 'remove', value: string }",
       "{ does: 'open' | 'close', form: 'answer' | 'change', value: string }"
     ],
-    "listener": "{ until?: PromiseLike<unknown> }"
+    "listener": "{ until?: PromiseLike<unknown> }",
+    "value": {"in": "field", "name": "value", "is": "input"}
   },
   "keys": {
     "Tab": "native: each button, the field",

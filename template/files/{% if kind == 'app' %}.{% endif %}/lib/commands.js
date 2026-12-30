@@ -6,7 +6,7 @@ import { ask, hideIt, inputOf, isBusy, listOf, mark, nowOf, optionsOf, plain, wo
 import { wordsFor } from './plural.js';
 import { back, begin, drawnAgain, isModal, modal, openersOf, placeIn } from './sheet.js';
 
-const PART = 'commands', REST = 200, TELL = 400, MAC = /Mac|iP(hone|ad|od)/.test(navigator.platform); // ms: that a person rests before the app is asked, and before the number is told
+const PART = 'commands', REST = 200, TELL = 400, MAC = /Mac|iP(hone|ad|od)/.test(globalThis.navigator?.platform); // ms: that a person rests before the app is asked, and before the number is told
 let held = false; // the Enter that is down began here: held on, it presses nothing that has the focus after it
 const valueOf = option => option.getAttribute('value') ?? option.dataset.value ?? (named(option, 'word') ?? option).textContent.trim();
 const texts = new WeakMap();

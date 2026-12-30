@@ -29,7 +29,7 @@
 :where([data-part="side-nav"]) :where(ul) { margin: 0; padding: 0; list-style: none; }
 [data-part="side-nav"][popover] { position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; width: min(86%, 360px); height: auto; max-height: none; }
 [data-part="side-nav"][popover]:not(:popover-open), [data-el="opener"][data-away] { display: none !important; }
-[data-part="side-nav"][popover] [data-el="rail"], [data-part="side-nav"]:not([popover]) :is([data-el="close"], [data-over]) { display: none !important; }
+[data-part="side-nav"][popover] [data-el="rail"], [data-part="side-nav"]:not([popover]) [data-el="close"] { display: none !important; }
 [data-part="side-nav"] :is([data-el="head"][aria-expanded="false"], :has(> [data-el="head"][aria-expanded="false"])) ~ [data-el="body"]:not([popover]), [data-part="side-nav"] [data-el="body"][popover]:not(:popover-open) { display: none !important; }
 [data-part="side-nav"] [data-el="body"]:not([popover]) > [data-el="title"] { display: none !important; }
 [data-part="side-nav"][data-rail]:not([popover]) [data-el="words"]:not([data-el="body"] *, :popover-open) { display: none !important; }
@@ -764,10 +764,14 @@ const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
+const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
-function define(name, part) { PARTS.set(name, part); }
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
+function define(name, part) {
+  if (!PARTS.has(name)) for (const join of JOIN) join(part);
+  PARTS.set(name, part);
+}
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
 // all in el, and el itself
@@ -898,12 +902,16 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
-  // before any part hears it
-  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
-  for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
+  const hear = part => { for (const [type, handler] of Object.entries(part.on ?? {})) {
+    root.addEventListener(type, resetDone, { signal, capture: true }); // before any part hears it; the browser keeps one of these
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
-  }
+  } };
+  PARTS.forEach(hear);
+  // a part that comes later: its file is still being read, so its elements wait until that is done
+  let soon = false;
+  const join = part => { hear(part); if (!soon) queueMicrotask(() => { soon = false; if (!signal.aborted) sync(root); }); soon = true; };
+  JOIN.add(join);
   root.addEventListener('keydown', turned, { signal });
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
@@ -923,7 +931,7 @@ function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el, root); }
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -932,7 +940,7 @@ function mount(root = document) {
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
-  return () => { off.abort(); seen.disconnect(); waits.delete(root); if (art) for (const el of all(root, EACH)) art.unart(el); roots.delete(root); };
+  return () => { off.abort(); JOIN.delete(join); seen.disconnect(); waits.delete(root); if (art) for (const el of all(root, EACH)) art.unart(el); roots.delete(root); };
 }
 return { define, all, within, named, set, give, partOf, idOf, isSeen, holdTop, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
@@ -1463,12 +1471,9 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
-/** Does the menu of the app hold these places just now, over the page? Then they are not in the bar (side-nav, data-menu). */
-const inMenu = box => { const side = box.getRootNode().getElementById(box.dataset.menu)?.dataset.side; return !!side && !matchMedia(side).matches; };
 /** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || !el.getClientRects().length) return;
-  for (const box of all(el, FOLD)) put(box, inMenu(box));
   const list = pairs(el), wide = el.clientWidth;
   // with a box open and the same room nothing is asked: to ask is to close it. It is asked when the box is closed
   if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
@@ -1476,7 +1481,7 @@ function fit(el) {
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
   for (const [box, button] of list) fold(box, button, false);
-  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, !inMenu(box)); }
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
   // the focus stays with the pages, or with the search
   if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
@@ -1497,16 +1502,14 @@ function watch(el) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
-  // an app that draws its pages itself says with aria-current alone that another one is the current one, or with data-menu that the menu holds them
-  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) draw(one); });
-  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
+  // an app that draws its pages itself says with aria-current alone that another one is the current one
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) tell(one); });
+  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
-const draw = el => { tell(el); fit(el); watch(el); };
-
 define(PART, {
-  sync: draw,
+  sync(el) { tell(el); fit(el); watch(el); },
   on: {
     ...shared,
     click(e, root) {
@@ -1541,8 +1544,6 @@ const shared = listens(BODY);
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
 const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
-/** The places of a bar that the menu holds while it lies over the page (data-menu). The bar itself puts them away. */
-const besideOf = (el, root) => all(root, `[data-menu="${el.id}"]`);
 const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
 /** What hang.js wrote on a box that is none any more. The rest of its style is of the app. */
 function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
@@ -1554,7 +1555,7 @@ function stand(el, root) {
   const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
   if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
   for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
-  if (!turns || !held && ![...openers, ...besideOf(el, root).flatMap(one => [one, ...openersOf(one, root)])].some(one => one.contains(at))) return;
+  if (!turns || !held && !openers.includes(at)) return;
   const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
   if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
 }
@@ -1616,8 +1617,6 @@ define(PART, {
     draw(el, root);
     watch(el);
   },
-  // its places are in the bar again
-  gone(el, root) { for (const one of besideOf(el, root)) drop(one, AWAY); },
   // a button of the menu that came after it
   opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
   on: {

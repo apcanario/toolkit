@@ -1,5 +1,5 @@
 // front-check.mjs: a clean look passes, and one planted fault per rule fails, with no other fault beside it. `cd ui && npx playwright test front-check`.
-// The clean look is tests/front-check/tidy/. A case breaks one thing in a copy and looks at the parts that it touches. One fault for each rule, and those that a component has in its own file (ui/each/), run in the job `units (ui drift release)`: planted.spec.ts. So does each second fault of the parts of a desktop app (front-check/desk.ts).
+// The clean look is tests/front-check/tidy/. A case breaks one thing in a copy and looks at the parts that it touches. One fault for each rule, and those that a component has in its own file (ui/each/), are in planted.spec.ts, whose parts run in other jobs. So does each second fault of the parts of a desktop app (front-check/desk.ts).
 import { expect, test, type Browser } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

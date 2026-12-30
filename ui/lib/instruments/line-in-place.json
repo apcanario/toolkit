@@ -19,7 +19,9 @@
       "WORDS": "PlaceWords",
       "fill": "(part: Element, data: { id: Id, lines: (id: Id, before: number, after: number) => PlaceLines | null | PromiseLike<PlaceLines | null>, words?: Partial<PlaceWords> }) => void",
       "more": "(part: Element) => void"
-    }
+    },
+    "given": {"fill": "{ id: 1, lines: id => { const log = ['Wind from the west, four.', 'The horn is broken.', 'A boat came with the part.'].map(text => ({ who: 'Marta', text })), at = Number(id); return { before: log.slice(0, at), line: log[at] ?? { text: '' }, after: log.slice(at + 1), first: true, last: true }; } }"},
+    "tags": {"line": null}
   },
   "calls": { "fill(part, data)": "the found line with three on each side; again with another id: that one", "more(part)": "ten more on each side, by the app; no event" },
   "gestures": { "tap": "on more: ten more on each side, and the found line stays where it is" },

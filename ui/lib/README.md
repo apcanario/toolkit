@@ -8,6 +8,7 @@ python3 ui/gallery/board_build.py --one-file --files      # ui/gallery/out/switc
 cd ui && npx playwright test swap board lib               # UI_WEBKIT=1: in WebKit too
 cd ui && npx playwright test swap.spec -g "CPU 6x" --workers 1   # the time of a swap: alone, or the other tests are in the number
 node ui/types.mjs                                         # the types of TypeScript (<name>.d.ts) from the contracts, after each change of `events`, `calls` or `types` in one
+node ui/react.mjs                                         # the components for React and an example of each, after each change of a contract or its markup
 node ui/times.mjs                                         # where the time of the jobs goes: the newest run of main beside the one 12 before it
 TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request with your changes looks at, what it leaves out, and why
 ```
@@ -18,6 +19,7 @@ TOUCHED_BASE=origin/main node ui/touched.mjs              # what a pull request 
 |---|---|
 | `ui/lib/<name>.js`, `<name>.css`, `parts/<name>.json`, `.html`, `.guide.json`, `.<an example>.html` | what it does, its layout, its contract, its markup, its guide |
 | `ui/lib/<name>.d.ts` | its types for TypeScript. `node ui/types.mjs` writes it from `types` in the contract, never a hand: the shapes of `detail` (`partchange`), the parts in it whose events come through (`of`), what a listener may write (`listener`), the functions that a page calls (`calls`), shapes with a name (`names`), the kind of its element (`element`). `node ui/check.mjs` is red when the words of the contract, its types and the file differ, and when the code sends a name or lacks a function that the types do not say. It does not see a name that is sent no more |
+| `ui/lib/react/<name>.js`, `<name>.d.ts`, `ui/react/<name>.jsx` | the same component for React, its types and its example. `node ui/react.mjs` writes them from the contract and the markup, never a hand. Two keys of `types` in the contract say more: `value`, where its value stands (`{"in": "tab", "name": "aria-selected", "is": "value"}`: that attribute of `tab` follows `value` of the event), and `given`, the functions with which an app gives its data, each with a small example as code |
 | `ui/lib/draw/<name>.css` | how the base draws it. Each rule begins with `[data-part="<name>"]`, or it could reach another component |
 | `ui/each/<name>.json` | what the board, the check, the site and the tests ask of each component. Before it was a line in ten shared lists |
 | `ui/each/<name>.check.mjs`, `<name>.page.js` | only when the check asks more of it than of all: `export default async ({ tab, say, snap, … }) => {}` in Node, and `export default ({ cell, settled, … }) => ({ name: () => {} })` in the browser, for `tab.do('name')` |
@@ -321,7 +323,7 @@ Two more forms of `design/gallery.json`:
 | a look | `<look>/theme.css` | `:root { --a-ink: var(--fg); ... }`, and rules for what no name can say. Sizes, places and arrangements are free since AR-30. `ui/theme_check.py` says in words what can break: reach, the order of reading, words that are cut. `/* layout: why */` before a rule that must |
 | the drawings of a look | `<look>/draw.js` | one module that imports nothing: `export default { sheet(place, part, { signal }) { ... } }`. `take.py` brings it as `look/draw.js`, and writes the one line of `art.js` that names it |
 | a look from values alone | `<look>/values.css` | names in `:root` and `[data-mode="…"]`, each made of the tokens of the look, and no rule for a part. `take.py` reads it where there is no `theme.css`. `ui/tests/lib-example.spec.ts` holds the example app (`ui/example/`) in each of the 14 |
-| the states with forced colours | `forced.css`, and `<look>/forced.css` | one rule for each state, for all components and themes, by names. `take.py` puts it last in `look.css`; the board does not take it. A look says only the signs that it draws with a class of its own. `ui/forced.test.mjs` asks each component for each state, and for its words at 200 % |
+| the states with forced colours | `forced.css`, and `<look>/forced.css` | one rule for each state, for all components and themes, by names. `take.py` puts it last in `look.css`; the board does not take it. A look says only the signs that it draws with a class of its own. `verify/forced.test.mjs` asks each component for each state, and for its words at 200 % |
 | the place on the board | `ui/gallery/board_places.css` | the box round a part there. An app does not get it |
 
 - **Write plain selectors.** `weighed()` in `ui/take.py` gives each rule of the base the weight of `:root:root :where(...)`, and one of a look `:root:root:root :where(...)`. So in one file the later line wins, a look wins over the base, and `* { padding: 0 }` or `button:focus-visible { ... }` of a page wins over neither.

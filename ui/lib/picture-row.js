@@ -64,7 +64,7 @@ export function show(el, item, by = 'app') {
   return n < 0 || (n >= at && n < at + room) ? el : go(el, n < at ? n : n - room + 1, by);
 }
 
-const sizes = new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
+const sizes = globalThis.ResizeObserver && new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
 function listen(el) {
   const list = named(el, 'list'), v = viewOf(el);
   if (!list || v.list === list) return;

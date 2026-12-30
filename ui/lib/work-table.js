@@ -97,7 +97,7 @@ function watch(el) {
 }
 
 /** Safari alone scrolls to the side for what stays there. For it: how far a table is scrolled, as it was before something in it got the focus. A limit there: a place that an app sets in the same moment as the focus is taken for that scroll. */
-const SAFARI = navigator.vendor?.startsWith('Apple'), places = new WeakMap();
+const SAFARI = globalThis.navigator?.vendor?.startsWith('Apple'), places = new WeakMap();
 define(PART, {
   // how much stays is measured with data-controlled too: that is no state
   strokes(el) { watch(el); },

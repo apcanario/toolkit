@@ -1,5 +1,5 @@
 // The kit's check. No dependency but for the types.
-//   node ui/check.mjs                     the kit: names, literals, base file, each token file in ui/tokens/; and the types of the library against its contracts (types.mjs, which needs acorn)
+//   node ui/check.mjs                     the kit: names, literals, base file, each token file in ui/tokens/; and the types of the library and its components for React against its contracts (types.mjs, which needs acorn, and react.mjs)
 //   node ui/check.mjs --tokens <file>...  an app's own token file against the contract
 //   node ui/check.mjs --copy <folder>     an app's copy of kit.css, kit.js and base.css against this version
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -288,7 +288,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (flag && (!['--tokens', '--copy'].includes(flag) || !rest.length)) { console.error('usage: check.mjs [--tokens <file>... | --copy <folder>]'); process.exit(2); }
   const found = flag === '--copy' ? checkCopy(rest[0])
     : flag === '--tokens' ? rest.flatMap(f => checkTokens(readFileSync(f, 'utf8'), basename(f))) : checkAll();
-  if (!flag) found.push(...(await import('./types.mjs')).check());
+  if (!flag) found.push(...(await import('./types.mjs')).check(), ...(await import('./react.mjs')).check());
   found.forEach(f => console.log(f));
   console.log(found.length ? `ui check: ${found.length} finding(s)` : `ui check: ok (${names.length} names, ${semantic.length} semantic names, ${contract.allowedLiterals.length} allowed literal)`);
   process.exit(found.length ? 1 : 0);

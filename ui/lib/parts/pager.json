@@ -5,7 +5,7 @@
   "states": {"rest": "", "hover": "step:hover", "focus": "step:focus-visible", "pressed": "step:active", "at an end": "step[aria-disabled=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "order": {"step": "left to right: back is left of next, on one line"},
   "events": {"partchange": "{at}, before the change. preventDefault() leaves the state to the app"},
-  "types": { "partchange": ["{ at: number }"] },
+  "types": { "partchange": ["{ at: number }"], "value": {"in": "pager", "name": "data-at", "is": "at"} },
   "keys": {"Enter, Space": "a step (native)"},
   "sets": ["role group", "data-at", "aria-disabled on a step", "the text of the output, only when the part has data-text=\"{at} of {count}\""],
   "controlled": "the app writes data-at, aria-disabled and the words",

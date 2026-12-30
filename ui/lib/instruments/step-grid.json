@@ -8,7 +8,8 @@
   "events": { "partchange": "{ on, row, step, value, by, item } before each change, one for each step, in the task of the input; preventDefault() keeps the state. row and step count from 0. value: data-value of the row, or its name. by: hand (the touch), draw (the rest of the stroke), key, click (a screen reader)" },
   "types": {
     "partchange": ["{ on: boolean, row: number, step: number, value: string, by: 'hand' | 'draw' | 'key' | 'click', item: HTMLElement }"],
-    "calls": { "now": "(part: Element, step: number | null) => void" }
+    "calls": { "now": "(part: Element, step: number | null) => void" },
+    "given": {"now": "2"}
   },
   "calls": { "now(part, step)": "the step that plays now, from 0; null: none. A screen reader is not told of it: it would never stop. For a mark that stays, such as today, write aria-current=\"date\" too" },
   "gestures": { "tap": "turns the step, when the finger comes down", "stroke": "the first step says it: what was off gets on, and each step that the finger comes to gets the same, in any row. A step is written one time in a stroke. Each finger has its own stroke" },

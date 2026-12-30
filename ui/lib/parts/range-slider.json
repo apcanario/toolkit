@@ -29,6 +29,7 @@
     "both on one place": "--low and --high are the same",
     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
+  "types": { "value": {"in": "low", "name": "value", "is": "input"} },
   "order": {
     "low, high": "low at the left, high at the right"
   },

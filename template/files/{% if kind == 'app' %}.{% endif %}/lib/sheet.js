@@ -5,7 +5,7 @@ import { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 // Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
-const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
+const MODAL = globalThis.CSS?.supports('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 export const stopsIn = sheet => {

@@ -42,7 +42,7 @@
     "input, change": "native on the input, and the same two after a colour from the box: input at each step of a finger, change when it lets go. A name or a short code that was typed is written as a code when one leaves the field, and then the two come once more. The range sends its own two too: ask e.target",
     "sync(part)": "the app calls it after it writes value or readOnly in code"
   },
-  "types": { "partchange": ["{ value: string, hue: number, strength: number, light: number }", "{ open: boolean }"], "of": ["field"], "calls": { "read": "(text: string) => string | null" } },
+  "types": { "partchange": ["{ value: string, hue: number, strength: number, light: number }", "{ open: boolean }"], "of": ["field"], "calls": { "read": "(text: string) => string | null" }, "value": {"in": "input", "name": "value", "is": "input"} },
   "calls": {
     "read(text)": "\"#rrggbb\" for each text that is a colour, or null"
   },

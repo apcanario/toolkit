@@ -11,8 +11,8 @@ const PICTURES = new Set('img picture video audio iframe object embed canvas'.sp
 const BLOCKS = new Set('p div section article main header footer nav aside blockquote pre address figure figcaption details summary form fieldset legend table caption thead tbody tfoot tr dl dt dd hr center body html'.split(' '));
 
 // a form has its fields as names of its own: with a field "childNodes" in it, form.childNodes is that field. So each thing is asked of the browser itself, and not of the node
-const ask = (kind, name) => { const { get } = Object.getOwnPropertyDescriptor(kind.prototype, name); return node => get.call(node); };
-const kidsOf = ask(Node, 'childNodes'), typeOf = ask(Node, 'nodeType'), wordsOf = ask(Node, 'textContent'), nextOf = ask(Node, 'nextSibling'), nameOf = ask(Element, 'localName'), spaceOf = ask(Element, 'namespaceURI'), styleOf = ask(HTMLElement, 'style');
+const ask = (kind, name) => { const { get } = globalThis[kind] ? Object.getOwnPropertyDescriptor(globalThis[kind].prototype, name) : {}; return node => get.call(node); };
+const kidsOf = ask('Node', 'childNodes'), typeOf = ask('Node', 'nodeType'), wordsOf = ask('Node', 'textContent'), nextOf = ask('Node', 'nextSibling'), nameOf = ask('Element', 'localName'), spaceOf = ask('Element', 'namespaceURI'), styleOf = ask('HTMLElement', 'style');
 const attr = (node, name) => Element.prototype.getAttribute.call(node, name);
 
 /** A whole address that may stand in a link, or ''. Each other kind, as javascript: or data:, is none, and so is one that is only right on the page where it was copied. */

@@ -41,7 +41,8 @@ test('an app is right in strict mode, with no allowJs', () => {
 test('the types of all parts are right together, each file looked at', () => {
   const names = ['', 'instruments/'].flatMap(f => readdirSync(join(lib(), f)).filter(n => n.endsWith('.d.ts')).map(n => `${f}${n}`));
   expect(names.length).toBeGreaterThan(150);
-  expect(tsc('lib/**/*.d.ts')).toEqual({ status: 0, said: '', at: [] });
+  // those of lib/react need the types of React: ui/react.test.mjs looks at each of them, with an app
+  expect(tsc('lib/*.d.ts', 'lib/instruments/*.d.ts')).toEqual({ status: 0, said: '', at: [] });
 });
 
 test('each wrong name is marked, and nothing else', () => {
