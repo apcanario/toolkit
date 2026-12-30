@@ -6,7 +6,7 @@ import { putt } from './lib/handles.js'; // wrong: the name of a function
 import './lib/tabs.js';
 import './lib/tabz.js'; // wrong: the name of a file
 import './lib/theme.js';
-import './lib/dialog.js';
+import { make } from './lib/dialog.js';
 import { fill } from './lib/instruments/thread.js';
 
 const tabs = document.querySelector('[data-part="tabs"]')!, list = document.querySelector('[data-part="edit-list"]')!, theme = document.querySelector('[data-part="theme"]')!;
@@ -27,4 +27,7 @@ mount('main'); // wrong: no root
 show(tabs); // wrong: which row
 fill(tabs, { items: [{ id: 1, date: '2019', nam: 'Tide', group: 'sea' }] }); // wrong: the name of a value
 fill(tabs, { items: [], order: 'forward' }); // wrong: no such order
+make({ title: 'Delete it?', text: 'It goes away.' }); // wrong: no way out
+make({ title: 'Delete it?', close: 'Keep it', titel: 'x' }); // wrong: the name of a word
+make({ title: 'Delete it?', close: 'Keep it', wide: 'wide' }); // wrong: no such width
 export { one, putt };

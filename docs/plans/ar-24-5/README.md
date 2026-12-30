@@ -54,7 +54,7 @@ The second look found the same on what a component itself paints in the colour o
 
 ## What the check costs
 
-It runs in the job `units (ui drift release)` and not on the board. Here it takes about 90 s of the clock on four processors: 73 s for the four themes side by side, 17 s for the ten planted faults. GITHUBTIME
+It runs in the job `units (ui drift release)` and not on the board. Here it takes about 90 s of the clock on four processors: 73 s for the four themes side by side, 17 s for the ten planted faults. On GitHub, in run 52640315645's job `units (ui drift release)`, 100 s: 84 s and 16 s (then eight faults); the step took 268 s in all, and the job 6 minutes.
 
 It opens one page for each theme, with all components. One component more is about one part in 160 of it: about 0.4 s for each theme, and the four go side by side.
 
