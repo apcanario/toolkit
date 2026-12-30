@@ -1564,8 +1564,19 @@ export function sift(faults, known, looks, parts) {
 }
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
-/** The looks that the job `front` leaves to another machine, `units (gate ...)` (gate/test_looks.py, `--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run. */
-export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, '..', 'gate/test_looks.py') };
+/** The looks that the job `front` leaves to other machines (`--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run.
+    On GitHub they are cut in shares, one in each of three jobs, for one job has no room for all (docs/plans/tk-64/README.md). `test`: the file that starts a share, `has`: its looks.
+    `beside`: the looks of the other shares that come after one of this share in the list: each two of them are compared in the share of the first one. */
+const left = () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), others = () => left().filter(f => basename(f) !== 'esc');
+export const APART = {
+  looks: left,
+  shares: {
+    gate: { test: join(UI, '..', 'gate/test_looks.py'), has: () => others().slice(0, Math.ceil(others().length / 2)) },
+    design: { test: join(UI, '..', 'design/test_looks.py'), has: () => others().slice(Math.ceil(others().length / 2)) },
+    verify: { test: join(UI, '..', 'verify/tests/looks.spec.ts'), has: () => left().filter(f => basename(f) === 'esc') },
+  },
+  beside: has => left().slice(left().indexOf(has[0]) + 1).filter(f => !has.includes(f)),
+};
 /** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. */
 export async function reached(folders, more = {}, now = answer()) {
   if (now.all) return check(folders, more);
@@ -1579,14 +1590,15 @@ const sameFolders = (a, b) => { const [one, two] = [a, b].map(l => l.map(f => re
 
 async function main(args) {
   const value = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; }, flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1); };
-  const json = flag('--json'), all = flag('--all'), apart = flag('--apart'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
-  if (!args.length === !apart || apart && (all || only || to) || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n   or: node ui/front-check.mjs --apart [--known <file>] [--jobs n]     the looks of this repo that the job `front` leaves to another machine\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
-  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !apart && !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && existsSync(APART.test) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
+  const json = flag('--json'), all = flag('--all'), apart = flag('--apart'), share = value('--share'), list = value('--known'), only = value('--part')?.split(','), jobs = value('--jobs'), to = value('--page'); SEED.now = value('--seed') ?? SEED.now;
+  if (!args.length === !apart || apart && (all || only || to) || share !== undefined && !(apart && share in APART.shares) || args.some(a => a.startsWith('--')) || jobs !== undefined && !(+jobs >= 1)) { console.error('usage: node ui/front-check.mjs <folder of a look>... [--all] [--part button,row] [--page <file>.html] [--json] [--known <file>] [--jobs n] [--seed 0C4F-2A19]\n   or: node ui/front-check.mjs --apart [--share gate|design|verify] [--known <file>] [--jobs n]     the looks of this repo that the job `front` leaves to other machines, or one share of them\n  --all: a look from outside this repo. The instruments, WebKit and the looks of this repo beside it, and a page with a picture of each fault'); return 2; }
+  const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !apart && !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && Object.values(APART.shares).every(s => existsSync(s.test)) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
   // the run of all looks, as GitHub makes it
   if (whole || apart) console.error(told(answer()));
-  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the job units (gate ...) (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
+  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in other jobs (${Object.values(APART.shares).map(s => relative(process.cwd(), s.test)).join(', ')}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
   // `--apart` opens each of its looks one time and compares each two of them; the job `front` compares its own with these
-  const result = apart ? await reached(APART.looks(), { ...more, beside: [] }) : await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
+  const mine = share ? APART.shares[share].has() : apart && APART.looks();
+  const result = apart ? await reached(mine, { ...more, beside: share ? APART.beside(mine) : [] }) : await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
   let known = 0;
   if (list) { const s = sift(result.faults, JSON.parse(readFileSync(list, 'utf8')).faults, result.looks, result.parts); result.faults = s.fresh; result.known = known = s.known; }
   if (page) writeFileSync(page, report(result));

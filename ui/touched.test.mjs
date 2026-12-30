@@ -236,27 +236,32 @@ test('the parts of the board are cut by their time, and a file that nobody measu
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
 });
 
-test('the planted faults stand in two jobs: one half of those of the desktop parts in ui, the other half and all others in units (ui drift release)', () => {
+test('the planted faults stand in three jobs: one half of those of the desktop parts in ui, the other half and all others in two halves in units (ui drift release) and units (template)', () => {
   const calls = ['ui/tests', 'verify/tests'].flatMap(dir => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => f.endsWith('.spec.ts')).flatMap(f => [...readFileSync(new URL(`../${dir}/${f}`, import.meta.url), 'utf8').matchAll(/^(?:plantDesk\(\d\)|sideBySide\((?:PLANTED, name => `planted: \$\{name\}`, async|Object\.values\(EACH\)))/gm)].map(m => `${dir}/${f} ${m[0].slice(0, 24)}`)));
   assert.deepEqual(calls.sort(), ['ui/tests/front-check.spec.ts plantDesk(0)', 'ui/tests/planted.spec.ts plantDesk(1)', 'ui/tests/planted.spec.ts sideBySide(Object.values', 'ui/tests/planted.spec.ts sideBySide(PLANTED, name']);
   assert.match(readFileSync(new URL('tests/front-check/desk.ts', import.meta.url), 'utf8'), /DESK\.filter\(\(_, i\) => i % 2 === n\)/);
   // the job runs each test_*.py of ui/, that one starts the config, and the config has this file and no other
   const jobs = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.match(jobs, /folders: \[[^\]]*[,[] ?ui drift release[,\]]/); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
-  assert.match(readFileSync(new URL('test_planted.py', import.meta.url), 'utf8'), /\["npx", "playwright", "test", "-c", "planted\.config\.ts"\]/);
+  assert.match(jobs, /folders: \[[^\]]*[,[] ?ui drift release[,\]]/); assert.match(jobs, /folders: \[[^\]]*[,[] ?template[,\]]/); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
+  for (const [n, file] of [[1, 'test_planted.py'], [2, '../template/test_planted.py']]) assert.ok(readFileSync(new URL(file, import.meta.url), 'utf8').includes(`["npx", "playwright", "test", "-c", "planted.config.ts", "--shard=${n}/2"]`), file);
   assert.ok(readFileSync(new URL('planted.config.ts', import.meta.url), 'utf8').includes('testMatch: /\\/planted\\.spec\\.ts$/'));
 });
-test('each look has its check in the job front or in units (gate ...), and a pull request asks for the parts that it reaches', () => {
+test('each look has its check in the job front or in one share of --apart, and a pull request asks for the parts that it reaches', () => {
   const looks = ['fronts', 'concepts'].flatMap(f => readdirSync(new URL(f, import.meta.url)).map(n => fileURLToPath(new URL(`${f}/${n}`, import.meta.url)))), apart = APART.looks();
   assert.ok(apart.length && apart.length < looks.length && apart.every(f => looks.includes(f)));
-  // front takes what is not in this list, and --apart what is in it
+  // front takes what is not in this list, and the shares what is in it: each look in one share, and no share is empty
+  const shares = Object.values(APART.shares).map(s => s.has());
+  assert.ok(shares.every(s => s.length));
+  assert.deepEqual(shares.flat().sort(), [...apart].sort());
+  // each two looks of the list are compared in one share at the least: the one of the first of the two
+  for (const [i, a] of apart.entries()) for (const b of apart.slice(i + 1)) { const own = shares.find(s => s.includes(a)); assert.ok(own.includes(b) || APART.beside(own).includes(b), `${a} and ${b}`); }
   const tool = readFileSync(new URL('front-check.mjs', import.meta.url), 'utf8'), jobs = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.match(tool, /apart \? await reached\(APART\.looks\(\), /);
+  assert.match(tool, /mine = share \? APART\.shares\[share\]\.has\(\) : apart && APART\.looks\(\)/);
   assert.match(tool, /folders\.filter\(f => !APART\.looks\(\)\.some\(l => realpathSync\(l\) === realpathSync\(f\)\)\)/);
-  // the job runs each test_*.py of gate/, and this one starts --apart
-  assert.equal(APART.test, fileURLToPath(new URL('../gate/test_looks.py', import.meta.url)));
-  assert.match(readFileSync(APART.test, 'utf8'), /\["node", "ui\/front-check\.mjs", "--apart", "--known", "ui\/front-known\.json"\]/);
-  assert.match(jobs, /folders: \[gate /); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
+  // each share has a file that starts it, in a place that a job runs
+  assert.deepEqual(Object.fromEntries(Object.entries(APART.shares).map(([name, s]) => [name, s.test])), Object.fromEntries(Object.entries({ gate: 'gate/test_looks.py', design: 'design/test_looks.py', verify: 'verify/tests/looks.spec.ts' }).map(([n, f]) => [n, fileURLToPath(new URL(`../${f}`, import.meta.url))])));
+  for (const [name, s] of Object.entries(APART.shares)) assert.match(readFileSync(s.test, 'utf8'), name === 'verify' ? /\['ui\/front-check\.mjs', '--apart', '--share', 'verify', '--known', 'ui\/front-known\.json'\]/ : new RegExp(`\\["node", "ui/front-check\\.mjs", "--apart", "--share", "${name}", "--known", "ui/front-known\\.json"\\]`));
+  assert.match(jobs, /folders: \[gate /); assert.match(jobs, /[,[] ?design[,\]]/); assert.match(jobs, /cd verify && npx playwright test/); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
   assert.match(jobs, /playwright test swap board lib /, 'the jobs board run the files that begin with lib');
   // each component is a part that the front check knows, or an instrument, whose own tests are in lib-<name>.spec.ts
   const parts = contract().parts;
