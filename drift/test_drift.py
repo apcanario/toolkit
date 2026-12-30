@@ -123,6 +123,21 @@ class Differences(Case):
         self.assertIn("Own rules.", (self.repo / "AGENTS.md").read_text(encoding="utf-8"))
         self.assertEqual(drift.fix(self.repo, self.cfg, {}), ["nothing to repair"])
 
+    def test_the_text_rule_in_a_sentence_or_with_no_file_does_not_count(self):
+        self.put("AGENTS.md", ROUTER.replace(f"3. {drift.TEXT_RULE}\n", "") + f"\nNo longer valid: {drift.TEXT_RULE} Not here.\n")
+        self.assertIn("AGENTS.md does not have the rule for text (Minto Pyramid Principle), word for word", self.found())
+        (self.repo / "AGENTS.md").unlink()
+        missing = "AGENTS.md is missing, and the rule for text (Minto Pyramid Principle) with it"
+        self.assertIn(missing, self.found(waits="step X"))
+        self.assertIn(missing, self.found(on_purpose={"router": "own"}))
+
+    def test_fix_in_a_repo_that_waits_adds_the_text_rule_and_no_process(self):
+        self.put("AGENTS.md", "# Own\n\nOwn rules.\n")
+        (self.repo / "CLAUDE.md").unlink()
+        drift.fix(self.repo, self.cfg, {"waits": "step X"})
+        self.assertEqual((self.repo / "AGENTS.md").read_text(encoding="utf-8"), f"# Own\n\nOwn rules.\n\n{drift.TEXT_RULE}\n")
+        self.assertFalse((self.repo / "CLAUDE.md").exists())
+
     def test_the_template_and_the_toolkit_have_the_text_rule(self):
         block = drift.router_block((drift.TOOLKIT / "template/files/AGENTS.md.jinja").read_text(encoding="utf-8"))
         self.assertRegex(block.splitlines()[-1], rf"^\d+\. {drift.TEXT_RULE}$")
@@ -206,7 +221,7 @@ class Differences(Case):
         self.assertIn("copier update --trust --defaults --vcs-ref main", "\n".join(drift.repairs(row, self.cfg)))
 
     def test_waits_and_out_of_scope(self):
-        (self.repo / "AGENTS.md").unlink()
+        self.put("AGENTS.md", f"Own rules.\n\n{drift.TEXT_RULE}\n")    # no router text: not asked. The rule for text is
         row = self.row(waits="an answer")
         self.assertEqual((row["found"], drift.state(row)), ([], 2))
         row = drift.check_repo({"name": "gone", "skip": "closed"}, self.cfg, self.top / "nothing")

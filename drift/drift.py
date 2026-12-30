@@ -184,8 +184,10 @@ def router(files, standard):
 
 
 def text_rule(files):
-    """Is the rule for text in AGENTS.md? A file that is missing is said by router()."""
-    if "AGENTS.md" not in files or TEXT_RULE in text(files, "AGENTS.md"):
+    """Is the rule for text a line of AGENTS.md, with or without a list mark?"""
+    if "AGENTS.md" not in files:
+        return [("text", "text", "AGENTS.md is missing, and the rule for text (Minto Pyramid Principle) with it", "")]
+    if re.search(rf"(?m)^(?:\d+\. |- )?{re.escape(TEXT_RULE)}[ \t]*$", text(files, "AGENTS.md")):
         return []
     return [("text", "text", "AGENTS.md does not have the rule for text (Minto Pyramid Principle), word for word", "fix")]
 
@@ -750,7 +752,9 @@ def like(old, new):
 
 
 def fix(folder, cfg, entry):
-    """Router text, the rule for text, CLAUDE.md and the deploy filter of a checkout. Return what was done and what was not."""
+    """Router text, the rule for text, CLAUDE.md and the deploy filter of a checkout.
+
+    A repo with `waits` gets no router text and no CLAUDE.md. Return what was done and what was not."""
     folder, done = pathlib.Path(folder), []
     purpose = entry.get("on_purpose", {})
     files = read_dir(folder)
@@ -761,13 +765,14 @@ def fix(folder, cfg, entry):
         if f"repaired {name}" not in done:
             done.append(f"repaired {name}")
 
-    if "AGENTS.md" in files and "router" not in purpose and router(files, cfg["router_text"]):
+    process = not entry.get("waits")
+    if process and "AGENTS.md" in files and "router" not in purpose and router(files, cfg["router_text"]):
         agents, have = text(files, "AGENTS.md"), router_block(text(files, "AGENTS.md"))
         want = cfg["router_text"].strip()
         put("AGENTS.md", agents.replace(have, want, 1) if have else want + "\n\n" + agents)
-    if "text" not in purpose and text_rule(files):
+    if "AGENTS.md" in files and "text" not in purpose and text_rule(files):
         put("AGENTS.md", text(files, "AGENTS.md").rstrip() + f"\n\n{TEXT_RULE}\n")
-    if "claude" not in purpose:
+    if process and "claude" not in purpose:
         if not text(files, "CLAUDE.md").strip():
             put("CLAUDE.md", "@AGENTS.md\n")
         elif claude_md(files):
