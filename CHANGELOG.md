@@ -11,6 +11,12 @@ AR-32 · 2026-12-30 · 05:26 to 09:33 UTC · 236 min, no work from 07:15 to 07:2
 - **What the rules cost:** 5, 3 and 20 selectors in the base.
 - **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
 
+## 2026-12-30 — TK-65: `board` runs in six parts (no version)
+TK-65 · 2026-12-30 · 09:05 to 09:12 UTC · 7 min
+- **The job `board` of `ci.yml` has six machines in the place of four.** In the five green runs of main before it a part took 11.4 to 19.8 minutes, and 15 are allowed. No other line of `.github` changed, and no limit.
+- **The parts are cut again** by the seconds of five runs of main (`ui/tests/times.json`), and seven files of tests that had no time have one. By the times of the main run on `dc6d1f05` each part has 1,029 to 1,188 seconds of tests, for two workers. With the old seconds it was 936 to 1,347.
+- **The same tests:** 4,193 in the list, and each one is in exactly one of the six parts. The minutes on GitHub are in the text of the pull request.
+
 ## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
 AR-33 · 2026-12-30 · 06:22 to 08:30 UTC · 119 min, no work from 07:14 to 07:23
 - **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.

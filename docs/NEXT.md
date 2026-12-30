@@ -4,6 +4,11 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
 - **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
 
+**`board` in six parts (2026-12-30, step TK-65):** six machines in the place of four, cut by the seconds of five runs of main. No version.
+- **Waits for Pedro:** the merge.
+- **After a slice with many tests:** `node ui/times.mjs --write` with three runs or more of main, as before. The command takes the number of parts from the job.
+- Backlog, a find: in the main run on `dc6d1f05` the test `eightbit: axe finds no fault in any mode` (`ui/tests/swap-layout.spec.ts`) waited 90 s for a frame that did not come (job 163149297587). It is the page that stands still, of TK-61.
+
 **Chat parts (2026-12-30, step AR-33):** `message-list` and `message-field`, in four themes. `docs/plans/ar-33/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-33/390.jpg`, `1440.jpg` and `hard.jpg`, and the merge.
 - **AR-24.9:** this was its last slice of this row. The ten other themes draw the two from their values when the board knows them.
@@ -196,7 +201,7 @@
 - **A new fault in a part of a desktop app** goes into `DESK` of `ui/tests/front-check/desk.ts`, and no more into `front-check.spec.ts`. An open branch that has a line in the old place gets a conflict there: the line goes to the new file.
 - **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
 - **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
-- **For more time in `board`, if it is needed:** six machines, about 9 minutes each in the place of 13. It is a change of `ci.yml` and needs a yes of Pedro.
+- **More time in `board`:** done by TK-65, six machines.
 - Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
 - Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
 - Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.
@@ -215,7 +220,6 @@
 - **For a new part that moves:** one name for kind, time and curve, and what the base does as its second value: `transition: var(--doors-slide, ...)`. Add the part to `CASES` and to the last test of `ui/tests/lib-theme-movement.spec.ts`.
 - Backlog, a find: `large-picture` has the same zoom as `compare`, and no name of its own for how it glides.
 - Backlog, a find: some older drawings have a fixed time, as `commands` with 160 ms. The last test of `lib-theme-movement.spec.ts` can read them too, when a row takes them.
-- Backlog: `lib-theme-movement` has no time in `ui/tests/times.json` yet.
 - `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox. WebKit runs the new tests in the nightly run.
 
@@ -274,7 +278,6 @@
 **A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
-- Backlog: `lib-file-preview`, `lib-stage` and `lib-handles` have no time in `ui/tests/times.json` yet, so the parts of `board` take each of their tests for a short one. `node ui/times.mjs --write` when main is green.
 - Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
@@ -448,7 +451,7 @@
 - Not changed: four tests in Python with a limit of 10 to 30 s for a thing of a few seconds at the most (`guard`, `narrative`, `template`). They ask if something hangs.
 
 **The checks do not grow with each component (2026-12-29, step TK-40):** `ui/touched.mjs` says what a pull request must look at, `ui/times.mjs` where the time goes. No version.
-- **Waits for Pedro:** two more machines for `board`, and the limit of 20 minutes again. The exact lines are in the pull request.
+- Two more machines for `board`: done by TK-65. **Waits for Pedro:** the limit of 20 minutes again.
 - **How to keep tests cheap:** `ui/lib/README.md`, "Keep your tests cheap".
 - **After a slice with many tests:** `node ui/times.mjs --write`. A time that is wrong makes one part of `board` longer, and leaves out no test.
 - **A new kind of file starts all** until it has a line in `CONCERNS` of `ui/touched.mjs`. Before you write one: who reads this file? A line that is wrong lets a fault into main.
@@ -504,7 +507,7 @@
 - Backlog: `text-editor` in the field of `comments`, and names with `@` in it. They were not tried together.
 - Backlog, a find: the bold of rcl is made by the browser, for its fonts have no bold letters.
 - Backlog, a find: `lib-docs.spec.ts`, "an example that brings something into view itself still moves the page", is red one time in six or so on a busy machine, also at the commit this step began from. (Done: TK-51.)
-- Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too.
+- Backlog, a find: the job `board 4/4` is near its limit of 20 minutes: 16 as a rule, and on a slow machine it was cut off with 901 of its 904 tests green. `ui` is near it too. (`board`: done by TK-65, six parts.)
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
 
