@@ -24,6 +24,7 @@ What stands between this version and version 1.
 - Safari's engine says "ResizeObserver loop completed with undelivered notifications" now and then, when the page shows the sphere in all looks at once. The cause is not known, and nothing wrong was seen on the screen.
 - A change of theme with the sphere, the radar or the thread in view takes about 0.2 seconds on a slow phone. It should be less.
 - The typeface files of `eightbit` and `tube` carry a mark that says "for viewing and printing only". The mark is wrong: their licence is MIT. It comes from the tool that wrote the files.
+- The colours of `code-block` are not complete. In TypeScript a type is coloured in one place and not in another (`let x: string` is plain, `a: string;` is not). `jsx` and `tsx` stay plain, for the reader does not know markup in code. In JavaScript the name after `...` can lose its keyword (`...new Set()`), a key such as `{default: 1}` is coloured as a keyword, a `#!` line is not a comment, and a pattern with a backtick inside `${ }` of a template can end the colours in the wrong place. A JSON key with more than 39 spaces before its `:` is coloured as a text.
 
 ## Components
 

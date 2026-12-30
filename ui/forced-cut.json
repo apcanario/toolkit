@@ -3,11 +3,8 @@
   "card: meta, cut above or below",
   "card: text, cut above or below",
   "card: title, cut above or below",
-  "dial: label, on value",
-  "fader: label, on value",
   "harmony-pad: next, cut above or below",
-  "harmony-pad: now, cut above or below",
-  "trail-reader: beside, on link"
+  "harmony-pad: now, cut above or below"
  ],
  "grv": [
   "slider: output, cut at the side"
@@ -17,8 +14,7 @@
   "card: text, cut above or below",
   "card: title, cut at the side",
   "harmony-pad: now, cut above or below",
-  "pager: output, cut above or below",
-  "queued-switch: label, on state"
+  "pager: output, cut above or below"
  ],
  "rcl": [
   "card: text, cut above or below",

@@ -24,7 +24,7 @@ const FAULTS = [
   ['rcl', ['button', 'compare'], /forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none; box-shadow: none !important;/, '', 'button: button, aria-pressed'],
   ['rcl', ['edit-list', 'open-rows'], /\[data-part="open-rows"\] \[data-tick\] > button, \[data-part="edit-list"\]/, '[data-part="edit-list"]', 'open-rows: button, disabled'],
   ['portfolio', ['field', 'number-field'], /outline: 2px dashed CanvasText !important;/, '', 'field: input, aria-invalid'],
-  ['grv', ['step-grid'], /:where\(button, \[data-part="dial"\]/, ':where([data-part="dial"]', 'step-grid: step, disabled'],
+  ['grv', ['switch', 'choice'], /background: GrayText !important; color: Canvas !important;/, '', 'switch: switch, disabled, dark and chosen'],
   ['portfolio', ['pager'], /\.to::before (?=\{ forced)/, '.gone ', 'pager: step, at rest'],
   ['rcl', ['button', 'compare'], /outline: 2px solid HighlightText !important; outline-offset: -5px !important;/, 'outline-color: HighlightText !important;', 'button: button, focus, dark and chosen'],
   ['rcl', ['time-field'], /\[data-part="time-field"\] \[data-el="option"\]\[aria-selected="true"\]:focus-visible, /, '', 'time-field: option, focus, dark and chosen'],

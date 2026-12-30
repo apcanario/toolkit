@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI))
+import drawn  # noqa: E402
+
 PLAN = UI.parent / "docs" / "plans" / "i7"
 LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -21,17 +24,16 @@ class World(unittest.TestCase):
 
     def test_each_look_has_its_files_the_places_of_the_part_and_its_model(self):
         for part in PARTS:
-            looks = sorted(p.parent for p in UI.glob(f"*/*/instruments/{part}.css"))
-            self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"]) + sorted(ORDER["looks"]), part)
-            for look in looks:
-                markup, text = (look / f"{part}.html").read_text("utf-8"), (look / f"{part}.css").read_text("utf-8")
+            looks = drawn.looks(part, [part])
+            self.assertEqual(sorted(look.parent.name for look, *_ in looks), sorted(ORDER["concepts"] + ORDER["looks"]), part)
+            for look, files, css, first in looks:
+                markup = files[part]
                 for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
                     self.assertIn(f'data-el="{name}"', markup, f"{look} {part}")
-                css = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
                 # the places and the sizes of what a finger holds are of the part
-                self.assertNotRegex(css, r'--sphere-\w+:|--thread-\w+:|data-el="(?:stage|grip|list|years)"', look)
+                self.assertNotRegex(css, r"--sphere-\w+:|--thread-\w+:" + ("" if (look.parent / "theme.css").exists() and part == "thread" else r'|data-el="(?:stage|grip|list|years)"'), look)
+                self.assertEqual([r for name in ("stage", "grip", "list", "years") for r in drawn.held(css, name)], [], look)
                 self.assertNotRegex(css, r"url\(", look)
-                first = re.match(r"(?s)/\*.*?\*/", text)[0]
                 self.assertRegex(first, r"github\.com/apcanario/[\w-]+ at [0-9a-f]{7}[\s\S]*:\d+" if look.parent.name in ORDER["looks"] and look.parent.name not in OWN else r"components\.css", look)
         for look in UI.glob("*/*/instruments/sphere.js"):
             self.assertIn("export const look", look.read_text("utf-8"), look)

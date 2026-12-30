@@ -143,7 +143,6 @@ def markup() -> dict:
 
 
 def played() -> dict:
-    ticks = "".join(f"M{50 + 47 * math.sin(a):.1f} {50 - 47 * math.cos(a):.1f}h0" for i in range(28) if (a := math.radians(-135 + 10 * i)) is not None)
     # a point that a field would cut is not drawn: the pan is 240 wide, its fields are those of ui/lib/instruments/handpan.css
     fields = [(0, 0, 36)] + [(84 * math.sin(a), 84 * math.cos(a), 22.8) for a in (math.tau * i / 16 for i in range(1, 16, 2))]
     clear = lambda p: all(math.dist(p[:2], (x, y)) > r + 5 for x, y, r in fields)
@@ -152,9 +151,6 @@ def played() -> dict:
         "handpan": f'<div data-el="handpan" class="tile sky-of"><i data-pan>{sphere("", 190, 1.7, keep=clear)}</i><p data-el="tuning" class="name-of"></p>{field.format(" data-centre")}{field.format("")}</div>',
         "touch-pad": '<div data-el="touch-pad" class="tile sky-of"><div data-el="surface" class="plane"><canvas aria-hidden="true"></canvas><i data-el="finger" class="hand"></i><span data-el="y-label" class="k tag-of"></span><span data-el="x-label" class="k tag-of"></span><span class="numbers k tag-of"><output data-el="x-value"></output><output data-el="y-value"></output></span><input data-el="x"><input data-el="y"></div></div>',
         "harmony-pad": '<div data-el="touch-pad" class="tile sky-of"><p data-el="chord" class="chord-of"><span data-el="now" class="is-now"></span><span data-el="next" class="k is-next"></span></p><div data-el="surface" class="plane"><canvas aria-hidden="true"></canvas><span data-el="lane" class="round"><span data-el="name" class="nm"></span></span><i data-el="finger" class="hand"></i><input data-el="x"><input data-el="y"></div></div>',
-        "dial": f'<div data-el="dial" class="tile v"><span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output><div data-el="surface" class="v-dial"><svg class="v-ticks" viewBox="0 0 100 100" aria-hidden="true"><path d="{ticks}"/></svg><svg class="v-ticks v-past" viewBox="0 0 100 100" aria-hidden="true"><path d="{ticks}"/></svg>{sphere("v-globe", 48, 3.2, ring=False)}<i data-turn><svg class="v-ring" viewBox="0 0 100 100" aria-hidden="true"><path class="far" d="M50 14A13 36 0 0 1 50 86"/><path d="M50 14A13 36 0 0 0 50 86"/></svg><i class="v-point"></i></i><input data-el="input"></div></div>',
-        "number-drag": '<div data-el="dial" class="tile v"><span data-el="label" class="v-name"></span><span data-el="unit" class="v-name"></span><div data-el="surface" class="v-number"><i class="v-scale" data-scale><i class="v-mark" data-mark></i></i><input data-el="input" class="v-digits"></div></div>',
-        "fader": '<div data-el="dial" class="tile v"><span data-el="label" class="v-name"></span><output data-el="value" class="v-val"></output><div data-el="surface" class="v-fader"><i class="v-run"></i><i class="v-thumb" data-thumb></i><input data-el="input"></div><div data-part="meter" data-el="meter" class="v-meter"><i data-el="level" class="v-level"></i><i data-el="peak" class="v-peak"></i></div></div>',
     }
 
 

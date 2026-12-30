@@ -74,7 +74,7 @@ test('draw.js hears of the state, comes back after new words, ends with the part
 });
 
 test('art in a component moves nothing in it: not what counts its children, and not words that are fitted', async ({ page }) => {
-  const html = bare('fit') + '<ul style="padding:0"><li data-part="row"><a href="#a">Friday</a></li></ul><button type="button" data-part="button" data-kind="main" data-fit="12" style="width:300px;font-size:27px">Coaching</button><button type="button" data-part="button" data-sign="cross" aria-label="Close"></button>' + ['row', 'number-field', 'button-group', 'large-number', 'list-to-select', 'danger'].map(bare).join('');
+  const html = bare('fit') + '<ul style="padding:0"><li data-part="row"><a href="#a">Friday</a></li></ul><button type="button" data-part="button" data-kind="main" data-fit="12" style="width:300px;font-size:27px">Coaching</button><button type="button" data-part="button" data-sign="cross" aria-label="Close"></button>' + ['row', 'number-field', 'button-group', 'large-number', 'list-to-select', 'danger', 'code-block'].map(bare).join('');
   await open(page, 'still', html);
   const boxes = () => page.evaluate(() => [...document.querySelectorAll('main *')].filter(e => !e.closest('[data-art]')).map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [e.localName, e.getAttribute('data-part') ?? e.getAttribute('data-el'), r.x, r.y, r.width, r.height, s.padding, s.borderRadius, s.fontSize, s.display].join(' '); }));
   const was = await boxes();
