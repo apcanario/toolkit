@@ -3,7 +3,7 @@
 Pedro, 29 December, on the 14 themes: "Be mindful of the menus and spacing between items to avoid overflowing texts, use of hamburgers in mobile, etc."
 
 ## What was there
-Measured on the example app (`ui/example/`) by the check of this row, before any change: 340 kinds of fault.
+Measured on the example app (`ui/example/`) by the check of this row, before any change: 316 kinds of fault.
 - At 390 px the bar had the button "Menu" and the places beside it, or a second menu "Office: Sales".
 - 0 px between the places of the bar, the rows of a menu, the pages of a table and the two keys of a dialog; 1 px between the ticks of two rows; 2 px between tools.
 - The column "For what" was cut with three dots at each width, in all 14.
