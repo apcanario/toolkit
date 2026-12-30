@@ -835,9 +835,11 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 
 def bare(js: str) -> str:
-    """A script without empty lines, without the comments that have lines of their own, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, and a comment or an empty line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
+    """A script without empty lines, without the comments that have lines of their own, without a type and the reason of an empty block in a line of code, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, and a comment or an empty line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
     js = re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
     js = re.sub(r"\n{2,}", "\n", js)
+    # in a line of code: the type of a name, and why a block is empty
+    js = re.sub(r"/\*\* @(?:type|param) \{[^{}*`'\"\n]*\}(?: \w+)? \*/ |(?<=\{ )/\*[^*`'\"\n]*\*/ (?=\})", "", js)
     return re.sub(r"^(.*[;{},)\]]) +// .*$", lambda m: m[0] if any(m[1].count(q) % 2 for q in "'\"`") or "/*" in m[1] else m[1], js, flags=re.M)
 
 

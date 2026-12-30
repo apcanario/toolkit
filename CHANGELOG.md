@@ -7,7 +7,7 @@ WP-4 · 2026-12-30 · 14:41 to @@READY@@
 - **Only with `--at-root`.** The examples in `try/` and a site in a folder of another one keep the empty icon.
 - **`check.py` holds it:** each file as it is in `ui/docs/icons/`, the four lines of each page, and the words for a search engine beside those for a person. Eleven planted faults, each found.
 - **`ui/product/build.py` lets these files out** by their names. A picture with another name is still a fault.
-- **Weight:** a page of a component goes from 83.7 to 84.4 kB with gzip, the picture of the icon counted. No limit went up.
+- **Weight:** a page of a component goes from 83.7 to 84.3 kB with gzip, the picture of the icon counted. The page "Foundations" came to 29.5 kB of the 30 that it may have, and its test was red in a full Chromium, which asks for the icon. No limit went up: the scripts of the site go out without the types and the reasons of an empty block that stand in a line of code (`bare()` in `ui/docs/build.py`), and a parser finds the same script before and after.
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16

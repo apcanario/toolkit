@@ -3,7 +3,7 @@
 **The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
 - **Waits for Pedro:** the merge, then the next version of armory, which brings it to the site; and his look at one value. What a search engine reads names the repo of the toolkit in the approved text, and the repo of armory on the site: `ui/product/build.py` writes each address of the source anew.
 - `ui/product/CHANGELOG.md` has no line for the icon: it would be a new text.
-- Backlog, a find: `foundations.html` has 28.96 kB of the 30 that it may have, and 29.54 with the icon, which the test in `lib-docs.spec.ts` does not see, for Playwright tells of no request for an icon.
+- Backlog, a find: `foundations.html` weighs 29.48 kB with the icon, and the test rounds: from 29.5 it is red. A full Chromium asks for the icon and the headless one of GitHub does not, so there it reads 28.89. The next thing that each page gets needs room first.
 - Not seen: Safari, Firefox, a real phone with the icon on its first screen, the page at the real domain.
 
 **The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
