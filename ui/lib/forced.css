@@ -40,6 +40,7 @@
   :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"], [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"])[aria-pressed="true"]:focus-visible,
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"]:focus-visible,
   [data-part="move-by-hand"] [data-el="row"][data-held] > :focus-visible, [data-part="plan"] [data-el="bar"][data-held]:focus-visible, :is([data-part="at-name"], [data-part="commands"]) [data-el="option"][data-now]:not([aria-disabled="true"]):focus-visible,
+  [data-part="menu-bar"] > [data-el="opener"][aria-expanded="true"]:focus-visible,
   [data-part="time-field"] [data-el="option"][aria-selected="true"]:focus-visible, [data-part="pick-in-levels"] [data-el="option"]:is([aria-expanded="true"], [aria-selected="true"]):focus-visible,
   [data-part="tabs"] [data-el="tab"][aria-selected="true"]:focus-visible, :is([data-part="month"], [data-part="date-range"]) [data-el="day"]:is([data-is="from"], [data-is="to"], [data-is="both"], [data-is="picked"]):focus-visible,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"], [data-part="pagination"] [data-el="page"])[aria-current]:not([aria-current="false"]):focus-visible { outline: 2px solid HighlightText !important; outline-offset: -5px !important; }
