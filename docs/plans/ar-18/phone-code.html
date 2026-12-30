@@ -419,7 +419,10 @@
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="trail-reader"], [data-el="stage"]:has(> [data-part="trail-reader"]))) { --a-size-large: calc(36px - 12px * var(--a-dense)); --a-weight-head: 200; --a-size-row: calc(18px - 4px * var(--a-dense)); --a-weight-row: calc(300 + 100 * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="dial"][data-form="number"] [data-el="input"]) { padding-inline-start: 0; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="ladder"] [data-is="now"] > details > summary > [data-state]) { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-steps"] [data-step] > [data-word]) { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="work-steps"] [data-step] > [data-word]) { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="tag"]:active)::before { scale: 1.5; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="language"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="filter-rail"], [data-part="line-in-place"], [data-part="thread"], [data-part="film"], [data-part="work-steps"], [data-part="find-all"], [data-part="ladder"], [data-part="picked-card"] > [data-el="card"] > [data-el="near"])) { --a-case-control: none; --a-track-control: normal; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] [data-el="step"][data-now])::after { border-color: var(--red); }</style>
 <style data-look="esc" media="not all">:host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;
@@ -883,7 +886,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="ladder"] [data-asking] b) { font: italic 400 calc(19px - 4px * var(--a-dense))/1.25 var(--font-display); }
 :host([data-mode="light"]) [data-cell]:has(> [data-place]) { --a-role-1: color-mix(in srgb, var(--c3) 45%, var(--accent)); --a-role-2: var(--alert); --a-role-3: color-mix(in srgb, var(--alert) 42%, var(--c3)); --a-role-4: color-mix(in srgb, var(--c1) 62%, var(--fg)); --a-role-5: var(--fg); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="task-cards"]) { --a-role-1: color-mix(in srgb, var(--alert) 74%, var(--fg)); --a-role-2: color-mix(in srgb, var(--c1) 58%, var(--fg)); --a-role-3: color-mix(in srgb, var(--c3) 62%, var(--fg)); --a-role-4: color-mix(in srgb, var(--alert) 42%, var(--c3)); --a-role-5: var(--fg); --a-role-6: color-mix(in srgb, var(--c2) 60%, var(--fg)); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="film"] [data-el="beside"] > [data-el="name"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="glossary"], [data-part="picture-dictionary"]) [data-heading]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="language"] > [data-el="page"] h2), [data-cell][data-cell]:has(> [data-place]) :where([data-part="find-all"] [data-el="name"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="work-steps"] :is([data-el="now"], [data-el="head"])) { font-style: italic; }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="film"] [data-el="beside"] > [data-el="name"]), [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="glossary"], [data-part="picture-dictionary"]) [data-heading]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="language"] > [data-el="page"] h2), [data-cell][data-cell]:has(> [data-place]) :where([data-part="find-all"] [data-el="name"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="work-steps"] :is([data-el="now"], [data-el="head"])) { font-style: italic; }
+[data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="task-cards"], [data-part="facets"], [data-part="ladder"], [data-part="find-all"], [data-part="work-steps"], [data-part="line-in-place"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="language"], [data-part="trail-reader"], [data-part="picked-card"], [data-part="thread"], [data-part="filter-rail"]) :is(button, summary):active:not(:disabled, [aria-disabled="true"], [data-play])) { scale: var(--press-scale); }</style>
 <style data-look="portfolio" media="not all">:host {
 --orange: #FF5A1F;
 --s1: 4px;
@@ -1294,7 +1298,13 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="action"]) { border-width: 0; font-stretch: var(--a-stretch-head); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="action"] ~ [data-el="action"]) { border-inline-start: var(--row-rule) solid var(--ink); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="action"]:focus-visible) { outline-offset: -5px; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="ladder"]) { --a-size-asking: calc(21px - 5px * var(--a-dense)); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="ladder"]) { --a-size-asking: calc(21px - 5px * var(--a-dense)); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="facets"] > [data-part="sheet"])::backdrop, [data-cell][data-cell]:has(> [data-place]) :where([data-part="sheet"][data-el="source"])::backdrop { background: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--ink) 26%, transparent) 9px 10.5px), var(--a-veil); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="tag"]:active), [data-cell][data-cell]:has(> [data-place]) :where([data-part="filter-rail"] > [data-el="list"] button:active) { --fill: var(--orange); --on-fill: var(--on-orange); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] [aria-checked="true"] > [data-lamp]) { border-color: var(--ink); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--ink) 4px 5.5px), var(--ground); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] [aria-checked="true"] > [data-lamp])::before { background: linear-gradient(var(--on-orange) 0 0) 50% / 12px 3px no-repeat, linear-gradient(var(--on-orange) 0 0) 50% / 3px 12px no-repeat, var(--orange); outline: 2px solid var(--ground); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] [data-waiting="off"] [data-lamp])::after { outline: 2px solid var(--ground); background: radial-gradient(circle closest-side, var(--ink) 60%, var(--ground) 66%); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="thread"]) { --a-size: calc(15px - 1px * var(--a-dense)); }</style>
 <style data-look="grv" media="not all">:host {
 --coral: #e27a5e;
 --teal: #66ad97;
@@ -1862,7 +1872,21 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="thread"]) { --a-size-place: calc(22px - 4px * var(--a-dense)); --a-weight-head: var(--weight-semibold); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="trail-reader"]) { --a-size-large: calc(25px - 5px * var(--a-dense)); --a-weight-head: var(--weight-semibold); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="ladder"]) { --a-size-asking: calc(16px - 2px * var(--a-dense)); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="action"] ~ [data-el="action"]) { font-size: calc(15px - 1px * var(--a-dense)); font-weight: var(--weight-semibold); }</style>
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="action"] ~ [data-el="action"]) { font-size: calc(15px - 1px * var(--a-dense)); font-weight: var(--weight-semibold); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] :is([data-el="tag"], [data-el="action"]):active:not(:disabled, [aria-disabled="true"])) { --fill: var(--key); --on-fill: var(--ink); --tint: linear-gradient(var(--key) 0 0) 50% / calc(100% - 16px) 100% no-repeat, repeating-linear-gradient(-45deg, var(--orange) 0 8px, var(--cap) 8px 16px); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] > [data-el="row"]) { --a-step-on: var(--coral); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] > [data-el="row"]:nth-child(3n + 2)) { --a-step-on: var(--yellow); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] > [data-el="row"]:nth-child(3n)) { --a-step-on: var(--blue); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]) { --a-chosen: var(--coral); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]:nth-child(4n + 2)) { --a-chosen: var(--teal); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]:nth-child(4n + 3)) { --a-chosen: var(--purple); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]:nth-child(4n)) { --a-chosen: var(--yellow); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]:not([data-waiting]) > [aria-checked="true"]) { --a-row: var(--a-chosen); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-el="channel"]:not([data-waiting]) > [aria-checked="true"] + [data-el="words"]) { color: var(--on); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="queued-switch"] > [data-waiting] > [data-el="switch"]) { border: 5px solid transparent; background: linear-gradient(var(--key) 0 0) padding-box, repeating-linear-gradient(-45deg, var(--a-chosen) 0 5px, var(--key) 5px 10px) border-box; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="thread"] [data-line]) { border-color: var(--win); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="thread"] [data-stem]) { border-top-width: 4px; border-color: var(--track); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="thread"] [data-gap] [data-line]) { border-color: var(--track); }</style>
 <style>.root > [data-place="page"] { border-radius: 0 !important; }
 [data-place="page"] { container-type: normal; overflow: visible; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 32px; min-height: 100vh; padding: 32px; background: var(--a-page); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 .over { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 16px; border-bottom: var(--a-hair) solid var(--a-ink); } .over p { margin: 0; font: var(--a-weight-head) 21px/1.2 var(--a-font-head); } .looks { display: flex; flex-wrap: wrap; gap: 6px; }
