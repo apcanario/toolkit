@@ -1,4 +1,4 @@
-// planted.spec.ts alone: it has no part in playwright.config.ts, whose jobs are full. test_planted.py starts it.
+// planted.spec.ts alone: it has no part in playwright.config.ts, whose jobs are full. a test_planted*.py in ui/, gate/ and template/ starts it, each with its parts.
 import { defineConfig } from '@playwright/test';
 import { answer, told } from './touched.mjs';
 
