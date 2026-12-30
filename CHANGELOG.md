@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
-AR-22.4 · 2026-12-30 · 08:00 to 09:19 UTC · 79 min
+AR-22.4 · 2026-12-30 · 08:00 to 09:31 UTC · 91 min
 - **Twelve components have one markup:** `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`, and the last three standard ones, `slider`, `pager` and `card`. So all 74 shared components have moved. The four themes have no markup of their own any more, and a test holds that (`test_each_component_has_moved`).
 - **A client changes one line,** and that is true for each component. A page with radar, bloom, strip and ball changes from rcl to esc by its one line, at rest, with no reload (`ui/tests/lib-ink.spec.ts`).
 - **The base draws on a canvas** with the names of the theme: `ui/lib/draw/ink.js` and one small script for each. An app gives no drawing; `wear()` still puts one of its own there. A change of look, of mode or of a name starts a transition of 1 ms on the canvas, and that asks for one picture.
