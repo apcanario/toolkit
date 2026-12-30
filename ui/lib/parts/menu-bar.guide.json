@@ -1,0 +1,52 @@
+{
+  "part": "menu-bar",
+  "is": "A row of names with a menu behind each: all that a program can do, in one place.",
+  "use_when": [
+    { "say": "an editor or another tool has twenty or more commands, and a person looks for one of them by its kind", "seen": "docs/plans/ar-28/README.md, Menu bar: a program with many commands" },
+    { "say": "a person knows the same row from the programs of a computer, and uses the tool all day", "seen": "WAI-ARIA pattern menubar" }
+  ],
+  "not_when": [
+    { "say": "the entries are the pages of a site or an app", "instead": "top-bar", "why": "a page is a link: one opens it in a new window, and it says which one is open. It folds by itself where there is no room" },
+    { "say": "on a phone, beside the button with the three lines", "instead": "drawer", "why": "two places to look for the way: a person opens both and finds half in each. Put what is needed into the drawer, and leave this row away under about 600 px" },
+    { "say": "there are five actions for one thing", "instead": "menu", "why": "one button is enough, and takes less room" },
+    { "say": "the same few tools are used again and again", "instead": "toolbar", "why": "one press and not two, and each tool is seen" },
+    { "say": "a person knows what the command is called", "instead": "commands", "why": "a few letters find it at any depth" }
+  ],
+  "app_gives": [
+    "a name for the row (aria-label): that of the program or of the thing",
+    "each menu right after its name, and each level below right after its item, in the same row",
+    "one listener for partchange on the row: detail.value says which item, at any level",
+    "aria-disabled on what cannot be done now, and never an item that comes and goes",
+    "to get the most out of it: the order that people know, from the file at the start to the help at the end",
+    "to get the most out of it: put the ten that are used most into a toolbar too, and the same values, so that one listener does both"
+  ],
+  "words": [
+    "a name is one word: \"File\", \"Edit\", \"View\"",
+    "an item is a verb, or a verb and a noun: \"Make a copy\"",
+    "three dots at the end when more is asked before it is done: \"Open…\"",
+    "what cannot be taken back stands last, after a line"
+  ],
+  "examples": [
+    { "name": "the row of a drawing program", "good": true, "markup": "menu-bar.drawing.html", "why": "three names, one item that leads two levels down, ticks for what is shown, and one listener for all of it" },
+    { "name": "the pages of a shop", "good": false, "markup": "menu-bar.bad-pages.html", "why": "these are links: nobody can open one in a new window, a screen reader says menu where a person looks for the way, and on a phone it stands beside the other menu" }
+  ],
+  "access": [
+    "it is one stop of the keyboard, and all of it is reached from there",
+    "a screen reader hears a menu bar with its name, and at each name that a menu is behind it",
+    "an item that is off is reached and heard as off",
+    "by mouse, by finger and by keyboard the same is there; a finger opens each level with a tap",
+    "with text of twice the size the names go on in the next line, and none is cut"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "three levels are the most that a hand can follow, and nothing stops you at the fourth",
+    "on a narrow window a level below stands under or over its item, and covers what is there",
+    "the names go on in a second line and do not fold away",
+    "no short cut of the keyboard is shown beside an item",
+    "no item that is one of some, as in a set of radios",
+    "only tried in Chromium; the finger is one that the test plays",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["menu", "toolbar", "commands", "top-bar"],
+  "status": { "state": "progress", "since": "f57221d6", "reviewed": null }
+}

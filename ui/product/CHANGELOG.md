@@ -10,6 +10,9 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **`one-time-code`:** the field for a code from a message or an app. One real field, with a cell for each character. It takes a paste of the whole code, also out of a sentence, and the phone can put it in. A wrong digit is typed over. `refuse(part, words)` shows what the server said.
+- **`skip-link`:** the first link of a page, that leads past the navigation to the content. `top-bar` has one of its own as before; this one is for a page with a side menu or a head of its own.
+- **`menu-bar`:** a row of names with a menu behind each, as at the top of a program, with as many levels as you write. It uses `menu`. It is not for the pages of a site, and not for a phone beside another menu: its guide says what to take there.
 - **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
 - **A component from words alone:** `make()` of `dialog`, `combobox` and `breadcrumbs` writes the markup, and you put it into the page. The words go in as text, never as HTML. Markup by hand works as before. How: `docs/first-component.md`, "With no markup at all".
 
