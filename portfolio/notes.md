@@ -1209,3 +1209,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 63 tests, 50 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
 - **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
+
+## 2026-12-30
+
+### AR-31: coloured code
+- **Changed:** one new component, `code-block`, drawn in rcl, esc, portfolio and grv. `ui/lib/code-block.js`, `ui/lib/code-words.js`, `ui/lib/draw/code-block.css`.
+- **Decision:** a word is a range of the CSS Custom Highlight API, and the text node of the app is not touched. Lost: a `span` for each word (the library makes no element, and a framework would find other nodes than its own). One loud colour and a tone of it; a colour for each kind lost.
+- **Numbers:** 15 tests in the browser and 7 of the reader, 15 planted faults (`docs/plans/ar-18/faults-ar31.mjs`, `ui/each/code-block.json`).
+- **Went wrong:** with no drawing, the margin of a `figure` made the page 40 px wider than the screen; a test of the swipe found it. In grv the orange had 3.94:1 on its dark window, and is mixed with the ink now.
+- **Picture:** `docs/plans/ar-31/1440.jpg`
+

@@ -45,7 +45,7 @@ const ratios = page => page.evaluate(() => {
 });
 
 async function shot(browser, theme, dir, { wide, mode = 'light', twice = false, forced = false, dense = false }) {
-  const page = await browser.newPage({ viewport: { width: wide, height: 900 }, deviceScaleFactor: wide > 900 ? 1 : 1.5, forcedColors: forced ? 'active' : 'none', colorScheme: mode, reducedMotion: 'reduce' }), where = `${theme}, ${wide}, ${mode}${twice ? ', twice' : ''}${forced ? ', forced' : ''}${dense ? ', dense' : ''}`;
+  const page = await browser.newPage({ viewport: { width: wide, height: 900 }, deviceScaleFactor: 1, forcedColors: forced ? 'active' : 'none', colorScheme: mode, reducedMotion: 'reduce' }), where = `${theme}, ${wide}, ${mode}${twice ? ', twice' : ''}${forced ? ', forced' : ''}${dense ? ', dense' : ''}`;
   page.setDefaultTimeout(5000); page.on('pageerror', e => { throw e; });
   await page.route('http://ar31.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1); return r.fulfill({ contentType: TYPES[path.split('.').pop()] ?? 'text/plain', body: path === 'page.html' ? PAGE : readFileSync(join(dir, path)) }); });
   await page.goto('http://ar31.test/page.html'); await page.locator('body[data-ready]').waitFor({ state: 'attached' });
@@ -69,7 +69,7 @@ try {
     const cells = []; for (const [theme, world] of worlds) cells.push(await shot(browser, theme, dirs[theme], world));
     const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
     await page.setContent(`<style>body { margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(${columns}, minmax(0, 1fr)); gap: 24px 16px; background: #888; font: 14px Arial } figure { margin: 0; display: grid; gap: 6px; align-content: start } img { width: 100%; display: block }</style>${cells.map(c => `<figure><figcaption>${c.where}</figcaption><img src="data:image/png;base64,${c.png}"></figure>`).join('')}`);
-    writeFileSync(join(to, `${name}.jpg`), await page.screenshot({ fullPage: true, type: 'jpeg', quality: 80 })); await page.close(); console.log(`${name}.jpg`);
+    writeFileSync(join(to, `${name}.jpg`), await page.screenshot({ fullPage: true, type: "jpeg", quality: 72 })); await page.close(); console.log(`${name}.jpg`);
   };
   const both = wide => ['light', 'dark'].flatMap(mode => THEMES.map(t => [t, { wide, mode }]));
   await sheet('390', 4, both(390)); await sheet('1024', 4, both(1024)); await sheet('1440', 4, both(1440));
