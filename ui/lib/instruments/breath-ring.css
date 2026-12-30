@@ -9,5 +9,7 @@
   pointer-events: auto; touch-action: manipulation; }
 [data-part="breath-ring"] > :is([data-el="word"], [data-el="text"]) { position: relative; pointer-events: none; }
 [data-part="breath-ring"] > [data-el="word"]:empty { display: none; }
+/* the level: as large as the ring at --at: 1, and it stands still while the ring moves. A look fills it from its foot to --level, 0 to 1 */
+[data-part="breath-ring"] > [data-el="level"] { position: absolute; left: 50%; top: 50%; width: min(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
 /* the small form: the ring itself, round a thing of the app, which gives it its place and its size. It takes no touch */
 [data-part="breath-ring"][data-form="halo"] { border-radius: 50%; pointer-events: none; }

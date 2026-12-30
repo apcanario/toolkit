@@ -1,14 +1,14 @@
 {
   "part": "row",
   "group": "lists",
-  "elements": {"list": "ul or ol", "row": "li; it is the part. One that acts has one a or button in it", "name": "the words", "meta": "optional: a time or a count"},
+  "elements": {"list": "ul or ol", "row": "li; it is the part. One that acts has one a or button in it", "name": "the words", "meta": "optional: a time or a count", "value": "optional, in the place of meta: what a setting is now. It stands in the button of the row, after the name, so both are its name. The app writes the new one"},
   "takes": {
     "--row-move": "how the colours of a row that acts change, as a transition of background-color and color: of the look"
   },
   "states": {"rest": "", "current": "[aria-current=\"true\"]", "when it holds an a or a button": "hover, focus, pressed and disabled as button",
-    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
+    "opens": "a button with a value and aria-haspopup=\"dialog\" (or listbox, menu): a sign after the value. With no aria-haspopup a tap changes the value in the row, and there is no sign", "open": "aria-expanded=\"true\" on that button", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {},
   "sets": [],
-  "front_draws": ["the line between rows, or the space", "current in more than its colour", "name and meta that do not meet at 320 px", "a hit area of 44 by 44 px or more for a row that acts", "text at 4.5:1"],
+  "front_draws": ["the line between rows, or the space", "current in more than its colour", "name and meta, or name and value, that do not meet at 320 px", "a hit area of 44 by 44 px or more for a row that acts", "text at 4.5:1"],
   "library_never": ["has code for it: the contract is this file"]
 }
