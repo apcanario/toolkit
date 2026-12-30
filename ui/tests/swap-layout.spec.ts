@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { DESK, FEW, FORM, LOOKS, MODES, PARTS as OLD, REACHED, WHOLE } from './looks';
+import { DESK, FEW, FORM, LOOKS, MODES, PARTS as OLD, WHOLE } from './looks';
 import { openLook, serveBoard } from './board-site';
 import { controls } from './controls';
 import { MORE, ROOM, read, settle } from './words';
@@ -22,9 +22,9 @@ const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.
 // [width, height, tiles in the first row, in a full row]. On a phone there are two columns, and since AR-18.38 no two small tiles stand beside each other: `stars` came between `slider` and `switch`, and one that is alone takes the whole row. So the columns are asked of the grid
 // and where the room for the words is asked too
 const WORDS = [320, 360, 390, 768, 1440];
+// a phone, and how wide half of a row is there
+const HALF: Record<number, number> = { 360: 158, 390: 173 };
 const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 1], [390, 844, 1, 1], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
-// a pull request has fewer tiles: there `stars` does not always stand between two small ones, and a phone of 360 px or more has two of them in a row
-const TWO = Object.values(IN).some(tiles => tiles.some((t, i) => OLD.includes(t) && OLD.includes(tiles[i + 1]))), fullAt = (width: number, full: number) => REACHED && width >= 360 && width < 720 && TWO ? 2 : full;
 
 // Each look in each mode, in ten parts. Each part begins with the same look by day, which all the others are held against: one that waits with most parts, for it is laid out in every part; the four that draw them all are in four parts
 const HELD = LOOKS[1], TENTHS = MODES.flatMap(mode => [0, 1, 2, 3, 4].map(q => [[HELD, MODES[0]], ...mode === MODES[0] || q ? [] : [[HELD, mode]], ...LOOKS.filter(look => look !== HELD).filter((_, i) => i % 5 === q).map(look => [look, mode])]));
@@ -80,7 +80,7 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
     if (width === 1280 || width === 1920) { expect(new Set(Object.values(m.cells).map(c => Math.round(c[2]))).size, `${at}: one width`).toBe(1); expect(m.wide, `${at}: a control as wide as its tile`).toEqual([]); }
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
-    expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(fullAt(width, full));
+    expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
     expect(new Set(plain.map(n => Math.round(m.cells[n][0]))).size, 'columns of the tiles of a form and of a desktop app').toBe(full);
     if (width === 360 || width === 390) expect(await page.locator('#grid [data-board-tiles]').first().evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 'columns on a phone').toBe(2);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
@@ -89,7 +89,18 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (!n) await otherWidth(page);
     await settle(page);
-    words.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${width} px)`));
+    const ask = async (where: string) => { words.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${where})`)); };
+    await ask(`${width} px`);
+    // a small tile shares its row when another small one comes beside it: today none does on the board, so each is asked as half of a row too (TK-58). A mode changes no width
+    if (width in HALF && mode === MODES[0]) {
+      const small = page.locator('#grid [data-board-tiles] > [data-item]:not([data-board-plain])'), alone = await small.evaluateAll(all => all.map(e => { const was = e.hasAttribute('data-board-wide'); e.removeAttribute('data-board-wide'); return was; }));
+      const half = await small.evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().width)));
+      expect(half, `${at}: the small tiles as half of a row`).toEqual(OLD.map(() => HALF[width]));
+      await settle(page);
+      await ask(`${width} px, half of a row`);
+      expect((await measure(page)).small, `${at}: a small target, half of a row`).toEqual([]);
+      await small.evaluateAll((all, alone) => all.forEach((e, i) => e.toggleAttribute('data-board-wide', alone[i])), alone);
+    }
     await page.emulateMedia({ reducedMotion: null });
   } }
   expect(words, 'room for the words').toEqual([]);

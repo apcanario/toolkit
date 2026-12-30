@@ -1,9 +1,17 @@
 # Changelog
 
 ## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
-TK-60 · 2026-12-30 · 03:19 to 03:26 UTC · 7 min
+TK-60 · 2026-12-30 · 03:19 to 03:45 UTC · 26 min
 - **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
 - **The cause was the compare loop:** each line with each other line, and each close pair with each border line.
+
+## 2026-12-30 — TK-58: a tile is as wide on the smaller board as on the whole one (no version)
+TK-58 · 2026-12-30 · 01:23 to 03:14 UTC · 1 h 51 min
+- **The red of a pull request that touches no component** ("room for the words" in `ui/tests/swap-layout.spec.ts`) came from the width of a tile. On a phone two small tiles beside each other share a row. The whole board has a larger tile between each two of them, so each small one has a whole row, 328 px at a width of 360. The smaller board of a pull request leaves those larger tiles out, so `choice`, `tabs`, `sheet` and others stood there in 158 px.
+- **`fewer()` of `ui/gallery/board_build.py` keeps the widths of the whole board.** `test_a_tile_is_as_wide_with_fewer_tiles_as_with_all` holds it, and the layout test asks the same number of tiles in a row of both boards; before, it let the smaller one have two.
+- **The narrow tile had a real fault too, which the whole board hid,** since AR-22.2: `ui/gallery/board_places.css` gave "Open sheet" 4 px at its sides, and made three words of a `choice` or of `tabs` share a row in equal cells, too narrow for the longest. The button has 7 px now, and in a tile of 158 px each cell is as wide as its word needs, and at least 44 px. The letters are as large as before. The button was seen by a person: in the view of one part at 1000 px and wider. No file of the library changed, so no app has another look.
+- **Asked from now on, of both boards:** the room for the words with each small tile as half of a row, at 360 and 390 px; and in the view of one part at 1000 px. The limits are as before: 6 px, and 8 px in grv.
+- Six old pages in `docs/plans/` hold that sheet and are made again by their scripts.
 
 ## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
 AR-24.5 · 2026-12-29 · 22:15 to 02:34 UTC (30 December) · 4 h 19 min (about 1 h of it waits: between two sessions, and for the checks on GitHub)
