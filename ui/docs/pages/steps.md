@@ -71,7 +71,7 @@ document.querySelector('[data-part="tabs"]').addEventListener('partchange', e =>
 </html>
 ```
 
-Some instruments have a script of the theme too: it draws the hit, or the whole picture. It is a `.js` file in `lib/look/` with the name of the markup that you copied, and nothing says so when you forget it. Give it to the component with `wear`, as here for `handpan`:
+An instrument draws itself: `lib/draw/` comes with it, and it takes its colours from the theme each time that it draws. You give it nothing. Only when its markup begins with `<div data-cell` does the theme draw it with a script of its own: a `.js` file in `lib/look/` with the name of the markup that you copied, and nothing says so when you forget it. Give that one to the component with `wear`, as here for `handpan`:
 
 ```js
 import { wear } from './lib/instruments/handpan.js';

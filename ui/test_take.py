@@ -61,7 +61,7 @@ class Take(Clone):
     def test_a_part_brings_the_parts_that_it_is_made_of(self):
         own = [f"instruments/{n}" for n in ("facets.js", "facets.css", "make.js", "role-rows.js")]  # the last one is no part of it
         self.save({n: (LIB / n).read_bytes() for n in ("disclosure.js", *own)})
-        names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "draw/ink.js", "draw/handpan-ink.js", "instruments/instruments.css"]
+        names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "instruments/instruments.css"]
         self.assertEqual(sorted(self.take("facets")["files"]), sorted(names))
         self.assertEqual(sorted(self.take()["files"]), sorted(names), "the same with the names of the lock")
 

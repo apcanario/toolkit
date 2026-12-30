@@ -157,7 +157,13 @@ class Good(WithServer):
         self.assertTrue((look / "handpan.js").is_file())
         self.assertNotIn("another markup now", self.ok("--into", "lib"))
         self.assertNotIn("another markup now", self.ok("--look", "scifi", "--into", "lib"), "one markup for all looks of the base: a client changes one line")
-        self.assertRegex(self.ok("--look", "rstr", "--into", "lib"), r"another markup now, .*look/markup/handpan\.html, look/markup/pager\.html")
+        # a copy of a version that had another markup for the pager
+        lock, old = self.app / "lib/lock.json", b"<p>old</p>\n"
+        told = json.loads(lock.read_text("utf-8"))
+        told["files"]["look/markup/pager.html"] = hashlib.sha256(old).hexdigest()
+        lock.write_text(json.dumps(told), "utf-8")
+        (look / "markup/pager.html").write_bytes(old)
+        self.assertRegex(self.ok("--into", "lib"), r"another markup now, .*look/markup/pager\.html")
         self.assertEqual([p.name for p in (look / "fonts").iterdir() if "tight" in p.name], [], "the files of the other look are gone")
         self.ok("--look", "none", "--into", "lib")
         self.assertEqual([p for p in look.rglob("*") if p.is_file()], [])
