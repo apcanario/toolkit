@@ -22,9 +22,9 @@ OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the pa
 # with no wear() the base draws them (step AR-22.4): the lines of draw(). What a hand and a key do is as it was
 # noThrow() comes from strokes.js, beside core.js (step TRAIN-9): the import is another line, and ui/take.py brings the file
 RDR = {
-    "radar.js": "f0ad1b3cad3f70f708b3e4b2a27983762812c1e3ab8afc62a5d39563ad63b2b8", "radar.css": "69c4486bd96e143533cf18cb82bc065c0649ce9f4ce7585252592d7c3e866942",
-    "bloom.js": "681579c7d032e9617601b3e3fb8796b7bf173cf53916e9733b98fe53e6848a7a", "bloom.css": "350113050f022b26014939882efb0f07ad3446dc133b99848f78065532f4b9b7",
-    "strip.js": "c5f97e5465e2e5c4d40d60c3d83d317c43b0e5da97f3776239bcf6e107a45985", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
+    "radar.js": "fbf7f93c2dd06276a9f508d5dc182e038e3a74080fa934d8fff3a018d5fdc800", "radar.css": "69c4486bd96e143533cf18cb82bc065c0649ce9f4ce7585252592d7c3e866942",
+    "bloom.js": "93b8d6948b03d4d5c04dfe01313022910c4658f59c174bda5aa99d9a097c96b8", "bloom.css": "350113050f022b26014939882efb0f07ad3446dc133b99848f78065532f4b9b7",
+    "strip.js": "b7f4f4b79f5e574e21d4e7cb75bb0a4cfb0a1ba6fb35afdb898a48375b63a77d", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
 }
 
 
