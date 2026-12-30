@@ -2,7 +2,7 @@
    The place for art, which core.js puts into a part when the look asks for it: it takes no room and no press, and stands behind the words. And how wide the main button is */
 @layer art {
   [data-art] { position: absolute !important; pointer-events: none !important; inset: 0; z-index: -1; display: block; margin: 0; overflow: clip; contain: layout style; }
-  [data-part]:has(> [data-art]) { position: relative; isolation: isolate; }
+  [data-with-art] { position: relative; isolation: isolate; }
   [data-part="button"][data-kind="main"] { width: var(--a-main-wide, revert-layer); }
   @media (prefers-reduced-motion: reduce) { [data-art], [data-art]::before, [data-art]::after, [data-art] *, [data-art] *::before, [data-art] *::after { animation: none !important; transition: none !important; } }
   @media (forced-colors: active) { [data-art] { display: none !important; } }
