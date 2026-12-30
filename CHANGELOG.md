@@ -1,11 +1,24 @@
 # Changelog
 
 ## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
-TK-63 · 2026-12-30 · 07:37 to 07:46 UTC · 9 min
+TK-63 · 2026-12-30 · 07:37 to 08:03 UTC · 12 min, no work from 07:48 to 08:02
 - **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).
 - **It is not speed.** The command starts each of its browsers and waits for all of them before the first part is looked at. A second browser that ends after 0, 1 or 15 s gave 2 each time, and 200 runs with 4 side by side and 8 busy loops gave 2 in all. So the command does what TK-57 wrote, and `ui/front-check.mjs` is not changed.
 - **Two things give the red, both made here:** a command that asks for one browser only (`os.cpus()` with one processor), and two browsers that both start. Each gives a whole run and code 0. Nothing shows that one of them was on GitHub.
 - **The test says which.** The made-up browser writes down each call, and the test asks for one that started, one that was refused and the code 2. A red one shows the calls, the processors and the words of the command. It asks more than before, and takes the same time: 50 runs with 8 busy loops, the middle 2.0 s before and 1.9 s now, all green.
+
+## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
+AR-22.3 · 2026-12-30 · 00:13 to 07:19 UTC · 7 h 6 min (about 1 h of it waits, for TK-59 and AR-31)
+- **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.
+- **The title letters and the main key of each theme** are as large and have the colour that they had, by names in the file of the theme: the wide orange key of portfolio, the coral key of a film in grv.
+- **Ornaments:** what CSS or one picture behind the thing can hold stays. The rest is in `docs/plans/ar-22/ornaments.md` with its theme and waits for AR-30; the old drawings stay in `docs/plans/ar-22/by-hand/`.
+- **The app of the example** holds the 21 with their data in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, under a hand and a press.
+- **The front check** looks at the instruments that the base draws, with the limits it had. Before, it left out each one with no file by hand. The board draws them in the four themes in the same way.
+- **Tests that asked for a file by hand** ask the same of the one markup and of the drawing in the base (`ui/drawn.py`). None is deleted, skipped or weaker.
+- **A page with rules of its own for all buttons, inputs and paragraphs** does not change the 21: 12 of the drawings left something open, as the capitals of a search field and the colour of a title.
+- **On the board an instrument wears the drawings of the parts that it holds,** and not the whole set of 2,560 rules (`worn` in `ui/gallery/board.js`). With the set a change of look with the diary in view took 201 ms in rcl at CPU 6x, and 200 are allowed; now it takes 146.
+- **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
+- **An upload keeps the room of what comes after a press on "Save" or "Save all".** The line "On its way" comes up to 100 ms later and made the row higher, so "Save all" went away from under the finger: 4 to 5 px for each row in the dense size, 31 px with no look, and there a second press fell on "Save" of the last file. Nothing moves now, in 14 looks. A row that waits is 4 to 5 px higher in the dense size; the large size is the same to the last pixel. The fault was on `main` too.
 
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
 TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
@@ -13,6 +26,16 @@ TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, 
 - **The log of the next red test names it by itself** (`ui/tests/stands-still.ts`): if the thread of the page burns or waits, the function and line of a script in a loop, and what the browser's own threads are in. `swap-layout` and `lib-docs` have it.
 - **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
 - **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
+
+## 2026-12-30 — AR-31: coloured code, `code-block` (no version)
+AR-31 · 2026-12-30 · 00:56 to 07:07 UTC · 371 min (12 min of it wait, between the review and the repairs)
+- **`code-block`:** a piece of code that a person reads and copies, in a native `<pre><code>` in which the app writes the text. Its words are coloured by kind (comment, string, number, keyword, name) for HTML, CSS, JavaScript and TypeScript, JSON and shell; another language stays plain. The reader of the words is the library's own (`ui/lib/code-words.js`), with no package.
+- **The text is not touched:** a word is a range of the CSS Custom Highlight API. So what a person copies, finds and hears is what the app wrote. Firefox before 140 and Safari before 17.2 show it plain.
+- **Colours are names:** `--a-source-ground`, `-ink`, `-comment`, `-string`, `-number`, `-keyword`, `-name`, `-edge`. One loud colour and a tone of it, 4.5:1 or more on the ground in rcl, esc, portfolio and grv, light and dark. Plain in forced colours.
+- **Long lines scroll in the box,** by finger and by key, and the page never gets wider than the screen. `data-numbers` gives line numbers, which are not copied, found or heard. The button is the component `copy` round it.
+- **Front check:** the box of `code-block` is not asked to turn from right to left, for code runs from left to right; its own check asks the contrast of the kinds, which the check of the words cannot see.
+- **Repaired after a review:** the work of the reader is in step with the length of the text (at 100 kB, up to 10 s before and under 50 ms now, in node). The code of `<script>` and `<style>` ends before its closing tag. JavaScript: a division after `++` or `--`, a pattern after the head of `if`, `while` or `for`. Shell: a shift and a here-string are no here-document; a closing word can have any sign. CSS: each tag of `ul li a`, and a property after a rule in a rule. A block or its shadow host that goes after `stop()` keeps no mark. `jsx` and `tsx` stay plain. What is left is in the backlog of the library.
+- **Tests:** 18 in the browser, 20 of the reader of the words, 15 planted faults in what it does and 1 in how it looks, each found. Pictures: `docs/plans/ar-31/`.
 
 ## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
 TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min

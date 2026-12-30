@@ -1,0 +1,6 @@
+/* Where things stand: the name over the box; in the box the numbers and the code side by side. The box scrolls, the page does not. */
+:where([data-part="code-block"]) { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+:where([data-part="code-block"] > [data-el="box"]) { display: flex; align-items: flex-start; box-sizing: border-box; max-width: 100%; margin: 0; overflow: auto; direction: ltr; text-align: left; }
+:where([data-part="code-block"] [data-el="text"]) { flex: 1 0 auto; white-space: pre; }
+:where([data-part="code-block"] [data-el="numbers"]) { position: sticky; left: 0; flex: none; white-space: pre; text-align: right; user-select: none; -webkit-user-select: none; }
+:where([data-part="code-block"]:not([data-numbers]) [data-el="numbers"]) { display: none; }
