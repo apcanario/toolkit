@@ -15,7 +15,7 @@ Measured on the example app (`ui/example/`) by the check of this row, before any
 | So a place stands two times in the markup, in the bar (`data-menu="<id>"`) and in the menu (`data-over`), and one of the two is there at a time | One time, in the menu alone: on a computer the bar would be empty |
 | One name for the space, `--a-press-gap`: 8 px, 4 px dense. The bar, the side menu, menus, tools, pages, the ticks and buttons of rows, the foot of `dialog`, `side-panel` and `small-question` read it | An exception for rows of one list that are 44 px high: the row asks for 8 px between any two things to press |
 | A column of long words takes the free room and wraps. With the button `whole` it is cut until one presses it, as before | Three dots and a tooltip: a finger has no tooltip |
-| On a phone the column is as wide as the room between the names and the buttons, so a line is read with no move to the side | A wider column with fewer lines: half of each line would be under the buttons |
+| On a phone the column is as wide as the room between the names and the buttons, so a line is read at once. With words 40 percent longer the names take more room, and a person moves the table to the side | A wider column with fewer lines: half of each line would be under the buttons |
 | A window of 340 px or less: no space in the bar and beside the tools for many, 2 px between tools | 8 px there: the name of the page would be cut. The row begins at 390 px |
 
 ## The check

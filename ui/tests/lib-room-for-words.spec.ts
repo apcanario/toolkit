@@ -36,8 +36,12 @@ for (const theme of THEMES) test(`${theme}: no text is cut or over its box, 8 px
       for (const head of await nav.locator('[data-el="head"]').all()) await head.click(); // all groups open
       const there = await nav.locator('a').evaluateAll(all => all.filter(a => a.checkVisibility()).map(a => a.getAttribute('href'))); expect(there, `${place}: all places`).toEqual(['#today', '#invoices', '#customers', '#month', '#customer', '#sales', '#stock', '#staff']);
       await fits(page, `${place}, the menu`, '#main-menu'); await page.keyboard.press('Escape'); await expect(nav).toBeHidden(); await expect(menu).toBeFocused();
-      // the longest text of the table, brought into view by a finger, is there in full between what stays
-      if (!long) expect(await page.evaluate(() => { const cell = document.querySelector('td[data-long]')!, box = cell.closest('[data-part="table"]')!, row = cell.parentElement!, name = row.querySelector('th')!, act = row.querySelector('[data-act]')!, words = document.createRange(); words.selectNodeContents(cell); box.scrollLeft += words.getBoundingClientRect().left - name.getBoundingClientRect().right - 1; const r = words.getBoundingClientRect(); return Math.round(Math.max(0, r.right - act.getBoundingClientRect().left)); }), `${place}: px of the long text that stay under the buttons`).toBe(0);
+      // each long text, brought into view by a finger, is there between what stays: in full at once; with longer words the names take more room, and both ends of a line can be reached
+      const under = await page.evaluate(() => { const box = document.querySelector('[data-part="table"]')!; return [...document.querySelectorAll('td[data-long]')].filter(c => c.checkVisibility()).map(cell => {
+        const row = cell.parentElement!, words = document.createRange(); words.selectNodeContents(cell); const r = () => words.getBoundingClientRect(), from = row.querySelector('th')!.getBoundingClientRect().right, to = row.querySelector('[data-act]')!.getBoundingClientRect().left;
+        box.scrollLeft += r().left - from - 1; const start = Math.max(0, from - r().left), once = Math.max(0, r().right - to); box.scrollLeft += once; return { start: Math.round(start), once: Math.round(once), end: Math.round(Math.max(0, r().right - to)) };
+      }); });
+      expect(under.length, place).toBe(8); for (const { start, once, end } of under) expect([start, long ? 0 : once, end], `${place}: px of a long text that stay under the names or the buttons`).toEqual([0, 0, 0]);
     } else {
       expect(await ways(page), place).toHaveLength(3); expect(await page.locator('#main-menu [data-over]').isVisible(), `${place}: the places of the bar are not in the menu too`).toBe(false);
     }
@@ -63,4 +67,14 @@ test('a window that gets narrow and wide again: the focus stays with the places,
   const pages = page.locator('#pages'), menu = page.getByRole('button', { name: 'Menu' }); await pages.getByText('Stock').focus();
   await page.setViewportSize({ width: 390, height: 900 }); await expect(pages).toBeHidden(); await expect(menu).toBeFocused();
   await page.setViewportSize({ width: 1024, height: 900 }); await expect(menu).toBeHidden(); await expect(pages).toBeVisible(); await expect(pages).not.toHaveAttribute('popover'); await expect(page.locator('#main-menu a[aria-current="page"]')).toBeFocused();
+});
+
+test('an app that draws the places again alone, says later which menu holds them, or takes the menu away: there is always one way, and it works', async ({ page }) => {
+  await open(page, 'minimal'); const fold = page.locator('#pages'), start = async () => { await page.setViewportSize({ width: 390, height: 900 }); await page.goto('http://example.test/'); await settle(page); expect(await ways(page)).toEqual(['Menu']); };
+  await start(); await fold.evaluate(e => { const again = e.cloneNode(true) as HTMLElement; again.removeAttribute('data-away'); e.replaceWith(again); }); await settle(page); expect(await ways(page), 'drawn again').toEqual(['Menu']);
+  await fold.evaluate(e => e.removeAttribute('data-menu')); await settle(page); expect((await ways(page)).length, 'no menu holds them').toBeGreaterThan(1);
+  await fold.evaluate(e => { e.dataset.menu = 'main-menu'; }); await settle(page); expect(await ways(page), 'said later').toEqual(['Menu']);
+  await start(); await page.evaluate(() => { document.querySelector('#main-menu')!.remove(); document.querySelector('[data-sign="menu"]')!.remove(); }); await settle(page); expect(await ways(page), 'the menu has gone').toEqual(['Sales', 'Stock', 'Staff']);
+  // a controlled bar: the app folds it, and the library writes nothing into it
+  await start(); await page.evaluate(() => { const bar = document.querySelector('[data-part="top-bar"]')!; bar.setAttribute('data-controlled', ''); document.querySelector('#pages')!.removeAttribute('data-away'); }); await page.setViewportSize({ width: 1024, height: 900 }); await settle(page); await page.setViewportSize({ width: 390, height: 900 }); await settle(page); await expect(fold).not.toHaveAttribute('data-away');
 });
