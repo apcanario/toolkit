@@ -22,6 +22,18 @@ import side_by_side  # noqa: E402
 
 PLANNED = json.loads((UI / "lib" / "states.json").read_text("utf-8"))["coming"][-1]["part"]  # any part that is only planned: the list gets shorter with each slice
 
+NO_ICON = '<link rel="icon" href="data:,">'
+ICONS = ("favicon.ico", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest")
+# the head and the words as they were approved, word for word
+HEAD_ICON = """<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+"""
+ABOUT_SITE = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "url": "https://armory-kit.com/", "name": "armory", "description": "Free components for your website or app. The usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things.", "inLanguage": "en"},
+    {"@type": "SoftwareSourceCode", "name": "armory", "url": "https://armory-kit.com/", "description": "Free components for your website or app.", "codeRepository": "https://github.com/apcanario/toolkit", "license": "https://opensource.org/license/mit"}]}
+
 
 def copy_of(ui: Path) -> Path:
     """What README.md says that a pinned copy needs, and no more."""
@@ -279,10 +291,11 @@ class Site(unittest.TestCase):
 
     def test_the_site_at_an_address_of_its_own(self):
         """Only the site at the root of SITE names its address: a copy in a folder of another site has none of this."""
-        for name in ("CNAME", "robots.txt", "sitemap.xml", "404.html", "link.png"):
+        for name in ("CNAME", "robots.txt", "sitemap.xml", "404.html", "link.png", *ICONS):
             self.assertFalse((self.out / name).exists(), name)
-        for no in ("canonical", "og:", "tdm-reservation", "privacy.html"):
+        for no in ("canonical", "og:", "tdm-reservation", "privacy.html", "favicon", ".webmanifest", "ld+json"):
             self.assertNotIn(no, (self.out / "index.html").read_text("utf-8"))
+        self.assertIn(NO_ICON, (self.out / "index.html").read_text("utf-8"))
         out, faults = self.copy("rooted")
         self.assertEqual(faults, [])
         self.assertEqual((out / "CNAME").read_text("utf-8"), "armory-kit.com\n")
@@ -292,6 +305,17 @@ class Site(unittest.TestCase):
         head = (out / "index.html").read_text("utf-8").split("</head>")[0]
         self.assertIn("<title>armory: free components for your website or app</title>", head)
         self.assertIn('content="https://armory-kit.com/link.png"', head)
+        # the icon: each page asks for it at the root, a page two folders down and the page for a wrong address too. An example is what a person copies, and has none
+        for name in ICONS:
+            self.assertEqual((out / name).read_bytes(), (UI / "docs" / "icons" / name).read_bytes(), name)
+        for page, up in (("index.html", "./"), ("which.html", "./"), ("parts/tabs.html", "../"), ("404.html", "/")):
+            text = (out / page).read_text("utf-8")
+            self.assertIn(HEAD_ICON.replace("./", up), text, page)
+            self.assertNotIn(NO_ICON, text, page)
+        self.assertIn(NO_ICON, (out / "try" / "tabs.views.html").read_text("utf-8"))
+        # what a search engine reads of the site: the approved words, on the home alone
+        self.assertEqual([json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, flags=re.S)], [ABOUT_SITE])
+        self.assertEqual([p.name for p in out.rglob("*.html") if "ld+json" in p.read_text("utf-8")], ["index.html"])
 
         change = lambda file, old, new: lambda text: (file, text(file).replace(old, new, 1))
         for name, plant, want in (
@@ -305,6 +329,13 @@ class Site(unittest.TestCase):
             ("no way to the privacy page", change("which.html", "pedrocanario.info/privacy.html", "pedrocanario.info/"), "which.html: does not lead to the privacy page"),
             ("the page for a wrong address asks its own folder", change("404.html", 'href="/site.css"', 'href="site.css"'), "404.html: \"site.css\" does not begin at the root"),
             ("the page for a wrong address leads nowhere", change("404.html", 'href="/which.html"', 'href="/wich.html"'), "404.html: \"/wich.html\" is not there"),
+            ("a page with no icon", change("which.html", 'href="./icon.svg"', 'href="data:,"'), "which.html: does not ask for the icon"),
+            ("a page deep down asks for the icon in its own folder", change("parts/tabs.html", 'href="../favicon.ico"', 'href="favicon.ico"'), "parts/tabs.html: does not ask for the icon"),
+            ("the page for a wrong address has no icon", change("404.html", 'href="/apple-touch-icon.png"', 'href="/link.png"'), "404.html: does not ask for the icon"),
+            ("the icon is another one", change("icon.svg", "#ffffff", "#eeeeee"), "icon.svg: is not the file of ui/docs/icons"),
+            ("the manifest names a picture that is not there", change("manifest.webmanifest", "icon-192.png", "icon-193.png"), "manifest.webmanifest: is not the file of ui/docs/icons"),
+            ("a search engine reads other words than a person", change("index.html", '"description": "Free components for your website or app. The', '"description": "Components. The'), "index.html: does not tell a search engine"),
+            ("a search engine reads of the site on another page", change("which.html", "</head>", '<script type="application/ld+json">{}</script></head>'), "which.html: tells a search engine of the whole site"),
             ("the page for a wrong address is in a search", change("404.html", 'content="noindex"', 'content="all"'), "404.html: a search engine may list it"),
         ):
             file, new = plant(lambda f: (out / f).read_text("utf-8"))
@@ -314,6 +345,10 @@ class Site(unittest.TestCase):
             with self.subTest(name):
                 self.assertIn(want, "\n".join(check.faults(out, UI, found=True)))
             (out / file).write_bytes(was)
+        for name in ICONS:
+            (out / name).unlink()
+        with self.subTest("the icons are not there"):
+            self.assertLessEqual({f"{name}: is not the file of ui/docs/icons" for name in ICONS}, set(check.faults(out, UI, found=True)))
 
     def test_what_is_ready_is_what_take_brings(self):
         """An agent with no Python has the same markup, fonts and scripts, and in one style sheet the rules and the layouts."""

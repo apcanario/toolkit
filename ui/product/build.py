@@ -41,7 +41,8 @@ ALL_LOOKS = (
     ("ui/docs/build.py", "sorted(k.name for k in lib.board.looks.values() if k.invented)", "sorted(k.name for k in lib.board.looks.values())"),
     ("ui/docs/live.js", "The theme of an app, an example", "The theme of an app, yours to take"),
 )
-TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".ts", ".txt", ".xml", ""}
+TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".ts", ".txt", ".webmanifest", ".xml", ""}
+PICTURES = {f"docs/{n}" for n in ("link.png", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png")}  # what a browser, a phone and a link show of the site
 # what must be in no file that goes out: (what it is, how it looks)
 NEVER = (("an address of a mail", re.compile(r"(?<=[\w+-])@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
          ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
@@ -216,7 +217,7 @@ def faults(tree: Path, public: set[str]) -> list[str]:
         if name.split("/")[0] in STAYS:
             continue
         if file.suffix not in TEXT:
-            if file.suffix != ".woff2" and name != "docs/link.png":
+            if file.suffix != ".woff2" and name not in PICTURES:
                 bad.append(f"{name}: a kind of file that this build does not know")
             continue
         text = file.read_text("utf-8")
