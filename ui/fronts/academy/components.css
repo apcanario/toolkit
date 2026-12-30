@@ -1,7 +1,5 @@
-/* academy: a course site. Square plates with a rule of their tone, six tones that change with the subject, small typewriter words over DM Sans,
-   and no shadow. What it draws is of two kinds: figures (a tree, a range, a heat matrix, a flow: boxes with a tint and an edge) and objects as reliefs,
-   contour lines round their core. The core stays, and the lines go out from it when a hand comes. Dashed is what is not written yet.
-   From the app's design/theme.css. The tokens: design/ (front_tokens.py); the drawings: docs/plans/s8/academy.py. */
+/* academy: a course site. Warm paper or black, one red, hairlines, small machine letters over DM Sans, and no shadow. The base draws all of it (ui/lib/draw/), with the names of theme.css.
+   The tokens: design/ (front_tokens.py). The drawings by hand before AR-24.8: docs/plans/s8/academy.py. */
 @font-face { font-family: "academy/DM Sans"; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "academy/DM Sans"; font-weight: 600; font-display: swap; src: url(fonts/dm-sans-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "academy/Space Mono"; font-weight: 400; font-display: swap; src: url(fonts/space-mono-latin-400-normal.woff2) format("woff2"); }

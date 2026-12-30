@@ -1,7 +1,5 @@
-/* A small tube with one beam. All is wire in space: what counts is near, bright and thick, the rest is far, dim and thin. Each tile has one point far away, and each line into the depth goes to it.
-   The beam is brightest where it stands still, so a line that counts has bright ends, and its light fades beside it. There are no dots and no raster: a beam draws lines, not pixels.
-   By day it is the same tube in a bright room: the same forms, the same near and far, and what is chosen is filled in the same way. The ground is pale ochre, the beam is burnt sienna, darkest where it stands still, and its light is brighter than the ground, as by night.
-   The signal colour is for what is on now, or wrong. The drawings and the tokens: docs/plans/look-tube/draw.py; the letters: letters.py beside it. */
+/* tube: a small tube with one beam. Thin letters of wire on dark glass, or burnt sienna on pale ochre by day. What goes on is full of light, what is chosen is lit behind its wire, and the signal colour is for what is wrong. The base draws all of it (ui/lib/draw/), with the names of theme.css.
+   The tokens and the drawings by hand before AR-24.8: docs/plans/look-tube/draw.py; the letters: letters.py beside it. */
 @font-face { font-family: "tube/Beam"; font-weight: 500; font-display: swap; src: url(fonts/beam-500.woff2) format("woff2"); }
 @font-face { font-family: "tube/Beam"; font-weight: 300; font-display: swap; src: url(fonts/beam-300.woff2) format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }

@@ -7,8 +7,8 @@ What is new for a person who uses the library, the newest version first. The for
 ### Breaks
 
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
-  - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
-  - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
+  - In `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi` and `eightbit` your old markup stays as it is.
+  - In `rcl`, `esc`, `portfolio`, `grv`, `academy`, `fantasy` and `tube` it has lost its drawing. A page that stays at the version it has does not change.
 - **21 instruments have one markup in 14 themes,** all but `rstr`: `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. For them it is as for the twelve above: copy them into your page again after an update, and `take.py` names the files. Until then your old markup stays as it is in the ten themes, and has lost its drawing in `rcl`, `esc`, `portfolio` and `grv`. A page that stays at the version it has does not change.
   - Their scripts, their data and their events are the same as before.
   - A dial shows its value with two names of its own, `--at` and `--angle`, and needs no element for its hand or its ring any more.
@@ -70,7 +70,7 @@ What is new for a person who uses the library, the newest version first. The for
   - `field` is the field of a form, and not one large number. For a large one: `.mine { --a-size-field: 38px; --a-hit: 56px }`.
   - In `rcl` a `select` and a `search` are as high as a field beside them, 44 px and not 48.
 - **20 more components have one markup in 14 themes,** all but `rstr`: `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, the slider with ticks, `table`, `theme`, `tick-row`, `wide`, `bands`, `breath-ring` and its small form. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files.
-  - Until you copy it: in `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is; in `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing.
+  - Until you copy it: in `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi` and `eightbit` your old markup stays as it is; in `rcl`, `esc`, `portfolio`, `grv`, `academy`, `fantasy` and `tube` it has lost its drawing.
   - A colour of the new markup is changed with a name that begins with `--a-`, and not on `[data-cell]`.
   - A `breath-ring` fills a box of yours that says `container-type: size`, and has a height. The small form is as large as its outer line now, and not as its ring.
 - **The same for `field`, `select`, `checkbox`, `radio` and `search` in those ten themes.** Your old markup stays as it is there too.

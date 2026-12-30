@@ -25,7 +25,7 @@
    "fonts_kB": 33.2
   },
   "academy": {
-   "kB": 4.7,
+   "kB": 4.8,
    "fonts_kB": 61.6
   },
   "rstr": {
@@ -53,7 +53,7 @@
    "fonts_kB": 22.6
   },
   "fantasy": {
-   "kB": 4.3,
+   "kB": 3.8,
    "fonts_kB": 25.3
   },
   "scifi": {
@@ -65,7 +65,7 @@
    "fonts_kB": 5.5
   },
   "tube": {
-   "kB": 4.4,
+   "kB": 4.0,
    "fonts_kB": 27.9
   }
  },

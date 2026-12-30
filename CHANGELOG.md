@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-24.8: academy, fantasy and tube are drawn by the base, from their values alone (no version)
-AR-24.8 · 2026-12-30 · 13:21 to 13:50 UTC · 29 min
+AR-24.8 · 2026-12-30 · 13:21 to 13:44 UTC · 23 min
 - **All 142 components in academy, fantasy and tube on the board.** Before, 53 were drawn by hand and 89 were missing. Each has one `theme.css` that is names and no rule, and the one markup of the library. So a change between seven themes is one line, on the board as in an app.
 - **The look changed.** The ornaments by hand went (reliefs, arches, the land in lines). Each keeps its faces, its ground, a large main key, its titles and one loud colour. In academy what is on is ink, and red is for the main key.
 - **Eight themes are left:** scifi, eightbit, minimal, wado, rdr, rlx, ram and rstr. The parts, their size and the steps: `docs/plans/ar-24-8/README.md`. `table.py` measures it, `move.py` moves a theme.

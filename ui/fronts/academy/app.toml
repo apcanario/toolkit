@@ -1,6 +1,6 @@
 name = "academy"
 case = "academy"
-line = "A course site where each unit is a hill, each object a relief and each idea a figure."
+line = "A course site: warm paper, one red key, and small machine letters for what is data."
 live = "https://apcanario.github.io/learning/"
 source = "https://github.com/apcanario/learning"
 

@@ -1,7 +1,8 @@
 # Next
 
 **academy, fantasy and tube from the base (2026-12-30, step AR-24.8, part 1):** all 142 components, from values alone. `docs/plans/ar-24-8/README.md`. No version.
-- **Waits for Pedro:** the pictures `docs/plans/ar-24-8/<theme>-<light|dark>-<390|1440>.jpg`, and the merge.
+- **Not ready yet:** the front check finds faults in the three (words that do not fit, components too near to rcl). The next step stands in the pull request, 243.
+- **Waits for Pedro, after that:** the pictures `docs/plans/ar-24-8/<theme>-<light|dark>-<390|1440>.jpg`, and the merge.
 - **Next, part 2:** scifi, eightbit and minimal, with `docs/plans/ar-24-8/move.py`. Then wado, rdr and rlx; ram; rstr, which has no values yet.
 - **For AR-25, the theme builder:** a `theme.css` of names alone draws all components on the board. What gives such a theme its voice is the last block of each of the three files.
 

@@ -29,7 +29,7 @@ An app that takes one of the ten with a `values.css` had all components from the
 
 1. `python3 ui/gallery/board_build.py --one-file`, and keep `ui/gallery/out/switchboard.html` as the picture before.
 2. `python3 docs/plans/ar-24-8/move.py <theme>`. `values.css` becomes `theme.css`, the name that all readers know. The markup and the sheets go; the instruments stay in `docs/plans/ar-22/by-hand/<theme>/`, for `ui/drawn.py` reads there what each was made after.
-3. Its name in `NAMES_ALONE` (`ui/test_base.py`), in the line AR-24.8 of `WENT` (`ui/test_undrawn.py`), and the number in `ui/test_learn.py`.
+3. Its name in `NAMES_ALONE` (`ui/test_base.py`), in the line AR-24.8 of `WENT` (`ui/test_undrawn.py`), and the number in `ui/test_learn.py`. Tests that ask for its old drawing: `ui/tests/board-tiles.spec.ts`, `ui/tests/lib-install.spec.ts`, `ui/test_make.py`. Its words in `app.toml`, `components.css`, `ui/docs/pages/install.md` and `ui/product/CHANGELOG.md`; then `python3 design/md/make.py`.
 4. Its voice, as names and nothing else: the main key (`--a-main-...`), the titles (`--a-size-page`, `--a-size-head`), the label (`--a-case-label`), the thumb and the way of a slider, what is on (`--a-full`). `ui/test_base.py` lets no rule in.
 5. `node ui/front-check.mjs ui/<home>/<theme> --known ui/front-known.json`: no fault.
 6. The pages of older plans that show it: the tests name the `build.py`.
@@ -40,7 +40,7 @@ An app that takes one of the ten with a `values.css` had all components from the
 | Theme | It is known by | Went |
 |---|---|---|
 | academy | warm paper, the red key with its arrow, names in small machine capitals, square signs | the six tones for six subjects, the reliefs (owl, lyre, sun), the figures |
-| fantasy | the old book face, the wide ink key, amber for what is on, brass where a hand slides | the relief of the plates, the cut with its light, the arches and the moon |
+| fantasy | the old book face, the wide ink key, amber for a key that is on, ink for a switch, brass where a hand slides | the relief of the plates, the cut with its light, the arches and the moon |
 | tube | thin wire letters, amber glass, the key full of light, what is chosen lit behind its wire | the land in lines, the lines into the depth, the round corners of the glass |
 
 What went was a drawing by hand, and a theme from values has none. A theme that wants one again writes art as rcl does (AR-29).

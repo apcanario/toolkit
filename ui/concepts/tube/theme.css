@@ -1,4 +1,4 @@
-/* tube over the base, from values alone: amber wire on dark glass, or brown on amber: thin letters, round ends, and what goes on is full of light. No rule for a part, for ui/test_base.py lets none in. */
+/* tube over the base, from values alone: amber wire on dark glass, or brown on amber: thin letters, square ends, and what goes on is full of light. No rule for a part, for ui/test_base.py lets none in. */
 :root {
   --a-ground: var(--glass); --a-over: var(--plate); --a-ink: var(--words); --a-quiet: var(--faint); --a-line: var(--deep); --a-edge: var(--far); --a-control: transparent; --a-field-edge: var(--beam); --a-control-line: 2px; --a-field-line: 2px; --a-quiet-soft: var(--words);
   --a-accent: var(--main); --a-on-accent: var(--on-main); --a-full: color-mix(in srgb, var(--beam) 30%, var(--glass)); --a-on-full: var(--words); --a-mark: var(--beam); --a-mark-main: var(--on-main); --a-focus: var(--hot); --a-bad: var(--signal);

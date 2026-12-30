@@ -1,7 +1,5 @@
-/* Ink and bone. One heavy sheet of cotton paper, and a press: what stands up one presses, what lies deep one writes in or reads. Each form has one incised line, and pigment is rubbed into it, ink by day and bone by
-   night: so it holds 3 to 1 on the paper, and the relief may stay quiet. Only the first button of a tile has ink. Far behind the sheet is a lamp: what is on, chosen or open is a cut through the sheet, 5 px of light in a dark slot,
-   and what is off is a line of 1 px. So a state is a form too, not only a light. The light stays in its cut. Brass is a thin old ring, where a hand turns or slides. No glow, no wave, no round corner, no figure that says nothing.
-   The drawings of this look, and how they came: docs/plans/look-fantasy/. */
+/* fantasy: ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for what is on or chosen, and brass where a hand slides. No glow and no round corner. The base draws all of it (ui/lib/draw/), with the names of theme.css.
+   The drawings by hand before AR-24.8: docs/plans/look-fantasy/. */
 @font-face { font-family: "fantasy/EB Garamond"; font-weight: 500; font-display: swap; src: url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
 button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; white-space: nowrap; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
