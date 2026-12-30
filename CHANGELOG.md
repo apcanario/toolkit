@@ -9,6 +9,16 @@ AR-31 · 2026-12-30 · 00:56 to 03:08 UTC · 132 min
 - **Front check:** the box of `code-block` is not asked to turn from right to left, for code runs from left to right; its own check asks the contrast of the kinds, which the check of the words cannot see.
 - **Tests:** 15 in the browser, 7 of the reader of the words, 14 planted faults in what it does and 1 in how it looks, each found. Pictures: `docs/plans/ar-31/`.
 
+## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
+AR-24.5 · 2026-12-29 · 22:15 to 02:34 UTC (30 December) · 4 h 19 min (about 1 h of it waits: between two sessions, and for the checks on GitHub)
+- **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
+- **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
+- **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
+- **Still cut at 200 %,** in one theme or more: 8 components that the themes draw by hand, in tiles of a fixed size (15 before AR-22.2). They get right with AR-22.3 and .4 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
+- **`ui/forced.test.mjs`** asks each component in each of the four themes for each state and each word, and finds ten planted faults. It runs with the unit tests of `ui`, not on the board.
+- **With no high contrast and text at 100 % the look is the same,** dot by dot.
+- **After AR-22.2** the thirteen new drawings were asked again: no state is lost and no word is cut. The choices got their edge back, and the point of what is ticked is full. `esc` and `grv` need no `forced.css` of their own any more.
+
 ## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
 TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
 - **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).

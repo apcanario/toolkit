@@ -25,7 +25,7 @@
 :where([data-part="month"] [data-el="title"]) { flex: 1; min-width: 0; text-align: center; }
 :where([data-part="month"] [data-el="days"]) { width: 100%; table-layout: fixed; }
 :where([data-part="month"] [data-el="days"] td) { height: var(--day, 44px); }
-:where([data-part="month"] [data-el="day"]) { display: block; width: 100%; height: var(--day, 44px); }
+:where([data-part="month"] [data-el="day"]) { display: block; width: 100%; min-height: var(--day, 44px); }
 [data-part="month"] > [data-el="input"] { display: none !important; }
 :where([data-part="date"]) { display: flex; align-items: stretch; min-width: 0; }
 :where([data-part="date"] > [data-el="input"]) { box-sizing: border-box; flex: 1; width: 100%; min-width: 0; }
@@ -270,7 +270,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"]) { margin: 0; border: 0; border-collapse: collapse; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"] :is(th, td)) { padding: 0; border: 0; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { height: calc(32px - 6px * var(--a-dense)); color: inherit; font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: normal; text-align: center; text-transform: none; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; min-height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: var(--a-faint-over); cursor: default; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="taken"]) { text-decoration: line-through; }
 @media (hover: hover) {
@@ -290,7 +290,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] > [data-el="top"] > button)::before { forced-color-adjust: none; background: ButtonText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: GrayText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: currentColor; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"][aria-current])::after { background: HighlightText; }
 }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
@@ -750,7 +751,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"]) { margin: 0; border: 0; border-collapse: collapse; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"] :is(th, td)) { padding: 0; border: 0; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { height: calc(32px - 6px * var(--a-dense)); color: inherit; font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: normal; text-align: center; text-transform: none; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; min-height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: var(--a-faint-over); cursor: default; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="taken"]) { text-decoration: line-through; }
 @media (hover: hover) {
@@ -770,7 +771,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] > [data-el="top"] > button)::before { forced-color-adjust: none; background: ButtonText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: GrayText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: currentColor; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"][aria-current])::after { background: HighlightText; }
 }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
@@ -1177,7 +1179,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"]) { margin: 0; border: 0; border-collapse: collapse; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"] :is(th, td)) { padding: 0; border: 0; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { height: calc(32px - 6px * var(--a-dense)); color: inherit; font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: normal; text-align: center; text-transform: none; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; min-height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: var(--a-faint-over); cursor: default; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="taken"]) { text-decoration: line-through; }
 @media (hover: hover) {
@@ -1197,7 +1199,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] > [data-el="top"] > button)::before { forced-color-adjust: none; background: ButtonText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: GrayText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: currentColor; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"][aria-current])::after { background: HighlightText; }
 }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
@@ -1634,7 +1637,7 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"]) { margin: 0; border: 0; border-collapse: collapse; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="days"] :is(th, td)) { padding: 0; border: 0; background: none; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="weekday"]) { height: calc(32px - 6px * var(--a-dense)); color: inherit; font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: normal; text-align: center; text-transform: none; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"]) { position: relative; min-height: var(--day); border-radius: min(var(--a-corner-control), 14px); line-height: var(--day); font-variant-numeric: tabular-nums; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: var(--a-faint-over); cursor: default; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="taken"]) { text-decoration: line-through; }
 @media (hover: hover) {
@@ -1654,7 +1657,8 @@
 [data-cell]:has(> [data-place]) :where([data-part="month"] > [data-el="top"] > button)::before { forced-color-adjust: none; background: ButtonText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] button[aria-disabled="true"]) { color: GrayText; }
 [data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: currentColor; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][aria-current])::after { forced-color-adjust: none; background: CanvasText; }
+[data-cell]:has(> [data-place]) :where([data-part="month"] [data-el="day"][data-is="picked"][aria-current])::after { background: HighlightText; }
 }
 [data-cell]:has(> [data-place]) {
 --a-band: 0px;
