@@ -1326,3 +1326,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 21 hangs in 1,697 opens of the sheet as it is, and none in 1,861 with the switch, side by side on GitHub; TK-61 had none in 2,000 opens on an older browser (`docs/plans/tk-62/README.md`).
 - **Went wrong:** three ideas were wrong before the right one: an animation that never ends, a thread that hangs, the fonts of the machine. One row of the search compared nothing, for its switch did not do what its name said. No small page could be made that hangs.
 - **Picture:** none, for no drawing changed.
+
+### AR-27: menus, spacing and long texts
+- **Changed:** on a phone one button of three lines opens all places, where there were two menus or a menu beside its own places. 8 px stand between two things to press. A long text in a table wraps, and its column takes the free room.
+- **Decision:** the places stand in the bar and in the menu, and one of the two is there at a time. Lost: moving the element, for a framework would lose it; and three dots with a tooltip, for a finger has none.
+- **Numbers:** 340 kinds of fault in the example app before, in 14 themes at three widths with words as they are and 40 percent longer; none after (`ui/tests/lib-room-for-words.spec.ts`).
+- **Went wrong:** the check compared no places of words at first, and said that all was well. A planted fault showed it. And the front check had measured the wrong box of a tick, which passed because a line touched it.
+- **Picture:** `docs/plans/ar-27/phone-1.jpg`.

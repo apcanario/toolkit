@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
+AR-27 · 2026-12-30 · 12:17 to @READY@
+- **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.
+- **8 px between two things to press,** from one name of the theme, `--a-press-gap` (4 px dense): the bar, the side menu, menus, tools, pages, the rows of a table, the feet of `dialog`, `side-panel` and `small-question`. A row of a table with ticks is 8 px higher.
+- **A long text in `work-table` wraps, and its column takes the free room.** Only with the button `whole` is it cut until one presses it.
+- **A check** (`ui/tests/fit.ts`) finds a text that is cut or runs over its box or its neighbour, and keys that stand too close: 14 themes, three widths, and words 40 percent longer. Before: 340 kinds of fault in the example app. After: none.
+- **The front check measures the drawn box of a tick in `pick-rows`,** as in `own-columns`. It measured the 44 px round it, and was right only because the line of the row touched them. A weak tick is planted for it.
+- **Contracts:** `top-bar`, `side-nav`, `work-table`. Nothing went away.
+- **Pictures and decisions:** `docs/plans/ar-27/`.
+
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
 AR-32 · 2026-12-30 · 05:26 to 11:20 UTC · 309 min, no work from 07:15 to 07:26 and from 10:09 to 10:43
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.

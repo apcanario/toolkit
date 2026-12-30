@@ -1,5 +1,13 @@
 # Next
 
+**Menus, spacing and long texts (2026-12-30, step AR-27):** one hamburger on a phone, 8 px between two things to press, and no text that is cut, in 14 themes. `docs/plans/ar-27/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-27/phone-1.jpg`, `phone-2.jpg`, `menu.jpg`, `1024.jpg` and `1440.jpg`, and the merge.
+- **For AR-24.3 (React):** three contracts are changed: `top-bar` (`data-menu` on a fold, `data-sign="menu"` on a tool), `side-nav` (`data-over` on a group or an entry; it writes `data-away` on what has `data-menu`), `work-table` (with no button `whole` it writes `data-whole`).
+- **For who draws a component with two things to press:** the space between them is `--a-press-gap`.
+- Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
+- Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
+- Not seen: a real phone, Safari, Firefox, a screen reader.
+
 **Layout and the text of a page (2026-12-30, step AR-32):** `stack`, `grid` and `prose`, CSS alone. `docs/plans/ar-32/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
 - **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
