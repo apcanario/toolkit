@@ -22,7 +22,7 @@ The large components have the ornament. The small ones speak by an edge, a sign 
 
 - **What the canvases draw** in `radar`, `bloom` and `strip`: the trails of points of rcl, the uneven rings of portfolio, a colour for each voice in grv. That needs a `draw.js`, and the board has no place for one yet (`docs/NEXT.md`). In rcl and portfolio these three are still near each other.
 - **What the pictures before said of the content:** the day, the week and the year in `tabs`, the levels over a `choice`, the place in a `pager`. They are data, and the one markup has none.
-- **The small tile of the board** (158 px) has no globe, no land and no window in a pager: there is no room beside the words.
+- **The small tile of the board** (158 px) has no globe, no land and no window in a pager: there is no room beside the words. A card narrower than about 290 px has no globe and no land either, for a cut piece of one says nothing.
 
 ## The proof
 

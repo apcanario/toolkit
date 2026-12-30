@@ -5128,11 +5128,11 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (min-width: 900px) {
 :where(:root, [data-mode], [data-size]) { --a-art-room: clamp(0px, 100vh - 360px, 420px); }
 }
-:root:root:root :where([data-part="card"]):where(:not([class])) { --a-art-room: min(38%, max(0px, 100% - 190px)); }
+:root:root:root :where([data-part="card"]):where(:not([class])) { --a-art-room: min(38%, max(0px, 100% - 190px), max(0px, (100% - 250px) * 999)); }
 :root:root:root :where([data-part="card"] > :is([data-el="title"], [data-el="text"], [data-el="meta"])):where(:not([class])) { padding-inline-end: var(--a-art-room); }
 :root:root:root :where([data-part="card"] > :not([data-art], [data-el="title"], [data-el="text"], [data-el="meta"])):where(:not([class])) { margin-inline-end: var(--a-art-room); }
 :root:root:root :where([data-part="card"] > [data-el="title"]):where(:not([class])) { font-size: calc(clamp(20px, 11cqi, 34px) * (1 - .35 * var(--a-dense))); font-weight: 200; letter-spacing: -.03em; }
-:root:root:root :where([data-part="card"] > [data-art]):where(:not([class])) { inset: 0 0 0 auto; inset-inline: auto 0; width: max(0px, min(38%, 100% - 222px) - 10px); }
+:root:root:root :where([data-part="card"] > [data-art]):where(:not([class])) { inset: 0 0 0 auto; inset-inline: auto 0; width: max(0px, min(38%, 100% - 222px, (100% - 282px) * 999) - 10px); }
 :root:root:root :where([data-art]):where(:not([class]))::before { content: ""; position: absolute; background: var(--fg); -webkit-mask: var(--a-art-1); mask: var(--a-art-1); }
 :root:root:root :where([data-art]):where(:not([class]))::after { content: ""; position: absolute; width: 18px; aspect-ratio: 1; border-radius: 50%; background: var(--dot); }
 :root:root:root :where([data-part="card"] > [data-art]):where(:not([class]))::before { inset: 50% auto auto 0; inset-inline: 0 auto; width: 150%; aspect-ratio: 1; translate: 0 -50%; }
@@ -5160,6 +5160,11 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where(:is([data-part="disclosure"], [data-part="task-cards"], [data-part="ladder"], [data-part="find-all"], [data-part="role-rows"], [data-part="facets"], [data-part="work-steps"]) :is(summary, [data-el="head"])):where(:not([class])) { --a-sign-open: polygon(0 46%, 46% 46%, 46% 0, 54% 0, 54% 46%, 100% 46%, 100% 54%, 54% 54%, 54% 100%, 46% 100%, 46% 54%, 0 54%); }
 :root:root:root :where([open] > summary):where(:not([class])), :root:root:root :where([data-open] > [data-el="head"]):where(:not([class])) { --a-sign-open: inset(46% 0); }
 :root:root:root :where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active, [data-part="toolbar"] > *)):where(:not([class])) { --fill: transparent; --on-fill: var(--fg); --tint: radial-gradient(circle, var(--dot) 3.5px, transparent 4px) 4px 50% / 8px 8px no-repeat; }
+@container (max-width: 220px) {
+:root:root:root :where([data-part="pager"] > [data-el="output"]):where(:not([class])) { gap: 0; font-size: 22px; }
+:root:root:root :where([data-part="pager"] > [data-el="output"]):where(:not([class]))::before { content: none; }
+:root:root:root :where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active, [data-part="toolbar"] > *)):where(:not([class])) { --tint: radial-gradient(circle, var(--dot) 2.5px, transparent 3px) 50% calc(100% - 3px) / 6px 6px no-repeat; }
+}
 :root:root:root :where([data-part="step-grid"]):where(:not([class])) { --a-control: var(--bg); }
 :root:root:root :where([data-part="step-grid"] [data-el="step"]):where(:not([class])) { background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; }
 @media (forced-colors: active) {
