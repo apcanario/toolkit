@@ -6,6 +6,8 @@ import type { PartComponent, PartElementComponent } from './part.js';
 export declare const TableBar: PartComponent<'table-bar', 'div'>;
 /** the first line: the search, the tools, instead. It can lack each of them */
 export declare const TableBarUpper: PartElementComponent<'table-bar', 'div'>;
+/** optional: any element with a name (aria-label) and with hidden in the markup: what can be done with the ticked rows, no higher than the search and the tools, or the table moves. With no hidden it stands in the place of the search and the tools */
+export declare const TableBarInstead: PartElementComponent<'table-bar', 'div'>;
 /** the second line, always there: count, tags, all-off */
 export declare const TableBarLower: PartElementComponent<'table-bar', 'div'>;
 /** how many rows there are, in words: the app writes it */

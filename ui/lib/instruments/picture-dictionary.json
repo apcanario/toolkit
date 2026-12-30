@@ -26,7 +26,8 @@
       "choose": "(part: Element, text: string) => void"
     },
     "value": {"in": "picture-dictionary", "name": "choose", "is": "text"},
-    "given": {"fill": "{ groups: [{ id: 'water', name: 'Water' }], signs: [{ id: 'ford', name: 'Cross here', meaning: 'Not deeper than a knee.', pictures: 'data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"%3E%3Cpath d=\"M44 14h8v68h-8z\"/%3E%3C/svg%3E', group: 'water' }] }"}
+    "given": {"fill": "{ groups: [{ id: 'water', name: 'Water' }], signs: [{ id: 'ford', name: 'Cross here', meaning: 'Not deeper than a knee.', pictures: 'data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"%3E%3Cpath d=\"M44 14h8v68h-8z\"/%3E%3C/svg%3E', group: 'water' }] }"},
+    "tags": {"data": "script"}
   },
   "calls": {"fill(part, data)": "the signs; the same call again, also in another language, keeps the search, the place, the focus and the sign that is open", "show(part, id)": "opens a sign, with no event. false: it is not there, or the part cannot be seen", "choose(part, text)": "a search, with no event"},
   "gestures": {"tap": "on a picture: the large view. Beside the window: it closes", "swipe": "in the large view, 48 px or more to the side: the next one or the one before. Two fingers make the page larger, and then a finger looks round the picture"},

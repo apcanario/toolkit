@@ -22,3 +22,5 @@ export declare const GlossaryOrder: PartElementComponent<'glossary', 'div'>;
 export declare const GlossaryStrip: PartElementComponent<'glossary', 'div'>;
 /** empty: the sections with their terms */
 export declare const GlossaryList: PartElementComponent<'glossary', 'div'>;
+/** optional: script type=application/json with what fill() takes */
+export declare const GlossaryData: PartElementComponent<'glossary', 'script'>;

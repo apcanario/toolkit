@@ -26,6 +26,8 @@ export declare const ReaderCount: PartElementComponent<'reader', 'span'>;
 export declare const ReaderNumber: PartElementComponent<'reader', 'b'>;
 /** optional: holds the words of the link of the step */
 export declare const ReaderTitle: PartElementComponent<'reader', 'span'>;
+/** optional: in a link of the contents, the words for the title */
+export declare const ReaderWords: PartElementComponent<'reader', 'span'>;
 /** optional: --at on progress is how far one is, 0 to 1 */
 export declare const ReaderTrack: PartElementComponent<'reader', 'div'>;
 /** optional: --at on progress is how far one is, 0 to 1 */

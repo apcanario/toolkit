@@ -18,7 +18,8 @@
       "best": "(ids: string[], asked?: readonly string[], kept?: string | null) => string",
       "at": "(part: Element) => string | undefined"
     },
-    "given": {"fill": "{ at: 'en', words: null, languages: [{ id: 'en', name: 'English', group: 'Language', said: 'The page is in English.' }, { id: 'pt', name: 'Português', group: 'Língua', said: 'A página está em português.' }] }"}
+    "given": {"fill": "{ at: 'en', words: null, languages: [{ id: 'en', name: 'English', group: 'Language', said: 'The page is in English.' }, { id: 'pt', name: 'Português', group: 'Língua', said: 'A página está em português.' }] }"},
+    "tags": {"data": "script"}
   },
   "calls": {"fill(part, data)": "the languages and the words; the same call again keeps the one that is on, a change that waits, and words that came later", "change(part, lang)": "as a tap does; a promise", "best(ids, asked, kept)": "the language for a person: what the app kept, else what navigator.languages says, else the first one", "at(part)": "the one that is on"},
   "gestures": {"tap": "on a language: the page is in it"},

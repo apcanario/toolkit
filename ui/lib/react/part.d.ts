@@ -9,6 +9,9 @@ type Shared<T extends Tag, N extends PartName, E> = Omit<ComponentPropsWithoutRe
   /** Another element for the same part, where its contract allows one: `as="a"`. */
   as?: T;
   ref?: Ref<E>;
+  /** The types of React 18 do not know these two. */
+  popoverTarget?: string | undefined;
+  popoverTargetAction?: 'show' | 'hide' | 'toggle' | undefined;
   /** What the component tells before it changes. `e.preventDefault()` leaves it as it is. It hears the parts in it too: look at `e.target`. */
   onPartchange?: ((e: PartChange<N>) => void) | undefined;
   /** Attributes of the contract. true is "there", and false is "not there". */

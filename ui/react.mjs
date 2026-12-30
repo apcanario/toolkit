@@ -9,6 +9,7 @@
 //
 // types.value: { "in": "tab", "name": "aria-selected", "is": "value" }. The attribute `name` of the element `in` follows `is` of the event. One of some (a tab): it is true where the value of the element is that one.
 // "is": "input" for a native field: its own value, or `checked`. "name": "shown" for a dialog: it is open; with "is": "close" the native event tells that it closes. A name of types.calls, as `place`: that function writes the value.
+// types.tags: { "full": "p", "line": null }. What an element is that no markup shows; null: the library makes it, or it is one of a part in it, so it has no component.
 // types.given: { "fill": "{ terms: [...] }" }. The function fill(element, data) of the script is a prop of the component; the code is the data of the example.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -84,13 +85,13 @@ function ownerOf(node, file, all) {
 
 /** What each component is made of: { part: { root: { tag, fixed }, elements: { tab: { tag, fixed } } } }. */
 export function madeOf(lib = LIB) {
-  const all = contractsOf(lib), seen = {}, pages = {}, faults = [];
+  const all = contractsOf(lib), seen = {}, lent = {}, pages = {}, faults = [];
   for (const [name, { folder }] of Object.entries(all)) {
     const own = readdirSync(join(lib, folder)).filter(f => f.endsWith('.html') && f.split('.')[0] === name && !f.includes('.bad-')).sort((a, b) => a.length - b.length);
     for (const file of own) {
       const top = nodesOf(read(join(lib, folder, file)), `${folder}/${file}`);
       if (file === `${name}.html`) pages[name] = top;
-      for (const node of every(top)) { const of = ownerOf(node, name, all); if (of) ((seen[of.part] ??= {})[of.el ?? ''] ??= []).push({ node, own: of.part === name }); }
+      for (const node of every(top)) { const of = ownerOf(node, name, all); if (of) ((seen[of.part] ??= {})[of.el ?? ''] ??= []).push({ node, own: of.part === name }); if (of && of.part !== name) (lent[name] ??= new Set()).add(node.attrs['data-el']); }
     }
   }
   const out = {};
@@ -104,8 +105,13 @@ export function madeOf(lib = LIB) {
     if (!root) { faults.push(`${folder}/${name}.html has no data-part="${name}"`); continue; }
     for (const el of elementsOf(contract)) {
       if (el === root[0].node.attrs['data-el'] || el === name) continue;
+      const tag = contract.types?.tags?.[el];
       if (seen[name][el]) elements[el] = { ...made(seen[name][el]) };
+      else if (tag) elements[el] = { tag, fixed: { ...tag === 'button' && { type: 'button' }, ...tag === 'script' && { type: 'application/json' }, 'data-el': el } };
+      // that of a part in it, as the item of a menu
+      else if (tag !== null && !WAITS.includes(name) && !lent[name]?.has(el) && !all[el]) faults.push(`${folder}/${name}.json: ${el} has no component for React, for no markup shows it. Say its tag in types.tags, or null when the library makes it`);
     }
+    for (const el of Object.keys(contract.types?.tags ?? {})) if (!elementsOf(contract).includes(el) || seen[name][el]) faults.push(`${folder}/${name}.json: types.tags has ${el}, and ${seen[name][el] ? 'the markup shows its tag' : 'there is no such element'}`);
     out[name] = { folder, contract, root: made(root), elements, page: pages[name], script: existsSync(join(lib, FOLDERS[folder], `${name}.js`)) };
     out[name].root.fixed['data-part'] = name;
   }
@@ -123,8 +129,8 @@ function componentOf(name, { folder, contract, root, elements, script }) {
   const own = callsOf(contract), has = contract.types?.calls ?? {}, takes = own.filter(n => n !== 'shown');
   if (own.includes('shown')) takes.push(...has.show ? ['show'] : ['begin'], ...has.hide ? ['hide'] : []);
   const show = has.show ? 'show' : '(el, opener) => { begin(el, opener); el.showModal(); }', calls = own.map(n => n === 'shown' ? `shown: shows(${show}${has.hide ? ', hide' : ''})` : n).join(', ');
-  const value = contract.types?.value, told = value && value.name in has ? `${value.name}: '${value.is}'` : '';
-  const line = (el, { tag, fixed }) => `export const ${nameOf(name, el)} = /* @__PURE__ */ element('${nameOf(name, el)}', '${tag}', ${sheet(fixed)}${!el && calls ? `, { ${calls} }${told ? `, { ${told} }` : ''}` : ''});`;
+  const value = contract.types?.value, told = value && value.name !== 'shown' && value.is !== 'input' ? `in: '${value.in}', name: '${propOf(value.name)}', is: '${value.is}'` : '';
+  const line = (el, { tag, fixed }) => `export const ${nameOf(name, el)} = /* @__PURE__ */ element('${nameOf(name, el)}', '${tag}', ${sheet(fixed)}${!el && (calls || told) ? `, ${calls ? `{ ${calls} }` : '{}'}${told ? `, { ${told} }` : ''}` : ''});`;
   return `'use client';
 ${FIRST} ${folder}/${name}.json and ${folder}/${name}.html. Do not edit.
 ${script ? `import ${takes.length ? `{ ${takes.join(', ')} } from ` : ''}'${up}${name}.js';\n` : ''}import { element${own.includes('shown') ? ', shows' : ''} } from './part.js';

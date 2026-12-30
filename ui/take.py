@@ -708,6 +708,8 @@ def main(argv: list[str] | None = None) -> int:
         lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base, react=args.react)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
         drawn = {Path(n).stem for n in lock["files"] if n.startswith("look/markup/")}
+        if any(n.startswith("react/") for n in lock["files"]) and (none := sorted(p for p in {Path(n).stem for n in lock["files"] if n.endswith(".json") and ".guide" not in n} if f"react/{p}.js" not in lock["files"])):
+            print(f"no component for React yet: {', '.join(none)}")
         if drawn and (lacks := sorted(n[:-5] for n in lock["files"] if re.fullmatch(r"[\w-]+\.json", n) and n[:-5] not in drawn)):
             print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:

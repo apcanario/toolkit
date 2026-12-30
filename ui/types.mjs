@@ -5,7 +5,7 @@
 //   node ui/types.mjs --check    exit 1, with a line for each fault. `node ui/check.mjs` asks the same, so CI does too
 //
 // A contract has them under `types`: `partchange` (the shapes of detail), `of` (the parts in it whose events come through it too), `listener` (what a listener may write into detail),
-// `calls` (each function that a page calls), `names` (shapes that have a name) `element` (when the part is one kind of element) `value` (where its value stands in the markup) and `given` (the functions with which a page gives it its data, each with some data as code): ui/react.mjs reads these two. The words round them (`events`, `calls`) are for a person.
+// `calls` (each function that a page calls), `names` (shapes that have a name) `element` (when the part is one kind of element) `value` (where its value stands in the markup) and `given` (the functions with which a page gives it its data, each with some data as code), `tags` (what an element is that no markup shows): ui/react.mjs reads these three. The words round them (`events`, `calls`) are for a person.
 // The check holds the three together: the words of a contract, its types, and the code that sends the event or has the function.
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +14,7 @@ import { parse } from 'acorn';
 
 const LIB = fileURLToPath(new URL('./lib/', import.meta.url));
 const FOLDERS = { parts: '', instruments: 'instruments/' }; // the folder of the contracts -> that of the scripts and the types
-const KEYS = ['element', 'partchange', 'of', 'listener', 'calls', 'names', 'value', 'given'];
+const KEYS = ['element', 'partchange', 'of', 'listener', 'calls', 'names', 'value', 'given', 'tags'];
 const SHARED = ['Id', 'Place', 'Role', 'Plural']; // names of core.d.ts that a contract may use
 const FIRST = '// Made by ui/types.mjs from';
 

@@ -5,6 +5,7 @@ import { element } from './part.js';
 
 export const TableBar = /* @__PURE__ */ element('TableBar', 'div', { 'data-part': 'table-bar', 'data-el': 'table-bar' });
 export const TableBarUpper = /* @__PURE__ */ element('TableBarUpper', 'div', { 'data-el': 'upper' });
+export const TableBarInstead = /* @__PURE__ */ element('TableBarInstead', 'div', { 'data-el': 'instead' });
 export const TableBarLower = /* @__PURE__ */ element('TableBarLower', 'div', { 'data-el': 'lower' });
 export const TableBarCount = /* @__PURE__ */ element('TableBarCount', 'p', { 'data-el': 'count' });
 export const TableBarTags = /* @__PURE__ */ element('TableBarTags', 'ul', { 'data-el': 'tags' });

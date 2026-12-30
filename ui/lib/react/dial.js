@@ -3,7 +3,7 @@
 import '../instruments/dial.js';
 import { element } from './part.js';
 
-export const Dial = /* @__PURE__ */ element('Dial', 'div', { 'data-part': 'dial', 'data-el': 'dial' });
+export const Dial = /* @__PURE__ */ element('Dial', 'div', { 'data-part': 'dial', 'data-el': 'dial' }, {}, { in: 'input', name: 'value', is: 'value' });
 export const DialSurface = /* @__PURE__ */ element('DialSurface', 'div', { 'data-el': 'surface' });
 export const DialInput = /* @__PURE__ */ element('DialInput', 'input', { 'data-el': 'input' });
 export const DialLabel = /* @__PURE__ */ element('DialLabel', 'span', { 'data-el': 'label' });

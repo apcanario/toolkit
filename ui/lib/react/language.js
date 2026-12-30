@@ -8,3 +8,4 @@ export const LanguageBar = /* @__PURE__ */ element('LanguageBar', 'div', { 'data
 export const LanguageChoices = /* @__PURE__ */ element('LanguageChoices', 'div', { 'data-el': 'choices' });
 export const LanguageSaid = /* @__PURE__ */ element('LanguageSaid', 'p', { 'data-el': 'said' });
 export const LanguagePage = /* @__PURE__ */ element('LanguagePage', 'div', { 'data-el': 'page' });
+export const LanguageData = /* @__PURE__ */ element('LanguageData', 'script', { type: 'application/json', 'data-el': 'data' });

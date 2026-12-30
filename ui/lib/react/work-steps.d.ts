@@ -18,3 +18,5 @@ export declare const WorkStepsStop: PartElementComponent<'work-steps', 'button'>
 export declare const WorkStepsTold: PartElementComponent<'work-steps', 'p'>;
 /** optional: the answer of the app, under the line */
 export declare const WorkStepsAnswer: PartElementComponent<'work-steps', 'div'>;
+/** optional: script type=application/json with what fill() takes */
+export declare const WorkStepsData: PartElementComponent<'work-steps', 'script'>;

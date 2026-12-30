@@ -32,6 +32,8 @@ export declare const ChartNone: PartElementComponent<'chart', 'p'>;
 export declare const ChartSaid: PartElementComponent<'chart', 'p'>;
 /** in said, with `hidden`: new numbers are on their way */
 export declare const ChartStart: PartElementComponent<'chart', 'span'>;
+/** optional, in said, with `hidden`: they are there */
+export declare const ChartDone: PartElementComponent<'chart', 'span'>;
 /** in said, with `hidden`: they did not come, and which ones stand here */
 export declare const ChartFailed: PartElementComponent<'chart', 'span'>;
 /** a native details with `open`, round the table. The library closes it when the picture is there */

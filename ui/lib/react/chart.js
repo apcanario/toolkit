@@ -18,6 +18,7 @@ export const ChartHand = /* @__PURE__ */ element('ChartHand', 'input', { type: '
 export const ChartNone = /* @__PURE__ */ element('ChartNone', 'p', { 'data-el': 'none' });
 export const ChartSaid = /* @__PURE__ */ element('ChartSaid', 'p', { 'data-el': 'said' });
 export const ChartStart = /* @__PURE__ */ element('ChartStart', 'span', { 'data-el': 'start' });
+export const ChartDone = /* @__PURE__ */ element('ChartDone', 'span', { 'data-el': 'done' });
 export const ChartFailed = /* @__PURE__ */ element('ChartFailed', 'span', { 'data-el': 'failed' });
 export const ChartNumbers = /* @__PURE__ */ element('ChartNumbers', 'details', { 'data-el': 'numbers' });
 export const ChartSummary = /* @__PURE__ */ element('ChartSummary', 'summary', { 'data-el': 'summary' });

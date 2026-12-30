@@ -3,7 +3,7 @@
 import '../multiselect.js';
 import { element } from './part.js';
 
-export const Multiselect = /* @__PURE__ */ element('Multiselect', 'div', { 'data-part': 'multiselect', 'data-el': 'multiselect' });
+export const Multiselect = /* @__PURE__ */ element('Multiselect', 'div', { 'data-part': 'multiselect', 'data-el': 'multiselect' }, {}, { in: 'value', name: 'value', is: 'values' });
 export const MultiselectInput = /* @__PURE__ */ element('MultiselectInput', 'input', { type: 'text', autoComplete: 'off', 'data-el': 'input' });
 export const MultiselectLabel = /* @__PURE__ */ element('MultiselectLabel', 'label', { 'data-el': 'label' });
 export const MultiselectCount = /* @__PURE__ */ element('MultiselectCount', 'span', { 'data-el': 'count' });

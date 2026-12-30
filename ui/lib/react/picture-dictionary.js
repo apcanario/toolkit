@@ -3,7 +3,7 @@
 import { fill, choose } from '../instruments/picture-dictionary.js';
 import { element } from './part.js';
 
-export const PictureDictionary = /* @__PURE__ */ element('PictureDictionary', 'div', { 'data-part': 'picture-dictionary', 'data-el': 'picture-dictionary' }, { fill, choose }, { choose: 'text' });
+export const PictureDictionary = /* @__PURE__ */ element('PictureDictionary', 'div', { 'data-part': 'picture-dictionary', 'data-el': 'picture-dictionary' }, { fill, choose }, { in: 'picture-dictionary', name: 'choose', is: 'text' });
 export const PictureDictionaryBox = /* @__PURE__ */ element('PictureDictionaryBox', 'div', { 'data-el': 'box' });
 export const PictureDictionaryHead = /* @__PURE__ */ element('PictureDictionaryHead', 'div', { 'data-el': 'head' });
 export const PictureDictionaryFind = /* @__PURE__ */ element('PictureDictionaryFind', 'div', { 'data-el': 'find' });
@@ -20,3 +20,4 @@ export const PictureDictionaryAbout = /* @__PURE__ */ element('PictureDictionary
 export const PictureDictionaryFoot = /* @__PURE__ */ element('PictureDictionaryFoot', 'div', { 'data-el': 'foot' });
 export const PictureDictionaryBefore = /* @__PURE__ */ element('PictureDictionaryBefore', 'button', { type: 'button', 'data-el': 'before' });
 export const PictureDictionaryAfter = /* @__PURE__ */ element('PictureDictionaryAfter', 'button', { type: 'button', 'data-el': 'after' });
+export const PictureDictionaryData = /* @__PURE__ */ element('PictureDictionaryData', 'script', { type: 'application/json', 'data-el': 'data' });

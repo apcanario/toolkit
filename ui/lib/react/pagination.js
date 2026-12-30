@@ -3,7 +3,7 @@
 import '../pagination.js';
 import { element } from './part.js';
 
-export const Pagination = /* @__PURE__ */ element('Pagination', 'nav', { 'data-part': 'pagination', 'data-el': 'pagination' });
+export const Pagination = /* @__PURE__ */ element('Pagination', 'nav', { 'data-part': 'pagination', 'data-el': 'pagination' }, {}, { in: 'pagination', name: 'data-at', is: 'at' });
 export const PaginationStep = /* @__PURE__ */ element('PaginationStep', 'button', { type: 'button', 'data-el': 'step' });
 export const PaginationPages = /* @__PURE__ */ element('PaginationPages', 'div', { 'data-el': 'pages' });
 export const PaginationPage = /* @__PURE__ */ element('PaginationPage', 'button', { type: 'button', 'data-el': 'page' });

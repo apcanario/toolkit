@@ -3,4 +3,4 @@
 import '../switch.js';
 import { element } from './part.js';
 
-export const Switch = /* @__PURE__ */ element('Switch', 'button', { type: 'button', 'data-part': 'switch', 'data-el': 'switch' });
+export const Switch = /* @__PURE__ */ element('Switch', 'button', { type: 'button', 'data-part': 'switch', 'data-el': 'switch' }, {}, { in: 'switch', name: 'aria-checked', is: 'on' });

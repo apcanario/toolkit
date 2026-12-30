@@ -3,7 +3,7 @@
 import '../tree.js';
 import { element } from './part.js';
 
-export const Tree = /* @__PURE__ */ element('Tree', 'ul', { 'data-part': 'tree', 'data-el': 'tree' });
+export const Tree = /* @__PURE__ */ element('Tree', 'ul', { 'data-part': 'tree', 'data-el': 'tree' }, {}, { in: 'line', name: 'aria-selected', is: 'value' });
 export const TreeNode = /* @__PURE__ */ element('TreeNode', 'li', { 'data-el': 'node' });
 export const TreeLine = /* @__PURE__ */ element('TreeLine', 'div', { 'data-el': 'line' });
 export const TreeTurn = /* @__PURE__ */ element('TreeTurn', 'span', { 'data-el': 'turn' });

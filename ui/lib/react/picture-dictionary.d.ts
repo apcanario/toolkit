@@ -36,3 +36,5 @@ export declare const PictureDictionaryFoot: PartElementComponent<'picture-dictio
 export declare const PictureDictionaryBefore: PartElementComponent<'picture-dictionary', 'button'>;
 /** the way on, at the right; it holds data-way */
 export declare const PictureDictionaryAfter: PartElementComponent<'picture-dictionary', 'button'>;
+/** optional: script type=application/json with what fill() takes */
+export declare const PictureDictionaryData: PartElementComponent<'picture-dictionary', 'script'>;

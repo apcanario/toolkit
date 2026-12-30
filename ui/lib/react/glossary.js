@@ -13,3 +13,4 @@ export const GlossaryLeft = /* @__PURE__ */ element('GlossaryLeft', 'p', { 'data
 export const GlossaryOrder = /* @__PURE__ */ element('GlossaryOrder', 'div', { 'data-el': 'order' });
 export const GlossaryStrip = /* @__PURE__ */ element('GlossaryStrip', 'div', { 'data-el': 'strip' });
 export const GlossaryList = /* @__PURE__ */ element('GlossaryList', 'div', { 'data-el': 'list' });
+export const GlossaryData = /* @__PURE__ */ element('GlossaryData', 'script', { type: 'application/json', 'data-el': 'data' });

@@ -3,7 +3,7 @@
 import '../text-editor.js';
 import { element } from './part.js';
 
-export const TextEditor = /* @__PURE__ */ element('TextEditor', 'div', { 'data-part': 'text-editor', 'data-el': 'text-editor' });
+export const TextEditor = /* @__PURE__ */ element('TextEditor', 'div', { 'data-part': 'text-editor', 'data-el': 'text-editor' }, {}, { in: 'input', name: 'value', is: 'html' });
 export const TextEditorInput = /* @__PURE__ */ element('TextEditorInput', 'textarea', { 'data-el': 'input' });
 export const TextEditorTool = /* @__PURE__ */ element('TextEditorTool', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'tool' });
 export const TextEditorMore = /* @__PURE__ */ element('TextEditorMore', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'more' });

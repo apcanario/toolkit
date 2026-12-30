@@ -3,7 +3,7 @@
 import '../cut-words.js';
 import { element } from './part.js';
 
-export const CutWords = /* @__PURE__ */ element('CutWords', 'div', { 'data-part': 'cut-words', 'data-el': 'cut-words' });
+export const CutWords = /* @__PURE__ */ element('CutWords', 'div', { 'data-part': 'cut-words', 'data-el': 'cut-words' }, {}, { in: 'cut-words', name: 'data-open', is: 'open' });
 export const CutWordsWords = /* @__PURE__ */ element('CutWordsWords', 'p', { 'data-el': 'words' });
 export const CutWordsStart = /* @__PURE__ */ element('CutWordsStart', 'span', { 'data-el': 'start' });
 export const CutWordsEnd = /* @__PURE__ */ element('CutWordsEnd', 'span', { 'data-el': 'end' });

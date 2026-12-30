@@ -18,3 +18,5 @@ export declare const FilmSaid: PartElementComponent<'film', 'p'>;
 export declare const FilmWays: PartElementComponent<'film', 'div'>;
 /** the text; the library writes text and steps in it, or the app has its own markup there */
 export declare const FilmText: PartElementComponent<'film', 'div'>;
+/** optional: script type=application/json with what fill() takes */
+export declare const FilmData: PartElementComponent<'film', 'script'>;

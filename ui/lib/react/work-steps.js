@@ -11,3 +11,4 @@ export const WorkStepsNow = /* @__PURE__ */ element('WorkStepsNow', 'p', { 'data
 export const WorkStepsStop = /* @__PURE__ */ element('WorkStepsStop', 'button', { type: 'button', 'data-el': 'stop' });
 export const WorkStepsTold = /* @__PURE__ */ element('WorkStepsTold', 'p', { 'data-el': 'told' });
 export const WorkStepsAnswer = /* @__PURE__ */ element('WorkStepsAnswer', 'div', { 'data-el': 'answer' });
+export const WorkStepsData = /* @__PURE__ */ element('WorkStepsData', 'script', { type: 'application/json', 'data-el': 'data' });

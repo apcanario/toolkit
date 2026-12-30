@@ -10,12 +10,35 @@ const useCommit = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 const LOWER = version.startsWith('18.') ? { popoverTarget: 'popovertarget', popoverTargetAction: 'popovertargetaction' } : {}; // names that React knows from 19 on
 const isWord = child => typeof child === 'string' || typeof child === 'number' || typeof child === 'bigint';
 
-/** The library hears one root: the document, or a shadow root. An app that has called mount() itself keeps that one. It waits until React is through with the drawing: only then are the templates full. */
+// what waits for its element to be in a page: an app can draw into a box and put the box there later
+const waits = new Map();
+let watch;
+function look() {
+  for (const [el, runs] of [...waits]) if (el.isConnected) { waits.delete(el); for (const run of runs) run(); }
+  if (!waits.size) { watch.disconnect(); watch = null; }
+}
+function whenThere(el, run) {
+  if (el.isConnected) return run();
+  if (!el.ownerDocument.defaultView) return; // in a template: it is no page
+  waits.set(el, [...waits.get(el) ?? [], run]);
+  if (!watch) { watch = new MutationObserver(look); watch.observe(el.ownerDocument, { childList: true, subtree: true }); }
+}
+const shadows = new Map(); // shadow root -> how many components are in it, and what stops the library there
+/** The library hears one root: the document, or a shadow root. An app that has called mount() itself keeps that one. Gives back the shadow root, to let go of it. */
 function start(node) {
-  if (!node.isConnected) return;
-  if (!node.ownerDocument.defaultView) return; // in a template: it is no page
   const top = node.getRootNode(), root = top.nodeType === 9 || top.host ? top : node.ownerDocument;
-  if (!globalThis[ROOTS]?.has(root)) mount(root);
+  const stop = globalThis[ROOTS]?.has(root) ? null : mount(root);
+  if (root.nodeType === 9) return null;
+  const held = shadows.get(root) ?? { many: 0, stop };
+  held.many++;
+  shadows.set(root, held);
+  return root;
+}
+/** The last component of a shadow root is gone: the library lets go of it. A moment later, for in strict mode each one goes and comes back. */
+function leave(root) {
+  const held = shadows.get(root);
+  held.many--;
+  queueMicrotask(() => { if (!held.many && shadows.get(root) === held) { shadows.delete(root); held.stop?.(); } });
 }
 
 // The library can move an element, or take it away, before the app has heard of it (a tag, a note that was closed). React then takes away what is gone already, and stops with an error. So these parents look first.
@@ -85,37 +108,61 @@ export const shows = (show, hide = el => el.close()) => (el, on) => {
   if (on) show(el, at === body ? null : at); else hide(el);
 };
 
-/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. calls: the functions of its script that are props of it, fill={data} for fill(element, data). told: which of them get what the event says, { seek: 'words' }. */
-export function element(name, tag, fixed, calls = {}, told = {}) {
+const said = new WeakMap(); // element -> the props with which React has drawn it
+/** The app has heard of a new value and gave its answer. The component wrote the value of the person; when the app says another one, or the old one, that one counts. Of an app that writes no value here nothing is changed. */
+function hold(part, { in: name, name: prop }) {
+  const all = [part, ...part.querySelectorAll(`[data-el="${name}"]`)].filter(el => (el.dataset.el === name || el.dataset.part === name) && said.has(el) && el.closest(`[data-part="${part.dataset.part}"]`) === part);
+  if (!all.some(el => said.get(el)[prop] !== undefined)) return;
+  let other = false;
+  for (const el of all) {
+    const want = said.get(el)[prop], aria = prop.startsWith('aria-');
+    if (prop === 'value' ? el.value === String(want) : aria ? el.getAttribute(prop) === String(want ?? false) : typeof want === 'number' || typeof want === 'string' && want ? el.getAttribute(prop) === String(want) : el.hasAttribute(prop) === (want === '' || want === true)) continue;
+    // one that never had it and is not chosen needs none
+    if (aria && want === undefined && !el.hasAttribute(prop)) continue;
+    other = true;
+    if (prop === 'value') el.value = want;
+    else if (aria) el.setAttribute(prop, want ?? false);
+    else if (want === undefined || want === false) el.removeAttribute(prop);
+    else el.setAttribute(prop, want === true ? '' : want);
+  }
+  if (other) sync(part);
+}
+
+/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. calls: the functions of its script that are props of it, fill={data} for fill(element, data). told: where its value stands and which name of the event it follows, { in: 'tab', name: 'aria-selected', is: 'value' }. */
+export function element(name, tag, fixed, calls = {}, told = null) {
   const names = Object.keys(calls);
   const Element = forwardRef(function Part({ as = tag, children, onPartchange, ...props }, ref) {
-    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({}), kept = useRef({}), heard = useRef({}), marksNow = useRef(null);
+    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({}), kept = useRef({}), heard = useRef({}), marksNow = useRef(null), [turn, setTurn] = useState(0), checked = useRef(0);
     const gives = {};
     for (const one of names) { gives[one] = props[one]; delete props[one]; }
     useImperativeHandle(ref, () => at.current, [as]);
     useCommit(() => { hears.current = onPartchange; });
     useCommit(() => {
       const el = at.current, hear = e => {
-        for (const [n, is] of Object.entries(told)) if (e.target === el && e.detail?.[is] !== undefined) heard.current[n] = e.detail[is];
+        const says = told && e.detail?.[told.is] !== undefined && (e.target === el || told.name.startsWith('aria-'));
+        if (says) heard.current[told.name] = e.detail[told.is];
         hears.current?.(e);
         if (e.defaultPrevented) heard.current = {}; // it stays as it was
+        // drawn together with what the app writes in its listener: then hold() below looks at both
+        else if (says && hears.current) setTurn(n => n + 1);
       };
       const typed = e => { if (e.target !== el) return; const now = `${stateOf(el)}${JSON.stringify(marksNow.current)}`; if (writes.current && !e.isTrusted && now !== known.current) forget(el); known.current = now; };
       ease(el.parentNode);
       ease(el);
       el.addEventListener('partchange', hear);
       if (isField(el)) for (const type of ['input', 'change']) el.addEventListener(type, typed);
-      queueMicrotask(() => start(el));
+      let gone = false, root = null;
+      queueMicrotask(() => whenThere(el, () => { if (!gone) root = start(el); }));
       if (as === 'template') setPlace(el.content);
-      return () => { el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
+      return () => { gone = true; if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
     }, [as]);
     useCommit(() => {
-      const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n])));
+      const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n]) || n === told?.name && turn !== checked.current && !same(heard.current[n], gives[n])));
       gave.current = { el: at.current, now: gives };
       // what comes back is what the component said a moment ago: it has it, and a person can be further by now, as with one more space in a search
       for (const n of [...due]) if (n in heard.current && !fresh && same(heard.current[n], gives[n])) due.splice(due.indexOf(n), 1); else delete heard.current[n];
       // after start(), as on a page without React
-      if (due.length) queueMicrotask(() => { const { el: here, now: newest } = gave.current; if (here?.isConnected) for (const n of due) if (newest[n] !== undefined) calls[n](here, lasting(newest[n], () => gave.current.now[n])); });
+      if (due.length) queueMicrotask(() => whenThere(at.current ?? document.head, () => { const { el: here, now: newest } = gave.current; if (here?.isConnected && here === at.current) for (const n of due) if (newest[n] !== undefined) calls[n](here, lasting(newest[n], () => gave.current.now[n])); }));
     });
     useCommit(() => {
       const el = at.current;
@@ -131,9 +178,11 @@ export function element(name, tag, fixed, calls = {}, told = {}) {
       const said = own[n], here = at.current;
       if (here && kept.current.el === here && kept.current[n] === said) own[n] = here.getAttribute(n) ?? undefined;
     }
+    useCommit(() => { said.set(at.current, own); if (turn !== checked.current) { checked.current = turn; if (!(told.name in calls)) hold(at.current, told); } });
     const { type: typeSaid, name: nameSaid } = { ...fixed, ...props };
     useCommit(() => { kept.current = { el: at.current, type: typeSaid, name: nameSaid }; });
-    if (FIELDS.includes(as) && (props.value ?? props.checked) !== undefined) { own.onChange ??= props.onInput ? undefined : silent; writes.current = !!props.onChange; }
+    if (FIELDS.includes(as) && (props.value ?? props.checked) !== undefined) { own.onChange ??= props.onInput ? undefined : silent; }
+    writes.current = !!props.onChange;
     // what is in a template stands beside the page, in its `content`: there the library takes a copy of it. A server draws it empty
     return createElement(as, own, as === 'template' ? place && createPortal(children, place) : joined(children));
   });

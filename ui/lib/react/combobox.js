@@ -3,7 +3,7 @@
 import '../combobox.js';
 import { element } from './part.js';
 
-export const Combobox = /* @__PURE__ */ element('Combobox', 'div', { 'data-part': 'combobox', 'data-el': 'combobox' });
+export const Combobox = /* @__PURE__ */ element('Combobox', 'div', { 'data-part': 'combobox', 'data-el': 'combobox' }, {}, { in: 'value', name: 'value', is: 'value' });
 export const ComboboxInput = /* @__PURE__ */ element('ComboboxInput', 'input', { type: 'text', 'data-el': 'input' });
 export const ComboboxLabel = /* @__PURE__ */ element('ComboboxLabel', 'label', { 'data-el': 'label' });
 export const ComboboxOpen = /* @__PURE__ */ element('ComboboxOpen', 'button', { type: 'button', 'data-el': 'open' });

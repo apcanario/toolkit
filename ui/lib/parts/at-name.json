@@ -51,7 +51,8 @@
     "partchange": ["{ value: string, words: string, sign: string, option: HTMLElement }", "{ text: string, sign: string, signal: AbortSignal }"],
     "of": ["field"],
     "calls": { "namesIn": "(el: Element) => { value: string, words: string, sign: string, from: number, to: number }[]" },
-    "value": {"in": "input", "name": "value", "is": "input"}
+    "value": {"in": "input", "name": "value", "is": "input"},
+    "tags": {"full": "p"}
   },
   "calls": {
     "namesIn(part)": "those who are named, in the order of the text: [{value, words, sign, from, to}]. For a link round each name where the text is read"

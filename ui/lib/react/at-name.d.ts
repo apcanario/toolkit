@@ -24,5 +24,7 @@ export declare const AtNameSaid: PartElementComponent<'at-name', 'div'>;
 export declare const AtNameWait: PartElementComponent<'at-name', 'p'>;
 /** words for a list with no answer, with hidden in the markup */
 export declare const AtNameNone: PartElementComponent<'at-name', 'p'>;
+/** optional, for an input with maxlength: words for a name that has no room, with hidden in the markup */
+export declare const AtNameFull: PartElementComponent<'at-name', 'p'>;
 /** an empty element after the box, heard and not seen: how many answers there are, and which key takes one */
 export declare const AtNameTold: PartElementComponent<'at-name', 'span'>;

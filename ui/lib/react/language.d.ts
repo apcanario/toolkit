@@ -12,3 +12,5 @@ export declare const LanguageChoices: PartElementComponent<'language', 'div'>;
 export declare const LanguageSaid: PartElementComponent<'language', 'p'>;
 /** optional: only this changes, and it scrolls under the switch. Without it the whole page changes; for a switch in a shadow root, all that is in that root, and its host has the lang */
 export declare const LanguagePage: PartElementComponent<'language', 'div'>;
+/** optional: script type=application/json with what fill() takes */
+export declare const LanguageData: PartElementComponent<'language', 'script'>;

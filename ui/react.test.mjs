@@ -18,6 +18,8 @@ test('they are those of the contracts now', () => assert.deepEqual(check(), []))
 // one fault each: what is changed in the copy, and what the check must say
 const FAULTS = [
   ['a contract has a new element that the markup has', { 'parts/tabs.json': ['"panel": "any', '"title": "the name of a day", "panel": "any'] }, /^lib\/react\/tabs\.js is not what/],
+  ['a contract has an element that no markup shows', { 'parts/tabs.json': ['"panel": "any', '"badge": "a number on a tab", "panel": "any'] }, /^parts\/tabs\.json: badge has no component for React/],
+  ['a tag of an element that is not there', { 'parts/at-name.json': ['"tags": {"full"', '"tags": {"fall"'] }, /^parts\/at-name\.json: types\.tags has fall, and there is no such element/],
   ['a contract loses an element', { 'parts/pager.json': ['"output":', '"words":'] }, /^lib\/react\/pager\.js is not what/],
   ['the markup makes another element of it', { 'parts/tabs.html': ['<h3 data-el="title">2027</h3>', '<h4 data-el="title">2027</h4>'] }, /^react\/tabs\.jsx is not what/],
   ['a button is a link now', { 'parts/switch.html': [/button/g, 'a'] }, /^lib\/react\/switch\.js is not what/],
@@ -71,7 +73,7 @@ function tsc(include, more = {}) {
   return stdout;
 }
 test('the types of all of them are right, with an app and with each example', () => {
-  assert.equal(tsc(['app.tsx', 'lib/react/*.d.ts']), '');
+  assert.equal(tsc(['app.tsx', 'edges.tsx', 'lib/react/*.d.ts']), '');
   // an example is JavaScript: the data of some has functions with no types
   assert.equal(tsc(['*.jsx'], { allowJs: true, checkJs: true, noImplicitAny: false }), '');
 });

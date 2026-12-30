@@ -15,6 +15,7 @@ export const ReaderUnit = /* @__PURE__ */ element('ReaderUnit', 'span', { 'data-
 export const ReaderCount = /* @__PURE__ */ element('ReaderCount', 'span', { 'data-el': 'count' });
 export const ReaderNumber = /* @__PURE__ */ element('ReaderNumber', 'b', { 'data-el': 'number' });
 export const ReaderTitle = /* @__PURE__ */ element('ReaderTitle', 'span', { 'data-el': 'title' });
+export const ReaderWords = /* @__PURE__ */ element('ReaderWords', 'span', { 'data-el': 'words' });
 export const ReaderTrack = /* @__PURE__ */ element('ReaderTrack', 'div', { 'data-el': 'track' });
 export const ReaderProgress = /* @__PURE__ */ element('ReaderProgress', 'i', { 'data-el': 'progress' });
 export const ReaderWhole = /* @__PURE__ */ element('ReaderWhole', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'whole' });

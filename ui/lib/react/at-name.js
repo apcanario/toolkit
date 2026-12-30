@@ -14,4 +14,5 @@ export const AtNameMore = /* @__PURE__ */ element('AtNameMore', 'span', { 'data-
 export const AtNameSaid = /* @__PURE__ */ element('AtNameSaid', 'div', { 'data-el': 'said' });
 export const AtNameWait = /* @__PURE__ */ element('AtNameWait', 'p', { 'data-el': 'wait' });
 export const AtNameNone = /* @__PURE__ */ element('AtNameNone', 'p', { 'data-el': 'none' });
+export const AtNameFull = /* @__PURE__ */ element('AtNameFull', 'p', { 'data-el': 'full' });
 export const AtNameTold = /* @__PURE__ */ element('AtNameTold', 'span', { 'data-el': 'told' });

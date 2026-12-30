@@ -246,3 +246,44 @@ test('in an app: typing, lists, what goes away, what comes late, a shadow root',
   });
   expect(wrong).toEqual([]);
 });
+
+test('at the edges: another answer of the app, a box that comes later, a part of a page that is taken over late', async ({ page }) => {
+  const wrong = await open(page, '<div id="root"></div>', await script(`await import('${fileURLToPath(new URL('./fixtures/react/edges.tsx', import.meta.url))}');`, [], {}));
+  const run = (name: string) => page.evaluate(name => (window as any)[name](), name);
+  await test.step('the value of the app counts, also when it is the old one', async () => {
+    await page.locator('#other').getByRole('tab', { name: 'week' }).click();
+    await expect(page.locator('#other [aria-selected="true"]')).toHaveText('year');
+    await expect(page.locator('#other [tabindex="0"]')).toHaveText('year');
+    await page.locator('#held').getByRole('button', { name: 'After' }).click();
+    await expect(page.locator('#held')).toHaveAttribute('data-at', '2');
+    await expect(page.locator('#held output')).toHaveText('2 of 5');
+    await page.locator('#twice').click();
+    await expect(page.locator('#twice')).toHaveAttribute('aria-checked', 'false');
+    await page.locator('#alone').click();
+    await expect(page.locator('#alone')).toHaveAttribute('aria-checked', 'true');
+  });
+  await test.step('onChange of a field that keeps its own value hears a step', async () => {
+    await page.getByRole('button', { name: 'More' }).click();
+    expect(await page.evaluate(() => (window as any).heard)).toEqual(['4']);
+  });
+  await test.step('a page that is taken over late works', async () => {
+    await run('come');
+    await page.locator('#late-tabs').getByRole('tab', { name: 'b' }).click();
+    await expect(page.locator('#late-tabs [aria-selected="true"]')).toHaveText('b');
+  });
+  await test.step('the library lets go of a shadow root', async () => {
+    expect(await run('roots')).toBe(2);
+    await run('unmount');
+    await expect.poll(() => run('roots')).toBe(1);
+  });
+  await test.step('a box that comes into the page later has its data, its dialog and its events', async () => {
+    await run('attach');
+    await expect(page.locator('#there')).toBeVisible();
+    await page.locator('#there').getByRole('button', { name: 'Close' }).click();
+    await page.locator('#boxed').click();
+    await expect(page.locator('#boxed')).toHaveAttribute('aria-checked', 'true');
+    await expect.poll(() => page.locator('#level').getAttribute('style')).toContain('0.4');
+  });
+  // React says of the late part that the library has written into it already: frameworks.md, "On a server"
+  expect(wrong.filter(w => !/hydrat/i.test(w))).toEqual([]);
+});
