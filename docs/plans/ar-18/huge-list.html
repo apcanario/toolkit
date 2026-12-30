@@ -54,7 +54,7 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 :where([data-part="work-table"]) :where(thead tr > [data-act]) { top: 0; z-index: 2; }
 :where([data-part="work-table"]) :where(tbody th) { white-space: normal; overflow-wrap: anywhere; min-width: min(18ch, 30cqi); max-width: min(28ch, 44cqi); }
 :where([data-part="work-table"]) :where(tbody td[data-long]) { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
-:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { min-width: min(26ch, 56cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { width: 100%; max-width: none; min-width: min(18ch, 38cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
 :where([data-part="work-table"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="own-columns"]) { justify-self: stretch; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }
 :where([data-part="own-columns"] > [data-el="top"]) { display: flex; justify-content: flex-end; } :where([data-part="own-columns"] > :not([data-el="top"], [popover])) { grid-row: 2; }
@@ -1125,7 +1125,7 @@ const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls',
 const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
 function define(name, part) {
   if (!PARTS.has(name)) for (const join of JOIN) join(part);
   PARTS.set(name, part);
@@ -1289,7 +1289,7 @@ function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el); }
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el, root); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -1881,6 +1881,8 @@ function show(el, root) {
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
   if (whole) { give(whole, 'aria-pressed', false); put(el, 'data-whole', whole.getAttribute('aria-pressed') === 'true'); }
+  // with no button to show them whole, long words are never cut: nobody could read them. The huge table has rows of one height
+  else if (!el.closest('[data-part="huge-table"]') && el.querySelector('td[data-long]')) put(el, 'data-whole', true);
   if (wait) { give(wait, 'data-region', idOf(named(el, 'grid'), root)); if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
   const acts = rove(el), menu = menuOf(el), { stop } = worldOf(el);
   follow(el, acts, root);

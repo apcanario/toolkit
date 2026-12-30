@@ -6,7 +6,7 @@
 - **For who draws a component with two things to press:** the space between them is `--a-press-gap`.
 - Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
 - Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
-- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** a page of words of the documentation weighs 29,498 bytes, and `ui/tests/lib-docs.spec.ts` lets 29,499 in. The next line of code needs one taken away first.
+- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,448 bytes, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. A new line of code there needs one taken away first.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
 
 **The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
