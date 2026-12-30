@@ -13,6 +13,13 @@ AR-22.3 · 2026-12-30 · 00:13 to 06:42 UTC · 6 h 29 min (43 min of it a wait f
 - **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
 - **An upload keeps the room of what comes after a press on "Save" or "Save all".** The line "On its way" comes up to 100 ms later and made the row higher, so "Save all" went away from under the finger: 4 to 5 px for each row in the dense size, 31 px with no look, and there a second press fell on "Save" of the last file. Nothing moves now, in 14 looks. A row that waits is 4 to 5 px higher in the dense size; the large size is the same to the last pixel. The fault was on `main` too.
 
+## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
+TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
+- **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
+- **The log of the next red test names it by itself** (`ui/tests/stands-still.ts`): if the thread of the page burns or waits, the function and line of a script in a loop, and what the browser's own threads are in. `swap-layout` and `lib-docs` have it.
+- **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
+- **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
+
 ## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
 TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min
 - **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.3 ms before and 17.3 after, with no brake. Five runs in a row of the test: `chart` at most 94 ms, `thread` 145, `picked-card` 104. On GitHub, on a machine of normal speed, the chart has 59 to 83 ms, and had 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
