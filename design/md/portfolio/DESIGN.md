@@ -59,8 +59,11 @@ motion:
     duration: "900ms"
     timingFunction: "ease-in-out"
 components:
+  card:
+    backgroundColor: "{colors.light.ground}"
+    textColor: "{colors.light.ink}"
   card-meta:
-    textColor: "{colors.light.hi-fg}"
+    textColor: "{colors.light.quiet}"
   disclosure:
     textColor: "{colors.light.ink}"
   field:
@@ -73,10 +76,10 @@ components:
     textColor: "{colors.light.quiet}"
   field-error:
     textColor: "{colors.light.ink}"
-  pager-output:
+  pager:
     textColor: "{colors.light.ink}"
   pager-step:
-    height: "44px"
+    backgroundColor: "{colors.light.ground}"
   row:
     textColor: "{colors.light.ink}"
   row-current:
@@ -89,8 +92,12 @@ components:
     textColor: "{colors.light.ink}"
   sheet-field:
     backgroundColor: "{colors.light.ground}"
+  slider:
+    textColor: "{colors.light.ink}"
+  slider-label:
+    textColor: "{colors.light.ink}"
   slider-output:
-    textColor: "{colors.light.hi-fg}"
+    textColor: "{colors.light.ink}"
   tabs:
     textColor: "{colors.light.ink}"
   toast-note:
@@ -204,6 +211,7 @@ The tokens under `components` are only what the CSS of a part takes from a token
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/markup
 
 - **bands**: The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
+- **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
 - **breath-ring**: A ring that grows and shrinks with a breath, with the word of the phase in its middle.
 - **cited-answer**: A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
 - **dial**: One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.
@@ -212,16 +220,23 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **filter-rail**: Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.
 - **find-all**: One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.
 - **glossary**: Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
+- **handpan**: A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
 - **ladder**: Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
 - **language**: Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
 - **line-in-place**: One found line of a long record with its lines round it, and a button that brings more while it stays in view.
 - **picked-card**: What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.
 - **picture-dictionary**: Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
 - **queued-switch**: On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
+- **radar**: A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
 - **role-rows**: Who does what in a thing that people do together, and how hard each one works, on one scale for all.
+- **scenes**: One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
+- **sphere-swap**: Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
+- **sphere**: A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
 - **step-grid**: Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
+- **strip**: A low ruler that shows which notes, or other values on one scale, are held now.
 - **task-cards**: A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.
 - **thread**: A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
+- **touch-pad**: A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 - **trail-reader**: One place to read a page, go on by its links and come back, beside a list or a map that stays.
 - **work-steps**: One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
@@ -361,14 +376,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/instruments
 
-- **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
-- **handpan**: A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
-- **radar**: A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
-- **scenes**: One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
-- **sphere-swap**: Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
-- **sphere**: A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
-- **strip**: A low ruler that shows which notes, or other values on one scale, are held now.
-- **touch-pad**: A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
+
 
 ### Other tokens
 

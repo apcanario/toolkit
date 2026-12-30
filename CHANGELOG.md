@@ -11,6 +11,19 @@ AR-24.3 · 2026-12-30 · 09:14 to 10:24 UTC · 70 min
 - **After a blind review:** an app that answers with another value has that value; a box that comes into the page later has its data; a shadow root is let go; `onChange` hears a step also in a field that keeps its own value.
 - **Documentation:** "Use in a framework" has React, Vue and Svelte. There are no components for Vue and Svelte.
 
+## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
+AR-22.4 · 2026-12-30 · 08:00 to 10:11 UTC · 131 min
+- **Twelve components have one markup:** `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`, and the last three standard ones, `slider`, `pager` and `card`. So all 74 shared components have moved. The four themes have no markup of their own any more, and a test holds that (`test_each_component_has_moved`).
+- **A client changes one line,** and that is true for each component. A page with radar, bloom, strip and ball changes from rcl to esc by its one line, at rest, with no reload (`ui/tests/lib-ink.spec.ts`).
+- **The base draws on a canvas** with the names of the theme: `ui/lib/draw/ink.js` and one small script for each. An app gives no drawing; `wear()` still puts one of its own there. A change of look, of mode or of a name starts a transition of 1 ms on the canvas, and that asks for one picture.
+- **A theme draws an instrument itself** with its `draw.js`: `--a-ink-by: theme` and `export const instruments = { ... }`.
+- **The handpan and the two pads have no canvas:** CSS draws them.
+- **`scenes`** takes the colours of the theme when the app gives none, and draws a plain scene when the app names none (`coloursOf()`).
+- **An app made with 0.4.0 stays as it is:** its markup stands in a `[data-cell]`, and there the base draws nothing.
+- **`take.py`** brings `draw/` with an instrument. An app that takes a newer version and copies the one markup no longer needs `look/radar.js` and its like, and the four themes do not have them any more.
+- **Ornaments** that went away: `docs/plans/ar-22/ornaments.md`, 23 lines more. The old files are in `docs/plans/ar-22/by-hand/`.
+- **No limit is another one.** A change of look at CPU 6x with the ball in view takes 124 to 134 ms in the four, and 200 are allowed.
+
 ## 2026-12-30 — TK-62: why a page of the board stood still (no version)
 TK-62 · 2026-12-30 · 07:37 to 09:35 UTC · 101 min, no work from 09:18 to 09:35
 - **A fault of Chromium, and not of rlx.** It paints the tiles of a page on the threads that V8 collects its garbage on. When both come at once, tiles are left undone, and the page waits for them for good. Made to hang on Chromium 159 and 161; minimal and wado hang too (`docs/plans/tk-62/README.md`).

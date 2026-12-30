@@ -34,7 +34,7 @@ def page() -> str:
         cells = []
         for name in looks:
             folder = UI / where / name
-            own, css = folder / "instruments", (folder / "components.css").read_text("utf-8")
+            own, css = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name), (folder / "components.css").read_text("utf-8")
             if not (own / "handpan.css").exists():
                 continue
             names.append(name)

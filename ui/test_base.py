@@ -101,17 +101,32 @@ class Values(unittest.TestCase):
             name, there = "here", {f"ui/{p.relative_to(UI).as_posix()}" for d in ("lib", "concepts", "fronts") for p in (UI / d).rglob("*") if p.is_file()}
             read = staticmethod(lambda n: (UI.parent / n).read_bytes())
         for f in VALUES:
-            got = take.look_of(f.parent.name, ["radar", "dial", "form", "pager"], Here)          # an instrument that the look draws by hand, one of the base, one more of the base, one that the look draws by hand
+            got = take.look_of(f.parent.name, ["radar", "dial", "form", "pager"], Here)          # an instrument that draws on a canvas, one that does not, a component of the base alone, one that the look drew by hand
             css = got["look/look.css"].decode()
             with self.subTest(theme=f.parent.name):
                 self.assertNotIn(b"data-cell", got["look/markup/form.html"])
-                self.assertIn(b'data-cell="pager"', got["look/markup/pager.html"])
-                self.assertIn(b'data-cell="radar"', got["look/markup/radar.html"])
-                self.assertNotIn(b"data-cell", got["look/markup/dial.html"])
+                for part in ("radar", "dial", "pager"):
+                    self.assertNotIn(b"data-cell", got[f"look/markup/{part}.html"])
+                # an older page has them in a cell, so what the look drew itself comes too
+                self.assertIn('div:where([data-cell="radar"])', css)
+                self.assertIn(b"export const look", got["look/radar.js"])
                 self.assertIn(take.weighed(re.sub(r"var\(--(?!a-)", "var(--theme-", f.read_text("utf-8")), theme=True), css)
 
 
 class Base(unittest.TestCase):
+    def test_each_component_has_moved(self):
+        """AR-22: a client changes one line, and that is true for each component. Each markup of the library has a drawing in the base, and the four themes have none by hand."""
+        there = {f.name.split(".")[0] for folder in ("parts", "instruments") for f in (UI / "lib" / folder).glob("*.html")}
+        drawn = {f.stem for f in DRAW.glob("*.css")}
+        # the meter stands in the fader alone, and night-light is a part of the look of a page
+        self.assertEqual(sorted(there - drawn - {"meter"}), [])
+        tiles = set(re.findall(r'data-tile="([\w-]+)"', (UI / "gallery" / "board_form.html").read_text("utf-8"))) - drawn      # four tiles of a form are made of components that have moved
+        self.assertEqual((len(take.SHARED), len(tiles)), (70, 4), tiles)
+        self.assertEqual(sorted(take.SHARED - drawn), [])
+        for theme in ("rcl", "esc", "portfolio", "grv"):
+            for folder in ("markup", "instruments"):
+                self.assertEqual([f.name for f in (UI / "fronts" / theme / folder).glob("*")], [], theme)
+
     def test_the_default_drawing_is_made_of_names(self):
         for part in PARTS:
             css = (DRAW / f"{part}.css").read_text("utf-8")

@@ -53,6 +53,8 @@ def grown(ui: Path) -> None:
             (look / "markup" / "leaves.html").write_text(drawn.read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
     # the looks with a theme.css get it from the base
     (ui / "lib" / "draw" / "leaves.css").write_text((ui / "lib" / "draw" / "tabs.css").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
+    # and the hits of an instrument have a script beside it
+    (ui / "lib" / "draw" / "gong-ink.js").write_text((ui / "lib" / "draw" / "handpan-ink.js").read_text("utf-8"), "utf-8")
     order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
     order["parts"].append("leaves")
     (ui / "gallery" / "board.json").write_text(json.dumps(order), "utf-8")

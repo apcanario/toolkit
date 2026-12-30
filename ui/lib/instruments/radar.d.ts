@@ -12,8 +12,8 @@ declare module '../core.js' {
 }
 /** feed(part, ask): ask() gives the data. It is asked at each draw() */
 export declare const feed: (part: Element, ask: () => RadarData | null | undefined) => void;
-/** wear(part, look): the drawing of a look: { frame(part, view, still, now) }; gives back off() */
-export declare const wear: (part: Element, look: RadarLook) => () => void;
+/** wear(part, look): a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/radar-ink.js), and draws it again when these change; null: that one again */
+export declare const wear: (part: Element, look: RadarLook | null) => () => void;
 /** draw(part, now): draws now, one time. The app calls it in its own frame, so more parts can be drawn in one. Nothing runs by itself */
 export declare const draw: (part: Element, now?: number) => void;
 /** marksOf(part), isStill(part): for a look and for the app */

@@ -17,13 +17,13 @@
     "partchange": ["{ on: boolean, index: number, value: string, by: 'hand' | 'click', item: HTMLElement }"],
     "calls": {
       "feed": "(part: Element, ask: () => RadarData | null | undefined) => void",
-      "wear": "(part: Element, look: RadarLook) => () => void",
+      "wear": "(part: Element, look: RadarLook | null) => () => void",
       "draw": "(part: Element, now?: number) => void",
       "marksOf": "(part: Element) => HTMLElement[]",
       "isStill": "(part: Element) => boolean"
     }
   },
-  "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()", "draw(part, now)": "draws now, one time. The app calls it in its own frame, so more parts can be drawn in one. Nothing runs by itself", "marksOf(part), isStill(part)": "for a look and for the app" },
+  "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/radar-ink.js), and draws it again when these change; null: that one again", "draw(part, now)": "draws now, one time. The app calls it in its own frame, so more parts can be drawn in one. Nothing runs by itself", "marksOf(part), isStill(part)": "for a look and for the app" },
   "gestures": { "tap": "the nearest mark round the rim turns, wherever the finger is outside the middle (.3 of the smaller side). In the middle nothing does. Each finger is a tap of its own; a drag is nothing", "tap, with data-swipe=\"page\"": "the same mark turns, when the finger goes up, and only when the browser calls it a tap (a click). A swipe that begins on it scrolls the page, two fingers are of the page too, and the finger that stops a page that still runs does nothing. A mouse that moves more than 15 px does nothing. The keys are the same" },
   "keys": { "Tab": "one stop: the mark that had the focus last", "ArrowRight, ArrowDown": "the next mark, to the right", "ArrowLeft, ArrowUp": "the mark before", "Home, End": "the first, the last", "Enter, Space": "turns it; held it does not repeat" },
   "sets": ["role=\"group\", when the app has no other", "aria-pressed, when it is not there", "tabindex of the marks", "--turn on a mark"],
