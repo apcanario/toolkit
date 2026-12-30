@@ -102,7 +102,8 @@ Minutes of the whole job. The machine is that of `units (design)`, by the fixed 
 | `units (gate ...)` | none | 5.3 | 5.0 | 10.8 | 14.5 |
 | `units (ui drift release)` | none | 6.6 | 4.9 | 8.5 | 8.7 |
 
-- **The four jobs are under their budget in both runs,** also in the one where `units (design)` had a machine a third slower than normal.
+- **The four jobs are under their budget in each run,** also in the one where `units (design)` had a machine a third slower than normal.
 - **`front` has the least room.** Its machine is not known. What stands on one machine is the 10 % for the same visits, and the third of `esc` that it no longer opens. On the slowest machines of the table above (15 minutes) this makes about 12 and a half, so on such a one it can still go over. The next look to leave it is `portfolio`, and `units (gate ...)` has no room for it.
 - **`units (gate ...)` is the job to watch now:** 14.5 minutes on a slow machine.
-- **`board 1/4` took 15.9 in the last run,** and 12.2 in the one before, with the same cut. The other three took 12.9 to 13.8 there.
+- **A third run** (`df07ef06`, with AR-22.2): `units (design)` 5.7, `design` 4.5, `front` 10.7, `board 2/4` 13.1, `units (gate ...)` 14.7, `units (ui drift release)` 10.2.
+- **`board 1/4` took 12.2, 15.9 and 18.1.** In the two long ones all its files took 1.2 times their usual seconds, so it was the machine and not the cut. The four parts have about 100 minutes of tests together: on such a machine no cut in four stays under 15. Six parts would, and that is a change of `.github`: the lines are in the pull request (#223), for Pedro.
