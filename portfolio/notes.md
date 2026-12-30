@@ -1353,3 +1353,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 14 themes in light and dark; words on a lit plate have 4.5:1 or more in each (`ui/tests/lib-handpan.spec.ts`).
 - **Went wrong:** the first plate was lit with 40 % of the loud colour, and in four dark themes its note could not be read well: it is 24 % now. A review found that a full breath covered the line of the level.
 - **Picture:** `docs/plans/tk-66/before-after.jpg`
+
+### TK-64: a test that was not 58 tests
+- **Changed:** nothing that a person sees. The front check can look at one share of its looks, and the tests of the repo are in other jobs.
+- **Decision:** the work is divided, and the one waste is taken out. Lost: the four classes of the template tests at the same time, for a test with a limit of 60 s then failed; a higher limit; browser flags that draw less.
+- **Numbers:** 80 tests of `template/`, 823 to 426 s on one machine; the looks took 527 s there, of which `esc` had 48 % (`docs/plans/tk-64/README.md`).
+- **Went wrong:** the row said 58 tests of 9 s each, and it was one test. The four jobs together held more than four times ten minutes, which a first cut into three shares did not see: two more pushes were red or too slow on GitHub. A new file `test_planted.py` in two folders: one hid the other.
+- **Picture:** none, for no drawing changed.
