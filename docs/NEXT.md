@@ -1,5 +1,12 @@
 # Next
 
+**The character of the four looks (2026-12-30, step AR-29):** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again, as CSS of their `theme.css`. `docs/plans/ar-29/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-29/<look>-<light|dark>-390.jpg` and `-1440.jpg`, `open-light.jpg`, and the merge.
+- Backlog: a place on the board for the `draw.js` of a theme. Then `radar`, `bloom` and `strip` get their own hand back: points that grow in rcl, uneven rings in portfolio, a colour for each voice in grv. They are the three where rcl and portfolio are still near each other.
+- **For who writes a theme:** `[data-part="card"] > *` reaches the art too. A padding on it is the least width of the art, and no `width` makes it smaller.
+- **For who writes a theme with a token `--ink`:** a part with a canvas has a name `--ink` of its own (who draws), so there `var(--ink)` is no colour. Write `var(--a-ink)`.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader.
+
 **All 74 shared components in the base (2026-12-30, step AR-22.4):** the last twelve have one markup, and the base draws the canvases in the names of the theme. `docs/plans/ar-22/README.md`, "Part 4". No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/4-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
 - **AR-22 is done.** The four themes have no folder `markup/` and no folder `instruments/`. The six other looks of the board (`academy`, `ram`, `rdr`, `rlx`, `rstr`, `wado`) still draw by hand there; an app of five of them gets the base from their `values.css`.

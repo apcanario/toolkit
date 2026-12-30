@@ -1314,3 +1314,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 21 hangs in 1,697 opens of the sheet as it is, and none in 1,861 with the switch, side by side on GitHub; TK-61 had none in 2,000 opens on an older browser (`docs/plans/tk-62/README.md`).
 - **Went wrong:** three ideas were wrong before the right one: an animation that never ends, a thread that hangs, the fonts of the machine. One row of the search compared nothing, for its switch did not do what its name said. No small page could be made that hangs.
 - **Picture:** none, for no drawing changed.
+
+### AR-29: the character of four looks comes back
+- **Changed:** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again: the globe of points, the round dial, the land in contour lines, the dark window with a sequencer.
+- **Decision:** CSS of each theme alone, with the means that a stranger has. A picture is a mask, so it has the ink of the theme by day and by night. Lost: a script for each theme that draws the canvases, for the board has no place for it yet; and the land over the whole radar, where it crossed the rings.
+- **Numbers:** a fresh agent matched 4 of 4 looks with their names covered, each with 98 of 100. A change of look with the ball in view takes 119 to 135 ms on a slow machine, and 200 are allowed.
+- **Went wrong:** the first land of portfolio was not there at all in five components, for a name of the canvas had the name of its ink. A review of real pages found what the board did not show: a long word on the orange key went out of a phone by 66 px, a button in a card lost its middle, and the globe took nearly half of a long sheet. It stands at the end of the text now, where one scrolls to it.
+- **Picture:** `docs/plans/ar-29/portfolio-light-390.jpg`, `docs/plans/ar-29/rcl-light-390.jpg`

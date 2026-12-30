@@ -1,5 +1,7 @@
 # Ornaments that wait for AR-30
 
+**AR-29 brought the largest ones back** as CSS of the themes, and says which not: `docs/plans/ar-29/README.md`.
+
 What AR-22.3 and AR-22.4 took away or made simpler. The place for art of AR-30 can bring each back, and what is drawn on a canvas the `draw.js` of a theme (`--a-ink-by: theme`, `ui/lib/draw/ink.js`). The old drawing: `by-hand/<theme>/`, the markup and the sheet of each component as they were before AR-22.3. The picture: the left side of `3-<theme>-light.jpg` and `4-<theme>-light.jpg`.
 
 Looked through twice: the pictures at rest at 358 px, and each old sheet for its states (chosen, open, held, pressed, on its way).

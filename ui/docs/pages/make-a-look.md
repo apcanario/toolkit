@@ -123,7 +123,7 @@ export default {
 };
 ```
 
-**Three things to know about the rules in `theme.css`.** `take.py` gives them all the same weight, over that of the library: so the last line wins, and not the longer selector. A `background` on a button is therefore there under a hand and a press too: write `--a-accent` or `--a-control` in its place, or write those states again. And a name of your own begins with `--a-` as well: `--a-dial`.
+**Three things to know about the rules in `theme.css`.** `take.py` gives them all the same weight, over that of the library: so the last line wins, and not the longer selector. A `background` on a button is therefore there under a hand and a press too: write `--a-accent` or `--a-control` in its place, or write those states again. And a name of your own begins with `--a-` as well: `--a-dial`. Three names wait for the art of your theme, and the library draws nothing with them: `--a-art-1` and `--a-art-2` for a picture (a `url()` that you use as a mask, so its ink follows the mode) and `--a-art-room` for the room that it takes.
 
 **A large title** has its size in `cqi`, a part of the width of the box round it: in a small box it is smaller, and in an app with no such box it goes by the window. `vw` is as large in a small box as in a large one.
 

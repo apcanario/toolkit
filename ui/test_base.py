@@ -72,8 +72,8 @@ class Themes(unittest.TestCase):
             self.assertEqual(sorted(set(PARTS) & set(waits.get(f.parent.name, []))), [], f.parent.name)
 
 
-# what the script of a part writes on it, for a drawing to read. A theme may read it too: ui/lib/<part>.js, ui/lib/instruments/<part>.js
-WRITTEN = {n for f in [*(UI / "lib").glob("*.js"), *(UI / "lib" / "instruments").glob("*.js")] for n in re.findall(r"""['"`](--[\w-]+)['"`]""", f.read_text("utf-8")) if not n.startswith("--a-")}
+# what the script of a part writes on it, for a drawing to read: how far a slider is (slider.js), how large a ball is and how much of it is there (sphere.js)
+WRITTEN = {"--at", "--sphere-grip", "--sphere-in"}
 # names for the art of a theme: the base keeps them empty and draws nothing with them, so a theme must
 ART = {"--a-art-1", "--a-art-2", "--a-art-room"}
 

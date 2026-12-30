@@ -37,15 +37,15 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 100.5,
+   "kB": 100.8,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 70.3,
+   "kB": 71.1,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 52.8,
+   "kB": 53.2,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -75,8 +75,8 @@
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 85,
-  "worst": 197,
+  "median": 75,
+  "worst": 137,
   "limit": 200
  }
 }
