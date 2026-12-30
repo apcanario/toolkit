@@ -1466,9 +1466,14 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
     const own = safari === true ? await webkit.launch().catch(() => null) : safari || null;
     if (safari && !own) { second.length = 0; notes.push('not looked at in WebKit, the browser of an iPhone: it is not on this machine. `npx playwright install webkit` in the folder of the toolkit brings it, then run this again'); }
     // one browser for each processor, and its tabs share it: one for each tab costs a seventh more time, for the same pictures
-    const tabs = Math.min(jobs, list.length), mine = given ? [] : await Promise.all(Array.from({ length: Math.min(tabs, cpus().length) }, launch)), browsers = given ? [given] : mine;
-    try { await Promise.all([...Array.from({ length: tabs }, (_, n) => work(list, browsers[n % browsers.length])), ...own ? [work(second, own)] : []]); }
-    finally { await Promise.all([...mine, ...safari === true && own ? [own] : []].map(b => b.close())); }
+    const tabs = Math.min(jobs, list.length), mine = [];
+    try {
+      // one that does not start ends the run, and those that did start are closed: an open browser keeps the process alive
+      const started = given ? [] : await Promise.allSettled(Array.from({ length: Math.min(tabs, cpus().length) }, async () => mine.push(await launch()))), failed = started.find(s => s.reason);
+      if (failed) throw failed.reason;
+      const browsers = given ? [given] : mine;
+      await Promise.all([...Array.from({ length: tabs }, (_, n) => work(list, browsers[n % browsers.length])), ...own ? [work(second, own)] : []]);
+    } finally { await Promise.all([...mine, ...safari === true && own ? [own] : []].map(b => b.close())); }
     // in the order of the list, not of the clock: two runs say the same
     const said = new Set(), at = f => [f.look, f.part, f.element, f.rule].join('|');
     for (const job of inOrder) for (const f of job.faults ?? []) if (!job.engine) { faults.push(f); said.add(at(f)); } else if (!said.has(at(f))) faults.push({ ...f, reason: `in WebKit: ${f.reason}` });

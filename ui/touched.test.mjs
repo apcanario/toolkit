@@ -17,7 +17,7 @@ test('what is shared, new, gone, renamed or unknown starts all', () => {
   for (const path of [
     'ui/lib/draw/button.css', 'ui/lib/draw/names.css', 'ui/lib/core.js', 'ui/lib/hang.js', 'ui/lib/hang.css', 'ui/lib/lib.css', 'ui/lib/calendar.js', 'ui/lib/groups.json', 'ui/lib/undrawn.json', // shared in the library
     'ui/tokens/standard.tokens.json', 'ui/fronts/esc/design/tokens.json', 'ui/fronts/esc/theme.css', 'ui/fronts/rcl/components.css', 'ui/concepts/tube/front.js', 'ui/fronts/esc/app.toml', 'tokens/build.mjs', // a token, a look
-    'ui/front-check.mjs', 'ui/front-check-page.js', 'ui/front-known.json', 'ui/touched.mjs', 'ui/times.mjs', 'ui/playwright.config.ts', 'ui/guide-check.mjs', // the check
+    'ui/front-check.mjs', 'ui/front-check-page.js', 'ui/front-known.json', 'ui/touched.mjs', 'ui/times.mjs', 'ui/playwright.config.ts', 'ui/planted.config.ts', 'ui/tests/planted.spec.ts', 'gate/test_looks.py', 'ui/guide-check.mjs', // the check
     'ui/tests/desk-page.ts', 'ui/tests/drawn.ts', 'ui/tests/front-check/side-by-side.ts', 'ui/tests/front-check/tidy/components.css', 'ui/tests/front-check.spec.ts', 'ui/tests/swap-judge.ts', 'ui/tests/times.json', // the tests
     'ui/gallery/board.js', 'ui/gallery/board.json', 'ui/take.py', 'package.json', 'package-lock.json', '.github/workflows/ci.yml', 'docs/plans/ar-18/faults-42.mjs', 'docs/plans/lib-r/parts.html', 'docs/plans/i7/world.html', 'docs/plans/i9/handbook.html',
     'ui/lib/parts/nobody-knows.html', 'ui/nobody-knows.txt', 'nobody-knows',

@@ -2,7 +2,7 @@
 
 ## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
 TK-57 · 2026-12-30 · 00:01 to TIME
-- **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The six runs after it, divided by the speed of the machine, are flat: 411 to 455 s for the looks. The machines of GitHub differ by 1.45 times, and that looked like more (`docs/plans/tk-57/README.md`).
+- **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
 - **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
 - **The front check does the same with 15 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
 - **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.

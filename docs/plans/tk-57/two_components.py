@@ -30,6 +30,7 @@ def copy(to: Path, commit: str, more: list) -> Path:
         for name in more:
             text = path.read_text("utf-8")
             path.with_name(path.name.replace("qr-code", name, 1)).write_text(text.replace("qr-code", name).replace("QR code", f"QR code {name}"), "utf-8")
+    subprocess.run(["python3", "design/md/make.py"], cwd=to, check=True, capture_output=True)  # what each new component asks for
     return to
 
 
@@ -62,6 +63,7 @@ def seconds(at: Path, out: Path) -> dict:
         began = time.time()
         run = subprocess.run(["bash", "-c", command], cwd=at, env={**os.environ, "OUT": str(out)}, capture_output=True, text=True)
         found[name] = time.time() - began
+        print(f"  {at.name}: {name}: {found[name]:.0f} s", flush=True)
         if run.returncode:
             raise SystemExit(f"{name}: exit {run.returncode}\n{(run.stdout + run.stderr)[-3000:]}")
     return found
