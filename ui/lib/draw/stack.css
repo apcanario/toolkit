@@ -1,0 +1,6 @@
+/* The default drawing of a stack: the space between its children, and a weak line that divides them: over the whole width in a column, upright in a row. */
+[data-part="stack"] { gap: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-part="stack"][data-gap="small"] { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); }
+[data-part="stack"][data-gap="large"] { gap: calc((32 - 12 * var(--a-dense)) * var(--a-unit)); }
+[data-part="stack"] > :is(hr, [data-el="line"]) { align-self: stretch; height: 0; margin: 0; border: 0; border-top: var(--a-hair) solid var(--a-line); }
+[data-part="stack"][data-way="row"] > :is(hr, [data-el="line"]) { width: 0; height: auto; border-top: 0; border-inline-start: var(--a-hair) solid var(--a-line); }

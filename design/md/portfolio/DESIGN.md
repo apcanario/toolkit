@@ -290,6 +290,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grey-forms**: The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
+- **grid**: Equal columns, as many as have room.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **handles**: A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
@@ -329,6 +330,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.
+- **prose**: The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
 - **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
@@ -348,6 +350,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/portfolio/marku
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stack**: Things under each other, or side by side, with the same space between two.
 - **stage**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
 - **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
