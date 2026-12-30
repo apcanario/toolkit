@@ -22,7 +22,8 @@
       "set": "(part: Element, set: RailSet) => void",
       "chosen": "(part: Element) => RailSet",
       "close": "(part: Element) => void"
-    }
+    },
+    "given": {"fill": "{ sections: [{ id: 'kind', name: 'Kind', items: [{ id: 'trees', name: 'Trees', count: 4 }, { id: 'herbs', name: 'Herbs', count: 9 }] }], set: { kind: ['herbs'] } }"}
   },
   "calls": { "fill(part, { sections, set, words })": "the data; the same call again brings other data: what a person put away stays away, what is new is on, and the focus stays on its row. It can be called while the event is heard", "set(part, set)": "by the app, with no event; a part of a set is enough", "chosen(part)": "the whole set, a copy", "close(part)": "the list goes" },
   "gestures": { "tap": "on the rail: the list. On a row: on or off. On an order that is on: the other way. Beside the list: it goes" },

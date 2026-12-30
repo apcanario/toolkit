@@ -179,6 +179,8 @@
 :root {
   /* the place for art: the parts that get one, as sheet, button[data-kind="main"]. The look fills [data-art] with CSS or with its draw.js */
   --a-art: none;
+  /* two pictures that a look draws with, as a mask or a ground, and the room that its art takes in a component: the base gives none of the three a use of its own */
+  --a-art-1: none; --a-art-2: none; --a-art-room: 0px;
   /* the main button: its width (100%: the whole line; in a row of tools it stays as wide as its words), its height, its shape, the air at its sides, its letters (initial: those of each button), and where its words stand (space-between: the words at one end and the sign at the other) */
   --a-main-wide: initial; --a-main-high: initial; --a-corner-main: initial; --a-main-pad: initial; --a-font-main: initial; --a-size-main: initial; --a-weight-main: initial; --a-main-spread: center;
   /* the sign in it: "" shows it. Its form, its size (a path is for 16px), and its place: 1 after the words, -1 before them */

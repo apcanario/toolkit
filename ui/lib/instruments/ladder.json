@@ -21,7 +21,8 @@
       "open": "(part: Element, id: Id) => void",
       "close": "(part: Element) => void",
       "opened": "(part: Element) => string | null"
-    }
+    },
+    "given": {"fill": "{ at: 'coil', stages: [{ id: 'pinch', name: 'Pinch pot', about: 'One lump, two thumbs.', asks: ['A bowl that stands'] }, { id: 'coil', name: 'Coil pot', about: 'Long rolls, one on the other.', asks: ['A vase as high as a hand'] }] }"}
   },
   "calls": { "fill(part, data)": "the data; the same call again brings other data, and what is open stays", "stand(part, id)": "where the person stands now; null: before the first one. No event", "open(part, id), close(part)": "no event", "opened(part)": "the id that is open, or null" },
   "gestures": { "tap": "on a stage: it opens in its place, the other one closes, and the stage stays under the finger. At the top of the page nothing can come down: then it goes up by what closed over it. On the way to the next: it opens where this one was" },

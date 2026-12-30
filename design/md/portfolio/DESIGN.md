@@ -63,7 +63,7 @@ components:
     backgroundColor: "{colors.light.ground}"
     textColor: "{colors.light.ink}"
   card-meta:
-    textColor: "{colors.light.quiet}"
+    textColor: "{colors.light.ink}"
   disclosure:
     textColor: "{colors.light.ink}"
   field:
@@ -80,6 +80,7 @@ components:
     textColor: "{colors.light.ink}"
   pager-step:
     backgroundColor: "{colors.light.ground}"
+    textColor: "{colors.light.on-orange}"
   row:
     textColor: "{colors.light.ink}"
   row-current:
@@ -95,8 +96,10 @@ components:
   slider:
     textColor: "{colors.light.ink}"
   slider-label:
+    backgroundColor: "{colors.light.ground}"
     textColor: "{colors.light.ink}"
   slider-output:
+    backgroundColor: "{colors.light.ground}"
     textColor: "{colors.light.ink}"
   tabs:
     textColor: "{colors.light.ink}"
@@ -133,6 +136,10 @@ Contrast of the pairs that the look names:
 - `quiet` on `ground`: 5.73:1 (light), 6.29:1 (dark)
 - `ground` on `ink`: 15.33:1 (light), 15.2:1 (dark)
 - `on-orange` on `orange`: 5.8:1 (light), 5.8:1 (dark)
+
+Parts whose words have less than 4.5:1 on their ground. Only for large words, from 24 px, or 18.7 px bold:
+
+- `pager-step`: `on-orange` on `ground`, 1.02:1 (dark)
 
 ## Typography
 

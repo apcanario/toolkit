@@ -270,11 +270,11 @@ export function show(el, row) {
 }
 
 // near: in view, or less than half a window away
-const nears = new IntersectionObserver(records => { for (const { target, isIntersecting } of records) { const el = target.closest(`[data-part="${PART}"]`), v = el && viewOf(el); if (!v || v.plot !== target) continue; v.near = isIntersecting; if (v.near && v.late && !isControlled(el)) draw(el); } }, { rootMargin: '50%' });
+const nears = globalThis.IntersectionObserver && new IntersectionObserver(records => { for (const { target, isIntersecting } of records) { const el = target.closest(`[data-part="${PART}"]`), v = el && viewOf(el); if (!v || v.plot !== target) continue; v.near = isIntersecting; if (v.near && v.late && !isControlled(el)) draw(el); } }, { rootMargin: '50%' });
 const waits = new Set();
 let next = 0;
 // in the next frame: a new size inside this answer would be a second one, and Safari says so as an error
-const sizes = new ResizeObserver(records => {
+const sizes = globalThis.ResizeObserver && new ResizeObserver(records => {
   for (const { target } of records) waits.add(target.closest(`[data-part="${PART}"]`));
   cancelAnimationFrame(next);
   next = requestAnimationFrame(() => { for (const el of waits) if (el?.isConnected) draw(el); waits.clear(); });

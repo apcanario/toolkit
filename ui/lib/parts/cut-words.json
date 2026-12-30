@@ -27,7 +27,7 @@
   "events": {
     "partchange": "{open}, before all of it is shown or cut again. preventDefault() stops it"
   },
-  "types": { "partchange": ["{ open: boolean }"] },
+  "types": { "partchange": ["{ open: boolean }"], "value": {"in": "cut-words", "name": "data-open", "is": "open"} },
   "keys": {
     "Tab": "to the button, and to a link in the words: when that link is in what is cut, all of it is shown",
     "Enter, Space": "on the button: shows all of it, and cuts it again"

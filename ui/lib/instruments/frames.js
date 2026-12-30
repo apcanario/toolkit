@@ -1,5 +1,5 @@
 // What the instruments have in common: less motion, and the one loop of frames in which the drawing of a look runs. It has no colour, no sound and no node.
-const low = matchMedia('(prefers-reduced-motion: reduce)');
+const low = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 /** The system asks for less motion, or the app does (data-still). */
 export const still = part => low.matches || part.hasAttribute('data-still');
 

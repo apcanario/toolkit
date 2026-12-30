@@ -95,8 +95,8 @@ export function address(part, opens) {
   if (part.isConnected) ask(part, opens);
 }
 let back = [];
-addEventListener('beforeprint', () => { if (!back.length) folds.each((_, all) => back.push(all())); });
-addEventListener('afterprint', () => { for (const again of back.splice(0)) again(); });
+globalThis.addEventListener?.('beforeprint', () => { if (!back.length) folds.each((_, all) => back.push(all())); });
+globalThis.addEventListener?.('afterprint', () => { for (const again of back.splice(0)) again(); });
 /** all() opens what folds in the part, and gives back how to close it again. */
 export const printed = (part, all) => folds.set(part, all);
 /** What printed() needs for native details: they open, and after the print the ones that were closed close again. */

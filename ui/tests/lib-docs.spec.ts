@@ -280,7 +280,7 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
 test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
   for (const part of ['tabs', 'handpan']) {
     await page.goto(`${SITE}parts/${part}.html`);
-    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Build with AI', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
+    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Build with AI', 'Install', 'Why use it', 'How to use it', ...existsSync(join(LIB, `../react/${part}.jsx`)) ? ['React'] : [], 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
   await page.goto(`${SITE}parts/tabs.html`);
@@ -553,7 +553,7 @@ for (const width of [390, 1440]) test(`the menu at ${width} px: a press, Enter a
   const menu = page.locator('.side'), show = async () => { if (width < 1000) await page.locator('.opener').click(); };
   const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: /^Navigation \d+$/ }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
   await show();
-  await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(9);
+  await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(10);
   for (const [head, inside] of [[own, place], [group, own]] as const) {
     let open = true;
     for (const act of [() => head.click(), () => head.click(), () => head.press('Enter'), () => head.press('Enter'), () => head.press('Space'), () => head.press('Space')]) {

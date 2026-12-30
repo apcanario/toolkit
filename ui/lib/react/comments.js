@@ -1,0 +1,33 @@
+'use client';
+// Made by ui/react.mjs from parts/comments.json and parts/comments.html. Do not edit.
+import '../comments.js';
+import { element } from './part.js';
+
+export const Comments = /* @__PURE__ */ element('Comments', 'section', { 'data-part': 'comments', 'data-el': 'comments' });
+export const CommentsTitle = /* @__PURE__ */ element('CommentsTitle', 'h2', { 'data-el': 'title' });
+export const CommentsNone = /* @__PURE__ */ element('CommentsNone', 'p', { 'data-el': 'none' });
+export const CommentsList = /* @__PURE__ */ element('CommentsList', 'ol', { 'data-el': 'list' });
+export const CommentsEntry = /* @__PURE__ */ element('CommentsEntry', 'li', { 'data-el': 'entry' });
+export const CommentsComment = /* @__PURE__ */ element('CommentsComment', 'article', { 'data-el': 'comment' });
+export const CommentsHead = /* @__PURE__ */ element('CommentsHead', 'div', { 'data-el': 'head' });
+export const CommentsBy = /* @__PURE__ */ element('CommentsBy', 'h3', { 'data-el': 'by' });
+export const CommentsWhen = /* @__PURE__ */ element('CommentsWhen', 'span', { 'data-el': 'when' });
+export const CommentsEdited = /* @__PURE__ */ element('CommentsEdited', 'span', { 'data-el': 'edited' });
+export const CommentsOnly = /* @__PURE__ */ element('CommentsOnly', 'p', { 'data-el': 'only' });
+export const CommentsWords = /* @__PURE__ */ element('CommentsWords', 'p', { 'data-el': 'words' });
+export const CommentsActs = /* @__PURE__ */ element('CommentsActs', 'div', { 'data-el': 'acts' });
+export const CommentsAnswer = /* @__PURE__ */ element('CommentsAnswer', 'button', { type: 'button', 'data-el': 'answer' });
+export const CommentsChange = /* @__PURE__ */ element('CommentsChange', 'button', { type: 'button', 'data-el': 'change' });
+export const CommentsRemove = /* @__PURE__ */ element('CommentsRemove', 'button', { type: 'button', 'data-el': 'remove' });
+export const CommentsAnswers = /* @__PURE__ */ element('CommentsAnswers', 'ol', { 'data-el': 'answers' });
+export const CommentsWrite = /* @__PURE__ */ element('CommentsWrite', 'form', { 'data-el': 'write' });
+export const CommentsLabel = /* @__PURE__ */ element('CommentsLabel', 'label', { 'data-el': 'label' });
+export const CommentsField = /* @__PURE__ */ element('CommentsField', 'textarea', { autoComplete: 'off', 'data-el': 'field' });
+export const CommentsFoot = /* @__PURE__ */ element('CommentsFoot', 'div', { 'data-el': 'foot' });
+export const CommentsSend = /* @__PURE__ */ element('CommentsSend', 'button', { 'data-el': 'send' });
+export const CommentsCancel = /* @__PURE__ */ element('CommentsCancel', 'button', { type: 'button', 'data-el': 'cancel' });
+export const CommentsSaid = /* @__PURE__ */ element('CommentsSaid', 'p', { 'data-el': 'said' });
+export const CommentsStart = /* @__PURE__ */ element('CommentsStart', 'span', { 'data-el': 'start' });
+export const CommentsFailed = /* @__PURE__ */ element('CommentsFailed', 'span', { 'data-el': 'failed' });
+export const CommentsNew = /* @__PURE__ */ element('CommentsNew', 'template', { 'data-el': 'new' });
+export const CommentsForm = /* @__PURE__ */ element('CommentsForm', 'template', { 'data-el': 'form' });

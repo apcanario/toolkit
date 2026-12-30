@@ -7,6 +7,24 @@
 - Backlog: the three wrappers in `verify/tests/looks.spec.ts` test `ui/`. A job of their own in `ci.yml` is their place.
 - Backlog: the looks in `verify/playwright.config.ts` wait for the tests of the pack (`dependencies: ['pack']`), so a red test of the pack hides them for that run.
 
+**Components for React (2026-12-30, step AR-24.3):** 165, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
+- **Waits for Pedro:** the merge, and the new words of "Use in a framework".
+- **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.
+- **For AR-24.19 (server):** a `Suspense` boundary that is taken over late has the marks of the library by then. React warns, and draws `chart` and `text-editor` again.
+- **After a change of a contract or its markup:** `node ui/react.mjs`, as `node ui/types.mjs`.
+- Backlog, a find: `sheet` tells `partchange` with `data-controlled` alone, and `dialog` always. In React `sheet` is followed by `onClose`.
+- Backlog, a find: the library does not look at `data-open` when an app writes it (`cut-words`, `drawer`). React tells it; a page without React calls `sync()`.
+- Backlog, a find: `touch-pad` with `data-release="home"` reads its home from the attribute `value`, and React writes that one with the state. The documentation says `defaultValue`; a home of its own would be better.
+- Backlog, a find: `thread` has no prop for the day that is chosen, as `sphere` has `select`.
+- Not seen: Preact, WebKit, Safari, Firefox. Of 11 components the test sends the event by hand, for a clock, a scroll or a finger makes it: `BY_HAND` in the test.
+
+**The character of the four looks (2026-12-30, step AR-29):** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again, as CSS of their `theme.css`. `docs/plans/ar-29/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-29/<look>-<light|dark>-390.jpg` and `-1440.jpg`, `open-light.jpg`, and the merge.
+- Backlog: a place on the board for the `draw.js` of a theme. Then `radar`, `bloom` and `strip` get their own hand back: points that grow in rcl, uneven rings in portfolio, a colour for each voice in grv. They are the three where rcl and portfolio are still near each other.
+- **For who writes a theme:** `[data-part="card"] > *` reaches the art too. A padding on it is the least width of the art, and no `width` makes it smaller.
+- **For who writes a theme with a token `--ink`:** a part with a canvas has a name `--ink` of its own (who draws), so there `var(--ink)` is no colour. Write `var(--a-ink)`.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader.
+
 **armory at armory-kit.com (2026-12-30, step AM-11):** the built `docs/` has all that a site at a root needs. `ui/docs/README.md`, "At its own address". No version yet.
 - **Waits for Pedro:** his yes to the sentence for an AI with the new address, and to the new words and the picture (all in the pull request); then the merge.
 - **The domain is on:** GitHub Pages serves `docs/` of armory from `main`, and http://armory-kit.com/llms.txt answers (30 December, 12:15 UTC). HTTPS had no certificate for the name yet. The pages there are those of the version before: the new head, the 404 page and the picture come with the next version.

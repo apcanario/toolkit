@@ -24,7 +24,8 @@
       "select": "(part: Element, id: Id | null) => void",
       "order": "(part: Element, way: 'back' | 'start') => void",
       "opened": "(part: Element) => number[]"
-    }
+    },
+    "given": {"fill": "{ groups: [{ id: 'trees', name: 'Trees' }], items: [{ id: 'pear', date: '2024-03-02', name: 'The pear tree', group: 'trees' }, { id: 'elder', date: '2025-09-14', name: 'The black elder', group: 'trees' }] }"}
   },
   "calls": { "fill(part, { items, groups, order, words })": "the data; the same call again brings other data, and what is open and chosen stays", "open(part, year, on)": "opens a year, or closes it with false; no event", "select(part, id)": "a day is the chosen one, and its year is open; null: none. No event", "order(part, way)": "\"back\" or \"start\"; no event", "opened(part)": "the years that are open" },
   "gestures": { "tap": "on a year: it opens in its place, or closes; many can be open. On a day: it is chosen", "scroll": "the years come in as one gets to them. In a box with a height a swipe scrolls the years; at the first or the last year a swipe that goes on outward scrolls the page. The swipe that comes to the end stops there, and the next one is of the page" },

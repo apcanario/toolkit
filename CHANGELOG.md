@@ -1,12 +1,36 @@
 # Changelog
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
-TK-64 · 2026-12-30 · 08:37 to 12:55 UTC · 253 min, no work from 12:32 to 12:37
+TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16
 - **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
 - **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. The four `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
 - **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
 - **The job `design` takes about 13 minutes** and no more 3.
 - The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
+
+## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
+AR-24.3 · 2026-12-30 · 09:14 to 13:47 UTC · 168 min, no work from 10:24 to 10:43, from 11:26 to 12:12 and from 13:03 to 13:43
+- **165 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.
+- **One markup:** a component is one element of the markup, `Tabs` and `TabsTab`, and the script of the library does the rest. In a test all of them, drawn on a server and taken over in strict mode, give the markup of the page without React.
+- **Values and events:** `onPartchange` tells what a person does, the attribute writes the value, and the value of the app counts. Three new keys of `types` in a contract say it: `value`, `given` (data as a prop, `fill={...}`) and `tags`.
+- **What draws on a canvas** draws again when the app does: `radar`, `bloom` and `strip` take `feed={part => ({ ... })}`, and `scenes` runs from the moment that its canvas is there until it goes. `ask()` of `feed` is given the part, so it can say its size.
+- **`bloom` takes a value that the app writes into its ranges.** Before, the next look at the page took it back.
+- **`ui/check.mjs` is red** when a contract, its markup and its React part differ, and when an element has no component. 16 planted faults, each found.
+- **`take.py --react`** brings them into `lib/react/`. React is needed there alone: a page without it loads nothing new.
+- **The library, for each page:** no script stops any more when a server without a document reads it, and a component whose file comes after `mount` is heard.
+- **After a blind review:** an app that answers with another value has that value; a box that comes into the page later has its data; a shadow root is let go; `onChange` hears a step also in a field that keeps its own value. The files of an `upload` stay when an app listens for `onChange`; `scenes` runs in strict mode too, and `off()` lets go of the window; a `bloom` that gets more lines and a higher value in one drawing has both.
+- **Documentation:** "Use in a framework" has React, Vue and Svelte. There are no components for Vue and Svelte.
+
+## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
+AR-29 · 2026-12-30 · 10:43 to 13:01 UTC · 138 min
+- **Each of the four looks has three things again:** large titles, its main key and one ornament. rcl: thin letters, an ink slab, the globe of points. esc: a narrow serif, the green pill, the round dial of porcelain and a ball of glass. portfolio: heavy capitals, the wide orange key with an arrow, the land in contour lines. grv: a key with lamps, violet in a form, and a dark window with a sequencer. Pictures before AR-22, after it and now: `docs/plans/ar-29/`.
+- **CSS of the four `theme.css` alone.** No markup, no class and no script. The components are higher where the picture before was: a card, a slider, a pager.
+- **Three names more in the base,** for the art of any theme: `--a-art-1`, `--a-art-2` and `--a-art-room`. The base draws nothing with them.
+- **A main key is large where it stands alone on the page or in a sheet.** In a component, or after another key, it is as high as those beside it. An app that wants it as before writes `--a-main-high: initial; --a-size-main: initial`. A narrow column of an app needs `container-type: inline-size`, or the letters are those of a wide window.
+- **Four tests know what is new.** `test_base` lets a theme read the three names that a script writes (`--at`, `--sphere-grip`, `--sphere-in`) and wants the three names for art to be used by a theme; `test_take` knows the same three; `test_world` lets a theme draw under the ball; `lib-ink` asks its question in rcl, for in grv the canvases stand in a window that is dark in both modes.
+- **"Make your kit" brings the place for art.** No look had asked for it, so a kit that is opened from the disk had no `art.js`, and its page said so in the console. A kit also names the parts with art at the root of its page, for there `core.js` asks (`ui/make/pack.js`, `ui/make/build.py`, `ui/tests/lib-make.spec.ts`).
+- **Not back:** what the canvases of `radar`, `bloom` and `strip` drew by hand. It needs a `draw.js`, and the board has no place for one (`docs/NEXT.md`).
+- **No limit is another one.** A change of look at CPU 6x with the ball in view takes 99 to 106 ms in the four on GitHub, and 200 are allowed.
 
 ## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
 AM-11 · 2026-12-30 · 11:40 to 12:15 UTC · 35 min

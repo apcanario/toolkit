@@ -26,7 +26,8 @@
     "partchange": ["{ value: string, item: HTMLButtonElement }"],
     "of": ["choice"],
     "listener": "{ until?: PromiseLike<unknown> }",
-    "calls": { "show": "(el: Element, item: HTMLButtonElement) => void" }
+    "calls": { "show": "(el: Element, item: HTMLButtonElement) => void" },
+    "value": {"in": "item", "name": "aria-checked", "is": "value"}
   },
   "calls": { "show(el, item)": "brings the picture of an item, also of one that is chosen already" },
   "keys": { "arrows, Home, End, Tab": "those of the choice: an arrow key chooses, so it changes the large picture too, and it passes over an item that is hidden", "Escape": "closes the sheet, as in the part sheet" },

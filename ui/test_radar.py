@@ -21,10 +21,11 @@ OWN = ("rcl", "rlx")  # no public repo with a drawing of its own to name: the pa
 # and all four have data-swipe="page" (step LIB-SWIPE). Without it they do what they did: docs/plans/lib-swipe/equal.mjs plays the same input to the files from before it and to these
 # with no wear() the base draws them (step AR-22.4): the lines of draw(). What a hand and a key do is as it was
 # noThrow() comes from strokes.js, beside core.js (step TRAIN-9): the import is another line, and ui/take.py brings the file
+# ask() is given the part, so that it can say its size; and bloom takes a value that the app wrote into one of its ranges (step AR-24.3). What a hand and a key do is as it was
 RDR = {
-    "radar.js": "fbf7f93c2dd06276a9f508d5dc182e038e3a74080fa934d8fff3a018d5fdc800", "radar.css": "69c4486bd96e143533cf18cb82bc065c0649ce9f4ce7585252592d7c3e866942",
-    "bloom.js": "93b8d6948b03d4d5c04dfe01313022910c4658f59c174bda5aa99d9a097c96b8", "bloom.css": "350113050f022b26014939882efb0f07ad3446dc133b99848f78065532f4b9b7",
-    "strip.js": "b7f4f4b79f5e574e21d4e7cb75bb0a4cfb0a1ba6fb35afdb898a48375b63a77d", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
+    "radar.js": "256a4058070fb2884101d5f7a264b17f6fb127bcda0724bb5f7d9c3636ed90db", "radar.css": "69c4486bd96e143533cf18cb82bc065c0649ce9f4ce7585252592d7c3e866942",
+    "bloom.js": "b86e92bf1540665c7472cd68c7cfca38cb62699d30925f4acefdb42f81f49c46", "bloom.css": "350113050f022b26014939882efb0f07ad3446dc133b99848f78065532f4b9b7",
+    "strip.js": "7cf999875b1688a23b1cbad27a963774bce690ba89ef4a8d3b818946077af659", "strip.css": "9297af8c1bf295bd0c1fb52bff083b76507e23eec7b6cbd30cf903a8fe7c5ebf",
 }
 
 

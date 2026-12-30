@@ -10,7 +10,8 @@
   "types": {
     "partchange": ["{ phase: string, word?: string }"],
     "names": { "BreathNow": "{ at?: number, key?: string, word?: string, text?: string, run?: unknown }" },
-    "calls": { "follow": "(part: Element, read: () => BreathNow) => void", "phase": "(part: Element, kind: 'in' | 'out' | 'hold' | null) => void" }
+    "calls": { "follow": "(part: Element, read: () => BreathNow) => void", "phase": "(part: Element, kind: 'in' | 'out' | 'hold' | null) => void" },
+    "given": {"follow": "() => ({ at: 0.6, key: 'in', word: 'in', text: 'Unwind · 4:32 left' })"}
   },
   "calls": { "follow(part, read)": "the clock of the app, and a look at it now. read() gives { at, key, word, text, run } while the breath runs: at 0 to 1, key a name of the phase that differs from the last one, run a value that changes when a new run begins. At rest it gives { text }. The app calls follow() again at each change of its own state: a ring at rest reads then, a ring that runs goes on", "phase(part, kind)": "the halo: the phase that begins now; null: rest" },
   "sets": ["--at on the ring", "the text of word and of text, only when it is new; a word of a new phase is written also when it is the same word", "aria-live=\"polite\" on word", "data-phase on a halo"],

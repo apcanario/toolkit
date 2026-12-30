@@ -94,7 +94,7 @@ class Take(Clone):
             self.assertNotIn(b"[data-cell] {", new["look/look.css"])
             self.assertNotIn(b"@property", new["look/look.css"], "a name that is registered is registered for the page too")
             self.assertRegex(new["look/look.css"].decode(), r":where\(:root, \[data-mode\]\) \{\s*--theme-")
-            self.assertNotRegex(new["look/look.css"].decode(), r"var\(--(?!theme-|a-|fill|on-fill|tint|sign|sign-ink)", "a token of the look is --theme-..., for a page has a --bg of its own")
+            self.assertNotRegex(new["look/look.css"].decode(), r"var\(--(?!theme-|a-|fill|on-fill|tint|sign|sign-ink|at\b|sphere-grip\b|sphere-in\b)", "a token of the look is --theme-..., for a page has a --bg of its own. What a script writes on its part keeps its name: --at, --sphere-grip, --sphere-in")
             self.assertNotIn(b"--a-ink", old["look/look.css"])
             self.assertIn(b'data-cell="pager"', old["look/markup/pager.html"])
             self.assertEqual(both["look/markup/pager.html"], (LIB / "parts/pager.html").read_bytes().strip() + b"\n")
@@ -288,6 +288,17 @@ class Take(Clone):
         self.assertIn("card.json", self.take("card", "handpan")["files"], "a part with no code is its contract")
         self.assertTrue((self.into / "instruments/handpan.json").is_file())
         self.assertEqual(take.check(self.into), [])
+
+    def test_the_components_for_react_come_when_asked_and_stay(self):
+        self.take("tabs")
+        self.assertIn("no components for React", self.refused(react=True))
+        self.save({f"react/{n}": b"r\n" for n in ("part.js", "part.d.ts", "tabs.js", "tabs.d.ts", "slider.js")})
+        self.assertNotIn("react/part.js", self.take()["files"], "nobody asked for them")
+        self.assertEqual([n for n in self.take(react=True)["files"] if n.startswith("react/")], ["react/part.js", "react/part.d.ts", "react/tabs.js", "react/tabs.d.ts"])
+        self.assertIn("react/slider.js", self.take("slider")["files"], "the next one brings its own")
+        self.assertEqual(take.check(self.into), [])
+        self.assertEqual([n for n in self.take(react=False)["files"] if n.startswith("react/")], [])
+        self.assertFalse((self.into / "react/part.js").exists())
 
     def test_one_more_part_comes_beside_the_others_and_one_can_go(self):
         self.take("tabs", "choice")

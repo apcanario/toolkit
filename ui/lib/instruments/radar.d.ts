@@ -10,8 +10,8 @@ export type RadarDetail = OneOf<
 declare module '../core.js' {
   interface Parts { 'radar': { element: HTMLElement, detail: RadarDetail } }
 }
-/** feed(part, ask): ask() gives the data. It is asked at each draw() */
-export declare const feed: (part: Element, ask: () => RadarData | null | undefined) => void;
+/** feed(part, ask): ask(part) gives the data. It is asked at each draw() */
+export declare const feed: (part: Element, ask: (part: Element) => RadarData | null | undefined) => void;
 /** wear(part, look): a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/radar-ink.js), and draws it again when these change; null: that one again */
 export declare const wear: (part: Element, look: RadarLook | null) => () => void;
 /** draw(part, now): draws now, one time. The app calls it in its own frame, so more parts can be drawn in one. Nothing runs by itself */

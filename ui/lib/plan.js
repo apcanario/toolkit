@@ -263,7 +263,7 @@ export function show(el, item) {
 }
 
 // ---- what a person does
-const sizes = new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`), v = el && viewOf(el); if (v?.axis && v.plot && (v.plot === target || v.tick === target)) scale(el, v); } });
+const sizes = globalThis.ResizeObserver && new ResizeObserver(records => { for (const { target } of records) { const el = target.closest(`[data-part="${PART}"]`), v = el && viewOf(el); if (v?.axis && v.plot && (v.plot === target || v.tick === target)) scale(el, v); } });
 const barOf = e => { const el = partOf(e, PART), bar = el && e.target.closest('[data-el="bar"]'); return bar && viewOf(el).bars.get(bar.dataset.key) === bar ? { el, bar, key: bar.dataset.key, v: viewOf(el) } : null; };
 /** Where a bar lies on the screen, and how wide a day is. */
 const boxOf = (el, bar) => { const way = named(bar, 'way').getBoundingClientRect(), v = viewOf(el), rtl = isRtl(bar), work = seenOf(el, workOf(el, bar.dataset.key)), at = day => { const x = part(v.axis, day) * way.width; return rtl ? way.right - x : way.left + x; }, middle = work.point ? .5 : 0, a = at(work.from + middle), b = at(work.to + (work.point ? .5 : 1)); return { left: Math.min(a, b), right: Math.max(a, b), end: b, day: way.width / (v.axis.to - v.axis.from), rtl, point: work.point }; };

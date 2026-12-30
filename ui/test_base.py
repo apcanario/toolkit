@@ -58,7 +58,7 @@ class Themes(unittest.TestCase):
                 self.assertEqual(sorted(given - there), [])
                 self.assertEqual(COLOUR.findall(bare(css)), [], "a colour is a token of the look")
                 own = set(re.findall(r"(--[\w-]+):", (f.parent / "design/tokens.css").read_text("utf-8")))
-                self.assertEqual(sorted(set(re.findall(r"var\((--[\w-]+)", bare(css))) - own - there), [], "a name that nobody gives")
+                self.assertEqual(sorted(set(re.findall(r"var\((--[\w-]+)", bare(css))) - own - there - WRITTEN), [], "a name that nobody gives")
 
     def test_a_part_of_the_base_has_no_markup_in_a_look(self):
         for f in THEMES:
@@ -70,6 +70,12 @@ class Themes(unittest.TestCase):
         waits = board_each.undrawn(UI)
         for f in THEMES:
             self.assertEqual(sorted(set(PARTS) & set(waits.get(f.parent.name, []))), [], f.parent.name)
+
+
+# what the script of a part writes on it, for a drawing to read: how far a slider is (slider.js), how large a ball is and how much of it is there (sphere.js)
+WRITTEN = {"--at", "--sphere-grip", "--sphere-in"}
+# names for the art of a theme: the base keeps them empty and draws nothing with them, so a theme must
+ART = {"--a-art-1", "--a-art-2", "--a-art-room"}
 
 
 class Values(unittest.TestCase):
@@ -147,7 +153,9 @@ class Base(unittest.TestCase):
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
         # core.js reads --a-art, and a theme takes one of the arrangements: --a-sheet-plan: var(--a-plan-side)
         used += "".join(f"var({n})" for n in re.findall(r"getPropertyValue\('(--a-[\w-]+)'\)", (UI / "lib" / "core.js").read_text("utf-8"))) + "".join(f"var(--a-plan-{n})" for n in ("line", "stack", "side"))
-        self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), [])
+        self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), sorted(ART))
+        for n in ART:
+            self.assertTrue(any(f"var({n})" in f.read_text("utf-8") for f in THEMES), n)
 
     def test_a_rule_for_a_table_alone_reaches_no_work_table(self):
         """A work table has a table in it, and a drawing of its own. A rule for the table alone made the names of six others italic in one look (AR-22.1)."""
