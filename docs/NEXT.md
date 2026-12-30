@@ -7,6 +7,12 @@
 - **The defaults of the names of a kind** are in `ui/lib/draw/names.css`. A theme that changes `--a-source-ground` on the part, as grv, gives each other name there too: a name that stands at `:root` is worked out there.
 - Not seen: Firefox, a real Safari, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **When a test is red and its log says "what stands still?":** read the lines under it, then "When it comes again" in that README. It says which line means a loop of ours and which one Chromium.
+- **For a file of tests where a page hung:** one line, `saysWhatStandsStill()`. Not in a file that measures time.
+- Not tried: the pinned Chromium 161. A session cannot load it (`cdn.playwright.dev` is not allowed there), so the search ran on 159.
+
 **A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - **AR-22.3 and AR-30 can go on:** one more component costs a change of look too little to measure (on main 0.12 ms of 34, with no brake). Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
