@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — AR-25: a theme from values alone draws all components (no version)
+AR-25 · 2026-12-30 · 14:19 to 15:30 UTC · 32 min, no work from 14:48 to 15:02, from 15:04 to 15:12 and from 15:13 to 15:30
+- **"Your own" in "Make your kit",** and the page begins with it: a colour, a ground, corners, lines, spaces, letters, a typeface. The base draws each component from these values, and the page shows them by their group, by day and by night. The finished themes are there as before.
+- **The kit has all components,** each with the one markup, no class and no box. `index.html` shows them all, and what gets its data from an app has a small example.
+- **The theme is one file,** `look/theme.css`, with its typeface in `look/fonts/`. Another theme takes its place, and the rest of the kit is the same but for the two texts that tell of it.
+- **The words of all components are measured** in pixels with two themes that are hard to read, in `ui/tests/lib-make.spec.ts`.
+- **The plan** for the short code, the command and the comparison with shadcn: `docs/plans/ar-25/README.md`.
+
 ## 2026-12-30 — MP-1: the Minto Pyramid Principle in each repo (no version)
 MP-1 · 2026-12-30 · 13:29 to 15:12 UTC · 17 min, and 1 h 26 min parked
 - **The rule:** all text for Pedro has the main point first, then at most three points, then the proof under each. It is rule 9 of the router text in `template/files/AGENTS.md.jinja` and a line of its own in `AGENTS.md` here, so a new product has it from the start.

@@ -1360,3 +1360,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 80 tests of `template/`, 823 to 426 s on one machine; the looks took 527 s there, of which `esc` had 48 % (`docs/plans/tk-64/README.md`).
 - **Went wrong:** the row said 58 tests of 9 s each, and it was one test. The four jobs together held more than four times ten minutes, which a first cut into three shares did not see: two more pushes were red or too slow on GitHub. A new file `test_planted.py` in two folders: one hid the other.
 - **Picture:** none, for no drawing changed.
+
+### AR-25: a theme from values alone, with all components
+- **Changed:** the page "Make your kit" begins with "Your own". A person sets values and sees every component of the library in them; the theme of the kit is one short file.
+- **Decision:** the page draws with the base and with the script of the kit itself, so what one sees is what one takes. Lost: the effects on this theme, for they are drawn on the classes of the themes by hand; and a stage with all components at once, for it shows one group at a time.
+- **Numbers:** 165 components, where a kit had 42 (`ui/make/build.py`). The theme file has about 35 lines.
+- **Went wrong:** the first kit had fifteen instruments with nothing in them, for an app gives them their data. Now each takes the small example of its contract. And the edge of a tick had 2.2:1 on a picked row, so it is the ink again.
+- **Picture:** `docs/plans/ar-25/after-1440.jpg`, `docs/plans/ar-25/all-1440.jpg`
