@@ -1,0 +1,25 @@
+{
+  "word": "Menu bar",
+  "height": 96,
+  "states": "rest hover focus pressed off dense|menu open",
+  "takes": { "opener": ["PRESS", "off", "menu open"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "is": ["hangs", "layer"],
+  "opens": "[data-part=\"menu\"]",
+  "made_of": ["menu"],
+  "search": "menubar application menu file edit view desktop submenu nested commands",
+  "access": { "file": "lib-menu-bar", "wcag": "a screen reader hears a menu bar, and axe finds nothing", "keys": {
+      "Tab": "one stop of the Tab key, the arrows, the ends and a letter in the row; nothing opens by that",
+      "ArrowRight, ArrowLeft": "with a menu open the arrows go to the menu beside, also from a level below",
+      "ArrowDown, ArrowUp": "up from a name goes to the last item, and Tab in a menu closes all and goes on",
+      "Enter, Space": "three levels by key: in, out, chosen, and the focus is at the name again",
+      "Home, End": "one stop of the Tab key, the arrows, the ends and a letter in the row; nothing opens by that",
+      "a letter": "one stop of the Tab key, the arrows, the ends and a letter in the row; nothing opens by that",
+      "Escape": "three levels by key: in, out, chosen, and the focus is at the name again"
+    } },
+  "planted": [
+    ["a menu bar", ["menu-bar"], [], []],
+    ["menu bar: the name of the open menu looks like the others", ["menu-bar"], [["theme.css", null, "[data-part=\"menu-bar\"] > [data-el=\"opener\"][aria-expanded=\"true\"]:not(:active) { background: none; color: inherit; }"]], ["focus / menu-bar / dense, focus", "state / menu-bar / menu open"]],
+    ["menu bar: names too small for a finger", ["menu-bar"], [["theme.css", null, "[data-part=\"menu-bar\"] > [data-el=\"opener\"] { min-height: 30px; padding-block: 0; }"]], ["hit size / menu-bar", "state / menu-bar / dense"]]
+  ]
+}

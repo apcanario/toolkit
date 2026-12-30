@@ -13,6 +13,7 @@
     { "say": "a person picks a value that goes out with a form", "instead": "select", "why": "a menu does something; a select has a value, a label and an error" },
     { "say": "the entries are the pages of the site", "instead": "drawer", "why": "a page is a link: one opens it in a new window, and it says which one is open" },
     { "say": "each choice needs a line that explains it", "instead": "sheet", "why": "a menu has short words; the sheet has room for them, and waits" },
+    { "say": "a program has twenty or more commands of some kinds", "instead": "menu-bar", "why": "a row with a name for each kind, and a menu behind each" },
     { "say": "there are more than about twelve, or a person looks for a command by typing", "instead": "commands", "why": "a few letters find it among all of them, with no mouse" }
   ],
   "app_gives": [
@@ -40,13 +41,13 @@
   ],
   "limits": [
     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
-    "one level below, and no more: a menu in three levels is lost under a hand",
+    "one level below, and no more: a menu in three levels is lost under a hand. Only in a `menu-bar` there are more",
     "no item that is one of some, as in a set of radios: take a choice in the box of a popover",
     "no key of its own beside an item (\"Ctrl D\")",
     "a menu from a button in a popover: write it into that popover. When it stands elsewhere, an older browser closes the popover; only a new Chromium was tried", "with the CSS property zoom on the page it stands beside its place; the zoom of the browser changes nothing", "with the right button of the mouse it opens only inside the component right-click",
     "in Safari on a phone before 18.3 a tap on an empty place of the page may not close it; this was read and not tried",
     "no person has tested it with a screen reader"
   ],
-  "related": ["product-menu", "popover", "button", "toolbar", "right-click", "split-button", "floating-button", "commands"],
+  "related": ["menu-bar", "product-menu", "popover", "button", "toolbar", "right-click", "split-button", "floating-button", "commands"],
   "status": { "state": "progress", "since": "b8bdc7be", "reviewed": null }
 }

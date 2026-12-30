@@ -1,0 +1,38 @@
+{
+  "part": "menu-bar",
+  "group": "actions",
+  "source": "The pattern menubar of WAI-ARIA, and the comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui has it. The menus in it are the part `menu`",
+  "elements": {
+    "menu-bar": "any element with a name (aria-label); it is the part",
+    "opener": "a child of it, one for each menu: a native button with its name in it and popovertarget=\"<id>\" of its menu. aria-disabled=\"true\": it is off",
+    "menu": "the part `menu`, right after its name and in the bar, with all of its contract: items, ticks, lines, and the levels below",
+    "item": "as in `menu`. popovertarget=\"<id>\" opens the level below, which stands right after it"
+  },
+  "layout": "menu-bar.css: the names in one line, and in more lines where there is no room. The menus: hang.css",
+  "states": {
+    "rest": "",
+    "hover": "opener:hover",
+    "focus": "opener:focus-visible",
+    "pressed": "opener:active",
+    "menu open": "opener[aria-expanded=\"true\"]",
+    "off": "opener[aria-disabled=\"true\"]. Also :disabled, and then no key reaches it",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": { "opener": "as one reads" },
+  "events": { "partchange": "that of `menu`, and it comes through the bar: {value, on, item} for an item that a person chose, at any level, and {open} before a menu opens or closes. One listener on the bar hears all" },
+  "types": { "of": ["menu"] },
+  "keys": {
+    "Tab": "to the name that had the focus last, and out of the bar: it is one stop. In a menu: closes all, and the focus goes on",
+    "ArrowRight, ArrowLeft": "on a name: the next name, the one before, and round. In a menu: into the level below and back out of it; where there is no such level, the menu of the next name or of the one before opens; at a name that is off nothing is open any more, and one opens the next by hand. From right to left the other way round",
+    "ArrowDown, ArrowUp": "on a name: opens its menu, the focus on the first item or on the last. In a menu: the next item, the one before",
+    "Enter, Space": "on a name: opens its menu. On an item: does it, or opens its level below",
+    "Home, End": "the first and the last name, or item",
+    "a letter": "the next name, or item, that begins with it",
+    "Escape": "closes one level; from the first one the focus goes back to the name"
+  },
+  "rule": "a press on a name opens its menu, and the next press closes it. With one menu open, the mouse opens the next one as it goes along the names. In the bar a menu has as many levels as the app writes; outside of it, one below and no more. A name that is off takes the focus and opens nothing",
+  "sets": ["role menubar on the part and menuitem on the names", "tabindex: 0 on one name and -1 on the others", "what `menu` sets on the names and the menus"],
+  "controlled": "the app writes the roles and the tabindex; the library moves the focus and opens the menus",
+  "front_draws": ["the row, told from the page", "the name whose menu is open, in more than its colour or with 3:1", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "what `menu` asks for"],
+  "library_never": ["makes a node", "folds a name away", "does what the item says: the app does it"]
+}

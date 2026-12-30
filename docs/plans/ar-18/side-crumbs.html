@@ -1125,6 +1125,25 @@ function wordsFor(el, count, key = '') {
 }
 return { wordsFor };
 })();
+const $skip = (() => {
+// Skip: the way of a link to the content, and no part of its own. It is for skip-link and top-bar.
+const { give } = $core;
+
+/** The focus to what the link names, and the page goes there: a link alone does neither in a shadow root, and moves no focus. A click with a key held, or one that the app took, stays with the browser. */
+function skip(e, link) {
+  const [page, id] = link?.getAttribute('href')?.split('#') ?? [], root = link?.getRootNode();
+  // a link to another page is the browser's, also when this one has that id too
+  if (!id || page && link.href.split('#')[0] !== location.href.split('#')[0]) return;
+  let goal = root.getElementById(id);
+  try { goal ??= root.getElementById(decodeURIComponent(id)); } catch { /* a % that stands for itself */ }
+  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  give(goal, 'tabindex', -1);
+  goal.focus({ preventScroll: true });
+  goal.scrollIntoView({ block: 'start' });
+}
+return { skip };
+})();
 const $markup = (() => {
 // Markup: the elements of a component from the words and the values of an app, for the function make() of its script. No part of its own: ui/take.py brings it with a component that imports it.
 // A word goes in as text and never as HTML, the names of elements and attributes are those of the library, and an address is one that a person can go to. So nothing that a person wrote becomes code in the page.
@@ -1242,7 +1261,9 @@ const topOf = menu => { while (parentOf(menu)) menu = parentOf(menu); return men
 const itemsOf = menu => all(menu, ITEM).filter(item => item.closest(MENU) === menu && !item.hidden && !item.disabled);
 const wordsOf = item => (item.getAttribute('aria-label') ?? item.textContent).trim();
 const rtl = el => getComputedStyle(el).direction === 'rtl';
-const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu))); // one level below, and no more
+/** In a menu-bar, at any level: there a menu has as many levels as the app writes, and the arrows go on to the next name of the bar (menu-bar.js). */
+const inBar = menu => !!topOf(menu).parentElement?.closest('[data-part="menu-bar"]');
+const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu)) && !inBar(menu)); // else one level below, and no more
 let rest;
 const named = new WeakMap(); // menu -> the button that gave it its name
 /** The name of a menu is that of its button, or of the words that name the button (a tooltip): nobody follows two steps. One menu for many buttons has the name of the one that opens it. A name of the app stays. */
@@ -1298,7 +1319,7 @@ define(PART, {
       // the focus goes on from the button, as if the menu had not been there
       if (key === 'Tab') return hide(topOf(menu));
       let to;
-      if (key === ahead) { if (below && !isOff(item)) openMenu(below, item); } else if (key === back) { if (parentOf(menu)) hide(menu); }
+      if (key === ahead) { if (below && !isOff(item)) openMenu(below, item); else if (inBar(menu)) return; } else if (key === back) { if (parentOf(menu)) hide(menu); else if (inBar(menu)) return; }
       else if (key.length === 1 && key !== ' ') { const from = [...list.slice(at + 1), ...list.slice(0, at + 1)]; to = from.find(one => wordsOf(one).toLowerCase().startsWith(key.toLowerCase())); if (!to) return; }
       else { const goal = { ArrowDown: (at + 1) % n, ArrowUp: (Math.max(at, 0) - 1 + n) % n, Home: 0, End: n - 1 }[key]; if (goal === undefined) return; to = list[goal]; }
       e.preventDefault();
@@ -1396,8 +1417,9 @@ const $top_bar = (() => {
 // Top bar: the head of an app, with its name, its pages, a search, some tools. What does not fit folds into its own button: the same element is a part of the row, or a box that its button opens, so each link stands in the page one time.
 // The library folds and unfolds, says at the button which page is the current one, and brings the focus to the content for the link that goes there. The box is of hang.js: its place, Escape, the focus back.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/ (banner) and G1 of WCAG 2.2. The rule: parts/top-bar.json.
-const { all, define, give, isControlled, named, partOf, set } = $core;
+const { all, define, isControlled, named, partOf, set } = $core;
 const { hide, isOpen, listens } = $hang;
+const { skip } = $skip;
 
 const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 const widths = new WeakMap(), shared = listens(FOLD);
@@ -1442,16 +1464,6 @@ function tell(el) {
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
   }
 }
-/** The focus to the content, and the page goes there: a link alone does neither in a shadow root, and moves no focus. */
-function skip(e) {
-  const link = partOf(e, PART) && e.target.closest('[data-el="skip"]'), id = link?.getAttribute('href')?.split('#')[1], goal = id && link.getRootNode().getElementById(decodeURIComponent(id));
-  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  give(goal, 'tabindex', -1);
-  goal.focus({ preventScroll: true });
-  goal.scrollIntoView({ block: 'start' });
-}
-
 const seen = new WeakSet(), waits = new Set();
 let sizes, marks, frame = 0;
 /** A new width of the bar, or of something in it: a face that comes in, the dense size. In the next frame, for a new size inside this answer would be a second one, and the browser says so as an error. */
@@ -1473,7 +1485,7 @@ define(PART, {
     ...shared,
     click(e, root) {
       shared.click(e, root);
-      skip(e);
+      skip(e, partOf(e, PART) && e.target.closest('[data-el="skip"]'));
       // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
       if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);

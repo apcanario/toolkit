@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/one-time-code.css">
+<style>[data-el="cells"] { gap: 6px; max-width: 460px } [data-el="cell"] { display: grid; place-items: center; min-height: 52px; border: 1px solid; font-size: 24px } [data-el="cell"][data-now] { outline: 2px solid }</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="reserve">One of your spare codes</label>
+<div data-part="one-time-code" data-el="one-time-code" data-takes="letters">
+<input data-el="input" id="reserve" name="reserve" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="8" pattern="[0-9A-Za-z]{8}" required>
+<span data-el="cells" aria-hidden="true"><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span></span>
+</div>
+<p data-el="hint">8 letters and digits, from the list that you kept</p>
+<p data-el="error" hidden>Write all 8 letters and digits</p>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/one-time-code.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('[data-part="one-time-code"]').addEventListener('partchange', e => { if (e.detail.value) document.querySelector('[role="status"]').textContent = `Sent: ${e.detail.value}`; });
+</script>

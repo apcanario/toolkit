@@ -45,6 +45,6 @@
     "its width is of the theme; no person can drag it",
     "no person has tested it with a screen reader"
   ],
-  "related": ["tree", "top-bar", "drawer", "breadcrumbs", "tooltip", "foot-bar"],
+  "related": ["tree", "top-bar", "drawer", "breadcrumbs", "tooltip", "foot-bar", "skip-link"],
   "status": { "state": "progress", "since": "ab3b47f0", "reviewed": null }
 }
