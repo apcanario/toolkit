@@ -1194,3 +1194,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** `ui/lib/markup.js` is 1.0 kB packed, and each of the three scripts grew by 0.4 to 0.6 kB (`gzip -9`). Seven texts with markup and script go into each word, and eleven addresses that would run a script or are none into the links: none does anything (`ui/tests/lib-own-markup.spec.ts`).
 - **Went wrong:** the comparison of the pictures was red in three themes of 14. The same page by hand, opened two times, was red there too: the browser draws a round corner now and then by 1 of 255 another way. On GitHub, with a newer browser, one picture was off by up to 15. So the test compares no pictures any more: it takes each box, word and style, and those must be the same. The review by a fresh agent found that an answer with two spaces in its words came back with one, and that a test of the documentation took its example by its number on the page.
 - **Picture:** none, for the look is the same.
+
+### TK-57: a job that doubled in one day
+- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs 15 % less time for the same answers.
+- **Decision:** what grows with each component goes to jobs that hold nothing else that grows. Lost: threads in the check, and a screen without its limit of 60 frames, for both gained nothing on a full machine; and to skip what did not change on main.
+- **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
+- **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.
