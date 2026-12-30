@@ -133,15 +133,23 @@ test('data-controlled: the app writes, and the library writes nothing but the en
   await field(page).focus(); await keys(page, 'ArrowDown', 'Enter'); expect(await values(page)).toEqual(['c1', 'c2']); expect(await told(page)).toContainEqual({ of: 'multiselect', value: 'c1', values: ['c2'], on: false, words: 'Mill' }); await page.keyboard.type('zz'); expect(await field(page).evaluate((e: HTMLInputElement) => e.validity.valid)).toBe(true);
   await field(page).fill(''); await page.getByRole('button', { name: 'Save' }).click(); expect(await sent(page)).toEqual([['ref=', 'customers=c1', 'customers=c2']]);
 });
+/** Eight letters, and as the ninth act all of them at once. app: code for the page; the second test makes one letter slow with it. */
+const LETTERS = ['m', 'zz', '', 'harb 1', '', 'clinic', '4', ''];
+const timed = (page: Page, app = '') => steady(page, 100, async () => { await open(page, part(NAMES), { app }); await field(page).focus(); await keys(page, 'ArrowDown'); }, () => page.evaluate(async letters => {
+  const input = (window as any).one('#customers') as HTMLInputElement, time = async (go: () => void) => { const from = performance.now(); go(); await null; document.body.offsetHeight; return performance.now() - from; }, took: number[] = [];
+  for (const text of letters) took.push(await time(() => { input.value = text; input.dispatchEvent(new Event('input', { bubbles: true })); }));
+  return [...took, await time(() => (window as any).one('[data-el="all"]').click())];
+}, LETTERS), 4);
 test('500 answers: a letter, and all of them picked at once, take less than 100 ms on a machine four times slower', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
-  // eight letters, and as the ninth act all of them at once
-  const { slow, said } = await steady(page, 100, async () => { await open(page, part(NAMES)); await field(page).focus(); await keys(page, 'ArrowDown'); }, () => page.evaluate(async () => {
-    const input = (window as any).one('#customers') as HTMLInputElement, time = async (go: () => void) => { const from = performance.now(); go(); await null; document.body.offsetHeight; return performance.now() - from; }, took: number[] = [];
-    for (const text of ['m', 'zz', '', 'harb 1', '', 'clinic', '4', '']) took.push(await time(() => { input.value = text; input.dispatchEvent(new Event('input', { bubbles: true })); }));
-    return [...took, await time(() => (window as any).one('[data-el="all"]').click())];
-  }), 4);
+  const { slow, said } = await timed(page);
   console.log(`500 answers, processor 4 times slower, eight letters and all picked; ${said}`); expect(await values(page)).toHaveLength(500); expect(slow, said).toEqual([]);
+});
+test('500 answers: a planted slow letter, one of nine acts, is found, also at the second look', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
+  // real work of the browser and no wait by the clock: a slow machine takes longer for it, as for a slow list. SLOW_ROUNDS by hand only: how many lists more are laid for the letter
+  const { slow, said } = await timed(page, `const rows = one('[data-el="list"]').innerHTML; root.addEventListener('input', e => { if (e.target.value === '${LETTERS[3]}') for (let i = 0; i < ${process.env.SLOW_ROUNDS ?? 5}; i++) { const twin = document.createElement('div'); twin.innerHTML = rows; document.body.append(twin); void twin.offsetHeight; twin.remove(); } });`);
+  console.log(`500 answers, a planted slow letter; ${said}`); expect(slow, said).toEqual([3]);
 });
 test('with no script it is a field, the list is not in the page, and the values of the start go out', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await open(page, bare('multiselect'), { script: false }); await expect(page.getByLabel('Towns', { exact: true })).toBeVisible(); await expect(page.getByText('Braga')).not.toBeVisible(); await expect(page.locator('textarea')).toHaveValue('fao\nopo'); await page.context().close();

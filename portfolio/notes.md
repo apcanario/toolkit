@@ -1201,3 +1201,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 63 tests, 50 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
 - **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
+
+### TK-33: a slow list or a slow machine
+- **Changed:** nothing in a component. The test of `multiselect` with 500 answers has a second one beside it that plants a slow letter and must find it.
+- **Decision:** keep the judge of TK-41 and the limit of 100 ms, and prove the judge in each run. Lost: a higher limit, which would hide a slow list; and `steady()` in the other tests with a fixed limit, for those that say their time have more than twice the room.
+- **Numbers:** a machine made 2.2 times slower: the old form red in 9 of 10, the new one green in 10 of 10. A planted letter: red in 20 of 20 beside six busy programs, 129 to 205 ms after the correction, and in 6 of 6 on a machine 1.4 times slower. The library itself made slower, for a moment and by hand: red in 10 of 10. On GitHub, 96 runs since TK-41: 26 over the limit at first, none red (`CHANGELOG.md`).
+- **Went wrong:** the first planted test made all eight letters slow and took 28 s of the 30 that a test has. One slow letter of nine takes 9 s or less, and asks more: the judge must name that one alone.
+- **Picture:** none, for nothing that a person sees changed.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-33: a slow list among 500 answers is found, and a slow runner is not one (no version)
+TK-33 · 2026-12-30 · 00:28 to 00:46 UTC · 18 min
+- **The cause:** the test judged one number, the slowest of eight letters measured one time, and did not measure the machine. GitHub's machines differ, and one that is busy adds stalls. The list was not slow.
+- **The repair was on `main` already, from TK-41** (`ui/tests/steady.ts`, which uses `swap-judge.ts`): the row was written the day before it. Counted now in the logs: 96 runs of the test since then, 26 with a first measure over 100 ms (up to 141.8), and none red. In all 26 the fixed work took 80 to 109 ms, where 52 is normal. The old form was red 4 times: 117.9, 121.7, 102.7 and 100.2 ms.
+- **New: a planted slow letter in each run,** one of the nine acts, so the judge cannot become too kind without a red test. Until now a slow list was planted by hand only.
+- The limit of 100 ms, the judge and the library did not change. Eight other test files with a fixed limit were looked at and left: `docs/NEXT.md`.
+
 ## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
 AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min
 - **`one-time-code`:** the field for a code from a message or an app. One native input lies unseen over a row of cells, so a screen reader hears one field, the phone can put the code in, and it goes with the form. A paste takes all of it, also out of a sentence; a wrong digit is typed over; `data-takes="letters"` for letters and digits. The error is that of `field`, and `refuse(part, words)` shows what the server said.

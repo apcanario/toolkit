@@ -1,5 +1,21 @@
 # Next
 
+**A slow list among 500 answers (2026-12-30, step TK-33):** a planted slow letter in `ui/tests/lib-multiselect.spec.ts`. The judge is the one of TK-41. No version.
+- **Red with "the runner is …x slower, beyond the cap":** run the job again. Red without these words: the list is slow. The planted test red: the judge does not see a slow list any more.
+- **By hand:** `SLOW_ROUNDS=3` makes the planted letter less slow, about 130 to 205 ms.
+- Backlog: `combobox`, `pick-rows`, `own-columns` and `thread` use the same judge and have no planted slow act of their own.
+- Backlog, tests with a fixed limit in ms that do not measure the machine. None was red for its limit in the logs that were read, and each takes the middle of five or more. Those with a number have more than twice the room, so none was changed. When one gets red, `steady()` is the repair:
+
+| Test | Limit | Measured |
+|---|---|---|
+| `lib-plan`, fifty pieces of work | 16 | 1.2 to 1.5; processor 4 times slower: 4.6 to 5.4 |
+| `lib-work-table`, a sort of 500 rows | 2,000 | 174 to 208; processor 4 times slower: 780 to 835 |
+| `lib-text-editor`, 1,000 lines, more than the browser alone | 40 | 14 at the most in 112 runs on GitHub |
+| `lib-pads`, `lib-dial`, `lib-handpan`, `lib-steps`, the library's part of a touch | 2 | 0.2 at the most on GitHub |
+| `lib-radar`, the same | 2 | not known: the test does not print it |
+
+`lib-facets` and `lib-glossary` have a limit too, and measure the machine.
+
 **One-time code, skip link, menu bar (2026-12-29, step AR-28):** three new components in four themes. What was decided and what lost: `docs/plans/ar-28/README.md`. No version.
 - **Waits for Pedro:** the merge, and a look at `docs/plans/ar-28/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
 - **Next of AR-24.9:** coloured code, layout, chat. The ten other themes draw the three from their values when the board knows them.
