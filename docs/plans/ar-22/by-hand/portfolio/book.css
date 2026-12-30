@@ -1,0 +1,33 @@
+/* portfolio, the four parts of a book: the index of a printed notice. Heavy capitals over black rules; the one orange is where one reads, and the way on.
+   From the parts of this look: ../components.css, "Row" (the index between rules), "Field", "Tabs", "Button" (the orange). */
+.bk { font: 400 16px/1.42 var(--sans); color: var(--ink); --finder-ground: var(--ground); }
+/* The search and the strip */
+.bk [data-el="search"] { border: 0; border-bottom: var(--band-rule) solid var(--ink); border-radius: 0; background: none; color: inherit; font: 400 18px/1 var(--sans); } .bk [data-lens] { inset-inline-start: 4px; } .bk [data-el="search"] { padding-inline-start: 34px; } .bk ::placeholder { color: var(--quiet); opacity: 1; }
+.bk [data-el="left"] { font: 400 13px/18px var(--mono); }
+.bk [data-by] { border: var(--row-rule) solid var(--ink); font: 700 13px/1 var(--mono); } .bk [data-by] + [data-by] { border-inline-start: 0; }
+.bk [data-el="strip"] { gap: 0; } .bk [data-to] { border: var(--row-rule) solid var(--ink); font: 700 13px/18px var(--mono); } .bk [data-to] + [data-to] { margin-inline-start: -1.5px; } .bk [data-n] { font-weight: 400; }
+.bk [data-by][aria-checked="true"] { background: var(--ink); color: var(--ground); } .bk [data-to]:is([aria-current="true"], [aria-checked="true"]) { background: var(--orange); color: var(--on-orange); border-bottom-width: 6px; padding-top: 4px; border-color: var(--ink); }
+.bk [data-to][aria-disabled="true"] { border-style: dashed; color: var(--quiet); text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
+/* The terms */
+.bk [data-heading] { padding: 12px 0 6px; border-bottom: var(--band-rule) solid var(--ink); font: 900 25px/27px var(--sans); text-transform: uppercase; letter-spacing: -.01em; } .bk [data-term] + [data-term] { border-top: var(--row-rule) solid var(--ink); } .bk dt { font-weight: 800; font-size: 20px; line-height: 27px; } .bk [data-reading] { font: 400 14px/20px var(--mono); }
+.bk mark { background: var(--ink); color: var(--ground); }
+.bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--orange); color: var(--on-orange); font: 800 17px/1 var(--sans); text-transform: uppercase; }
+/* The signs */
+.bk [data-tiles] { padding-top: 12px; } .bk [data-plate] { background: #F7F5EF; box-shadow: inset 0 0 0 1.5px var(--x-edge), 0 0 0 1.5px var(--ink); } .bk [data-sign] > [data-name] { font-weight: 600; font-size: 14px; line-height: 18px; }
+.bk > [data-el="large"] { border: 0; border-top: var(--band-rule) solid var(--ink); background: var(--ground); color: var(--ink); } .bk > [data-el="large"]::backdrop { background: color-mix(in srgb, #161614 72%, transparent); } @media (min-width: 700px) and (min-height: 560px) { .bk > [data-el="large"] { border: var(--band-rule) solid var(--ink); } }
+.bk [data-number] { background: #161614; color: #EFECE3; font: 700 14px/1 var(--mono); } .bk [data-el="about"] > [data-name] { font: 900 31px/32px var(--sans); text-transform: uppercase; letter-spacing: -.01em; } .bk [data-el="about"] > [data-meaning] { font-size: 18px; line-height: 25px; } .bk [data-place] { font: 400 13px/18px var(--mono); }
+.bk [data-el="before"] { border: var(--row-rule) solid var(--ink); font: 800 17px/1 var(--sans); text-transform: uppercase; } .bk [data-el="foot"] > [aria-disabled="true"] { background: none; border: var(--row-rule) dashed var(--ink); color: var(--quiet); }
+/* The film */
+.bk [data-el="frame"] { background: var(--ink); border-bottom: var(--band-rule) solid var(--ink); } .bk [data-play] > [data-length] { min-height: 0; padding: 4px 8px; background: #161614; color: #EFECE3; font: 400 13px/18px var(--mono); }
+.bk [data-el="beside"] > [data-el="name"] { font: 900 24px/26px var(--sans); text-transform: uppercase; } .bk [data-el="said"] { font-size: 15px; line-height: 21px; color: var(--quiet); } .bk [data-page] { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; } .bk [data-stop] { border: var(--row-rule) solid var(--ink); font: 700 13.5px/1 var(--mono); } .bk [data-steps] > li::marker { font: 700 13px/1 var(--mono); }
+.bk :is([data-heading], [data-el="about"] > [data-name], h2, [data-el="beside"] > [data-el="name"]) { word-spacing: .14em; }
+/* The language */
+.bk [data-el="page"] h2 { padding: 6px 0 8px; font: 900 32px/33px var(--sans); text-transform: uppercase; letter-spacing: -.015em; } .bk [data-el="page"] h3 { margin-top: 14px; padding: 8px 0 2px; border-top: var(--row-rule) solid var(--ink); font: 800 17px/22px var(--sans); } .bk [data-el="page"] p { font-size: 17px; line-height: 25px; } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* A hand */
+.bk :is(button, a):active { background-color: var(--ink); color: var(--ground); } .bk :is([data-play], [data-sign]):active { background: none; color: inherit; } .bk [data-play]:active > :is([data-sign], [data-word]) { background: #161614; color: var(--orange); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; } .bk [data-by][aria-checked="true"]:focus-visible { outline-color: var(--orange); } .bk :is([data-all], [data-el="after"], [data-to][aria-current="true"], [data-to][aria-checked="true"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-orange); } .bk [data-play]:focus-visible { outline: 5px solid #161614; outline-offset: -5px; box-shadow: inset 0 0 0 9px #EFECE3; }
+/* the field has no space of its own at its start: the frame stands outside it, and not through the lens and the words */
+.bk [data-el="search"]:focus-visible { outline-offset: 2px; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

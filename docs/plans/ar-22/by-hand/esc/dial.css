@@ -1,0 +1,26 @@
+/* esc, the dial, the number and the fader: the pan of glass with a groove pressed round it, and the pearl of its sliders that runs in the groove. What is under the pearl is full of light.
+   From github.com/apcanario/esc at 167b026. The pan and its raised centre: style.css:43-53. The slider, its track, its fill, its pearl and the glow while it is held: front/parts.css:14-27. The numbers are in the face of the
+   titles: style.css, --font-display. */
+.v-name { font: italic 400 16px/16px var(--font-display); text-transform: lowercase; } .v-val { font: 400 23px/24px var(--font-display); letter-spacing: -.01em; }
+.v-groove { position: absolute; inset: 0; border-radius: 50%; background: var(--slider-track); box-shadow: var(--slider-track-shadow); border: var(--border) solid var(--line-sunk); }
+.v-light { position: absolute; z-index: 1; inset: 3px; border-radius: 50%; background: conic-gradient(from 225deg, var(--lit) calc(var(--at) * 270deg), transparent 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 12cqw), #000 calc(100% - 11.5cqw)); mask: radial-gradient(closest-side, transparent calc(100% - 12cqw), #000 calc(100% - 11.5cqw)); opacity: .82; }
+.v-disc { position: absolute; inset: 17cqw; border-radius: 50%; border: var(--border) solid var(--line); background: var(--disc), color-mix(in srgb, var(--c2) 42%, var(--b1)); box-shadow: var(--shadow); }
+:host([data-mode="light"]) .v-disc { background: var(--disc), var(--surface), color-mix(in srgb, var(--c1) 45%, var(--b1)); }
+.v-point, .v-thumb::before, .v-mark::before { content: ""; position: absolute; border-radius: 50%; border: var(--slider-thumb-border); background: var(--slider-thumb); box-shadow: var(--slider-thumb-shadow); }
+.v-hand { z-index: 1; } .v-point { left: calc(50% - 9.5cqw); top: -.5cqh; width: 19cqw; height: 19cqh; }
+/* the pearl knows where it points */
+.v-hand::after { content: ""; position: absolute; left: calc(50% - 1px); top: 21cqh; width: 2px; height: 9cqh; border-radius: 1px; background: var(--fg); opacity: .8; }
+.v-fader .v-groove, .v-scale .v-groove { inset: 0 19px; border-radius: var(--radius-pill); } .v-scale .v-groove { inset: -8px 13px; }
+.v-run { position: absolute; inset: 3px 22px; border-radius: var(--radius-pill); background: linear-gradient(0deg, var(--lit) calc(var(--to) - 3px), transparent 0); opacity: .82; } .v-scale .v-run { inset: -5px 16px; background: linear-gradient(0deg, var(--lit) calc(var(--to) + 5px), transparent 0); }
+.v-thumb::before { left: 13px; top: -1px; width: 30px; height: 30px; } .v-mark::before { left: 11px; top: -9px; width: 18px; height: 18px; }
+.v-meter { border-radius: var(--radius-pill); background: var(--slider-track); box-shadow: var(--slider-track-shadow); } .v-level { inset-inline: 4px !important; border-radius: 4px; background: linear-gradient(0deg, color-mix(in srgb, var(--c3) 70%, var(--lit)), var(--lit)); opacity: .85; } .v-peak { inset-inline: 3px !important; border-radius: 2px; background: var(--fg); }
+.v-slab { position: absolute; inset: 0; border-radius: var(--radius); border: var(--border) solid var(--line); background: var(--surface-calm); box-shadow: var(--shadow); }
+.v-digits { color: var(--fg); font: 400 54px/1 var(--font-display); letter-spacing: -.02em; caret-color: var(--accent); }
+/* held: the light glows, as that of its slider */
+:is(.v-point, .v-thumb, .v-mark)::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: var(--slider-glow), 0 0 0 3px var(--ring); opacity: 0; transition: opacity var(--time-release) ease; } .v-thumb::after { inset: 2px 16px; } .v-mark::after { inset: -9px 11px; }
+[data-down] :is(.v-point, .v-thumb, .v-mark)::after { opacity: 1; transition-duration: var(--time-press); } [data-down] :is(.v-light, .v-run) { opacity: 1; }
+[data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 2px solid var(--focus); outline-offset: 2px; } .v-dial, .v-fader, .v-number { border-radius: var(--radius); }
+.v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: var(--disabled-opacity); }
+@media (prefers-reduced-motion: reduce) { :is(.v-point, .v-thumb, .v-mark)::after { transition: none; } }
+/* the value beside a finger that covers it */
+.v::after { font: 400 23px/1 var(--font-display); background: var(--b1); border-radius: 13px; box-shadow: 0 0 0 1px currentColor; } :host([data-mode="light"]) .v::after { background: var(--lit); color: var(--on-lit); }

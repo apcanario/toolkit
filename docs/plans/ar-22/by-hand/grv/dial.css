@@ -1,0 +1,22 @@
+/* grv, the dial, the number and the fader: as they are in the app. A flat cap with an orange pointer and eleven ticks; the tempo in a dark window; a track with the colour of the instrument and a key as its thumb.
+   From github.com/apcanario/groovebox at 617f681. The dial: src/ui/components.tsx:193-243, src/style.css:3279-3305, :3896-3925. The tempo: src/ui/App.tsx:617, src/style.css:4056-4080. The fader: src/ui/components.tsx:360,
+   src/style.css:2374, :3318-3335. The meter: src/ui/components.tsx:578, src/style.css:4531-4546, :4668. The name and the value stand over the dial and not under it: that is of the part. */
+/* the colour of an instrument, as the app gives one to each */
+.v[data-hue="1"] { --c: var(--coral); } .v[data-hue="2"] { --c: var(--teal); } .v[data-hue="3"] { --c: var(--blue); } .v[data-hue="4"] { --c: var(--purple); } .v[data-hue="5"] { --c: var(--yellow); }
+.v-name { color: var(--mut); font-size: 12px; font-weight: 400; } .v-val { font-size: 17px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.v-face { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v-ticks { fill: none; stroke: color-mix(in srgb, var(--mut) 70%, var(--led) 30%); stroke-width: 2; } .v-cap { fill: var(--cap); }
+.v-point { position: absolute; left: calc(50% - 3.2cqw); top: 18cqh; width: 6.4cqw; height: 18cqh; border-radius: 4cqw; background: var(--orange); }
+.v-fader { border-radius: var(--r); background: var(--track); overflow: hidden; }
+.v-run { position: absolute; inset: 0; background: linear-gradient(0deg, var(--c) var(--to), transparent 0); }
+.v-thumb::before { content: ""; position: absolute; inset: 5px 4px; border-radius: 6px; background: linear-gradient(var(--led), var(--led)) 50% / 22px 1.5px no-repeat, var(--cap); }
+.v-meter { border-radius: 5px; background: var(--win); } .v-level { background: var(--c); } .v-peak { background: var(--orange); }
+.v-number { border-radius: var(--r); background: var(--win); overflow: hidden; } .v-digits { color: var(--wtx); font: 400 46px/1 var(--sans); letter-spacing: -.03em; caret-color: var(--orange); }
+.v-scale { background: linear-gradient(var(--wmut) 1.5px, transparent 1.5px) 100% 0 / 12px calc((100% - 1.5px) / 6) repeat-y, linear-gradient(var(--wline) 1.5px, transparent 1.5px) 100% 0 / 40px calc((100% - 1.5px) / 6) repeat-y; }
+.v-scale .v-run { display: none; } .v-mark::before { content: ""; position: absolute; inset: -2.5px 0; border-radius: 3px; background: var(--orange); }
+/* a finger on it: the cap, or the key, gets the edge of a key that is held */
+[data-down] > .v-dial .v-cap { stroke: var(--orange); stroke-width: 2; } [data-down] > .v-fader .v-thumb::before { box-shadow: 0 0 0 2px var(--orange); } [data-down] .v-mark::before { inset: -4px 0; box-shadow: 0 0 0 1.5px var(--wtx); }
+[data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .4; }
+/* the value beside a finger that covers it */
+.v::after { font: 500 17px/1 var(--sans); color: var(--wtx); background: var(--win); border-radius: 5px; box-shadow: 0 0 0 1px currentColor; }

@@ -1,0 +1,11 @@
+/* portfolio, the step grid: the plan of a piece of work, bars in orange on a ruled sheet. A beat begins at a black rule, and a black bar stands under the column of now.
+   From github.com/apcanario/portfolio at 5812129. The rules, the orange and the band: design/theme.css:200. The cross: tools/topo.py:600-625. The sheet with its bars and rules is that of this look: ../components.css, "Tabs". */
+.sg-name { font: 900 17px/1 var(--sans); font-stretch: 70%; text-transform: uppercase; }
+.sg-row { background: none; }
+.sg-step { background: none; color: var(--ink); font: 700 12px/1 var(--mono); box-shadow: inset 0 1px 0 var(--ink), 0 1px 0 var(--ink), inset 1px 0 0 color-mix(in srgb, var(--ink) 34%, transparent); isolation: isolate; align-items: start !important; justify-items: start !important; padding: 11px 0 0 12px !important; }
+.sg-step[data-first] { box-shadow: inset 0 1px 0 var(--ink), 0 1px 0 var(--ink), inset 3px 0 0 var(--ink); }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 5px 2px 4px 5px; } .sg-step[aria-pressed="true"] { color: var(--on-orange); } .sg-step[aria-pressed="true"]::before { background: var(--orange); border: 2px solid var(--x-edge); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: 3px; right: 0; bottom: 0; height: 8px; background: var(--ink); }
+.sg-step[data-down]::before { outline: 3px solid var(--ink); outline-offset: -3px; }
+.sg-step:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }

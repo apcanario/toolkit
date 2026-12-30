@@ -1,0 +1,12 @@
+/* grv, the step grid: as it is in the app. A key for each step; on, it is full of the colour of its voice; the one that plays now has a line of ink in its edge.
+   From github.com/apcanario/groovebox at 762b969. The cells and the line of now: src/ui/tabs/InstrumentTab.tsx:193, src/style.css:1086-1101 (.drumseq). On: src/style.css:89-97, :3158-3166. The first of a beat has ink on its key: src/style.css:4838-4845, and the round LED of the app: src/style.css:3222-3230.
+   The corner of 8 px: src/style.css:2472-2477. */
+.sg-row { --c: var(--coral); } .sg-row:nth-of-type(3n + 2) { --c: var(--yellow); } .sg-row:nth-of-type(3n) { --c: var(--blue); }
+.sg-name { font-size: 13px; font-weight: 600; }
+.sg-step { background: none; color: var(--ink); font: 700 13px/1 var(--sans); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 2px; border-radius: var(--r); background: color-mix(in srgb, var(--key) 62%, var(--body)); } .sg-step[data-first]::before { background: radial-gradient(circle, var(--ink) 2.500px, transparent 3px) 50% 6px / 8px 8px no-repeat, var(--key); }
+.sg-step[aria-pressed="true"] { color: var(--on); } .sg-step[aria-pressed="true"]::before { background: var(--c); } .sg-step[aria-pressed="true"][data-first]::before { background: radial-gradient(circle, var(--on) 2.500px, transparent 3px) 50% 6px / 8px 8px no-repeat, var(--c); }
+.sg-step[data-now]::after { content: ""; position: absolute; inset: 2px; border-radius: var(--r); box-shadow: inset 0 0 0 3px var(--ink); } .sg-step[data-now][aria-pressed="true"]::after { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4.500px var(--on); }
+.sg-step[data-down]::before { box-shadow: 0 0 0 2px var(--orange); }
+.sg-step:focus-visible { outline: 2.500px solid var(--ink); outline-offset: -1px; border-radius: 10px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }
