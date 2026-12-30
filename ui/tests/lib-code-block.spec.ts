@@ -58,6 +58,21 @@ test('new text is marked anew, another language stays plain, and a block that go
   await page.evaluate(() => (window as any).one('[data-part="code-block"]').remove());
   await expect.poll(() => marked(page)).toEqual([]);
 });
+/** The words of all marks, also of a block that is out of the page. */
+const kept = (page: Page) => page.evaluate(() => [...(CSS as any).highlights].reduce((n: number, [, all]: [string, Set<Range>]) => n + all.size, 0) as number);
+for (const shadow of [false, true]) test(`after stop() a block that goes keeps no mark${shadow ? ', also when the host of its shadow root goes' : ''}`, async ({ page }) => {
+  await open(page, block('js', 'let a = 1;'), { shadow });
+  expect(await kept(page)).toBe(2);
+  await page.evaluate(shadow => { (window as any).stop(); if (shadow) document.getElementById('host')!.remove(); else (window as any).one('[data-part="code-block"]').remove(); }, shadow);
+  await expect.poll(() => kept(page)).toBe(0);
+});
+test('a shadow host that goes and comes back has its marks again, one time each', async ({ page }) => {
+  await open(page, block('js', 'let a = 1;'), { shadow: true });
+  await page.evaluate(() => { const host = document.getElementById('host')!; (window as any).kept = host; host.remove(); });
+  await expect.poll(() => kept(page)).toBe(0);
+  await page.evaluate(() => document.body.append((window as any).kept));
+  await expect.poll(() => marked(page)).toEqual(['keyword let', 'number 1']);
+});
 test('a code in two pieces of text, as a framework writes it, is read as one', async ({ page }) => {
   await open(page, block('js', ''));
   await page.evaluate(() => (window as any).one('[data-el="text"]').replaceChildren('let abc = "one', ' two"; ret', 'urn'));

@@ -7,6 +7,10 @@ import { wordsOf } from './code-words.js';
 
 const PART = 'code-block';
 const drawn = new WeakMap(); // part -> [highlight, range] of each word that is marked
+// The parts that were painted, held weakly. A highlight holds its ranges, and they hold their text: so a part that is out of the page gives its marks up, and takes them again when it is back.
+// The library cannot say when: after stop() it says nothing, and it does not see that the host of a shadow root goes. So the changes of the page are looked at here.
+const painted = new Set(), refs = new WeakMap(), away = new WeakSet();
+let seen;
 
 function clear(el) {
   for (const [highlight, range] of drawn.get(el) ?? []) highlight.delete(range);
@@ -16,7 +20,27 @@ function clear(el) {
 /** One highlight for each kind and for all parts: its name is `a-source-<kind>`, and the drawing gives it the colour. */
 const highlightOf = kind => { const name = `a-source-${kind}`; if (!CSS.highlights.has(name)) CSS.highlights.set(name, new Highlight()); return CSS.highlights.get(name); };
 
+function look() {
+  for (const ref of painted) {
+    const el = ref.deref();
+    if (!el) painted.delete(ref);
+    else if (!el.isConnected && drawn.has(el)) { clear(el); away.add(el); }
+    else if (el.isConnected && away.has(el)) paint(el);
+  }
+}
+
+/** Look at the document, and at each shadow root that the part stands in. */
+function watch(el) {
+  if (!refs.has(el)) refs.set(el, new WeakRef(el));
+  painted.add(refs.get(el));
+  seen ??= new MutationObserver(look);
+  const roots = [el.ownerDocument];
+  for (let root = el.getRootNode(); root.host; root = root.host.getRootNode()) roots.push(root);
+  for (const root of roots) seen.observe(root, { subtree: true, childList: true });
+}
+
 function paint(el) {
+  away.delete(el);
   clear(el);
   const code = named(el, 'text');
   if (!code) return;
@@ -27,6 +51,7 @@ function paint(el) {
   const numbers = named(el, 'numbers');
   if (numbers) numbers.setAttribute('data-lines', Array.from(text.replace(/\n$/, '').split('\n'), (_, i) => i + 1).join('\n'));
   if (!globalThis.CSS?.highlights) return;
+  watch(el);
   const made = [];
   let at = 0; // the node in which the last word began: the words come in order
   const place = (offset, end) => {
@@ -45,4 +70,4 @@ function paint(el) {
   drawn.set(el, made);
 }
 
-define(PART, { sync: paint, gone: clear });
+define(PART, { sync: paint });
