@@ -1300,3 +1300,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 28 rules of drawing and none in a theme; 36 planted faults, each found (`docs/plans/ar-18/faults-ar33.mjs`); 22 before the blind review.
 - **Went wrong:** the first tile was too low for the example, and the front check called each word above the end of the list cut. The field got its height a frame after the dense size, and the check read its words at the old place. On GitHub the board was red: a tile of 200 px held a list of 500, and a rule of an app for `p` coloured the words of a message. The first was seen by no check of one component. A blind review then found three errors that 38 green tests had not: a history of 200 messages was read out as one text of 2,888 letters, older messages at the top moved the place by 1,338 px for 20, and the field stayed 149 px high after the app emptied it. The tests had written one message at a time and typed each value.
 - **Picture:** `docs/plans/ar-33/390.jpg`
+
+### TK-65: the tests of the board on six machines
+- **Changed:** nothing that a person sees. The tests of the library and the board run in six parts at the same time, and not in four.
+- **Decision:** two machines more. Lost: a better cut in four, for the slow machines of GitHub took a part over 15 minutes with any cut; and a higher limit.
+- **Numbers:** 4,193 tests before and after; a part took 11.4 to 19.8 minutes in the five green runs of main before. The new cut: `ui/tests/times.json`.
+- **Went wrong:** with the old seconds the longest of the six parts had 1.4 times the work of the shortest, for seven files of tests had no time yet. The parts are cut again by five runs.
+- **Picture:** none.
