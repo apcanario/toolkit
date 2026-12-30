@@ -370,6 +370,17 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (min-width: 720px) {
 :where(:root, [data-mode], [data-size]) { --a-plan-side: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 2fr) minmax(0, 3fr); }
 }
+@layer art {
+:root:root :where([data-art]):where(:not([class])) { position: absolute !important; pointer-events: none !important; inset: 0; z-index: -1; display: block; margin: 0; overflow: clip; contain: layout style; }
+:root:root :where([data-part]:has(> [data-art])):where(:not([class])) { position: relative; isolation: isolate; }
+:root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { width: var(--a-main-wide); }
+@media (prefers-reduced-motion: reduce) {
+:root:root :where([data-art]):where(:not([class])), :root:root :where([data-art]):where(:not([class]))::before, :root:root :where([data-art]):where(:not([class]))::after, :root:root :where([data-art] *):where(:not([class])), :root:root :where([data-art] *):where(:not([class]))::before, :root:root :where([data-art] *):where(:not([class]))::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+:root:root :where([data-art]):where(:not([class])) { display: none !important; }
+}
+}
 :root:root :where([data-part="button"]):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--button-move, background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); min-height: var(--a-main-high, var(--a-hit)); padding-inline: var(--a-main-pad, calc((16 - 6 * var(--a-dense)) * var(--a-unit))); border-radius: var(--a-corner-main, var(--a-corner-control)); font-family: var(--a-font-main, var(--a-font-control)); font-size: var(--a-size-main, var(--a-size-control)); font-weight: var(--a-weight-main, var(--a-weight-control)); justify-content: var(--a-main-spread); }
 :root:root :where([data-part="button"][data-kind="main"]:not([data-sign])):where(:not([class]))::before { content: var(--a-main-sign); order: var(--a-main-sign-at); flex: none; width: var(--a-main-sign-size); height: var(--a-main-sign-size); background: currentColor; clip-path: var(--a-sign-main); }

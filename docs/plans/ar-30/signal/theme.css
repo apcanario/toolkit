@@ -1,0 +1,103 @@
+/* signal: the scale of a receiver. The marks turn, and one needle stands still.
+   Three means, and no other one: a black slab under a large title, marks on a scale (a dial, or a ruler at an edge), and one loud colour, which is only the needle and the key that goes first.
+   All stands on a grid of 8. --a-room is the one margin of the large things. */
+:root {
+  /* colours */
+  --a-ground: var(--ground); --a-ink: var(--text); --a-accent: var(--loud); --a-on-accent: var(--on-loud); --a-mark: var(--loud);
+  --a-line: color-mix(in srgb, var(--text) 24%, var(--ground)); --a-veil: color-mix(in srgb, var(--ground) 86%, transparent);
+  /* letters: the text is quiet, a title is large, heavy and tight */
+  --a-font: var(--face); --a-weight-head: 600; --a-track-head: -.055em; --a-leading-head: .92; --a-weight-control: 600; --a-track-number: -.05em; --a-weight-number: 600;
+  --a-size-sheet: clamp(56px, 15.5vw, 96px); --a-size-page: clamp(44px, 13.5cqi, 144px); --a-size-error: clamp(28px, 7.6cqi, 96px); --a-size-panel: clamp(32px, 8cqi, 56px);
+  /* the main key */
+  --a-main-wide: 100%; --a-main-high: calc(72px - 32px * var(--a-dense)); --a-size-main: calc(24px - 8px * var(--a-dense)); --a-weight-main: 600; --a-main-spread: space-between; --a-main-sign: "";
+  /* arrangement */
+  --a-sheet-wide: 1200px; --a-sheet-plan: var(--a-plan-stack); --a-page-words: 100%; --a-keys-full: 1;
+  --a-art: sheet:not([data-el="view"]), nothing-here, button[data-kind="main"]:not([data-sign]), button[data-sign="play"];
+  /* names of this theme */
+  --a-room: 24px;
+  --a-ruler: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 40px) 0 0 / 100% 16px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) 0 0 / 100% 8px no-repeat;
+}
+@media (min-width: 900px) { :root { --a-room: 40px; --a-size-sheet: clamp(64px, 7.6vw, 94px); --a-sheet-plan: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 1fr) minmax(0, 1fr); } }
+
+[data-el="heading"], [data-el="title"] { hyphens: auto; }
+/* a name in a panel (record-facts, history) stays small; what opens and what is empty is large */
+[data-part="dialog"], [data-part="nothing-here"] { --a-size-head: clamp(40px, 11cqi, 64px); }
+[data-part="side-panel"] > [data-el="head"] > [data-el="heading"] { font-size: calc(40px - 14px * var(--a-dense)); line-height: 1.1; }
+/* the first letter of a large title has air of its own: so it stands on the edge of the words under it */
+[data-part="page-head"] [data-el="title"], [data-part="nothing-here"] > [data-el="title"] { margin-inline-start: -.04em; }
+
+/* where the main key stands beside others, or a small box holds it, it is lower */
+[data-part="error-page"] { --a-main-high: 48px; } [data-part="form-steps"] { --a-main-high: 48px; --a-main-wide: auto; --a-size-main: 18px; }
+[data-part="error-page"] > [data-el="title"]:focus-visible { outline-offset: 4px; }
+[data-part="plan"] { --a-main-high: 44px; --a-main-wide: auto; --a-size-main: 17px; }
+[data-part="top-bar"], [data-part="plan"], [data-part="switch-field"] { --a-weight-control: 400; }
+
+/* small things that the plain drawing leaves too weak or too wide */
+[data-part="top-bar"] { --a-size-control: 15px; }
+[data-part="switch-field"] { --a-size-field: 17px; --a-field-air: 3px; }
+[data-part="switch-field"] [data-el="input"][aria-invalid="true"]:not(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+[data-part="huge-table"] [data-el="grid"] :is(th, td) { font-size: calc(15px - 2px * var(--a-dense)); }
+[data-part="time-field"] > [data-el="input"] { font-weight: 600; font-size: calc(20px - 4px * var(--a-dense)); }
+[data-part="history"] { --a-size-head: 23px; }
+
+/* ---- The dial round the sign of a main key, and round a key to play. A hand turns it by one mark, a press by three ---- */
+[data-part="button"][data-kind="main"]:not([data-sign]) { gap: 32px; padding-inline: 20px calc(var(--a-main-high) / 2 - 8px); }
+[data-part="button"]:is([data-kind="main"], [data-sign="play"]) > [data-art] { background: repeating-conic-gradient(from -1.5deg, currentColor 0 3deg, transparent 3deg 15deg); border-radius: 50%; -webkit-mask: radial-gradient(closest-side, transparent 76%, #000 calc(76% + .5px)); mask: radial-gradient(closest-side, transparent 76%, #000 calc(76% + .5px)); transition: rotate 240ms var(--a-ease); }
+[data-part="button"][data-kind="main"] > [data-art] { inset: 50% 0 auto auto; inset-inline: auto calc(var(--a-main-high) / 2 - 20px); width: 40px; height: 40px; margin-top: -20px; }
+[data-part="button"][data-sign="play"] { width: 56px; min-height: 56px; aspect-ratio: 1; border-radius: 50%; border-color: transparent; }
+[data-part="button"][data-sign="play"] > [data-art] { inset: 0; }
+@media (hover: hover) { [data-part="button"]:hover > [data-art] { rotate: 15deg; } }
+[data-part="button"]:active > [data-art] { rotate: 45deg; }
+
+@container (max-width: 260px) { [data-part="button"][data-kind="main"] { --a-main-high: 44px; --a-main-wide: auto; --a-size-main: 16px; gap: 20px; padding-inline-start: 14px; } }
+
+/* ---- The sheet: a slab with the title and the dial, and beside it, on a phone under it, a quiet plate to write on ---- */
+[data-part="sheet"] { --a-slab-room: 152px; }
+[data-part="sheet"] > [data-el="heading"] { padding-block: var(--a-room) 24px; padding-inline: calc(var(--a-room) - .05em) 24px; color: var(--on-slab); }
+[data-part="sheet"] > [data-el="close"] { justify-self: start; align-self: start; margin: 0 var(--a-room) var(--a-slab-room); --a-focus: var(--on-slab); color: var(--on-slab); background: var(--slab); border-color: var(--on-slab); }
+[data-part="sheet"] > [data-el="body"] { display: flex; flex-direction: column; padding: var(--a-room); gap: 16px; background: var(--ground); border: 0; }
+[data-part="sheet"] > [data-el="body"] > [data-kind="main"] { margin-top: auto; }
+[data-part="sheet"] > [data-art] { --a-dial: clamp(320px, 92vw, 600px); background: var(--slab); color: var(--marks); }
+[data-part="sheet"] > [data-art] svg { position: absolute; width: var(--a-dial); height: var(--a-dial); inset-inline-end: calc(var(--a-dial) / -2); top: calc(300px - var(--a-dial) / 2); }
+[data-part="sheet"] > [data-art] g { animation: signal-turn 240s linear infinite; }
+[data-part="sheet"] > [data-art] g + g { animation-duration: 160s; animation-direction: reverse; }
+[data-part="sheet"] > [data-art] .needle { color: var(--loud); }
+[data-part="sheet"] > [data-art]:dir(rtl) svg { scale: -1 1; }
+@keyframes signal-turn { to { rotate: 360deg; } }
+@media (min-width: 900px) {
+  [data-part="sheet"]:not([data-el="view"]) { min-height: min(680px, 100dvh - 40px); }
+  [data-part="sheet"] > [data-art] { --a-dial: 860px; }
+  [data-part="sheet"] > [data-art] svg { top: auto; bottom: calc(var(--a-dial) / -2); inset-inline-end: calc(50% - var(--a-dial) / 2); }
+}
+
+/* a phone that lies on its side: a small slab, so the words under it have their room */
+@media (max-height: 560px) {
+  [data-part="sheet"] { --a-size-sheet: 40px; --a-room: 20px; --a-slab-room: 20px; }
+  [data-part="sheet"] > [data-el="heading"] { padding-block: 16px 12px; }
+  [data-part="sheet"] > [data-art] { --a-dial: 220px; }
+  [data-part="sheet"] > [data-art] svg { top: 20px; bottom: auto; }
+}
+
+/* ---- The dialog: the slab is its head, with the ruler at the foot ---- */
+[data-part="dialog"] > [data-el="head"] { position: relative; padding: 24px 0 40px; color: var(--on-slab); background: var(--slab); --a-focus: var(--on-slab); border: 0; }
+[data-part="dialog"] > [data-el="foot"] > [data-part="button"]:not([data-kind="main"]) { justify-content: flex-start; padding-inline: 20px; }
+[data-part="dialog"] > [data-el="head"] > * { color: inherit; }
+[data-part="dialog"] > [data-el="head"] > [data-el="heading"] { padding-inline-start: calc(20px - .04em); }
+[data-part="dialog"] > [data-el="head"]::after { content: ""; position: absolute; inset: auto 0 0; height: 16px; background: var(--a-ruler); scale: 1 -1; color: var(--on-slab); pointer-events: none; }
+
+/* a key on the slab: its hand and its press */
+@media (hover: hover) { :is([data-part="sheet"] > [data-el="close"], [data-part="dialog"] > [data-el="head"] > [data-el="close"]):hover { background: color-mix(in srgb, var(--on-slab) 24%, var(--slab)); } }
+:is([data-part="sheet"] > [data-el="close"], [data-part="dialog"] > [data-el="head"] > [data-el="close"]):active { color: var(--slab); background: var(--on-slab); }
+
+/* ---- The head of a page: the ruler under the largest title, and the needle at its start ---- */
+[data-part="page-head"] { position: relative; padding-bottom: 32px; border: 0; --a-main-high: 48px; }
+[data-part="page-head"] :is([data-el="about"], [data-el="actions"]) { margin-top: 4px; }
+[data-part="page-head"] [data-part="button"] { min-height: 48px; }
+@container (max-width: 400px) { [data-part="page-head"] { padding-bottom: 18px; --a-main-high: 44px; --a-size-main: 18px; } [data-part="page-head"] [data-part="button"] { min-height: 44px; } [data-part="page-head"] [data-el="title"] { font-size: 34px; } [data-part="page-head"] :is([data-el="about"], [data-el="actions"]) { margin-top: 0; } }
+[data-part="page-head"]::after { content: ""; position: absolute; inset: auto 0 0; height: 16px; background: linear-gradient(var(--loud), var(--loud)) 0 0 / 4px 100% no-repeat, var(--a-ruler); pointer-events: none; }
+
+/* ---- Nothing here: a quarter of a dial in the corner, as behind a sheet ---- */
+[data-part="nothing-here"] { padding-block: 20px; }
+[data-part="nothing-here"] > [data-art] { --a-dial: 192px; container-type: size; }
+[data-part="nothing-here"] > [data-art]::before { content: ""; position: absolute; width: var(--a-dial); height: var(--a-dial); bottom: calc(var(--a-dial) / -2); inset-inline-end: calc(var(--a-dial) / -2); border-radius: 50%; background: repeating-conic-gradient(from -.4deg, var(--line) 0 .8deg, transparent .8deg 5deg); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 72.5%); mask: radial-gradient(closest-side, transparent 72%, #000 72.5%); }
+@container (min-width: 720px) { [data-part="nothing-here"] > [data-art]::before { --a-dial: 320px; } }

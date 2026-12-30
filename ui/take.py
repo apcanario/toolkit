@@ -339,7 +339,7 @@ def over(home: str, there) -> str | None:
 
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART, sheet: str = "theme.css") -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
+    return "".join(weighed(read(p), page=page, apart=apart) for p in [f"{DRAW}/names.css", f"{PATH}/art.css", *(f"{DRAW}/{p}.css" for p in drawings(parts))]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
 
 
 def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[str, bytes]:
@@ -404,7 +404,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
         own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
         its = re.compile(rf"--({own})(?![\w-])")
-        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
+        mine = lambda name: "" if name not in source.there else its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)      # an older version has no art.css
         css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
         out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()

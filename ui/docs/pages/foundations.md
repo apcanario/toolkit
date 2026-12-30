@@ -36,7 +36,7 @@ A control is drawn for a finger: 44 px. A desktop app with long lists has a seco
 
 ## Motion
 
-A change of state is a short transition. Nothing moves at rest. When a person asks for less motion, nothing goes from place to place: a change is light only.
+A change of state is a short transition. Nothing moves at rest, but for the drawing of a wild theme behind the words. When a person asks for less motion, nothing goes from place to place: a change is light only.
 
 ## Focus
 

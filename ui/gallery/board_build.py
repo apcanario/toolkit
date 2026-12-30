@@ -248,7 +248,7 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     if not parts:
         return {}, ""
     nested = [p for p in there if any(f'data-part="{p}"' in bare[q] for q in parts)]
-    used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css")
+    used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css") + (read(f"{board_base.PATH}/art.css") if p == "names" else "")
     # what base_of() of board_base.py puts together, with a mark before each piece
     css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
     css += "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False)

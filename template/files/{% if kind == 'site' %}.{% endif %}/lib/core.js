@@ -89,7 +89,7 @@ export function afterReset(e, run) { const one = { e, run }; owed.add(one); setT
 export const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
 
 // The place for art: an <i data-art> as the last child of each part that the look names in --a-art, as `--a-art: sheet, button[data-kind="main"]`. The look fills it with CSS, or with its draw.js.
-// It is inert: nobody hears it, no key goes into it and no press ends on it. lib.css takes it out of the layout. With no such name there is none, and a part costs one question.
+// It is inert: nobody hears it, no key goes into it and no press ends on it. The base takes it out of the layout (art.css). With no such name there is none, and a part costs one question.
 const ART = 'data-art', ASKED = new WeakMap(), ARTS = new WeakMap();
 let drawings;
 /** What the look asks for, as a selector: read one time for a root, and again with sync(document). In a shadow root the names stand on the place of a part, which can come later. */
@@ -105,7 +105,7 @@ function adorn(el, root) {
   if (!names && !own) return;
   // an old markup in its cell is drawn by hand, and has no such place
   const cell = el.closest('[data-cell]');
-  if (!names || !el.matches(names) || cell && !el.closest('[data-place]') && !cell.querySelector(':scope > [data-place]')) return unart(el);
+  if (!names || !el.matches(names) || el.matches('dialog[data-el="view"]') /* the large picture is a sheet too: a drawing would cover it */ || cell && !el.closest('[data-place]') && !cell.querySelector(':scope > [data-place]')) return unart(el);
   if (own?.art.parentNode !== el) {
     unart(el);
     for (const one of [...el.children]) if (one.hasAttribute(ART)) one.remove(); // the part is a copy of another one, with its art
