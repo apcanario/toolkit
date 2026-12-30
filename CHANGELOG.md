@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
-TK-50 · 2026-12-29 · 18:12 to 00:42 UTC (30 December) · 6 h 30 min (1 h 18 min of it a wait for the checks and for Pedro's yes)
+TK-50 · 2026-12-29 · 18:12 to 01:25 UTC (30 December) · 7 h 13 min (1 h 38 min of it a wait for the checks and for Pedro's yes)
 - **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
 - **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
 - **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
@@ -10,6 +10,7 @@ TK-50 · 2026-12-29 · 18:12 to 00:42 UTC (30 December) · 6 h 30 min (1 h 18 mi
 - **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+- **The test of the lines of the documentation site** (`ui/tests/lib-docs.spec.ts`) no longer takes two lines beside each other for one when they are not at the same height. With AR-22.2 it said that a tab's line ended in the air, and it did not.
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
