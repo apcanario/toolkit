@@ -13,8 +13,8 @@
 [data-part="thread"] [data-el="years"] > [data-view="in"] { content-visibility: visible; contain: layout style paint; }
 /* the line: a piece in each row, so that it is as long as the thread is */
 [data-part="thread"] [data-line] { position: absolute; z-index: 0; left: var(--thread-x); top: 8px; bottom: 8px; width: 0; pointer-events: none; }
-/* a year: the whole row is the button */
-[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: var(--thread-high); touch-action: manipulation; cursor: pointer; }
+/* a year: the whole row is the button. It is as high as --thread-high, and with large text as its four lines need: 5em is no more than 96 px with letters of up to 19 px */
+[data-part="thread"] [data-open] { position: relative; z-index: 1; box-sizing: border-box; display: block; width: 100%; height: max(var(--thread-high), 5em); touch-action: manipulation; cursor: pointer; }
 [data-part="thread"] [data-open] * { pointer-events: none; }
 [data-part="thread"] [data-stem] { position: absolute; left: var(--thread-x); top: 50%; width: calc(var(--thread-side) * var(--thread-long)); height: 0; transform-origin: 0 0; }
 [data-part="thread"] [data-disc] { position: absolute; box-sizing: border-box; left: calc(var(--thread-x) + var(--thread-side) * var(--thread-long) - var(--thread-r)); top: calc(50% - var(--thread-r)); width: calc(2 * var(--thread-r)); height: calc(2 * var(--thread-r)); border-radius: 50%; }
