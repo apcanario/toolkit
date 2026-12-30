@@ -9,7 +9,9 @@ const topOf = menu => { while (parentOf(menu)) menu = parentOf(menu); return men
 const itemsOf = menu => all(menu, ITEM).filter(item => item.closest(MENU) === menu && !item.hidden && !item.disabled);
 const wordsOf = item => (item.getAttribute('aria-label') ?? item.textContent).trim();
 const rtl = el => getComputedStyle(el).direction === 'rtl';
-const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu))); // one level below, and no more
+/** In a menu-bar, at any level: there a menu has as many levels as the app writes, and the arrows go on to the next name of the bar (menu-bar.js). */
+const inBar = menu => !!topOf(menu).parentElement?.closest('[data-part="menu-bar"]');
+const shared = listens(PART, menu => !!parentOf(menu) && !!parentOf(parentOf(menu)) && !inBar(menu)); // else one level below, and no more
 let rest;
 const named = new WeakMap(); // menu -> the button that gave it its name
 /** The name of a menu is that of its button, or of the words that name the button (a tooltip): nobody follows two steps. One menu for many buttons has the name of the one that opens it. A name of the app stays. */
@@ -65,7 +67,7 @@ define(PART, {
       // the focus goes on from the button, as if the menu had not been there
       if (key === 'Tab') return hide(topOf(menu));
       let to;
-      if (key === ahead) { if (below && !isOff(item)) openMenu(below, item); } else if (key === back) { if (parentOf(menu)) hide(menu); }
+      if (key === ahead) { if (below && !isOff(item)) openMenu(below, item); else if (inBar(menu)) return; } else if (key === back) { if (parentOf(menu)) hide(menu); else if (inBar(menu)) return; }
       else if (key.length === 1 && key !== ' ') { const from = [...list.slice(at + 1), ...list.slice(0, at + 1)]; to = from.find(one => wordsOf(one).toLowerCase().startsWith(key.toLowerCase())); if (!to) return; }
       else { const goal = { ArrowDown: (at + 1) % n, ArrowUp: (Math.max(at, 0) - 1 + n) % n, Home: 0, End: n - 1 }[key]; if (goal === undefined) return; to = list[goal]; }
       e.preventDefault();

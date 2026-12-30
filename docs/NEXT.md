@@ -15,6 +15,18 @@
 - Backlog, a find: in `portfolio` a quiet button has the same line as the second one, for its weak line is the full ink. It was so in the other components before this row.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**One-time code, skip link, menu bar (2026-12-29, step AR-28):** three new components in four themes. What was decided and what lost: `docs/plans/ar-28/README.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/ar-28/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
+- **Next of AR-24.9:** coloured code, layout, chat. The ten other themes draw the three from their values when the board knows them.
+- **For AR-24.5 (forced colours):** in esc a menu has a picture as its ground, and forced colours leave it none: a level that lies over another one shows the words of both. In a `menu-bar` it is repaired (`ui/lib/draw/menu-bar.css`, with `!important`); a plain `menu` with a level below, and the other boxes in that rule of `ui/fronts/esc/theme.css`, are not.
+- **After a new component,** three things are made by a script and stop the checks when they are old: `python3 template/carry.py`, `python3 design/md/make.py`, `python3 ui/gallery/board_build.py --one-file`; and some pages of `docs/plans/` (their `build.py --check` says it). The README of the library does not name them.
+- **For a table of planted faults of a new step:** the tests take it with `require()`, so it has no `import.meta` and no `await` outside of a function (`docs/plans/ar-18/faults-ar28.mjs` is a model). With either one each fault is "missed".
+- Backlog, a find: `docs/plans/ar-18/faults-4.mjs` misses its faults 13 and 63: what they change stands no more as they say. Not looked at.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `prove.mjs` still want the markup that themes had before the one markup, so the page of `guides.html` cannot be made again. The pairs in `which.md` are read as before.
+- Backlog, a find: `docs/plans/ds-4/theming.html` and `ds-5a/install.html` are older than their sources on `main`, and no test says so.
+- `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Not seen: a real phone that offers a code, a person with a screen reader, Safari and Firefox. WebKit runs the new tests in the nightly run.
+
 **A component writes its own markup (2026-12-29, step AR-24.2):** `make(words)` of `dialog`, `combobox` and `breadcrumbs`. How a page uses it: `ui/docs/pages/first-component.md`, "With no markup at all". No version.
 - **Waits for Pedro:** the merge.
 - **After AR-22.2: the links between a tab and its panel.** `tabs` gets its one markup there. Then `make()` of `tabs`, from a list of names and what is in each panel, writes the ids that tie the two.

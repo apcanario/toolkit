@@ -1,0 +1,28 @@
+{
+  "part": "skip-link",
+  "group": "navigation",
+  "source": "Technique G1 of WCAG 2.2, and the comparison with other kits of 28 December 2026 (AR-24.9): Carbon has it. The element `skip` of `top-bar` did the same before, for that bar alone",
+  "elements": {
+    "skip-link": "a native link to the id of the content (href=\"#content\"), the first thing in the page that takes the focus. It is the part",
+    "content": "not of the part: what the link names, as a rule a native main with that id. It needs no tabindex"
+  },
+  "layout": "skip-link.css: over the start of the page, on top of a bar that stays there. It takes no room",
+  "states": {
+    "rest": "not seen, and a screen reader finds it",
+    "hover": ":hover, while it has the focus",
+    "focus": ":focus: it is seen, also after a script gave it the focus",
+    "pressed": ":active",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": { "click": "native. preventDefault() leaves the jump to the app" },
+  "types": { "element": "HTMLAnchorElement" },
+  "keys": {
+    "Tab": "the first one in the page brings the focus here, and shows it; the next one goes on into the navigation. After Enter it goes on in the content",
+    "Enter": "the focus goes to the content, and the page with it"
+  },
+  "rule": "the focus goes to the content, and not only the page: else the next Tab would be back in the navigation. The head of the content stands under a bar that sticks when the page gives scroll-padding-top, as top-bar.css does. A key held with the press (a new tab) stays with the browser. Before the script runs the link is the browser's own",
+  "sets": ["tabindex=\"-1\" on the content, at the first jump, when it has none"],
+  "controlled": "nothing to draw: the same with data-controlled",
+  "front_draws": ["a ground and an ink that stand out of what is under it, in light and in dark: text at 4.5:1", "a focus mark with 3:1 against its ground", "a hit area of 44 by 44 px or more, 24 or more when dense", "no opacity and no place: these are the library's"],
+  "library_never": ["makes the link", "writes the address of the page anew", "finds the content by itself: the link names it"]
+}

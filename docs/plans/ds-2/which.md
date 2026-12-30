@@ -10,6 +10,9 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | goes to another page or another address | link |
 | does what cannot be taken back | danger |
 | picks one of some actions behind one button | menu |
+| looks for one of twenty or more commands of a program, by its kind | menu-bar |
+| comes to a page by keyboard, and wants to be past its links | skip-link |
+| types a short code that came in a message | one-time-code |
 | does the usual thing with one press, and sees that there are other ways | split-button |
 | does something with one of many things, with the right button of the mouse | right-click |
 | opens a small box beside its button, and goes on with the page | popover |
@@ -243,6 +246,7 @@ Ask the question. The first answer is the part at the left.
 | questions, disclosure | Must the question stay in view? | questions | disclosure: the line that one taps opens |
 | menu, popover | Are there items alone, and no field and no text? | menu | popover: anything can stand in it |
 | menu, toolbar | Does a person take them again and again, and is there a row for them? | toolbar: what does not fit is in its menu | menu: one button for all |
+| menu, menu-bar | Is it one thing with a few actions, and not a whole program? | menu | menu-bar: a row of names, with a menu behind each |
 | toolbar, button | Are there three or more, side by side? | toolbar: one stop of the keyboard | button |
 | combobox, select | Does a person type to find it, among more than about thirty? | combobox: the list gets shorter | select: the browser shows all of them |
 | multiselect, combobox | Can more than one be right? | multiselect: a tick each, and the list stays open | combobox: the list closes, and its words stand in the field |
@@ -250,6 +254,9 @@ Ask the question. The first answer is the part at the left.
 | tag-field, tag | Does one type to find the next one? | tag-field | tag: the words stand alone, over a list or at a record |
 | multiselect, checkbox | Are there more than about ten? | multiselect | checkbox: all of them are in sight |
 | top-bar, drawer | Are there seven pages or less, and no groups? | top-bar: seen at once, and folded when there is no room | drawer: a list at the side, with groups that fold |
+| top-bar, menu-bar | Are they pages, and not commands? | top-bar: a page is a link | menu-bar: it does something |
+| top-bar, skip-link | Does the page have that bar? | top-bar: the link is in it | skip-link: for a page with no such bar |
+| field, one-time-code | Did the value come a minute ago in a message, and is it used one time? | one-time-code | field: for all else that one types |
 | side-nav, top-bar | Are there more than seven main pages, or groups of them? | side-nav | top-bar: a row takes no width from the page |
 | side-nav, drawer | Has each main page a picture that people know? | side-nav: it folds to them | drawer: a site or a course, with words alone |
 | breadcrumbs, ladder | Do the steps stand one in the other? | breadcrumbs: the way up | ladder: one is done after the other |

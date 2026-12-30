@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/skip-link.css">
+<style>[data-part="skip-link"] { padding: 14px 20px; background: #000; color: #fff }</style>
+
+<nav aria-label="Pages"><a href="#today">Today</a> <a href="#orders">Orders</a> <a href="#people">People</a></nav>
+<a data-part="skip-link" data-el="skip-link" href="#content">To the content</a>
+<main data-el="content" id="content"><h1>Orders</h1></main>
+
+<script type="module">
+import './lib/skip-link.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
