@@ -424,7 +424,7 @@ class Site(unittest.TestCase):
             ("a place that is not in the page", text("parts/tabs.html", 'href="#how-to-use-it"', 'href="#how-to-use"'), "names a place"),
             ("an address from the root", text("index.html", 'href="site.css"', 'href="/site.css"'), "begins at the root"),
             ("a script of another host", text("foundations.html", 'src="js/page.js"', 'src="https://cdn.test/page.js"'), "of another host"),
-            ("a style that asks another host", text("site.css", "body {", "@import 'https://cdn.test/a.css'; body {"), "asks another host"),
+            ("a style that asks another host", text("site.css", "body{", "@import 'https://cdn.test/a.css'; body{"), "asks another host"),
             ("two times one id", text("parts/tabs.html", 'id="how-to-use-it"', 'id="live"'), "two times"),
             ("a tag that is not closed", text("which.html", "</section>", ""), "closes"),
             ("no twin", lambda at: (at / "which.md").unlink(), "no twin"),

@@ -1357,6 +1357,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### WP-4: armory gets an icon
 - **Changed:** a white a on black stands in the tab of the browser, where an empty globe was. A phone and a search engine have what they ask for too.
 - **Decision:** the files stand at the root of the one site that has the domain. Lost: an icon in each copy of the pages, for a copy stands in a site that has its own.
-- **Numbers:** a page of a component goes from 83.7 to 84.3 kB with gzip (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
-- **Went wrong:** the small browser of the tests asks for no icon, so it did not see its weight. A full one did, and one page was at its limit: remarks in the scripts made the room.
+- **Numbers:** a page of a component goes from 89.3 to 89.4 kB with gzip, the icon counted (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
+- **Went wrong:** the small browser of the tests asks for no icon, so it did not see its weight. A full one did, and two pages were at their limit: spaces and remarks in the scripts and the style sheet made the room.
 - **Picture:** `docs/plans/wp-4/tabs.jpg`

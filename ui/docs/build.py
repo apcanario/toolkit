@@ -835,11 +835,12 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 
 def bare(js: str) -> str:
-    """A script without empty lines, without the comments that have lines of their own, without a type and the reason of an empty block in a line of code, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, and a comment or an empty line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
+    """A script without empty lines and the room at the start of a line, without the comments that have lines of their own, without a type and the reason of an empty block in a line of code, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, a type or an empty block with its reason in a text, a type with no space before it, and a comment, an empty line or room at the start of a line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
     js = re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
     js = re.sub(r"\n{2,}", "\n", js)
     # in a line of code: the type of a name, and why a block is empty
     js = re.sub(r"/\*\* @(?:type|param) \{[^{}*`'\"\n]*\}(?: \w+)? \*/ |(?<=\{ )/\*[^*`'\"\n]*\*/ (?=\})", "", js)
+    js = re.sub(r"^[ \t]+", "", js, flags=re.M)  # the room at the start of a line
     return re.sub(r"^(.*[;{},)\]]) +// .*$", lambda m: m[0] if any(m[1].count(q) % 2 for q in "'\"`") or "/*" in m[1] else m[1], js, flags=re.M)
 
 
@@ -884,7 +885,8 @@ def scripts(lib: Library, out: Path) -> None:
         (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + code(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
     (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + code(words_alone, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
-    (out / "site.css").write_text("\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
+    sheet = "\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n"
+    (out / "site.css").write_text(re.sub(r" (?=[{}])|(?<=[{;:]) |; ?(?=\n?\})", "", sheet), "utf-8")  # each page has it: no room beside a brace, a colon or a semicolon, and no last semicolon
 
 
 def looks(lib: Library, out: Path) -> None:
