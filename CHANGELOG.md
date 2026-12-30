@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
-TK-66 · 2026-12-30 · 13:42 to @@ UTC · ## min
+TK-66 · 2026-12-30 · 13:42 to 14:35 UTC · 53 min
 - **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
 - **`breath-ring`:** `data-el="level"`, a meter that stands still behind the ring. `follow()` reads `level`, 0 to 1.
 - **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
