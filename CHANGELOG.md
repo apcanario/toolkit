@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
-AR-29 · 2026-12-30 · 10:43 to 12:28 UTC · 105 min
+AR-29 · 2026-12-30 · 10:43 to 12:52 UTC · 129 min
 - **Each of the four looks has three things again:** large titles, its main key and one ornament. rcl: thin letters, an ink slab, the globe of points. esc: a narrow serif, the green pill, the round dial of porcelain and a ball of glass. portfolio: heavy capitals, the wide orange key with an arrow, the land in contour lines. grv: a key with lamps, violet in a form, and a dark window with a sequencer. Pictures before AR-22, after it and now: `docs/plans/ar-29/`.
 - **CSS of the four `theme.css` alone.** No markup, no class and no script. The components are higher where the picture before was: a card, a slider, a pager.
 - **Three names more in the base,** for the art of any theme: `--a-art-1`, `--a-art-2` and `--a-art-room`. The base draws nothing with them.
