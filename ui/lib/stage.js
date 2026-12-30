@@ -108,7 +108,7 @@ function wide(el) {
 }
 
 let scrolled = -Infinity; // when the page moved last
-const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const el of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) if (el) { glide(el, false); draw(el); } });
+const heard = new WeakSet(), sizes = globalThis.ResizeObserver && new ResizeObserver(list => { for (const el of new Set(list.map(({ target }) => target.closest(`[data-part="${PART}"]`)))) if (el) { glide(el, false); draw(el); } });
 function listen(el, view) {
   if (heard.has(view)) return;
   if (scrolled < 0) { scrolled = 0; addEventListener('scroll', e => { if (e.target === document) scrolled = e.timeStamp; }, { capture: true, passive: true }); }

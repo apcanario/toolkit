@@ -1,0 +1,37 @@
+'use client';
+// Made by ui/react.mjs from parts/plan.json and parts/plan.html. Do not edit.
+import '../plan.js';
+import { element } from './part.js';
+
+export const Plan = /* @__PURE__ */ element('Plan', 'figure', { 'data-part': 'plan', 'data-el': 'plan' });
+export const PlanHead = /* @__PURE__ */ element('PlanHead', 'figcaption', { 'data-el': 'head' });
+export const PlanHeading = /* @__PURE__ */ element('PlanHeading', 'h3', { 'data-el': 'heading' });
+export const PlanText = /* @__PURE__ */ element('PlanText', 'p', { 'data-el': 'text' });
+export const PlanStage = /* @__PURE__ */ element('PlanStage', 'div', { 'data-el': 'stage' });
+export const PlanPlot = /* @__PURE__ */ element('PlanPlot', 'div', { 'data-el': 'plot' });
+export const PlanDesk = /* @__PURE__ */ element('PlanDesk', 'div', { 'data-el': 'desk' });
+export const PlanNow = /* @__PURE__ */ element('PlanNow', 'p', { 'data-el': 'now' });
+export const PlanWhat = /* @__PURE__ */ element('PlanWhat', 'b', { 'data-el': 'what' });
+export const PlanWhen = /* @__PURE__ */ element('PlanWhen', 'span', { 'data-el': 'when' });
+export const PlanLong = /* @__PURE__ */ element('PlanLong', 'span', { 'data-el': 'long' });
+export const PlanMore = /* @__PURE__ */ element('PlanMore', 'span', { 'data-el': 'more' });
+export const PlanTools = /* @__PURE__ */ element('PlanTools', 'div', { 'data-el': 'tools' });
+export const PlanPair = /* @__PURE__ */ element('PlanPair', 'span', { 'data-el': 'pair' });
+export const PlanWord = /* @__PURE__ */ element('PlanWord', 'span', { 'data-el': 'word' });
+export const PlanEarlier = /* @__PURE__ */ element('PlanEarlier', 'button', { type: 'button', 'data-el': 'earlier' });
+export const PlanLater = /* @__PURE__ */ element('PlanLater', 'button', { type: 'button', 'data-el': 'later' });
+export const PlanShorter = /* @__PURE__ */ element('PlanShorter', 'button', { type: 'button', 'data-el': 'shorter' });
+export const PlanLonger = /* @__PURE__ */ element('PlanLonger', 'button', { type: 'button', 'data-el': 'longer' });
+export const PlanEnds = /* @__PURE__ */ element('PlanEnds', 'span', { 'data-el': 'ends' });
+export const PlanPut = /* @__PURE__ */ element('PlanPut', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'put' });
+export const PlanBack = /* @__PURE__ */ element('PlanBack', 'button', { type: 'button', 'data-part': 'button', 'data-el': 'back' });
+export const PlanNone = /* @__PURE__ */ element('PlanNone', 'p', { 'data-el': 'none' });
+export const PlanTold = /* @__PURE__ */ element('PlanTold', 'p', { 'data-el': 'told' });
+export const PlanFacts = /* @__PURE__ */ element('PlanFacts', 'details', { 'data-el': 'facts' });
+export const PlanSummary = /* @__PURE__ */ element('PlanSummary', 'summary', { 'data-el': 'summary' });
+export const PlanList = /* @__PURE__ */ element('PlanList', 'ul', { 'data-el': 'list' });
+export const PlanItem = /* @__PURE__ */ element('PlanItem', 'li', { 'data-el': 'item' });
+export const PlanName = /* @__PURE__ */ element('PlanName', 'b', { 'data-el': 'name' });
+export const PlanDays = /* @__PURE__ */ element('PlanDays', 'span', { 'data-el': 'days' });
+export const PlanWho = /* @__PURE__ */ element('PlanWho', 'span', { 'data-el': 'who' });
+export const PlanState = /* @__PURE__ */ element('PlanState', 'span', { 'data-el': 'state' });

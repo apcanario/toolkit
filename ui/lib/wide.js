@@ -32,7 +32,7 @@ function measure(el) {
   if (more) begin(el);
   edges(el);
 }
-const sizes = new ResizeObserver(list => { for (const { target } of list) if (!isControlled(target)) measure(target); });
+const sizes = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) if (!isControlled(target)) measure(target); });
 
 define(PART, {
   sync(el) {

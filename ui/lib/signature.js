@@ -6,7 +6,7 @@ import { noThrow } from './strokes.js';
 const PART = 'signature', PAPER = '[data-el="paper"]', WIDE = 600, HIGH = 300, FULL = 500, SIZE = 92; // the paper in units of its own, whatever its size on the screen: so what is drawn on a phone is the same on a large screen. FULL: how wide typed words may be, SIZE: how high their letters are at the most
 /** The stroke of the hand: { id, el, d: what stood there, from: the last point, mid: the last middle }. One in the whole page. */
 let hand = null;
-const pen = document.createElement('canvas').getContext('2d');
+const pen = globalThis.document?.createElement('canvas').getContext('2d');
 const lineOf = el => named(el, 'line'), typedOf = el => (named(el, 'input')?.value ?? '').trim().replace(/\s+/g, ' ');
 const wayOf = el => el.querySelector('[data-el="way"]:checked')?.value === 'type' ? 'type' : 'draw';
 const isOut = el => el.matches(':disabled') || isOff(el) || el.closest('fieldset:disabled') !== null;

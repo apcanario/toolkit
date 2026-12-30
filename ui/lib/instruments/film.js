@@ -136,7 +136,7 @@ function back(part) {
   if (had && part.isConnected) named(part, 'frame').querySelector('[data-play]').focus({ preventScroll: true });
 }
 // A part that leaves the page while its film plays: the browser would load the film again when it comes back, with no tap
-const watched = new WeakSet(), away = new MutationObserver(() => { for (const part of [...playing]) { const w = films.get(part); if (!part.isConnected || w.win && w.holds.contentWindow !== w.win) back(part); } });
+const watched = new WeakSet(), away = globalThis.MutationObserver && new MutationObserver(() => { for (const part of [...playing]) { const w = films.get(part); if (!part.isConnected || w.win && w.holds.contentWindow !== w.win) back(part); } });
 function leaves(part) { for (let at = part.getRootNode(); at; at = at.host?.getRootNode()) if (!watched.has(at)) { watched.add(at); away.observe(at, { childList: true, subtree: true }); } }
 export function stop(part, by = 'app') {
   const w = films.get(part);
@@ -148,7 +148,7 @@ export const state = part => films.get(part)?.state;
 
 // the network that comes back says so on each film that asked for it; it plays nothing by itself
 const asked = new Set();
-addEventListener('online', () => { for (const part of asked) { const w = films.get(part); if (w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
+globalThis.addEventListener?.('online', () => { for (const part of asked) { const w = films.get(part); if (w?.state === 'offline') to(part, w, 'back'); } asked.clear(); });
 
 define(PART, {
   sync(part) {

@@ -1,0 +1,27 @@
+// The types of part.js. Written by hand; the others in this folder are made by ui/react.mjs.
+import type { ComponentPropsWithoutRef, JSX, ReactElement, Ref } from 'react';
+import type { PartChange, PartElement, PartName } from '../core.js';
+
+export type Tag = keyof JSX.IntrinsicElements;
+/** The element that a tag makes. */
+type ElementOf<T extends Tag> = T extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[T] : Element;
+type Shared<T extends Tag, N extends PartName, E> = Omit<ComponentPropsWithoutRef<T>, 'ref'> & {
+  /** Another element for the same part, where its contract allows one: `as="a"`. */
+  as?: T;
+  ref?: Ref<E>;
+  /** What the component tells before it changes. `e.preventDefault()` leaves it as it is. It hears the parts in it too: look at `e.target`. */
+  onPartchange?: ((e: PartChange<N>) => void) | undefined;
+  /** Attributes of the contract. true is "there", and false is "not there". */
+  [data: `data-${string}`]: string | number | boolean | null | undefined;
+};
+/** The component itself. */
+export interface PartComponent<N extends PartName, D extends Tag> {
+  <T extends Tag = D>(props: Shared<T, N, PartElement<N>>): ReactElement | null;
+  displayName?: string;
+}
+/** An element in it. */
+export interface PartElementComponent<N extends PartName, D extends Tag> {
+  <T extends Tag = D>(props: Shared<T, N, ElementOf<T>>): ReactElement | null;
+  displayName?: string;
+}
+export declare function element(name: string, tag: Tag, fixed: Record<string, string>): PartComponent<PartName, Tag>;

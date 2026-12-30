@@ -3,7 +3,7 @@
 // The W3C has no pattern for it. From memory, for its pages were not asked in this step: "On Focus" and "Status Messages" of WCAG 2.2. The rule: parts/undo.json.
 import { all, define, give, isControlled, isOff, isSeen, partOf, send, set } from './core.js';
 
-const PART = 'undo', MOST = 100, AGAIN = 150, MAC = /Mac|iP(hone|ad|od)/.test(navigator.platform); // steps that stay; ms: the same words go for so long and come back, so that they are heard again
+const PART = 'undo', MOST = 100, AGAIN = 150, MAC = /Mac|iP(hone|ad|od)/.test(globalThis.navigator?.platform); // steps that stay; ms: the same words go for so long and come back, so that they are heard again
 const KEYS = MAC ? { back: 'Meta+Z', forward: 'Meta+Shift+Z' } : { back: 'Control+Z', forward: 'Control+Y Control+Shift+Z' }, SAID = { back: 'undone', forward: 'redone' }, END = { back: 'first', forward: 'last' };
 const live = new Set(), worlds = new WeakMap(); // the parts in the page; part -> back, forward: its steps, the last one is the next to go; now: the way of the one that waits for the app; runs: the app does a step just now; since: how many are new; timer
 const worldOf = el => worlds.get(el) ?? worlds.set(el, { back: [], forward: [], now: '', runs: false, since: 0, timer: 0 }).get(el);
