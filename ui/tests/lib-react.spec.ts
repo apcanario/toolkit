@@ -34,7 +34,7 @@ const TIDY = `window.tidy = node => {
   const drop = a => ['data-opens', 'selected', 'checked'].includes(a.name) || a.name === 'value' && node.matches('input') && !a.value;
   const attrs = [...node.attributes].filter(a => !drop(a)).map(a => a.name + '="' + a.value.replace(/(part|-way)-\\d+/g, '$1-N').replace(/\\s*([:;])\\s*/g, '$1').replace(/;$/, '') + '"').sort().join(' ');
   const state = node.matches('input, textarea, select') ? ' {' + (node.checked ?? '') + ' ' + node.value + '}' : '';
-  return '<' + node.localName + ' ' + attrs + state + '>\\n' + (window.quiet && node.matches('[role="status"]') ? [] : [...(node.content ?? node).childNodes]).map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
+  return '<' + node.localName + ' ' + attrs + state + '>\\n' + (window.quiet && node.matches('[role="status"], [aria-live], [data-el="told"]') ? [] : [...(node.content ?? node).childNodes]).map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
 };
 window.shots = () => Object.fromEntries([...document.querySelectorAll('[data-example]')].map(s => [s.dataset.example, [...s.childNodes].map(tidy).filter(Boolean).join('\\n')]));`;
 const shots = (page: Page) => page.evaluate(() => (window as any).shots()) as Promise<Record<string, string>>;
@@ -73,14 +73,15 @@ const OPEN = `
   const Page = () => { useEffect(() => { settle().then(() => { window.ready = true; }); }, []); return <main>{Object.entries(examples).map(([name, Example]) => <section key={name} data-example={name}><One name={name} Example={Example} /></section>)}</main>; };
   createRoot(document.querySelector('#root')).render(<StrictMode><Page /></StrictMode>);`;
 
-// What these tell needs a story of its own: a finger that rests, a clock, a list that loads. The tests of each have it. Here the event is sent by hand, so this proves of them that React hears it and no more.
-const BY_HAND = ['breath-ring', 'hidden-controls', 'line-in-place', 'long-press', 'plan', 'sheet', 'slider', 'stage', 'trail-reader', 'undo'];
+// What these tell needs a story of its own: a finger that rests, a clock, a scroll, a list that loads. The tests of each have it. Here the event is sent by hand, so this proves of them that React hears it and no more.
+const BY_HAND = ['breath-ring', 'contents', 'hidden-controls', 'line-in-place', 'long-press', 'plan', 'sheet', 'slider', 'stage', 'trail-reader', 'undo'];
 
 const TELLS = NAMES.filter(n => all[n].contract.types?.partchange), HALF = Math.ceil(TELLS.length / 2);
 for (const [part, tells] of [['first', TELLS.slice(0, HALF)], ['second', TELLS.slice(HALF)]] as const) test(`React hears the event of each component, and drawing the page again takes nothing back: the ${part} half`, async ({ page }) => {
   const wrong = await open(page, '<div id="root"></div>', await script(OPEN, tells, { how: 'open' }));
   const { silent, changed } = await page.evaluate(async ({ tells, byHand }) => {
     const w = window as any, { port1, port2 } = new MessageChannel(), tick = () => new Promise(done => { port1.onmessage = done; port2.postMessage(0); }), silent: string[] = [], changed: string[] = [];
+    w.quiet = true; // what a screen reader hears goes away by a clock
     for (const name of tells) {
       const box = document.querySelector<HTMLElement>(`[data-example="${name}"]`)!, done = () => !!w.log[name];
       const stops = () => [...box.querySelectorAll<HTMLInputElement>('button, summary, input, select, textarea, a[href], [role="option"], [role="menuitem"], [tabindex]')].filter(e => !e.disabled);
