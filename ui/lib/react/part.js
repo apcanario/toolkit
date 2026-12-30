@@ -15,7 +15,7 @@ const waits = new Map();
 let watch;
 function look() {
   for (const [el, runs] of [...waits]) if (el.isConnected) { waits.delete(el); for (const run of runs) run(); }
-  if (!waits.size) { watch.disconnect(); watch = null; }
+  if (!waits.size) { watch?.disconnect(); watch = null; }
 }
 function whenThere(el, run) {
   if (el.isConnected) return run();
@@ -72,7 +72,7 @@ const stateOf = el => `${el.checked ?? ''} ${el.value}`;
 function forget(el) {
   if (!Object.hasOwn(el, 'value') || el.localName === 'select') return;
   const { value } = el, own = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value'), from = el.selectionStart, to = el.selectionEnd;
-  el.value = `${value} `; // through React, which keeps this one
+  el.value = value === '' ? '1' : ''; // through React, which keeps this one
   own.set.call(el, value); // past React
   if (from != null && el.ownerDocument.activeElement === el) el.setSelectionRange(from, to);
 }
@@ -110,7 +110,8 @@ export const shows = (show, hide = el => el.close()) => (el, on) => {
 
 const said = new WeakMap(); // element -> the props with which React has drawn it
 /** The app has heard of a new value and gave its answer. The component wrote the value of the person; when the app says another one, or the old one, that one counts. Of an app that writes no value here nothing is changed. */
-function hold(part, { in: name, name: prop }) {
+function hold(part, { in: name, name: one, many }) {
+  const prop = many && part.hasAttribute('data-many') ? many : one;
   const all = [part, ...part.querySelectorAll(`[data-el="${name}"]`)].filter(el => (el.dataset.el === name || el.dataset.part === name) && said.has(el) && el.closest(`[data-part="${part.dataset.part}"]`) === part);
   if (!all.some(el => said.get(el)[prop] !== undefined)) return;
   let other = false;
@@ -154,7 +155,7 @@ export function element(name, tag, fixed, calls = {}, told = null) {
       let gone = false, root = null;
       queueMicrotask(() => whenThere(el, () => { if (!gone) root = start(el); }));
       if (as === 'template') setPlace(el.content);
-      return () => { gone = true; if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
+      return () => { gone = true; waits.delete(el); if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
     }, [as]);
     useCommit(() => {
       const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n]) || n === told?.name && turn !== checked.current && !same(heard.current[n], gives[n])));

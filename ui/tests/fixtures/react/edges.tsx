@@ -3,6 +3,7 @@ import { StrictMode, Suspense, lazy, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
+import { Choice, ChoiceItem } from './lib/react/choice.js';
 import { Dialog, DialogBody, DialogClose, DialogFoot, DialogHead, DialogHeading } from './lib/react/dialog.js';
 import { Field, FieldInput, FieldLabel } from './lib/react/field.js';
 import { Meter, MeterLevel } from './lib/react/meter.js';
@@ -15,9 +16,10 @@ const heard: string[] = [], roots = () => (globalThis as unknown as Record<symbo
 
 /** The app answers with another value than that of the person. */
 function Answers() {
-  const [view, setView] = useState('day'), [at, setAt] = useState(2), [on, setOn] = useState(false);
+  const [view, setView] = useState('day'), [at, setAt] = useState(2), [on, setOn] = useState(false), [two, setTwo] = useState(['a']);
   return (
     <>
+      <Choice id="two" data-many aria-label="Two at most" onPartchange={e => { const { value, on } = e.detail; setTwo(all => on ? all.length < 2 ? [...all, value] : all : all.filter(v => v !== value)); }}>{['a', 'b', 'c'].map(v => <ChoiceItem key={v} value={v} aria-pressed={two.includes(v)}>{v}</ChoiceItem>)}</Choice>
       <Tabs id="other" aria-label="Another one" onPartchange={e => setView(e.detail.value === 'week' ? 'year' : e.detail.value)}>{['day', 'week', 'year'].map(v => <TabsTab key={v} value={v} aria-selected={view === v}>{v}</TabsTab>)}</Tabs>
       <Pager id="held" aria-label="Held" data-at={at} data-count={5} data-text="{at} of {count}" onPartchange={e => setAt(Math.min(2, e.detail.at))}><PagerStep data-step="-1" aria-label="Before" /><PagerOutput>{at} of 5</PagerOutput><PagerStep data-step="1" aria-label="After" /></Pager>
       <Switch id="twice" aria-checked={on} onPartchange={() => { setOn(true); setOn(false); }}>Never</Switch>

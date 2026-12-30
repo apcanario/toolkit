@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
-AR-24.3 · 2026-12-30 · 09:14 to 09:50 UTC · 36 min
+AR-24.3 · 2026-12-30 · 09:14 to 09:54 UTC · 40 min
 - **154 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. Nine wait for AR-22.4: `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`.
 - **One markup:** a component is one element of the markup, `Tabs` and `TabsTab`, and the script of the library does the rest. In a test all of them, drawn on a server and taken over in strict mode, give the markup of the page without React.
 - **Values and events:** `onPartchange` tells what a person does, the attribute writes the value, and the value of the app counts. Three new keys of `types` in a contract say it: `value`, `given` (data as a prop, `fill={...}`) and `tags`.

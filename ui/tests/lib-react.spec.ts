@@ -257,6 +257,10 @@ test('at the edges: another answer of the app, a box that comes later, a part of
     await page.locator('#held').getByRole('button', { name: 'After' }).click();
     await expect(page.locator('#held')).toHaveAttribute('data-at', '2');
     await expect(page.locator('#held output')).toHaveText('2 of 5');
+    const two = page.locator('#two [aria-pressed="true"]');
+    for (const name of ['b', 'c']) { await page.locator('#two').getByRole('button', { name }).click(); await expect(two).toHaveText(['a', 'b']); }
+    await page.locator('#two').getByRole('button', { name: 'a' }).click();
+    await expect(two).toHaveText(['b']);
     await page.locator('#twice').click();
     await expect(page.locator('#twice')).toHaveAttribute('aria-checked', 'false');
     await page.locator('#alone').click();

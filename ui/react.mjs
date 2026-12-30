@@ -8,6 +8,7 @@
 // So React has no second markup. What both have in common, and the only file written by hand, is lib/react/part.js.
 //
 // types.value: { "in": "tab", "name": "aria-selected", "is": "value" }. The attribute `name` of the element `in` follows `is` of the event. One of some (a tab): it is true where the value of the element is that one.
+// "many": the attribute that it is with data-many, where that is another one.
 // "is": "input" for a native field: its own value, or `checked`. "name": "shown" for a dialog: it is open; with "is": "close" the native event tells that it closes. A name of types.calls, as `place`: that function writes the value.
 // types.tags: { "full": "p", "line": null }. What an element is that no markup shows; null: the library makes it, or it is one of a part in it, so it has no component.
 // types.given: { "fill": "{ terms: [...] }" }. The function fill(element, data) of the script is a prop of the component; the code is the data of the example.
@@ -129,7 +130,7 @@ function componentOf(name, { folder, contract, root, elements, script }) {
   const own = callsOf(contract), has = contract.types?.calls ?? {}, takes = own.filter(n => n !== 'shown');
   if (own.includes('shown')) takes.push(...has.show ? ['show'] : ['begin'], ...has.hide ? ['hide'] : []);
   const show = has.show ? 'show' : '(el, opener) => { begin(el, opener); el.showModal(); }', calls = own.map(n => n === 'shown' ? `shown: shows(${show}${has.hide ? ', hide' : ''})` : n).join(', ');
-  const value = contract.types?.value, told = value && value.name !== 'shown' && value.is !== 'input' ? `in: '${value.in}', name: '${propOf(value.name)}', is: '${value.is}'` : '';
+  const value = contract.types?.value, told = value && value.name !== 'shown' && value.is !== 'input' ? `in: '${value.in}', name: '${propOf(value.name)}'${value.many ? `, many: '${value.many}'` : ''}, is: '${value.is}'` : '';
   const line = (el, { tag, fixed }) => `export const ${nameOf(name, el)} = /* @__PURE__ */ element('${nameOf(name, el)}', '${tag}', ${sheet(fixed)}${!el && (calls || told) ? `, ${calls ? `{ ${calls} }` : '{}'}${told ? `, { ${told} }` : ''}` : ''});`;
   return `'use client';
 ${FIRST} ${folder}/${name}.json and ${folder}/${name}.html. Do not edit.
@@ -269,7 +270,7 @@ export function check(lib = LIB, examples = EXAMPLES) {
     for (const key of callsOf(contract)) if (key !== 'shown' && !contract.types.calls?.[key]) out.push(`${folder}/${name}.json: types.given has ${key}, and types.calls does not`);
     const say = why => out.push(`${folder}/${name}.json: ${why}`), value = contract.types?.value;
     if (!value || WAITS.includes(name)) continue;
-    for (const key of Object.keys(value)) if (!['in', 'name', 'is'].includes(key)) say(`types.value.${key} is no key of a value. There: in, name, is`);
+    for (const key of Object.keys(value)) if (!['in', 'name', 'many', 'is'].includes(key)) say(`types.value.${key} is no key of a value. There: in, name, many, is`);
     if (value.in !== name && !elements[value.in] && value.in !== made[name].root.fixed['data-el'] && !elementsOf(contract).includes(value.in)) say(`types.value is in ${value.in}, and there is no such element`);
     if (!['input', 'close'].includes(value.is) && !kindOf(shapesOf(name, all), value.is)) say(`types.value is ${value.is} of the event, and no shape in types.partchange has it`);
     if (!files[`react/${name}.jsx`].includes('useState(')) say(`types.value is in ${value.in}, and the first component in ${name}.html has none`);
