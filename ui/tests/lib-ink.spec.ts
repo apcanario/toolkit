@@ -88,7 +88,8 @@ test('high contrast by night on a page by day, and the other way round: the word
 });
 
 test('a part that is taken out and put in again draws in the colours of now, and no canvas is there two times', async ({ page }) => {
-  await open(page, 'grv', all); await full(page);
+  // (in grv they stand in a window that is dark in both modes, so there a change of mode cannot be seen on them)
+  await open(page, 'rcl', all); await full(page);
   await page.evaluate(() => { const w = window as any; w.out = [...document.querySelectorAll('section')]; for (const s of w.out) s.remove(); document.documentElement.dataset.mode = 'dark'; });
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   await page.evaluate(() => { const w = window as any; document.body.append(...w.out); w.begin(document, true); });
