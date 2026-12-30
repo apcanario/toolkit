@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — WP-4: armory has its icon (no version)
+WP-4 · 2026-12-30 · 14:41 to 15:41 UTC · 43 min, no work from 15:19 to 15:36
+- **The icon stands at the root of armory-kit.com:** `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, two sizes and one with a margin for a phone, and `manifest.webmanifest`. The files are in `ui/docs/icons/`, and `at_home()` copies them. Each page asks for them, and `404.html` from the root.
+- **A search engine reads of the site and of the library** on the home alone (JSON-LD), in the words that the home has already.
+- **Only with `--at-root`.** The examples in `try/` and a site in a folder of another one keep the empty icon.
+- **`check.py` holds it:** each file as it is in `ui/docs/icons/`, the four lines of each page, and the words for a search engine beside those for a person. Eleven planted faults, each found.
+- **`ui/product/build.py` lets these files out** by their names. A picture with another name is still a fault.
+- **Weight:** a full Chromium asks for the icon, 0.6 kB, and the headless one of GitHub does not. With it a page of a component came to 89.9 kB with gzip and "Foundations" to 29.5, and the test, which rounds, was red at 90 and 30. No limit went up. The scripts of the site go out without the room at the start of a line, without types and without the reason of an empty block (`bare()`), and `site.css` without the room beside a brace or a colon. Now it is 89.3 before and 89.4 after for a component, 28.9 and 29.2 for "Foundations". A parser finds the same scripts, and the browser the same rules.
+
 ## 2026-12-30 — AR-25: a theme from values alone draws all components (no version)
 AR-25 · 2026-12-30 · 14:19 to 15:30 UTC · 32 min, no work from 14:48 to 15:02, from 15:04 to 15:12 and from 15:13 to 15:30
 - **"Your own" in "Make your kit",** and the page begins with it: a colour, a ground, corners, lines, spaces, letters, a typeface. The base draws each component from these values, and the page shows them by their group, by day and by night. The finished themes are there as before.

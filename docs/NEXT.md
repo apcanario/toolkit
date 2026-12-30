@@ -1,5 +1,11 @@
 # Next
 
+**The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
+- **Waits for Pedro:** the merge, then the next version of armory, which brings it to the site; and his look at one value. What a search engine reads names the repo of the toolkit in the approved text, and the repo of armory on the site: `ui/product/build.py` writes each address of the source anew.
+- `ui/product/CHANGELOG.md` has no line for the icon: it would be a new text.
+- Backlog, a find: a page of a component weighs 89.44 kB with the icon, and the test rounds: from 89.5 it is red in a full Chromium. The headless one of GitHub asks for no icon and reads 0.6 less. Room comes first, before each page gets one thing more: `look.css` is asked for two times there, 5.6 kB each (the find of AM-11).
+- Not seen: Safari, Firefox, a real phone with the icon on its first screen, the page at the real domain.
+
 **The theme builder, part 1 (2026-12-30, step AR-25):** "Your own" in "Make your kit": a theme from values alone draws all components. `docs/plans/ar-25/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-25/after-*.jpg` and `all-1440.jpg`, the draft for the top of the page (in the pull request), and the merge. The new words of the page have his yes.
 - **Next rows:** AR-25.2 the short code and `take.py --theme`, AR-25.3 one command for a project, AR-25.4 the way of a person beside shadcn, AR-25.5 by npm, after AR-24.4.

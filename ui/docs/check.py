@@ -130,7 +130,7 @@ def sources(ui: Path) -> dict:
     return out
 
 
-def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict):
+def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict, repo: str):
     """(file, what is wrong) of a site with a domain of its own: what a search engine, a robot and a link that somebody sends read there."""
     whole = {n: at + ("" if n == "index.html" else n) for n in ours}
     listed = re.findall(r"<loc>([^<]*)</loc>", (out / "sitemap.xml").read_text("utf-8")) if (out / "sitemap.xml").is_file() else []
@@ -145,6 +145,34 @@ def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict):
     for name in pages:
         if '<meta name="tdm-reservation" content="1">' not in text[name]:
             yield name, "does not keep text and data mining out"
+    for file in sorted((HERE / "icons").iterdir()):
+        if not (out / file.name).is_file() or (out / file.name).read_bytes() != file.read_bytes():
+            yield file.name, "is not the file of ui/docs/icons"
+    for name in [*ours, *(n for n in pages if n == "404.html")]:
+        up = "/" if name == "404.html" else "../" * name.count("/") or "./"
+        asked = f"""<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="manifest" href="{up}manifest.webmanifest">"""
+        head = text[name].split("</head>")[0]
+        if asked not in head or len(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)"', head)) != 4:
+            yield name, "does not ask for the icon at the root, in each of its sizes"
+    for name in pages:
+        told = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text[name], flags=re.S)
+        if name != "index.html" and told:
+            yield name, "tells a search engine of the whole site, and only the home does"
+        elif name == "index.html":
+            about = re.search(r'<meta name="description" content="([^"]*)">', text[name])
+            about, called = unescape(about[1]) if about else "", repo.split("/")[-1].replace("toolkit", "armory")
+            want = {"@context": "https://schema.org", "@graph": [
+                {"@type": "WebSite", "url": at, "name": called, "description": about, "inLanguage": "en"},
+                {"@type": "SoftwareSourceCode", "name": called, "url": at, "description": about.split(". ")[0] + ".", "codeRepository": f"https://github.com/{repo}", "license": "https://opensource.org/license/mit"}]}
+            try:
+                same = len(told) == 1 and told[0] in text[name].split("</head>")[0] and json.loads(told[0]) == want
+            except ValueError:
+                same = False
+            if not same:
+                yield name, "does not tell a search engine what it tells a person: its name, its description, its address, its licence and where the code is"
     for name, page in ours.items():
         if page.canonical != whole[name]:
             yield name, f"says that its address is {page.canonical!r}"
@@ -212,7 +240,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         if ('<meta name="robots" content="noindex, nofollow">' in text[name]) == found:
             say(name, "says noindex, and the site is to be found" if found else "a search engine may list it: it has no noindex")
     if at:
-        for what in at_home(out, at, text, ours, pages):
+        for what in at_home(out, at, text, ours, pages, taken["repo"] if taken else "apcanario/toolkit"):
             say(*what)
     else:
         for name in ("robots.txt", *(p.name for p in out.glob("*sitemap*"))):

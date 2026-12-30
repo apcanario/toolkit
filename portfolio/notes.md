@@ -1367,3 +1367,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 165 components, where a kit had 42 (`ui/make/build.py`). The theme file has about 35 lines.
 - **Went wrong:** the first kit had fifteen instruments with nothing in them, for an app gives them their data. Now each takes the small example of its contract. And the edge of a tick had 2.2:1 on a picked row, so it is the ink again.
 - **Picture:** `docs/plans/ar-25/after-1440.jpg`, `docs/plans/ar-25/all-1440.jpg`
+
+### WP-4: armory gets an icon
+- **Changed:** a white a on black stands in the tab of the browser, where an empty globe was. A phone and a search engine have what they ask for too.
+- **Decision:** the files stand at the root of the one site that has the domain. Lost: an icon in each copy of the pages, for a copy stands in a site that has its own.
+- **Numbers:** a page of a component goes from 89.3 to 89.4 kB with gzip, the icon counted (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
+- **Went wrong:** the small browser of the tests asks for no icon, so it did not see its weight. A full one did, and two pages were at their limit: spaces and remarks in the scripts and the style sheet made the room.
+- **Picture:** `docs/plans/wp-4/tabs.jpg`
