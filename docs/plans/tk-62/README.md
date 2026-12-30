@@ -39,9 +39,9 @@ So the picture never gets "ready", the compositor asks for it in each frame (tha
 | 3 | **V8 collects on one thread** | 579 | **0** |
 @@R4@@
 
-- Each hang is in the first opens of a new page. A page that was opened a thousand times did not hang.
+- Each hang is in the first opens of a new page. Where one page opened the sheet more than a hundred times, none hung.
 - The machines differ much: in round three 11 of the 13 hangs were on one of four. So two things are compared inside one job only. A second row of rlx in round two is left out: it should not have pressed the note, and did.
-- On 159, here: 6 hangs in about 1,400 opens as the test does it, in the first half hour, and none in 653 later.
+- On 159, here: 6 hangs in about 1,500 opens as the test does it, and none in 653 later.
 
 ## Ruled out
 - **What rlx draws.** Nothing moves in it after the presses with less motion, as in the nine other looks that were asked. Without the dots of the scrim or the cut corners it hangs too, and so do minimal and wado. Its tiles took more time than most (37 ms for one opening; most looks 6 to 30, esc 80), which gives the fault more room; that is a guess.
@@ -65,4 +65,4 @@ node docs/plans/tk-62/hunt.mjs test rlx 1020                                    
 node docs/plans/tk-62/hunt.mjs test rlx 1020 - --js-flags=--single-threaded-gc
 python3 docs/plans/tk-62/dump.py <the log>                                            # what the compositor said after each hang
 ```
-Four at once, on Chromium 161. A page made for this alone, with a picture that takes longer than a frame and a collection at any moment of it, did not hang in 8,000 frames: the smallest page that does it is still the board.
+Four at once, on Chromium 161. A page made for this alone, with a picture that takes longer than a frame and a collection at any moment of it, did not hang in 5,500 frames: the smallest page that does it is still the board.
