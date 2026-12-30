@@ -1,0 +1,25 @@
+{
+  "word": "Stack",
+  "height": 190,
+  "states": "rest dense|row|gap",
+  "undrawn": [
+    "ram",
+    "wado",
+    "rdr",
+    "academy",
+    "rstr",
+    "rlx",
+    "minimal",
+    "fantasy",
+    "scifi",
+    "eightbit",
+    "tube",
+    "starter"
+  ],
+  "search": "flex space vstack hstack spacing divider separator hr column row layout",
+  "access": {
+    "file": "lib-page-layout",
+    "wcag": "headings, lists and a quote are heard, and axe finds nothing",
+    "keys": {}
+  }
+}

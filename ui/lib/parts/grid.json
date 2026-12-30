@@ -1,0 +1,31 @@
+{
+  "part": "grid",
+  "group": "layout",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9), and the row AR-32: Ant Design (Grid, Masonry) and MUI (Grid) have it",
+  "elements": {
+    "grid": "any element; it is the part. Each child is a cell: any element or component. data-wide on a child: it takes the whole width"
+  },
+  "takes": {
+    "data-min": "optional: \"small\" (a column of 10em or more) or \"large\" (24em or more); else 16em",
+    "data-gap": "optional: \"small\" or \"large\""
+  },
+  "layout": "grid.css: as many equal columns as have room; data-min says how narrow one can be. No size of the window in it",
+  "states": {
+    "rest": "",
+    "cell widths": "[data-min]",
+    "gap": "[data-gap]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller gaps"
+  },
+  "events": {},
+  "roles": "those of what is in it: it is no table and no ARIA grid",
+  "sets": [],
+  "front_draws": [
+    "the space between two cells, the same across and down"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file and its layout",
+    "changes the order of what is in it",
+    "cuts what is in it"
+  ],
+  "types": {}
+}

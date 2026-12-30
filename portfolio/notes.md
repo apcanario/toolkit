@@ -1280,6 +1280,18 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong, too:** the code for art stood in the file that each app loads, and the limit for the weight of a page found it. A theme that wants art brings it now; the others load a question.
 - **Picture:** `docs/plans/ar-30/sheet.jpg`, `docs/plans/ar-30/app.jpg`
 
+## 2026-12-30
+
+### AR-32: the layout and the text of a page
+- **Changed:** three components with no script: `stack`, `grid` and `prose`. A page has its headings, lists and columns with no CSS of the app.
+- **Decision:** three and not four: the divider is a native `<hr>`. `prose` draws only what is the page's own text. Lost: rules for each element, which would redraw a title in a card.
+- **Numbers:** 22 tests and 12 of 12 planted faults (`ui/tests/lib-page-layout.spec.ts`, `docs/plans/ar-18/faults-ar32.mjs`); lowest contrast of a text in 14 themes 4.6:1 (`docs/plans/ar-32/pictures.mjs`).
+- **Went wrong:** the first form took the sizes of `h2` and `h3` from the names for titles of a theme. In three themes a third heading was no larger than the text. The pictures script found it; no test did.
+- **After the blind review:** 34 files of parts and instruments were gone or narrow in a row of a `stack`, because a size container has no width of its own content. `stack.css` now gives one, by a list, and a test over the real markup of all parts and instruments goes red for one that is not in it (`ui/tests/lib-page-layout.spec.ts`). Lost: one rule on all children, which gives a width and does not let it grow.
+- **Went wrong too:** the first test loaded the CSS of the theme before the layouts, the other order than an app. It was green, and `card` and `slider` were still 0 px wide in a picture (`docs/plans/ar-32/repairs-grv.jpg`). The first list added about 35 % to a full style recalculation of 9,000 elements; a selector that begins at `[data-part]` took nearly all of it back.
+- **Went wrong when AR-22.4 came in:** its one markup has no `[data-cell]`, and that was what gave a component a width in a row. `bloom` was 0 px wide and `touch-pad` 26 (600 before), and the test was green, for it asked only for `[data-cell]`. The list in `stack.css` has seven names more, and the test now asks the eleven components in each theme by name.
+- **Picture:** `docs/plans/ar-32/portfolio.jpg`
+
 ### TK-59: a change of look works out what a person sees
 - **Changed:** the board. In the frame of a change it dresses the tiles that one sees and no neighbour, and wears the rules of their parts and no others: of the library, of the look over the base, and of the instruments.
 - **Decision:** the build reads from each selector which part it needs, and marks the rules by that. Lost: a list by hand, which a new component would have to know of; and half a screen more round the groups that are left out, for that kept half of the tiles in the frame.

@@ -1,0 +1,35 @@
+{
+  "part": "stack",
+  "group": "layout",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9), and the row AR-32: Ant Design (Flex, Space, Divider), MUI (Stack, Divider) and shadcn/ui (Separator) have it",
+  "elements": {
+    "stack": "any element; it is the part. What stands in it is the app's: any elements, also components and other stacks",
+    "line": "optional: a native hr between two of them, that divides"
+  },
+  "takes": {
+    "data-way": "optional: \"row\": side by side, on as many lines as they need",
+    "data-gap": "optional: \"small\" or \"large\"",
+    "data-align": "optional: \"start\": each child is as wide as its own content, and not as the stack; a table, a chart, a toolbar and the like, which have no width of their own content, keep the whole width. In a row: the children stand at the top, and not in the middle",
+    "data-spread": "optional: in a row, the first at its start and the last at its end"
+  },
+  "layout": "stack.css: a column, or with data-way=\"row\" a row that goes on in a new line. The margins of the children are 0",
+  "states": {
+    "rest": "",
+    "row": "[data-way=\"row\"]",
+    "gap": "[data-gap]",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller gaps"
+  },
+  "events": {},
+  "roles": "those of what is in it; the hr is a separator",
+  "sets": [],
+  "front_draws": [
+    "the space between two children",
+    "a line that is seen and divides"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file and its layout",
+    "changes the order of what is in it",
+    "cuts what is in it"
+  ],
+  "types": {}
+}

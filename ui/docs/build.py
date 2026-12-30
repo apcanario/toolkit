@@ -778,8 +778,9 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 
 def bare(js: str) -> str:
-    """A script without the comments that have lines of their own, and those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
+    """A script without empty lines, without the comments that have lines of their own, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
     js = re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
+    js = re.sub(r"\n{2,}", "\n", js)
     return re.sub(r"^(.*[;{},)\]]) +// .*$", lambda m: m[0] if any(m[1].count(q) % 2 for q in "'\"`") or "/*" in m[1] else m[1], js, flags=re.M)
 
 
@@ -791,7 +792,7 @@ def no_desk(lib: Library) -> str:
             css = css.replace(small(sheet.read_text("utf-8")), "")
     if board.form and css == board.lib:
         raise SystemExit("ui/docs/build.py: the layouts of the parts of a desktop app are not where they were: see board.lib in ui/gallery/board_build.py")
-    return css
+    return re.sub(r"\n\s*\n", "\n", css)     # the sheets that went out leave empty lines, and a page carries them for nobody
 
 
 def scripts(lib: Library, out: Path) -> None:
