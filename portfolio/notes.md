@@ -1289,6 +1289,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first form took the sizes of `h2` and `h3` from the names for titles of a theme. In three themes a third heading was no larger than the text. The pictures script found it; no test did.
 - **After the blind review:** 34 files of parts and instruments were gone or narrow in a row of a `stack`, because a size container has no width of its own content. `stack.css` now gives one, by a list, and a test over the real markup of all parts and instruments goes red for one that is not in it (`ui/tests/lib-page-layout.spec.ts`). Lost: one rule on all children, which gives a width and does not let it grow.
 - **Went wrong too:** the first test loaded the CSS of the theme before the layouts, the other order than an app. It was green, and `card` and `slider` were still 0 px wide in a picture (`docs/plans/ar-32/repairs-grv.jpg`). The first list added about 35 % to a full style recalculation of 9,000 elements; a selector that begins at `[data-part]` took nearly all of it back.
+- **Went wrong when AR-22.4 came in:** its one markup has no `[data-cell]`, and that was what gave a component a width in a row. `bloom` was 0 px wide and `touch-pad` 26 (600 before), and the test was green, for it asked only for `[data-cell]`. The list in `stack.css` has seven names more, and the test now asks the eleven components in each theme by name.
 - **Picture:** `docs/plans/ar-32/portfolio.jpg`
 
 ### TK-59: a change of look works out what a person sees
