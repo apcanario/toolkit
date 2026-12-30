@@ -50,7 +50,7 @@ def page() -> str:
             folder = UI / path
             if not all(of(folder, f"{p}.css").exists() for p in PARTS):
                 continue
-            css = (folder / "components.css").read_text("utf-8")
+            css = pan.sheet(folder)
             head.append(pan.faces(folder, css))
             tokens = board.small(board.tokens_css(folder, True) + board.for_document(css)[1])
             cells += [cell(folder, p, lib, tokens) for p in PARTS]

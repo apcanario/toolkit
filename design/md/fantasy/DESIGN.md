@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "fantasy"
-description: "One heavy sheet, and a press with no ink: the forms are only relief and one fine line, and what is on is a cut with a lamp behind it."
+description: "One heavy sheet and an old book face: an ink key, one fine line round each form, and amber for what is on."
 omitted:
   - section: rounded
     reason: "The look has no token for a corner."
@@ -71,60 +71,61 @@ motion:
     duration: "90ms"
   open:
     duration: "260ms"
-    timingFunction: "cubic-bezier(.4, 0, .2, 1)"
   slide:
     duration: "320ms"
-    timingFunction: "cubic-bezier(.4, 0, .2, 1)"
 components:
-  button:
-    backgroundColor: "{colors.light.ink}"
-    textColor: "{colors.light.on-ink}"
-  disclosure-body:
-    backgroundColor: "{colors.light.sunk}"
-  field:
-    padding: "{spacing.pad}"
-  field-input:
-    backgroundColor: "{colors.light.sunk}"
+  card:
+    backgroundColor: "{colors.light.raised}"
     textColor: "{colors.light.text}"
+  card-meta:
+    textColor: "{colors.light.quiet}"
+  disclosure:
+    textColor: "{colors.light.text}"
+  field:
+    textColor: "{colors.light.text}"
+  field-label:
+    textColor: "{colors.light.quiet}"
+  field-input:
+    backgroundColor: "{colors.light.raised}"
   field-hint:
     textColor: "{colors.light.quiet}"
   field-error:
-    textColor: "{colors.light.wrong}"
+    textColor: "{colors.light.text}"
   pager:
-    padding: "{spacing.pad}"
-  sheet-opener:
-    backgroundColor: "{colors.light.ink}"
-    textColor: "{colors.light.on-ink}"
+    textColor: "{colors.light.text}"
+  pager-step:
+    backgroundColor: "{colors.light.raised}"
+  row:
+    textColor: "{colors.light.text}"
+  row-meta:
+    textColor: "{colors.light.quiet}"
   sheet:
-    backgroundColor: "{colors.light.paper}"
+    backgroundColor: "{colors.light.raised}"
     textColor: "{colors.light.text}"
-    typography: "{typography.t-m}"
+  sheet-label:
+    textColor: "{colors.light.quiet}"
   sheet-field:
-    backgroundColor: "{colors.light.sunk}"
+    backgroundColor: "{colors.light.raised}"
+  slider:
     textColor: "{colors.light.text}"
-  sheet-next:
-    backgroundColor: "{colors.light.ink}"
-    textColor: "{colors.light.on-ink}"
-  toast-opener:
-    backgroundColor: "{colors.light.ink}"
-    textColor: "{colors.light.on-ink}"
+  slider-label:
+    textColor: "{colors.light.quiet}"
+  slider-output:
+    textColor: "{colors.light.text}"
+  tabs:
+    textColor: "{colors.light.text}"
   toast-note:
     backgroundColor: "{colors.light.raised}"
     textColor: "{colors.light.text}"
-    typography: "{typography.t-m}"
-  toast-action:
-    backgroundColor: "{colors.light.paper}"
-  toast-close:
-    backgroundColor: "{colors.light.paper}"
 ---
 
 # fantasy
 
 ## Overview
 
-One heavy sheet, and a press with no ink: the forms are only relief and one fine line, and what is on is a cut with a lamp behind it.
+One heavy sheet and an old book face: an ink key, one fine line round each form, and amber for what is on.
 
-Ink and bone. One heavy sheet of cotton paper, and a press: what stands up one presses, what lies deep one writes in or reads. Each form has one incised line, and pigment is rubbed into it, ink by day and bone by night: so it holds 3 to 1 on the paper, and the relief may stay quiet. Only the first button of a tile has ink. Far behind the sheet is a lamp: what is on, chosen or open is a cut through the sheet, 5 px of light in a dark slot, and what is off is a line of 1 px. So a state is a form too, not only a light. The light stays in its cut. Brass is a thin old ring, where a hand turns or slides. No glow, no wave, no round corner, no figure that says nothing.
+Ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for a key that is on, ink for what is chosen, and brass where a hand slides. No glow, and a corner of 1 px on a key and none on a box.
 
 The look: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy
 
@@ -159,7 +160,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `face`: "EB Garamond", Garamond, serif. Set most often in the parts as `500 t-m/1.18`, `500 t-m/1.2`.
+- `face`: "EB Garamond", Garamond, serif.
 
 The font files and their licences are in the folder `fonts` of the look.
 
@@ -173,19 +174,17 @@ Other lengths:
 
 ## Elevation & Depth
 
-Each form has one incised line, and pigment is rubbed into it, ink by day and bone by night: so it holds 3 to 1 on the paper, and the relief may stay quiet. No glow, no wave, no round corner, no figure that says nothing.
+No glow, and a corner of 1 px on a key and none on a box.
 
 The look has no token for a shadow.
 
 ## Shapes
 
-Brass is a thin old ring, where a hand turns or slides. No glow, no wave, no round corner, no figure that says nothing.
+One heavy sheet of paper, one fine line round each form, an ink key, amber for a key that is on, ink for what is chosen, and brass where a hand slides. No glow, and a corner of 1 px on a key and none on a box.
 
 The look has no token for a corner.
 
 ## Motion & Micro-interaction
-
-One heavy sheet of cotton paper, and a press: what stands up one presses, what lies deep one writes in or reads.
 
 Curves:
 
@@ -223,47 +222,6 @@ The tokens under `components` are only what the CSS of a part takes from a token
 
 Markup: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy/markup
 
-- **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
-- **button**: Something to do here and now, or a tool that stays on while a person works with it.
-- **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
-- **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
-- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
-- **contents**: A list of links to the places of one page, that marks the place where a person reads.
-- **continue**: A link back to the last page that a person read, or a way to begin when there is none.
-- **copy**: A text with a button that puts all of it on the clipboard.
-- **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
-- **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
-- **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
-- **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
-- **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
-- **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
-- **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
-- **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
-- **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
-- **link**: Words that take a person to another place: a page, a part of a page, another site.
-- **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
-- **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
-- **questions**: Questions that a person answers in their head, and then opens the answer.
-- **radio**: One of a few answers, with all of them in sight and words beside each.
-- **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
-- **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
-- **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
-- **select**: One of many known answers, from a list that the browser opens.
-- **sheet**: One task or one question over the page, which waits under it until a person is done.
-- **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
-- **switch**: One setting with a name that is on or off, and that acts at once.
-- **table**: Facts about some things in columns, so that a person can compare them.
-- **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
-- **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
-- **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
-- **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
-- **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
-- **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
-
-### Instruments
-
-Markup: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy/instruments
-
 - **bands**: The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
 - **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
 - **breath-ring**: A ring that grows and shrinks with a breath, with the word of the phase in its middle.
@@ -293,6 +251,147 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy/instr
 - **touch-pad**: A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 - **trail-reader**: One place to read a page, go on by its links and come back, beside a list or a map that stays.
 - **work-steps**: One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
+- **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
+- **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
+- **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- **app-message**: One strip over the whole app for a thing that touches everybody in it, such as "No network".
+- **at-name**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
+- **breadcrumbs**: Where a page stands in an app, and the way back up, in one line over its heading.
+- **button-group**: Two or three actions for one thing, side by side as one, and only one of them at a time.
+- **button**: Something to do here and now, or a tool that stays on while a person works with it.
+- **card**: One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
+- **cells-to-edit**: A table in which one types as in a sheet: go to a cell, write, and go on to the next one.
+- **chart**: Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.
+- **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
+- **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
+- **code-block**: A piece of code with colours, which a person reads and copies.
+- **combobox**: One of many known answers, found by typing some letters of it.
+- **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
+- **comments**: What people said about one thing, with the answers under it, and a field to say something.
+- **compare**: Two states of one thing lie on each other, and a person slides the line between them.
+- **contents**: A list of links to the places of one page, that marks the place where a person reads.
+- **continue**: A link back to the last page that a person read, or a way to begin when there is none.
+- **copy**: A text with a button that puts all of it on the clipboard.
+- **count**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- **cut-words**: A text that is cut after some lines, with a button that shows all of it.
+- **danger**: The button for what cannot be taken back, with what goes away and the way back beside it.
+- **date-range**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
+- **date**: One day: typed as in any field, or picked from a month that opens beside it.
+- **dialog**: A box in the middle that stops the page until a person answers or closes it.
+- **disclosure**: A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
+- **doors**: A few panels side by side: one is open, and the others stay in view as strips with their names.
+- **drawer**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
+- **edit-in-place**: A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.
+- **edit-list**: A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- **error-page**: What stands in the place of a page that cannot be shown: what happened, and the way on.
+- **field-extras**: A field with something fixed beside what one types: a unit as € or kg, or a button that shows the password.
+- **field**: Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- **file-preview**: One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
+- **filter-rules**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
+- **fit**: A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- **floating-button**: The one thing that most people come to a page for, always in reach at the foot of the window.
+- **foot-bar**: The three to five main places of an app, in a bar at the foot of a phone.
+- **form-steps**: A long form in three steps or more, one after the other, with a line that says which are done.
+- **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
+- **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
+- **grey-forms**: The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
+- **grid**: Equal columns, as many as have room.
+- **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
+- **handles**: A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
+- **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
+- **hidden-controls**: A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- **history**: What happened to one thing, in the order of time: who did what, and when.
+- **huge-table**: A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.
+- **large-number**: One number that matters, large, with its name and how it changed.
+- **large-picture**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
+- **link**: Words that take a person to another place: a page, a part of a page, another site.
+- **list-to-select**: A list in which one row is chosen, and the page shows what that row is about.
+- **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
+- **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
+- **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
+- **menu-bar**: A row of names with a menu behind each: all that a program can do, in one place.
+- **menu**: A few actions for one thing, behind one button.
+- **message-field**: A field to write a message, that grows with its words and sends them in one step.
+- **message-list**: The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.
+- **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
+- **month**: The days of one month in the page, to pick one from.
+- **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
+- **multiselect**: Some of many known answers in one field, each with a tick, found by typing some letters.
+- **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
+- **number-field**: A field for a number that a person types, or changes a little with minus and plus.
+- **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
+- **one-time-code**: A field for the short code that comes in a message or from an app.
+- **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
+- **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
+- **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
+- **page-strip**: The pages of a document, small and beside each other, to put in order, to turn and to delete.
+- **pager**: One on, one back: a person goes through things in their order and sees at which one they are.
+- **pagination**: The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- **person**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
+- **pick-in-levels**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
+- **pick-rows**: Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
+- **picture-row**: Pictures or cards in one row, some in view, and a person goes on to the rest.
+- **plan**: Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.
+- **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
+- **product-menu**: A button in the head of an app that leads to the other products of the same firm.
+- **progress**: How far a longer job is, and what became of it.
+- **prose**: The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
+- **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
+- **questions**: Questions that a person answers in their head, and then opens the answer.
+- **radio**: One of a few answers, with all of them in sight and words beside each.
+- **range-slider**: A least and a most on one line, each with a thumb of its own.
+- **reader**: A long text that a person reads one step at a time, or whole, with a bar that says where they are.
+- **record-facts**: All that is known of one thing, as names with their values: one customer, one order.
+- **right-click**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
+- **row**: One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
+- **search**: Words that a person looks for in a list or a site, with a button that takes them away again.
+- **select**: One of many known answers, from a list that the browser opens.
+- **several-notes**: Short notes over the page that something is done, one over the other, each with its own way back.
+- **sheet**: One task or one question over the page, which waits under it until a person is done.
+- **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
+- **side-panel**: More about one thing at the side, while the page beside it stays in use.
+- **signature**: A person writes their name by hand, or types it, and the app gets a picture of it.
+- **skip-link**: The first link of a page: by keyboard it leads past the navigation to the content.
+- **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
+- **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
+- **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stack**: Things under each other, or side by side, with the same space between two.
+- **stage**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
+- **stars**: One to five stars: a person gives them, or reads what others gave.
+- **state**: How a thing stands, in one or two words with a sign: open, late, done.
+- **switch-field**: A setting in a form that is on or off, and is saved when the form is sent.
+- **switch**: One setting with a name that is on or off, and that acts at once.
+- **table-bar**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
+- **table-in-levels**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
+- **table**: Facts about some things in columns, so that a person can compare them.
+- **tabs**: Two or more views of the same thing, one at a time, in one place of the page.
+- **tag-field**: Some of many known answers in one field, each as a tag with a cross in the field itself.
+- **tag**: A short word about a thing, or a set of them; some can be taken away.
+- **text-editor**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
+- **theme**: A button that turns a page from dark to light and back, and begins at what the system asks for.
+- **tick-row**: One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
+- **tiles**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
+- **time-field**: A time of the day: typed as in any field, or taken with one press from the times that are free.
+- **toast**: A short note that something is done, over the page for some seconds, with one button that can take it back.
+- **toolbar**: The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
+- **tooltip**: A few words about a control, while the mouse or the focus of the keyboard is on it.
+- **top-bar**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
+- **tour**: Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
+- **tree**: A list with levels: a person opens branches to see what is inside, and chooses one thing.
+- **two-lists**: What is there on one side, what a person chose from it on the other, and the way between them.
+- **two-panes**: Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
+- **undo**: The steps of a whole tool go back and come again, one by one, by two buttons and by the keys.
+- **upload**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
+- **used-space**: How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
+- **waiting**: The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
+- **wide**: A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
+- **work-table**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.
+
+### Instruments
+
+Markup: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy/instruments
+
+
 
 ## Do's and Don'ts
 
@@ -305,6 +404,6 @@ Each part of the look has:
 
 The look says of itself:
 
-- No glow, no wave, no round corner, no figure that says nothing.
+- No glow, and a corner of 1 px on a key and none on a box.
 
 Don't use a colour that is not a token.

@@ -13,7 +13,8 @@ from theme_check import CUT, ORDER, REACH, bare, broken, flat, pairs  # noqa: E4
 
 DRAW = UI / "lib" / "draw"
 THEMES = sorted(f for folder in ("fronts", "concepts") for f in UI.glob(f"{folder}/*/theme.css"))      # not lib/draw/theme.css, the button for day and night
-VALUES = sorted(UI.glob("*/*/values.css"))     # a look that gives names and no drawing
+VALUES = sorted(UI.glob("*/*/values.css"))     # a look that gives names and no drawing, and still draws by hand on the board
+NAMES_ALONE = [f for f in THEMES if f.parent.name in {"academy", "fantasy", "tube"}]      # AR-24.8: the board draws them from their names too
 PARTS = [f.stem for f in sorted(DRAW.glob("*.css")) if f.stem != "names"]
 FILES = {f"ui/{f.relative_to(UI).as_posix()}" for f in (UI / "lib").rglob("*.html")}
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!from var\(--a-)")      # one that is made from a name is no colour of its own
@@ -91,11 +92,11 @@ class Values(unittest.TestCase):
         return out + [f"a colour of its own: {c}" for c in COLOUR.findall(bare(css))]
 
     def test_ten_themes_are_values_and_nothing_else(self):
-        self.assertEqual(len(VALUES), 10)
-        for f in VALUES:
+        self.assertEqual(len(VALUES) + len(NAMES_ALONE), 10)
+        for f in [*VALUES, *NAMES_ALONE]:
             with self.subTest(theme=f.parent.name):
                 self.assertEqual(self.wrong(f.read_text("utf-8"), set(re.findall(r"(--[\w-]+):", (f.parent / "design/tokens.css").read_text("utf-8")))), [])
-                self.assertFalse((f.parent / "theme.css").exists(), "one of the two")
+                self.assertNotEqual((f.parent / "theme.css").exists(), (f.parent / "values.css").exists(), "one of the two")
 
     def test_the_check_finds_a_drawing(self):
         for css in ('[data-part="tag"] { color: red; }', ":root { --a-inc: 1; }", ":root { --a-ink: var(--none); }", ":root { --a-ink: #123456; }", ":root { padding: 0; }", '@media print { :root { --a-ink: var(--fg); } }'):
@@ -121,7 +122,7 @@ class Values(unittest.TestCase):
 
 class Base(unittest.TestCase):
     def test_each_component_has_moved(self):
-        """AR-22: a client changes one line, and that is true for each component. Each markup of the library has a drawing in the base, and the four themes have none by hand."""
+        """AR-22: a client changes one line, and that is true for each component. Each markup of the library has a drawing in the base, and a theme with a theme.css has none by hand."""
         there = {f.name.split(".")[0] for folder in ("parts", "instruments") for f in (UI / "lib" / folder).glob("*.html")}
         drawn = {f.stem for f in DRAW.glob("*.css")}
         # the meter stands in the fader alone, and night-light is a part of the look of a page
@@ -129,9 +130,9 @@ class Base(unittest.TestCase):
         tiles = set(re.findall(r'data-tile="([\w-]+)"', (UI / "gallery" / "board_form.html").read_text("utf-8"))) - drawn      # four tiles of a form are made of components that have moved
         self.assertEqual((len(take.SHARED), len(tiles)), (70, 4), tiles)
         self.assertEqual(sorted(take.SHARED - drawn), [])
-        for theme in ("rcl", "esc", "portfolio", "grv"):
+        for theme in THEMES:
             for folder in ("markup", "instruments"):
-                self.assertEqual([f.name for f in (UI / "fronts" / theme / folder).glob("*")], [], theme)
+                self.assertEqual([f.name for f in (theme.parent / folder).glob("*")], [], theme)
 
     def test_the_default_drawing_is_made_of_names(self):
         for part in PARTS:

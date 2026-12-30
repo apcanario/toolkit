@@ -3,7 +3,7 @@
   "height": 96,
   "states": "rest hover focus pressed off dense|menu open",
   "takes": { "opener": ["PRESS", "off", "menu open"] },
-  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "undrawn": ["ram", "wado", "rdr", "rstr", "rlx", "minimal", "scifi", "eightbit", "starter"],
   "is": ["hangs", "layer"],
   "opens": "[data-part=\"menu\"]",
   "made_of": ["menu"],

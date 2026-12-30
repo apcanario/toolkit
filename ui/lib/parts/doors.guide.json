@@ -72,7 +72,7 @@
     "with less motion a door is open at once, with no slide"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "the browser does not find words of a closed door with its search",
     "names in letters that do not stand on their side, as in some scripts, are turned by the browser",
     "beside each other all doors are as high as the one with the most in it",

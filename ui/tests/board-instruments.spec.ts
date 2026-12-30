@@ -421,7 +421,7 @@ test('what the base draws has the values of its own theme, in each look with a t
     }
     expect(new Set(got.map(g => g.value)).size, `${look}: one theme on all of them`).toBe(1); expect(got[0].value, look).not.toMatch(/^\||\|\||\|$/); seen[look] = got[0].value; looked += got.length;
   }
-  expect(looked).toBe(4 * 29); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
+  expect(looked).toBe(7 * 29); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(7);
 });
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

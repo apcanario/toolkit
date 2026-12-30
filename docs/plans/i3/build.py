@@ -63,7 +63,7 @@ def page() -> str:
             for path in folders:
                 folder = UI / path
                 name, own = folder.name, (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name)
-                css = (folder / "components.css").read_text("utf-8")
+                css = pan.sheet(folder)
                 if part == PADS[0][0]:
                     head.append(pan.faces(folder, css))
                 styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (own / f"{part}.css").read_text("utf-8"))

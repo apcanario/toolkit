@@ -7,7 +7,7 @@
   "is": ["fits"],
   "away": "[data-part=\"message-list\"] [data-el=\"again\"][hidden], [data-part=\"message-list\"] > [data-el=\"more\"][hidden]",
   "takes": { "log": ["focus"], "again": ["PRESS"] },
-  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "undrawn": ["ram", "wado", "rdr", "rstr", "rlx", "minimal", "scifi", "eightbit", "starter"],
   "search": "chat conversation bubble thread messenger inbox assistant ai streaming log",
   "access": { "file": "lib-message-list", "wcag": "a screen reader hears a log, and axe finds nothing", "keys": {
       "Tab": "by key: the list takes the focus and scrolls, send again is pressed, and the focus is not lost",

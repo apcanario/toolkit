@@ -39,7 +39,7 @@ def page() -> str:
     for group, folders in LOOKS:
         cells = []
         for folder in (UI / f for f in folders if of(UI / f, "book.css").exists()):
-            name, css = WORDS.get(folder.name, folder.name), (folder / "components.css").read_text("utf-8")
+            name, css = WORDS.get(folder.name, folder.name), pan.sheet(folder)
             drawn = of(folder, "book.css").read_text("utf-8")
             head.append(pan.faces(folder, css + board.for_document(drawn)[0]))
             sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + board.for_document(drawn)[1])}</style>')

@@ -65,7 +65,7 @@
     "with larger letters the words take two lines, and the page keeps more room free"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "no menu in it for what has no place: the rest stands in side-nav, or on a page of its own",
     "a second press on the open place does not go to the top of the page",
     "with no script --foot is not there: the last row can be under it, unless the app writes one",

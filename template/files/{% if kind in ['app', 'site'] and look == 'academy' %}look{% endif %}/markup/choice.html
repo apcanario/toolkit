@@ -1,8 +1,10 @@
-<div class="tile blue">
-  <div data-el="choice" class="tree">
-    <i class="root"></i>
-    <svg class="wires" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0V20H20V40M60 0V40M60 0V20H100V40"/><path class="on w1" pathLength="1" d="M60 0V20H20V40"/><path class="on w2" pathLength="1" d="M60 0V40"/><path class="on w3" pathLength="1" d="M60 0V20H100V40"/></svg>
-    <button data-el="item" class="leaf a orange"></button><button data-el="item" class="leaf b orange"></button><button data-el="item" class="leaf c orange"></button>
-  </div>
-  <div data-el="choice" class="cells"><button data-el="item" class="cell teal"></button><button data-el="item" class="cell teal"></button><button data-el="item" class="cell teal"></button></div>
+<div data-part="choice" data-el="choice" aria-label="Level">
+<button type="button" data-el="item" value="low">Low</button>
+<button type="button" data-el="item" value="mid" aria-checked="true">Mid</button>
+<button type="button" data-el="item" value="high">High</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true">Rain</button>
+<button type="button" data-el="item" value="wind">Wind</button>
+<button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>

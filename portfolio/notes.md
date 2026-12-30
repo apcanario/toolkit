@@ -1333,6 +1333,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component. A bloom took back each value that the app wrote into its ranges, and a value that the app refused stood right in the field while the component knew another one: both came out only when an app held one of two values.
 - **Picture:** none, for no drawing changed.
 
+### AR-24.8: three more themes from values alone
+- **Changed:** academy, fantasy and tube have no drawing of their own on the board any more. One file of names each draws all 142 components.
+- **Decision:** whole themes, three of eleven, and no theme by half. The file takes the name `theme.css` that every reader knows. Lost: teaching the board a second file name, and the ornaments drawn by hand.
+- **Numbers:** 53 components by hand and 89 missing before, 142 from the base now, in each of the three (`docs/plans/ar-24-8/table.md`).
+- **Went wrong:** with the first values "Start" and "Repeat" in academy had the same red, so nothing was the main one. What is on is ink now. The front check then found 81 faults in tube and 79 in fantasy: large letters cut long words, weak words had too little contrast, and themes from one base came too near to each other. Smaller letters and a size of letters for each took most of them away. Four numbers of the base changed for all themes: the frame of the focus on the title of a page stands 1 px from it and not 4, a minus of 2 px and not 1.5 in own columns, words of a repaired fault with more ink, and a large number that needs 7 letters of width and not 7.2. A rule of the old drawing stayed in fantasy and kept the words of each button in one line; three tests failed before that was found.
+- **Picture:** `docs/plans/ar-24-8/academy-light-390.jpg`, `docs/plans/ar-24-8/tube-new.jpg`
+
 ### AR-29: the character of four looks comes back
 - **Changed:** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again: the globe of points, the round dial, the land in contour lines, the dark window with a sequencer.
 - **Decision:** CSS of each theme alone, with the means that a stranger has. A picture is a mask, so it has the ink of the theme by day and by night. Lost: a script for each theme that draws the canvases, for the board has no place for it yet; and the land over the whole radar, where it crossed the rings.

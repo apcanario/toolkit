@@ -70,7 +70,7 @@
     "nothing glides and nothing moves"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "the steps are gone when the page is loaded anew, and when the element of the component is drawn anew",
     "the list of steps is not shown, so one cannot go back ten at once",
     "it stands beside a toolbar and not in it: a tool there calls back() and forward()",

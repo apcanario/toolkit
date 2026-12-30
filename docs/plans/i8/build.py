@@ -87,7 +87,7 @@ def page() -> str:
         cells = []
         for path in folders:
             folder = UI / path
-            css, drawn = (folder / "components.css").read_text("utf-8"), {**by_hand(folder), **board.read_played(folder, list(PARTS))}
+            css, drawn = pan.sheet(folder), {**by_hand(folder), **board.read_played(folder, list(PARTS))}
             if len(drawn) < len(PARTS):
                 continue
             head.append(pan.faces(folder, css))

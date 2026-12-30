@@ -7,7 +7,7 @@
     "link": ["PRESS"],
     "again": ["PRESS"]
   },
-  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "undrawn": ["ram", "wado", "rdr", "rstr", "rlx", "minimal", "scifi", "eightbit", "starter"],
   "away": "[data-part=\"qr-code\"] [data-el=\"again\"]",
   "search": "barcode scan camera phone link wifi print ticket 2d matrix",
   "access": {

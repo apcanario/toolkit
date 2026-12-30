@@ -358,7 +358,7 @@ svg { display: block; pointer-events: none; }
   /* lines: a weak one between things, and the edge of what one presses */
   --a-line: color-mix(in srgb, var(--a-ink) 20%, var(--a-ground)); --a-edge: var(--a-ink); --a-edge-box: var(--a-edge); --a-edge-main: transparent; --a-hair: 1px; --a-control-line: 1px;
   /* what one writes in: its ground, its edge and the four widths of it, what is free beside the words, and between its name and it */
-  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
+  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-stroke-time: none; /* a text-shadow in the ink of a time: in a thin face the dashes of an empty one are less than a pixel, and "0 .7px 0 currentColor" makes them one */ --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
   /* what is loud, what is pressed, what is on, and the ink on each */
   --a-accent: var(--a-ink); --a-on-accent: var(--a-over); --a-full: var(--a-ink); --a-on-full: var(--a-over); --a-picked: var(--a-full); --a-on-picked: var(--a-on-full);
   --a-mark: var(--a-accent); --a-mark-main: var(--a-on-accent); --a-focus: var(--a-ink);
@@ -439,7 +439,7 @@ svg { display: block; pointer-events: none; }
   /* the room between two rows that one presses, which the box round them gives (an app too), between lines that one edits, between the signs of one, and between groups; before the rows of a group, and at the sides of a line that opens or goes to a place, and how far that one stands out so that its words begin at the edge; the edge of a field in such a line; the frame round a button with fitted words */
   --a-rows-gap: 0px; --a-lines-gap: calc((4 - 2 * var(--a-dense)) * var(--a-unit)); --a-keys-gap: calc(2 * var(--a-unit)); --a-groups-gap: calc((10 - 4 * var(--a-dense)) * var(--a-unit)); --a-group-pad: var(--a-row-pad); --a-lines-pad: calc(4 * var(--a-unit)); --a-lines-out: calc(-1 * var(--a-lines-pad)); --a-line-field: 1px; --a-fit-line: 1px;
   /* letters: of a text that one reads, of a question, a text to copy and a value, of a large name in a text, of a button with fitted words, of the name of a page, a station, a note, the lowest note and a breath */
-  --a-size-read: calc(16px - 2px * var(--a-dense)); --a-size-question: calc(20px - 4px * var(--a-dense)); --a-size-lead: calc(19px - 4px * var(--a-dense)); --a-weight-lead: var(--a-weight); --a-size-value: calc(24px - 6px * var(--a-dense)); --a-size-large: calc(34px - 10px * var(--a-dense)); --a-leading-large: 1.1; --a-size-fit: calc(27px - 7px * var(--a-dense)); --a-size-place: calc(24px - 5px * var(--a-dense)); --a-size-station: calc(19px - 4px * var(--a-dense)); --a-size-note: calc(21px - 3px * var(--a-dense)); --a-weight-note: var(--a-weight-lead); --a-size-low: calc(32px - 8px * var(--a-dense)); --a-size-breath: calc(40px - 10px * var(--a-dense)); --a-size-field-line: calc(17px - 3px * var(--a-dense)); --a-weight-here: 600;
+  --a-size-read: calc(16px - 2px * var(--a-dense)); --a-size-question: calc(20px - 4px * var(--a-dense)); --a-size-lead: calc(19px - 4px * var(--a-dense)); --a-weight-lead: var(--a-weight); --a-size-value: calc(24px - 6px * var(--a-dense)); --a-size-large: calc(34px - 10px * var(--a-dense)); --a-leading-large: 1.1; --a-size-fit: calc(27px - 7px * var(--a-dense)); --a-size-place: calc(24px - 5px * var(--a-dense)); --a-size-station: calc(19px - 4px * var(--a-dense)); --a-size-note: calc(21px - 3px * var(--a-dense)); --a-weight-note: var(--a-weight-lead); --a-size-low: calc(32px - 8px * var(--a-dense)); --a-breath-wide: 62%; --a-size-breath: calc(40px - 10px * var(--a-dense)); --a-size-field-line: calc(17px - 3px * var(--a-dense)); --a-weight-here: 600;
   /* between the words of a name over a text: narrow capitals need more */
   --a-words-head: normal;
   /* a link, and one that was opened; its line. The name over a table alone, the words that sort it, and the line under its head */
@@ -1050,7 +1050,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="ring"]:active):where(:not([class])) { background: var(--a-soft); box-shadow: inset 0 0 0 3px var(--a-mark); }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="ring"]:focus-visible):where(:not([class])) { outline: 3px solid var(--a-focus); outline-offset: 5px; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="word"]):where(:not([class])) { font: var(--a-weight-head) var(--a-size-breath)/1 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
-:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="text"]):where(:not([class])) { max-width: 62%; color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); text-align: center; text-wrap: balance; }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="text"]):where(:not([class])) { max-width: var(--a-breath-wide); color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); text-align: center; text-wrap: balance; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class])) { overflow: clip; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::before, :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; clip-path: inset(calc(100% - 100% * var(--level, 0)) 0 0); }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::before { background: var(--a-soft); }
@@ -2181,7 +2181,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="form"] > [data-el="errors"] > [data-el="list"] > li):where(:not([class])) { margin: 0; padding: 0; color: inherit; }
 :root:root :where([data-part="form"] [data-el="to"]):where(:not([class])) { box-sizing: border-box; display: flex; align-items: center; min-height: var(--a-hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
 :root:root :where([data-part="form"] [data-el="to"]:active):where(:not([class])) { background: var(--a-soft); text-decoration-thickness: 3px; }
-:root:root :where([data-part="form"] [data-mended] > [data-el="to"]):where(:not([class])) { color: color-mix(in srgb, var(--a-ink) 66%, var(--a-ground)); text-decoration: line-through; }
+:root:root :where([data-part="form"] [data-mended] > [data-el="to"]):where(:not([class])) { color: color-mix(in srgb, var(--a-ink) 74%, var(--a-ground)); text-decoration: line-through; }
 @media (hover: hover) {
 :root:root :where([data-part="form"] [data-el="to"]:hover:not(:active)):where(:not([class])) { text-decoration-thickness: calc(var(--a-hair) + 1px); }
 }
@@ -3080,8 +3080,8 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="own-columns"] [data-line] > label:has(:disabled)):where(:not([class])) { cursor: default; }
 :root:root :where([data-part="own-columns"] [data-line] > button):where(:not([class])) { box-sizing: border-box; position: relative; width: var(--a-hit); min-width: 0; height: var(--a-hit); margin: 0; padding: 0; border: 0; border-radius: var(--a-corner-control); background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 :root:root :where([data-part="own-columns"] [data-line] > button):where(:not([class]))::before { content: ""; position: absolute; left: calc(50% - 7px); top: calc(50% - 7px); width: 14px; height: 14px; background: currentColor; clip-path: var(--sign); transform: scale(calc(1 - .15 * var(--a-dense))); }
-:root:root :where([data-part="own-columns"] [value="narrower"]):where(:not([class])) { --sign: inset(6px 0 6.500px); }
-:root:root :where([data-part="own-columns"] [value="wider"]):where(:not([class])) { --sign: polygon(0 6px, 6.250px 6px, 6.250px 0, 7.750px 0, 7.750px 6px, 100% 6px, 100% 7.500px, 7.750px 7.500px, 7.750px 100%, 6.250px 100%, 6.250px 7.500px, 0 7.500px); }
+:root:root :where([data-part="own-columns"] [value="narrower"]):where(:not([class])) { --sign: inset(6px 0); }
+:root:root :where([data-part="own-columns"] [value="wider"]):where(:not([class])) { --sign: polygon(0 6px, 6px 6px, 6px 0, 8px 0, 8px 6px, 100% 6px, 100% 8px, 8px 8px, 8px 100%, 6px 100%, 6px 8px, 0 8px); }
 :root:root :where([data-part="own-columns"] [value="earlier"]):where(:not([class])) { --sign: polygon(50% 0, 13px 6px, 12px 7px, 7.750px 2.750px, 7.750px 100%, 6.250px 100%, 6.250px 2.750px, 2px 7px, 1px 6px); }
 :root:root :where([data-part="own-columns"] [value="later"]):where(:not([class])) { --sign: polygon(50% 100%, 13px 8px, 12px 7px, 7.750px 11.250px, 7.750px 0, 6.250px 0, 6.250px 11.250px, 2px 7px, 1px 8px); }
 @media (hover: hover) {
@@ -3100,7 +3100,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="page-head"] > [data-part="breadcrumbs"]):where(:not([class])) { margin-inline-start: calc((-8 + 2 * var(--a-dense)) * var(--a-unit)); margin-bottom: calc((-8 + 4 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="page-head"] > [data-el="words"]):where(:not([class])) { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); padding-top: calc((4 - 4 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="page-head"] [data-el="title"]):where(:not([class])) { margin: 0; padding: 0; color: inherit; font: var(--a-weight-head) var(--a-size-page, calc(var(--a-size-head) + 8px - 3px * var(--a-dense)))/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
-:root:root :where([data-part="page-head"] [data-el="title"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+:root:root :where([data-part="page-head"] [data-el="title"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 1px; }
 :root:root :where([data-part="page-head"] [data-el="about"]):where(:not([class])) { margin: 0; color: var(--a-quiet); font: inherit; letter-spacing: normal; text-transform: none; }
 :root:root :where([data-part="page-head"] > [data-el="actions"]):where(:not([class])), :root:root :where([data-part="page-head"] > [data-el="actions"] > [data-el="fold"]:not([popover])):where(:not([class])) { gap: calc((8 - 4 * var(--a-dense)) * var(--a-unit)); }
 :root:root :where([data-part="page-head"] > [data-el="actions"] > [data-el="open"]):where(:not([class]))::after { content: ""; flex: none; width: 9px; height: 6px; background: currentColor; clip-path: var(--a-sign-more); }
@@ -4664,7 +4664,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="tiles"] > [data-el="tile"] > [data-el="name"]):where(:not([class])) { display: block; min-width: 0; padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) calc(2 * var(--a-unit)) calc(2 * var(--a-unit)); overflow-wrap: anywhere; hyphens: auto; }
 :root:root :where([data-part="tiles"] > [data-el="tile"]:not(:has(> img)) > [data-el="name"]):where(:not([class])) { padding-inline-end: var(--a-tile-room); }
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { --bar: linear-gradient(currentColor 0 0); content: ""; position: absolute; inset-block-start: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); inset-inline-end: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); width: calc(24px - 4px * var(--a-dense)); height: calc(24px - 4px * var(--a-dense)); border-radius: min(var(--a-corner), 50%); background: var(--bar) 50% / 12px 2px no-repeat, var(--bar) 50% / 2px 12px no-repeat, var(--a-over); color: var(--a-ink); }
-:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
+:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); --a-focus: currentColor; }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: var(--bar) 50% / 12px 2px no-repeat, var(--a-over); }
 @media (hover: hover) {
 :root:root :where([data-part="tiles"] > [data-el="tile"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
@@ -4687,6 +4687,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { forced-color-adjust: none; background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, linear-gradient(ButtonText 0 0) 50% / 2px 12px no-repeat, ButtonFace; }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, ButtonFace; }
 }
+:root:root :where([data-part="time-field"] > [data-el="input"]):where(:not([class])) { text-shadow: var(--a-stroke-time); }
 :root:root :where([data-part="time-field"] > [data-el="opener"]):where(:not([class])) { border-inline-start: var(--a-hair) solid var(--a-line); --sign: var(--a-sign-clock); --sign-size: 18px; }
 :root:root :where([data-part="time-field"] > [data-el="opener"]):where(:not([class]))::before { transform: scale(calc(1 - .2 * var(--a-dense))); }
 :root:root :where([data-part="time-field"]:not(:has(> :disabled)) > [data-el="opener"][aria-disabled="true"]):where(:not([class])) { opacity: var(--a-off-field); }

@@ -56,7 +56,7 @@
     "a link in the text has a line under it, and is told from the words by more than its colour"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no app has it yet, and seven themes draw it: academy, esc, fantasy, grv, portfolio, rcl and tube",
     "a native table is left as the browser draws it, and a wide one makes the page wider: take the component table",
     "a definition list and a picture with words under it have no drawing of their own",
     "only tried in Chromium",

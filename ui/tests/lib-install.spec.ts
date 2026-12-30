@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const UI = fileURLToPath(new URL('..', import.meta.url)), LOOKS = readdirSync(`${UI}concepts`).filter(look => existsSync(`${UI}concepts/${look}/design/tokens.css`)); // the starter has none: nobody takes it
+// this file compares a drawing by hand with the gallery. A theme with a theme.css has none: lib-example.spec.ts holds it in an app, and test_base.py its markup
+const HAND = LOOKS.filter(look => !existsSync(`${UI}concepts/${look}/theme.css`));
 /** For a look: each piece of markup that it draws, with the CSS that comes for its parts alone, and with what the gallery gives the same piece. */
 const pieces = (look: string) => JSON.parse(execFileSync('python3', ['-c', `
 import json, re, sys
@@ -39,7 +41,7 @@ for name in sorted(at.there):
 print(json.dumps(out))
 `, look], { encoding: 'utf8', maxBuffer: 1e8 }));
 
-for (const look of LOOKS) for (const mode of ['light', 'dark']) test(`${look}, ${mode}: each part alone has the styles of the gallery, and the rest of the page keeps its own`, async ({ page }) => {
+for (const look of HAND) for (const mode of ['light', 'dark']) test(`${look}, ${mode}: each part alone has the styles of the gallery, and the rest of the page keeps its own`, async ({ page }) => {
   test.slow();
   await page.setViewportSize({ width: 800, height: 900 });
   await page.route('http://copy.test/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><meta charset="utf-8"><title>x</title>' }));

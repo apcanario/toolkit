@@ -2,6 +2,17 @@
 
 What is new for a person who uses the library, the newest version first. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with one group more: **Breaks**, which says what you must do. [VERSIONS.md](VERSIONS.md) says what the numbers mean.
 
+## [Unreleased]
+
+### Breaks
+
+- **`academy`, `fantasy` and `tube` draw all components from their values alone.** The markup that they drew by hand has lost its drawing: copy the markup of these components into your page again, as for `rcl`, `esc`, `portfolio` and `grv` in 0.7.0. A page that stays at the version it has does not change.
+
+### Changed
+
+- **The look of `academy`, `fantasy` and `tube`:** the ornaments drawn by hand are gone. Each keeps its typefaces, its ground, its large main key and one loud colour.
+- The pages here show the three live, with all components.
+
 ## [0.7.0] - 2026-12-30
 
 ### Breaks

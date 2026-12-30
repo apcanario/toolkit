@@ -39,7 +39,7 @@ def page() -> str:
                 if not (own / f"{part}.css").exists():
                     continue
                 if name not in sheets:
-                    css = (folder / "components.css").read_text("utf-8")
+                    css = i3.pan.sheet(folder)
                     head.append(i3.pan.faces(folder, css))
                     sheets[name] = board.small(board.tokens_css(folder, False) + board.for_document(css)[1])
                 sheets[f"{name} {part}"] = board.small((own / f"{part}.css").read_text("utf-8"))

@@ -41,7 +41,7 @@
     "with forced colours each cell has its edge, and the cell of now its frame"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no app has it yet, and seven themes draw it: academy, esc, fantasy, grv, portfolio, rcl and tube",
     "a code in which small and capital letters differ does not work: all letters become capitals",
     "more than about eight characters have no room on a phone: ask for a shorter code",
     "the offer of a phone was read and not tried: a test puts the code in as a browser does",

@@ -94,7 +94,7 @@ class Kit(unittest.TestCase):
         self.assertNotIn(emblem[:60], text)
         for name in ("academy", "grv"):
             self.assertTrue([f for f in self.told["looks"][name]["files"] if f.startswith("LICENSE-")], name)
-        self.assertIn("data-credit", self.told["looks"]["academy"]["forms"]["card"]["html"])
+        # no credit in a markup of academy any more: the lyre and the owl went with AR-24.8, and the licence of the outlines stays in the folder for docs/plans/
 
     def test_own(self):
         """A theme from values alone: the base of its kit is that of take.py, byte for byte, and each part with a drawing is in it."""

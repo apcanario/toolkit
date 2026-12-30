@@ -21,7 +21,7 @@
 :where([data-part="record-facts"][data-names="side"]) :where([data-el="fact"]) { grid-column: span 2; display: grid; grid-template-columns: subgrid; align-items: baseline; }
 :where([data-part="record-facts"][data-names="side"]) :where([data-el="fact"][data-wide]) { grid-column: 1 / -1; }
 :where([data-part="record-facts"][data-names="side"]) :where([data-el="fact"][data-wide] > [data-el="value"]) { grid-column: 2 / -1; }
-:where([data-el="group"]:has(> li > [data-part="large-number"])) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.2em), 1fr)); margin: 0; padding: 0; list-style: none; }
+:where([data-el="group"]:has(> li > [data-part="large-number"])) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7em), 1fr)); margin: 0; padding: 0; list-style: none; }
 :where([data-el="group"][data-wide]:has(> li > [data-part="large-number"])) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); }
 :where([data-part="large-number"]) { min-width: 0; }
 :where([data-el="group"] > li:has(> [data-part="large-number"])), :where([data-el="group"] > li > [data-part="large-number"]) { min-width: 0; grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); }

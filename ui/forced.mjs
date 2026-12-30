@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const UI = fileURLToPath(new URL('.', import.meta.url)), KIND = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-export const THEMES = readdirSync(join(UI, 'fronts')).filter(n => existsSync(join(UI, 'fronts', n, 'theme.css'))).sort();
+export const THEMES = ['fronts', 'concepts'].flatMap(home => readdirSync(join(UI, home)).filter(n => existsSync(join(UI, home, n, 'theme.css')))).sort();
 /** The browser that `ask` needs. The letters are grey: where the system smooths them in colour (GitHub does), Chromium does that in one picture and not in the next, and then a day counted for a state that is drawn, and a tick for none.
  *  With that alone a box that scrolls gets a layer of its own, and on a busy machine the picture had a menu with nothing in it: the second flag leaves it in the page. */
 export const launch = () => chromium.launch({ args: ['--disable-lcd-text', '--disable-prefer-compositing-to-lcd-text'], ...process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {} });

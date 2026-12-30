@@ -38,9 +38,9 @@ The files are in `lib/`. To put the component into a page: [Your first component
 
 - `minimal`: black, white and one red, two sizes of type.
 - `eightbit`: drawings on a grid of large pixels.
-- `fantasy`: thick paper with pressed and cut forms, ink and thin brass, lit from behind.
+- `fantasy`: thick paper and an old book face, an ink key, thin brass, and amber for what is on.
 - `scifi`: thin rings round one centre, blue at rest and red when on.
-- `tube`: wire in space, drawn by one beam, in amber and burnt sienna.
+- `tube`: thin letters of wire on glass, in amber and burnt sienna.
 
 A wrong name gets the list of that version as its answer.
 

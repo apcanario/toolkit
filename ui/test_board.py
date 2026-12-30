@@ -211,7 +211,7 @@ class Each(unittest.TestCase):
         new = set(self.board.form) - set(self.before.form)
         self.assertEqual(new, {"night-light"})
         self.assertEqual({k: self.board.form["night-light"][k] for k in ("word", "part", "desk")}, {"word": "Night light", "part": True, "desk": True})
-        self.assertEqual({n for n, k in self.board.looks.items() if "night-light" in k.markup}, {f.parent.name for f in UI.glob("fronts/*/theme.css")})
+        self.assertEqual({n for n, k in self.board.looks.items() if "night-light" in k.markup}, {f.parent.name for home in ("fronts", "concepts") for f in UI.glob(f"{home}/*/theme.css")})
         self.assertEqual({look for look, names in self.board.undrawn.items() if "night-light" in names}, {"ram"})
         self.assertIn('[data-board-tiles] > [data-item="night-light"] { min-height: 240px; }', self.board.frame)
         self.assertIn('[data-compare][data-compare="night-light"]', board_build.page_css(self.board))

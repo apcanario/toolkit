@@ -68,7 +68,7 @@ def page() -> str:
             name = folder.name
             if not of(folder, "dial.css").exists():
                 continue
-            css = (folder / "components.css").read_text("utf-8")
+            css = pan.sheet(folder)
             drawn = of(folder, "dial.css").read_text("utf-8")
             head.append(pan.faces(folder, css))
             styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + drawn)

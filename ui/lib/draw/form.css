@@ -11,7 +11,7 @@
 [data-part="form"] [data-el="to"] { box-sizing: border-box; display: flex; align-items: center; min-height: var(--a-hit); margin-inline: -8px; padding-inline: 8px; color: inherit; text-decoration: underline var(--a-hair); text-underline-offset: 4px; overflow-wrap: anywhere; }
 [data-part="form"] [data-el="to"]:active { background: var(--a-soft); text-decoration-thickness: 3px; }
 /* a line whose field is right now: struck out, and in its place */
-[data-part="form"] [data-mended] > [data-el="to"] { color: color-mix(in srgb, var(--a-ink) 66%, var(--a-ground)); text-decoration: line-through; }
+[data-part="form"] [data-mended] > [data-el="to"] { color: color-mix(in srgb, var(--a-ink) 74%, var(--a-ground)); text-decoration: line-through; }
 @media (hover: hover) { [data-part="form"] [data-el="to"]:hover:not(:active) { text-decoration-thickness: calc(var(--a-hair) + 1px); } } [data-part="form"] [data-el="to"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-part="form"] > [data-el="send"] { justify-self: start; }
 @media (forced-colors: active) { [data-part="form"] > [data-el="errors"] > [data-el="heading"]::before { forced-color-adjust: none; background: Highlight; } }

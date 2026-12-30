@@ -321,7 +321,9 @@ class Look(unittest.TestCase):
         source = clone()
         for look in LOOKS:
             sheet = lambda *parts: take.look_of(look.name, list(parts), source)
-            self.assertIn(".x-tick", sheet("tick-row")["look/look.css"].decode(), look.name)
+            own = "var(--a-size-tick)" if (look / "theme.css").is_file() else ".x-tick"      # a theme that the base draws has no class: its tick-row is the sheet of the base
+            self.assertIn(own, sheet("tick-row")["look/look.css"].decode(), look.name)
+            self.assertNotIn(own, sheet("button", "tabs")["look/look.css"].decode(), look.name)
             self.assertNotRegex(sheet("button", "tabs")["look/look.css"].decode(), r"\.x-", look.name)
             self.assertEqual({n for n in sheet("slider") if "markup" in n}, {"look/markup/slider.html", "look/markup/slider-ticks.html"}, look.name)
 

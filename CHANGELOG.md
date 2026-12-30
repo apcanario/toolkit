@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — AR-24.8: academy, fantasy and tube are drawn by the base, from their values alone (no version)
+AR-24.8 · 2026-12-30 · 13:21 to 18:00 UTC · 271 min, no work from 13:44 to 13:52
+- **All 142 components in academy, fantasy and tube on the board.** Before, 53 were drawn by hand and 89 were missing. Each has one `theme.css` that is names and no rule, and the one markup of the library. So a change between seven themes is one line, on the board as in an app.
+- **The look changed.** The ornaments by hand went (reliefs, arches, the land in lines). Each keeps its faces, its ground, a large main key, its titles and one loud colour. In academy what is on is ink, and red is for the main key.
+- **Eight themes are left:** scifi, eightbit, minimal, wado, rdr, rlx, ram and rstr. The parts, their size and the steps: `docs/plans/ar-24-8/README.md`. `table.py` measures it, `move.py` moves a theme.
+- **Three tests ask more:** `test_base` holds that the three have names alone and draw all; `forced.test.mjs` asks the themes of `ui/concepts/` that have a `theme.css` too; `test_undrawn` lets none of the 89 come back.
+- **For all themes, small:** in `own-columns` the minus and the plus are 2 px thick, for a line of 1.5 px was weak between two pixels; a repaired line of the list in a `form` has more ink; `large-number` goes in two columns from 7em, not 7.2em. The frame of the focus on the title of `page-head` stands 1 px from it, not 4: in a dense head it cut the words. Two names more, and nothing changes when a theme does not say them: `--a-breath-wide`, the width of the words in the breath ring, and `--a-stroke-time`, for a face so thin that the dashes of an empty time are less than a pixel. The frame of the focus on an open tile of `tiles` has the ink of its words.
+- **The front check of the three has no fault,** and seven lines went out of `ui/front-known.json`.
+
 ## 2026-12-30 — AM-13: armory 0.7.0 (the library; no version of the toolkit)
 AM-13 · 2026-12-30 · 16:34 to 17:01 UTC · 27 min
 - **The version:** `ui/product/VERSION` is 0.7.0, and "Unreleased" of `ui/product/CHANGELOG.md` became `[0.7.0]`. The text of the release, and the address of its form: `docs/plans/ds-5/release-0.7.0.md` and `release-0.7.0-form.txt`, made by `form.py` beside them, which stops at a sentence that the changelog does not have.

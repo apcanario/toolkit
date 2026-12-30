@@ -63,7 +63,7 @@ def cell(path: str, lib: str, desk: str, bare: list, kind: str) -> str:
     folder = UI / path
     name = folder.name
     line = lambda f: re.sub(r"\s*\n\s*", "", of(folder, f).read_text("utf-8"))
-    styles = board.small(board.tokens_css(folder, True) + board.for_document((folder / "components.css").read_text("utf-8"))[1] + "".join(of(folder, f"{p}.css").read_text("utf-8") for p in PARTS))
+    styles = board.small(board.tokens_css(folder, True) + board.for_document(pan.sheet(folder))[1] + "".join(of(folder, f"{p}.css").read_text("utf-8") for p in PARTS))
     ground, drawn, parts = "", "", []
     for part, markup in bare:
         look = line(f"{part}.html")
@@ -79,7 +79,7 @@ def page() -> str:
     lib = board.small("".join((UI / "lib" / f).read_text("utf-8") for f in ("lib.css", *(f"instruments/{p}.css" for p in PARTS))))
     desk, head, sections = board.small((HERE / "desk.css").read_text("utf-8")), [], []
     for group, folders in LOOKS:
-        head += [pan.faces(UI / f, (UI / f / "components.css").read_text("utf-8")) for f in folders]
+        head += [pan.faces(UI / f, pan.sheet(UI / f)) for f in folders]
         cells = [cell(f, lib, desk, [("step-grid", beat()), ("queued-switch", switches())], "beat") for f in folders]
         sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')
     weeks = "".join(cell(f, lib, desk, [("step-grid", week())], "week") for f in WEEK)
