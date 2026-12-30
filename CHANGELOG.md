@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
-AR-33 · 2026-12-30 · 06:22 to 07:14 UTC · 52 min
+AR-33 · 2026-12-30 · 06:22 to 07:54 UTC · 83 min, no work from 07:14 to 07:23
 - **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.
 - **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
 - **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
