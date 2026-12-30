@@ -5,9 +5,10 @@ AR-24.5 · 2026-12-29 · 22:15 to 00:36 UTC (30 December) · 2 h 21 min
 - **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
 - **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
 - **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
-- **Still cut at 200 %,** in one theme or more: 15 components that the themes draw by hand, in tiles of a fixed size. They get right with AR-22 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
+- **Still cut at 200 %,** in one theme or more: 8 components that the themes draw by hand, in tiles of a fixed size (15 before AR-22.2). They get right with AR-22.3 and .4 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
 - **`ui/forced.test.mjs`** asks each component in each of the four themes for each state and each word, and finds ten planted faults. It runs with the unit tests of `ui`, not on the board.
 - **With no high contrast and text at 100 % the look is the same,** dot by dot.
+- **After AR-22.2** the thirteen new drawings were asked again: no state is lost and no word is cut. The choices got their edge back, and the point of what is ticked is full. `esc` and `grv` need no `forced.css` of their own any more.
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min

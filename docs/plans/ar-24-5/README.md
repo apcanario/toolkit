@@ -30,7 +30,7 @@ These numbers are of the first measure. The last one asks for more (what is open
 | Where | What |
 |---|---|
 | `ui/lib/forced.css`, new | One rule for each state, by names and never by a class, so it holds for each theme and also after AR-22. `take.py` puts it last in `look.css`. The board does not take it: it keeps the colours of the themes on purpose |
-| `<look>/forced.css`, new, in the four | Only the signs that one theme draws with a class of its own. Each goes when the base draws that component |
+| `<look>/forced.css`, in rcl and portfolio (esc and grv need none since AR-22.2) | Only the signs that one theme draws with a class of its own. Each goes when the base draws that component |
 | `ui/lib/draw/` | the handle of `move-by-hand`, the empty field of `tag-field`, today in `month` and `date-range`, the focus of `range-slider` |
 | Heights that could not grow | `count`, `month`, `date-range`, `many-tabs`, `sphere`, `sphere-swap`, `thread`, `film`: a least height in the place of a height. `date-range` puts the last day under the first one when both do not fit. `wide`, `nothing-here` and the names of `step-grid` take the width or the lines that they need |
 
@@ -38,9 +38,9 @@ These numbers are of the first measure. The last one asks for more (what is open
 
 ## The box of 230 px
 
-The components of the base have none. The 45 that the themes still draw by hand stand in one (`[data-cell]` in `take.py`; the instruments in one of 380 px). It was tried to let it grow: the tiles in it have a fixed size of their own, so only `gallery` and `tiles` grew, and those looked different at 100 %. So it stays, and goes with AR-22.2, .3 and .4, component by component.
+The components of the base have none. The 33 that the themes still draw by hand after AR-22.2 stand in one (`[data-cell]` in `take.py`; the instruments in one of 380 px). It was tried to let it grow: the tiles in it have a fixed size of their own, so only `gallery` and `tiles` grew, and those looked different at 100 %. So it stays, and goes with AR-22.3 and .4, component by component.
 
-**Cut at 200 % until then,** in one theme or more: `button` (portfolio), `card`, `danger`, `dial`, `disclosure`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `row`, `slider`, `tabs`, `tiles`, `toast`, `trail-reader` (esc). The list, by theme and element, is `ui/forced-cut.json`. A line counts only while the theme draws that component by hand, so a new cut is red, and so is one in the base.
+**Cut at 200 % until then,** in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader` (esc): 8, and 15 before AR-22.2. The list, by theme and element, is `ui/forced-cut.json`. A line counts only while the theme draws that component by hand, so a new cut is red, and so is one in the base.
 
 ## The same as before
 
@@ -51,6 +51,16 @@ With no forced colours and text at 100 %, `main` beside this: each form in the f
 A control that was chosen and had the focus showed no focus: its line got the colour of the page. In the dark colours of the system the focus of four controls and the mark of today were in the dark ink of the theme, on black. The check was green, for it asked each state over a control that is off, and in the light colours alone. It asks both now, with a planted fault for each.
 
 The second look found the same on what a component itself paints in the colour of what is chosen: an option of `time-field`, a held row of `move-by-hand`. The check counted the line of a neighbour there. A line inside a control is asked inside alone now. That showed more: "More" in `act-on-many` could not be read while its menu was open, and the line of the focus stood on another line in `comments` and `picked-card`.
+
+## After AR-22.2
+
+Thirteen components (`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles`, `toast`) got a new drawing in the base. The check was run over them again: no state is lost, and no word is cut at 200 %. Seen by eye and repaired:
+
+- **The choices of grv had no edge.** The rule for it asked for `[data-cell]`, which the new markup has not. The check says nothing there, for the words are seen.
+- **The point of what is ticked** in a choice had the colour of its own ground. It is full now, in the colour of the words.
+- **A planted fault was not found any more:** the buttons stand 4 px apart now on the page of the check, and the line of the focus of one counted for the next. They have room there now, and all ten faults are found.
+
+The pictures with forced colours are new; that of the text at 200 % shows none of the thirteen.
 
 ## What the check costs
 

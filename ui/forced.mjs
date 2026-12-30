@@ -63,8 +63,8 @@ const WIDE = 3120, HIGH = 3000;
 /** What is drawn in the colours of the theme and is not seen with forced colours. */
 export async function states(browser, view) {
   const { page } = view; await still(view); await page.setViewportSize({ width: WIDE, height: HIGH });
-  // what opens over the page stands in its place here
-  await page.addStyleTag({ content: `body { columns: ${WIDE / 390}; column-gap: 0; } section[data-see] { break-inside: avoid; } dialog, [data-was-over], [data-part="floating-button"], [data-part="foot-bar"], [data-part="drawer"] { position: static !important; translate: none !important; transform: none !important; opacity: 1 !important; visibility: visible !important; max-height: none !important; }` });
+  // what opens over the page stands in its place here. Loose buttons get room between them: the line of the focus of one would count for the one beside it
+  await page.addStyleTag({ content: `body { columns: ${WIDE / 390}; column-gap: 0; } section[data-see] { break-inside: avoid; } section[data-see] > button { margin: 8px !important; } dialog, [data-was-over], [data-part="floating-button"], [data-part="foot-bar"], [data-part="drawer"] { position: static !important; translate: none !important; transform: none !important; opacity: 1 !important; visibility: visible !important; max-height: none !important; }` });
   await page.evaluate(() => {
     const over = [...document.querySelectorAll('[popover]')]; for (const e of over) { e.removeAttribute('popover'); e.setAttribute('data-was-over', ''); } for (const e of over.filter(e => getComputedStyle(e).display === 'none')) e.style.setProperty('display', 'block', 'important');
     for (const d of document.querySelectorAll('dialog')) d.setAttribute('open', ''); [...document.querySelectorAll('input[type="radio"]')].forEach((r, i) => { r.name = `r${i}`; });
