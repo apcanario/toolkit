@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-31: coloured code, `code-block` (no version)
-AR-31 · 2026-12-30 · 00:56 to 04:40 UTC · 224 min (12 min of it wait, between the review and the repairs)
+AR-31 · 2026-12-30 · 00:56 to 04:44 UTC · 228 min (12 min of it wait, between the review and the repairs)
 - **`code-block`:** a piece of code that a person reads and copies, in a native `<pre><code>` in which the app writes the text. Its words are coloured by kind (comment, string, number, keyword, name) for HTML, CSS, JavaScript and TypeScript, JSON and shell; another language stays plain. The reader of the words is the library's own (`ui/lib/code-words.js`), with no package.
 - **The text is not touched:** a word is a range of the CSS Custom Highlight API. So what a person copies, finds and hears is what the app wrote. Firefox before 140 and Safari before 17.2 show it plain.
 - **Colours are names:** `--a-source-ground`, `-ink`, `-comment`, `-string`, `-number`, `-keyword`, `-name`, `-edge`. One loud colour and a tone of it, 4.5:1 or more on the ground in rcl, esc, portfolio and grv, light and dark. Plain in forced colours.
@@ -9,6 +9,11 @@ AR-31 · 2026-12-30 · 00:56 to 04:40 UTC · 224 min (12 min of it wait, between
 - **Front check:** the box of `code-block` is not asked to turn from right to left, for code runs from left to right; its own check asks the contrast of the kinds, which the check of the words cannot see.
 - **Repaired after a review:** the work of the reader is in step with the length of the text (at 100 kB, up to 10 s before and under 50 ms now, in node). The code of `<script>` and `<style>` ends before its closing tag. JavaScript: a division after `++` or `--`, a pattern after the head of `if`, `while` or `for`. Shell: a shift and a here-string are no here-document; a closing word can have any sign. CSS: each tag of `ul li a`, and a property after a rule in a rule. A block or its shadow host that goes after `stop()` keeps no mark. `jsx` and `tsx` stay plain. What is left is in the backlog of the library.
 - **Tests:** 18 in the browser, 20 of the reader of the words, 15 planted faults in what it does and 1 in how it looks, each found. Pictures: `docs/plans/ar-31/`.
+
+## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
+TK-60 · 2026-12-30 · 03:19 to 03:49 UTC · 30 min
+- **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
+- **The cause was the compare loop:** each line with each other line, and each close pair with each border line.
 
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
 TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
