@@ -6,10 +6,12 @@ const FLOOR = 12;
 
 /** Are the words wider than their place? scrollWidth is a whole number: words that are a part of a pixel too wide look right there, and the browser cuts them with three dots. */
 function over(el) {
-  if (el.scrollWidth > el.clientWidth) return true;
+  const art = [...el.children].find(one => one.hasAttribute('data-art')); // what the look draws behind them is no word, and may be larger
+  if (!art && el.scrollWidth > el.clientWidth) return true;
   const words = document.createRange(), s = getComputedStyle(el), sum = sides => sides.reduce((all, side) => all + parseFloat(s[side]), 0);
   const edge = sum(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']), own = parseFloat(s.width), place = s.boxSizing === 'border-box' ? own - edge : own;
   words.selectNodeContents(el);
+  if (art) { if (el.lastChild !== art) el.append(art); words.setEndBefore(art); } // words that the app put after it a moment ago count too
   // how large it is seen: a parent can scale it
   const scale = el.getBoundingClientRect().width / (place + edge);
   return words.getBoundingClientRect().width > place * scale + 0.01;

@@ -33,6 +33,9 @@ What stands between this version and version 1.
 
 ## Themes
 
+- A theme that begins with the starter and gives names alone has seven small faults in the check, which are of the library: `history` that failed, `huge-table` and `top-bar` at 320 px, a `switch-field` that is not valid and looks as at rest, and one that is 4 px too wide, and the empty `time-field`.
+- The pages here show a theme with a `draw.js` only in the live page of its folder (`front-check-live.py`).
+- The check of a theme counts the drawings in the place for art as pictures: three that say nothing are the most.
 - More than the number of things in the demo: a row with four or five tabs.
 - Right to left: the keys turn, and the check of a theme reads from right to left, but the instruments and some themes are not tried by a person who reads so.
 - Letters beyond Latin: the typeface files of the themes have only Latin ones.
