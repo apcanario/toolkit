@@ -98,7 +98,7 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   }
   // a form that is wrong is not sent; then it is right
   await page.getByRole('button', { name: 'New invoice' }).click(); const dialog = page.locator('#new-invoice'); await dialog.getByRole('button', { name: 'Save' }).click();
-  await expect(dialog.locator('[data-el="errors"]')).toBeFocused(); await expect(dialog.getByText('Write the name', { exact: true })).toBeVisible(); await look(page, theme, 'the form, wrong', 8);
+  await expect(dialog.locator('[data-el="errors"]')).toBeFocused(); await expect(dialog.getByText('Write the name', { exact: true })).toBeVisible(); await page.mouse.move(380, 830); /* the dialog grows: in WebKit the hand is still on the button then, and in Chromium beside it */ await look(page, theme, 'the form, wrong', 8);
   await dialog.getByLabel('Customer', { exact: true }).fill('Night Shop'); await dialog.getByLabel('Price').fill('12.5'); await page.keyboard.press('Enter'); await expect(dialog).toBeHidden(); await expect(note('Invoice 1059 is saved')).toBeVisible(); await expect(count).toHaveText('17 of 17 invoices'); await expect(rows.first()).toContainText('Night Shop'); await expect(rows.first()).toContainText('12.50');
   // at a desk: find, filter, and take the filter away
   await page.setViewportSize({ width: 1440, height: 900 }); const find = page.getByRole('searchbox', { name: 'Find an invoice' });

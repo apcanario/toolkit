@@ -35,12 +35,14 @@ const measure = (page: Page) => page.locator('#grid').evaluate(host => {
   const says = (c: HTMLElement) => c.hasAttribute('data-board-waits') ? c.parentElement!.querySelector<HTMLElement>('[data-board-undrawn]') : null;
   // only what stands in a flex container shrinks. To ask the others too makes the browser lay out the page two times for each button
   const shrinks = (e: Element) => { let up = e.parentElement; while (up && getComputedStyle(up).display === 'contents') up = up.parentElement; return getComputedStyle(e).flexShrink !== '0' && (!up || /flex/.test(getComputedStyle(up).display)); };
+  // WebKit gives each line a whole px: in portfolio the five lines of `page-head` are 3 px higher than their room at 1280 px, and in Chromium 1. A line of words more is 14 px at least
+  const high = navigator.vendor.startsWith('Apple') ? 3 : 1;
   return {
     page: document.documentElement.scrollWidth,
     cells: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(c)])),
     // the front end's ground fills its tile
     grounds: Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-cell]')].map(c => [c.dataset.cell, box(says(c) ?? c.querySelector(':scope > :not(dialog, [popover], [data-part="toast"])')!)])),
-    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => !c.closest('[data-cell="table"]')).filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
+    over: [...root.querySelectorAll<HTMLElement>('[data-cell] > :not(dialog), [data-cell] button, [data-cell] li')].filter(c => !c.closest('[data-cell="table"]')).filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + high).map(c => `${c.closest('[data-cell]')!.getAttribute('data-cell')}: ${c.localName}.${c.className} is ${c.scrollWidth - c.clientWidth} px too wide, ${c.scrollHeight - c.clientHeight} px too high`),
     // a flex column makes a control smaller than its look says, and no engine calls that an overflow
     squeezed: [...root.querySelectorAll<HTMLElement>('[data-cell] button')].filter(e => e.checkVisibility() && shrinks(e)).map(e => { const was = e.offsetHeight, own = e.style.flexShrink; e.style.flexShrink = '0'; const is = e.offsetHeight; e.style.flexShrink = own; return is - was > 1 ? `${e.closest('[data-cell]')!.getAttribute('data-cell')}: ${e.className} loses ${is - was} px` : ''; }).filter(Boolean),
     // the value of a pick in levels is an input that nobody sees and no key reaches; its button is measured

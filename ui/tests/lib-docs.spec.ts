@@ -200,7 +200,7 @@ test('an example whose style sheet comes late gets its height, and no browser sa
   await page.goto(`${SITE}parts/link.html`);
   for (const frame of await page.locator('.example iframe').all()) {
     await frame.scrollIntoViewIfNeeded();
-    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
+    await expect.poll(() => frame.evaluate((f: HTMLIFrameElement) => { const html = f.contentDocument!.documentElement; return +f.height > 48 && f.contentDocument!.body?.offsetHeight > 0 && html.scrollHeight <= html.clientHeight; })).toBe(true);
   }
   // what the page and its frames said is read after each test
 });
@@ -652,7 +652,8 @@ const LOOSE = () => {
     }
   }
   const NEAR = 3, whole: Line[] = [];
-  for (const line of lines.sort((a, b) => a.from - b.from)) { const on = whole.find(w => w.up === line.up && Math.abs(w.at - line.at) <= 1.5 && line.from <= w.to + NEAR); if (on) on.to = Math.max(on.to, line.to); else whole.push({ ...line }); }
+  // two lines that lie over each other are one within 1.5 px. Two that only touch end to end are one at the same height alone: a line of the menu took the line of the tabs beside it, 1.2 px higher, and the tab under that had nothing to meet
+  for (const line of lines.sort((a, b) => a.from - b.from)) { const on = whole.find(w => w.up === line.up && Math.abs(w.at - line.at) <= (line.from < w.to ? 1.5 : 0.5) && line.from <= w.to + NEAR); if (on) on.to = Math.max(on.to, line.to); else whole.push({ ...line }); }
   const meets = (line: Line, end: number) => end <= NEAR || end >= (line.up ? high : wide) - NEAR || line.up && Math.abs(end - bar) <= NEAR || [...whole, ...edges].some(w => w.up !== line.up && Math.abs(w.at - end) <= NEAR && w.from <= line.at + NEAR && w.to >= line.at - NEAR);
   // a line on the last pixels of the window: what it meets is under them. The next window, 800 px further, has all of it
   return { many: whole.length, loose: whole.filter(line => line.up || line.at < high - 1).flatMap(line => [line.from, line.to].filter(end => !meets(line, end)).map(end => `${line.up ? 'down' : 'across'} at ${Math.round(line.at)}, its end at ${Math.round(end)}: ${line.of}`)) };
