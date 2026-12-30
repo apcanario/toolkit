@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-30 — TK-65: `board` runs in six parts (no version)
+TK-65 · 2026-12-30 · 09:05 to 09:12 UTC · 7 min
+- **The job `board` of `ci.yml` has six machines in the place of four.** In the five green runs of main before it a part took 11.4 to 19.8 minutes, and 15 are allowed. No other line of `.github` changed, and no limit.
+- **The parts are cut again** by the seconds of five runs of main (`ui/tests/times.json`), and seven files of tests that had no time have one. By the times of the main run on `dc6d1f05` each part has 1,029 to 1,188 seconds of tests, for two workers. With the old seconds it was 936 to 1,347.
+- **The same tests:** 4,193 in the list, and each one is in exactly one of the six parts. The minutes on GitHub are in the text of the pull request.
+
+## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
+AR-33 · 2026-12-30 · 06:22 to 08:30 UTC · 119 min, no work from 07:14 to 07:23
+- **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.
+- **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
+- **Left out,** for armory has it: a menu on a message, copy, the face of a writer, upload, names with `@`, comments, history.
+- **After a blind review:** a history that comes, or a list drawn again, is read out to nobody; older messages at the top keep the place; the field follows a value that the app writes, after `sync()`; messages that come fast are all heard; the focus stays when a key goes; "New messages" goes when nothing new is left; Arabic runs from the right; a long name breaks.
+- **Tests:** 52 in the browser and 36 planted faults, each found.
+
 ## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
 TK-63 · 2026-12-30 · 07:37 to 08:03 UTC · 12 min, no work from 07:48 to 08:02
 - **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).

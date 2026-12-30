@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/message-field.css">
+
+<form data-part="message-field" data-el="message-field">
+<label data-el="label" for="address">Your address</label>
+<div data-el="box"><textarea data-el="field" id="address" name="address" rows="1"></textarea>
+<button data-el="send">Save</button></div>
+</form>
+
+<script type="module">
+import './lib/message-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

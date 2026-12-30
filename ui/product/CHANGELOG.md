@@ -20,6 +20,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **`message-list`:** the messages of a talk: who wrote each, when, and how it stands (on its way, not sent with a way to send it again, or still growing). It stays at its end for a person who is at its end, and else a key says that there are new ones. A screen reader hears each new message one time.
+- **`message-field`:** the field for a message. It grows with its words, a key sends and another one makes a new line, and nothing is sent while a person composes letters. It tells your page and sends nothing itself.
 - **`code-block`:** a piece of code with colours, that a person reads and copies, with line numbers if you want them. HTML, CSS, JavaScript and TypeScript, JSON and shell. The text is yours and stays as you wrote it. The button to copy is `copy` round it.
 - **`one-time-code`:** the field for a code from a message or an app. One real field, with a cell for each character. It takes a paste of the whole code, also out of a sentence, and the phone can put it in. A wrong digit is typed over. `refuse(part, words)` shows what the server said.
 - **`skip-link`:** the first link of a page, that leads past the navigation to the content. `top-bar` has one of its own as before; this one is for a page with a side menu or a head of its own.

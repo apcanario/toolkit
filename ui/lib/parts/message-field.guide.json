@@ -1,0 +1,86 @@
+{
+  "part": "message-field",
+  "is": "A field to write a message, that grows with its words and sends them in one step.",
+  "use_when": [
+    {
+      "say": "a person writes short messages one after the other, and each goes out with no press of a button",
+      "seen": "docs/plans/ar-33/README.md, The cases: a shop and its customer write about an order"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one long text in a form, sent with the other fields",
+      "instead": "field",
+      "why": "there a person writes lines, and nothing may go out too early"
+    },
+    {
+      "say": "a note on a thing, with answers under it",
+      "instead": "comments",
+      "why": "it has its own field, and keeps the words till the write is done"
+    },
+    {
+      "say": "a text with headings, lists or links",
+      "instead": "text-editor",
+      "why": "a message is words alone"
+    },
+    {
+      "say": "one line to find something",
+      "instead": "search",
+      "why": "it is no message"
+    }
+  ],
+  "app_gives": [
+    "a label that says to whom",
+    "a listener for partchange that sends detail.text",
+    "a call of sync() after you set value: you empty the field, or put a text back",
+    "no form round it: the part is a form, and no form stands inside another one",
+    "aria-disabled on the button while you cannot take a message",
+    "to get the most out of it: a hint that says how a message goes out and how a new line is made"
+  ],
+  "words": [
+    "the label: \"Message to Mill Bakery\", \"Your question\"",
+    "the button: \"Send\", or \"Ask\" for a question to a program"
+  ],
+  "examples": [
+    {
+      "name": "a question to a program",
+      "good": true,
+      "markup": "message-field.question.html",
+      "why": "while the answer comes the button is off and the words stay"
+    },
+    {
+      "name": "an address",
+      "good": false,
+      "markup": "message-field.bad-address.html",
+      "why": "an address has lines, and it would go out after the first one: take field"
+    }
+  ],
+  "access": [
+    "it is a text field with its label",
+    "a key sends, and a key makes a new line, and the hint says which",
+    "a person who composes letters, as in Japanese, sends nothing by that",
+    "the focus stays in the field after a send"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "on a phone the key for a new line sends: a new line needs a keyboard with a shift key",
+    "no file and no picture: take upload beside it",
+    "a draft is gone when the page is closed",
+    "after a send Ctrl+Z does not bring the words back",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "message-list",
+    "field",
+    "comments",
+    "text-editor",
+    "search",
+    "at-name"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "23e5493a",
+    "reviewed": null
+  }
+}

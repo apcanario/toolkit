@@ -1,0 +1,10 @@
+/* The default drawing of the field for a message: the box of a field, with its edge and its ground, and the main button beside it. */
+[data-part="message-field"] { gap: calc(8 * var(--a-unit)); color: var(--a-ink); }
+[data-part="message-field"] > [data-el="label"] { padding: 0; color: inherit; font: var(--a-weight-control) var(--a-size)/1.35 var(--a-font); }
+[data-part="message-field"] > [data-el="box"] { gap: calc(8 * var(--a-unit)); }
+[data-part="message-field"] [data-el="field"] { min-height: var(--a-hit); margin: 0; padding: calc((var(--a-hit) - 1.45 * var(--a-size-field)) / 2) max(var(--a-field-pad), calc(10 * var(--a-unit))); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: var(--a-field-shadow); color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.45 var(--a-font); letter-spacing: normal; text-transform: none; }
+@media (hover: hover) { [data-part="message-field"] [data-el="field"]:hover:not(:disabled, :focus) { box-shadow: inset 0 0 0 1px var(--a-field-edge); } }
+[data-part="message-field"] [data-el="field"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 1px; }
+[data-part="message-field"] [data-el="field"]:disabled { opacity: var(--a-off-field); }
+[data-part="message-field"] [data-el="field"]:read-only:not(:disabled) { border-style: dashed; }
+[data-part="message-field"] > [data-el="hint"] { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
