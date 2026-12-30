@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
-AR-30 · 2026-12-30 · 00:20 to 02:07 UTC · 1 h 47 min
+AR-30 · 2026-12-30 · 00:20 to 02:20 UTC · 2 h 0 min
 - **A place for art in each component.** A theme names the components in `--a-art`, and `core.js` puts one `<i data-art>` into each. The theme fills it with CSS or with its `draw.js`. It is inert, takes no room and lies behind the words. An app writes nothing for it, and a theme that asks for none gets no element.
 - **Names for a voice,** each with today's drawing as its default: the width, height, shape, letters and sign of the main button; the size of the title of a page and of an error page; three arrangements of title and key in a sheet; the head and the keys of a dialog and a panel.
 - **The check of the layout** says what can break and why, in `ui/theme_check.py`: reach, the order of reading, words that are cut. A size, a place or a space in a theme is not red any more. The limits of the front check for reach and contrast are as they were.
