@@ -8,6 +8,8 @@
 :where([data-part="message-list"] [data-el="message"][data-mine]) { align-self: flex-end; align-items: flex-end; }
 :where([data-part="message-list"] :is([data-el="head"], [data-el="state"])) { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; max-width: 100%; }
 :where([data-part="message-list"] [data-el="state"]) { align-items: center; }
+/* a long name with no space breaks, too */
+:where([data-part="message-list"] [data-el="by"]) { min-width: 0; overflow-wrap: anywhere; }
 /* the lines that a person made stay, and a long word breaks */
 :where([data-part="message-list"] [data-el="words"]) { margin: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 :where([data-part="message-list"] > [data-el="more"]) { position: absolute; inset-block-end: 8px; justify-self: center; }
