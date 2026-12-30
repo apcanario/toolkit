@@ -1325,6 +1325,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the switch of the browser in the tests alone. Lost: another scrim or sheet for rlx, for it hung without its dots and its cut corners too; and a second try for the test, which would hide it.
 - **Numbers:** 21 hangs in 1,697 opens of the sheet as it is, and none in 1,861 with the switch, side by side on GitHub; TK-61 had none in 2,000 opens on an older browser (`docs/plans/tk-62/README.md`).
 - **Went wrong:** three ideas were wrong before the right one: an animation that never ends, a thread that hangs, the fonts of the machine. One row of the search compared nothing, for its switch did not do what its name said. No small page could be made that hangs.
+
+### AR-24.3: React with no second markup
+- **Changed:** the library has components for React, one for each element, made by a script. A page of the documentation shows Vue and Svelte with the plain markup.
+- **Decision:** thin components over the same script. Lost: components that draw each state in React, for that is a second behaviour to keep right; and one component that takes words alone, for most parts have more than words in them.
+- **Numbers:** 165 components and 165 examples; three of them add 2.7 kB with gzip to the 5.4 kB of the same three without React.
+- **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component. A bloom took back each value that the app wrote into its ranges, and a value that the app refused stood right in the field while the component knew another one: both came out only when an app held one of two values.
 - **Picture:** none, for no drawing changed.
 
 ### AR-29: the character of four looks comes back

@@ -34,7 +34,7 @@
     "change": "native, at the input: after a pick too, when the value is there. For whole words that were typed and not picked it comes two times, the second time with the value",
     "input": "native, for each letter"
   },
-  "types": { "partchange": ["{ value: string, words: string, option: HTMLElement | null }", "{ text: string, signal: AbortSignal }"], "of": ["field"], "names": { "ComboboxWords": "{ label: string, name: string, options: (string | { words: string, value?: Id, off?: boolean })[], none: string, open?: string, value?: Id, hint?: string, error?: string, required?: boolean, id?: string }" }, "calls": { "make": "(words: ComboboxWords) => HTMLElement", "open": "(el: Element) => boolean" } },
+  "types": { "partchange": ["{ value: string, words: string, option: HTMLElement | null }", "{ text: string, signal: AbortSignal }"], "of": ["field"], "names": { "ComboboxWords": "{ label: string, name: string, options: (string | { words: string, value?: Id, off?: boolean })[], none: string, open?: string, value?: Id, hint?: string, error?: string, required?: boolean, id?: string }" }, "calls": { "make": "(words: ComboboxWords) => HTMLElement", "open": "(el: Element) => boolean" }, "value": {"in": "value", "name": "value", "is": "value"} },
   "keys": {
     "letters": "the list opens and gets shorter: each word that is typed must be in the answer, with no regard to capitals and accents",
     "ArrowDown, ArrowUp": "open the list; the next answer, the one before, and round. First the one that is picked, else the first or the last",

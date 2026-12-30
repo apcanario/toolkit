@@ -90,7 +90,7 @@ function goTo(el, n) {
 }
 const step = (el, by) => goTo(el, itemsOf(el).indexOf(itemOf(el)) + by);
 
-const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el && named(el, 'view')?.open) draw(el); } });
+const heard = new WeakSet(), sizes = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el && named(el, 'view')?.open) draw(el); } });
 /** Fingers and the mouse on the stage. */
 function listen(el, stage) {
   if (heard.has(stage)) return;

@@ -32,7 +32,7 @@
   "events": {
     "partchange": "of the part tabs ({value, on, item}), also when a person chose the item in the menu. Listen at the tabs: the menu sends its own first, and it says nothing more"
   },
-  "types": { "of": ["tabs", "menu"] },
+  "types": { "of": ["tabs", "menu"], "value": {"in": "tab", "name": "aria-selected", "is": "value"} },
   "keys": {
     "Tab": "one stop for all tabs, then the button of the menu, then the panel",
     "ArrowRight, ArrowLeft": "the next tab, round the end, and its panel: also one that is not seen, which then comes into the row",

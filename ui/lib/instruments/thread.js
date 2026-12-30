@@ -109,7 +109,7 @@ function moons(w, li, on) {
   const own = w.years.get(+li.dataset.year), rnd = chance(li.dataset.year), n = Math.min(MOONS, own.length - 1);
   disc.replaceChildren(...Array.from({ length: Math.max(0, n) }, (_, i) => { const moon = make('i', { moon: '', role: own[Math.floor(i * own.length / n)].group.role }); moon.style.cssText = `--at: ${Math.round((i + rnd() * 0.7) / n * 360)}deg; --far: ${(7 + rnd() * 15).toFixed(1)}px; --turn: ${Math.round(50 + rnd() * 70)}s`; moon.append(make('i')); return moon; }));
 }
-const eyes = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) {
+const eyes = globalThis.IntersectionObserver && new IntersectionObserver(list => { for (const { target, isIntersecting } of list) {
   const w = worlds.get(target.closest(`[data-part="${PART}"]`));
   if (!w || !target.isConnected) continue;
   if (isIntersecting) { w.seen.add(+target.dataset.year); target.dataset.seen = ''; }
@@ -117,7 +117,7 @@ const eyes = new IntersectionObserver(list => { for (const { target, isIntersect
 } }, { rootMargin: '0px 0px -24px 0px' });
 
 /** Each row says if it is in view (data-view: in, out), for thread.css and for an app that shows another look: a silence too, and to the edge of the box itself. Until the browser has told it, it says nothing. */
-const views = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) target.dataset.view = isIntersecting ? 'in' : 'out'; });
+const views = globalThis.IntersectionObserver && new IntersectionObserver(list => { for (const { target, isIntersecting } of list) target.dataset.view = isIntersecting ? 'in' : 'out'; });
 
 // ---- what is open, what is chosen ----
 const worldOf = part => { const w = worlds.get(part); if (!w) throw new Error('thread: fill() comes first'); return w; };
