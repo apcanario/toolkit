@@ -86,7 +86,7 @@ components:
   field-label:
     textColor: "{colors.light.quiet}"
   field-input:
-    backgroundColor: "{colors.light.sunk}"
+    backgroundColor: "{colors.light.raised}"
   field-hint:
     textColor: "{colors.light.quiet}"
   field-error:
@@ -105,7 +105,7 @@ components:
   sheet-label:
     textColor: "{colors.light.quiet}"
   sheet-field:
-    backgroundColor: "{colors.light.sunk}"
+    backgroundColor: "{colors.light.raised}"
   slider:
     textColor: "{colors.light.text}"
   slider-label:

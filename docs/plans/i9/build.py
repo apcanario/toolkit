@@ -50,7 +50,7 @@ def page() -> str:
             folder = UI / path
             if not of(folder, "tasks.css").exists():
                 continue
-            name, css = WORDS.get(folder.name, folder.name), (folder / "components.css").read_text("utf-8")
+            name, css = WORDS.get(folder.name, folder.name), pan.sheet(folder)
             head.append(pan.faces(folder, css))
             sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + of(folder, "tasks.css").read_text("utf-8"))}</style>')
             cells.append(f'<article id="{folder.name}" aria-label="{name}"><h3>{name}</h3><div class="row">{"".join(host(folder, part, lib, part, title) for part, title in SHOWN)}</div></article>')

@@ -34,7 +34,7 @@ def page() -> str:
         figures = []
         for name in looks:
             folder = UI / where / name
-            own, css, hosts = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name), (folder / "components.css").read_text("utf-8"), []
+            own, css, hosts = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name), pan.sheet(folder), []
             head.append(pan.faces(folder, css))
             sheets[name] = board.small(board.tokens_css(folder, True) + board.for_document(css)[1])
             for part in PARTS:

@@ -102,6 +102,12 @@ def dress(bare: str, look: str) -> str:
     return printed(fill(frame, Tree(bare).root))
 
 
+def sheet(folder: Path) -> str:
+    """What a look gives all its drawings by hand: its components.css, or the one that it had before the base drew it (AR-24.8)."""
+    kept = HERE.parent / "ar-22" / "by-hand" / folder.name / "components.css"
+    return (kept if kept.exists() else folder / "components.css").read_text("utf-8")
+
+
 def faces(folder: Path, css: str) -> str:
     """@font-face and @property of a look, with the files in them."""
     rules = board.for_document(css)[0]
@@ -132,7 +138,7 @@ def page() -> str:
         for path in folders:
             folder = UI / path
             name = folder.name
-            css = (folder / "components.css").read_text("utf-8")
+            css = sheet(folder)
             own = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name)
             head.append(faces(folder, css))
             styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (own / "handpan.css").read_text("utf-8"))

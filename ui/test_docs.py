@@ -324,7 +324,8 @@ class Site(unittest.TestCase):
         names = ["tabs", "switch", "slider", "handpan"]
         for look, of in files["themes"].items():
             brought = take.look_of(look, names, build.Files(UI))
-            named = {*of["files"], *(f for n in names for f in files["components"][n]["look"]), *(f"markup/{m}.html" for n in names for m in files["components"][n]["markup"])}
+            there = self.out / "ready" / look       # `look` of a component is for all themes, and a page takes it "when it is there": the base draws the handpan of fantasy, and that of scifi has a script of its own
+            named = {*of["files"], *(f for n in names for f in files["components"][n]["look"] if (there / f).is_file()), *(f"markup/{m}.html" for n in names for m in files["components"][n]["markup"])}
             self.assertEqual({n.removeprefix("look/") for n in brought}, named, look)
             for name, body in brought.items():
                 if name.endswith(".d.ts"):

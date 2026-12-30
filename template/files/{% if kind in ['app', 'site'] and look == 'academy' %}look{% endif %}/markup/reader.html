@@ -1,7 +1,13 @@
-<div class="tile teal r-g r-page"><article data-el="reader" class="r-reader">
-  <div data-el="bar" class="r-bar"><details data-el="menu" class="r-menu"><summary data-el="summary" class="r-sum"><span class="r-where"><span class="r-count"><span data-el="unit"></span><b data-el="number"></b><span data-el="count"></span></span><span data-el="title" class="r-now"></span></span><i class="r-chev"></i></summary><nav data-el="contents" class="r-jumps"><a data-el="link"></a><a data-el="link"></a><a data-el="link"></a></nav><button data-el="whole" class="r-key r-whole"></button></details><div data-el="track" class="r-track"><i data-el="progress" class="r-fill"></i></div></div>
-  <section data-el="step" class="r-step"><h3 data-el="head" class="r-title"></h3><p data-el="text" class="r-text"></p><div class="r-ways"><a data-el="link" class="r-main"></a></div></section>
-  <section data-el="step" class="r-step"><h3 data-el="head" class="r-title"></h3><p data-el="text" class="r-text"></p><div class="r-ways"><a data-el="link" class="r-key"></a><a data-el="link" class="r-main"></a></div></section>
-  <section data-el="step" class="r-step"><h3 data-el="head" class="r-title"></h3><p data-el="text" class="r-text"></p><div class="r-ways"><a data-el="link" class="r-key"></a></div></section>
-  <footer data-el="end" class="r-end"></footer>
-</article></div>
+<article data-part="reader" data-el="reader" data-at="1">
+<div data-el="bar">
+<details data-el="menu"><summary data-el="summary"><span data-el="unit">Step </span><b data-el="number">1</b><span data-el="count"> of 3 </span><span data-el="title">The land</span></summary>
+<nav data-part="contents" data-el="contents" data-current="step" aria-label="Steps"><a data-el="link" href="#r-land">The land</a><a data-el="link" href="#r-river">The river</a><a data-el="link" href="#r-city">The city</a></nav>
+<button type="button" data-part="button" data-el="whole" aria-pressed="false">Whole text</button>
+</details>
+<div data-el="track" aria-hidden="true"><i data-el="progress"></i></div>
+</div>
+<section data-el="step"><h3 data-el="head" id="r-land" tabindex="-1">The land</h3><p data-el="text">Two hills and a plain between them.</p><a data-el="link" href="#r-river">Next: the river</a></section>
+<section data-el="step"><h3 data-el="head" id="r-river" tabindex="-1">The river</h3><p data-el="text">It floods in the third month of each year.</p><a data-el="link" href="#r-land">Back: the land</a><a data-el="link" href="#r-city">Next: the city</a></section>
+<section data-el="step"><h3 data-el="head" id="r-city" tabindex="-1">The city</h3><p data-el="text">Its walls are older than its name.</p><a data-el="link" href="#r-river">Back: the river</a></section>
+<footer data-el="end">Sources: none. This land is not real.</footer>
+</article>

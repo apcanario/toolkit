@@ -180,5 +180,5 @@ test('the parts of a desktop app: a look that does not draw one says so in its t
   expect(await page.locator('#grid #send-to').evaluate(e => e.previousElementSibling!.getAttribute('popovertarget'))).toBe('send-to');
   await page.goto(`${FILE}?theme=rcl&part=menu`);
   const tiles = page.locator('#compare-list > li'); await expect(tiles).toHaveCount(LOOKS.length);
-  await expect(tiles.filter({ hasText: 'Not drawn yet.' })).toHaveCount(LOOKS.length - 4); // the base draws it in four
+  await expect(tiles.filter({ hasText: 'Not drawn yet.' })).toHaveCount(LOOKS.length - 7); // the base draws it in seven
 });
