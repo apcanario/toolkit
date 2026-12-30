@@ -1,5 +1,6 @@
 """The build of the switchboard: the order, the pieces for a site with its own frame, the foundations and the records."""
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -280,6 +281,36 @@ class Pieces(unittest.TestCase):
         self.assertEqual(serves("tag", '[data-part="field"]:has(> [data-part="tag"]) { a: b }'), ["field", "tag"])
         self.assertEqual(serves("tag", '[data-part="tag"] { a: b } @container (x) { b, [data-part="tag"] i { a: b } }'), [], "a rule that names no part is for all")
         self.assertEqual(serves("tag", '/* [data-part="menu"] b { } */ [data-part="tag"] { a: b } @keyframes k { from { a: b } }'), ["tag"])
+
+
+    def test_without_which_parts_a_selector_is_nothing(self):
+        for selector, want in {
+            '[data-part="tag"] > b': {"tag"},
+            ':where([data-part="tag"]:not([data-part="menu"] *))': {"tag"},
+            ':is([data-part="tag"] i, [data-part="menu"]) > b': {"tag", "menu"},
+            'div:has(> [data-part="tag"])': {"tag"},
+            '[data-place="tiles"]::before': {"tiles"},
+            '[data-cell]:where(:has(> [data-place])) [data-el="a"]:where([data-part="tag"] [data-el="a"])': {"tag"},
+            ':is([data-part="tag"], [data-part="menu"]) :where([data-part="row"])': {"row"},
+            ':is([data-part="tag"], [data-el="a"])': None, 'b:not([data-part="tag"])': None, ":host": None, '[title="[data-part=x]"]': None, "[hidden]": None,
+            ':is(b, :is([data-part="tag"], i))': None,
+        }.items():
+            self.assertEqual(board_build.without(selector), want, selector)
+
+    def test_the_rules_in_runs_of_the_same_parts(self):
+        css = '[data-part="a"] { x: y } [data-part="a"] b { x: y }\n@keyframes k { to { x: y } } @media (x) { [data-part="a"] { x: y } [data-part="b"] { x: y } } i, [data-part="a"] { x: y } @media (x) { i { x: y } [data-part="b"] { x: y } } [data-part="b"] { x: y }'
+        got = board_build.pieced(css)
+        self.assertEqual(re.findall(r"/\*part:([\w -]*)\*/", got), ["a", "a b", "", "b"])
+        self.assertEqual(board_build.PIECE.sub("", got).split(), css.split(), "no rule moves, and none goes")
+        self.assertEqual(got.index("@keyframes"), len("/*part:a*/") + css.index("@keyframes"), "keyframes stay with the rule before them")
+
+    def test_the_library_in_pieces_is_the_library(self):
+        got = board_build.read(check=False)
+        for css in (got.lib, got.played_css):
+            pieces = board_build.pieced(css)
+            self.assertEqual(board_build.PIECE.sub("", pieces).split(), css.split())
+            for_all = re.findall(r"/\*part:\*/(.*?)(?=/\*part:|\Z)", pieces, re.S)
+            self.assertLess(sum(len([*board_base.rules(one)]) for one in for_all), 40, "the rules that each change of look pays for: a new part has none")
 
 
 if __name__ == "__main__":

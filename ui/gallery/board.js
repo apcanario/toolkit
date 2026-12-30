@@ -112,7 +112,23 @@ const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]');
 export const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
-const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
+// a large sheet -> the same rules in pieces: [{ the parts that they are for, their CSS }], marked by board_build.py (PIECE). What stands before the first mark is for all, and so is a piece with no name
+const pieces = new Map(), piecedSheet = css => {
+  const sheet = sheetOf(css);
+  pieces.set(sheet, ['', ...css.split(/\/\*part:([\w -]*)\*\//)].flatMap((names, i, cut) => i % 2 || !cut[i + 1].trim() ? [] : [{ parts: names ? names.split(' ') : null, css: cut[i + 1], sheet: null }]));
+  return sheet;
+};
+const ALWAYS = [piecedSheet(lib), sheetOf(frame)], PLAYED = piecedSheet(played?.css ?? '');
+// Each rule of the base begins at a cell that has a place in it (CELLED in board_base.py). In the frame that is a mark of wear() on the cells that it dresses, with the same weight: the browser has no :has() to ask again
+// each time a part puts something in, and the hundred cells that wait do not get the some hundred names of the base (--a-…), each worked out for each cell
+const CELLED = ':has(> [data-place])', SEEN = '[data-board-seen]';
+/** The sheets of a root for the frame of a change: of the library, of the base and of what a look says over the base only the rules of the parts that a person sees. The browser asks each element about each rule
+    for a name (data-el), so the rules of the hundred parts that wait cost more than all else in that frame (docs/plans/tk-44/README.md, and docs/plans/tk-59/README.md for the library and the look). Whoever
+    wears these puts the whole sheets there again after the frame. at: the cells that are seen, or the root of one. The places of the base have the names of their cells. */
+export function needed(sheets, at) {
+  const parts = new Set(at.flatMap(one => [...one.dataset ? [one] : [], ...one.querySelectorAll('[data-part], [data-cell]')].flatMap(el => [el.dataset.part, el.dataset.cell])));
+  return sheets.flatMap(sheet => pieces.get(sheet)?.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css.replaceAll(CELLED, SEEN))) ?? [sheet]);
+}
 // while the look changes nothing moves: the grid cuts in one frame
 // The empty layer is for speed: with a layer that comes or goes the browser works out the styles of the root at once. Without it Chromium first asks each element of the root, also those of the hundred tiles
 // that wait, about each rule that came or went: 45 ms at CPU 6x between two looks of the base, more than the styles themselves (docs/plans/tk-44/README.md)
@@ -185,10 +201,7 @@ function take(name, { css, markup, under, instruments: own }) {
   const [mine, form] = css.split('/*form*/');
   front.sheet = sheetOf(mine);
   if (form !== undefined) {
-    front.form = sheetOf(form);
-    // the same in pieces: [parts, CSS, parts, CSS, …], marked by board_build.py (PIECE). What stands before the first mark is for all, and so is a piece with no name
-    const cut = ['', ...form.split(/\/\*part:([\w -]*)\*\//)];
-    front.pieces = cut.flatMap((names, i) => i % 2 || !cut[i + 1].trim() ? [] : [{ parts: names ? names.split(' ') : null, css: cut[i + 1], sheet: null }]);
+    front.form = piecedSheet(form);
   }
   // a look that draws with a script (front.js), and by chance: its markup gets the throw of the seed here, so a change of look has nothing to draw
   front.own = globalThis.switchboardFronts?.[name];
@@ -245,16 +258,11 @@ export const plain = part => whole && !!grid.querySelector(`[data-board-plain] >
 /** Does the base draw this part in this look? Its CSS is in the sheet of the form, for the field is one of the parts that a root can show alone. */
 export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
-/** The sheets of a root for the frame of a change: of the base only the drawings of the parts that a person sees. The browser asks each element about each rule for a name (data-el), so the drawings of the
-    hundred parts that wait cost more than all else in that frame: 748,000 questions for 429 elements (docs/plans/tk-44/README.md). settled() puts the whole sheet there again. */
-const partly = new WeakMap(); // root -> puts the whole sheet there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
+/** What needed() says for the root of a change. settled() puts the whole sheets there again. */
+const partly = new WeakMap(); // root -> puts the whole sheets there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
 function inFrame(root, name, form, shown) {
-  const { pieces } = fronts[name];
-  partly.delete(root);
-  if (!form || !pieces || pieces.length < 2) return sheets(name, form);
-  const parts = new Set(shown.flatMap(cell => [...cell.querySelectorAll('[data-part]')].map(el => el.dataset.part)));
   partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
-  return [...sheets(name), ...pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css))];
+  return needed(sheets(name, form), shown);
 }
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
@@ -264,12 +272,15 @@ export const invented = name => !!fronts[name].invented;
 const scripts = new WeakMap(); // root -> what stops the script of the look in it
 // The board with all parts in one root: a change of look dresses the tiles that a person sees. The others cost as much again, so they wait until no other change comes, or until they
 // come near; till then the browser leaves out what is in them (as in board_instruments.js). Not a tile with the focus, or with something open: it is dressed at once
-const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
+const far = new Set(), out = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
 // WebKit works out the styles of what `content-visibility` leaves out too: 1.4 s for the board in a look of the base, at each change of a sheet, and 0.12 s when what is in the tiles out of view has no box (docs/plans/tk-50/README.md).
 // So there they sleep ([data-board-sleeps] in frame.css) while the sheets change, and wake a few in a frame when the board rests. The cell keeps its place. At rest none sleeps: find in page, Tab and a screen reader reach each
 const SLEEPS = whole && navigator.vendor.startsWith('Apple'), asleep = new Set();
 let began = false; // the parts have begun: till then what sleeps is dressed all the same, for the page has loaded with all of them
-const mayWait = (cell, focus = grid.activeElement) => far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+// far: the tiles that a person does not see, nor nearly. out: the cells of which nothing is seen, also when they are near. In the frame of a change both wait, so it has only what is seen (docs/plans/tk-59/README.md).
+// A cell that the look before did not draw had no box, so nobody knows if it is seen now: there the tile counts
+const unseen = cell => far.has(cell.parentElement) || out.has(cell) && !cell.hasAttribute('data-board-waits') && cell.parentElement.style.display !== 'none';
+const mayWait = (cell, focus = grid.activeElement) => unseen(cell) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
 function sleep(one) { asleep.add(one); one.cell.style.contentVisibility = 'hidden'; one.cell.dataset.boardSleeps = ''; }
 function overtake(list) {
   if (!list.length) return;
@@ -297,11 +308,11 @@ function wake() {
   };
   more();
 }
-/** Tells `meet` which of these a person sees, or nearly. What stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more. */
-export function inSight(all, meet) {
-  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
+/** Tells `meet` which of these a person sees, or nearly; with `near` = false, only what is seen. What stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more. */
+export function inSight(all, meet, near = true) {
+  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${(near ? 16 : 0) - bar.offsetHeight}px` : near ? '10%' : '0px';
   let seen, foot;
-  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `10% 0px ${now}` }); for (const one of all) seen.observe(one); };
+  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `${near ? '10%' : '0px'} 0px ${now}` }); for (const one of all) seen.observe(one); };
   watch();
   addEventListener('resize', watch);
 }
@@ -317,9 +328,11 @@ if (SLEEPS) {
 if (whole) {
   // a tile that the look of now does not draw has no box: it is not far, for the next look can put it in view
   inSight(cells.map(one => one.cell.parentElement), list => {
-    for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) far.delete(target); else far.add(target);
-    overtake(waiting().filter(one => !far.has(one.cell.parentElement)));
+    const came = new Set();
+    for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) { far.delete(target); came.add(target); } else far.add(target);
+    overtake(waiting().filter(one => came.has(one.cell.parentElement)));
   });
+  inSight(cells.map(one => one.cell), list => { for (const { target, isIntersecting } of list) if (isIntersecting) out.delete(target); else out.add(target); overtake(waiting().filter(one => !unseen(one.cell))); }, false);
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
@@ -333,6 +346,7 @@ export function wear(root, cells, name, form) {
   if (all) { late.clear(); if (began) asleep.clear(); }
   for (const one of cells) {
     const { cell, part } = one, has = draws(name, part), wait = hold.has(one);
+    cell.toggleAttribute('data-board-seen', !wait && has && placed(name, part));
     if (all) {
       // a part that waits for its drawing in this look (ui/lib/undrawn.json) keeps its tile and says so; what a look leaves out for good stays away
       const note = cell.parentElement.querySelector('[data-board-undrawn]');

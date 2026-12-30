@@ -233,6 +233,57 @@ def serves(name: str, css: str) -> list:
     return sorted(parts)
 
 
+def without(one: str) -> set | None:
+    """The parts (and the tiles of the base) without which a selector matches nothing: one of them has to be there. None: it can match with none of them. Of :is(), :where() and :has() each choice has to ask for one;
+    what stands in :not() asks for nothing. Of more than one that has to be there, the last is enough."""
+    text, found, inner, deep, at = one, None, [], 0, 0
+    for m in re.finditer(r"""\[data-(?:part|place)="([\w-]+)"\]|\[[^\]]*\]|"[^"]*"|[()]""", text):
+        if m[0] == "(":
+            at = m.end() if not deep else at
+            head = re.search(r":(is|where|has)$", text[:m.start()]) if not deep else head
+            deep += 1
+        elif m[0] == ")":
+            deep -= 1
+            if not deep and head:
+                inner.append(text[at:m.start()])
+        elif m[1] and not deep:
+            found = {m[1]}
+    if found:
+        return found
+    for each in inner:
+        asked = [without(o) for o in board_base.apiece(each)]
+        if None not in asked and (found is None or len(set().union(*asked)) < len(found)):
+            found = set().union(*asked)
+    return found
+
+
+def pieced(css: str) -> str:
+    """CSS with a mark before each run of rules that the same parts need (PIECE). No rule moves, so each has the place and the weight that it had. A block (@media, @container) is one rule, for all that is in it.
+    Keyframes go with the rule before them: in the frame of a change nothing moves."""
+    def of(css):
+        out = set()
+        for head, body in board_base.rules(css):
+            name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+            if body is None:
+                return None
+            if name.startswith("@keyframes"):
+                continue
+            asked = [of(body)] if name.startswith(("@media", "@container", "@supports")) else [None] if name.startswith("@") else [without(o) for o in board_base.apiece(name)]
+            if None in asked:
+                return None
+            out.update(*asked)
+        return out
+    out, last = "", False
+    for head, body in board_base.rules(css):
+        rule = head if body is None else f"{head}{{{body}}}"
+        parts = of(rule)
+        if parts != last and parts != set():
+            out += f"/*part:{' '.join(sorted(parts or []))}*/"
+            last = parts
+        out += rule
+    return out + css[len(PIECE.sub("", out)):]  # what stands after the last rule
+
+
 def based(front: Path, names=None) -> tuple[dict, str]:
     """({part: its markup}, the CSS) of the parts that the base draws in a look that has a theme.css: one markup for all looks, that of the library (ui/lib/draw/). names: those that are asked for."""
     if not (front / "theme.css").exists():
@@ -251,7 +302,7 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css")
     # what base_of() of board_base.py puts together, with a mark before each piece
     css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
-    css += "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False)
+    css += pieced(board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False))
     return {p: board_base.stamp(p, bare[p]) for p in parts}, keyed(css)
 
 
@@ -525,7 +576,7 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     """The JSON for <script type="application/json" id="fronts">. inline: with the looks in it; the CSS of the first one is in the page already."""
     first = next(iter(board.looks))
     looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({"instruments": drawn_as(k)} if k.played else {}), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
-    return json.dumps({"lib": board.lib, "frame": board.frame, **({"played": {"css": board.played_css, "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps({"lib": pieced(board.lib), "frame": board.frame, **({"played": {"css": pieced(board.played_css), "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def joined(paths: list) -> str:
