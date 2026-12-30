@@ -12,7 +12,7 @@ declare module '../core.js' {
 }
 /** play(part, value, strength): a note of the app itself: drawn, and no event */
 export declare const play: (part: Element, value: string | Element, strength?: number) => void;
-/** wear(part, look): the drawing of a look: { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame */
+/** wear(part, look): a drawing of your own, where the base draws none or another one is wanted (draw/handpan-ink.js): { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame */
 export declare const wear: (part: Element, look: HandpanLook) => () => void;
 /** isStill(part): less motion: the system, or data-still on the part */
 export declare const isStill: (part: Element) => boolean;

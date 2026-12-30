@@ -9,7 +9,7 @@ export const plain = {
     const arcs = front => { if (b.links.length) line(g, front ? c.ink : c.quiet, front ? 1.75 : 1, () => { for (const l of b.links) b.bow(g, l, front); }); };
     g.globalAlpha = 0.5; arcs(false);
     b.dots(g, { front: false, pick: i => b.named[i], shape, paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 2.4); g.fillStyle = c.quiet; g.fill(); } });
-    g.globalAlpha = 0.45 * b.hush; line(g, c.quiet, 1, () => b.quiet(g, true));
+    g.globalAlpha = 0.3 * b.hush; line(g, c.quiet, 1, () => b.quiet(g, true));
     b.dust(g, { colour: () => c.quiet, alpha: a => Math.max(0.3, a) });
     g.globalAlpha = 1; arcs(true);
     b.dots(g, { back: false, pick: i => b.named[i] && i !== b.chosen, shape, paint(g, group, alpha) { g.globalAlpha = Math.min(1, alpha * 1.4); g.fillStyle = b.hue(group); g.fill(); } });

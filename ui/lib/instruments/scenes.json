@@ -9,16 +9,17 @@
   "types": {
     "element": "HTMLCanvasElement",
     "names": {
-      "SceneFrame": "{ name: string, colours: number[][] }",
+      "SceneFrame": "{ name?: string, colours?: number[][] }",
       "SceneDrawn": "{ w: number, h: number, c: number[][] }",
       "SceneShow": "{ run(shown: boolean, live?: boolean): void, draw(now?: number): void, cut(): void, stats: { frames: number, ms: number, times: number[] }, failed: Set<string> }",
       "ScenesLook": "(g: CanvasRenderingContext2D, frame: SceneDrawn & { level: number }, ink: (colour: number[]) => string) => void"
     },
     "calls": {
-      "scenes": "<F extends SceneFrame>(canvas: HTMLCanvasElement, how: { stage: Function, read: () => F, drawings: Record<string, (g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void>, under?: ((g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void)[], fade?: number, failed?: (name: string, error: unknown) => void, scale?: number, fps?: number, box?: () => [number, number] }) => SceneShow | null"
+      "coloursOf": "(canvas: HTMLCanvasElement): [number, number, number][]",
+      "scenes": "<F extends SceneFrame>(canvas: HTMLCanvasElement, how: { stage: Function, read: () => F, drawings?: Record<string, (g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void>, under?: ((g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void)[], fade?: number, failed?: (name: string, error: unknown) => void, scale?: number, fps?: number, box?: () => [number, number] }) => SceneShow | null"
     }
   },
-  "calls": { "scenes(canvas, how)": "how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine `stage` of the toolkit, which the app gives. read(): a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. drawings: { name: (g, frame) => … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, stats, failed }, or null where there is no canvas to draw on", "run(shown, live)": "what the canvas does now", "draw(now)": "one frame at once: for a tool that records", "cut()": "the next colours come at once", "stats": "{ frames, ms, times }: the script time of the frames, for a measure" },
+  "calls": { "coloursOf(canvas)": "the ink, a line, what is loud and the ground of the theme of now, each [r, g, b]", "scenes(canvas, how)": "how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine `stage` of the toolkit, which the app gives. read(): a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. With no name the base draws a disc that fills with `level` (0 to 1), and with no colours the scene has those of the theme, and is drawn again when they change. drawings: { name: (g, frame) => … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, stats, failed }, or null where there is no canvas to draw on", "run(shown, live)": "what the canvas does now", "draw(now)": "one frame at once: for a tool that records", "cut()": "the next colours come at once", "stats": "{ frames, ms, times }: the script time of the frames, for a measure" },
   "sets": ["aria-hidden=\"true\", when the app wrote none", "w, h and c into the object of read(): the box in CSS pixels, and the colours of this frame"],
   "controlled": "data-controlled changes nothing",
   "front_draws": ["the drawings themselves: they are of one look, or of the app", "how the canvas comes and goes: a fade of its opacity"],

@@ -26,7 +26,7 @@ export declare const focus: (part: Element, id: Id) => void;
 export declare const groups: (part: Element, ids: Id[] | null) => void;
 /** chosen(part): the id, or null */
 export declare const chosen: (part: Element) => Id | null;
-/** wear(part, look): the drawing of a look: { frame(part, ball, still, now), whole }. ball has the points from the back to the front, and what draws many of them at once: skin, map, make, write, dust, dots, line, bow, quiet, form, sign, ink. whole: the look stands on whole dots, so a small ball is not a large one made small */
+/** wear(part, look): a drawing of your own; with none the base draws the ball (draw/sphere-ink.js): { frame(part, ball, still, now), whole }. ball has the points from the back to the front, and what draws many of them at once: skin, map, make, write, dust, dots, line, bow, quiet, form, sign, ink. whole: the look stands on whole dots, so a small ball is not a large one made small */
 export declare const wear: (part: Element, look: SphereLook) => () => void;
 /** place(part, spot): the ball is in a corner of its stage, or on the way there: { q, x, y, r, near, keep, moving }; null: it has the stage. sphere-swap does it */
 export declare const place: (part: HTMLElement, spot: SphereSpot | null) => void;

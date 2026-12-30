@@ -15,7 +15,7 @@
     "partchange": ["{ value: string, strength: number, at: { x: number, y: number }, by: 'hand' | 'slide' | 'key' | 'click', item: HTMLElement }"],
     "calls": { "play": "(part: Element, value: string | Element, strength?: number) => void", "wear": "(part: Element, look: HandpanLook) => () => void", "isStill": "(part: Element) => boolean" }
   },
-  "calls": { "play(part, value, strength)": "a note of the app itself: drawn, and no event", "wear(part, look)": "the drawing of a look: { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame", "isStill(part)": "less motion: the system, or data-still on the part" },
+  "calls": { "play(part, value, strength)": "a note of the app itself: drawn, and no event", "wear(part, look)": "a drawing of your own, where the base draws none or another one is wanted (draw/handpan-ink.js): { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame", "isStill(part)": "less motion: the system, or data-still on the part" },
   "keys": { "Tab": "one stop", "ArrowRight, ArrowUp": "the next note up", "ArrowLeft, ArrowDown": "the next note down", "Home, End": "the lowest, the highest", "Enter, Space": "hits; held it does not repeat" },
   "sets": ["role=\"group\", when the app has no other", "tabindex of the fields", "--turn and --rank on a field, --fields on the part"],
   "controlled": "data-controlled: the library shows no hit; the app calls play() in its listener",

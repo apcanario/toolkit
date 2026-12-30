@@ -8,7 +8,7 @@ declare module '../core.js' {
 }
 /** feed(part, ask): ask() gives the data. It is asked at each draw() */
 export declare const feed: (part: Element, ask: () => StripData | null | undefined) => void;
-/** wear(part, look): the drawing of a look: { frame(part, view, still, now) }; gives back off() */
+/** wear(part, look): a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/strip-ink.js), and draws it again when these change; null: that one again */
 export declare const wear: (part: Element, look: StripLook) => () => void;
 /** draw(part, now): draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself */
 export declare const draw: (part: Element, now?: number) => void;
