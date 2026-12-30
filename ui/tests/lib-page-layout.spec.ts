@@ -159,14 +159,16 @@ test('no component that does not ask its content how wide it is gets narrow in a
   expect(found.asked, 'the test sees such components').toBeGreaterThan(60);
   expect(found.out).toEqual([]);
 });
-test('the card, the slider and the pager that a theme draws with markup of its own are not narrow in a row either', async ({ page }) => {
+test('the card, the slider, the pager and the instruments that the base draws are not narrow in a row either, in each theme', async ({ page }) => {
+  const names = ['card', 'slider', 'pager', 'bloom', 'handpan', 'radar', 'scenes', 'sphere', 'sphere-swap', 'strip', 'touch-pad'];
   for (const look of ['rcl', 'portfolio', 'esc', 'grv']) {
     const into = mkdtempSync(join(tmpdir(), 'stack-'));
-    execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), 'card', 'slider', 'pager', '--look', look, '--into', into]);
+    execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), ...names, '--look', look, '--into', into]);
     const read = (f: string) => readFileSync(join(into, 'look', f), 'utf8'), cells = readdirSync(join(into, 'look', 'markup')).map(f => read(`markup/${f}`));
     // in the order of an app: look.css imports the layouts and then says its own
     await page.setContent(`<style>${LAYOUTS()}\n${read('look.css').replace(/@import[^;]+;|@font-face\s*\{[^}]*\}/g, '')}\n${drawn(PARTS)} body { margin: 0 } .box { width: 600px }</style>${cells.flatMap(c => ['data-way="row"', 'data-align="start"'].map(a => `<div class="box" data-part="stack" data-el="stack" ${a}>${c}</div>`)).join('')}`);
-    const narrow = await page.locator('.box > [data-cell]').evaluateAll(all => all.map(e => [e.getAttribute('data-cell'), Math.round(e.getBoundingClientRect().width)] as const).filter(([, w]) => w < 200));
+    const wide = await page.locator('.box > *').evaluateAll(all => all.map(e => [e.getAttribute('data-part') ?? e.getAttribute('data-cell'), Math.round(e.getBoundingClientRect().width)] as const)), narrow = wide.filter(([, w]) => w < 200);
+    expect(names.filter(n => !wide.some(([of]) => of === n)), `${look}: each of them is looked at`).toEqual([]);
     expect(narrow, look).toEqual([]);
     rmSync(into, { recursive: true });
   }
