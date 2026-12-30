@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
+TK-60 · 2026-12-30 · 03:19 to 03:49 UTC · 30 min
+- **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
+- **The cause was the compare loop:** each line with each other line, and each close pair with each border line.
+
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
 TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
 - **No code, test or limit changed.** The red of the row (118 and 122 ms) is of a pull request of 28 December. TK-41, a day later, gave the test `ui/tests/steady.ts`, which has the idea of the judge of TK-32: over 100 ms, all is measured again on five new pages, with the runner measured too.
