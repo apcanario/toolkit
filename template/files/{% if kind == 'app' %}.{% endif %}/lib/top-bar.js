@@ -27,7 +27,7 @@ function isOver(el) {
   });
 }
 /** Does the menu of the app hold these places just now, over the page? Then they are not in the bar (side-nav, data-menu). */
-const inMenu = box => { const { side } = box.getRootNode().getElementById(box.dataset.menu)?.dataset ?? {}; return !!side && !matchMedia(side).matches; };
+const inMenu = box => { const side = box.getRootNode().getElementById(box.dataset.menu)?.dataset.side; return !!side && !matchMedia(side).matches; };
 /** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || !el.getClientRects().length) return;
@@ -39,9 +39,7 @@ function fit(el) {
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
   for (const [box, button] of list) fold(box, button, false);
-  // what the menu of the app holds just now (side-nav, data-menu) is not here, and its button neither
-  for (const [box, button] of list) if (box.hasAttribute(AWAY)) put(button, true);
-  for (const [box, button] of list.filter(([box]) => !box.hasAttribute(AWAY)).toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, !inMenu(box)); }
   // the focus stays with the pages, or with the search
   if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
@@ -62,16 +60,16 @@ function watch(el) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
-  // an app that draws its pages itself says with aria-current alone that another one is the current one
-  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { if (asks) fit(one); tell(one); } });
+  // an app that draws its pages itself says with aria-current alone that another one is the current one, or with data-menu that the menu holds them
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) draw(one); });
   if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
+const draw = el => { tell(el); fit(el); watch(el); };
+
 define(PART, {
-  sync(el) { tell(el); fit(el); watch(el); },
-  // an app drew something in the bar again
-  opens(el) { const bar = el.closest?.(BAR); if (bar && bar !== el && !isControlled(bar)) { fit(bar); tell(bar); watch(bar); } },
+  sync: draw,
   on: {
     ...shared,
     click(e, root) {

@@ -6,6 +6,7 @@
 - **For who draws a component with two things to press:** the space between them is `--a-press-gap`.
 - Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
 - Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
+- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** a page of words of the documentation weighs 29,498 bytes, and `ui/tests/lib-docs.spec.ts` lets 29,499 in. The next line of code needs one taken away first.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
 
 **The character of the four looks (2026-12-30, step AR-29):** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again, as CSS of their `theme.css`. `docs/plans/ar-29/README.md`. No version.

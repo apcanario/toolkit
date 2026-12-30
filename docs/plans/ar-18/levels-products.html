@@ -765,7 +765,7 @@ const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
 function define(name, part) { PARTS.set(name, part); }
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -922,7 +922,7 @@ function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el); }
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el, root); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -1332,12 +1332,12 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
-/** Does the menu of the app hold these places just now? Then they are not in the bar (side-nav, data-menu). */
-const inMenu = (el, box) => !!box.dataset.menu && !!el.getRootNode().getElementById(box.dataset.menu)?.matches('[data-part="side-nav"][popover]');
+/** Does the menu of the app hold these places just now, over the page? Then they are not in the bar (side-nav, data-menu). */
+const inMenu = box => { const side = box.getRootNode().getElementById(box.dataset.menu)?.dataset.side; return !!side && !matchMedia(side).matches; };
 /** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || !el.getClientRects().length) return;
-  for (const box of all(el, '[data-el="fold"][data-menu]')) put(box, inMenu(el, box));
+  for (const box of all(el, FOLD)) put(box, inMenu(box));
   const list = pairs(el), wide = el.clientWidth;
   // with a box open and the same room nothing is asked: to ask is to close it. It is asked when the box is closed
   if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
@@ -1345,9 +1345,7 @@ function fit(el) {
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
   for (const [box, button] of list) fold(box, button, false);
-  // what the menu of the app holds just now (side-nav, data-menu) is not here, and its button neither
-  for (const [box, button] of list) if (box.hasAttribute(AWAY)) put(button, true);
-  for (const [box, button] of list.filter(([box]) => !box.hasAttribute(AWAY)).toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, !inMenu(box)); }
   // the focus stays with the pages, or with the search
   if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
@@ -1368,16 +1366,16 @@ function watch(el) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
-  // an app that draws its pages itself says with aria-current alone that another one is the current one
-  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { for (const { target } of records) if (asks && target.matches('[data-el="fold"]:not([data-menu])') && one.contains(target)) put(target, false); if (asks) fit(one); tell(one); } });
+  // an app that draws its pages itself says with aria-current alone that another one is the current one, or with data-menu that the menu holds them
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) draw(one); });
   if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
+const draw = el => { tell(el); fit(el); watch(el); };
+
 define(PART, {
-  sync(el) { tell(el); fit(el); watch(el); },
-  // the places of a menu that an app drew again, alone
-  opens(el) { for (const box of [el, ...all(el, '[data-menu]')]) { const bar = box.matches?.('[data-menu]') && box.closest(BAR); if (bar && !isControlled(bar)) { fit(bar); tell(bar); watch(bar); } } },
+  sync: draw,
   on: {
     ...shared,
     click(e, root) {

@@ -16,7 +16,7 @@ Measured on the example app (`ui/example/`) by the check of this row, before any
 | One name for the space, `--a-press-gap`: 8 px, 4 px dense. The bar, the side menu, menus, tools, pages, the ticks and buttons of rows, the foot of `dialog`, `side-panel` and `small-question` read it | An exception for rows of one list that are 44 px high: the row asks for 8 px between any two things to press |
 | A column of long words takes the free room and wraps. With the button `whole` it is cut until one presses it, as before | Three dots and a tooltip: a finger has no tooltip |
 | On a phone the column is as wide as the room between the names and the buttons, so a line is read at once. With words 40 percent longer the names take more room, and a person moves the table to the side | A wider column with fewer lines: half of each line would be under the buttons |
-| A window of 340 px or less: no space in the bar and beside the tools for many, 2 px between tools | 8 px there: the name of the page would be cut. The row begins at 390 px |
+| A bar of 332 px or less has no space between its things; a window of 340 px or less has none beside the tools for many, and 2 px between tools | 8 px there: the name of the page would be cut. The row begins at 390 px |
 
 ## The check
 `ui/tests/fit.ts`, asked by `ui/tests/lib-room-for-words.spec.ts`: 14 themes, 390, 1024 and 1440 px, as it is and with words 40 percent longer; the page, the menu, the menu of a row, the panel, the dialog, a row that is ticked. It finds a text that is cut, one over its box, one over its neighbour (the letters, and not the room that a font keeps round them) and two things to press with less than 8 px between them. Four faults are planted.
