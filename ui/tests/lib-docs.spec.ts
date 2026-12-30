@@ -10,7 +10,7 @@ import { LOOKS } from './looks';
 import { pageRuns } from '../touched.mjs';
 import { drawn, drawnAfter } from './drawn';
 import { docsSite } from './docs-site';
-import { saysWhatStandsStill } from './stands-still';
+import { collectsOnOneThread, saysWhatStandsStill } from './stands-still';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
@@ -29,6 +29,7 @@ test.beforeAll(async () => {
 });
 test.afterAll(() => { server.close(); });
 test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
+collectsOnOneThread(); // docs/plans/tk-62/README.md
 saysWhatStandsStill();
 test.beforeEach(({ page }) => {
   noise = []; hosts = [];
@@ -551,7 +552,7 @@ for (const width of [390, 1440]) test(`the menu at ${width} px: a press, Enter a
   const menu = page.locator('.side'), show = async () => { if (width < 1000) await page.locator('.opener').click(); };
   const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: /^Navigation \d+$/ }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
   await show();
-  await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(9);
+  await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(10);
   for (const [head, inside] of [[own, place], [group, own]] as const) {
     let open = true;
     for (const act of [() => head.click(), () => head.click(), () => head.press('Enter'), () => head.press('Enter'), () => head.press('Space'), () => head.press('Space')]) {
