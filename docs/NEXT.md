@@ -1,12 +1,16 @@
 # Next
 
 **The theme builder, part 1 (2026-12-30, step AR-25):** "Your own" in "Make your kit": a theme from values alone draws all components. `docs/plans/ar-25/README.md`. No version.
-- **Waits for Pedro:** the pictures `docs/plans/ar-25/after-*.jpg` and `all-1440.jpg`, the new words of the page, and the merge.
+- **Waits for Pedro:** the pictures `docs/plans/ar-25/after-*.jpg` and `all-1440.jpg`, the draft for the top of the page (in the pull request), and the merge. The new words of the page have his yes.
 - **Next rows:** AR-25.2 the short code and `take.py --theme`, AR-25.3 one command for a project, AR-25.4 the way of a person beside shadcn, AR-25.5 by npm, after AR-24.4.
 - **Backlog, a find:** `own.json` of the page is large, for it has the CSS and the scripts of all components. The page could load a group when it is chosen.
 - **Backlog, a find:** `handles`, `stage` and `doors` are as high as a part of the window, also in a small box of a page.
 - **Backlog, a find:** the first view of the page has nothing for axe. Four of its groups have some findings, for example demos of a search and of two navigations with the same name, a heading that leaves out a level, and attributes that a button may not have (Reading and media, 8). Are the last ones in the components, or only here?
 - Not seen: `ui.shadcn.com` is closed for the session; a real phone; Safari and Firefox.
+
+**The Minto Pyramid Principle in each repo (2026-12-30, step MP-1):** the rule for text is in the template and in `AGENTS.md`, and `drift/` asks each repo for it. No version.
+- **Waits for Pedro:** the merge, and the merge of the small pull request in each other repo. The list is in the pull request of this row.
+- **Next, for the config of `drift/`:** the standard router text takes rule 9 of `template/files/AGENTS.md.jinja`, word for word; until then the page of `drift/` says that the two differ. A repo that stays without the rule gets `text = "<reason>"` under `[repo.on_purpose]`.
 
 **What esc still lacked (2026-12-30, step TK-66):** a value in `row`, a level in `breath-ring`, the plate as the hit of `handpan`, pictures in `choice`. `docs/plans/tk-66/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/tk-66/before-after.jpg`, `390.jpg` and `1440.jpg`, and the merge.
