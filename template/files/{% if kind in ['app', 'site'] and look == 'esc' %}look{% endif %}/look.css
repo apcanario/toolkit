@@ -496,7 +496,7 @@ svg { display: block; pointer-events: none; }
 }
 @layer art {
 :root:root :where([data-art]):where(:not([class])) { position: absolute !important; pointer-events: none !important; inset: 0; z-index: -1; display: block; margin: 0; overflow: clip; contain: layout style; }
-:root:root :where([data-part]:has(> [data-art])):where(:not([class])) { position: relative; isolation: isolate; }
+:root:root :where([data-with-art]):where(:not([class])) { position: relative; isolation: isolate; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { width: var(--a-main-wide, revert-layer); }
 @media (prefers-reduced-motion: reduce) {
 :root:root :where([data-art]):where(:not([class])), :root:root :where([data-art]):where(:not([class]))::before, :root:root :where([data-art]):where(:not([class]))::after, :root:root :where([data-art] *):where(:not([class])), :root:root :where([data-art] *):where(:not([class]))::before, :root:root :where([data-art] *):where(:not([class]))::after { animation: none !important; transition: none !important; }

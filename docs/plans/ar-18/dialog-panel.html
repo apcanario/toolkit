@@ -835,7 +835,7 @@ function asked(root) {
   try { if (of) at.matches(of); } catch (error) { reportError(error); of = ''; }
   ASKED.set(root, of);
 }
-const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); ARTS.delete(el); } };
+const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); el.removeAttribute('data-with-art'); ARTS.delete(el); } };
 function adorn(el, root) {
   if (!ASKED.has(root)) asked(root);
   const names = ASKED.get(root);
@@ -851,6 +851,7 @@ function adorn(el, root) {
     art.inert = true;
     set(art, 'aria-hidden', true);
     ARTS.set(el, own = { art, off });
+    set(el, 'data-with-art', ''); // for the CSS: a :has() would be asked of each part of a page, also where nobody has art
     drawings ??= import('./art.js').then(file => file.default, error => { console.error(error); return {}; });
     drawings.then(all => { if (!off.signal.aborted) own.again = drawn(() => all[el.dataset.part]?.(art, el, { signal: off.signal })); });
   } else drawn(own.again);
@@ -915,7 +916,7 @@ function mount(root = document) {
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
       // what a look draws is no change of the part
-      if ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART))) continue;
+      if (ASKED.get(root) && ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART)))) continue;
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));

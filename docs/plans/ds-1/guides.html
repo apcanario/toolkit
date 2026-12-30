@@ -419,17 +419,6 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 @media (min-width: 720px) {
 [data-cell]:has(> [data-place]) { --a-plan-side: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 2fr) minmax(0, 3fr); }
 }
-@layer art {
-[data-cell]:where(:has(> [data-place])) [data-art]:where([data-art]) { position: absolute !important; pointer-events: none !important; inset: 0; z-index: -1; display: block; margin: 0; overflow: clip; contain: layout style; }
-[data-cell]:where(:has(> [data-place])) [data-part]:where([data-part]:has(> [data-art])) { position: relative; isolation: isolate; }
-[data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-part="button"][data-kind="main"]) { width: var(--a-main-wide, revert-layer); }
-@media (prefers-reduced-motion: reduce) {
-[data-cell]:where(:has(> [data-place])) [data-art]:where([data-art]), [data-cell]:where(:has(> [data-place])) [data-art]:where([data-art])::before, [data-cell]:where(:has(> [data-place])) [data-art]:where([data-art])::after, [data-cell]:has(> [data-place]) :where([data-art] *), [data-cell]:has(> [data-place]) :where([data-art] *)::before, [data-cell]:has(> [data-place]) :where([data-art] *)::after { animation: none !important; transition: none !important; }
-}
-@media (forced-colors: active) {
-[data-cell]:where(:has(> [data-place])) [data-art]:where([data-art]) { display: none !important; }
-}
-}
 [data-cell]:where(:has(> [data-place])) [data-part="tabs"]:where([data-part="tabs"]:not([data-part="many-tabs"] > *)) { box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; gap: var(--a-tabs-gap); min-width: 0; margin: 0; padding: var(--a-tabs-pad); border: 0 solid var(--a-line); border-bottom-width: var(--a-tabs-line); border-radius: var(--a-corner-tabs); background: var(--a-tabs); box-shadow: var(--a-tabs-shade); color: var(--a-ink); }
 [data-cell]:where(:has(> [data-place])) [data-el="tab"]:where([data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"]) { box-sizing: border-box; position: relative; flex: 1 0 var(--a-hit); min-width: min-content; max-width: 100%; overflow-wrap: break-word; min-height: var(--a-hit); margin: 0; padding: calc(4 * var(--a-unit)) calc((10 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-radius: var(--a-corner-tab); background: var(--tint), var(--fill); box-shadow: none; color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--tabs-move, background-color var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --tint: none; --fill: transparent; --on-fill: var(--a-quiet); }
 [data-cell]:where(:has(> [data-place])) [data-el="tab"]:where([data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"])::after { content: ""; position: absolute; inset: auto 0 calc(-1 * var(--a-tabs-line)); height: var(--a-tab-mark); border-radius: inherit; background: var(--a-mark); scale: 0 1; transition: var(--tabs-move, scale var(--a-fast) var(--a-ease)); pointer-events: none; }
@@ -1739,7 +1728,7 @@ function asked(root) {
   try { if (of) at.matches(of); } catch (error) { reportError(error); of = ''; }
   ASKED.set(root, of);
 }
-const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); ARTS.delete(el); } };
+const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); el.removeAttribute('data-with-art'); ARTS.delete(el); } };
 function adorn(el, root) {
   if (!ASKED.has(root)) asked(root);
   const names = ASKED.get(root);
@@ -1755,6 +1744,7 @@ function adorn(el, root) {
     art.inert = true;
     set(art, 'aria-hidden', true);
     ARTS.set(el, own = { art, off });
+    set(el, 'data-with-art', ''); // for the CSS: a :has() would be asked of each part of a page, also where nobody has art
     drawings ??= import('./art.js').then(file => file.default, error => { console.error(error); return {}; });
     drawings.then(all => { if (!off.signal.aborted) own.again = drawn(() => all[el.dataset.part]?.(art, el, { signal: off.signal })); });
   } else drawn(own.again);
@@ -1819,7 +1809,7 @@ function mount(root = document) {
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
       // what a look draws is no change of the part
-      if ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART))) continue;
+      if (ASKED.get(root) && ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART)))) continue;
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
