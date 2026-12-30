@@ -30,8 +30,8 @@ class World(unittest.TestCase):
                 markup = files[part]
                 for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
                     self.assertIn(f'data-el="{name}"', markup, f"{look} {part}")
-                # the places and the sizes of what a finger holds are of the part
-                self.assertNotRegex(css, r"--sphere-\w+:|--thread-\w+:" + ("" if (look.parent / "theme.css").exists() and part == "thread" else r'|data-el="(?:stage|grip|list|years)"'), look)
+                # the places and the sizes of what a finger holds are of the part. A theme over the base may draw the ground of the ball in ::before and ::after of its stage (AR-29); held() in the next line still finds a size or a place of the stage itself
+                self.assertNotRegex(css, r"--sphere-\w+:|--thread-\w+:" + ("" if (look.parent / "theme.css").exists() and part == "thread" else r'|data-el="(?:%sgrip|list|years)"' % ("" if (look.parent / "theme.css").exists() else "stage|")), look)
                 self.assertEqual([r for name in ("stage", "grip", "list", "years") for r in drawn.held(css, name)], [], look)
                 self.assertNotRegex(css, r"url\(", look)
                 self.assertRegex(first, r"github\.com/apcanario/[\w-]+ at [0-9a-f]{7}[\s\S]*:\d+" if look.parent.name in ORDER["looks"] and look.parent.name not in OWN else r"components\.css", look)

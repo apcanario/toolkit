@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
+AR-29 · 2026-12-30 · 10:43 to 11:55 UTC · 72 min
+- **Each of the four looks has three things again:** large titles, its main key and one ornament. rcl: thin letters, an ink slab, the globe of points. esc: a narrow serif, the green pill, the round dial of porcelain and a ball of glass. portfolio: heavy capitals, the wide orange key with an arrow, the land in contour lines. grv: a key with lamps, violet in a form, and a dark window with a sequencer. Pictures before AR-22, after it and now: `docs/plans/ar-29/`.
+- **CSS of the four `theme.css` alone.** No markup, no class and no script. The components are higher where the picture before was: a card, a slider, a pager.
+- **Three names more in the base,** for the art of any theme: `--a-art-1`, `--a-art-2` and `--a-art-room`. The base draws nothing with them.
+- **A main key is large where it stands alone on the page or in a sheet.** In a component, or after another key, it is as high as those beside it. An app that wants it as before writes `--a-main-high: initial; --a-size-main: initial`.
+- **Four tests know what is new.** `test_base` lets a theme read the three names that a script writes (`--at`, `--sphere-grip`, `--sphere-in`) and wants the three names for art to be used by a theme; `test_take` knows the same three; `test_world` lets a theme draw under the ball; `lib-ink` asks its question in rcl, for in grv the canvases stand in a window that is dark in both modes.
+- **Not back:** what the canvases of `radar`, `bloom` and `strip` drew by hand. It needs a `draw.js`, and the board has no place for one (`docs/NEXT.md`).
+- **No limit is another one.** A change of look at CPU 6x with the ball in view takes 119 to 135 ms in the four, and 200 are allowed.
+
 ## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
 AR-22.4 · 2026-12-30 · 08:00 to 10:11 UTC · 131 min
 - **Twelve components have one markup:** `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`, and the last three standard ones, `slider`, `pager` and `card`. So all 74 shared components have moved. The four themes have no markup of their own any more, and a test holds that (`test_each_component_has_moved`).

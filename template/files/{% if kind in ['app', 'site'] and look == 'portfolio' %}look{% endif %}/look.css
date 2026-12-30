@@ -5202,7 +5202,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root:root :where([data-part="card"] > :not([data-art], [data-el="title"], [data-el="text"], [data-el="meta"])):where(:not([class])) { margin-inline-end: var(--a-art-room); }
 :root:root:root :where([data-part="card"] > [data-el="title"]):where(:not([class])) { font-size: calc(clamp(22px, 10.5cqi, 38px) * (1 - .35 * var(--a-dense))); }
 :root:root:root :where([data-part="card"] > [data-el="meta"]):where(:not([class])) { color: var(--a-ink); font: 900 calc(24px - 8px * var(--a-dense))/1 var(--sans); font-stretch: 70%; text-transform: uppercase; }
-:root:root:root :where([data-part="card"] > [data-art]):where(:not([class])) { inset: 0 0 0 auto; inset-inline: auto 0; width: max(0px, var(--a-art-room) - 14px); background: linear-gradient(var(--a-ink) 0 0) 0 0 / var(--row-rule) 100% no-repeat; }
+:root:root:root :where([data-part="card"] > [data-art]):where(:not([class])) { inset: 0 0 0 auto; inset-inline: auto 0; width: max(0px, min(38%, 100% - 222px) - 14px); background: linear-gradient(var(--a-ink) 0 0) 0 0 / var(--row-rule) 100% no-repeat; }
 :root:root:root :where([data-part="card"] > [data-art]):where(:not([class]))::before { content: ""; position: absolute; inset: 0; background: var(--a-ink); -webkit-mask: var(--a-art-1) 50% / cover; mask: var(--a-art-1) 50% / cover; pointer-events: none; }
 :root:root:root :where([data-part="card"] > [data-art]):where(:not([class]))::after { content: ""; position: absolute; inset: 0; background: var(--a-art-2); }
 :root:root:root :where([data-part="slider"]:not([data-ticks])):where(:not([class])) { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; isolation: isolate; }
