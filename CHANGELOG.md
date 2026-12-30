@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-31: coloured code, `code-block` (no version)
-AR-31 · 2026-12-30 · 00:56 to READY UTC · MIN min
+AR-31 · 2026-12-30 · 00:56 to 02:50 UTC · 114 min
 - **`code-block`:** a piece of code that a person reads and copies, in a native `<pre><code>` in which the app writes the text. Its words are coloured by kind (comment, string, number, keyword, name) for HTML, CSS, JavaScript and TypeScript, JSON and shell; another language stays plain. The reader of the words is the library's own (`ui/lib/code-words.js`), with no package.
 - **The text is not touched:** a word is a range of the CSS Custom Highlight API. So what a person copies, finds and hears is what the app wrote. Firefox before 140 and Safari before 17.2 show it plain.
 - **Colours are names:** `--a-source-ground`, `-ink`, `-comment`, `-string`, `-number`, `-keyword`, `-name`, `-edge`. One loud colour and a tone of it, 4.5:1 or more on the ground in rcl, esc, portfolio and grv, light and dark. Plain in forced colours.
