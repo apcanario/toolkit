@@ -158,8 +158,8 @@ article { min-width: 0; scroll-margin-top: 66px; }
 [data-part="cited-answer"] [data-el="mark"] { position: relative; z-index: 1; box-sizing: border-box; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-block: -14px; margin-inline: calc((var(--mark-ink) - 44px) / 2 + 3px) calc((var(--mark-ink) - 44px) / 2 + 1px); vertical-align: middle; cursor: pointer; touch-action: manipulation; }
 [data-part="cited-answer"] [data-marks] > [data-el="mark"]:not(:last-child) { margin-inline-end: 0; } [data-part="cited-answer"] [data-marks] > [data-el="mark"]:not(:first-child) { margin-inline-start: 0; }
 [data-part="cited-answer"] [data-marks] > [data-el="mark"]:first-child:not(:last-child) { justify-items: end; padding-inline-end: 2px; margin-inline-start: calc(var(--mark-ink) - 39px); } [data-part="cited-answer"] [data-marks] > [data-el="mark"]:last-child:not(:first-child) { justify-items: start; padding-inline-start: 2px; margin-inline-end: calc(var(--mark-ink) - 41px); }
-[data-part="cited-answer"] [data-ink] { box-sizing: border-box; display: inline-grid; place-items: center; min-width: var(--mark-ink); height: var(--mark-ink); padding: 0 3px; line-height: 1; white-space: nowrap; }
-[data-part="cited-answer"] [data-gone] { display: inline-grid; height: var(--mark-ink); margin: -3px 1px -3px 3px; vertical-align: middle; }
+[data-part="cited-answer"] [data-ink] { box-sizing: border-box; display: inline-grid; place-items: center; min-width: var(--mark-ink); min-height: var(--mark-ink); padding: 0 3px; line-height: 1; white-space: nowrap; }
+[data-part="cited-answer"] [data-gone] { display: inline-grid; min-height: var(--mark-ink); margin: -3px 1px -3px 3px; vertical-align: middle; }
 [data-part="cited-answer"] [data-el="text"] a { position: relative; z-index: 2; }
 [data-part="cited-answer"] > [data-el="source"] { box-sizing: border-box; width: 100%; max-width: 560px; max-height: min(82dvh, 720px); margin: auto auto 0; padding: 0; overflow: hidden; }
 [data-part="cited-answer"] > [data-el="source"][open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
