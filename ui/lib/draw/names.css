@@ -143,3 +143,22 @@
   --a-source-comment: color-mix(in srgb, var(--a-source-ink) 72%, var(--a-source-ground)); --a-source-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-source-ink)); --a-source-name: var(--a-source-keyword);
   --a-source-string: color-mix(in srgb, var(--a-source-keyword) 45%, var(--a-source-ink)); --a-source-number: var(--a-source-string);
 }
+/* AR-30, what gives a look its voice: these names stand apart, for this row only. "initial": the value that stands beside the name in the drawing */
+:root {
+  /* the place for art: the parts that get one, as sheet, button[data-kind="main"]. The look fills [data-art] with CSS or with its draw.js */
+  --a-art: none;
+  /* the main button: its width (100%: the whole line; in a row of tools it stays as wide as its words), its height, its shape, the air at its sides, its letters (initial: those of each button), and where its words stand (space-between: the words at one end and the sign at the other) */
+  --a-main-wide: initial; --a-main-high: initial; --a-corner-main: initial; --a-main-pad: initial; --a-font-main: initial; --a-size-main: initial; --a-weight-main: initial; --a-main-spread: center;
+  /* the sign in it: "" shows it. Its form, its size (a path is for 16px), and its place: 1 after the words, -1 before them */
+  --a-main-sign: none; --a-sign-main: var(--a-sign-next); --a-main-sign-size: 16px; --a-main-sign-at: 1;
+  /* titles that had no size of their own: of the head of a page, and of an error page. The others: --a-size-head, --a-size-title, --a-size-sheet, --a-size-panel */
+  --a-size-page: initial; --a-size-error: initial;
+  /* where the title and the keys stand to each other. In each the order that one hears is the order that one sees.
+     A sheet: --a-sheet-plan is one of three. line: the title, and its key at the end of the line. stack: the title over the full width, its key under it. side: title and key in a column of their own beside the rest, and on a phone as stack */
+  --a-plan-line: "title close" auto "body body" minmax(0, 1fr) "last last" auto / minmax(0, 1fr) auto;
+  --a-plan-stack: "title" auto "close" auto "body" minmax(0, 1fr) "last" auto / minmax(0, 1fr);
+  --a-plan-side: var(--a-plan-stack); --a-sheet-plan: var(--a-plan-line);
+  /* a dialog and a side panel: row, or column (the key under the title). How wide the words in the head of a page ask to be: 100%, and the buttons stand under them. The keys at the foot of a dialog, a panel, a question and a tour: 0 beside each other, 1 each over the full width */
+  --a-head-way: row; --a-page-words: 16em; --a-keys-full: 0;
+}
+@media (min-width: 720px) { :root { --a-plan-side: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 2fr) minmax(0, 3fr); } }

@@ -6,6 +6,6 @@
 :where([data-el="group"] > li:has(> [data-part="large-number"])), :where([data-el="group"] > li > [data-part="large-number"]) { min-width: 0; grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); }
 :where([data-part="large-number"]) :where([data-el="name"], [data-el="value"], [data-el="trend"]) { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 /* with no trend the words in the place of a number have the place of the trend too, so two or three lines of them push nothing down beside them */
-:where([data-el="group"] > li > [data-part="large-number"]) > :where([data-el="value"]:last-child) { grid-row: span 2; }
+:where([data-el="group"] > li > [data-part="large-number"]) > :where([data-el="value"]:is(:last-child, :has(+ [data-art]))) { grid-row: span 2; }
 /* a name of one line stands beside its number, also when another one of the line has two */
 :where([data-el="group"] > li > [data-part="large-number"]) > :where([data-el="name"]) { align-self: end; }

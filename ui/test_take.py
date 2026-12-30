@@ -173,6 +173,26 @@ class Take(Clone):
         self.assertIn(b"from '../instruments/touch-pad.js'", look["look/harmony-pad.d.ts"])
         self.assertIn("look/front.d.ts", take.look_of("rstr", ["tabs"], real))
 
+    def test_a_look_in_a_folder_of_a_person(self):
+        """It goes into the app with its drawings, the lock names it from the library on, and one goes back to a look of the library."""
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            look, into = Path(tmp).resolve() / "app/my-look", Path(tmp).resolve() / "app/lib"
+            shutil.copytree(take.CLONE / "ui/concepts/minimal", look)
+            (look / "draw.js").write_text("export default {};\n")
+            lock = take.take(["tabs"], into, look=str(look))
+            self.assertEqual(lock["look"], "../my-look")
+            self.assertIn("./look/draw.js", (into / "art.js").read_text())
+            self.assertEqual(take.check(into), [])
+            self.assertEqual(take.take(["button"], into)["look"], "../my-look", "an update finds it, wherever one stands")
+            self.assertEqual(take.take([], into, look="minimal")["look"], "minimal")
+            self.assertEqual((into / "art.js").read_bytes(), (take.CLONE / "ui/lib/art.js").read_bytes())
+            self.assertFalse((into / "look/draw.js").exists())
+            self.assertEqual(take.check(into), [])
+            with self.assertRaisesRegex(SystemExit, "is not a look: it has no app.toml"):
+                take.take([], into, look="./nothing")
+
     def test_a_part_that_is_not_there(self):
         self.assertIn("nothere.js", self.refused("nothere"))
         self.assertFalse(self.into.exists())

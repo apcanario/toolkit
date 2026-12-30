@@ -7,6 +7,16 @@
 - **The defaults of the names of a kind** are in `ui/lib/draw/names.css`. A theme that changes `--a-source-ground` on the part, as grv, gives each other name there too: a name that stands at `:root` is worked out there.
 - Not seen: Firefox, a real Safari, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**A theme can be wild with the one markup (2026-12-30, step AR-30):** a place for art in each component, names for a voice, and a check that says what breaks. `docs/plans/ar-30/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-30/sheet.jpg`, `page.jpg` and `app.jpg`, and the merge.
+- **For AR-29,** the ornaments of rcl, esc, portfolio and grv: `--a-art` at `:root` of `theme.css`, then rules for `[data-art]` or a `draw.js` beside it. The globe and the notes are art of the `sheet`, the dial of esc is art of the button, the wide key of portfolio is `--a-main-...`, its three columns a grid of its own in `--a-sheet-plan`. For this it still has to do two things: the switchboard and the pages of the documentation inline the library and do not take a `draw.js` yet (only `ui/front-check-live.py` does; art by CSS alone works on the switchboard), and `template/tasks.py` does not bring one.
+- **The front check counts art as a picture:** at most three of a theme say nothing, and in a button one is 52 px at the most. AR-30 was not to change that rule.
+- **Found, and on main before this row too:** `python3 docs/plans/ar-21/build-app.py` stops with "rcl: the base is not the same in it", so `docs/plans/ar-21/app.html` cannot be built again.
+- **The pictures before and after:** `node docs/plans/ar-30/same.mjs <checkout before> .`; on a busy machine one picture of 480 differed one time, and not when it was taken again.
+- **The page of a standard part has 0.17 kB left** under its limit (`parts/tabs.html`, 89.33 of 89.5 kB; main had 88.07). What an app needs only now and then goes into a file that `core.js` asks for, as `ui/lib/art.js`.
+- Backlog, a find: a kit of "Make your kit" puts the names of a theme on the cell and not on the page, so `--a-art` is not read there and a kit has no art. No theme asks for any yet.
+- **For a new component:** a rule or a script that counts the children of the component itself leaves out `[data-art]`: `:is(:last-child, :has(+ [data-art]))`.
+
 **`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
 - **Waits for Pedro:** the merge. The branch holds TK-33 (#224) too. An app has the faster rule when it pins a toolkit tag or commit that has it.
 - Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.

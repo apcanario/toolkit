@@ -23,6 +23,11 @@ What is new for a person who uses the library, the newest version first. The for
 - **`menu-bar`:** a row of names with a menu behind each, as at the top of a program, with as many levels as you write. It uses `menu`. It is not for the pages of a site, and not for a phone beside another menu: its guide says what to take there.
 - **High contrast.** With the forced colours of Windows each state is seen: on, chosen, open, off, focus and wrong, in each component. It comes with `look.css`; you add nothing. Tried in Chromium, with `rcl`, `esc`, `portfolio` and `grv`.
 - **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
+- **A wild theme with the markup as it is.** Nothing changes in a page whose theme uses none of this. How, with one example: `docs/make-a-look.md`, "A wild theme, with no markup".
+  - A theme can ask for a place for art in any component, `--a-art: sheet, button[data-kind="main"]`, and fill it with CSS or with a file `draw.js`. It may move. A screen reader skips it and no press ends on it. Your page writes nothing for it.
+  - New names for the main button (width, height, shape, letters, a sign in it), for the size of more titles, and for where title and keys stand in a sheet, a dialog and the head of a page.
+  - `python3 ui/theme_check.py my-look` says in words what a theme can still break: reach, the order of reading, words that are cut. Sizes, places and spaces are free now.
+  - `take.py --look ./my-look`: a theme in a folder of your own goes into your app as one of the library does.
 - **A component from words alone:** `make()` of `dialog`, `combobox` and `breadcrumbs` writes the markup, and you put it into the page. The words go in as text, never as HTML. Markup by hand works as before. How: `docs/first-component.md`, "With no markup at all".
 
 ### Fixed
