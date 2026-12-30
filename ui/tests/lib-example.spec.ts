@@ -208,7 +208,10 @@ print(take.look_of(sys.argv[2], ["disclosure", "facets", "find-all", "glossary",
     await page.emulateMedia({ forcedColors: 'active' });
     for (const part of ['glossary', 'picture-dictionary', 'language']) { const [one, other] = await page.locator(`[data-part="${part}"] > [data-to]`).evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(one, `${theme}, ${part}`).not.toBe(other); expect(one).not.toMatch(/, 0\)$/); }
     expect(await page.locator('[data-ask] > [data-box]').evaluate(e => { const at = document.body.appendChild(document.createElement('i')); at.style.cssText = 'forced-color-adjust: none; background: Canvas'; return getComputedStyle(e, '::after').backgroundColor !== getComputedStyle(at).backgroundColor; }), `${theme}: a tick`).toBe(true);
-    expect(await page.locator('[data-el="row"]').evaluateAll(all => all.map(e => getComputedStyle(e).outlineStyle)), theme).toEqual(['solid', 'none']);
+    expect(await page.locator('[data-el="row"]').evaluateAll(all => all.map(e => getComputedStyle(e).borderInlineStartWidth === '6px')), theme).toEqual([true, false]);
+    // and the focus can be seen on both: a page by day on a system by night
+    await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
+    for (const one of ['[data-part="language"] > [aria-current="true"]', '[data-el="row"][aria-current="true"]']) { const at = page.locator(one), line = () => at.evaluate((e: HTMLElement) => { const i = document.body.appendChild(document.createElement('i')); i.style.cssText = 'forced-color-adjust: none; background: Canvas'; const s = getComputedStyle(e), got = [s.outlineStyle, s.outlineColor === getComputedStyle(i).backgroundColor]; i.remove(); return got; }); await page.keyboard.press('Tab'); await at.focus(); const [style, hidden] = await line(); expect(style, `${theme}, ${one}`).not.toBe('none'); expect(hidden, `${theme}, ${one}`).toBe(false); expect(await at.evaluate((e: HTMLElement) => { const c = getComputedStyle(e).outlineColor.match(/[\d.]+/g)!.slice(0, 3).map(Number); return Math.max(...c); }), `${theme}, ${one}: light on black`).toBeGreaterThan(140); }
   }
 });
 
