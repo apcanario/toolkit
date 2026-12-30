@@ -1,5 +1,11 @@
 # Next
 
+**A theme can be wild with the one markup (2026-12-30, step AR-30):** a place for art in each component, names for a voice, and a check that says what breaks. `docs/plans/ar-30/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-30/sheet.jpg`, `page.jpg` and `app.jpg`, and the merge.
+- **For AR-29,** the ornaments of rcl, esc, portfolio and grv: `--a-art` at `:root` of `theme.css`, then rules for `[data-art]` or a `draw.js` beside it. The globe and the notes are art of the `sheet`, the dial of esc is art of the button, the wide key of portfolio is `--a-main-...`, its three columns a grid of its own in `--a-sheet-plan`. For this it still has to do two things: the switchboard and the pages of the documentation inline the library and do not take a `draw.js` yet (only `ui/front-check-live.py` does), and `template/tasks.py` does not bring one.
+- **The front check counts art as a picture:** at most three of a theme say nothing, and in a button one is 52 px at the most. AR-30 was not to change that rule.
+- **For a new component:** a rule or a script that counts the children of the component itself leaves out `[data-art]`: `:is(:last-child, :has(+ [data-art]))`.
+
 **Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
 - **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.

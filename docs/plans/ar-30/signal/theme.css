@@ -98,6 +98,6 @@
 
 /* ---- Nothing here: a quarter of a dial in the corner, as behind a sheet ---- */
 [data-part="nothing-here"] { padding-block: 20px; }
-[data-part="nothing-here"] > [data-art] { --a-dial: 192px; container-type: size; }
+[data-part="nothing-here"] > [data-art] { --a-dial: 144px; container-type: size; }
 [data-part="nothing-here"] > [data-art]::before { content: ""; position: absolute; width: var(--a-dial); height: var(--a-dial); bottom: calc(var(--a-dial) / -2); inset-inline-end: calc(var(--a-dial) / -2); border-radius: 50%; background: repeating-conic-gradient(from -.4deg, var(--line) 0 .8deg, transparent .8deg 5deg); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 72.5%); mask: radial-gradient(closest-side, transparent 72%, #000 72.5%); }
 @container (min-width: 720px) { [data-part="nothing-here"] > [data-art]::before { --a-dial: 320px; } }

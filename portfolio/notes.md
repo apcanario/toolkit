@@ -1209,3 +1209,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 63 tests, 50 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
 - **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
+
+### AR-30: the one markup did not make the themes tame, three rules did
+- **Changed:** a theme can ask for a place for art in any component and draw in it, also something that moves; it has names for the size of a title, for the main button and for where title and keys stand; and the check of a theme is red only for what a person would lose.
+- **Decision:** the library puts the place in, and only where a theme asks for it, so no page has to be copied again. The browser itself makes it unreachable (`inert`), and no rule of a theme can undo that. Lost: an empty element in each markup; a shadow root, which a button cannot have; and the old check, which was red for each size.
+- **Numbers:** in 130 components with art in each, no other element that one sees moves by a pixel. A theme that asks for none gets no element. Pictures before and after: `CHANGELOG.md`.
+- **Went wrong:** the first form stood in `lib.css`, and the front check was red for every theme of the world, for the library has no look there. The builder had not run it; the stranger who made the wild theme did. The same stranger found that the drawing of a sheet covered the window of the large picture.
+- **Picture:** `docs/plans/ar-30/sheet.jpg`, `docs/plans/ar-30/app.jpg`
