@@ -24,4 +24,4 @@ No app has asked for these yet. The cases that the guides name:
 - **prose:** a page of help or terms that a person reads from the top; text from a file or a database as plain HTML with no names.
 
 ## Cost of the rules
-`stack` 5 selectors in the base, `grid` 3, `prose` 20. Each begins with its own `data-part`. The layout of `stack` has 8 selectors: 3 of them give a width to what has none of its own.
+`stack` 5 selectors in the base, `grid` 3, `prose` 20. Each begins with its own `data-part`. The layout of `stack` has three rules more, for what has no width of its own.
