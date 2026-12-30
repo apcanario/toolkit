@@ -105,6 +105,15 @@ test('long words are cut, and one button shows all of them whole; a name and a n
   expect(await cut()).toEqual([true, true, true]); await expect(whole).toHaveAttribute('aria-pressed', 'false'); await whole.click(); await drawn(page); await expect(whole).toHaveAttribute('aria-pressed', 'true'); expect(await cut()).toEqual([]);
   expect(await told(page)).toEqual([{ of: 'work', whole: true }]); await page.evaluate(() => { (window as any).no = (d: any) => 'whole' in d; }); await whole.click(); await drawn(page); expect(await cut()).toEqual([]);
 });
+for (const dir of ['', 'rtl']) test(`a place to the side that the app sets just before or just after a focus stays${dir && ', from right to left'}`, async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'a limit in Safari, that lib/work-table.js names: it cannot be told from the scroll of the browser itself');
+  await open(page, table(lines(40, 14), { more: ' data-fixed="2"', columns: 14 }), { css: CSS, dir });
+  for (const order of ['before', 'after']) {
+    await page.evaluate(() => { const w = window as any; w.one('#box').scrollLeft = 0; document.querySelector<HTMLElement>('body')!.focus(); (document.activeElement as HTMLElement)?.blur(); }); await drawnAfter(page, 60);
+    await page.evaluate(([order, x]) => { const w = window as any, go = () => { w.one('#box').scrollLeft = x; }; if (order === 'before') go(); w.one('thead button').focus(); if (order === 'after') go(); }, [order, dir ? -200 : 200] as const); await drawnAfter(page, 100);
+    expect(await page.locator('#box').evaluate(e => Math.abs(e.scrollLeft)), order).toBe(200);
+  }
+});
 for (const dir of ['', 'rtl']) test(`two columns stay, and the buttons at the end; nothing with the focus lies under them${dir && ', from right to left'}`, async ({ page }) => {
   await open(page, table(lines(40, 14), { more: ' data-fixed="2"', columns: 14 }), { css: CSS, dir }); await drawn(page);
   /** From the side where a line begins: where a cell of the third row starts and ends, in the box. */
@@ -117,7 +126,7 @@ for (const dir of ['', 'rtl']) test(`two columns stay, and the buttons at the en
   // up the rows: the button is under the head at no time
   await page.locator('[value="40"]').focus(); for (let i = 39; i > 25; i--) { await key(page, 'ArrowUp', `Actions for ${i}`); expect(await page.evaluate(() => document.activeElement!.getBoundingClientRect().top - (window as any).one('thead th').getBoundingClientRect().bottom)).toBeGreaterThan(-1); } for (let i = 0; i < 2; i++) await page.keyboard.press('PageUp'); await key(page, 'PageDown', 'Actions for 16'); await page.locator('[value="10"]').focus();
   // what stays is in view: with the focus on it the rows do not go to the side
-  const side = () => page.locator('#box').evaluate(e => Math.abs(e.scrollLeft)); await roll(200); await key(page, 'ArrowDown', 'Actions for 11'); expect(await side()).toBe(200); await page.getByRole('button', { name: 'Name' }).focus(); expect(await side()).toBe(200);
+  const side = () => page.locator('#box').evaluate(e => Math.abs(e.scrollLeft)); /* the focus before this one is at rest first */ await drawn(page); await roll(200); await drawn(page); await key(page, 'ArrowDown', 'Actions for 11'); await drawn(page); expect(await side()).toBe(200); await page.getByRole('button', { name: 'Name' }).focus(); /* WebKit scrolls a moment later, and the part takes it back */ await drawn(page); expect(await side()).toBe(200);
   // on a phone the second one goes with the others, and comes back
   await page.setViewportSize({ width: 320, height: 700 }); await drawnAfter(page, 60); await expect(page.locator('#work')).not.toHaveAttribute('data-two'); await roll(200); expect((await place(1))[0]).toBe(0); expect((await place(2))[1]).toBeLessThan((await place(1))[1]);
   await page.setViewportSize({ width: 900, height: 700 }); await drawnAfter(page, 60); await expect(page.locator('#work')).toHaveAttribute('data-two', '');

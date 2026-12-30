@@ -1,6 +1,7 @@
 // Doors on the bare markup: one is open and the others keep their names in view, beside each other or under each other; the slide; the keys, what is heard, and an app that draws it.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { fingers } from './finger';
 import { bare, open, told } from './desk-page';
 
 const NAMES = ['Mix', 'Rest', 'Shape', 'Bake', 'Sell'], SLIDE = '[data-part="doors"] > [data-el="door"] { transition: flex-grow .4s linear, grid-template-rows .4s linear }', CSS = 'body { font: 16px/1.2 sans-serif } button { min-height: 44px; border: 0; padding: 0 8px; font: inherit } [data-el="body"] { padding: 8px } p { margin: 0 }';
@@ -106,8 +107,8 @@ test('one in another, and in a shadow root', async ({ page }) => {
   await page.evaluate(() => (window as any).sync((window as any).one('#part'))); await expect(name(page, 'Mix')).toHaveAttribute('aria-expanded', 'true'); await expect(name(page, 'Water')).toHaveAttribute('aria-expanded', 'true'); await name(page, 'Rest').click(); await expect(name(page, 'Mix')).toHaveAttribute('aria-expanded', 'false'); await expect(page.locator('#in [aria-expanded="true"]')).toHaveText('Water');
 });
 test('a touch on it scrolls the page', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 700 } }), page = await context.newPage(); await open(page, HTML(3), at(358, 'body { height: 3000px }')); const cdp = await context.newCDPSession(page), { x, y } = (await name(page, 'Rest').boundingBox())!;
-  const touch = (type: any, ...points: number[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.length ? [{ x: x + 20, y: points[0] }] : [] });
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 700 } }), page = await context.newPage(); await open(page, HTML(3), at(358, 'body { height: 3000px }')); const hand = await fingers(page), { x, y } = (await name(page, 'Rest').boundingBox())!;
+  const touch = (type: string, ...points: number[]) => hand(type, ...points.map(y => [x + 20, y]));
   await touch('touchStart', y + 60); for (let i = 1; i <= 8; i++) await touch('touchMove', y + 60 - i * 12); await touch('touchEnd'); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40); expect(await opened(page)).toEqual([0]); await context.close();
 });
 test('with no script all is there to read; axe finds nothing: beside each other, and under each other', async ({ page, browser }) => {
