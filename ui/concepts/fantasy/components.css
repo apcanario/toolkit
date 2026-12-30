@@ -1,4 +1,4 @@
-/* fantasy: ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for what is on or chosen, and brass where a hand slides. No glow and no round corner. The base draws all of it (ui/lib/draw/), with the names of theme.css.
+/* fantasy: ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for a key that is on, ink for what is chosen, and brass where a hand slides. No glow, and a corner of 1 px on a key and none on a box. The base draws all of it (ui/lib/draw/), with the names of theme.css.
    The drawings by hand before AR-24.8: docs/plans/look-fantasy/. */
 @font-face { font-family: "fantasy/EB Garamond"; font-weight: 500; font-display: swap; src: url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }

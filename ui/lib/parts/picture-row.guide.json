@@ -67,7 +67,7 @@
     "with less motion the row jumps and does not glide"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "it does not move by itself, and there is no setting for it",
     "with many items the keyboard stops at each link; one key goes to the last one, and from there out of the row",
     "a mouse cannot drag the row: it has the buttons and the wheel",

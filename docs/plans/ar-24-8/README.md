@@ -28,10 +28,14 @@ An app that takes one of the ten with a `values.css` had all components from the
 ## How a theme moves
 
 1. `python3 ui/gallery/board_build.py --one-file`, and keep `ui/gallery/out/switchboard.html` as the picture before.
-2. `python3 docs/plans/ar-24-8/move.py <theme>`. `values.css` becomes `theme.css`, the name that all readers know. The markup and the sheets go; the instruments stay in `docs/plans/ar-22/by-hand/<theme>/`, for `ui/drawn.py` reads there what each was made after.
-3. Its name in `NAMES_ALONE` (`ui/test_base.py`), in the line AR-24.8 of `WENT` (`ui/test_undrawn.py`), and the number in `ui/test_learn.py`. Tests that ask for its old drawing: `ui/tests/board-tiles.spec.ts`, `ui/tests/lib-install.spec.ts`, `ui/test_make.py`. Its words in `app.toml`, `components.css`, `ui/docs/pages/install.md` and `ui/product/CHANGELOG.md`; then `python3 design/md/make.py`.
+2. `python3 docs/plans/ar-24-8/move.py <theme>`. `values.css` becomes `theme.css`, the name that all readers know. The markup and the sheets go; the instruments and the old `components.css` stay in `docs/plans/ar-22/by-hand/<theme>/`: `sheet()` of `docs/plans/i1/build.py` gives that sheet to the pages of older plans, and `ui/drawn.py` reads there what each was made after.
+3. Its name in `NAMES_ALONE` (`ui/test_base.py`), in the line AR-24.8 of `WENT` (`ui/test_undrawn.py`), and the numbers in `ui/test_learn.py`, `ui/tests/board-form.spec.ts` (`LOOKS.length - 7`) and `ui/tests/board-instruments.spec.ts` (`7 * 29` and `7`). The words "seven themes" in `ui/lib/*/*.guide.json`, `ui/front-check.md` and `ui/front-check.mjs`. The lines of the theme in `ui/front-known.json`, those of instruments too. Tests that ask for its old drawing: `ui/tests/board-tiles.spec.ts`, `ui/tests/lib-install.spec.ts`, `ui/test_make.py`. Its words in `app.toml`, `components.css`, `ui/docs/pages/install.md` and `ui/product/CHANGELOG.md`; then `python3 design/md/make.py`.
 4. Its voice, as names and nothing else: the main key (`--a-main-...`), the titles (`--a-size-page`, `--a-size-head`), the label (`--a-case-label`), the thumb and the way of a slider, what is on (`--a-full`). `ui/test_base.py` lets no rule in.
-5. `node ui/front-check.mjs ui/<home>/<theme> --known ui/front-known.json`: no fault.
+5. `node ui/front-check.mjs ui/<home>/<theme> --known ui/front-known.json`: no fault. What helped here, in this order:
+   - words that do not fit: `--a-size` of 14.5 to 17, `--a-size-head` of 27, `--a-size-page` of 34 to 36, `--a-main-high` of 50 to 52;
+   - too near to another theme: a size of the letters that no other theme has, then a corner, then rows as frames (`--a-row-edge`). `--a-unit` with a part of a pixel puts signs of 2 px between two pixels, and they get weak: leave it at 1 where you can;
+   - contrast: `--a-weak`, `--a-faint-over`, `--a-field-edge`.
+   A theme with a `theme.css` goes from the shares into the job `front` of GitHub, which has 30 minutes. Read its time before the next three go in: `left()` in `ui/front-check.mjs` can send some to the shares.
 6. The pages of older plans that show it: the tests name the `build.py`.
 7. `pictures.mjs`, before beside after.
 

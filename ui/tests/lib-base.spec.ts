@@ -103,11 +103,9 @@ test('a theme with a pill for a corner: a box that opens keeps its words', async
 });
 
 for (const theme of THEMES) test(`${theme}: a small question on its way can be read, also with a loud act`, async ({ page }) => {
-  {
-    await app(page, theme);
-    const [ink, ground] = await page.evaluate(() => { const act = document.querySelector('#small-question [data-el="act"]')!; act.setAttribute('data-kind', 'main'); act.setAttribute('aria-disabled', 'true'); const s = getComputedStyle(act); return [s.color, s.backgroundColor]; });
-    expect(ink, theme).not.toBe(ground); expect(ground, theme).toBe('rgba(0, 0, 0, 0)'); await page.unrouteAll();
-  }
+  await app(page, theme);
+  const [ink, ground] = await page.evaluate(() => { const act = document.querySelector('#small-question [data-el="act"]')!; act.setAttribute('data-kind', 'main'); act.setAttribute('aria-disabled', 'true'); const s = getComputedStyle(act); return [s.color, s.backgroundColor]; });
+  expect(ink, theme).not.toBe(ground); expect(ground, theme).toBe('rgba(0, 0, 0, 0)'); await page.unrouteAll();
 });
 
 // a theme can give a box that opens a ground of its own, and names go down to all that stands in it
@@ -176,11 +174,9 @@ test('a page that is dark, with a dense box in it: the names follow the box', as
 
 for (const theme of THEMES) test(`${theme}: a dense page with a box in it that picks a mode: the box is dense too`, async ({ page }) => {
   const tag = '<ul data-el="tags"><li data-part="tag" data-el="tag"><span data-el="words">A</span></li></ul>';
-  {
-    await app(page, theme, { size: 'dense', body: `<main>${tag}<div data-mode="dark">${tag}</div><div data-size="">${tag}<div data-mode="dark">${tag}</div></div></main>` });
-    const [out, inner, large, largeInner] = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).minHeight, getComputedStyle(e).fontSize].join()));
-    expect([inner, largeInner], theme).toEqual([out, large]); expect(out, theme).not.toBe(large); await page.unrouteAll();
-  }
+  await app(page, theme, { size: 'dense', body: `<main>${tag}<div data-mode="dark">${tag}</div><div data-size="">${tag}<div data-mode="dark">${tag}</div></div></main>` });
+  const [out, inner, large, largeInner] = await page.locator('[data-part="tag"]').evaluateAll(all => all.map(e => [getComputedStyle(e).minHeight, getComputedStyle(e).fontSize].join()));
+  expect([inner, largeInner], theme).toEqual([out, large]); expect(out, theme).not.toBe(large); await page.unrouteAll();
 });
 
 test('a page has names of its own, as --fg: the look does not take them, and does not change them', async ({ page }) => {
@@ -232,15 +228,13 @@ for (const theme of THEMES) test(`${theme}: what one fills in can be read, right
 for (const theme of THEMES) test(`${theme}: with forced colours each sign is seen`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
-  {
-    await app(page, theme);
-    const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
-      const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); document.querySelector('#open-rows [data-body]')!.append(...['select', 'search'].map(p => document.querySelector(`#${p} [data-part]`)!.cloneNode(true))); return [getComputedStyle(ask).backgroundColor, of('#open-rows [data-part="select"]', '::after'), of('#open-rows [data-part="search"]', '::before'), of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))'), of('#select [data-part]', '::after'), of('#search [data-part]', '::before'), of('#combobox [data-el="open"]', '::before'), of('#time-field [data-el="opener"]', '::before'), of('#date-range [data-el="opener"]', '::before'), of('#number-field [data-el="less"]', '::before'), of('#number-field [data-el="more"]', '::before'), of('#number-field [data-el="more"]', '::after'), of('#field-extras [data-el="show"]', '::before'), of('#field-extras [data-el="show"]', '::after'), of('#edit-in-place [data-el="sign"]', '::before'), of('#upload [data-el="call"]', '::before'), of('#form-steps [data-el="go"]', '::before'), of('#checkbox :checked'), of('#radio :checked', '::before'), of('#range-slider [data-el="track"]', '::before'),
-        ...[['#work-table thead button', '::after'], ['#work-table [data-el="failed"]', '::before'], ['#pick-rows [data-tick] :checked', '::before'], ['#act-on-many [data-el="clear"]', '::before'], ['#act-on-many > * > [data-el="said"]', '::before'], ['#open-rows [aria-expanded]', '::before'], ['#own-columns [data-el="open"]', '::after'], ['#own-columns [value="wider"]', '::before'], ['#own-columns [data-bar]', '::after'], ['#cells-to-edit [data-edits]', '::after'], ['#cells-to-edit [data-el="error"]', '::before'], ['#pagination [data-el="step"]', '::before'], ['#pagination [data-el="rows"]', '::after'], ['#history [data-el="what"]', '::before'], ['#table-bar [data-part="search"]', '::before']].map(([sel, pseudo]) => of(sel, pseudo))]; });
-    for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, sign ${i}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
-    const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
-    const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
-  }
+  await app(page, theme);
+  const [ground, ...signs] = await page.evaluate(() => { const of = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor; document.querySelector('#record-facts button')!.setAttribute('data-sign', 'play');
+    const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); document.querySelector('#open-rows [data-body]')!.append(...['select', 'search'].map(p => document.querySelector(`#${p} [data-part]`)!.cloneNode(true))); return [getComputedStyle(ask).backgroundColor, of('#open-rows [data-part="select"]', '::after'), of('#open-rows [data-part="search"]', '::before'), of('#tag [data-el="remove"]', '::before'), of('#record-facts button', '::before'), of('#state [data-part]', '::before'), of('#large-number [data-el="trend"]', '::before'), of('#count [data-part="count"]:not(:has([data-el="number"]))'), of('#select [data-part]', '::after'), of('#search [data-part]', '::before'), of('#combobox [data-el="open"]', '::before'), of('#time-field [data-el="opener"]', '::before'), of('#date-range [data-el="opener"]', '::before'), of('#number-field [data-el="less"]', '::before'), of('#number-field [data-el="more"]', '::before'), of('#number-field [data-el="more"]', '::after'), of('#field-extras [data-el="show"]', '::before'), of('#field-extras [data-el="show"]', '::after'), of('#edit-in-place [data-el="sign"]', '::before'), of('#upload [data-el="call"]', '::before'), of('#form-steps [data-el="go"]', '::before'), of('#checkbox :checked'), of('#radio :checked', '::before'), of('#range-slider [data-el="track"]', '::before'),
+      ...[['#work-table thead button', '::after'], ['#work-table [data-el="failed"]', '::before'], ['#pick-rows [data-tick] :checked', '::before'], ['#act-on-many [data-el="clear"]', '::before'], ['#act-on-many > * > [data-el="said"]', '::before'], ['#open-rows [aria-expanded]', '::before'], ['#own-columns [data-el="open"]', '::after'], ['#own-columns [value="wider"]', '::before'], ['#own-columns [data-bar]', '::after'], ['#cells-to-edit [data-edits]', '::after'], ['#cells-to-edit [data-el="error"]', '::before'], ['#pagination [data-el="step"]', '::before'], ['#pagination [data-el="rows"]', '::after'], ['#history [data-el="what"]', '::before'], ['#table-bar [data-part="search"]', '::before']].map(([sel, pseudo]) => of(sel, pseudo))]; });
+  for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, sign ${i}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
+  const knob = await page.evaluate(() => getComputedStyle(document.querySelector('#switch-field :checked')!, '::before').borderTopColor); expect(far(knob, ground), `${theme}, the knob of a switch: ${knob}`).toBeGreaterThanOrEqual(3);
+  const tick = await page.evaluate(() => { const e = document.querySelector('#checkbox :checked')!; return [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]; }); expect(far(tick[0], tick[1]), `${theme}, the tick in its box: ${tick}`).toBeGreaterThanOrEqual(3); await page.unrouteAll();
 });
 
 for (const theme of THEMES) test(`${theme}: with forced colours the signs of the components that each theme drew by hand before are seen`, async ({ page, browserName }) => {
@@ -249,13 +243,11 @@ for (const theme of THEMES) test(`${theme}: with forced colours the signs of the
     ['#tabs [aria-selected="true"]', '::after'], ['#switch [aria-checked="true"]', '::after'], ['#disclosure [data-el="summary"]', '::after'], ['#alert [data-part]', '::before']]; // AR-22.2
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme });
-    {
-      await app(page, theme, { body: [...new Set([...SIGNS.map(([sel]) => sel.match(/^#([\w-]+)/)![1]), 'row', 'choice', 'gallery'])].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') /* these alone, for a page with all parts takes a second */ }); const [ground, ...signs] = await page.evaluate(all => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...all.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
-      for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
-      // the mark of the open tab has a height, also where a theme draws none; what is now has its point or its frame; and the focus is seen on the item that is chosen
-      const more = await page.evaluate(() => { const css = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo), now = css('#row [aria-current]'), turns = (sel: string) => { const e = document.querySelector<HTMLElement>(sel)!, line = () => { const c = getComputedStyle(e); return `${c.outlineColor} ${c.outlineWidth} ${c.outlineOffset}`; }, was = line(); e.focus({ focusVisible: true }); const is = line(); e.blur(); return was !== is && parseFloat(is.split(') ')[1]) >= 2; }; return { tab: parseFloat(css('#tabs [aria-selected="true"]', '::after').height) >= 3, now: css('#row [aria-current]', '::before').content !== 'none' || parseFloat(now.outlineWidth) >= 2 && now.outlineStyle === 'solid', choice: turns('#choice [aria-checked="true"]'), gallery: turns('#gallery [aria-checked="true"]') }; });
-      expect(more, `${theme}, ${colorScheme}`).toEqual({ tab: true, now: true, choice: true, gallery: true }); await page.unrouteAll();
-    }
+    await app(page, theme, { body: [...new Set([...SIGNS.map(([sel]) => sel.match(/^#([\w-]+)/)![1]), 'row', 'choice', 'gallery'])].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') /* these alone, for a page with all parts takes a second */ }); const [ground, ...signs] = await page.evaluate(all => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...all.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
+    for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${colorScheme}, ${SIGNS[i][0]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
+    // the mark of the open tab has a height, also where a theme draws none; what is now has its point or its frame; and the focus is seen on the item that is chosen
+    const more = await page.evaluate(() => { const css = (sel: string, pseudo?: string) => getComputedStyle(document.querySelector(sel)!, pseudo), now = css('#row [aria-current]'), turns = (sel: string) => { const e = document.querySelector<HTMLElement>(sel)!, line = () => { const c = getComputedStyle(e); return `${c.outlineColor} ${c.outlineWidth} ${c.outlineOffset}`; }, was = line(); e.focus({ focusVisible: true }); const is = line(); e.blur(); return was !== is && parseFloat(is.split(') ')[1]) >= 2; }; return { tab: parseFloat(css('#tabs [aria-selected="true"]', '::after').height) >= 3, now: css('#row [aria-current]', '::before').content !== 'none' || parseFloat(now.outlineWidth) >= 2 && now.outlineStyle === 'solid', choice: turns('#choice [aria-checked="true"]'), gallery: turns('#gallery [aria-checked="true"]') }; });
+    expect(more, `${theme}, ${colorScheme}`).toEqual({ tab: true, now: true, choice: true, gallery: true }); await page.unrouteAll();
   }
 });
 
@@ -294,10 +286,8 @@ test('a part in the panel of tabs, in a tile, an alert or a sheet can be read; a
 for (const theme of THEMES) test(`${theme}: with forced colours the open place of a foot bar has its line, and the marked name of a text its ground`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
-  {
-    await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
-    await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@'); const grounds = await page.locator('#at-name [data-sign="@"] [data-el="option"]').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(grounds[0], theme).not.toBe(grounds[1]); await page.unrouteAll();
-  }
+  await app(page, theme); const line = await page.locator('#foot-bar [aria-current]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e.closest('nav')!).backgroundColor]); expect(line[0], theme).not.toBe(line[1]);
+  await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@'); const grounds = await page.locator('#at-name [data-sign="@"] [data-el="option"]').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor)); expect(grounds[0], theme).not.toBe(grounds[1]); await page.unrouteAll();
 });
 
 for (const theme of THEMES) test(`${theme}: a decoder reads a QR code by day, by night, dense and with forced colours`, async ({ page }) => {
@@ -319,21 +309,17 @@ const readable = (page: Page, sel: string, pseudo = '') => page.locator(sel).fir
 }, pseudo);
 for (const theme of THEMES) for (const colorScheme of ['light', 'dark'] as const) test(`${theme}: with forced colours, ${colorScheme}, the marked name of a text and the picked day have the colours of the person`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
-  {
-    await page.emulateMedia({ forcedColors: 'active', colorScheme }); await app(page, theme, { mode: colorScheme }); const say = `${theme} ${colorScheme}`;
-    const system = await page.evaluate(() => { const i = document.createElement('i'); i.style.cssText = 'forced-color-adjust: none; background: Highlight'; document.body.append(i); return getComputedStyle(i).backgroundColor; });
-    await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@');
-    for (const sel of ['#at-name [data-sign="@"] [data-now]', '#month [data-is="picked"]']) { expect(await page.locator(sel).evaluate(e => getComputedStyle(e).backgroundColor), `${say} ${sel}`).toBe(system); expect(await readable(page, sel), `${say} ${sel}`).toBeGreaterThan(4.5); }
-    await page.unrouteAll();
-  }
+  await page.emulateMedia({ forcedColors: 'active', colorScheme }); await app(page, theme, { mode: colorScheme }); const say = `${theme} ${colorScheme}`;
+  const system = await page.evaluate(() => { const i = document.createElement('i'); i.style.cssText = 'forced-color-adjust: none; background: Highlight'; document.body.append(i); return getComputedStyle(i).backgroundColor; });
+  await page.locator('#at-name textarea').first().focus(); await page.keyboard.press('Control+End'); await page.keyboard.type('@');
+  for (const sel of ['#at-name [data-sign="@"] [data-now]', '#month [data-is="picked"]']) { expect(await page.locator(sel).evaluate(e => getComputedStyle(e).backgroundColor), `${say} ${sel}`).toBe(system); expect(await readable(page, sel), `${say} ${sel}`).toBeGreaterThan(4.5); }
+  await page.unrouteAll();
 });
 for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}: ${mode}: a month can be read in a box that opens, and so can a placeholder in a wrong text with names`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  {
-    const to = taken(theme); await app(page, theme, { mode, body: `<main><div id="box" data-part="popover" popover="manual">${markup(to, 'month')}</div>${markup(to, 'at-name')}</main>` }); await page.evaluate(() => { (document.getElementById('box') as any).showPopover(); const e = document.querySelector('[data-part="at-name"] textarea') as HTMLTextAreaElement; e.value = ''; e.placeholder = 'Write a note'; e.setAttribute('aria-invalid', 'true'); });
-    for (const [sel, pseudo] of [['#box [data-el="day"]:not([hidden], [data-is], [aria-disabled="true"])'], ['#box [data-is="picked"]'], ['#box [data-el="weekday"]'], ['#box [data-el="title"]'], ['[data-part="at-name"] textarea', '::placeholder']]) expect(await readable(page, sel, pseudo), `${theme} ${mode} ${sel}`).toBeGreaterThan(4.5);
-    await page.unrouteAll();
-  }
+  const to = taken(theme); await app(page, theme, { mode, body: `<main><div id="box" data-part="popover" popover="manual">${markup(to, 'month')}</div>${markup(to, 'at-name')}</main>` }); await page.evaluate(() => { (document.getElementById('box') as any).showPopover(); const e = document.querySelector('[data-part="at-name"] textarea') as HTMLTextAreaElement; e.value = ''; e.placeholder = 'Write a note'; e.setAttribute('aria-invalid', 'true'); });
+  for (const [sel, pseudo] of [['#box [data-el="day"]:not([hidden], [data-is], [aria-disabled="true"])'], ['#box [data-is="picked"]'], ['#box [data-el="weekday"]'], ['#box [data-el="title"]'], ['[data-part="at-name"] textarea', '::placeholder']]) expect(await readable(page, sel, pseudo), `${theme} ${mode} ${sel}`).toBeGreaterThan(4.5);
+  await page.unrouteAll();
 });
 for (const theme of THEMES) test(`${theme}: with forced colours the line of a picture row shows which piece is in view`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
@@ -344,24 +330,20 @@ for (const theme of THEMES) test(`${theme}: with forced colours the line of a pi
 for (const theme of THEMES) test(`${theme}: with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
-  {
-    await app(page, theme); await page.locator('#any-colour [data-el="opener"]').click(); const on = page.locator('#any-colour [aria-checked="true"]'), line = () => on.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); });
-    for (const el of ['area', 'hue']) expect(await page.locator(`#any-colour [data-el="${el}"]`).evaluate(e => { const s = getComputedStyle(e); return s.forcedColorAdjust + s.backgroundImage.includes('gradient'); }), `${theme} ${el}`).toBe('nonetrue');
-    await page.locator('#any-colour [data-el="area"]').focus(); await page.keyboard.press('ArrowUp'); expect(await page.locator('#any-colour [data-el="area"]').evaluate(e => getComputedStyle(e).outlineWidth), `${theme}: the focus on the area`).toBe('2px'); await page.keyboard.press('ArrowDown'); await page.locator('#any-colour [data-el="opener"]').focus();
-    const rest = await line(); expect(rest, theme).not.toBe(await page.locator('#any-colour [aria-checked="false"]').first().evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); }));
-    await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(on).toBeFocused(); const now = await line(); expect(now.startsWith('solid,2px,2px'), `${theme}: ${now}, at rest ${rest}`).toBe(true); expect(now).not.toBe(rest); await page.unrouteAll();
-  }
+  await app(page, theme); await page.locator('#any-colour [data-el="opener"]').click(); const on = page.locator('#any-colour [aria-checked="true"]'), line = () => on.evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); });
+  for (const el of ['area', 'hue']) expect(await page.locator(`#any-colour [data-el="${el}"]`).evaluate(e => { const s = getComputedStyle(e); return s.forcedColorAdjust + s.backgroundImage.includes('gradient'); }), `${theme} ${el}`).toBe('nonetrue');
+  await page.locator('#any-colour [data-el="area"]').focus(); await page.keyboard.press('ArrowUp'); expect(await page.locator('#any-colour [data-el="area"]').evaluate(e => getComputedStyle(e).outlineWidth), `${theme}: the focus on the area`).toBe('2px'); await page.keyboard.press('ArrowDown'); await page.locator('#any-colour [data-el="opener"]').focus();
+  const rest = await line(); expect(rest, theme).not.toBe(await page.locator('#any-colour [aria-checked="false"]').first().evaluate(e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.backgroundColor].join(); }));
+  await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await expect(on).toBeFocused(); const now = await line(); expect(now.startsWith('solid,2px,2px'), `${theme}: ${now}, at rest ${rest}`).toBe(true); expect(now).not.toBe(rest); await page.unrouteAll();
 });
 
 // ---- AR-21.6, the frame ----
 for (const theme of THEMES) test(`${theme}: the frame, and how it goes: rules of an app for a link, a list, a heading and its own margins do not change them`, async ({ page }) => {
   const see = () => page.evaluate(names => names.map(n => [n, [...document.querySelectorAll(`#${n} [data-el]:not([data-part="grey-forms"] > [data-el="content"], [data-el="told"], [type="hidden"], [data-part="field"] > :is([data-el="hint"], [data-el="error"]))`)].map(e => { const s = getComputedStyle(e); return [(e as HTMLElement).dataset.el, s.padding, s.margin, s.color, s.font, s.border, s.borderRadius, s.boxShadow, s.letterSpacing, s.textTransform, s.textDecorationLine, s.listStyleType, s.backgroundColor].join(' '); })]), [...FRAME, ...GOES]);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  {
-    await app(page, theme); const was = await see(); expect(was.flat(2).length).toBeGreaterThan(200); await page.unrouteAll();
-    await app(page, theme, { css: 'a { color: hotpink; text-decoration: overline; padding: 3px; font-weight: 900 } ul, ol { margin: 0 0 20px; padding: 0 0 0 30px; list-style: square } li { margin: 0 0 7px; padding: 4px; color: hotpink; border: 1px solid } h1, h2, p, label { margin: 0 0 11px; color: hotpink; letter-spacing: 2px; text-transform: uppercase } nav, header, form { margin: 5px; padding: 5px } button { border: 3px solid; border-radius: 9px; box-shadow: 0 0 9px; letter-spacing: 3px; text-transform: uppercase; min-width: 120px; font: 9px serif } input { width: 50%; margin: 9px; border-radius: 9px; box-shadow: 0 0 9px }' });
-    expect(await see(), theme).toEqual(was); await page.unrouteAll();
-  }
+  await app(page, theme); const was = await see(); expect(was.flat(2).length).toBeGreaterThan(200); await page.unrouteAll();
+  await app(page, theme, { css: 'a { color: hotpink; text-decoration: overline; padding: 3px; font-weight: 900 } ul, ol { margin: 0 0 20px; padding: 0 0 0 30px; list-style: square } li { margin: 0 0 7px; padding: 4px; color: hotpink; border: 1px solid } h1, h2, p, label { margin: 0 0 11px; color: hotpink; letter-spacing: 2px; text-transform: uppercase } nav, header, form { margin: 5px; padding: 5px } button { border: 3px solid; border-radius: 9px; box-shadow: 0 0 9px; letter-spacing: 3px; text-transform: uppercase; min-width: 120px; font: 9px serif } input { width: 50%; margin: 9px; border-radius: 9px; box-shadow: 0 0 9px }' });
+  expect(await see(), theme).toEqual(was); await page.unrouteAll();
 });
 
 /** The frame in the states that a script or the app writes. What opens stands open. */
@@ -427,16 +409,14 @@ for (const theme of THEMES) test(`${theme}: with forced colours the signs of the
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.setViewportSize({ width: 1440, height: 900 }); await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
   const SIGNS = [['#top-bar [data-el="link"][aria-current]', '::after'], ['#top-bar [data-sign="lens"]', '::before'], ['#side-nav [data-el="link"][aria-current]', '::before'], ['#side-nav [data-el="head"]', '::after'], ['#breadcrumbs [data-el="here"]', '::before'], ['#many-tabs [aria-selected="true"]', '::after'], ['#many-tabs [data-el="more"]', '::after'], ['#page-head [data-el="open"]', '::after'], ['#product-menu [data-el="opener"]', '::before'], ['#product-menu [aria-current]', '::after'], ['#commands [data-el="close"]', '::before'], ['#tree [aria-expanded] > [data-el="turn"]', '::before'], ['#tree [aria-selected="true"]', '::after'], ['#list-to-select [aria-selected="true"]', '::before'], ['#move-by-hand [data-el="up"]', '::before'], ['#two-panes [data-el="bar"]', '::after'], ['#pick-in-levels [data-el="opener"]', '::after'], ['#tour [data-el="close"]', '::before'], ['#message-to-close [data-kind="fault"]', '::after'], ['#message-to-close [data-kind="info"]', '::after'], ['#message-to-close [data-el="shut"]', '::before'], ['#app-message [data-kind="fault"]', '::after'], ['#progress [data-el="failed"]', '::before'], ['#waiting [data-el="failed"]', '::before'], ['#used-space [data-el="near"]', '::before'], ['#used-space [data-el="full"]', '::before']];
-  {
-    await app(page, theme, { body: [...FRAME, ...GOES].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') });
-    const [ground, ...signs] = await page.evaluate(list => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...list.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
-    for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${SIGNS[i]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
-    expect(await page.locator('#message-to-close [data-el="action"]').evaluate(e => { e.setAttribute('aria-busy', 'true'); return getComputedStyle(e).outlineStyle; }), `${theme}, a busy button`).toBe('dashed');
-    expect(await page.evaluate(html => { document.body.insertAdjacentHTML('beforeend', `<div data-part="popover" popover="manual" style="width: 300px">${html}</div>`); const box = document.body.lastElementChild as HTMLElement; box.showPopover(); return Math.min(...[...box.children].map(e => (e as HTMLElement).offsetWidth)); }, ['grey-forms', 'progress', 'error-page'].map(p => markup(taken(theme), p)).join('')), `${theme}, in a box that opens`).toBeGreaterThan(200);
-    const [ink, under] = await page.locator('#move-by-hand [data-value="oven"]').evaluate((e: HTMLElement) => { e.dataset.held = ''; const s = getComputedStyle(e.querySelector('[data-el="name"]')!); return [s.color, getComputedStyle(e).backgroundColor]; }); expect(far(ink, under), `${theme}, the row in the hand`).toBeGreaterThanOrEqual(3);
-    const [why, below] = await page.evaluate(() => { (document.querySelector('#commands dialog') as HTMLDialogElement).show(); const e = document.querySelector<HTMLElement>('#commands [value="send"]')!; e.dataset.now = ''; return [getComputedStyle(e.querySelector('[data-el="why"]')!).color, getComputedStyle(e).backgroundColor]; }); expect(far(why, below), `${theme}, why the marked command is off: ${why} on ${below}`).toBeGreaterThanOrEqual(4.5);
-    await page.unrouteAll();
-  }
+  await app(page, theme, { body: [...FRAME, ...GOES].map(p => `<section id="${p}">${markup(taken(theme), p)}</section>`).join('') });
+  const [ground, ...signs] = await page.evaluate(list => { const ask = document.createElement('i'); ask.style.cssText = 'background: Canvas; forced-color-adjust: none'; document.body.append(ask); return [getComputedStyle(ask).backgroundColor, ...list.map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel)!, pseudo).backgroundColor)]; }, SIGNS);
+  for (const [i, sign] of signs.entries()) expect(far(sign, ground), `${theme}, ${SIGNS[i]}: ${sign} on ${ground}`).toBeGreaterThanOrEqual(3);
+  expect(await page.locator('#message-to-close [data-el="action"]').evaluate(e => { e.setAttribute('aria-busy', 'true'); return getComputedStyle(e).outlineStyle; }), `${theme}, a busy button`).toBe('dashed');
+  expect(await page.evaluate(html => { document.body.insertAdjacentHTML('beforeend', `<div data-part="popover" popover="manual" style="width: 300px">${html}</div>`); const box = document.body.lastElementChild as HTMLElement; box.showPopover(); return Math.min(...[...box.children].map(e => (e as HTMLElement).offsetWidth)); }, ['grey-forms', 'progress', 'error-page'].map(p => markup(taken(theme), p)).join('')), `${theme}, in a box that opens`).toBeGreaterThan(200);
+  const [ink, under] = await page.locator('#move-by-hand [data-value="oven"]').evaluate((e: HTMLElement) => { e.dataset.held = ''; const s = getComputedStyle(e.querySelector('[data-el="name"]')!); return [s.color, getComputedStyle(e).backgroundColor]; }); expect(far(ink, under), `${theme}, the row in the hand`).toBeGreaterThanOrEqual(3);
+  const [why, below] = await page.evaluate(() => { (document.querySelector('#commands dialog') as HTMLDialogElement).show(); const e = document.querySelector<HTMLElement>('#commands [value="send"]')!; e.dataset.now = ''; return [getComputedStyle(e.querySelector('[data-el="why"]')!).color, getComputedStyle(e).backgroundColor]; }); expect(far(why, below), `${theme}, why the marked command is off: ${why} on ${below}`).toBeGreaterThanOrEqual(4.5);
+  await page.unrouteAll();
 });
 
 // not pixels: Chromium paints the gradients of esc in two ways, also with one and the same sheet

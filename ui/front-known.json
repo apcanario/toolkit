@@ -25,8 +25,6 @@
     {"look": "rdr", "fault": "rdr | pager |  |  | right to left", "reason": "drawn before the check read a page from right to left (DS-4): the arrow of \"page before\" points to the left, and that is the way forward here"},
     {"look": "rdr", "fault": "rdr | slider |  |  | right to left", "reason": "drawn before the check read a page from right to left (DS-4): the value is drawn from the left, and the finger drags it from the right"},
     {"look": "rdr", "fault": "rdr | handpan | handpan.tile.h1.scope-of | off | state", "reason": "drawn before the check looked at the instruments (DS-4): the paint is the same as at rest"},
-    {"look": "academy", "fault": "academy | harmony-pad | name.nm | down | contrast", "reason": "drawn before the check looked at the instruments (DS-4): \"A · 5th\" has 2.3:1, not 4.5:1"},
-    {"look": "academy", "fault": "academy | handpan | handpan.tile.red.lab | off | state", "reason": "drawn before the check looked at the instruments (DS-4): the paint is the same as at rest"},
     {"look": "rlx", "fault": "rlx | button |  |  | long words", "reason": "drawn before the check put in words that are 40 % longer (DS-4): \"Repeatepe\" is cut or goes 5 px out of its box, in a tile of 158 by 184 px"},
     {"look": "rlx", "fault": "rlx | pager |  |  | right to left", "reason": "drawn before the check read a page from right to left (DS-4): the arrow of \"page before\" points to the left, and that is the way forward here"},
     {"look": "rlx", "fault": "rlx | handpan | handpan.tile.cloth | off | state", "reason": "drawn before the check looked at the instruments (DS-4): the paint is the same as at rest"},

@@ -125,7 +125,7 @@ components:
 
 One heavy sheet and an old book face: an ink key, one fine line round each form, and amber for what is on.
 
-Ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for what is on or chosen, and brass where a hand slides. No glow and no round corner.
+Ink and bone. One heavy sheet of paper, one fine line round each form, an ink key, amber for a key that is on, ink for what is chosen, and brass where a hand slides. No glow, and a corner of 1 px on a key and none on a box.
 
 The look: https://github.com/apcanario/toolkit/tree/main/ui/concepts/fantasy
 
@@ -174,13 +174,13 @@ Other lengths:
 
 ## Elevation & Depth
 
-No glow and no round corner.
+No glow, and a corner of 1 px on a key and none on a box.
 
 The look has no token for a shadow.
 
 ## Shapes
 
-One heavy sheet of paper, one fine line round each form, an ink key, amber for what is on or chosen, and brass where a hand slides. No glow and no round corner.
+One heavy sheet of paper, one fine line round each form, an ink key, amber for a key that is on, ink for what is chosen, and brass where a hand slides. No glow, and a corner of 1 px on a key and none on a box.
 
 The look has no token for a corner.
 
@@ -404,6 +404,6 @@ Each part of the look has:
 
 The look says of itself:
 
-- No glow and no round corner.
+- No glow, and a corner of 1 px on a key and none on a box.
 
 Don't use a colour that is not a token.

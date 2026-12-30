@@ -30,10 +30,11 @@ def bases(css: str) -> str:
 for theme in sys.argv[1:]:
     home = next(p for p in (UI / "fronts" / theme, UI / "concepts" / theme) if p.is_dir())
     (home / "values.css").rename(home / "theme.css")
-    (home / "components.css").write_text(bases((home / "components.css").read_text("utf-8")), "utf-8")
-    # the instruments, and the three that AR-22.4 kept, stay for who wants the ornament again, and their first comments say what each is made after (ui/drawn.py)
     kept = UI.parent / "docs" / "plans" / "ar-22" / "by-hand" / theme
     kept.mkdir(parents=True, exist_ok=True)
+    shutil.copy(home / "components.css", kept / "components.css")      # the pages of older plans draw by hand with it: sheet() of docs/plans/i1/build.py
+    (home / "components.css").write_text(bases((home / "components.css").read_text("utf-8")), "utf-8")
+    # the instruments, and the three that AR-22.4 kept, stay for who wants the ornament again, and their first comments say what each is made after (ui/drawn.py)
     for file in [*(home / "instruments").iterdir(), *(home / "markup" / f"{p}.html" for p in ("card", "pager", "slider"))]:
         shutil.move(file, kept / file.name)
     for folder in ("markup", "instruments"):

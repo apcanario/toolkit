@@ -67,7 +67,7 @@
     "a wrong day is told by the field, when one leaves it"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "the order of day, month and year in the field is that of the browser of the person, and not that of the page",
     "on a phone a tap on the field opens the calendar of the phone, which does not know the days that are not free: they are held back after it. The button opens this one. In Firefox a click on the field may do the same: not tried",
     "one month is in view. A year that is far is typed, or reached by key",

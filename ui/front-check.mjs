@@ -1564,7 +1564,7 @@ export function sift(faults, known, looks, parts) {
 }
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
-/** The looks that the job `front` leaves to other machines (`--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run.
+/** The looks that the job `front` leaves to other machines (`--apart`): those that the base does not draw (no theme.css), and one of the seven that it draws. A person who runs the command has all in one run.
     On GitHub they are cut in shares, one in each of three jobs, for one job has no room for all (docs/plans/tk-64/README.md). `test`: the file that starts a share, `has`: its looks.
     `beside`: the looks of the other shares that come after one of this share in the list: each two of them are compared in the share of the first one. */
 const left = () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), others = () => left().filter(f => basename(f) !== 'esc');

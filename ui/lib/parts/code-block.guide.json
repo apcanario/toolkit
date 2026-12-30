@@ -31,7 +31,7 @@
     "a colour says nothing that the words do not say"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no app has it yet, and seven themes draw it: academy, esc, fantasy, grv, portfolio, rcl and tube",
     "it is no parser: it knows enough to colour an example, and where it is not sure the word stays plain. In shell a variable has no colour; in JavaScript there is no JSX",
     "Firefox before 140 and Safari before 17.2 show the code plain",
     "only tried in Chromium",

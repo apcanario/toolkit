@@ -68,8 +68,8 @@ const changed = (page: Page, was: Buffer, now: Buffer) => page.evaluate(async bo
   let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.max(...[0, 1, 2].map(k => Math.abs(a[i + k] - b[i + k]))) > 24) n++; return n / (a.length / 4);
 }, [was, now].map(b => b.toString('base64')));
 
-test('fourteen themes, ten of them from values alone; the app has 20 components and names no theme', () => {
-  expect([DRAWN.length, VALUES.length]).toEqual([4, 10]);
+test('fourteen themes, seven of them not on the board yet; the app has 20 components and names no theme', () => {
+  expect([DRAWN.length, VALUES.length]).toEqual([7, 7]);
   const base = readdirSync(join(UI, 'lib/draw')).map(f => f.replace('.css', '')), parts = [...html.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]);
   expect(TAKEN.filter(p => p !== 'field')).toHaveLength(20); // `field` is what the form is made of
   for (const p of TAKEN) { expect(base, p).toContain(p); expect(parts, p).toContain(p); }

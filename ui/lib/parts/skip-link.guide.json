@@ -33,7 +33,7 @@
     "it is seen as long as it has the focus, over all that sticks to the start of the page"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no app has it yet, and seven themes draw it: academy, esc, fantasy, grv, portfolio, rcl and tube",
     "a page has one: for two places, as the content and a search, put a second landmark into the page and no second link",
     "it does not know if the id is there: with a wrong one it does nothing",
     "a dialog that is open lies over it",

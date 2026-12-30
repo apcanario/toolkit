@@ -32,7 +32,7 @@
     "a code that is no colour is told by the field, when one leaves it"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "no colour that is seen through, no gradient, and no way to take a colour from the screen",
     "a newer way to write a colour, such as oklch(), is not read",
     "with no script the code goes out as it was typed, and nobody checks it",

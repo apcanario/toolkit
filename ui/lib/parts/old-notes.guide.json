@@ -35,7 +35,7 @@
     "when the box closes the focus is back at the button"
   ],
   "limits": [
-    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no app has it yet, and the pages here show it in seven themes; take.py brings it in all but rstr",
     "with a new load of the page all is gone that the app does not write again",
     "in view is not read: a person who opens the box and looks away has seen the first ones",
     "when the app keeps a note over the page after an Undo and takes it away later with away(), nothing is heard of it: call drop()",

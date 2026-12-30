@@ -55,7 +55,7 @@
     "it has no role: it is not a table and not an ARIA grid"
   ],
   "limits": [
-    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "no app has it yet, and seven themes draw it: academy, esc, fantasy, grv, portfolio, rcl and tube",
     "no fixed number of columns, and no cell that spans two of three",
     "only tried in Chromium",
     "no person has tested it with a screen reader"
