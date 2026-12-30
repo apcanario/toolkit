@@ -22,10 +22,10 @@ const startOf = el => [...all(el, NOW), ...all(el, '[data-el="link"], [data-el="
 
 /** At the side, or over the page and closed. The focus stays with the menu. */
 function stand(el, root) {
-  const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), lost = !side && besideOf(el, root).some(one => one.contains(at) || at === openersOf(one, root)[0]), turns = el.hasAttribute('popover') === side;
+  const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
   if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
   for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
-  if (!turns || !held && !lost && !openers.includes(at)) return;
+  if (!turns || !held && ![...openers, ...besideOf(el, root).flatMap(one => [one, ...openersOf(one, root)])].some(one => one.contains(at))) return;
   const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
   if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
 }
@@ -88,7 +88,7 @@ define(PART, {
     watch(el);
   },
   // its places are in the bar again
-  gone(el, root) { for (const one of besideOf(el, root)) one.removeAttribute(AWAY); },
+  gone(el, root) { for (const one of besideOf(el, root)) drop(one, AWAY); },
   // a button of the menu that came after it
   opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
   on: {
