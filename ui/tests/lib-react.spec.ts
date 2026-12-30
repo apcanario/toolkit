@@ -99,6 +99,9 @@ for (const [part, tells] of [['first', TELLS.slice(0, HALF)], ['second', TELLS.s
       for (const p of box.querySelectorAll(':popover-open')) (p as HTMLElement).hidePopover();
     }
     await w.settle();
+    // a card that opens has a mark until its movement is over: the picture comes after that, or it is another one a moment later
+    await Promise.allSettled(document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity).map(a => a.finished));
+    await w.settle();
     const was = w.shots();
     for (const name of tells) w.again[name](false);
     await w.settle();
