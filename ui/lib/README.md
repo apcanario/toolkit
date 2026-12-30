@@ -311,7 +311,7 @@ Two more forms of `design/gallery.json`:
 - An app that has both modes: `"other": {"$set": "<its set>"}` takes the app's own second mode; a name beside `$set` is the gallery's. Nobody copies the mode by hand.
 - An app with no token file: `source.file` is its CSS. `app.tokens.json` is then what `tokens/extract.py` makes of it, and each value that the CSS writes as a literal is in `add`, its reason beginning with the file that holds it.
 
-**The base: one markup for each part, and a look that is one file.** Since AR-21.2. A part that has a file in `draw/` is drawn in each look that has a `theme.css`: rcl, esc, portfolio and grv today. Ten more have a `values.css`: names alone, which `take.py` gives to an app; the board and the front check do not know them yet. The plan: `docs/plans/ar-21/README.md`.
+**The base: one markup for each part, and a look that is one file.** Since AR-21.2. A part that has a file in `draw/` is drawn in each look that has a `theme.css`: rcl, esc, portfolio and grv, and since AR-24.8 academy, fantasy and tube, whose `theme.css` is names alone. Seven more have a `values.css`: names alone too, which `take.py` gives to an app; the board and the front check do not read that file, and draw those looks by hand. `docs/plans/ar-24-8/move.py <look>` moves one, and `docs/plans/ar-24-8/README.md` has the steps. The plan: `docs/plans/ar-21/README.md`.
 
 | What | Where | Rule |
 |---|---|---|

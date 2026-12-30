@@ -22,7 +22,9 @@ WENT = {"AR-21.2": ({"count", "cut-words", "large-number", "nothing-here", "pers
         # the parts of the frame
         "AR-21.6": ({"top-bar", "side-nav", "breadcrumbs", "many-tabs", "page-head", "product-menu", "commands", "tree", "list-to-select", "move-by-hand", "two-panes", "pick-in-levels", "tour"}, {"esc", "portfolio", "grv"}),
         # how it goes
-        "AR-21.7": ({"progress", "waiting", "grey-forms", "message-to-close", "app-message", "error-page", "used-space"}, {"esc", "portfolio", "grv"})}
+        "AR-21.7": ({"progress", "waiting", "grey-forms", "message-to-close", "app-message", "error-page", "used-space"}, {"esc", "portfolio", "grv"}),
+        # all of it: these have one theme.css and no drawing of their own. Not "*.dense": the dense size is a number of the base, as in esc
+        "AR-24.8": ({n for names, _ in BEGAN.values() for n in names} - {"*.dense"}, {"academy", "fantasy", "tube"})}
 # drawn in all looks before there was a list: such a part never comes in, only a new state of it (as "tabs.more")
 OLD = set("alert button card checkbox choice contents continue copy danger disclosure drawer edit-list field fit gallery grouped-list hidden-controls link long-press pager questions radio reader row search select sheet slider switch table tabs theme tick-row tiles toast wide".split())
 

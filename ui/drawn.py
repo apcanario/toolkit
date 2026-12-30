@@ -15,7 +15,7 @@ def looks(sheet: str, parts) -> list[tuple[Path, dict[str, str], str, str]]:
     for folder in sorted(p.parent for p in UI.glob(f"*/*/instruments/{sheet}.css")):
         text = (folder / f"{sheet}.css").read_text("utf-8")
         found.append((folder, {p: (folder / f"{p}.html").read_text("utf-8") for p in parts}, bare(text), re.match(r"(?s)/\*.*?\*/", text)[0]))
-    for theme in sorted(UI.glob("fronts/*/theme.css")):
+    for theme in sorted(f for home in ("fronts", "concepts") for f in UI.glob(f"{home}/*/theme.css")):
         folder = theme.parent / "instruments"
         if (folder / f"{sheet}.css").exists():
             assert not any((UI / "lib" / "draw" / f"{p}.css").exists() for p in parts), f"{folder}: drawn two times"

@@ -1333,6 +1333,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component. A bloom took back each value that the app wrote into its ranges, and a value that the app refused stood right in the field while the component knew another one: both came out only when an app held one of two values.
 - **Picture:** none, for no drawing changed.
 
+### AR-24.8: three more themes from values alone
+- **Changed:** academy, fantasy and tube have no drawing of their own on the board any more. One file of names each draws all 142 components.
+- **Decision:** whole themes, three of eleven, and no theme by half. The file takes the name `theme.css` that every reader knows. Lost: teaching the board a second file name, and the ornaments drawn by hand.
+- **Numbers:** 53 components by hand and 89 missing before, 142 from the base now, in each of the three (`docs/plans/ar-24-8/table.md`).
+- **Went wrong:** with the first values "Start" and "Repeat" in academy had the same red, so nothing was the main one. What is on is ink now.
+- **Picture:** `docs/plans/ar-24-8/academy-light-390.jpg`, `docs/plans/ar-24-8/tube-new.jpg`
+
 ### AR-29: the character of four looks comes back
 - **Changed:** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again: the globe of points, the round dial, the land in contour lines, the dark window with a sequencer.
 - **Decision:** CSS of each theme alone, with the means that a stranger has. A picture is a mask, so it has the ink of the theme by day and by night. Lost: a script for each theme that draws the canvases, for the board has no place for it yet; and the land over the whole radar, where it crossed the rings.

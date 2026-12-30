@@ -26,7 +26,7 @@ class Learn(unittest.TestCase):
         self.assertNotRegex(re.sub(r"http://www\\?.w3\\?.org/2000/svg|https://github\.com\S*", "", page), r"""(?:src|href)=["']?(?:https?:)?//|url\(["']?(?:https?:)?//|\bfetch\(|@import""")
 
     def test_each_look_and_the_starter_have_each_part(self):
-        self.assertEqual((len(LOOKS) - len(HAND), {*PARTS} - BASED), (4, set()))
+        self.assertEqual((len(LOOKS) - len(HAND), {*PARTS} - BASED), (7, set()))
         for look in [*HAND, UI / "concepts" / "starter"]:
             for file in [*(look / "markup" / f"{n}.html" for n in PARTS), look / "reader.css"]:
                 self.assertTrue(file.is_file(), file)

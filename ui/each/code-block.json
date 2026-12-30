@@ -4,7 +4,7 @@
   "tile": 320,
   "states": "rest focus dense|numbers",
   "takes": { "box": ["focus"] },
-  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "undrawn": ["ram", "wado", "rdr", "rstr", "rlx", "minimal", "scifi", "eightbit", "starter"],
   "search": "code snippet syntax highlight pre source command terminal colours line numbers",
   "access": { "file": "lib-code-block", "wcag": "axe finds nothing, and a screen reader hears the name of the box", "keys": {
       "Tab": "a long line scrolls in the box, by key, and the page is never wider than the screen; the numbers stay",

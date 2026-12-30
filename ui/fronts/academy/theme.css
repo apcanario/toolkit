@@ -1,0 +1,10 @@
+/* academy over the base, from values alone: warm paper or black, one red, hairlines, and the machine face for what is data. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--bg); --a-over: var(--card); --a-ink: var(--fg); --a-quiet: var(--muted); --a-line: var(--line-2); --a-edge: var(--muted); --a-control: transparent; --a-quiet-soft: var(--fg);
+  --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--red); --a-bad: var(--red); --a-field-edge: var(--muted);
+  --a-font: var(--sans); --a-font-data: var(--mono); --a-size-small: 13px; --a-weight-control: 600; --a-weight-head: 600; --a-weight-number: 400; --a-font-head: var(--sans); --a-size-number: calc(44px - 14px * var(--a-dense)); --a-inset: 14px;
+  /* its voice: names in small machine capitals, a red key that goes on to the right, square signs, a thick way */
+  --a-size-label: 12px; --a-case-label: uppercase; --a-track-label: .06em; --a-size-head: calc(32px - 8px * var(--a-dense)); --a-size-page: calc(44px - 14px * var(--a-dense)); --a-track-head: -.02em; --a-band: 3px;
+  --a-main-high: calc(56px - 16px * var(--a-dense)); --a-size-main: calc(20px - 4px * var(--a-dense)); --a-main-pad: calc(16px - 6px * var(--a-dense)); --a-main-spread: space-between; --a-main-sign: "";
+  --a-corner-thumb: 0px; --a-thumb: var(--fg); --a-thumb-edge: var(--fg); --a-way-high: 2px; --a-way-full: var(--fg);
+}

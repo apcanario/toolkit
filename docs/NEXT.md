@@ -1,5 +1,10 @@
 # Next
 
+**academy, fantasy and tube from the base (2026-12-30, step AR-24.8, part 1):** all 142 components, from values alone. `docs/plans/ar-24-8/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-24-8/<theme>-<light|dark>-<390|1440>.jpg`, and the merge.
+- **Next, part 2:** scifi, eightbit and minimal, with `docs/plans/ar-24-8/move.py`. Then wado, rdr and rlx; ram; rstr, which has no values yet.
+- **For AR-25, the theme builder:** a `theme.css` of names alone draws all components on the board. What gives such a theme its voice is the last block of each of the three files.
+
 **Components for React (2026-12-30, step AR-24.3):** 165, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
 - **Waits for Pedro:** the merge, and the new words of "Use in a framework".
 - **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — AR-24.8: academy, fantasy and tube are drawn by the base, from their values alone (no version)
+AR-24.8 · 2026-12-30 · 13:21 to 13:50 UTC · 29 min
+- **All 142 components in academy, fantasy and tube on the board.** Before, 53 were drawn by hand and 89 were missing. Each has one `theme.css` that is names and no rule, and the one markup of the library. So a change between seven themes is one line, on the board as in an app.
+- **The look changed.** The ornaments by hand went (reliefs, arches, the land in lines). Each keeps its faces, its ground, a large main key, its titles and one loud colour. In academy what is on is ink, and red is for the main key.
+- **Eight themes are left:** scifi, eightbit, minimal, wado, rdr, rlx, ram and rstr. The parts, their size and the steps: `docs/plans/ar-24-8/README.md`. `table.py` measures it, `move.py` moves a theme.
+- **Three tests ask more:** `test_base` holds that the three have names alone and draw all; `forced.test.mjs` asks the themes of `ui/concepts/` that have a `theme.css` too; `test_undrawn` lets none of the 89 come back.
+
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
 AR-24.3 · 2026-12-30 · 09:14 to 13:03 UTC · 164 min, no work from 10:24 to 10:43 and from 11:26 to 12:12
 - **165 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.
