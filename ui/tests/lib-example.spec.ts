@@ -46,7 +46,7 @@ const wrong = (page: Page, within = 'body') => page.evaluate(within => {
   for (const e of document.querySelectorAll<HTMLElement>(`${within} *`)) {
     if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
     const name = `${e.closest('[data-part]')?.getAttribute('data-part') ?? 'page'} ${e.dataset.el ?? e.localName} "${(e.textContent!.trim() || (e as HTMLInputElement).value || '').slice(0, 20)}"`;
-    if (e.matches('button, a[href]') && !e.matches('p > a') /* a link in a line of words is as high as the line */) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
+    if (e.matches('button, a[href]') && !e.matches('p > a') /* a link in a line of words is as high as the line */ && !e.matches('[data-part="radar"] > [data-el="mark"]') /* it takes no touch: a finger has the piece of the rim round it, 77 px (radar.css) */) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
     if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !(e.matches('input:not([type="checkbox"], [type="range"])') && (e as HTMLInputElement).value)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; // for a screen reader alone
     const under: string[] = []; let drawn = false;
@@ -126,9 +126,14 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
 // AR-22: the components that each theme drew by hand before. The app gets a second list of them, that of one slice, and then another theme by one line, as before.
 const SLICES = { 'AR-22.1': ['contents', 'continue', 'copy', 'drawer', 'edit-list', 'fit', 'grouped-list', 'hidden-controls', 'link', 'long-press', 'questions', 'reader', 'slider-ticks', 'table', 'theme', 'tick-row', 'wide', 'bands', 'breath-ring', 'halo'],
   'AR-22.2': ['alert', 'button', 'choice', 'danger', 'disclosure', 'gallery', 'row', 'sheet', 'switch', 'tabs', 'tiles', 'toast'],
-  'AR-22.3': ['cited-answer', 'dial', 'facets', 'fader', 'film', 'filter-rail', 'find-all', 'glossary', 'ladder', 'language', 'line-in-place', 'number-drag', 'picked-card', 'picture-dictionary', 'queued-switch', 'role-rows', 'step-grid', 'task-cards', 'thread', 'trail-reader', 'work-steps'] };
+  'AR-22.3': ['cited-answer', 'dial', 'facets', 'fader', 'film', 'filter-rail', 'find-all', 'glossary', 'ladder', 'language', 'line-in-place', 'number-drag', 'picked-card', 'picture-dictionary', 'queued-switch', 'role-rows', 'step-grid', 'task-cards', 'thread', 'trail-reader', 'work-steps'],
+  'AR-22.4': ['bloom', 'card', 'handpan', 'harmony-pad', 'pager', 'radar', 'scenes', 'slider', 'sphere', 'sphere-swap', 'strip', 'touch-pad'] };
 /** The 21 of AR-22.3 are empty until an app fills them: each gets the data that the board gives it (ui/gallery/board_*.js), in a box as high as its tile. */
 const HIGH: Record<string, number> = { 'cited-answer': 420, dial: 340, facets: 560, fader: 340, film: 480, 'find-all': 520, glossary: 520, ladder: 560, language: 460, 'line-in-place': 460, 'number-drag': 200, 'picked-card': 320, 'picture-dictionary': 520, 'queued-switch': 300, 'role-rows': 460, 'step-grid': 340, 'task-cards': 560, thread: 520, 'trail-reader': 480, 'work-steps': 460 };
+const HIGH_4: Record<string, number> = { bloom: 360, handpan: 360, 'harmony-pad': 380, radar: 360, scenes: 200, sphere: 380, 'sphere-swap': 380, 'touch-pad': 360 };
+/** What an app writes for the twelve of AR-22.4: the data of a ball, and a music that stands. No word of a drawing: the base draws them. */
+const FILL_4 = `import { garden, kitchen } from './lib/board_data.js'; import { begin } from './lib/board_turns.js'; import { fill } from './lib/instruments/sphere.js';
+begin([...document.querySelectorAll('[data-part="radar"], [data-part="bloom"], [data-part="strip"]')]); [...document.querySelectorAll('[data-part="sphere"]')].forEach((ball, i) => fill(ball, i === 2 ? kitchen() : garden()));`;
 const FILL = `import { listUnder, week, finder, pottery, piano } from './lib/board_tasks.js'; import { reading } from './lib/board_reading.js'; import { show } from './lib/board_book.js'; import { beds, cardOf, diary, sectionsOf } from './lib/board_data.js';
 ${['task-cards', 'facets', 'ladder', 'role-rows', 'thread', 'picked-card', 'filter-rail'].map((p, i) => `import * as m${i} from './lib/instruments/${p}.js';`).join(' ')}
 const at = p => document.querySelector('#' + p + ' [data-part]');
@@ -137,11 +142,13 @@ at('task-cards').dataset.scroll = ''; m0.fill(at('task-cards'), week()); listUnd
 const file = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!;
 /** The words 40 percent longer, as another language can have them. */
 const longer = (html: string) => html.replace(/>([^<>\n]*[a-z][^<>\n]*)</g, (_, words) => `>${words}${words.trim().length > 2 ? ` ${'nomena'.repeat(9).slice(0, Math.ceil(words.trim().length * .4))}` : ''}<`);
+/** Each canvas of the page has a picture: some pixels are drawn, and in more than one colour. */
+const drawn = (page: Page, say: string) => expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLCanvasElement>('canvas:not([data-part="scenes"])')].filter(c => { c.scrollIntoView({ block: 'center' }); const g = c.width > 9 && c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data, seen = new Set<number>(); if (g) for (let i = 0; i < g.length; i += 4) if (g[i + 3] > 200) seen.add(g[i] << 16 | g[i + 1] << 8 | g[i + 2]); return seen.size < 2; }).map(c => c.closest('section')!.id)), { message: say, timeout: 15_000 }).toEqual([]);
 for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)) test(`${theme}: the app holds each component that the themes drew by hand before ${slice}, with its one markup`, async ({ page }) => {
   const FROM = [...new Set(SHARED.map(p => existsSync(file(p).replace('.html', '.json')) ? p : readFileSync(file(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
   test.setTimeout(90_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} ${slice}`, Promise.resolve(lib));
   for (const part of SHARED) expect(readFileSync(join(lib, 'look/markup', `${part}.html`), 'utf8'), part).toBe(readFileSync(file(part), 'utf8').trim() + '\n');
-  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px', ...slice === 'AR-22.3' && Object.fromEntries(Object.entries(HIGH).map(([p, high]) => [p, `display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px`])) };
+  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px', ...['AR-22.3', 'AR-22.4'].includes(slice) && Object.fromEntries(Object.entries(slice === 'AR-22.3' ? HIGH : HIGH_4).map(([p, high]) => [p, `display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px`])) };
   const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim|opens|toasts)="| href="#/g, m => `${m}x-`))}</section>`).join('');
   await page.setViewportSize({ width: 390, height: 844 }); const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
   const at = (words = (html: string) => html) => page.route('http://example.test/**', r => {
@@ -157,6 +164,7 @@ for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)
       // what a script wrote gets its longer words where it stands
       if (words) await page.evaluate(() => { const all = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT), nodes: Text[] = []; while (all.nextNode()) nodes.push(all.currentNode as Text); for (const n of nodes) { const w = n.data.trim(); if (w.length > 2 && /[a-z]/.test(w) && !/nomena|nom?$/.test(w)) n.data += ` ${'nomena'.repeat(9).slice(0, Math.ceil(w.length * .4))}`; } });
     }
+    if (slice === 'AR-22.4') { await page.addScriptTag({ type: 'module', content: `${FILL_4} window.filled = true;` }); await page.waitForFunction(() => (window as any).filled); await settle(page); await drawn(page, `${theme}, ${words ? 'longer words' : ''}`); }
     for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
       await page.setViewportSize({ width, height: 844 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size); await look(page, theme, `${words ? 'longer words, ' : ''}${size} ${width} px`, 40);
       // no word goes out of its box and none is cut, but in what says so itself: a line with three dots, and what scrolls
