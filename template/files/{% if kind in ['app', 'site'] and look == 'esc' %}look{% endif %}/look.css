@@ -4664,7 +4664,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="tiles"] > [data-el="tile"] > [data-el="name"]):where(:not([class])) { display: block; min-width: 0; padding: calc((6 - 3 * var(--a-dense)) * var(--a-unit)) calc(2 * var(--a-unit)) calc(2 * var(--a-unit)); overflow-wrap: anywhere; hyphens: auto; }
 :root:root :where([data-part="tiles"] > [data-el="tile"]:not(:has(> img)) > [data-el="name"]):where(:not([class])) { padding-inline-end: var(--a-tile-room); }
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { --bar: linear-gradient(currentColor 0 0); content: ""; position: absolute; inset-block-start: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); inset-inline-end: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); width: calc(24px - 4px * var(--a-dense)); height: calc(24px - 4px * var(--a-dense)); border-radius: min(var(--a-corner), 50%); background: var(--bar) 50% / 12px 2px no-repeat, var(--bar) 50% / 2px 12px no-repeat, var(--a-over); color: var(--a-ink); }
-:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); }
+:root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class])) { --fill: var(--a-picked); --on-fill: var(--a-on-picked); --a-focus: var(--a-on-picked); }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: var(--bar) 50% / 12px 2px no-repeat, var(--a-over); }
 @media (hover: hover) {
 :root:root :where([data-part="tiles"] > [data-el="tile"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
