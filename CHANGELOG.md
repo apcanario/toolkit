@@ -1,11 +1,19 @@
 # Changelog
 
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
-TK-61 · 2026-12-30 · 04:43 to 05:40 UTC · 56 min (about 18 min of it a wait for the checks)
+TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
 - **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
 - **The log of the next red test names it by itself** (`ui/tests/stands-still.ts`): if the thread of the page burns or waits, the function and line of a script in a loop, and what the browser's own threads are in. `swap-layout` and `lib-docs` have it.
 - **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
 - **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
+
+## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
+TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min
+- **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.3 ms before and 17.3 after, with no brake. Five runs in a row of the test: `chart` at most 94 ms, `thread` 145, `picked-card` 104. On GitHub, on a machine of normal speed, the chart has 59 to 83 ms, and had 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
+- **Two causes.** Two tiles beside the chart were dressed in the frame of the change though nobody saw them: one ended over the screen, one began behind the bar. And the frame had the CSS of all parts of the library and all that a look says over the base, for three tiles. TK-44 had cut the drawings into pieces and left these whole. Beside the two: a group of tiles that nobody is near is left out as a whole till the pause.
+- **It had hardly grown since TK-49,** by 2 to 5 %. The low numbers of that step were from a fast machine.
+- **One more component** was 9,800 questions of the browser in each change, and is 130 now; in time 0.12 ms with no brake before, and too little to measure now.
+- **Tests:** three new ones in the browser and three of the build count what is dressed and which rules are there, with no clock. The planted slow chart costs 300 ms more now, and not 12 measures more, for one of them takes a twentieth of the time.
 
 ## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
 AR-30 · 2026-12-30 · 00:20 to 04:45 UTC · 4 h 25 min
