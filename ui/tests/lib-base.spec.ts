@@ -447,7 +447,7 @@ test('old and new on one page: no rule of the base reaches into a cell, and a pa
   const [hand, ...cells]: string[] = JSON.parse(execFileSync('python3', ['-c', `import json, re, sys; from pathlib import Path; U = Path(sys.argv[1]); sys.path.insert(0, str(U)); import take
 line = lambda f: re.sub(r"\\s*\\n\\s*", "", f.read_text("utf-8")); esc = U / "fronts/esc"
 cells = [f'<div data-cell="{p}">{take.dress((U / "lib/parts" / f"{p}.html").read_text("utf-8").strip(), line(U.parent / "docs/plans/ar-22/by-hand/esc" / f"{p}.html"))}</div>' for p in ("slider", "pager", "card")]
-print(json.dumps([take.CELL + re.sub(r"(\\[data-(?:cell|mode=\"\\w+\")\\])", r":where(\\1)", take.in_page((esc / "design/tokens.css").read_text("utf-8"))) + take.begun(take.apart(take.in_page((esc / "components.css").read_text("utf-8")))[1], "div:where([data-cell])"), *cells]))`, UI], { encoding: 'utf8', maxBuffer: 1 << 26 })), css = base + hand;
+print(json.dumps([take.CELL + re.sub(r'(\\[data-(?:cell|mode="\\w+")\\])', r':where(\\1)', take.in_page((esc / "design/tokens.css").read_text("utf-8"))) + take.begun(take.apart(take.in_page((esc / "components.css").read_text("utf-8")))[1], "div:where([data-cell])"), *cells]))`, UI], { encoding: 'utf8', maxBuffer: 1 << 26 })), css = base + hand;
   expect(cells).toHaveLength(3); for (const one of cells) expect(one).toMatch(/^<div data-cell="\w+"><div class="page/); expect(markup(to, 'slider')).not.toContain('data-cell');
   // the same sheet with every rule of the base taken out: what the cells looked like without it
   const from = base.indexOf(':where(:root, [data-mode]'); expect(from).toBeGreaterThan(0);
