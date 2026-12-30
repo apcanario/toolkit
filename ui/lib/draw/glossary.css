@@ -22,3 +22,4 @@
 [data-part="glossary"] [data-term] { border-top: var(--a-hair) solid var(--a-line); } [data-part="glossary"] dt { font-size: var(--a-size-row); font-weight: var(--a-weight-row); line-height: 1.4; } [data-part="glossary"] [data-reading] { font: 400 var(--a-size-small)/1.3 var(--a-font-data); } [data-part="glossary"] [data-meaning] { color: var(--a-quiet); } [data-part="glossary"] mark { background: var(--a-soft); color: inherit; box-shadow: inset 0 -2px 0 var(--a-mark); font-weight: 600; }
 /* the two ways to sort break in their words, when the place beside the count is too narrow for them */ [data-part="glossary"] [data-el="order"] { min-width: 0; } [data-part="glossary"] [data-el="order"] > [data-by] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 [data-part="glossary"] [data-el="left"] { overflow-wrap: anywhere; }
+@container (max-width: 679px) { [data-part="glossary"] [data-el="head"] { grid-template-columns: minmax(5em, 1fr) auto; } }
