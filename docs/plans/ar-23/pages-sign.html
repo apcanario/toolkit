@@ -545,7 +545,8 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="picked-card"] [data-el="tag"]:active)::before { scale: 1.5; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="language"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="filter-rail"], [data-part="line-in-place"], [data-part="thread"], [data-part="film"], [data-part="work-steps"], [data-part="find-all"], [data-part="ladder"], [data-part="picked-card"] > [data-el="card"] > [data-el="near"])) { --a-case-control: none; --a-track-control: normal; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] [data-el="step"][data-now])::after { border-color: var(--red); }
-[data-cell]:has(> [data-place]) { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }</style>
+[data-cell]:has(> [data-place]) { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="handpan"]) { --a-weight-note: 400; }</style>
 <style data-look="esc" media="not all">:host {
 --c1: #2a7fd0; 
 --c2: #19b3b0;

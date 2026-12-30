@@ -456,7 +456,7 @@ print(json.dumps([take.CELL + re.sub(r'(\\[data-(?:cell|mode="\\w+")\\])', r':wh
     await page.goto('http://old.test/'); await page.evaluate(() => document.fonts.ready.then(() => null)); // the names of the base are inherited from the page, and nothing in a cell reads them
     const styles = await page.evaluate(() => [...document.querySelectorAll('#old, #old *')].flatMap(e => [undefined, '::before', '::after'].map(p => { const s = getComputedStyle(e, p); return [...s].filter(n => !/^--(a|theme)-/.test(n)).sort().map(n => `${n}: ${s.getPropertyValue(n)}`).join('; '); })));
     await page.unrouteAll(); return styles; };
-  const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(base.slice(0, from) + hand));
+  const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(base.slice(0, from) + (base.match(/@font-face\s*\{[^}]*\}/g) ?? []).join('\n') + hand));
   // and the measure is a sharp one: with no guard the base does reach the buttons
   const open = css.replaceAll(":where(:not([data-cell] *), [data-place] *, [data-place]:not([data-el='about'] > p))", ''); expect(open).not.toBe(css); expect((await seen(open)).join() === both.join(), 'with no guard').toBe(false);
 });
