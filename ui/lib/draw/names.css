@@ -12,7 +12,7 @@
   /* lines: a weak one between things, and the edge of what one presses */
   --a-line: color-mix(in srgb, var(--a-ink) 20%, var(--a-ground)); --a-edge: var(--a-ink); --a-edge-box: var(--a-edge); --a-edge-main: transparent; --a-hair: 1px; --a-control-line: 1px;
   /* what one writes in: its ground, its edge and the four widths of it, what is free beside the words, and between its name and it */
-  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-size-time: var(--a-size-field); /* the letters of a time: the dashes of an empty one are hairlines in some faces */ --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
+  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-stroke-time: none; /* a text-shadow in the ink of a time: in a thin face the dashes of an empty one are less than a pixel, and "0 .7px 0 currentColor" makes them one */ --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
   /* what is loud, what is pressed, what is on, and the ink on each */
   --a-accent: var(--a-ink); --a-on-accent: var(--a-over); --a-full: var(--a-ink); --a-on-full: var(--a-over); --a-picked: var(--a-full); --a-on-picked: var(--a-on-full);
   --a-mark: var(--a-accent); --a-mark-main: var(--a-on-accent); --a-focus: var(--a-ink);

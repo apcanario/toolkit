@@ -4,7 +4,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-24-8/<theme>-<light|dark>-<390|1440>.jpg`, and the merge.
 - **Next, part 2:** scifi, eightbit and minimal, with `docs/plans/ar-24-8/move.py`. Then wado, rdr and rlx; ram; rstr, which has no values yet.
 - **For AR-25, the theme builder:** a `theme.css` of names alone draws all components on the board. What gives such a theme its voice is the last block of each of the three files.
-- **Watch:** the themes share one base, so the front check says "too alike" fast. fantasy (0.98) and academy (0.93) have each space a little smaller for that reason alone. Say so when a theme of the builder comes near to another one.
+- **Watch:** the themes share one base, so the front check says "too alike" fast. fantasy (0.98) and academy (0.95) have each space a little smaller for that reason alone. Say so when a theme of the builder comes near to another one.
 - **Backlog:** the job `front` of GitHub checks six themes now and has 30 minutes. Before part 2, `left()` in `ui/front-check.mjs` sends some to the shares.
 
 **Menus, spacing and long texts (2026-12-30, step AR-27):** one hamburger on a phone, 8 px between two things to press, and no text that is cut, in 14 themes. `docs/plans/ar-27/README.md`. No version.
