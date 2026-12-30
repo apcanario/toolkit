@@ -1,5 +1,11 @@
 # Next
 
+**The smaller board has the widths of the whole one (2026-12-30, step TK-58):** the red "room for the words" of a pull request with no component is gone. The cause and the repair: `CHANGELOG.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
+- **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
+- **For who changes a small tile of the board:** no two of them share a row of a phone today, but one component less between them is enough. The layout test asks each as half of a row, so both boards say it at once.
+- Seen on the way: `node ui/front-check.mjs` with all looks beside another run lost its browser on a machine with 4 processors ("Target page, context or browser has been closed"), and each part after that was a fault. Alone, with the three parts, it had none.
+
 **Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
 - **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.

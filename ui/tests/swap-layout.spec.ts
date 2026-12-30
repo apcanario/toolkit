@@ -22,6 +22,8 @@ const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.
 // [width, height, tiles in the first row, in a full row]. On a phone there are two columns, and since AR-18.38 no two small tiles stand beside each other: `stars` came between `slider` and `switch`, and one that is alone takes the whole row. So the columns are asked of the grid
 // and where the room for the words is asked too
 const WORDS = [320, 360, 390, 768, 1440];
+// a phone, and how wide half of a row is there
+const HALF: Record<number, number> = { 360: 158, 390: 173 };
 const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 1], [390, 844, 1, 1], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
 
 // Each look in each mode, in ten parts. Each part begins with the same look by day, which all the others are held against: one that waits with most parts, for it is laid out in every part; the four that draw them all are in four parts
@@ -88,12 +90,13 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
     const ask = async (where: string) => { words.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${where})`)); };
     await ask(`${width} px`);
     // a small tile shares its row when another small one comes beside it: today none does on the board, so each is asked as half of a row too (TK-58). A mode changes no width
-    if (width === 360 && mode === MODES[0]) {
-      const half = await page.locator('#grid [data-board-wide]').evaluateAll(all => all.map(e => { e.removeAttribute('data-board-wide'); const w = e.getBoundingClientRect().width; return Math.round(w); }));
-      expect(half, `${at}: the small tiles as half of a row`).toEqual(OLD.map(() => 158));
+    if (width in HALF && mode === MODES[0]) {
+      const small = page.locator('#grid [data-board-tiles] > [data-item]:not([data-board-plain])'), alone = await small.evaluateAll(all => all.map(e => { const was = e.hasAttribute('data-board-wide'); e.removeAttribute('data-board-wide'); return was; }));
+      const half = await small.evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().width)));
+      expect(half, `${at}: the small tiles as half of a row`).toEqual(OLD.map(() => HALF[width]));
       await settle(page);
       await ask(`${width} px, half of a row`);
-      await page.locator('#grid [data-item]:not([data-board-plain])').evaluateAll(all => all.forEach(e => e.setAttribute('data-board-wide', '')));
+      await small.evaluateAll((all, alone) => all.forEach((e, i) => e.toggleAttribute('data-board-wide', alone[i])), alone);
     }
     await page.emulateMedia({ reducedMotion: null });
   } }

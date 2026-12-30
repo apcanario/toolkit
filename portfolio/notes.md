@@ -1209,3 +1209,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 63 tests, 50 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
 - **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
+
+### TK-58: the tile that only a pull request had
+- **Changed:** the board with fewer tiles, on which a pull request is tested, gives each tile the width that it has on the whole board. In a narrow tile "Open sheet" has 7 px at its sides and not 4, and the words of `choice` and `tabs` are smaller.
+- **Decision:** the width comes from the whole board, for a test should look at a tile that exists. Lost: only to repair the narrow tile, for then the two boards still show different things; and only to keep the widths, for then nobody would see the narrow tile until the day when it is back. So the narrow tile is asked for by itself, on both boards.
+- **Numbers:** the tiles of the whole board, put into 158 px by hand, had the same faults as the smaller board, to a tenth of a pixel; those of the smaller board, given 328 px, had none. 8 of 10 parts red before, 10 of 10 green after (`ui/tests/swap-layout.spec.ts`).
+- **Went wrong:** an earlier step had seen that the smaller board has two tiles in a row, and had let the test allow it. Main was green, for it never had that tile. And the first two repairs of the letters did nothing in portfolio: its theme writes the size on the part, and wins over the sheet of the board.
+- **Picture:** `docs/plans/tk-58/half-of-a-row.jpg`
