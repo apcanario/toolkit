@@ -10,6 +10,7 @@ AR-22.3 · 2026-12-30 · 00:13 to 03:01 UTC · 2 h 48 min
 - **Tests that asked for a file by hand** ask the same of the one markup and of the drawing in the base (`ui/drawn.py`). None is deleted, skipped or weaker.
 - **A page with rules of its own for all buttons, inputs and paragraphs** does not change the 21: 12 of the drawings left something open, as the capitals of a search field and the colour of a title.
 - **On the board an instrument wears the drawings of the parts that it holds,** and not the whole set of 2,560 rules (`worn` in `ui/gallery/board.js`). With the set a change of look with the diary in view took 201 ms in rcl at CPU 6x, and 200 are allowed; now it takes 146.
+- **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
 
 ## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
 AR-24.5 · 2026-12-29 · 22:15 to 02:34 UTC (30 December) · 4 h 19 min (about 1 h of it waits: between two sessions, and for the checks on GitHub)

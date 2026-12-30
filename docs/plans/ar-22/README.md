@@ -215,6 +215,15 @@ The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, a
 - **The measure of words on their ground** took the knob of a switch, beside the words, for the ground under them. It asks now if the box lies under a word.
 - **"No cell moves while the looks change in one page, 1440 px"** was red by its limit of 30 s. Alone it takes 17.5 and 18.1 s with part 3, and 15.9 and 18.4 before it (173aa548). Four of it beside each other take 25 s, and 25 to 27 before it. So the machine was full, and it is not this row.
 
+### High contrast and text at 200 % (AR-24.5) on the 21
+
+`ui/forced.test.mjs` came to main while this row waited for its checks, and it asks the one markup now, in the four themes.
+
+- **One find in the drawing:** the number of a source stood out of its mark in `cited-answer` with text at 200 %. The mark grows with it.
+- **Four finds that were known are gone,** for the base draws those parts now: the label of `dial` and `fader` on the value in esc, the list under `trail-reader` in esc, and the label of `queued-switch` in portfolio (`ui/forced-cut.json`). `ui/fronts/rcl/forced.css` is gone too: it had rules for the old step grid alone.
+- **Two repairs of the check:** a section that grew by a part of a pixel moved the letters under it, and that counted for a state that is drawn. And words of a list that scrolls under a solid sheet are not words on words.
+- **One planted fault has another place:** no control in grv hangs on the line round a `button` at rest any more. The fault takes the rule for what is on and cannot be changed. There are ten, as before.
+
 ## Not seen
 
 A real phone, Safari, Firefox, a screen reader. WebKit runs the tests in the nightly run. The ten themes from values alone are not on the board; the test of the app holds them.
