@@ -1,7 +1,7 @@
 /* academy over the base, from values alone: warm paper or black, one red, hairlines, and the machine face for what is data. No rule for a part, for ui/test_base.py lets none in. */
 :root {
   --a-ground: var(--bg); --a-over: var(--card); --a-ink: var(--fg); --a-quiet: var(--muted); --a-line: var(--line-2); --a-edge: var(--muted); --a-control: transparent; --a-quiet-soft: var(--fg);
-  --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--fg); --a-fault: var(--red); --a-on-fault: var(--on-accent); --a-bad: var(--red); --a-field-edge: var(--muted);
+  --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--red); --a-picked: var(--a-soft-more); --a-on-picked: var(--fg); --a-fault: var(--red); --a-on-fault: var(--on-accent); --a-bad: var(--red); --a-field-edge: var(--muted);
   --a-font: var(--sans); --a-font-data: var(--mono); --a-size-small: 13px; --a-weight-control: 600; --a-weight-head: 600; --a-weight-number: 400; --a-font-head: var(--sans); --a-size-number: calc(44px - 14px * var(--a-dense)); --a-inset: 14px;
   --a-unit: .93px;
   /* the course site is a little closer than the others: letters of 15.5 px, a line of 1.5 px round a key, and corners of 3 px */

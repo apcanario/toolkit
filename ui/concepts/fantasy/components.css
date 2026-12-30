@@ -2,4 +2,4 @@
    The drawings by hand before AR-24.8: docs/plans/look-fantasy/. */
 @font-face { font-family: "fantasy/EB Garamond"; font-weight: 500; font-display: swap; src: url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
-button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; white-space: nowrap; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button, summary { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
