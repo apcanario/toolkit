@@ -117,7 +117,7 @@
   --a-fader-wide: 56px; --a-fader-thumb: 56px; --a-thumb-face: linear-gradient(var(--on-orange) 0 0) 50% / 12px 3px no-repeat, linear-gradient(var(--on-orange) 0 0) 50% / 3px 12px no-repeat, var(--orange); --a-meter: repeating-linear-gradient(45deg, transparent 0 4px, var(--ink) 4px 6px); --a-number-line: 3px; }
 [data-part="task-cards"] details[open] > summary { background: var(--ink); color: var(--ground); --a-quiet: var(--ground); --a-quiet-soft: var(--ground); --a-ink: var(--ground); --a-focus: var(--orange); } [data-part="line-in-place"] [data-el="line"][aria-current="true"] { box-shadow: 0 -1px 0 var(--ink), 0 1px 0 var(--ink); }
 [data-part="thread"] [data-line] { border-image: repeating-linear-gradient(var(--ink) 0 12px, var(--ground) 12px 24px) 6; } [data-part="task-cards"] [data-warning] { border-inline-start-width: 14px; border-image: repeating-linear-gradient(45deg, transparent 0 4px, var(--ink) 4px 6px) 14; }
-[data-part="queued-switch"] [data-lamp]::before { background: var(--ink); } [data-part="queued-switch"] { --a-ring-on: var(--on-orange); }
+[data-part="queued-switch"] [data-lamp]::before { background: var(--ink); } [data-part="queued-switch"] { --a-wait-on: var(--on-orange); }
 [data-part="task-cards"] [data-warning] { border-image: none; border-color: var(--ink); }
 [data-part="task-cards"] details[open] > summary [data-sign] { background: var(--ground); }
 /* the size of the title letters and the main key of each, as they were by hand before AR-22.3 */
