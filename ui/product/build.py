@@ -41,7 +41,7 @@ ALL_LOOKS = (
     ("ui/docs/build.py", "sorted(k.name for k in lib.board.looks.values() if k.invented)", "sorted(k.name for k in lib.board.looks.values())"),
     ("ui/docs/live.js", "The theme of an app, an example", "The theme of an app, yours to take"),
 )
-TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".ts", ".txt", ""}
+TEXT = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".svg", ".template", ".toml", ".ts", ".txt", ".xml", ""}
 # what must be in no file that goes out: (what it is, how it looks)
 NEVER = (("an address of a mail", re.compile(r"(?<=[\w+-])@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b")), ("the id of a session", re.compile(r"\bsession_\w{8,}|claude\.ai/code")),
          ("a key", re.compile(r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16}|npm_\w{30,}|xox[a-z]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)\b|-----BEGIN [A-Z ]*PRIVATE KEY")), ("a folder of a machine", re.compile(r"(?<![\w.])/(?:home|Users|root)/\w+|\b[A-Z]:\\+Users\\+\w+")), ("a repo that is not public", re.compile(r"personal-assistant-vault")))
@@ -179,7 +179,7 @@ def docs(src: Path, out: Path, words: dict[str, str], commit: str, date: str) ->
     if not hasattr(site, "TITLE"):
         stop("ui/docs/build.py has no TITLE: the pages would have another name than the library")
     site.TITLE = words["name"]
-    site.write_site(src / "ui", out, found=True, commit=commit, taken={"repo": words["repo"], "tag": words["tag"]})
+    site.write_site(src / "ui", out, commit=commit, taken={"repo": words["repo"], "tag": words["tag"]}, at_root=True)          # with docs/CNAME: without it a new version takes the domain away
     (out / ".nojekyll").write_text("", "utf-8")          # GitHub Pages gives the files as they are, and does not run Jekyll over them
 
 
@@ -216,7 +216,7 @@ def faults(tree: Path, public: set[str]) -> list[str]:
         if name.split("/")[0] in STAYS:
             continue
         if file.suffix not in TEXT:
-            if file.suffix not in (".woff2",):
+            if file.suffix != ".woff2" and name != "docs/link.png":
                 bad.append(f"{name}: a kind of file that this build does not know")
             continue
         text = file.read_text("utf-8")

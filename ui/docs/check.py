@@ -30,6 +30,7 @@ class Page(HTMLParser):
     def __init__(self, text: str):
         super().__init__(convert_charrefs=True)
         self.links, self.loads, self.ids, self.words, self.codes, self.controls, self.open = [], [], [], [], [], [], []
+        self.canonical = ""     # the address that the page says it has
         self.read = ""  # what a person reads or hears: the words and the names of things. A code in a line is "`"
         self.feed(text)
         self.close()
@@ -49,6 +50,8 @@ class Page(HTMLParser):
         if tag == "a" and "href" in a:
             if not ("template" in self.open and a["href"].startswith("#")):  # in a tile a link goes to a place of the tile
                 self.links.append(a["href"])
+        elif a.get("rel") == "canonical":
+            self.canonical = a.get("href", "")
         elif "href" in a or "src" in a:
             self.loads.append(a.get("href") or a.get("src"))
         if tag == "a" and self.open[:-1].count("a"):
@@ -127,15 +130,47 @@ def sources(ui: Path) -> dict:
     return out
 
 
+def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict):
+    """(file, what is wrong) of a site with a domain of its own: what a search engine, a robot and a link that somebody sends read there."""
+    whole = {n: at + ("" if n == "index.html" else n) for n in ours}
+    listed = re.findall(r"<loc>([^<]*)</loc>", (out / "sitemap.xml").read_text("utf-8")) if (out / "sitemap.xml").is_file() else []
+    if sorted(listed) != sorted(whole.values()):
+        yield "sitemap.xml", "does not list each page one time, at its own address"
+    if f"\nSitemap: {at}sitemap.xml\n" not in text.get("robots.txt", "") or "Disallow" in text["robots.txt"]:
+        yield "robots.txt", "does not lead to the sitemap, or keeps somebody out"
+    if "404.html" not in pages:
+        yield "404.html", "is not there"
+    elif pages["404.html"].canonical or '<meta name="robots" content="noindex">' not in text["404.html"]:
+        yield "404.html", "a search engine may list it"
+    for name in pages:
+        if '<meta name="tdm-reservation" content="1">' not in text[name]:
+            yield name, "does not keep text and data mining out"
+    for name, page in ours.items():
+        if page.canonical != whole[name]:
+            yield name, f"says that its address is {page.canonical!r}"
+        said = dict(re.findall(r'<meta property="og:([\w:]+)" content="([^"]*)">', text[name]))
+        title, about = re.search(r"<title>([^<]*)</title>", text[name]), re.search(r'<meta name="description" content="([^"]*)">', text[name])
+        if not title or not about or [unescape(said.get(k, "")) for k in ("title", "description", "url")] != [unescape(title[1]), unescape(about[1]), whole[name]]:
+            yield name, "a link to it does not show its title, its description and its address"
+        picture = said.get("image", "")
+        if not picture.startswith(at) or not (out / picture[len(at):]).is_file() or not said.get("image:alt"):
+            yield name, "a link to it has no picture, or no words for the picture"
+    for name in [*ours, *(n for n in pages if n == "404.html")]:
+        if "https://pedrocanario.info/privacy.html" not in pages[name].links:
+            yield name, "does not lead to the privacy page"
+
+
 def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict | None = None) -> list:
-    """found: the site was built for search engines too. taken: {repo, tag} of a version, when it is docs/ of ui/product/build.py: there each page says that version, and a folder in an example has the name of the product."""
+    """found: the site was built for search engines too. taken: {repo, tag} of a version, when it is docs/ of ui/product/build.py: there each page says that version, and a folder in an example has the name of the product. A folder with a CNAME is served at the root of that domain."""
     far = f"Version {taken['tag'].removeprefix('ui-v')}." if taken else "Version 0, in work"
     named = (lambda code: re.sub(r"(?<![\w/-])toolkit(?=/ui/)", taken["repo"].split("/")[-1], code)) if taken else (lambda code: code)
     bad, parts = [], sources(ui)
     say = lambda file, what: bad.append(f"{file}: {what}")
     text = {p.relative_to(out).as_posix(): p.read_text("utf-8") for p in out.rglob("*") if p.suffix in (".html", ".md", ".txt", ".json", ".css", ".js") and "/fonts/" not in p.as_posix()}
     pages = {n: page_of(t) for n, t in text.items() if n.endswith(".html")}
-    ours = {n: p for n, p in pages.items() if not n.startswith("try/")}
+    at = f"https://{(out / 'CNAME').read_text('utf-8').strip()}/" if (out / "CNAME").is_file() else ""
+    lost = "404.html" if at else ""  # GitHub Pages gives it in any folder: its addresses begin at the root, and it is no page of the menu
+    ours = {n: p for n, p in pages.items() if not n.startswith("try/") and n != lost}
     anchors = {n: {re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-") for h in re.findall(r"^#+ (.*)$", t, flags=re.M)} for n, t in text.items() if n.endswith(".md")}
 
     top, stands = out.resolve(), {}  # (folder of the page, path) -> the name of the file in the site, None when it is not there. For this one call
@@ -150,7 +185,11 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         """null: it leads somewhere. Else what is wrong."""
         if re.match(r"(?:https?|mailto):", to):
             return None
-        if to.startswith("/") or to.startswith("//"):
+        if file == lost and not to.startswith(("#", "data:")):
+            if not re.match(r"/(?!/)", to):
+                return "does not begin at the root: this page comes in any folder"
+            to = to[1:]
+        elif to.startswith("/"):
             return "begins at the root: the site can stand in any folder"
         path, _, mark = unquote(to).partition("#")
         name = stands_at(file.rpartition("/")[0], path.split("?")[0]) if path else file
@@ -172,9 +211,13 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
     for name in pages:
         if ('<meta name="robots" content="noindex, nofollow">' in text[name]) == found:
             say(name, "says noindex, and the site is to be found" if found else "a search engine may list it: it has no noindex")
-    for name in ("robots.txt", *(n for n in text if "sitemap" in n)):
-        if (out / name).exists():
-            say(name, "names the address of a site that nothing links to")
+    if at:
+        for what in at_home(out, at, text, ours, pages):
+            say(*what)
+    else:
+        for name in ("robots.txt", *(p.name for p in out.glob("*sitemap*"))):
+            if (out / name).exists():
+                say(name, "names the address of a site that nothing links to")
     for name in [*ours, *(n[:-5] + ".md" for n in ours)]:
         if far not in text.get(name, far):
             say(name, "does not say how far the site is")
@@ -335,6 +378,7 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
 
 
 if __name__ == "__main__":
-    bad = faults(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out" / "site")
+    at = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out" / "site"
+    bad = faults(at, found=(at / "CNAME").is_file())
     print("\n".join(bad) or "each page is whole")
     sys.exit(1 if bad else 0)

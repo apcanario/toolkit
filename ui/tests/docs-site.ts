@@ -1,5 +1,5 @@
 // The documentation site for the tests that open it: one build for all workers of a run. Each worker built its own, 10 to 13 s of a processor, and three at a time came near the 30 s that a beforeAll has.
-// The first worker that asks builds, and the others wait for it. The folder has the name of the run (playwright.config.ts), so no old site is taken for a new one; reached.ts takes it away at the end.
+// The first worker that asks builds, and the others wait for it. The folder has the name of the run (playwright.config.ts), so no old site is taken for a new one. With --at-root: what goes out is what is weighed and pressed; reached.ts takes it away at the end.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ export async function docsSite(): Promise<string> {
     return site;
   }
   let wrong = '';
-  try { execFileSync('python3', [join(DOCS, 'build.py'), site]); } catch (e) { wrong = String(e) || 'nobody knows why'; throw e; }
+  try { execFileSync('python3', [join(DOCS, 'build.py'), '--at-root', site]); } catch (e) { wrong = String(e) || 'nobody knows why'; throw e; }
   finally { writeFileSync(`${told}.new`, wrong); renameSync(`${told}.new`, told); } // in one step: nobody reads half of it
   return site;
 }

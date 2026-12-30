@@ -3,7 +3,8 @@
 import { isSeen, mount } from './core.js';
 
 const KEY = Symbol.for('toolkit.lib.roots');
-if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
+// the board did it already where there is one
+if (!globalThis[KEY]?.has(document)) mount(document);
 
 // an old address names a place that stands on another page now, or under another name: the page has a link with that id, and the way goes on
 const onward = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && 'moved' in to.dataset) location.replace(to.href); };
@@ -16,7 +17,8 @@ const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.
 const heard = make('p', { className: 'hush', role: 'status' });
 document.body.append(heard);
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* no permission, or no https */ }
+  // it stops with no permission, or no https
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
   const box = make('textarea', { value: text, className: 'hush' });
   document.body.append(box);
   box.select();
@@ -83,7 +85,8 @@ if (document.activeElement === query) bring();
 
 // ---- the menu: what a person opens and closes stays so on the next page (the line after the menu in build.py puts it back)
 const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
-const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch { /* private: it stays for this page */ } };
+// in a private window it stays for this page
+const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch {} };
 menu?.addEventListener('partchange', e => { if (e.target.dataset.el === 'body') keep(e.target.id, e.detail.open); });
 menu?.addEventListener('click', e => {
   const link = e.target.closest('a[data-el="link"]');

@@ -1332,3 +1332,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 165 components and 165 examples; three of them add 2.7 kB with gzip to the 5.4 kB of the same three without React.
 - **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component. A bloom took back each value that the app wrote into its ranges, and a value that the app refused stood right in the field while the component knew another one: both came out only when an app held one of two values.
 - **Picture:** none, for no drawing changed.
+
+### AM-11: armory gets an address of its own
+- **Changed:** the documentation can stand at the root of armory-kit.com: a page for a wrong address, a picture for a link, a map for search engines, and the domain itself in the folder. The sentence for an AI has the short address.
+- **Decision:** the folder that each version writes is the site, served as it is. Lost: a build of its own on GitHub, for it would be a second way to make the same pages. And only the site at the root names its address; a copy in another site stays as it was.
+- **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
+- **Went wrong:** the first picture had half of a word at the edge of each tile.
+- **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`

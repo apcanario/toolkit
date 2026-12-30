@@ -13,6 +13,16 @@ AR-24.3 · 2026-12-30 · 09:14 to 12:39 UTC · 140 min, no work from 10:24 to 10
 - **After a blind review:** an app that answers with another value has that value; a box that comes into the page later has its data; a shadow root is let go; `onChange` hears a step also in a field that keeps its own value. The files of an `upload` stay when an app listens for `onChange`; `scenes` runs in strict mode too, and `off()` lets go of the window; a `bloom` that gets more lines and a higher value in one drawing has both.
 - **Documentation:** "Use in a framework" has React, Vue and Svelte. There are no components for Vue and Svelte.
 
+## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
+AM-11 · 2026-12-30 · 11:40 to 12:15 UTC · 35 min
+- **`SITE` is `https://armory-kit.com/`,** and with it the sentence for an AI on the home, on each component and in the README of armory. The address before, `systems/library/` of the portfolio, stands in no file any more but in old plans. The sentence waits for the yes of its owner.
+- **`write_site(at_root=True)`** (`ui/docs/build.py --at-root`) writes what a site at a root needs: `CNAME`, `sitemap.xml`, `robots.txt`, `404.html`, `link.png`, and in the head of each page its address, a title, a description and a picture for a link, the mark against text and data mining, and the way to the privacy page. `ui/product/build.py` asks for it; a copy in the folder of another site is as before.
+- **`docs/CNAME` comes with each version.** GitHub Pages reads the domain there, and a version writes `docs/` again. A test holds it.
+- **`check.py` knows such a site by its `CNAME`** and holds all of this; 11 planted faults, each found.
+- **The page for a wrong address** comes in any folder, so its addresses begin at the root. Pressed at 390, 1024 and 1440 px, light and dark, from two folders down.
+- **The picture of a link** is the handpan in four themes, made by `ui/docs/link.mjs`.
+- **What is weighed is what goes out:** the tests in the browser read the site with its new head. It took a page of a component from 89 to 90 kB. No limit went up: six remarks at the end of a line of code, which the build could not take out, have lines of their own now, and the page is at 89 kB.
+
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
 AR-32 · 2026-12-30 · 05:26 to 11:20 UTC · 309 min, no work from 07:15 to 07:26 and from 10:09 to 10:43
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.

@@ -455,7 +455,8 @@ for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/re
 test('each page is reached from the home in three taps at 390 px, and the name leads home from each', async ({ page }) => {
   await page.goto(SITE);
   const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));
-  const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html');
+  const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html' && f !== '404.html');
+  expect(ways.filter(w => w.to.endsWith('404.html')), 'the page for a wrong address is in no menu').toEqual([]);
   expect(all.filter(f => !ways.some(w => w.to === f && w.taps <= 3))).toEqual([]);
   // one of each kind, by hand
   for (const [section, name, file] of [['Components', 'Dial', 'parts/dial'], ['Themes', 'Foundations', 'foundations'], ['', 'Changelog', 'changes']]) {
@@ -475,7 +476,7 @@ test('the home: a component to touch, a theme to change, and the line for an AI 
   const field = page.locator('#played [data-part="handpan"] [data-el="field"]').first();
   await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' }); await expect(field).toHaveAttribute('data-hit');
   await chip(page, 'tube').click(); await expect(chip(page, 'tube')).toHaveAttribute('aria-checked', 'true');
-  const line = 'Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]';
+  const line = 'Read https://armory-kit.com/llms.txt and use armory to build: [what you want]';
   for (const file of ['', 'build-with-ai.html']) {
     if (file) { await page.goto(`${SITE}${file}`); await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied = t; } } }); }); }
     await page.locator('main .copy').first().click();
@@ -487,7 +488,7 @@ test('the sentence on a component has its name, and is copied by touch and by ke
   for (const [part, word] of [['tabs', 'Tabs'], ['own-columns', 'Own columns']]) {
     await page.goto(`${SITE}parts/${part}.html`);
     await page.evaluate(() => { (window as any).copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as any).copied.push(t); } } }); });
-    const key = page.locator('.ask-ai .copy'), line = `Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use ${word} from armory to build: [what you want]`;
+    const key = page.locator('.ask-ai .copy'), line = `Read https://armory-kit.com/llms.txt and use ${word} from armory to build: [what you want]`;
     await key.tap(); await expect(key).toHaveText('Copied'); await expect(key).toHaveText('Copy');
     await key.focus(); await page.keyboard.press('Enter'); await expect(key).toHaveText('Copied');
     expect(await page.evaluate(() => (window as any).copied)).toEqual([line, line]);
@@ -796,6 +797,31 @@ for (const [part, file, name] of [['contents', 'contents.on-this-page', 'Draw it
   await link.evaluate((a: HTMLElement) => { const top = parent as any; top.moved = 0; top.from = top.scrollY; a.click(); const look = () => { top.moved = Math.max(top.moved, Math.abs(top.scrollY - top.from)); requestAnimationFrame(look); }; requestAnimationFrame(look); }); // the last word of each frame before it is drawn
   await drawnAfter(page, 400);
   expect(await page.evaluate(() => (window as any).moved), 'px, in any frame that was drawn').toBeLessThanOrEqual(1);
+});
+
+// ---- at the root of an address of its own ----------------------------------------------------------------------------------------------------
+test('a wrong address in any folder gives the page that says so, and each way from it is good', async ({ browser }) => {
+  // as GitHub Pages: the folder at the root, and 404.html for all that is not there
+  const pages = createServer((q, r) => { const path = decodeURIComponent(q.url!.split('?')[0]).slice(1) || 'index.html', there = existsSync(join(OUT, path)), file = there ? path : '404.html'; r.writeHead(there ? 200 : 404, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(join(OUT, file))); });
+  await new Promise<void>(done => pages.listen(0, '127.0.0.1', done));
+  const at = `http://127.0.0.1:${(pages.address() as { port: number }).port}/`;
+  try {
+    for (const colorScheme of ['light', 'dark'] as const) for (const width of [390, 1024, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 844 }, colorScheme }), page = await context.newPage(), wrong: string[] = [];
+      page.on('pageerror', e => wrong.push(String(e))); page.on('response', r => { if (r.status() !== 200 && r.url() !== `${at}no/such/page.html`) wrong.push(r.url()); });
+      expect((await page.goto(`${at}no/such/page.html`))!.status()).toBe(404);
+      await expect(page.locator('h1')).toHaveText('There is no page at this address');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await axe(page)).toEqual([]);
+      const ways = await page.locator('a[href^="/"]').evaluateAll(all => [...new Set(all.map(a => (a as HTMLAnchorElement).href.split('#')[0]))]);
+      expect(ways.length).toBeGreaterThan(50);
+      expect((await Promise.all(ways.map(async way => [way, (await page.request.get(way)).status()]))).filter(([, status]) => status !== 200)).toEqual([]);
+      await page.locator('#query').click(); await page.keyboard.type('tabs'); await page.locator('#results a').first().click();
+      await expect(page).toHaveURL(url => `${url.origin}${url.pathname}` === `${at}parts/tabs.html`); await expect(page.locator('h1')).toHaveText('Tabs');
+      expect(wrong).toEqual([]);
+      await context.close();
+    }
+  } finally { pages.close(); }
 });
 
 // ---- what it costs ---------------------------------------------------------------------------------------------------------------------------
