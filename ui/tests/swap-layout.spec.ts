@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { DESK, FEW, FORM, LOOKS, MODES, PARTS as OLD, REACHED, WHOLE } from './looks';
+import { DESK, FEW, FORM, LOOKS, MODES, PARTS as OLD, WHOLE } from './looks';
 import { openLook, serveBoard } from './board-site';
 import { controls } from './controls';
 import { MORE, ROOM, read, settle } from './words';
@@ -23,8 +23,6 @@ const TILES = [...OLD, ...Object.keys(FORM), ...Object.keys(DESK)], IN = Object.
 // and where the room for the words is asked too
 const WORDS = [320, 360, 390, 768, 1440];
 const SIZES: [number, number, number, number][] = [[320, 664, 1, 1], [360, 780, 1, 1], [390, 844, 1, 1], [768, 1024, 2, 2], [1024, 768, 3, 3], [1280, 800, 4, 4], [1440, 900, 4, 4], [1920, 1080, 6, 6]];
-// a pull request has fewer tiles: there `stars` does not always stand between two small ones, and a phone of 360 px or more has two of them in a row
-const TWO = Object.values(IN).some(tiles => tiles.some((t, i) => OLD.includes(t) && OLD.includes(tiles[i + 1]))), fullAt = (width: number, full: number) => REACHED && width >= 360 && width < 720 && TWO ? 2 : full;
 
 // Each look in each mode, in ten parts. Each part begins with the same look by day, which all the others are held against: one that waits with most parts, for it is laid out in every part; the four that draw them all are in four parts
 const HELD = LOOKS[1], TENTHS = MODES.flatMap(mode => [0, 1, 2, 3, 4].map(q => [[HELD, MODES[0]], ...mode === MODES[0] || q ? [] : [[HELD, mode]], ...LOOKS.filter(look => look !== HELD).filter((_, i) => i % 5 === q).map(look => [look, mode])]));
@@ -78,7 +76,7 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
     if (width === 1280 || width === 1920) { expect(new Set(Object.values(m.cells).map(c => Math.round(c[2]))).size, `${at}: one width`).toBe(1); expect(m.wide, `${at}: a control as wide as its tile`).toEqual([]); }
     const rows = Object.values(m.cells), top = rows.filter(r => r[1] === rows[0][1]);
     expect(top.length, 'tiles in the first row').toBe(first);
-    expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(fullAt(width, full));
+    expect(Math.max(...rows.map(r => rows.filter(o => o[1] === r[1]).length)), 'tiles in a full row').toBe(full);
     expect(new Set(plain.map(n => Math.round(m.cells[n][0]))).size, 'columns of the tiles of a form and of a desktop app').toBe(full);
     if (width === 360 || width === 390) expect(await page.locator('#grid [data-board-tiles]').first().evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 'columns on a phone').toBe(2);
     expect(rows.every(([x, , w]) => x >= 0 && x + w <= width)).toBe(true);
@@ -87,7 +85,16 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
     await page.emulateMedia({ reducedMotion: 'reduce' });
     if (!n) await otherWidth(page);
     await settle(page);
-    words.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${width} px)`));
+    const ask = async (where: string) => { words.push(...(await page.evaluate(read, { look, room: ROOM, more: MORE, view: false })).map(f => `${f} (${mode}, ${where})`)); };
+    await ask(`${width} px`);
+    // a small tile shares its row when another small one comes beside it: today none does on the board, so each is asked as half of a row too (TK-58). A mode changes no width
+    if (width === 360 && mode === MODES[0]) {
+      const half = await page.locator('#grid [data-board-wide]').evaluateAll(all => all.map(e => { e.removeAttribute('data-board-wide'); const w = e.getBoundingClientRect().width; return Math.round(w); }));
+      expect(half, `${at}: the small tiles as half of a row`).toEqual(OLD.map(() => 158));
+      await settle(page);
+      await ask(`${width} px, half of a row`);
+      await page.locator('#grid [data-item]:not([data-board-plain])').evaluateAll(all => all.forEach(e => e.setAttribute('data-board-wide', '')));
+    }
     await page.emulateMedia({ reducedMotion: null });
   } }
   expect(words, 'room for the words').toEqual([]);
