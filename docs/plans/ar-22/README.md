@@ -139,7 +139,31 @@ The pictures: `2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg`, and the open sh
 
 ## Part 3: before and after
 
-PART3TABLE
+`same-3.json` has all of it: 21 components, 1728 pairs of pictures (`SLICE=3`; at rest, under a hand, pressed and with the focus), counted as for part 1: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground. 0 pairs are equal to the last pixel.
+
+| | rcl, light | esc | portfolio | grv | rcl, dense | esc | portfolio | grv |
+|---|---|---|---|---|---|---|---|---|
+| `cited-answer` | 12.3 | 12.2 | 13.4 | 12.7 | 11 | 12 | 12.4 | 12.4 |
+| `dial` | 5.4 | 34.9 | 15.4 | 1.8 | 5.4 | 34.9 | 15.4 | 1.8 |
+| `facets` | 11.9 | 29.3 | 20.3 | 24.3 | 14.4 | 34.4 | 20.5 | 27.8 |
+| `fader` | 1.6 | 5.7 | 6.3 | 0.5 | 1.6 | 5.7 | 6.3 | 0.5 |
+| `film` | 9.7 | 12.8 | 14.6 | 11.2 | 13.7 | 13.9 | 16.5 | 13.1 |
+| `filter-rail` | 0.9 | 11 | 1.5 | 2.4 | 0.9 | 10.3 | 1.7 | 2.3 |
+| `find-all` | 9 | 46.8 | 10.3 | 28 | 9.3 | 45.5 | 11.8 | 48.4 |
+| `glossary` | 14.5 | 24.7 | 17.5 | 70.1 | 15.1 | 25.3 | 18.5 | 70.5 |
+| `ladder` | 11.8 | 13.6 | 17.3 | 13.2 | 12.7 | 16.2 | 18.4 | 16.2 |
+| `language` | 22 | 29.3 | 26.1 | 21.5 | 23.8 | 28.4 | 26.6 | 20.6 |
+| `line-in-place` | 9 | 34.7 | 13.6 | 7.5 | 13.1 | 39.1 | 16 | 21.6 |
+| `number-drag` | 2.3 | 3.3 | 1.7 | 1.2 | 2.3 | 3.3 | 1.7 | 1.2 |
+| `picked-card` | 5.5 | 57.4 | 13.1 | 15 | 9.5 | 55.5 | 16 | 26 |
+| `picture-dictionary` | 40.3 | 49.1 | 53.8 | 52.7 | 49.7 | 56.6 | 58.9 | 58.7 |
+| `queued-switch` | 3.1 | 24.1 | 12.3 | 19.9 | 3.6 | 24.2 | 13.1 | 20 |
+| `role-rows` | 3.3 | 12.4 | 15.1 | 11.7 | 12.5 | 11.7 | 14.6 | 11.6 |
+| `step-grid` | 13.9 | 61.1 | 17.3 | 24.6 | 13.9 | 61.1 | 17.8 | 24.6 |
+| `task-cards` | 11.7 | 27.1 | 18.2 | 24.8 | 14.8 | 29.1 | 21.1 | 25.4 |
+| `thread` | 8.7 | 16.7 | 9.4 | 14.2 | 5.9 | 14.7 | 12 | 10.4 |
+| `trail-reader` | 5.4 | 75.9 | 16.1 | 15.3 | 14.2 | 75.9 | 18.4 | 13.4 |
+| `work-steps` | 13.9 | 16.3 | 17.7 | 15.8 | 14.3 | 21 | 16.5 | 19.4 |
 
 The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, and `3-<theme>-<light or dark>-<1024 or 1440>.jpg`, where a tile is 480 and 595 px wide. What went away or became simpler: `ornaments.md`; the old drawings stand in `by-hand/` until AR-30 has a place for them.
 
