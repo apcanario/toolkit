@@ -33,11 +33,14 @@ class Themes(unittest.TestCase):
         for css, why in (('[data-part="tag"] { pointer-events: none; }', REACH), ('@media (hover: hover) { [data-part="tag"]:hover { display: none !important; } }', REACH), ('[data-part="tag"] { opacity: 0; }', REACH),
                          ('[data-part="sheet"] > [data-el="body"] { order: -1; }', ORDER), ('/* layout: no */ [data-part="tag"] { flex-direction: row-reverse; }', ORDER),
                          ('[data-part="tag"]::before, [data-part="tag"] { overflow: hidden; }', CUT), ('[data-part="tag"] { max-height: 40px; }', CUT), ('[data-part="tag"] { text-overflow: ellipsis; }', CUT), ('[data-part="tag"] { -webkit-line-clamp: 2; }', CUT), ('[data-part="tag"] { height: calc(2em + 4px); }', CUT),
+                         ('[data-part="sheet"] > :not([data-art]) { display: none; }', REACH), ('[data-part="sheet"]:has(> [data-art]) { overflow: hidden; }', CUT), ('[data-part="sheet"]:not(:has([data-art])) > [data-el="close"] { pointer-events: none; }', REACH),
+                         ('[data-part="tag"] { inline-size: 0; }', REACH), ('[data-part="tag"] { scale: 0; }', REACH), ('[data-part="tag"] { font-size: 0; }', REACH), (':root { --a-sheet-plan: "body body" 1fr "title close" auto "last last" auto / 1fr auto; }', ORDER),
                          ('[data-part="count"] { --high: 40px; }', "a name inside a component"), ('[data-part="tag"] { & > [data-el="words"] { padding: 9px; } }', "a rule in a rule")):
             wrong = broken(css)[0]
             self.assertEqual(len(wrong), 1, css)
             self.assertIn(why, wrong[0])
         for css in ('/* layout: the row turns, and its two keys do the same */ [data-part="tag"] { flex-direction: row-reverse; }', '[data-part="tag"]::before { height: 4px; overflow: hidden; }', '[data-part="sheet"] > [data-art] { opacity: 0; height: 40px; }', '[data-part="sheet"] > [data-art] svg { display: none; }', '[data-part="tag"] { color: red; }', ":root { --a-hit: 48px; }",
+                    '@starting-style { [data-part="tag"] { opacity: 0; } }', '@media print { [data-part="tag"] { display: none; } }', '[data-part="slider"]::-webkit-slider-thumb { height: 24px; }',
                     '[data-part="tag"] { display: grid; position: relative; width: 100%; min-height: 96px; margin: -8px; padding: 4px; gap: 1px; height: 100%; max-height: calc(100vh - 8px); }'):
             self.assertEqual(broken(css)[0], [], css)
 
@@ -122,7 +125,7 @@ class Base(unittest.TestCase):
         used = "".join(f.read_text("utf-8") for f in [*DRAW.glob("*.css"), *(UI / "lib").glob("*.css")]) + board_each.places(UI)
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
         # core.js reads --a-art, and a theme takes one of the arrangements: --a-sheet-plan: var(--a-plan-side)
-        used += "".join(f"var({n})" for n in re.findall(r"getPropertyValue\('(--a-[\w-]+)'\)", (UI / "lib" / "core.js").read_text("utf-8"))) + "".join(f"var({n})" for n in names if n.startswith("--a-plan-"))
+        used += "".join(f"var({n})" for n in re.findall(r"getPropertyValue\('(--a-[\w-]+)'\)", (UI / "lib" / "core.js").read_text("utf-8"))) + "".join(f"var(--a-plan-{n})" for n in ("line", "stack", "side"))
         self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), [])
 
     def test_a_rule_for_a_table_alone_reaches_no_work_table(self):

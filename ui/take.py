@@ -30,6 +30,7 @@ import html
 import html.parser
 import http.client
 import json
+import os
 import re
 import subprocess
 import sys
@@ -129,13 +130,13 @@ class Beside:
         return self.own[name].read_bytes() if name in self.own else self.source.read(name)
 
 
-def beside(look: str, source):
-    """(the name of the look, the source with it in it), where the look is a folder: ./my-look"""
-    folder = Path(look).resolve()
+def beside(look: str, source, home: Path | None = None):
+    """(the name of the look, the source with it in it), where the look is a folder: ./my-look. home: the folder that the words of a lock begin at."""
+    folder = ((home or Path()) / look).resolve()
     if not re.search(r"[/\\]", look):
         return look, source
     if not SAFE.fullmatch(folder.name) or not (folder / "app.toml").is_file():
-        stop(f"{look} is not a look: it has no app.toml. A look of the library has a name with no /")
+        stop(f"{look} is not a look: it has no app.toml.{f' {home}/lock.json names it: is it another folder now? Say --look again' if home else ' A look of the library has a name with no /'}")
     if not (folder / "design/tokens.css").is_file():
         stop(f"{look} has no design/tokens.css. It is made of tokens.json: node <toolkit>/tokens/build.mjs {look}/design/tokens.json {look}/design/tokens.css")
     return folder.name, Beside(source, folder)
@@ -617,6 +618,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         held = {Path(n).stem for n in old if n.endswith(".js") and not n.endswith("-native.js")}
         places, drawn = engines_of(sorted({*held, *parts} - {*drop}), source), {}
     else:
+        asked = look
         look = said = None if look == "none" else look or lock.get("look")
         held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
         parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
@@ -625,7 +627,12 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         parts = made_of(parts, source)
         places, drawn = files_of(parts, source), {}
         if look:
-            look, own = beside(look, source)
+            own = source
+            if re.search(r"[/\\]", look):
+                look, own = beside(look, source, None if asked else into)
+                # from the library to the look, so the lock is right in each folder that one stands in, and names no folder of a machine
+                said = Path(os.path.relpath((Path(said) if asked else into / said).resolve(), into.resolve())).as_posix()
+                said = said if "/" in said else f"./{said}"
             drawn = look_of(look, parts, own)
             if "look/draw.js" in drawn:
                 places.pop("art.js", None)                                 # the file that core.js asks for a drawing is the one of the look now

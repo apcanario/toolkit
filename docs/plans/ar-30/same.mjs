@@ -44,7 +44,7 @@ const browsers = await Promise.all([0, 1].map(() => chromium.launch(process.env.
 {
   const tabs = await Promise.all(browsers.map(b => b.newPage({ reducedMotion: 'reduce' })));
   for (let look; (look = jobs.shift());) {
-    await Promise.all(tabs.map(async (tab, n) => { await tab.clock.setFixedTime(new Date('2026-12-30T10:00:00Z')); await tab.goto(`${url}/${n}/${look}/page`); await tab.waitForFunction(() => window.ok); await tab.evaluate(async css => { document.head.append(Object.assign(document.createElement('style'), { textContent: css })); await Promise.all([...document.fonts].map(f => f.load())); }, STILL); }));
+    await Promise.all(tabs.map(async (tab, n) => { await tab.clock.setFixedTime(new Date('2026-12-30T10:00:00Z')); await tab.goto(`${url}/${n}/${look}/page`); await tab.waitForFunction(() => window.ok); await tab.evaluate(async css => { document.head.append(Object.assign(document.createElement('style'), { textContent: css })); await Promise.all([...document.fonts].map(f => f.load())); await Promise.all([...document.images].map(i => { i.loading = "eager"; return i.decode().catch(() => 0); })); }, STILL); }));
     for (const [mode, size] of [['light', ''], ['dark', 'dense']]) for (const width of [390, 1440]) for (const open of ['', ...MODALS]) {
       const take = () => Promise.all(tabs.map(async tab => {
         await tab.setViewportSize({ width, height: 844 });

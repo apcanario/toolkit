@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 
 const UI = new URL('../', import.meta.url).pathname, KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2' };
-const PARTS = ['sheet', 'button', 'nothing-here', 'tabs', 'dialog', 'toolbar', 'switch'];
+const PARTS = ['sheet', 'button', 'nothing-here', 'tabs', 'dialog', 'toolbar', 'switch', 'fit', 'row', 'number-field', 'button-group', 'large-number', 'list-to-select', 'danger'];
 const told = readFileSync(join(UI, 'docs/pages/make-a-look.md'), 'utf8').split('### One example')[1].split('### The place for art')[0], [, theme] = told.match(/```css\n([\s\S]*?)```/)!, [, draw] = told.match(/```js\n([\s\S]*?)```/)!;
 let home = '';
 /** An app with a look: the folder that take.py wrote. */
@@ -71,6 +71,32 @@ test('draw.js hears of the state, comes back after new words, ends with the part
   await button.first().evaluate(e => e.remove()); expect(await log()).toEqual(['stop']);
   // another look, at once: the page says sync
   await page.evaluate(() => { document.documentElement.style.setProperty('--a-art', 'none'); (window as any).sync(document); }); expect(await log()).toEqual(['stop']); expect(await page.locator('[data-art]').count()).toBe(0);
+});
+
+test('art in a component moves nothing in it: not what counts its children, and not words that are fitted', async ({ page }) => {
+  const html = bare('fit') + '<ul style="padding:0"><li data-part="row"><a href="#a">Friday</a></li></ul><button type="button" data-part="button" data-kind="main" data-fit="12" style="width:300px;font-size:27px">Coaching</button><button type="button" data-part="button" data-sign="cross" aria-label="Close"></button>' + ['row', 'number-field', 'button-group', 'large-number', 'list-to-select', 'danger'].map(bare).join('');
+  await open(page, 'still', html);
+  const boxes = () => page.evaluate(() => [...document.querySelectorAll('main *')].filter(e => !e.closest('[data-art]')).map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [e.localName, e.getAttribute('data-part') ?? e.getAttribute('data-el'), r.x, r.y, r.width, r.height, s.padding, s.borderRadius, s.fontSize, s.display].join(' '); }));
+  const was = await boxes();
+  await page.evaluate(async () => { document.documentElement.style.setProperty('--a-art', '*'); (window as any).sync(document); await new Promise(done => setTimeout(done, 60)); });
+  expect(await page.locator('[data-art]').count()).toBe(await page.locator('[data-part]').count()); expect(await boxes()).toEqual(was);
+});
+
+test('a list of components that is written wrong says so, and the page works', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
+  await open(page, 'still', bare('tabs'), { css: ':root { --a-art: sheet, tabs, ; }' });
+  expect(errors.join()).toContain('not a valid selector'); expect(await page.locator('[data-art]').count()).toBe(0);
+  await page.locator('[data-el="tab"]').nth(1).click(); expect(await page.locator('[data-el="tab"]').nth(1).getAttribute('aria-selected')).toBe('true');
+});
+
+test('the width that an app gives to a main button stays, also from a layer of its own', async ({ page }) => {
+  const button = (name: string) => `<button type="button" data-part="button" data-kind="main" class="${name}">Go</button>`;
+  await open(page, 'loud', button('mine') + button('utility')); // the sheet of the app comes after the look here, and a layer that was named first is the weaker one
+  const width = (name: string) => page.locator(`.${name}`).evaluate(e => e.getBoundingClientRect().width);
+  expect(await width('mine')).toBe(400); await page.addStyleTag({ content: '.mine { width: 200px }' }); expect(await width('mine')).toBe(200);
+  await page.unrouteAll(); await page.route('http://art.test/lib/look/look.css', r => r.fulfill({ contentType: 'text/css', body: `@layer utilities { .utility { width: 300px } }\n${readFileSync(join(home, 'still', 'look/look.css'), 'utf8').replace(/^@import.*$/gm, '')}` }));
+  await page.route('http://art.test/', r => r.fulfill({ contentType: 'text/html', body: `<!doctype html><title>art</title><link rel="stylesheet" href="lib/look/look.css"><main style="width:400px">${button('utility')}</main>` }));
+  await page.goto('http://art.test/'); expect(await width('utility')).toBe(300);
 });
 
 test('the three arrangements of a sheet, the head and the keys of a dialog', async ({ page }) => {
