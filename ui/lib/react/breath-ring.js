@@ -7,3 +7,4 @@ export const BreathRing = /* @__PURE__ */ element('BreathRing', 'div', { 'data-p
 export const BreathRingRing = /* @__PURE__ */ element('BreathRingRing', 'button', { type: 'button', 'data-el': 'ring' });
 export const BreathRingWord = /* @__PURE__ */ element('BreathRingWord', 'b', { 'data-el': 'word' });
 export const BreathRingText = /* @__PURE__ */ element('BreathRingText', 'span', { 'data-el': 'text' });
+export const BreathRingLevel = /* @__PURE__ */ element('BreathRingLevel', 'span', { 'data-el': 'level' });

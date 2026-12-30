@@ -1347,6 +1347,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
 - **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
 
+### TK-66: four things that an app lacked
+- **Changed:** a row shows the value of a setting, a breath ring holds a level, the plate of a handpan is the hit, a choice has pictures.
+- **Decision:** each is an element or an attribute of a component that was there. Lost: a level as a line across the ring, for it goes through the word; and a level that breathes with the ring, for nobody can read half of it.
+- **Numbers:** 14 themes in light and dark; words on a lit plate have 4.5:1 or more in each (`ui/tests/lib-handpan.spec.ts`).
+- **Went wrong:** the first plate was lit with 40 % of the loud colour, and in four dark themes its note could not be read well: it is 24 % now. A review found that a full breath covered the line of the level.
+- **Picture:** `docs/plans/tk-66/before-after.jpg`
+
 ### TK-64: a test that was not 58 tests
 - **Changed:** nothing that a person sees. The front check can look at one share of its looks, and the tests of the repo are in other jobs.
 - **Decision:** the work is divided, and the one waste is taken out. Lost: the four classes of the template tests at the same time, for a test with a limit of 60 s then failed; a higher limit; browser flags that draw less.

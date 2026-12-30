@@ -1,9 +1,19 @@
 # Changelog
 
 ## 2026-12-30 — MP-1: the Minto Pyramid Principle in each repo (no version)
-MP-1 · 2026-12-30 · 13:29 to 14:41 UTC · 16 min, and 56 min parked
+MP-1 · 2026-12-30 · 13:29 to 15:12 UTC · 17 min, and 1 h 26 min parked
 - **The rule:** all text for Pedro has the main point first, then at most three points, then the proof under each. It is rule 9 of the router text in `template/files/AGENTS.md.jinja` and a line of its own in `AGENTS.md` here, so a new product has it from the start.
 - **`drift/` asks each repo for it,** word for word, in the router text or as a line of its own, also a repo with `waits`. `--fix` adds it; in a repo with `waits` it adds only that, and no router text or `CLAUDE.md`. A repo that must not have it stands in the config: `text = "<reason>"` under `[repo.on_purpose]`.
+
+## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
+TK-66 · 2026-12-30 · 13:42 to 14:51 UTC · 69 min
+- **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
+- **`breath-ring`:** `data-el="level"`, a meter that stands still behind the ring. `follow()` reads `level`, 0 to 1.
+- **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
+- **`choice`:** `data-el="picture"` and `data-el="name"` in each item: equal cells, and with `data-many` a tick on the picture.
+- **No new component, no new name of a theme.** grv has one rule of its own: a round key with the tick, for its lamp was lost on a picture. Four examples in the documentation, tests in the 14 themes of the base, `docs/plans/tk-66/`.
+- **The front check knows three states more** (`opens`, `open` of a row, `level` of the ring), as it asks for each new state of a contract. `ui/tests/lib-row.spec.ts` and `lib-breath-ring.spec.ts` look at them.
+- **The tiles of the board keep their markup,** and no limit is another one. 56 pictures of the old markup in 14 themes are the same as before, pixel by pixel (`docs/plans/tk-66/same.mjs`).
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16

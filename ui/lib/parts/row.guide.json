@@ -4,7 +4,8 @@
   "use_when": [
     { "say": "a list of things of one kind, each with a time, an age or a count", "seen": "ram www/js/app.js: lookInParked(), a list of tasks with the age of each and a button \"+ add\", at 95a79eb" },
     { "say": "the parts of a long thing, with a mark at the one where a person is", "seen": "learning kit/mdcourse.py: seclist, the sections of a unit; kit/shell.js writes aria-current=\"step\" there, at 9daef92f" },
-    { "say": "a word and what it means, in a long list", "seen": "wado-ryu site/index.html: GlossaryView(), a term over its meaning, at 5b5b03a" }
+    { "say": "a word and what it means, in a long list", "seen": "wado-ryu site/index.html: GlossaryView(), a term over its meaning, at 5b5b03a" },
+    { "say": "a setting says what it is now, and a tap changes it or opens the place for it", "seen": "docs/plans/tk-66/README.md, the table \"What there was\": a row of the settings" }
   ],
   "not_when": [
     { "say": "one of the lines is chosen, and the page beside it is about that one", "instead": "list-to-select", "why": "it holds which one is chosen, and one goes through it with the arrows" },
@@ -13,6 +14,7 @@
     { "say": "a line opens and shows more under it", "instead": "disclosure", "why": "a row has no body and does not say that it is open" },
     { "say": "a person drags the lines into another order", "instead": "edit-list", "why": "no component moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard" },
     { "say": "one of the lines is chosen, as a setting", "instead": "choice", "why": "aria-current says where a person is, and not what they picked" },
+    { "say": "a setting is only on or off", "instead": "switch-field", "why": "its state is heard and seen with no word for it" },
     { "say": "a tap on the line says that it is done", "instead": "tick-row", "why": "a row is read; that component is a button that changes at once, and goes back when the app cannot write it" },
     { "say": "the list is long, and only the newest lines of each group matter", "instead": "grouped-list", "why": "rows alone are all in sight; that component shows the first of them and a button for the rest" },
     { "say": "a person changes the names, the order or the number of the lines", "instead": "edit-list", "why": "a row is read, and nothing in it can be written" }
@@ -21,7 +23,8 @@
     "a native ul, or ol when the order counts, with li in it",
     "one link or one button in a line that does something: the line itself hears no tap",
     "aria-current=\"true\" on the one line that is now",
-    "a line of words in the place of the list, when it is empty"
+    "a line of words in the place of the list, when it is empty",
+    "for a setting: a button round the name and the value, the new value when it changes, and aria-haspopup when a tap opens something"
   ],
   "words": [
     "the name comes first, and its first word is the one that a person looks for",
@@ -30,9 +33,11 @@
   ],
   "examples": [
     { "name": "a day, and where one is in it", "good": true, "markup": "row.day.html", "why": "names under each other, times under each other, and one line is now" },
-    { "name": "three numbers in one line", "good": false, "markup": "row.bad-table.html", "why": "nobody knows what 12, 3 and 40 are: that is a table with a head" }
+    { "name": "three numbers in one line", "good": false, "markup": "row.bad-table.html", "why": "nobody knows what 12, 3 and 40 are: that is a table with a head" },
+    { "name": "settings with the value of each", "good": true, "markup": "row.settings.html", "why": "one reads all values with no tap; the first opens a sheet and says so, the second goes to its next value" }
   ],
   "access": [
+    "the name and the value of a setting are one name of its button: \"Length 10 min\". A value that a tap changes in the row is not said again by each screen reader",
     "it is a native list: a screen reader says how many lines it has",
     "the line that is now is heard as current",
     "Safari does not say that a ul is a list when a theme takes its bullets away: write role=\"list\" on it if the number of lines counts"
