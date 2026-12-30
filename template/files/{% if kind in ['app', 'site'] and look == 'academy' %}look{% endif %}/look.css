@@ -4893,7 +4893,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
   --a-ground: var(--bg); --a-over: var(--card); --a-ink: var(--fg); --a-quiet: var(--muted); --a-line: var(--line-2); --a-edge: var(--muted); --a-control: transparent; --a-quiet-soft: var(--fg);
   --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--red); --a-fault: var(--red); --a-on-fault: var(--on-accent); --a-bad: var(--red); --a-field-edge: var(--muted);
   --a-font: var(--sans); --a-font-data: var(--mono); --a-size-small: 13px; --a-weight-control: 600; --a-weight-head: 600; --a-weight-number: 400; --a-font-head: var(--sans); --a-size-number: calc(44px - 14px * var(--a-dense)); --a-inset: 14px;
-  --a-unit: .95px;
+  --a-unit: .96px;
   /* the course site is a little closer than the others: letters of 15.3 px, a line of 1.5 px round a key, and corners of 3 px */
   --a-size: calc(15.3px - 1.3px * var(--a-dense)); --a-size-name: calc(16px - 2px * var(--a-dense)); --a-corner: 3px; --a-control-line: 1.5px; --a-field-line: 1.5px; --a-size-field: calc(15.5px - 1.5px * var(--a-dense)); --a-breath-wide: 12ch; --a-weight-month: 600; --a-ring: 3px; --a-size-breath: calc(36px - 9px * var(--a-dense));
   /* its voice: names in small machine capitals, a red key that goes on to the right, square signs, a way of 2 px */
