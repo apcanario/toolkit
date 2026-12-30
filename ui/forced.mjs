@@ -13,6 +13,9 @@ import { promisify } from 'node:util';
 
 const UI = fileURLToPath(new URL('.', import.meta.url)), KIND = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 export const THEMES = readdirSync(join(UI, 'fronts')).filter(n => existsSync(join(UI, 'fronts', n, 'theme.css'))).sort();
+/** The browser that `ask` needs. The letters are grey: where the system smooths them in colour (GitHub does), Chromium does that in one picture and not in the next, and then a day counted for a state that is drawn, and a tick for none.
+ *  With that alone a box that scrolls gets a layer of its own, and on a busy machine the picture had a menu with nothing in it: the second flag leaves it in the page. */
+export const launch = () => chromium.launch({ args: ['--disable-lcd-text', '--disable-prefer-compositing-to-lcd-text'], ...process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {} });
 /** All components, with their forms, in a folder of their own. */
 export async function take(theme, at) {
   const names = ['parts', 'instruments'].flatMap(d => readdirSync(join(UI, 'lib', d)).filter(f => /^[\w-]+\.json$/.test(f)).map(f => f.slice(0, -5))), to = mkdtempSync(join(tmpdir(), 'forced-'));
@@ -89,12 +92,12 @@ export async function states(browser, view) {
     const boxes = await page.evaluate(() => Object.fromEntries(Object.entries(window.states).map(([kind, list]) => [kind, list.map(({ e }) => { const r = e.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).concat(kind !== 'focus' ? [] : !window.shown(e) ? 'away' : (s => s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 && parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset) <= 0 ? 'inside' : [])(getComputedStyle(e))); })])));
     await eye.evaluate(async ([name, wide, high, slices]) => { const g = new OffscreenCanvas(wide, high).getContext('2d', { willReadFrequently: true }); for (const [y, s] of slices) g.drawImage(await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), 0, y); (window.pictures ??= {})[name] = g.getImageData(0, 0, wide, high); }, [name, WIDE, high, slices]); return boxes; };
   const names = await page.evaluate(() => Object.fromEntries(Object.entries(window.states).map(([kind, list]) => [kind, list.map(({ e, is }) => `${e.closest('[data-see]').dataset.see}: ${e.dataset.el ?? e.localName}, ${is}`)])));
-  const found = {}, there = {}, system = () => { const i = document.createElement('i'); document.body.append(i); const of = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; return getComputedStyle(i).color.match(/\d+/g).slice(0, 3).map(Number); }, painted = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; const g = document.createElement('canvas').getContext('2d'); g.fillStyle = `rgb(${of('Canvas')})`; g.fillRect(0, 0, 1, 1); i.style.color = c; g.fillStyle = getComputedStyle(i).color; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }, /* the browser can let the ground through */ out = { chosen: painted('Highlight'), off: of('GrayText'), ground: of('Canvas') }; i.style.cssText = 'color: rgb(1, 2, 3)'; out.forced = getComputedStyle(i).color !== 'rgb(1, 2, 3)'; i.remove(); return out; };
+  const found = {}, there = {}, places = {}, system = () => { const i = document.createElement('i'); document.body.append(i); const of = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; return getComputedStyle(i).color.match(/\d+/g).slice(0, 3).map(Number); }, painted = c => { i.style.cssText = `forced-color-adjust: none; color: ${c}`; const g = document.createElement('canvas').getContext('2d'); g.fillStyle = `rgb(${of('Canvas')})`; g.fillRect(0, 0, 1, 1); i.style.color = c; g.fillStyle = getComputedStyle(i).color; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }, /* the browser can let the ground through */ out = { chosen: painted('Highlight'), off: of('GrayText'), ground: of('Canvas') }; i.style.cssText = 'color: rgb(1, 2, 3)'; out.forced = getComputedStyle(i).color !== 'rgb(1, 2, 3)'; i.remove(); return out; };
   // the theme, the light colours of the system with each control off, and the dark ones with each control on: so the focus and what is off are asked over what is chosen too
   for (const mode of ['none', 'light', 'dark']) {
     await page.emulateMedia({ forcedColors: mode === 'none' ? 'none' : 'active', colorScheme: mode === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce' }); if (mode === 'dark') await put('on', true); const before = await look('before'), colours = await page.evaluate(system);
     for (const kind of ['on', 'disabled', 'focus']) {
-      const over = mode === 'dark' && kind === 'on'; await put(kind, !over); const after = await look('after'); await put(kind, over);
+      const over = mode === 'dark' && kind === 'on'; await put(kind, !over); const after = await look('after'); await put(kind, over); places[kind] ??= before[kind];
       const { forced } = await page.evaluate(system); if (forced !== (mode !== 'none')) throw new Error('the page is not in the colours that were asked');
       if (kind === 'on' && mode !== 'dark') there[mode] = await eye.evaluate(([boxes, { ground }, forced]) => { // a control at rest: what stands on its ground inside its edge
         const { data, width, height } = window.pictures.before; return boxes.map(([x, y, w, h]) => { const n = new Map(); let all = 0; for (let j = Math.max(0, y + 3); j < Math.min(height, y + h - 3); j++) for (let i = Math.max(0, x + 3), p = (j * width + i) * 4; i < Math.min(width, x + w - 3); i++, p += 4) { const k = data[p] >> 4 << 8 | data[p + 1] >> 4 << 4 | data[p + 2] >> 4; n.set(k, (n.get(k) ?? 0) + 1); }
@@ -115,10 +118,10 @@ export async function states(browser, view) {
       }, [before[kind], after[kind], colours, mode !== 'none', names[kind].map(n => /focus|invalid/.test(n) ? 1 : /expanded|disabled/.test(n) ? 2 : 0), kind === 'focus']); // these two stand round it
     }
   }
-  await eye.context().close();
-  const bad = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none } = found[kind]; if (none[i] < 24) return; for (const mode of ['light', 'dark']) { asked++; const n = found[kind][mode][i], told = mode === 'dark' ? `${name}, dark and chosen` : name; if (n < (kind === 'on' ? 20 : 8)) (bad.get(told) ?? bad.set(told, []).get(told)).push(n); } });
+  const bad = new Map(), where = new Map(); let asked = 0; for (const kind in found) names[kind].forEach((name, i) => { const { none } = found[kind]; if (none[i] < 24) return; for (const mode of ['light', 'dark']) { asked++; const n = found[kind][mode][i], told = mode === 'dark' ? `${name}, dark and chosen` : name; if (n < (kind === 'on' ? 20 : 8)) where.has(told) || where.set(told, `at ${places[kind][i].slice(0, 2)}, and ${none[i]} px in the colours of the theme`), (bad.get(told) ?? bad.set(told, []).get(told)).push(n); } });
   names.there.forEach((name, i) => { if (there.none[i] < 24) return; asked++; if (there.light[i] < 12) (bad.get(name) ?? bad.set(name, []).get(name)).push(there.light[i]); });
-  return { asked, bad: [...bad].map(([name, all]) => `${name} (${all.length}, ${Math.min(...all)} px)`) };
+  await eye.context().close();
+  return { asked, bad: [...bad].map(([name, all]) => `${name} (${all.length}, ${Math.min(...all)} px${where.has(name) ? `; the first ${where.get(name)}` : ''})`) };
 }
 
 /** The words that are cut, that go out of their box or that stand on others with text at 200 %, and do not at 100 %. The size of each element is doubled, and a line that is told in px with it: what a browser does that makes the text larger and nothing else. */
@@ -168,7 +171,7 @@ const KNOWN = JSON.parse(readFileSync(join(UI, 'forced-cut.json'), 'utf8'));
 export const isNew = (theme, dir) => cut => !(KNOWN[theme]?.includes(cut.split(' "')[0]) && readFileSync(join(dir, 'look/markup', `${cut.split(':')[0]}.html`), 'utf8').includes('data-cell='));
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2), i = args.indexOf('--at'), at = i < 0 ? undefined : args.splice(i, 2)[1], themes = args.length ? args : THEMES, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}); let red = 0;
+  const args = process.argv.slice(2), i = args.indexOf('--at'), at = i < 0 ? undefined : args.splice(i, 2)[1], themes = args.length ? args : THEMES, browser = await launch(); let red = 0;
   for (const theme of themes) { const t = Date.now(), dir = await take(theme, at); try { const { asked, bad, cut } = await ask(browser, dir), now = cut.filter(isNew(theme, dir)), late = cut.filter(c => !now.includes(c)); red += bad.length + now.length; console.log(`${theme}: ${asked} states looked at, ${bad.length} not seen; at 200 % ${now.length} cut, and ${late.length} that are known; ${Date.now() - t} ms${[...bad, ...now].map(b => `\n  ${b}`).join('')}${late.map(b => `\n  known: ${b}`).join('')}`); } finally { rmSync(dir, { recursive: true }); } }
   await browser.close(); process.exitCode = red ? 1 : 0;
 }

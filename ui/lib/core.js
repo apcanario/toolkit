@@ -8,7 +8,7 @@ const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls',
 const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
 export function define(name, part) {
   if (!PARTS.has(name)) for (const join of JOIN) join(part);
   PARTS.set(name, part);
@@ -172,7 +172,7 @@ export function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el); }
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el, root); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it

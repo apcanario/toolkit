@@ -15,12 +15,12 @@
     "foot": "what holds the line under the table: waiting, again and whole",
     "waiting": "the part `waiting`, in the foot. Its good end is heard for rows and for none: \"500 invoices are there\", \"No invoice has these letters\"",
     "again": "optional: a native button in the foot, with hidden in the markup: it shows after a bad end",
-    "whole": "optional: a native button in the foot that shows long words whole",
+    "whole": "optional: a native button in the foot that shows long words whole. With none they are whole from the start",
     "menu": "optional: one part `menu` for all rows, in the part and beside the table",
     "item": "in the menu: what can be done with a row"
   },
   "inside": {
-    "[data-long]": "on the cells of a column of long words: they are cut with three dots",
+    "[data-long]": "on the cells of a column of long words: the column takes the room that is free, and the words take more lines. With the button `whole` they are cut with three dots until it is pressed",
     "[data-tick]": "optional: on the first cell of each row and of the head, with a native checkbox in it: the ticks of `pick-rows`; or with a button: the arrow of `open-rows`; or with both. The names stand beside them, and both stay",
     "[data-act]": "on the last cell of each row, and on an empty td at the end of the head: the column of the buttons",
     "tbody [data-act] button": "optional: a native button, with the value of the row and a name that says which row"
@@ -58,7 +58,7 @@
   "rule": "it is a table and no grid: a screen reader reads the cells in its own way, and hears each cell with its head. The pattern of the W3C gives each button in a table a stop of its own; with 500 rows that is 500, so the buttons are one group here. The focus of the rows is not lost: a row that is drawn again or moved keeps it, also with its menu open; a row that goes, is hidden or is off gives it to the row in its place; a table that goes gives it to what comes, a button that goes to the box",
   "sets": [
     "hidden on the table, none, again and whole",
-    "data-bare, data-whole and data-two on the part",
+    "data-bare, data-whole (by its button, or with long words and no button) and data-two on the part",
     "data-is and data-region on waiting",
     "aria-pressed on whole",
     "tabindex and aria-haspopup on the button of each row, aria-expanded on the one of an open menu",

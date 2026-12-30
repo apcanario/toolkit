@@ -6,6 +6,8 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
+- **A cell with `data-long` in `work-table` is whole from the start** when the table has no button `whole`: its column takes the free room and the words wrap. With the button nothing changes. Rows can be higher.
+- **There are 8 px between two things to press** in `top-bar`, `side-nav`, `menu`, `toolbar`, `pagination`, `work-table`, `dialog`, `side-panel` and `small-question`. Set `--a-press-gap` for another space.
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
   - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
   - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
@@ -23,6 +25,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **One menu on a phone:** `data-menu="<id of a side-nav>"` on a fold of `top-bar` takes its places out of the bar while that menu lies over the page, and `data-over` on a group of `side-nav` shows them there. `data-sign="menu"` draws a tool of the bar as three lines.
 - **"Your own" in "Make your kit":** set your colours, corners, spaces and typeface, and take every component in them. The theme is one file, `look/theme.css`, with its typeface in `look/fonts/`: put another one in its place, and your page stays as it is. <!-- AR-25 · 2026-12-30 · 14:19 to 15:30 UTC · 32 min, no work from 14:48 to 15:02, from 15:04 to 15:12 and from 15:13 to 15:30 -->
 - **A setting in a `row` shows its value,** a `breath-ring` can hold a level, a `handpan` can light the whole field that is hit (`data-hit-as="plate"`), and the items of a `choice` can have a picture. <!-- TK-66 -->
 - **The documentation has an address of its own:** https://armory-kit.com/. An AI reads https://armory-kit.com/llms.txt.

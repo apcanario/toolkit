@@ -8,11 +8,11 @@
     "name": "a link home with the name of the app",
     "open": "optional: a native button with popovertarget=\"<id>\" of a fold, and data-away in the markup. It is there when its fold is folded",
     "now": "optional: a span in the button of the pages. The library writes the words of the current page into it",
-    "fold": "optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with role=\"search\" for the search. A child of the bar. With no button of its own it stays in the row",
+    "fold": "optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with role=\"search\" for the search. A child of the bar. With no button of its own it stays in the row. data-menu=\"<id of a side-nav>\": while that menu lies over the page the fold and its button are away, for the menu holds the same places (data-over), and there is one way to navigate",
     "link": "optional: a link in the fold of the pages. aria-current=\"page\" on the one that is open: the app writes it",
     "input": "optional: a native search input in the fold of the search, with a name (aria-label or a label)",
     "end": "optional: what stands at the end of the row and never folds: tools and the account",
-    "tool": "optional: a native button or a link in it. With a picture only it has a name (aria-label), and a tooltip. popovertarget: it opens a menu, as that of the account"
+    "tool": "optional: a native button or a link in it. With a picture only it has a name (aria-label), and a tooltip. popovertarget: it opens a menu, as that of the account. data-sign=\"menu\", with data-away and the popovertarget of a side-nav: the button of three lines, a child of the bar before the name"
   },
   "layout": "top-bar.css: one row that stays at the top of the page, under an app-message when there is one, as wide as the page lets it be. --top-bar-high on html: how high it is, so that what has the focus is not under it (4.5em with none). Before the script runs: as many rows as it needs",
   "states": {
@@ -38,9 +38,9 @@
     "Space": "native, on a button: opens or does what it says",
     "Escape": "closes the open box, and the focus goes back to its button"
   },
-  "rule": "the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault). A search that a person opens has the focus",
-  "sets": ["data-row on the bar", "popover on a fold that has no room", "data-away on the button of a fold that has room", "aria-expanded on the buttons of the folds", "the text of now", "tabindex -1 on the content, when a person goes there with the link", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on an open box"],
-  "controlled": "the app writes all of these, and so it decides what is folded. The library brings the focus to the content, finds the place of an open box, hears Escape and gives the focus back",
+  "rule": "the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time; with data-menu a place stands in the bar and in the menu, and one of the two is there. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault). A search that a person opens has the focus",
+  "sets": ["data-row on the bar", "popover on a fold that has no room", "data-away on the button of a fold that has room, and on a fold with data-menu and its button while that menu lies over the page", "aria-expanded on the buttons of the folds", "the text of now", "tabindex -1 on the content, when a person goes there with the link", "left, top, --hang-wide, --hang-high, --hang-at and data-hangs on an open box"],
+  "controlled": "the app writes all of these, data-away on a fold with data-menu too, and so it decides what is folded. The library brings the focus to the content, finds the place of an open box, hears Escape and gives the focus back",
   "front_draws": ["the bar: a ground that nothing shines through, and an edge to the page", "the room between its things, and one line of a height that does not change when something folds", "the current page, in more than its colour, in the row and in the box", "the box of a fold: fold[popover]; a ground, an edge, a padding, and no place", "that a button opens something", "the link to the content when it has the focus", "a hit area of 44 by 44 px or more, 24 or more when dense", "a focus mark with 3:1 against the ground", "text at 4.5:1", "no wrap in the row", "no motion with prefers-reduced-motion other than opacity"],
   "library_never": ["makes a node, or moves one", "says which page is the current one", "folds what has no button"]
 }

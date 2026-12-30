@@ -377,7 +377,7 @@ function find() {
 const drawnBox = el => { const s = getComputedStyle(el, '::before'), r = box(el), [x, y, w, h] = ['left', 'top', 'width', 'height'].map(n => parseFloat(s[n])); return s.content !== 'none' && [x, y, w, h].every(Number.isFinite) && w < r.w ? { x: r.x + x, y: r.y + y, w, h } : null; };
 const about = el => {
   const text = words(el).filter(w => !el.matches('input') || w.el === el);
-  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate || part === 'stars')), entry: part !== 'stars' && el.matches('input:not([type="range"]), textarea, select'), edge: ['own-columns', 'page-strip'].includes(part) && el.matches(TICK) ? drawnBox(el) : null };
+  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate || part === 'stars')), entry: part !== 'stars' && el.matches('input:not([type="range"]), textarea, select'), edge: ['own-columns', 'page-strip', 'pick-rows'].includes(part) && el.matches(TICK) ? drawnBox(el) : null };
 };
 
 /** What the browser moves now, but for what only fades or takes a colour. */
