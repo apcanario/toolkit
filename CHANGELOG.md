@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — MP-1: the Minto Pyramid Principle in each repo (no version)
+MP-1 · 2026-12-30 · 13:29 to 13:31 UTC · 2 min
+- **The rule:** all text for Pedro has the main point first, then at most three points, then the proof under each. It is rule 9 of the router text in `template/files/AGENTS.md.jinja` and a line of its own in `AGENTS.md` here, so a new product has it from the start.
+- **`drift/` asks each repo for it,** word for word, in the router text or as a line of its own, also a repo with `waits`. `--fix` adds it. A repo that must not have it stands in the config: `text = "<reason>"` under `[repo.on_purpose]`.
+
 ## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
 AM-11 · 2026-12-30 · 11:40 to 12:15 UTC · 35 min
 - **`SITE` is `https://armory-kit.com/`,** and with it the sentence for an AI on the home, on each component and in the README of armory. The address before, `systems/library/` of the portfolio, stands in no file any more but in old plans. The sentence waits for the yes of its owner.

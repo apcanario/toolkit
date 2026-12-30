@@ -22,7 +22,7 @@ def load(name, path):
 drift = load("drift", HERE / "drift.py")
 install = load("guard_install", HERE.parent / "guard" / "install.py")
 
-ROUTER = "## How work runs here\n1. Read the profile first.\n2. No done without fresh output.\n"
+ROUTER = "## How work runs here\n1. Read the profile first.\n2. No done without fresh output.\n" + f"3. {drift.TEXT_RULE}\n"
 PROFILE = """type = "code"
 skills = []
 [commands]
@@ -105,6 +105,28 @@ class Differences(Case):
     def test_a_changed_word_in_the_router_is_named(self):
         self.change("AGENTS.md", "fresh output", "old output")
         self.assertRegex(self.found()[0], "router text changed, rule 2: “old” where the standard says “fresh”")
+
+    def test_a_missing_or_changed_text_rule_is_named_and_repaired(self):
+        self.cfg["router_text"] = ROUTER.replace(f"3. {drift.TEXT_RULE}\n", "")
+        own = lambda rule: self.put("AGENTS.md", self.cfg["router_text"] + f"\nOwn rules.\n{rule}")
+        own(drift.TEXT_RULE + "\n")                                    # a line of its own, not in the router text
+        self.assertEqual(self.found(), [])
+        for rule in ("", drift.TEXT_RULE.replace("three", "five") + "\n"):
+            own(rule)
+            self.assertEqual(self.found(), ["AGENTS.md does not have the rule for text (Minto Pyramid Principle), word for word"])
+            self.assertEqual(len(self.found(waits="step X")), 1)      # also in a repo that has not taken the process
+            self.assertEqual(self.found(on_purpose={"text": "frozen"}), [])
+        drift.fix(self.repo, self.cfg, {"on_purpose": {"text": "frozen"}})
+        self.assertNotIn(drift.TEXT_RULE, (self.repo / "AGENTS.md").read_text(encoding="utf-8"))
+        drift.fix(self.repo, self.cfg, {})
+        self.assertEqual(self.found(), [])
+        self.assertIn("Own rules.", (self.repo / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(drift.fix(self.repo, self.cfg, {}), ["nothing to repair"])
+
+    def test_the_template_and_the_toolkit_have_the_text_rule(self):
+        block = drift.router_block((drift.TOOLKIT / "template/files/AGENTS.md.jinja").read_text(encoding="utf-8"))
+        self.assertRegex(block.splitlines()[-1], rf"^\d+\. {drift.TEXT_RULE}$")
+        self.assertIn(drift.TEXT_RULE, (drift.TOOLKIT / "AGENTS.md").read_text(encoding="utf-8").splitlines())
 
     def test_a_missing_filter_line_is_named(self):
         self.change(".github/workflows/pages.yml", "      - '.claude/**'\n", "")

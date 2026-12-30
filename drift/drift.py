@@ -3,7 +3,7 @@
 
     drift.py --config <file.toml>                 print the page
     drift.py --config <file.toml> --write         write it to `page` of the config
-    drift.py --config <file.toml> --fix <folder>  repair router text, CLAUDE.md and deploy filter in a checkout
+    drift.py --config <file.toml> --fix <folder>  repair router text, rule for text, CLAUDE.md and deploy filter in a checkout
 
 Options: --dir name=folder (read a folder instead of main of that repo, e.g. a scratch copy), --only name,
 --toolkit <folder> (the toolkit whose guard is the standard; default: this one). Config: see README.md.
@@ -30,6 +30,9 @@ VAULT = "apcanario/personal-assistant-vault"
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md", ".copier-answers.yml", "design/tokens.json", "tools/tokens.mjs", "package.json")
 FOLDERS = (".agent/", ".agents/", ".claude/", ".github/", "scripts/guard/", "scripts/release/", "backlog/")
 HEAD = "## How work runs here"
+# In each repo word for word, in the router text or as a line of its own. Pedro, 30 December 2026.
+TEXT_RULE = ("All text for Pedro follows the Minto Pyramid Principle: the main point first, then at most three points "
+             "that do not overlap, then the proof under each.")
 NEAR, FAULT = 240, 300              # seconds of the check of a pull request, corrected for a slow machine (guard.py has the same)
 LAST = 5                            # so many checks are read. One over the limit can be chance, two are a fault
 COPIER = "9.19.1"
@@ -51,7 +54,7 @@ DEPLOYS = re.compile(r"deploy-pages|gh release create|action-gh-release|upload-g
 FIELDS = {"type": str, "skills": list, "commands.check": str, "commands.gate": str, "commands.full": str,
           "paths.spec": str, "paths.backlog": str, "paths.changelog": str, "paths.next": str,
           "budget.full_minutes": int, "budget.code_lines": int}
-WORST = ("guard", "template", "release", "deploy", "time", "nightly", "router", "claude", "profile", "skills", "hook")
+WORST = ("guard", "template", "release", "deploy", "time", "nightly", "router", "text", "claude", "profile", "skills", "hook")
 
 
 class NotChecked(Exception):
@@ -178,6 +181,13 @@ def router(files, standard):
                     f"“{' '.join(y[op[3]:op[4]])[:40]}” where the standard says “{' '.join(x[op[1]:op[2]])[:40]}”")
             break
     return [("router", "router", f"router text changed, {what} (hash {digest(have)}, standard {digest(want)})", "fix")]
+
+
+def text_rule(files):
+    """Is the rule for text in AGENTS.md? A file that is missing is said by router()."""
+    if "AGENTS.md" not in files or TEXT_RULE in text(files, "AGENTS.md"):
+        return []
+    return [("text", "text", "AGENTS.md does not have the rule for text (Minto Pyramid Principle), word for word", "fix")]
 
 
 def claude_md(files):
@@ -598,7 +608,7 @@ def check_repo(entry, cfg, folder=None, api=gh, toolkit=TOOLKIT):
         row["unknown"].append(str(e))
         return row
 
-    checks = []
+    checks = [lambda: text_rule(files)]                           # also in a repo that has not taken the process
     waits = entry.get("waits")
     if waits:
         row["notes"].append(f"not yet adopted: {waits}")
@@ -740,19 +750,23 @@ def like(old, new):
 
 
 def fix(folder, cfg, entry):
-    """Router text, CLAUDE.md and the deploy filter of a checkout. Return what was done and what was not."""
+    """Router text, the rule for text, CLAUDE.md and the deploy filter of a checkout. Return what was done and what was not."""
     folder, done = pathlib.Path(folder), []
     purpose = entry.get("on_purpose", {})
     files = read_dir(folder)
 
     def put(name, body):
-        (folder / name).write_bytes(like(files.get(name, b""), body))
-        done.append(f"repaired {name}")
+        files[name] = like(files.get(name, b""), body)
+        (folder / name).write_bytes(files[name])
+        if f"repaired {name}" not in done:
+            done.append(f"repaired {name}")
 
     if "AGENTS.md" in files and "router" not in purpose and router(files, cfg["router_text"]):
         agents, have = text(files, "AGENTS.md"), router_block(text(files, "AGENTS.md"))
         want = cfg["router_text"].strip()
         put("AGENTS.md", agents.replace(have, want, 1) if have else want + "\n\n" + agents)
+    if "text" not in purpose and text_rule(files):
+        put("AGENTS.md", text(files, "AGENTS.md").rstrip() + f"\n\n{TEXT_RULE}\n")
     if "claude" not in purpose:
         if not text(files, "CLAUDE.md").strip():
             put("CLAUDE.md", "@AGENTS.md\n")

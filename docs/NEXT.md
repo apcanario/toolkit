@@ -1,5 +1,9 @@
 # Next
 
+**The Minto Pyramid Principle in each repo (2026-12-30, step MP-1):** the rule for text is in the template and in `AGENTS.md`, and `drift/` asks each repo for it. No version.
+- **Waits for Pedro:** the merge, and the merge of the small pull request in each other repo. The list is in the pull request of this row.
+- **Next, for the config of `drift/`:** the standard router text takes rule 9 of `template/files/AGENTS.md.jinja`, word for word; until then the page of `drift/` says that the two differ. A repo that stays without the rule gets `text = "<reason>"` under `[repo.on_purpose]`.
+
 **armory at armory-kit.com (2026-12-30, step AM-11):** the built `docs/` has all that a site at a root needs. `ui/docs/README.md`, "At its own address". No version yet.
 - **Waits for Pedro:** his yes to the sentence for an AI with the new address, and to the new words and the picture (all in the pull request); then the merge.
 - **The domain is on:** GitHub Pages serves `docs/` of armory from `main`, and http://armory-kit.com/llms.txt answers (30 December, 12:15 UTC). HTTPS had no certificate for the name yet. The pages there are those of the version before: the new head, the 404 page and the picture come with the next version.
