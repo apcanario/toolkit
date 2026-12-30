@@ -90,6 +90,14 @@ class Product(unittest.TestCase):
         told = set(re.findall(r"`([\w-]+)`", self.files["CHANGELOG.md"].decode()))
         self.assertFalse({Path(n).name[:-11] for n in self.files if re.fullmatch(r"ui/lib/\w+/[\w-]+\.guide\.json", n)} - told)
 
+    def test_the_folder_of_the_pages_keeps_its_domain(self):
+        """GitHub Pages serves docs/ at the domain that docs/CNAME names. A new version writes the folder again, and with no CNAME it takes the domain away."""
+        self.assertEqual(self.files["docs/CNAME"], b"armory-kit.com\n")
+        for name in (".nojekyll", "404.html", "robots.txt", "sitemap.xml", "link.png"):
+            self.assertIn(f"docs/{name}", self.files)
+        self.assertIn("https://armory-kit.com/llms.txt", self.files["README.md"].decode())
+        self.assertEqual([n for n, b in self.files.items() if b"portfolio/systems/library" in b], [])
+
     def test_no_address_goes_nowhere(self):
         """Each link in a page goes to a file that is here, and each address of the source is one that must be there."""
         for name, body in self.files.items():

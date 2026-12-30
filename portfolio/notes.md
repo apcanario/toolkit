@@ -1333,3 +1333,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a fresh agent matched 4 of 4 looks with their names covered, each with 98 of 100. A change of look with the ball in view takes 99 to 106 ms on GitHub, with the browser made slow, and 200 are allowed.
 - **Went wrong:** the first land of portfolio was not there at all in five components, for a name of the canvas had the name of its ink. A review of real pages found what the board did not show: a long word on the orange key went out of a phone by 66 px, a button in a card lost its middle, and the globe took nearly half of a long sheet. It stands at the end of the text now, where one scrolls to it. And the page "Make your kit" had no file for art: no look had ever asked for one.
 - **Picture:** `docs/plans/ar-29/portfolio-light-390.jpg`, `docs/plans/ar-29/rcl-light-390.jpg`
+
+### AM-11: armory gets an address of its own
+- **Changed:** the documentation can stand at the root of armory-kit.com: a page for a wrong address, a picture for a link, a map for search engines, and the domain itself in the folder. The sentence for an AI has the short address.
+- **Decision:** the folder that each version writes is the site, served as it is. Lost: a build of its own on GitHub, for it would be a second way to make the same pages. And only the site at the root names its address; a copy in another site stays as it was.
+- **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
+- **Went wrong:** the first picture had half of a word at the edge of each tile.
+- **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
