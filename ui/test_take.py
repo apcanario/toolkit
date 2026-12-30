@@ -25,7 +25,7 @@ class Clone(unittest.TestCase):
         self.clone, self.into = Path(tmp.name) / "toolkit", Path(tmp.name) / "app" / "lib"
         (self.clone / "ui" / "lib" / "instruments").mkdir(parents=True)
         self.git("init", "-q")
-        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "strokes.js", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css")})
+        self.commit = self.save({n: (LIB / n).read_bytes() for n in ("core.js", "choice.js", "sheet.js", "slider.js", "tabs.js", "lib.css", "strokes.js", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "draw/ink.js", "draw/handpan-ink.js", "instruments/instruments.css")})
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.clone), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], check=True, capture_output=True, text=True).stdout.strip()
@@ -61,7 +61,7 @@ class Take(Clone):
     def test_a_part_brings_the_parts_that_it_is_made_of(self):
         own = [f"instruments/{n}" for n in ("facets.js", "facets.css", "make.js", "role-rows.js")]  # the last one is no part of it
         self.save({n: (LIB / n).read_bytes() for n in ("disclosure.js", *own)})
-        names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "instruments/instruments.css"]
+        names = ["choice.js", "disclosure.js", "sheet.js", "core.js", "lib.css", *own[:-1], "instruments/frames.js", "draw/ink.js", "draw/handpan-ink.js", "instruments/instruments.css"]
         self.assertEqual(sorted(self.take("facets")["files"]), sorted(names))
         self.assertEqual(sorted(self.take()["files"]), sorted(names), "the same with the names of the lock")
 
@@ -89,14 +89,15 @@ class Take(Clone):
             name, there = "here", {f.relative_to(LIB.parents[1]).as_posix() for f in (LIB.parent).rglob("*") if f.is_file() and "node_modules" not in f.parts}
             read = staticmethod(lambda n: (LIB.parents[1] / n).read_bytes())
         for look in ("rcl", "esc"):
-            new, old, both = (take.look_of(look, parts, Here) for parts in (["tag"], ["pager"], ["pager", "tag"]))
+            new, old, both = (take.look_of(look, ["tag"], Here), take.look_of("rstr", ["pager"], Here), take.look_of(look, ["pager", "tag"], Here))      # rstr alone has no base
             self.assertEqual(new["look/markup/tag.html"], (LIB / "parts/tag.html").read_bytes().strip() + b"\n")
             self.assertNotIn(b"[data-cell] {", new["look/look.css"])
             self.assertNotIn(b"@property", new["look/look.css"], "a name that is registered is registered for the page too")
             self.assertRegex(new["look/look.css"].decode(), r":where\(:root, \[data-mode\]\) \{\s*--theme-")
             self.assertNotRegex(new["look/look.css"].decode(), r"var\(--(?!theme-|a-|fill|on-fill|tint|sign|sign-ink)", "a token of the look is --theme-..., for a page has a --bg of its own")
             self.assertNotIn(b"--a-ink", old["look/look.css"])
-            self.assertIn(b'data-cell="pager"', both["look/markup/pager.html"])
+            self.assertIn(b'data-cell="pager"', old["look/markup/pager.html"])
+            self.assertEqual(both["look/markup/pager.html"], (LIB / "parts/pager.html").read_bytes().strip() + b"\n")
             self.assertEqual(both["look/markup/tag.html"], new["look/markup/tag.html"])
             self.assertTrue({n for n in new if n.startswith("look/fonts/")})
 
@@ -136,7 +137,7 @@ class Take(Clone):
 
     def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
         self.take("tabs", "handpan")
-        names = ["core.js", "strokes.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css"]
+        names = ["core.js", "strokes.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "draw/ink.js", "draw/handpan-ink.js", "instruments/instruments.css", "draw/ink.js", "draw/handpan-ink.js"]
         self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
         for n in names:
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())
@@ -166,7 +167,7 @@ class Take(Clone):
         files = take.files_of(["handpan", "radio", "tabs"], real)
         self.assertLessEqual({"core.d.ts", "tabs.d.ts", "radio.d.ts", "instruments/handpan.d.ts"}, set(files))
         for name in files:
-            if name.endswith(".js") and not name.endswith("frames.js"):
+            if name.endswith(".js") and not name.endswith("frames.js") and not name.startswith("draw/"):      # what the instruments share, and what the base draws: a page calls none of it
                 self.assertIn(name[:-3] + ".d.ts", files)
         look = take.look_of("minimal", ["handpan", "touch-pad"], real)
         self.assertEqual({n for n in look if n.endswith(".d.ts")}, {n[:-3] + ".d.ts" for n in look if n.endswith(".js")})
@@ -203,7 +204,7 @@ class Take(Clone):
                 self.assertLessEqual(set(re.findall(r"^import (?:.* from )?'(.+?)'", part.read_text("utf-8"), re.M)), {"./core.js", *(["./entry.js"] if part.stem in ("field", "select", "combobox", "multiselect", "switch-field", "number-field", "date-range", "month", "date", "time-field", "any-colour", "stars", "at-name", "pick-in-levels", "range-slider", "edit-in-place", "upload") else []), *(["./hang.js"] if part.stem in ("room", "popover", "tooltip", "menu", "toolbar", "combobox", "multiselect", "top-bar", "pick-list", "side-nav", "breadcrumbs", "many-tabs", "work-table", "help-button", "split-button", "right-click", "date-range", "date", "time-field", "pick-in-levels", "product-menu", "machine-mark", "old-notes", "any-colour", "at-name", "small-question", "cells-to-edit") else []), *(["./skip.js"] if part.stem in ("top-bar", "skip-link") else []), *(["./hang.js", "./menu.js"] if part.stem == "menu-bar" else []), *(["./entry.js"] if part.stem == "one-time-code" else []), *(["./hang.js", "./room.js"] if part.stem == "page-head" else []), *(["./form.js", "./hang.js", "./room.js"] if part.stem == "form-steps" else []), *(["./calendar.js"] if part.stem in ("date-range", "month") else []), *(["./scale.js"] if part.stem in ("chart", "plan") else []), *(["./month.js"] if part.stem == "date" else []), *(["./multiselect.js", "./tag.js"] if part.stem == "tag-field" else []), *(["./pick-list.js"] if part.stem in ("combobox", "multiselect", "tag-field") else []), *(["./pick-list.js", "./plural.js"] if part.stem == "at-name" else []), *(["./button.js", "./entry.js", "./hang.js", "./rich-text.js", "./toolbar.js"] if part.stem == "text-editor" else []), *(["./menu.js"] if part.stem in ("toolbar", "many-tabs", "work-table", "split-button", "right-click") else []), *(["./long-press.js"] if part.stem == "right-click" else []), *(["./tabs.js"] if part.stem == "many-tabs" else []), *(["./tooltip.js"] if part.stem == "side-nav" else []), *(["./sheet.js"] if part.stem in ("dialog", "side-panel") else []), *(["./sheet.js", "./strokes.js", "./zoom.js"] if part.stem == "large-picture" else []), *(["./entry.js", "./strokes.js", "./zoom.js"] if part.stem == "compare" else []), *(["./zoom.js"] if part.stem == "stage" else []), *(["./stage.js", "./zoom.js"] if part.stem == "handles" else []), *(["./plural.js", "./strokes.js"] if part.stem == "page-strip" else []), *(["./strokes.js"] if part.stem == "signature" else []), *(["./file-preview.js"] if part.stem == "upload" else []), *(["./said.js"] if part.stem in ("picture-row", "chart", "plan", "table-in-levels", "filter-rules", "comments", "large-picture", "old-notes", "stars", "progress", "waiting", "work-table", "edit-in-place", "upload", "small-question", "open-rows", "cells-to-edit", "history") else []), *(["./work-table.js"] if part.stem in ("open-rows", "own-columns", "cells-to-edit", "huge-table") else []), *(["./pick-rows.js"] if part.stem == "huge-table" else []), *(["./menu.js"] if part.stem == "floating-button" else []), *(["./letters.js", "./plural.js", "./said.js"] if part.stem == "two-lists" else []), *(["./letters.js"] if part.stem in ("tree", "list-to-select", "time-field", "pick-in-levels") else []), *(["./strokes.js"] if part.stem in ("move-by-hand", "any-colour", "plan") else []), *(["./plural.js", "./said.js"] if part.stem == "count" else []), *(["./plural.js"] if part.stem == "plan" else []), *(["./said.js"] if part.stem in ("cut-words", "message", "grey-forms", "used-space") else []), *(["./toast.js", "./plural.js", "./said.js"] if part.stem == "several-notes" else []), *(["./pick-list.js", "./plural.js", "./sheet.js"] if part.stem == "commands" else []), *(["./hang.js", "./said.js", "./sheet.js"] if part.stem == "tour" else []), *(["./message.js"] if part.stem in ("message-to-close", "error-page") else []), *(["./message.js", "./said.js"] if part.stem == "app-message" else []), *(["./popover.js"] if part.stem == "own-columns" else []), *(["./toolbar.js", "./said.js", "./plural.js"] if part.stem == "act-on-many" else []), *(["./act-on-many.js", "./work-table.js"] if part.stem == "pick-rows" else []), *(["./table.js", "./waiting.js"] if part.stem == "work-table" else []), *(["./search.js", "./tag.js", "./toolbar.js"] if part.stem == "table-bar" else []), *(["./markup.js"] if part.stem in ("dialog", "combobox", "breadcrumbs") else []), *(["./plural.js"] if part.stem == "breadcrumbs" else []), *(["./code-words.js"] if part.stem == "code-block" else [])}, part.name)
         for part in LIB.glob("instruments/*.js"):
             if part.stem not in self.MADE:
-                self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js", *(["../strokes.js"] if "noThrow(part" in part.read_text("utf-8") else [])}, part.name)  # the loop is no part: it comes with each instrument
+                self.assertLessEqual(set(re.findall(r"^import .* from '(.+?)'", part.read_text("utf-8"), re.M)), {"../core.js", "./frames.js", *(f"../draw/{n}.js" for n in ("ink", f"{part.stem}-ink")), *(["../strokes.js"] if "noThrow(part" in part.read_text("utf-8") else [])}, part.name)  # the loop is no part: it comes with each instrument
 
     # the parts that are made of others: each brings all that it imports, and what those import
     MADE = ("task-cards", "role-rows", "facets", "ladder", "place", "make", "trail-reader", "find-all", "cited-answer", "line-in-place", "work-steps", "finder", "glossary", "picture-dictionary", "reader")

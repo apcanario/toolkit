@@ -111,11 +111,15 @@ def faces(folder: Path, css: str) -> str:
 def module(path: Path, name: str) -> str:
     """A module as a function of its own in one classic script."""
     code = path.read_text("utf-8")
-    code = re.sub(r"^import (\{[^}]*\}) from '[./]+([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2]};", code, flags=re.M)
+    code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:draw/)?([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
     names = re.findall(r"^export (?:const|let|function) (\w+)", code, flags=re.M)
     code = re.sub(r"^export ", "", code, flags=re.M)
     # what a finger draws on takes strokes.js beside core.js
     more = "\n" + module(path.with_name("strokes.js"), "strokes") if name == "core" else ""
+    # what the base draws on a canvas: the instruments ask for it since AR-22.4. No look of these pages has a draw.js
+    if name == "frames":
+        more = "".join("\n" + module(f, f.stem.replace("-", "_")) for f in sorted((UI / "lib" / "draw").glob("*ink.js"), key=lambda f: f.name != "ink.js"))
+    code = code.replace("import('../art.js')", "Promise.resolve({ instruments: async () => ({}) })")
     return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();{more}"
 
 
@@ -129,7 +133,7 @@ def page() -> str:
             folder = UI / path
             name = folder.name
             css = (folder / "components.css").read_text("utf-8")
-            own = folder / "instruments"
+            own = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name)
             head.append(faces(folder, css))
             styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (own / "handpan.css").read_text("utf-8"))
             markup = dress(bare, re.sub(r"\s*\n\s*", "", (own / "handpan.html").read_text("utf-8")))

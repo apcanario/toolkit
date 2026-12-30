@@ -54,7 +54,7 @@ def page() -> str:
             head.append(pan.faces(folder, css))
             tokens = board.small(board.tokens_css(folder, True) + board.for_document(css)[1])
             cells += [cell(folder, p, lib, tokens) for p in PARTS]
-            script.append(pan.module(folder / "instruments" / "sphere.js", f"{folder.name}_sphere"))
+            script.append(pan.module(of(folder, "sphere.js"), f"{folder.name}_sphere"))
             names.append(f'{folder.name}: ${folder.name}_sphere.look')
         if cells:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')

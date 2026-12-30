@@ -618,8 +618,15 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     return json.dumps({"lib": pieced(board.lib), "frame": board.frame, **({"played": {"css": pieced(board.played_css), "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def inks_of(path: Path) -> list:
+    """What an instrument takes of ui/lib/draw/: the scripts with which the base draws on its canvas. They come before it."""
+    names = re.findall(r"^import [^\n]*'\.\./draw/([\w-]+)\.js';", path.read_text("utf-8"), flags=re.M) if path.parent.name == "instruments" else []
+    return [path.parents[1] / "draw" / f"{n}.js" for n in dict.fromkeys((*(["ink"] if names else []), *names))]
+
+
 def joined(paths: list) -> str:
     """Modules as one classic script: each file in a function of its own. After core.js comes what some of them share beside it (strokes.js, entry.js, hang.js, room.js, pick-list.js, said.js, calendar.js, letters.js, plural.js, scale.js, zoom.js, rich-text.js, message.js): no part, so no list names it. And long-press.js, a part that right-click.js takes its end of a hold from."""
+    paths = list(dict.fromkeys(q for p in paths for q in (*inks_of(p), p)))
     out, texts = [], {p: p.read_text("utf-8") for p in paths}
     shared = [f for core in paths if core.name == "core.js" for n in ("strokes", "entry", "hang", "room", "pick-list", "said", "calendar", "long-press", "letters", "plural", "scale", "zoom", "rich-text", "message") if (f := core.with_name(f"{n}.js")) not in texts and any(re.search(rf"^import .*/{n}\.js';", t, flags=re.M) for t in (*texts.values(), *([core.with_name("message.js").read_text("utf-8")] if n == "said" and any("/message.js'" in t for t in texts.values()) else [])))]  # message.js takes said.js
     shared += [f for core in paths if core.name == "core.js" for f in beside_core(core, [*texts.values()], [*paths, *shared])]
@@ -660,8 +667,6 @@ def script(board: Board, own: tuple = ("board.js", "board_groups.js", "board_for
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
         lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for part in (*parts_of(board.ui, name), name) for m in made_of(board.ui, part)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
-        inks = [f for n in ("ink", *board.played) if (f := board.ui / "lib" / "draw" / ("ink.js" if n == "ink" else f"{n}-ink.js")).exists()]
-        lib = [*(f for f in lib if f.parent.name != "instruments"), *inks, *(f for f in lib if f.parent.name == "instruments")]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 

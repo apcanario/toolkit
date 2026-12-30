@@ -7,7 +7,7 @@
 import { all, define, give, isOff, partOf, rove, send, set } from '../core.js';
 import { noThrow } from '../strokes.js';
 import { drawnBy } from '../draw/ink.js';
-import { plain } from '../draw/handpan-ink.js';
+import { pan, plain } from '../draw/handpan-ink.js';
 import { drawings, still } from './frames.js';
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
@@ -32,8 +32,6 @@ const { paint, wear: dress, begin, lookOf } = drawings((part, on, now) => {
   on.late = on.look.frame(part, fields, isStill(part), now) === false ? (on.late ?? 0) + 1 : 0;
   return fields.some(f => f.level > 0) || on.late && on.late < 60;
 }, part => { const look = drawnBy(part, 'handpan', plain, () => paint(part)); if (look) pan(part); return look; });
-/** The pan under the fields holds a finger, so that a slide can begin between two of them. A look by hand has one in its markup. */
-function pan(part) { if (part.querySelector(':scope > [data-pan]')) return; const el = document.createElement('i'); el.dataset.pan = ''; el.setAttribute('aria-hidden', 'true'); part.prepend(el); }
 /** Put a drawing on a part. Gives back off(). With none the base draws the hits, or the draw.js of the theme. */
 export const wear = dress;
 

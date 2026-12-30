@@ -639,7 +639,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
     else:
         asked = look
         look = said = None if look == "none" else look or lock.get("look")
-        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
+        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith(("look/", "draw/"))}
         parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")

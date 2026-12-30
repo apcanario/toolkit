@@ -7,3 +7,11 @@ export const plain = {
     moves.set(field, field.animate(still ? [from, from] : [{ ...from, scale: 1 }, { opacity: 0, scale: 0.5 }], { pseudoElement: '::after', duration: still ? 260 : 900, easing: 'ease-out' }));
   },
 };
+/** The pan under the fields holds a finger, so that a slide can begin between two of them. A look by hand has one in its markup. */
+export function pan(part) {
+  if (part.querySelector(':scope > [data-pan]')) return;
+  const el = document.createElement('i');
+  el.dataset.pan = '';
+  el.setAttribute('aria-hidden', 'true');
+  part.prepend(el);
+}

@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI))
+import drawn  # noqa: E402
+
 PLANS = UI.parent / "docs" / "plans"
 PLAN = PLANS / "i4"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -22,18 +25,18 @@ class Pads(unittest.TestCase):
 
     def test_each_look_has_its_files_and_the_places_of_the_part(self):
         for part, places in MUST.items():
-            looks = sorted(p.parent for p in UI.glob(f"*/*/instruments/{part}.css"))
-            self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]), part)
-            for look in looks:
-                markup = (look / f"{part}.html").read_text("utf-8")
+            looks = drawn.looks(part, [part, "touch-pad"])
+            self.assertEqual(sorted(look.parent.name for look, *_ in looks), sorted(ORDER["concepts"] + ORDER["starters"] + ORDER["looks"]), part)
+            for look, files, css, first in looks:
+                markup = files[part]
                 for name in places:
                     self.assertIn(f'data-el="{name}"', markup, look)
-                self.assertIn("export const look", (look / f"{part}.js").read_text("utf-8"))
-                css = re.sub(r"/\*.*?\*/|\bmask: [^;]*;", "", (look / f"{part}.css").read_text("utf-8"), flags=re.S)
+                if not (look.parent / "theme.css").exists():      # the base draws the pads in CSS alone
+                    self.assertIn("export const look", (look / f"{part}.js").read_text("utf-8"))
+                css = re.sub(r"\bmask: [^;]*;", "", css)
                 # (the black of a mask is no colour) a colour is of the tokens of the look, and what fetches something is a file of the repo that the build must know
                 self.assertNotRegex(css, r":[^;{}]*#[0-9a-fA-F]{3,8}\b|url\(", look)
-                first = re.match(r"(?s)/\*.*?\*/", (look / f"{part}.css").read_text("utf-8"))
-                self.assertTrue(first and re.search(r"github\.com/apcanario|components\.css", first[0]), f"{look}: the first comment does not name the model")
+                self.assertTrue(re.search(r"github\.com/apcanario|components\.css", first), f"{look}: the first comment does not name the model")
 
     def test_the_contract_has_each_element_of_the_bare_markup(self):
         said = " ".join(json.loads((LIB / "touch-pad.json").read_text("utf-8"))["elements"])
