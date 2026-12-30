@@ -21,6 +21,8 @@ test('the level is that of the app, at rest and while it runs, and does not brea
 for (const theme of BASED) test(`${theme}: the words can be read on the level, and its line can be seen`, async ({ page }) => {
   for (const mode of ['light', 'dark']) {
     await openTaken(page, theme, ['breath-ring'], HTML, { mode });
+    const [line, ring] = await page.evaluate(() => [parseFloat(getComputedStyle(document.querySelector('[data-el="level"]')!, '::after').top), parseFloat(getComputedStyle(document.querySelector('[data-el="ring"]')!).borderTopWidth)]);
+    expect(line, `${mode}: a full breath does not cover the line`).toBeGreaterThan(ring + 1);
     const own = await page.locator('[data-part="breath-ring"]').evaluate(el => getComputedStyle(el).backgroundColor); // the window that a theme puts it in
     const on = (ink: string, ...grounds: string[]) => contrast(page, '[data-part="breath-ring"]', ink, ['var(--a-ground)', own, ...grounds]);
     expect(await on('var(--a-ink)', 'var(--a-soft)'), `${mode}: words`).toBeGreaterThanOrEqual(4.5);

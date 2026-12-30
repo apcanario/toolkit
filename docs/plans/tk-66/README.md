@@ -21,4 +21,4 @@ Four things that an app needs before its parts can take the base. None is a new 
 
 ## Pictures
 
-`node docs/plans/tk-66/pictures.mjs` makes them from the committed files: `before-after.jpg`, `390.jpg` and `1440.jpg`, four themes in light and dark. It is red when words are under 4.5:1, the line of the level is under 3:1, or something goes out of the page.
+`node docs/plans/tk-66/pictures.mjs` makes them from the committed files: `before-after.jpg`, `390.jpg` and `1440.jpg`, four themes in light and dark. It is red when something goes out of the page. That words have 4.5:1 and the line of the level 3:1 is held by `ui/tests/lib-row.spec.ts`, `lib-choice.spec.ts`, `lib-breath-ring.spec.ts` and `lib-handpan.spec.ts`, in the 14 themes of the base.

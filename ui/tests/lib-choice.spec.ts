@@ -1,7 +1,7 @@
 // A choice of many with a picture in each item, in each theme of the base.
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { BASED, clean, example, openTaken } from './taken';
+import { BASED, DRAWN, clean, example, openTaken } from './taken';
 
 const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="900"><path fill="#777" d="M0 0h300v900H0z"/></svg>');
 const HARD = `<div data-part="choice" data-el="choice" data-many aria-label="Hard"><button type="button" data-el="item" value="a" aria-pressed="true"><img data-el="picture" src="${PHOTO}" alt=""><span data-el="name">Donaudampfschifffahrtsgesellschaft</span></button><button type="button" data-el="item" value="b" disabled><img data-el="picture" src="${PHOTO}" alt=""><span data-el="name">Off</span></button></div>`;
@@ -29,9 +29,13 @@ for (const theme of BASED) test(`${theme}: pictures stand in equal cells, and a 
   }
 });
 
-test('with forced colours the tick is another colour than its box', async ({ page }) => {
-  await page.emulateMedia({ forcedColors: 'active' });
-  await openTaken(page, 'rcl', ['choice'], example('parts/choice.pictures.html'));
-  const [box, tick] = await page.getByRole('button', { name: 'Rain' }).evaluate(el => ['::before', '::after'].map(p => getComputedStyle(el, p).backgroundColor));
-  expect(tick).not.toBe(box);
+for (const theme of DRAWN) test(`${theme}: the tick stands on a ground of its own, on a dark picture and a pale one, and with forced colours`, async ({ page }) => {
+  for (const [mode, forcedColors] of [['light', 'none'], ['dark', 'none'], ['light', 'active']] as const) {
+    await page.emulateMedia({ forcedColors });
+    await openTaken(page, theme, ['choice'], example('parts/choice.pictures.html'), { mode });
+    const signs = (name: string) => page.getByRole('button', { name }).evaluate(el => ['::before', '::after'].map(p => { const s = getComputedStyle(el, p); return { wide: s.width, colour: s.backgroundColor, content: s.content }; }));
+    const [box, tick] = await signs('Rain'), [empty, none] = await signs('Wind');
+    expect(box.wide, mode).toBe('22px'); expect(tick.content).toBe('""'); expect(tick.colour).not.toBe(box.colour);
+    expect(none.content).toBe('none'); expect(empty.colour, 'a ground that no picture is seen through').toMatch(/^rgb\(|^(color|oklch|oklab)\([^/]*\)$/);
+  }
 });

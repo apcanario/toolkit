@@ -16,4 +16,4 @@
 [data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art])):focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art])):active:not(:disabled, [aria-disabled="true"]) [data-el="meta"] { color: inherit; }
 @media (prefers-reduced-motion: reduce) { [data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art])) { transition: none; } }
-@media (forced-colors: active) { [data-part="row"] > button[aria-haspopup]:has(> [data-el="value"])::after { forced-color-adjust: none; background: ButtonText; } [data-part="row"][aria-current]::before { forced-color-adjust: none; background: Highlight; } }
+@media (forced-colors: active) { [data-part="row"] > button[aria-haspopup]:not([aria-haspopup="false"]):has(> [data-el="value"])::after { forced-color-adjust: none; background: ButtonText; } [data-part="row"][aria-current]::before { forced-color-adjust: none; background: Highlight; } }

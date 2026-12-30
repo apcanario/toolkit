@@ -37,3 +37,10 @@ for (const theme of BASED) test(`${theme}: the value is at the end of the line, 
     if (width === 390) expect((await new AxeBuilder({ page }).analyze()).violations.filter(v => !['page-has-heading-one', 'region'].includes(v.id)).map(v => `${v.id} ${v.nodes[0].html}`)).toEqual([]);
   }
 });
+
+test('with forced colours only a row that opens has a sign', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openTaken(page, 'rcl', PARTS, example('parts/row.settings.html').replace('id="pace"', 'id="pace" aria-haspopup="false"'));
+  const ground = (id: string) => page.locator(id).evaluate(el => getComputedStyle(el, '::after').backgroundColor);
+  expect(await ground('#length')).toBe('rgb(0, 0, 0)'); expect(await ground('#pace')).toMatch(/, 0\)$/);
+});
