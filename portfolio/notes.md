@@ -1327,6 +1327,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** three ideas were wrong before the right one: an animation that never ends, a thread that hangs, the fonts of the machine. One row of the search compared nothing, for its switch did not do what its name said. No small page could be made that hangs.
 - **Picture:** none, for no drawing changed.
 
+### AM-11: armory gets an address of its own
+- **Changed:** the documentation can stand at the root of armory-kit.com: a page for a wrong address, a picture for a link, a map for search engines, and the domain itself in the folder. The sentence for an AI has the short address.
+- **Decision:** the folder that each version writes is the site, served as it is. Lost: a build of its own on GitHub, for it would be a second way to make the same pages. And only the site at the root names its address; a copy in another site stays as it was.
+- **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
+- **Went wrong:** the first picture had half of a word at the edge of each tile.
+- **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
+
 ### AR-27: menus, spacing and long texts
 - **Changed:** on a phone one button of three lines opens all places, where there were two menus or a menu beside its own places. 8 px stand between two things to press. A long text in a table wraps, and its column takes the free room.
 - **Decision:** the places stand in the bar and in the menu, and one of the two is there at a time. Lost: moving the element, for a framework would lose it; and three dots with a tooltip, for a finger has none.

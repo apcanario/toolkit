@@ -3,7 +3,7 @@
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use armory to build: [what you want]
 ```
 
 ## What it finds there

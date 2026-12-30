@@ -121,13 +121,17 @@ class Site(unittest.TestCase):
             build.write_site(UI, cls.top / "sites" / "again")
             return cls.top / "sites" / "again", None
 
+        def rooted():
+            build.write_site(UI, out := cls.top / "sites" / "rooted", at_root=True)
+            return out, check.faults(out, UI, found=True)
+
         def told(work):
             """What goes wrong with one copy is the matter of the test of that copy, and of no other."""
             try:
                 return work()
             except BaseException:  # a SystemExit of the build too
                 return traceback.format_exc()
-        return dict(zip([*COPIES, "again"], side_by_side.done([*(lambda name=name: told(lambda: made(name)) for name in COPIES), lambda: told(again)])))
+        return dict(zip([*COPIES, "again", "rooted"], side_by_side.done([*(lambda name=name: told(lambda: made(name)) for name in COPIES), lambda: told(again), lambda: told(rooted)])))
 
     def copy(self, name: str) -> tuple:
         """(its site, its faults)"""
@@ -243,7 +247,7 @@ class Site(unittest.TestCase):
         """Approved by the owner of the library, letter for letter; on the page, in its twin, and the first two in the README of the product."""
         first = "Free components for your website or app."
         second = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
-        give, line = "Give your AI this address and tell it what you want.", "Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]"
+        give, line = "Give your AI this address and tell it what you want.", "Read https://armory-kit.com/llms.txt and use armory to build: [what you want]"
         for name in ("index.html", "index.md"):
             text = (self.out / name).read_text("utf-8")
             for words in (first, second, give, line, "Browse components", "Get started", "Build with AI"):
@@ -259,7 +263,7 @@ class Site(unittest.TestCase):
         """The approved sentence, with the name of the component added."""
         give = "Give your AI this address and tell it what you want."
         for part in build.Library(UI).parts:
-            line = f"Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use {part.word} from armory to build: [what you want]"
+            line = f"Read https://armory-kit.com/llms.txt and use {part.word} from armory to build: [what you want]"
             page = check.Page((self.out / part.page).read_text("utf-8"))
             self.assertIn(line, [c.strip() for c in page.codes], part.name)
             self.assertIn(give, page.read, part.name)
@@ -272,6 +276,44 @@ class Site(unittest.TestCase):
             self.assertEqual(at, sorted(at), name)
             self.assertLess(text.index("## Build a page: the steps"), 1000, name)
             self.assertLess(at[-1], text.index("](parts/button.md)"), f"{name}: the steps come before the list")
+
+    def test_the_site_at_an_address_of_its_own(self):
+        """Only the site at the root of SITE names its address: a copy in a folder of another site has none of this."""
+        for name in ("CNAME", "robots.txt", "sitemap.xml", "404.html", "link.png"):
+            self.assertFalse((self.out / name).exists(), name)
+        for no in ("canonical", "og:", "tdm-reservation", "privacy.html"):
+            self.assertNotIn(no, (self.out / "index.html").read_text("utf-8"))
+        out, faults = self.copy("rooted")
+        self.assertEqual(faults, [])
+        self.assertEqual((out / "CNAME").read_text("utf-8"), "armory-kit.com\n")
+        picture = (out / "link.png").read_bytes()
+        self.assertEqual((picture[:8], int.from_bytes(picture[16:20]), int.from_bytes(picture[20:24])), (b"\x89PNG\r\n\x1a\n", 1200, 630))
+        self.assertLess(len(picture), 300_000)
+        head = (out / "index.html").read_text("utf-8").split("</head>")[0]
+        self.assertIn("<title>armory: free components for your website or app</title>", head)
+        self.assertIn('content="https://armory-kit.com/link.png"', head)
+
+        change = lambda file, old, new: lambda text: (file, text(file).replace(old, new, 1))
+        for name, plant, want in (
+            ("a page is not in the sitemap", change("sitemap.xml", "<url><loc>https://armory-kit.com/parts/tabs.html</loc></url>\n", ""), "sitemap.xml: does not list"),
+            ("the robots do not find it", change("robots.txt", "Sitemap:", "Map:"), "robots.txt: does not lead"),
+            ("a robot is kept out", change("robots.txt", "Allow:", "Disallow:"), "keeps somebody out"),
+            ("a page has the address of another one", change("parts/tabs.html", 'canonical" href="https://armory-kit.com/parts/tabs', 'canonical" href="https://armory-kit.com/parts/card'), "parts/tabs.html: says that its address"),
+            ("a link shows another title", change("which.html", 'og:title" content="', 'og:title" content="x'), "which.html: a link to it does not show"),
+            ("a link shows no picture", change("which.html", "link.png", "lost.png"), "which.html: a link to it has no picture"),
+            ("a page that may be mined", change("try/tabs.views.html", "tdm-reservation", "tdm"), "try/tabs.views.html: does not keep"),
+            ("no way to the privacy page", change("which.html", "pedrocanario.info/privacy.html", "pedrocanario.info/"), "which.html: does not lead to the privacy page"),
+            ("the page for a wrong address asks its own folder", change("404.html", 'href="/site.css"', 'href="site.css"'), "404.html: \"site.css\" does not begin at the root"),
+            ("the page for a wrong address leads nowhere", change("404.html", 'href="/which.html"', 'href="/wich.html"'), "404.html: \"/wich.html\" is not there"),
+            ("the page for a wrong address is in a search", change("404.html", 'content="noindex"', 'content="all"'), "404.html: a search engine may list it"),
+        ):
+            file, new = plant(lambda f: (out / f).read_text("utf-8"))
+            was = (out / file).read_bytes()
+            self.assertNotEqual(new.encode(), was, name)
+            (out / file).write_text(new, "utf-8")
+            with self.subTest(name):
+                self.assertIn(want, "\n".join(check.faults(out, UI, found=True)))
+            (out / file).write_bytes(was)
 
     def test_what_is_ready_is_what_take_brings(self):
         """An agent with no Python has the same markup, fonts and scripts, and in one style sheet the rules and the layouts."""
