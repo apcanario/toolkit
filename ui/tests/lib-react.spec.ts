@@ -75,17 +75,26 @@ const OPEN = `
   const Page = () => { useEffect(() => { settle().then(() => { window.ready = true; }); }, []); return <main>{Object.entries(examples).map(([name, Example]) => <section key={name} data-example={name}><One name={name} Example={Example} /></section>)}</main>; };
   createRoot(document.querySelector('#root')).render(<StrictMode><Page /></StrictMode>);`;
 
+/** stand(): each clock of the page that has begun, with a time, stops where it is, so what it would end stays: the light of a hit, a word that is said for a moment. One with no time, and one that begins later, runs. */
+const STAND = () => {
+  const run = window.setTimeout, begun = new Set<number>();
+  (window as any).setTimeout = (does: (...rest: unknown[]) => void, ms = 0, ...rest: unknown[]) => { const id = run(() => { begun.delete(id); does(...rest); }, ms); if (ms > 0) begun.add(id); return id; };
+  (window as any).stand = () => { for (const id of begun) clearTimeout(id); begun.clear(); };
+};
+
 // What these tell needs a story of its own: a finger that rests, a clock, a scroll, a list that loads. The tests of each have it. Here the event is sent by hand, so this proves of them that React hears it and no more.
 const BY_HAND = ['breath-ring', 'contents', 'hidden-controls', 'line-in-place', 'long-press', 'plan', 'sheet', 'slider', 'stage', 'trail-reader', 'undo'];
 
 const TELLS = NAMES.filter(n => all[n].contract.types?.partchange), HALF = Math.ceil(TELLS.length / 2);
 for (const [part, tells] of [['first', TELLS.slice(0, HALF)], ['second', TELLS.slice(HALF)]] as const) test(`React hears the event of each component, and drawing the page again takes nothing back: the ${part} half`, async ({ page }) => {
+  await page.addInitScript(STAND);
   const wrong = await open(page, '<div id="root"></div>', await script(OPEN, tells, { how: 'open' }));
   const { silent, changed } = await page.evaluate(async ({ tells, byHand }) => {
-    const w = window as any, { port1, port2 } = new MessageChannel(), tick = () => new Promise(done => { port1.onmessage = done; port2.postMessage(0); }), silent: string[] = [], changed: string[] = [];
-    w.quiet = true; // what a screen reader hears goes away by a clock
+    const w = window as any, { port1, port2 } = new MessageChannel(), silent: string[] = [], changed: string[] = [];
     for (const name of tells) {
       const box = document.querySelector<HTMLElement>(`[data-example="${name}"]`)!, done = () => !!w.log[name];
+      // the clocks stand from the moment that the event is heard, in the same task: both pictures have the component as it is then, on a slow machine too
+      const tick = () => { if (done()) w.stand(); return new Promise(next => { port1.onmessage = next; port2.postMessage(0); }); };
       const stops = () => [...box.querySelectorAll<HTMLInputElement>('button, summary, input, select, textarea, a[href], [role="option"], [role="menuitem"], [tabindex]')].filter(e => !e.disabled);
       for (const e of stops()) { if (done()) break; if (e.localName === 'a') e.addEventListener('click', c => c.preventDefault(), { once: true }); e.click(); await tick(); }
       for (const key of ['ArrowRight', 'ArrowDown', 'Enter', ' ', 'Escape']) for (const e of stops()) { if (done()) break; e.focus(); e.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); await tick(); }
@@ -97,6 +106,7 @@ for (const [part, tells] of [['first', TELLS.slice(0, HALF)], ['second', TELLS.s
       }
       if (!done()) { box.style.cssText = 'display: block; width: 200px'; await w.settle(); for (const e of stops()) { if (done()) break; e.click(); await tick(); } }
       if (!done()) { silent.push(name); if (byHand.includes(name)) box.querySelector(`[data-part="${name}"]`)!.dispatchEvent(new CustomEvent('partchange', { bubbles: true, cancelable: true, detail: {} })); if (!done()) changed.push(`${name}: not heard`); }
+      w.stand();
       for (const d of box.querySelectorAll('dialog[open]')) (d as HTMLDialogElement).close();
       for (const p of box.querySelectorAll(':popover-open')) (p as HTMLElement).hidePopover();
     }
@@ -104,11 +114,12 @@ for (const [part, tells] of [['first', TELLS.slice(0, HALF)], ['second', TELLS.s
     // a card that opens has a mark until its movement is over: the picture comes after that, or it is another one a moment later
     await Promise.allSettled(document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity).map(a => a.finished));
     await w.settle();
+    w.stand();
     const was = w.shots();
     for (const name of tells) w.again[name](false);
     await w.settle();
     const is = w.shots();
-    for (const name of tells) if (was[name] !== is[name] && name !== 'hidden-controls') /* its clock goes on */ changed.push(`${name}: drawn again it is\n${is[name]}\nand was\n${was[name]}`);
+    for (const name of tells) if (was[name] !== is[name]) changed.push(`${name}: drawn again it is\n${is[name]}\nand was\n${was[name]}`);
     return { silent, changed };
   }, { tells, byHand: BY_HAND });
   expect(changed).toEqual([]);

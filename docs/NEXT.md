@@ -1,5 +1,9 @@
 # Next
 
+**The test of React and the light of a hit (2026-12-30, step TK-68):** `lib-react.spec.ts` was red by chance for `bands`; its clocks stand still now while it compares. `docs/plans/tk-68/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- Not seen: the test in WebKit, which runs at night.
+
 **The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
 - **Waits for Pedro:** the merge, then the next version of armory, which brings it to the site; and his look at one value. What a search engine reads names the repo of the toolkit in the approved text, and the repo of armory on the site: `ui/product/build.py` writes each address of the source anew.
 - `ui/product/CHANGELOG.md` has no line for the icon: it would be a new text.
