@@ -1224,3 +1224,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 1,728 pairs of pictures before and after, 0 equal (`docs/plans/ar-22/same-3.json`). In 14 themes the same page holds all 21 with their data, at three widths, large and dense, with words 40 percent longer (`ui/tests/lib-example.spec.ts`). 84 files of markup and 36 sheets went out of the four themes.
 - **Went wrong:** the old pictures of two components showed one dressed row of three, a fault of the script that made them, so for a day nobody saw that grv gave each row its colour. With the pictures right, seven ornaments came back. The board drew nothing for the 21 in four themes, and the front check looked at none of them and was green: both asked for a file by hand. A test that compares the colours of the groups found that light esc had lost its own.
 - **Picture:** `docs/plans/ar-22/3-portfolio-light.jpg`, `docs/plans/ar-22/3-grv-light.jpg`, `docs/plans/ar-22/3-rcl-light.jpg`, `docs/plans/ar-22/3-esc-light.jpg`
+
+### TK-57: a job that doubled in one day
+- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs about 10 % less time for the same answers.
+- **Decision:** what grows with each component goes to jobs that hold nothing else that grows. Lost: threads in the check, and a screen without its limit of 60 frames, for both gained nothing on a full machine; and to skip what did not change on main.
+- **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
+- **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.

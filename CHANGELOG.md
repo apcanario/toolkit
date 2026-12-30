@@ -9,6 +9,14 @@ AR-22.3 · 2026-12-30 · 00:13 to READY UTC · DURATION
 - **The front check** looks at the instruments that the base draws, with the limits it had. Before, it left out each one with no file by hand. The board draws them in the four themes in the same way.
 - **Tests that asked for a file by hand** ask the same of the one markup and of the drawing in the base (`ui/drawn.py`). None is deleted, skipped or weaker.
 
+## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
+TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
+- **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
+- **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
+- **The front check does the same with about 10 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
+- **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.
+- **No test is lost:** 360 tests of `verify/` on main, 28 there and 332 in `ui/` here, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+
 ## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
 TK-50 · 2026-12-29 · 18:12 to 01:25 UTC (30 December) · 7 h 13 min (1 h 38 min of it a wait for the checks and for Pedro's yes)
 - **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
