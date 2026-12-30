@@ -1381,3 +1381,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a page of a component goes from 89.3 to 89.4 kB with gzip, the icon counted (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
 - **Went wrong:** the small browser of the tests asks for no icon, so it did not see its weight. A full one did, and two pages were at their limit: spaces and remarks in the scripts and the style sheet made the room.
 - **Picture:** `docs/plans/wp-4/tabs.jpg`
+
+### TK-68: a test that was red by chance
+- **Changed:** nothing that a person sees. The test that React takes nothing back holds the clocks of the page while it compares two pictures.
+- **Decision:** the clocks stand for all components, from the moment that the event is heard. Lost: a longer wait, for it only moves the chance; and one more name in the list of what is not compared, for the test would see less.
+- **Numbers:** four components had the fault: `bands`, `handpan`, `copy`, `hidden-controls` (`docs/plans/tk-68/README.md`).
+- **Went wrong:** the test had left out two things because of their clocks, and nobody asked which others have one. And when the machine was slow, the light was out in both pictures, so the test was green and saw nothing.
+- **Picture:** none, for no drawing changed.

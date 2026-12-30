@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-68: the test of React does not hang on the light of a hit (no version)
+TK-68 · 2026-12-30 · 16:20 to 16:47 UTC · 27 min
+- **The fault was in the test.** A hit of `bands` shines for 1.4 s, and now and then its clock ended between the two pictures that the test compares. React takes nothing back: an app that draws again in that moment keeps the light.
+- **The clocks stand while the test compares,** for all components in one place (`STAND` in `ui/tests/lib-react.spec.ts`). `handpan`, `copy` and `hidden-controls` had the same fault.
+- **The test sees more:** `hidden-controls` and the words for a screen reader were left out because of their clocks, and are compared now.
+- **The proof:** `node docs/plans/tk-68/prove.mjs` is red before and green after, and finds two planted faults.
+
 ## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
 AR-27 · 2026-12-30 · 12:17 to 16:15 UTC · 3 h 41 min, and 17 min parked
 - **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.
