@@ -157,8 +157,9 @@ function named(kit, look) {
   const four = colours({ ...kit, main: kit.main || '1d57c4' }), face = FACES[kit.face === 'own' ? 'inter' : kit.face], px = v => `${Math.round(v * 10) / 10}px`, all = {}, by = kit.size / 100;
   const colour = ({ ground, text, accent, line }) => ({ 'a-ground': ground, 'a-ink': text, 'a-loud': accent, 'a-edge': line });
   const loud = 'var(--a-loud)', on = 'var(--a-ground)';
+  // the edge of a tick and of a radio stays the ink: it stands on a picked row too, where the line of a field has no 3:1
   Object.assign(all, { 'a-accent': kit.lead === 'main' ? loud : 'var(--a-ink)', 'a-on-accent': on, 'a-mark': loud, 'a-link': loud, 'a-picked': loud, 'a-on-picked': on, 'a-chosen': loud, 'a-on-chosen': on, 'a-chosen-over': loud, 'a-way-full': loud, 'a-used': loud,
-    'a-mark-main': on, 'a-field-edge': 'var(--a-edge)', 'a-mark-edge': 'var(--a-edge)', 'a-thumb-edge': 'var(--a-edge)', 'a-way': 'var(--a-edge)', 'a-font': face.css });
+    'a-mark-main': on, 'a-field-edge': 'var(--a-edge)', 'a-thumb-edge': 'var(--a-edge)', 'a-way': 'var(--a-edge)', 'a-font': face.css });
   if (kit.corner) { all['a-corner'] = px(kit.corner); }
   if (kit.knob === 'corner') all['a-corner-thumb'] = all['a-corner-now'] = px(kit.corner);
   if (kit.line > 1) for (const name of ['a-hair', 'a-control-line', 'a-field-line', 'a-mark-line', 'a-thumb-line', 'a-way-high', 'a-head-line']) all[name] = `${kit.line}px`;
