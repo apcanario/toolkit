@@ -1,0 +1,5 @@
+/* With forced colours, the points of the steps that are off: this theme draws them as a ground. The rules for all themes: ui/lib/forced.css. It goes when the base draws the step grid (AR-22). */
+@media (forced-colors: active) {
+  .sg-step:not([aria-pressed="true"])::before { forced-color-adjust: none !important; border-color: ButtonText !important; background: ButtonText !important; box-shadow: none !important; }
+  .sg-step[data-first]:not([aria-pressed="true"])::before { background: Canvas !important; }
+}

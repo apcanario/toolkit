@@ -408,11 +408,11 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         mine = lambda name: "" if name not in source.there else its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)      # an older version has no art.css
         css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
-        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
+        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css"))) + forced(source)).encode()
         return out | fonts_of(home, source)
     css += CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(tokens))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
-    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app. They come only with one of their parts
+    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css", "forced.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app; forced.css: the signs of this theme with forced colours, and the board does not take it. They come only with one of their parts
         if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
             continue
         pages, rest = apart(in_page(text(f"{home}/{sheet}")))
@@ -420,7 +420,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
-    out["look/look.css"] = css.encode()
+    out["look/look.css"] = (css + forced(source)).encode()
     return out | fonts_of(home, source)
 
 
@@ -430,6 +430,11 @@ def drawing(art: bytes, draw: str) -> bytes:
     if out == art:
         stop("art.js has no line that says where the drawings are: ui/take.py and ui/lib/ are of two versions")
     return out
+
+
+def forced(source) -> str:
+    """The states with forced colours, one file for all components and themes: last in the sheet of a look. A tag from before it has none."""
+    return source.read(f"{PATH}/forced.css").decode("utf-8").replace("\r\n", "\n") if f"{PATH}/forced.css" in source.there else ""
 
 
 def fonts_of(home: str, source) -> dict[str, bytes]:

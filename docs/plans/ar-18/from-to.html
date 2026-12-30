@@ -16,9 +16,9 @@
 :where([data-part="form"]) :where([data-el="fields"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 :where([data-part="form"]) :where([data-el="fields"][data-columns="2"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17em, 40%)), 1fr)); }
 :where([data-part="form"]) :where([data-wide]) { grid-column: 1 / -1; }
-:where([data-part="date-range"]) { display: grid; grid-template: auto minmax(0, auto) / minmax(0, 1fr) minmax(0, 1fr) auto; }
-:where([data-part="date-range"]) > :where([data-el="name"]) { grid-column: 1 / -1; }
-:where([data-part="date-range"]) > :where([data-el="from"], [data-el="to"], [data-el="opener"]) { grid-row: 2; min-width: 0; }
+:where([data-part="date-range"]) { display: flex; flex-wrap: wrap; }
+:where([data-part="date-range"]) > :where([data-el="name"]) { flex: 0 0 100%; }
+:where([data-part="date-range"]) > :where([data-el="from"], [data-el="to"]) { flex: 1 1 max(5em, min(100% - 60px, (11em + 60px - 100%) * 999)); min-width: 0; } 
 :where([data-part="date-range"]) :where([data-el="input"]) { box-sizing: border-box; width: 100%; min-width: 0; }
 [data-part="date-range"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
 [data-part="date-range"] [data-el="day"][hidden] { display: block !important; visibility: hidden; }

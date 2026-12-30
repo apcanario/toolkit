@@ -13,6 +13,24 @@ AR-30 · 2026-12-30 · 00:20 to 02:49 UTC · 2 h 29 min
 - **A review by a fresh agent** found four errors, all repaired, each with a test: the width that an app gives a main button in a layer of its own, fitted words that shrank for the art, a row that lost its link, and a list with a typing mistake that stopped the page.
 - **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
 
+## 2026-12-30 — TK-58: a tile is as wide on the smaller board as on the whole one (no version)
+TK-58 · 2026-12-30 · 01:23 to 03:14 UTC · 1 h 51 min
+- **The red of a pull request that touches no component** ("room for the words" in `ui/tests/swap-layout.spec.ts`) came from the width of a tile. On a phone two small tiles beside each other share a row. The whole board has a larger tile between each two of them, so each small one has a whole row, 328 px at a width of 360. The smaller board of a pull request leaves those larger tiles out, so `choice`, `tabs`, `sheet` and others stood there in 158 px.
+- **`fewer()` of `ui/gallery/board_build.py` keeps the widths of the whole board.** `test_a_tile_is_as_wide_with_fewer_tiles_as_with_all` holds it, and the layout test asks the same number of tiles in a row of both boards; before, it let the smaller one have two.
+- **The narrow tile had a real fault too, which the whole board hid,** since AR-22.2: `ui/gallery/board_places.css` gave "Open sheet" 4 px at its sides, and made three words of a `choice` or of `tabs` share a row in equal cells, too narrow for the longest. The button has 7 px now, and in a tile of 158 px each cell is as wide as its word needs, and at least 44 px. The letters are as large as before. The button was seen by a person: in the view of one part at 1000 px and wider. No file of the library changed, so no app has another look.
+- **Asked from now on, of both boards:** the room for the words with each small tile as half of a row, at 360 and 390 px; and in the view of one part at 1000 px. The limits are as before: 6 px, and 8 px in grv.
+- Six old pages in `docs/plans/` hold that sheet and are made again by their scripts.
+
+## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
+AR-24.5 · 2026-12-29 · 22:15 to 02:34 UTC (30 December) · 4 h 19 min (about 1 h of it waits: between two sessions, and for the checks on GitHub)
+- **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
+- **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
+- **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
+- **Still cut at 200 %,** in one theme or more: 8 components that the themes draw by hand, in tiles of a fixed size (15 before AR-22.2). They get right with AR-22.3 and .4 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
+- **`ui/forced.test.mjs`** asks each component in each of the four themes for each state and each word, and finds ten planted faults. It runs with the unit tests of `ui`, not on the board.
+- **With no high contrast and text at 100 % the look is the same,** dot by dot.
+- **After AR-22.2** the thirteen new drawings were asked again: no state is lost and no word is cut. The choices got their edge back, and the point of what is ticked is full. `esc` and `grv` need no `forced.css` of their own any more.
+
 ## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
 TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
 - **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).

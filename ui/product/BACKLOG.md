@@ -13,6 +13,8 @@ What stands between this version and version 1.
 
 ## Faults that are known
 
+- With text at 200 % words are cut in some themes in `card`, `dial`, `harmony-pad`, `pager`, `queued-switch`, `slider` and `trail-reader`. Their tile has a fixed size.
+- High contrast was tried in Chromium, and not on a real Windows.
 - `find-all`, `glossary`, `picture-dictionary` and `facets` stop with an error in Safari before 17.4, because they ask for `checkVisibility()`.
 - When a drawer stands in a shadow root over open tiles, and the focus is outside the drawer, Escape closes the tile and not the drawer. This was read in the code and not tried.
 - An open drawer with `data-behind` that is taken out of the page leaves the page behind it dead. Call its `shut()` first.
