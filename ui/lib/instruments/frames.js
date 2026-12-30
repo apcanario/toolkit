@@ -5,26 +5,39 @@ export const still = part => low.matches || part.hasAttribute('data-still');
 
 /** The drawings of one kind of instrument. draw(part, on, now) asks on.look for a frame, and gives back true when the next one is wanted too.
     A frame is asked for one time when a drawing is put on, at each new size, and with each paint(part) of the instrument. At rest nothing runs. */
-export function drawings(draw) {
+/* base(part): what draws a part that nobody gave a drawing, asked again with each paint(). */
+export function drawings(draw, base) {
   const worn = new WeakMap(); // part -> { look, raf, off() }
   function paint(part) {
-    const on = worn.get(part);
+    let on = worn.get(part);
+    if (base && (!on || on.base)) {
+      const look = base(part);
+      if (look !== on?.look) {
+        on?.off();
+        if (look?.frame) { wear(part, look); worn.get(part).base = true; }
+        return;
+      }
+    }
     if (!on || on.raf || !on.look.frame) return;
     on.raf = requestAnimationFrame(now => {
       on.raf = 0;
       if (part.isConnected && draw(part, on, now)) paint(part);
     });
   }
-  /** Put the drawing of a look on a part. Gives back off(). */
+  /** Put a drawing on a part. Gives back off(). null: none, and the base draws it. */
   function wear(part, look) {
     worn.get(part)?.off();
+    if (!look) { begun.delete(part); begin(part); return () => {}; } // in a frame of its own: in the frame of a change of look the question alone would make the browser work out all styles
     const size = new ResizeObserver(() => paint(part)), on = { look, raf: 0, off() { size.disconnect(); cancelAnimationFrame(on.raf); if (worn.get(part) === on) worn.delete(part); } };
     worn.set(part, on);
     size.observe(part);
     paint(part);
     return on.off;
   }
-  return { paint, wear, lookOf: part => worn.get(part)?.look };
+  const begun = new WeakSet();
+  /** The first question who draws, one time for each part: a theme can have a drawing at rest too. */
+  function begin(part) { if (!base || begun.has(part)) return; begun.add(part); requestAnimationFrame(() => { if (part.isConnected) paint(part); }); }
+  return { paint, wear, begin, lookOf: part => worn.get(part)?.look ?? base?.(part) };
 }
 
 /** The frames of a part that draws only when it is told to (radar, bloom, strip), on a page with no clock of its own. draw(now) draws one picture, and gives back true when the next one is wanted too.

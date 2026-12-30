@@ -144,3 +144,5 @@
 /* AR-31, coloured code: white as the page, a thick band of the ink at its start, and the orange for the words that lead */
 :root { --a-source-ground: var(--ground); --a-source-keyword: color-mix(in srgb, var(--orange) 62%, var(--ink)); --a-source-edge-line: 10px; --a-font-source: var(--mono); }
 [data-part="code-block"] { border: var(--row-rule) solid var(--ink); border-inline-start-width: var(--a-source-edge-line); }
+/* AR-22.4, what draws on a canvas: the orange of this look with an edge of ink, for alone it is too pale on this ground */
+:root { --a-ink-loud: var(--orange); --a-ink-loud-edge: var(--a-ink); --a-ink-line: color-mix(in srgb, var(--a-ink) 30%, var(--a-ground)); }

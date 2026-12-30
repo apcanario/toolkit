@@ -1,4 +1,0 @@
-/* With forced colours, the arrows that this theme draws as a shape on a ground. The rules for all themes: ui/lib/forced.css. It goes when the base draws these components (AR-22). */
-@media (forced-colors: active) {
-  .to { background: none !important; } .to::before { forced-color-adjust: none !important; background: ButtonText !important; }
-}

@@ -35,7 +35,7 @@ class Beside(unittest.TestCase):
         for look in LOOKS:
             here = (look / "theme.css").is_file()      # then the base can draw it: ui/lib/draw/
             files = [look / "markup" / f"{n}.html" for n in MARKUP if not (here and n in BASED)] + [look / "instruments" / f"{n}.html" for n in PLAYED if not (here and n in BASED)] + [look / "instruments" / f"{n}.css" for n in set(PLAYED.values()) if not (here and n in BASED)]
-            for file in [*files, look / "extra.css", look / "instruments" / "scenes.js"]:
+            for file in [*files, look / "extra.css", *([] if here else [look / "instruments" / "scenes.js"])]:
                 self.assertTrue(file.is_file(), file)
 
     def test_a_drawing_has_the_colours_of_its_look(self):
@@ -47,6 +47,8 @@ class Beside(unittest.TestCase):
                 self.assertNotRegex(css, r":[^;{}]*#(?!(?:000|fff)\b)[0-9a-fA-F]{3,8}\b|rgba?\(", file)
                 own = set(re.findall(r"(--[\w-]+):", css)) | {"--at", "--strength"}
                 self.assertEqual(sorted(set(re.findall(r"var\((--[\w-]+)", css)) - tokens - own), [], file)
+            if (look / "theme.css").is_file():      # its scenes take the inks of the canvas: coloursOf() of scenes.js
+                continue
             code = (look / "instruments" / "scenes.js").read_text("utf-8")
             named = json.loads(re.search(r"^export const colours = (\[.*?\]);$", code, flags=re.M)[1])
             self.assertLessEqual(set(named), tokens, look)

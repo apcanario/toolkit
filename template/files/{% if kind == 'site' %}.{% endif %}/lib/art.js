@@ -3,7 +3,10 @@
 // What the look draws, as { sheet(place, part, { signal }) { ... } }: ui/docs/pages/make-a-look.md, "A wild theme". take.py writes the next line anew for a look that has a draw.js.
 const load = async () => ({});
 const LISTS = new Map(), ARTS = new WeakMap();
-let drawings;
+let files, drawings;
+const file = () => files ??= load();
+/** The drawings of the look for the instruments: `export const instruments = { radar: { frame(…) {} } }` in its draw.js. draw/ink.js asks, when the look says --a-ink-by: theme. */
+export const instruments = async () => (await file()).instruments ?? {};
 /** The list of a look as a selector. One that is written wrong says so, and the page works with no art. */
 function listOf(names) {
   if (!LISTS.has(names)) {
@@ -34,7 +37,7 @@ export function adorn(el, names) {
     art.setAttribute('aria-hidden', 'true');
     ARTS.set(el, own = { art, off, again: null });
     el.setAttribute('data-with-art', ''); // for the CSS: a :has() would be asked of each part of a page, also where nobody has art
-    drawings ??= load().then(file => file.default ?? {}, error => { console.error(error); return {}; });
+    drawings ??= file().then(file => file.default ?? {}, error => { console.error(error); return {}; });
     drawings.then(all => { if (!off.signal.aborted) own.again = drawn(() => all[el.dataset.part]?.(art, el, { signal: off.signal })); });
   } else drawn(own.again);
   // "alone": nothing else is in the part, as in a button that has a sign for its words

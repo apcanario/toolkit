@@ -156,7 +156,7 @@ A component sends `partchange` before it changes. Read `e.detail`, not the eleme
 python3 take.py handpan --into lib
 ```
 
-The library makes no sound: your app hears `partchange` and plays. `handpan`, `touch-pad`, `radar`, `bloom`, `strip` and `sphere` have one step more than the other components: the theme has a script that draws a hit, and you give it to the component with `wear`.
+The library makes no sound: your app hears `partchange` and plays. `handpan`, `touch-pad`, `radar`, `bloom`, `strip` and `sphere` draw what one hits or turns, in the colours of the theme.
 
 ```html
 <link rel="stylesheet" href="lib/look/look.css">
@@ -164,19 +164,18 @@ The library makes no sound: your app hears `partchange` and plays. `handpan`, `t
 <!-- here: all that is in lib/look/markup/handpan.html -->
 
 <script type="module">
-import { wear } from './lib/instruments/handpan.js';
-import { look } from './lib/look/handpan.js';
+import './lib/instruments/handpan.js';
 import { mount } from './lib/core.js';
 
 mount(document);
 const pan = document.querySelector('[data-part="handpan"]');
-wear(pan, look);
 pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.strength));
 </script>
 ```
 
-`value` is the number of the note, 69 is A4. The others need only their import, such as `import './lib/instruments/dial.js';`.
+`value` is the number of the note, 69 is A4. Each needs only its import, such as `import './lib/instruments/dial.js';`.
 
+- When the markup of a theme begins with `<div data-cell`, that theme draws the hit with a script of its own, `lib/look/handpan.js`: `import { wear } from './lib/instruments/handpan.js'; import { look } from './lib/look/handpan.js'; wear(pan, look);`.
 - One instrument can have more than one form. `dial` brings `dial.html` and `number-drag.html`, and with `meter` also `fader.html`: copy the one that you want.
 - When your app sets a value itself, it says so: `import { sync } from './lib/core.js'; input.value = '40'; sync(part);`.
 - With no theme, link `lib/lib.css`, `lib/instruments/instruments.css` and `lib/instruments/handpan.css`, in this order.

@@ -53,7 +53,7 @@ def example(folder: str, one: dict) -> tuple[str, str]:
 def live(folder: str, part: str, path: str, markup: str) -> tuple[str, str]:
     """(the part in a look, the script of its drawing or nothing)"""
     look = UI / path
-    css, own = (look / "components.css").read_text("utf-8"), look / "instruments"
+    css, own = (look / "components.css").read_text("utf-8"), next(f for f in (look / "instruments", HERE.parent / "ar-22" / "by-hand" / look.name) if f.exists())
     sheets = [LIB / "lib.css"]
     base = ""      # what the base draws in this look
     if folder == "instruments":

@@ -10,6 +10,7 @@
 //   part.addEventListener('partchange', e => { const { phase, x, y, finger, lane } = e.detail; … });   place(part, x, y): a value of the app itself
 import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
 import { noThrow } from '../strokes.js';
+import { drawnBy } from '../draw/ink.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'touch-pad', AXES = ['x', 'y'], SPOKEN = 400; // ms that a change of a screen reader holds the pad
@@ -65,8 +66,8 @@ const middleOf = (part, lane) => { if (lane.dataset.at !== undefined) return pla
 // ---- the drawing of a look: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size and each change of the part, in each frame while a finger is down, and as long as it gives back
 // true: something still goes to its place. At rest nothing runs.
-const { paint, wear: dress, lookOf } = drawings((part, on, now) => { const down = fingersOf(part); return on.look.frame(part, down, isStill(part), now) || down.length; });
-/** Put the drawing of a look on a part. Gives back off(). */
+const { paint, wear: dress, begin, lookOf } = drawings((part, on, now) => { const down = fingersOf(part); return on.look.frame(part, down, isStill(part), now) || down.length; }, part => drawnBy(part, named(part, 'lane') ? 'harmony-pad' : 'touch-pad', undefined, () => paint(part)));
+/** Put a drawing on a part. Gives back off(). With none the CSS of the base draws all of it, or the draw.js of the theme. */
 export const wear = dress;
 
 // ---- what is shown ----
@@ -177,6 +178,7 @@ define(PART, {
   sync(part) {
     const ranges = AXES.map(a => named(part, a)), root = part.getRootNode();
     if (!named(part, 'surface') || ranges.includes(null)) return;
+    begin(part);
     give(part, 'role', 'group');
     ranges.forEach((range, i) => {
       const label = named(part, `${AXES[i]}-label`);
