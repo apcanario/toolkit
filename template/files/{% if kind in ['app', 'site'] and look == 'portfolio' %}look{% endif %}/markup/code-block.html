@@ -1,12 +1,11 @@
 <div data-part="copy" data-el="copy">
 <figure data-part="code-block" data-el="code-block" data-language="js" data-numbers>
-<figcaption data-el="name">greet.js</figcaption>
-<pre data-el="box" tabindex="0" role="group" aria-label="Code, greet.js"><span data-el="numbers" aria-hidden="true"></span><code data-el="text">// One greeting for each name of the list, in the order of the list, and nothing for a list that is empty.
-export function greet(names) {
-  return names.map(name =&gt; `Hello, ${name}`);
+<figcaption data-el="name">hi.js</figcaption>
+<pre data-el="box" dir="ltr" tabindex="0" role="group" aria-label="Code, hi.js"><span data-el="numbers" aria-hidden="true"></span><code data-el="text">// greet by name
+function hi(n) {
+  return `Hi, ${n}`;
 }
-
-greet(['Pedro']).length; // 1
+hi('Pedro'); // 1
 </code></pre>
 </figure>
 <button type="button" data-el="button">Copy code</button>
