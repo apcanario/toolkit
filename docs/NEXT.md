@@ -1,5 +1,10 @@
 # Next
 
+**`board` in six parts (2026-12-30, step TK-65):** six machines in the place of four, cut by the seconds of five runs of main. No version.
+- **Waits for Pedro:** the merge.
+- **After a slice with many tests:** `node ui/times.mjs --write` with three runs or more of main, as before. The command takes the number of parts from the job.
+- Backlog, a find: in the main run on `dc6d1f05` the test `eightbit: axe finds no fault in any mode` (`ui/tests/swap-layout.spec.ts`) waited 90 s for a frame that did not come (job 163149297587). It is the page that stands still, of TK-61.
+
 **Chat parts (2026-12-30, step AR-33):** `message-list` and `message-field`, in four themes. `docs/plans/ar-33/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-33/390.jpg`, `1440.jpg` and `hard.jpg`, and the merge.
 - **AR-24.9:** this was its last slice of this row. The ten other themes draw the two from their values when the board knows them.
