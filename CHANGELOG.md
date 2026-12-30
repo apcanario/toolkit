@@ -1,12 +1,22 @@
 # Changelog
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
-TK-64 · 2026-12-30 · 08:37 to 12:38 UTC · 236 min, no work from 12:32 to 12:37
+TK-64 · 2026-12-30 · 08:37 to 12:55 UTC · 253 min, no work from 12:32 to 12:37
 - **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
 - **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. The four `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
 - **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
 - **The job `design` takes about 13 minutes** and no more 3.
 - The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
+
+## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
+AM-11 · 2026-12-30 · 11:40 to 12:15 UTC · 35 min
+- **`SITE` is `https://armory-kit.com/`,** and with it the sentence for an AI on the home, on each component and in the README of armory. The address before, `systems/library/` of the portfolio, stands in no file any more but in old plans. The sentence waits for the yes of its owner.
+- **`write_site(at_root=True)`** (`ui/docs/build.py --at-root`) writes what a site at a root needs: `CNAME`, `sitemap.xml`, `robots.txt`, `404.html`, `link.png`, and in the head of each page its address, a title, a description and a picture for a link, the mark against text and data mining, and the way to the privacy page. `ui/product/build.py` asks for it; a copy in the folder of another site is as before.
+- **`docs/CNAME` comes with each version.** GitHub Pages reads the domain there, and a version writes `docs/` again. A test holds it.
+- **`check.py` knows such a site by its `CNAME`** and holds all of this; 11 planted faults, each found.
+- **The page for a wrong address** comes in any folder, so its addresses begin at the root. Pressed at 390, 1024 and 1440 px, light and dark, from two folders down.
+- **The picture of a link** is the handpan in four themes, made by `ui/docs/link.mjs`.
+- **What is weighed is what goes out:** the tests in the browser read the site with its new head. It took a page of a component from 89 to 90 kB. No limit went up: six remarks at the end of a line of code, which the build could not take out, have lines of their own now, and the page is at 89 kB.
 
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
 AR-32 · 2026-12-30 · 05:26 to 11:20 UTC · 309 min, no work from 07:15 to 07:26 and from 10:09 to 10:43

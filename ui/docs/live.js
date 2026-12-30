@@ -8,7 +8,8 @@
 
   // the look that a person picked goes with them from page to page; an address that names one is stronger
   const KEY = 'library look', kept = (() => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } })();
-  if (data.fronts[kept?.theme] && !new URLSearchParams(location.search).has('theme')) try { history.replaceState(null, '', `?${new URLSearchParams(kept)}${location.hash}`); } catch { /* a page with no address of its own */ }
+  // a page with no address of its own stops here
+  if (data.fronts[kept?.theme] && !new URLSearchParams(location.search).has('theme')) try { history.replaceState(null, '', `?${new URLSearchParams(kept)}${location.hash}`); } catch {}
 
   const get = async (path, as) => { const r = await fetch(new URL(path, base)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r[as](); };
   const came = (tag, more) => new Promise((done, no) => { document.head.append(Object.assign(document.createElement(tag), more, { onload: done, onerror() { this.remove(); no(new Error(more.href ?? more.src)); } })); });
@@ -24,7 +25,8 @@
       const look = data.fronts[theme], chip = bar.querySelector(`[value="${theme}"]`);
       const text = look.invented ? 'A theme made for armory, yours to take' : 'The theme of an app, an example';
       if (line.textContent !== text) line.textContent = text;
-      try { sessionStorage.setItem(KEY, JSON.stringify({ theme, mode })); } catch { /* private: the look stays for this page */ }
+      // in a private window the look stays for this page
+      try { sessionStorage.setItem(KEY, JSON.stringify({ theme, mode })); } catch {}
       // the row moves, the page does not
       if (chip && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: chip.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - (bar.clientWidth - chip.offsetWidth) / 2 });
     },

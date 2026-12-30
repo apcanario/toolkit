@@ -1,11 +1,12 @@
 # ui/docs: the documentation site
 
-A home, one menu, a page for each part, a way in from a need to a part, and the same for agents. Made from what is there. The public one is https://apcanario.github.io/portfolio/systems/library/, from a version.
+A home, one menu, a page for each part, a way in from a need to a part, and the same for agents. Made from what is there. The public one is https://armory-kit.com/, from a version.
 
 **A reader reads "component" and "theme".** In the code a component is a `part` and a theme is a `look`, and there the names stay, with the addresses. `words.py` knows the difference: `check.py` is red for a page that says one of the two old words to a reader, and a line of a contract, a guide or the changelog gets the new words when the page is made.
 
 ```
 python3 ui/docs/build.py [FOLDER]                 # ui/docs/out/site, in some seconds. Python 3.11, no Node
+python3 ui/docs/build.py --at-root [FOLDER]       # as it stands at armory-kit.com
 python3 ui/docs/check.py [FOLDER]                 # is each page whole, and do all forms say the same
 python3 -m http.server -d ui/docs/out/site        # look at it: a browser loads no module from a file
 python3 -m unittest discover -s ui -p test_docs.py; cd ui && npx playwright test lib-docs
@@ -61,4 +62,18 @@ The page is fields with full lines between them, and no line ends in the air: `e
 
 ## A site that takes it
 
-`build.write_site(ui, out)` writes one folder, and each address in it is relative: it can stand anywhere. Only the sentence for an AI has the whole address, `SITE`. A pinned copy needs `ui/{lib,fronts,concepts,docs,gallery/board*,gallery/frame.css}`, `engines/*/*.json` (in `ui/engines` or beside `ui/`), `CHANGELOG.md` (the same) and `tokens/{showcase,contrast,extract}.py` beside `ui/`. The frame is its own and follows light and dark of the system.
+`build.write_site(ui, out)` writes one folder, and each address in it is relative: it can stand anywhere. Only the sentence for an AI has the whole address, `SITE`.
+
+**At its own address** (`at_root=True`, or `--at-root`) the folder is the root of `SITE`. It has more then, and `check.py` knows it by its `CNAME`:
+
+- `CNAME`: the domain. GitHub Pages serves `docs/` of armory, and each new version writes that folder again; with no `CNAME` in it the domain goes away.
+- In the head of each page its address (`canonical`), and what a link to it shows. The title and the description of the home are `CLAIM` and `ABOUT`.
+- `link.png`, the picture of a link. `link.mjs` makes it, by hand, when the words of the home or one of its four themes change.
+- `sitemap.xml` and `robots.txt`. A robot may read all, for an AI reads `llms.txt` there.
+- `404.html`. GitHub Pages gives it for a wrong address in any folder, so its addresses begin at the root: the one page that does.
+- The mark that keeps the pages out of text and data mining (`tdm-reservation`), as the portfolio has it. The code stays under MIT.
+- The way to the privacy page, `PRIVACY`.
+
+A change of the domain is `SITE`, the text of `pages/build-with-ai.md` and of `ui/product/README.md`, and the tests.
+
+A pinned copy needs `ui/{lib,fronts,concepts,docs,gallery/board*,gallery/frame.css}`, `engines/*/*.json` (in `ui/engines` or beside `ui/`), `CHANGELOG.md` (the same) and `tokens/{showcase,contrast,extract}.py` beside `ui/`. The frame is its own and follows light and dark of the system.

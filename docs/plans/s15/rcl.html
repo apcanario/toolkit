@@ -11598,7 +11598,8 @@ const ATOMIC = 'moveBefore' in Element.prototype, places = new WeakMap(), rolled
 const roll = one => { for (const el of Object.values(one.live).flat()) { const at = places.get(el); if (at?.some(Boolean) && el.scrollWidth) el.scrollTo({ left: at[0], top: at[1], behavior: 'instant' }); } };
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
-const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
+// the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset));
 const cellsOf = root => (ATOMIC || root.addEventListener('scroll', rolled, { capture: true, passive: true }), [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
@@ -11688,7 +11689,8 @@ function wake() {
     if (mine !== waking) return;
     // while the colours of the host fade, as in esc with another mode, each frame asks all that is awake for its styles
     const until = host.getAnimations().some(a => a instanceof CSSTransition) ? 0 : performance.now() + 60;
-    while (asleep.size && performance.now() < until) { overtake([...asleep].slice(0, 4)); host.offsetHeight; } // the read has the browser work them out now, so the time counts them
+    // the read has the browser work them out now, so the time counts them
+    while (asleep.size && performance.now() < until) { overtake([...asleep].slice(0, 4)); host.offsetHeight; }
     if (asleep.size) requestAnimationFrame(() => setTimeout(more));
   };
   more();
@@ -11762,7 +11764,8 @@ const after = [];
 // a look opens in the mode that its app has; with both, in the mode of the system. The mode that a person picks for a look stays with it
 const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name].new.modes.includes(m)); return picked[name] ?? (has.length === 1 ? has[0] : system); };
 const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
-const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
+// a frame with no address of its own stops here
+const stay = () => { try { history.replaceState(history.state, '', address()); } catch {} };
 
 /** Calls `then` when no other change came for a pause, that begins with the frame that shows the change. From the tap on, a frame that is late takes the pause away: all that waits was drawn in that same frame,
     which made it as long as ten, and the next one too (docs/plans/tk-44/README.md). */
