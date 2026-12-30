@@ -1,6 +1,6 @@
 """The faults that are planted for ui/front-check.mjs, one run of the check for each: ui/tests/planted.spec.ts. Its tests are cut in six parts; this is the part 6 of 6.
 
-They stand in four jobs for the time, divided by their seconds: no job has room for all of them (docs/plans/tk-64/README.md).
+They stand in three jobs for the time, divided by their seconds: no job has room for all of them (docs/plans/tk-64/README.md).
 """
 import subprocess
 import unittest

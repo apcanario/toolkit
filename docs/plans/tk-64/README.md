@@ -31,8 +31,7 @@ So the looks have no work to take out without a weaker proof. They are divided.
 |---|---|---|
 | looks of the base without `theme.css` (8 + 4) | `units (gate ...)`, `units (design)` | about 200, 80 |
 | `esc` | `design` | 260 |
-| planted parts 1, 2, 5 | `units (ui drift release)` | 37, 31, 53 |
-| planted part 3 | `units (gate ...)` | 139 |
+| planted parts 1, 2, 3, 5 | `units (ui drift release)` | 37, 31, 139, 53 |
 | planted part 4 | `design` | 125 |
 | planted part 6 | `units (template)` | 52 |
 | forced colours, 16 tests | `design` | 148 |

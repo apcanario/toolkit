@@ -1,6 +1,5 @@
 # Changelog
 
-<<<<<<< HEAD
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 12:14 UTC · 217 min
 - **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
@@ -8,7 +7,7 @@ TK-64 · 2026-12-30 · 08:37 to 12:14 UTC · 217 min
 - **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
 - **The job `design` takes about 13 minutes** and no more 3.
 - The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
-=======
+
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
 AR-32 · 2026-12-30 · 05:26 to 11:20 UTC · 309 min, no work from 07:15 to 07:26 and from 10:09 to 10:43
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.
@@ -20,7 +19,6 @@ AR-32 · 2026-12-30 · 05:26 to 11:20 UTC · 309 min, no work from 07:15 to 07:2
 - **The components that AR-22.4 moved to the base** keep their width in a row of a stack: seven names more in `stack.css`, and the test asks each of them in the four themes.
 - **What the rules cost:** 5, 3 and 20 selectors in the base.
 - **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
->>>>>>> origin/main
 
 ## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
 AR-22.4 · 2026-12-30 · 08:00 to 10:11 UTC · 131 min
