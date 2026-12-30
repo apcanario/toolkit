@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — TK-58: a tile is as wide on the smaller board as on the whole one (no version)
-TK-58 · 2026-12-30 · 01:23 to 02:20 UTC · 57 min
+TK-58 · 2026-12-30 · 01:23 to 02:35 UTC · 1 h 12 min
 - **The red of a pull request that touches no component** ("room for the words" in `ui/tests/swap-layout.spec.ts`) came from the width of a tile. On a phone two small tiles beside each other share a row. The whole board has a larger tile between each two of them, so each small one has a whole row, 328 px at a width of 360. The smaller board of a pull request leaves those larger tiles out, so `choice`, `tabs`, `sheet` and others stood there in 158 px.
 - **`fewer()` of `ui/gallery/board_build.py` keeps the widths of the whole board.** `test_a_tile_is_as_wide_with_fewer_tiles_as_with_all` holds it, and the layout test asks the same number of tiles in a row of both boards; before, it let the smaller one have two.
 - **The narrow tile had a real fault too, which the whole board hid,** since AR-22.2: `ui/gallery/board_places.css` gave "Open sheet" 4 px at its sides, and made three words of a `choice` or of `tabs` share a row in equal cells, too narrow for the longest. The button has 7 px now, and in a tile of 158 px each cell is as wide as its word needs, and at least 44 px. The letters are as large as before. The button was seen by a person: in the view of one part at 1000 px and wider. No file of the library changed, so no app has another look.
