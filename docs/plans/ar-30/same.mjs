@@ -36,21 +36,26 @@ const server = createServer((q, r) => {
   r.writeHead(200, { 'content-type': KIND[extname(path)] ?? 'text/plain' }).end(body);
 });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
-const url = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), jobs = [];
-for (const look of Object.keys(sides[1].looks)) for (const [mode, size] of [['light', ''], ['dark', 'dense']]) for (const width of [390, 1440]) { jobs.push({ look, mode, size, width }); for (const open of MODALS) jobs.push({ look, mode, size, width, open }); }
+const url = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), jobs = Object.keys(sides[1].looks).filter(l => !process.env.LOOKS || process.env.LOOKS.split(',').includes(l));
+const STILL = '*,*::before,*::after,*::backdrop{transition:none!important;animation:none!important;caret-color:transparent!important}';
 let same = 0, bad = 0;
-await Promise.all([0, 1, 2, 3].map(async () => {
-  const tabs = await Promise.all([0, 1].map(() => browser.newPage({ reducedMotion: 'reduce' })));
-  for (let job; (job = jobs.shift());) {
-    const { look, mode, size, width, open } = job, take = () => Promise.all(tabs.map(async (tab, n) => {
-      await tab.setViewportSize({ width, height: 844 }); await tab.clock.install({ time: new Date('2026-12-30T10:00:00Z') }); await tab.goto(`${url}/${n}/${look}/page${open ? `/${open}` : ''}`); await tab.waitForFunction(() => window.ok);
-      await tab.evaluate(async ([mode, size, open]) => { Object.assign(document.documentElement.dataset, { mode, size }); document.head.append(Object.assign(document.createElement('style'), { textContent: '*,*::before,*::after,*::backdrop{transition:none!important;animation:none!important;caret-color:transparent!important}' })); if (open) document.querySelector('dialog')?.showModal(); await document.fonts.ready; }, [mode, size, open]);
-      await tab.clock.runFor(1000); const file = await tab.screenshot({ fullPage: !open }); return { file, high: await tab.evaluate(() => [...document.querySelectorAll('section')].map(s => { const r = s.getBoundingClientRect(); return [s.id.slice(2), r.x, r.y + scrollY, r.width, r.height]; })) };
-    }));
-    let [a, b] = await take(); if (!a.file.equals(b.file)) [a, b] = await take(); // a picture of the same page can differ one time by chance
-    if (a.file.equals(b.file)) { same++; continue; }
-    const where = await tabs[0].evaluate(async ([x, y, list]) => { const [p, q] = await Promise.all([x, y].map(async s => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height); })); if (p.width !== q.width || p.height !== q.height) return `another size: ${p.width}x${p.height}, ${q.width}x${q.height}`; const hit = {}; let most = 0; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (!d) continue; most = Math.max(most, d); const at = i / 4, px = at % p.width, py = at / p.width | 0, s = list.find(([, l, t, w, h]) => px >= l && px < l + w && py >= t && py < t + h)?.[0] ?? 'over the page'; hit[s] = (hit[s] ?? 0) + 1; } return `${JSON.stringify(hit)}, most ${most} of 255`; }, [a.file.toString('base64'), b.file.toString('base64'), a.high]);
-    bad++; console.log(look, mode, size, width, open ?? 'all', where, JSON.stringify(a.high.map((r, i) => [r[0], r[4], b.high[i]?.[4]]).filter(r => r[1] !== r[2])).slice(0, 300));
+await Promise.all([0, 1].map(async () => { // two themes at a time, each with a tab for each side
+  const tabs = await Promise.all([0, 1].map(async () => (await browser.newContext({ reducedMotion: 'reduce' })).newPage()));
+  for (let look; (look = jobs.shift());) {
+    await Promise.all(tabs.map(async (tab, n) => { await tab.clock.setFixedTime(new Date('2026-12-30T10:00:00Z')); await tab.goto(`${url}/${n}/${look}/page`); await tab.waitForFunction(() => window.ok); await tab.evaluate(async css => { document.head.append(Object.assign(document.createElement('style'), { textContent: css })); await Promise.all([...document.fonts].map(f => f.load())); }, STILL); }));
+    for (const [mode, size] of [['light', ''], ['dark', 'dense']]) for (const width of [390, 1440]) for (const open of ['', ...MODALS]) {
+      const take = () => Promise.all(tabs.map(async tab => {
+        await tab.setViewportSize({ width, height: 844 });
+        await tab.evaluate(([mode, size, open]) => { Object.assign(document.documentElement.dataset, { mode, size }); for (const d of document.querySelectorAll('dialog[open]')) d.close(); if (open) document.querySelector(`#s-${open} dialog`)?.showModal(); document.activeElement?.blur(); scrollTo(0, 0); }, [mode, size, open]);
+        await tab.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60))))); const file = await tab.screenshot({ fullPage: !open });
+        return { file, high: await tab.evaluate(() => [...document.querySelectorAll('section')].map(s => { const r = s.getBoundingClientRect(); return [s.id.slice(2), r.x, r.y + scrollY, r.width, r.height]; })) };
+      }));
+      // a component that measures itself draws one frame later: a picture that differs is taken again, and is a difference when it differs each time
+      let a, b; for (let n = 0; n < 4; n++) { [a, b] = await take(); if (a.file.equals(b.file)) break; }
+      if (a.file.equals(b.file)) { same++; continue; }
+      const where = await tabs[0].evaluate(async ([x, y, list]) => { const [p, q] = await Promise.all([x, y].map(async s => { const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height); })); if (p.width !== q.width || p.height !== q.height) return `another size: ${p.width}x${p.height}, ${q.width}x${q.height}`; const hit = {}; let most = 0; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (!d) continue; most = Math.max(most, d); const at = i / 4, px = at % p.width, py = at / p.width | 0, s = list.find(([, l, t, w, h]) => px >= l && px < l + w && py >= t && py < t + h)?.[0] ?? 'over the page'; hit[s] = (hit[s] ?? 0) + 1; } return `${JSON.stringify(hit)}, most ${most} of 255`; }, [a.file.toString('base64'), b.file.toString('base64'), a.high]);
+      bad++; console.log(look, mode, size, width, open || 'all', where, JSON.stringify(a.high.map((r, i) => [r[0], r[4], b.high[i]?.[4]]).filter(r => r[1] !== r[2])).slice(0, 300));
+    }
   }
 }));
 await browser.close(); server.close(); console.log(`${same} pictures are the same to the last pixel, ${bad} differ`); process.exitCode = bad ? 1 : 0;

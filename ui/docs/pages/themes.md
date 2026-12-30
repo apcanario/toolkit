@@ -31,6 +31,8 @@ The components with one markup take their colours, corners and typefaces from na
 
 A theme can give one kind of thing a value of its own, as `--a-corner-control` for the buttons in `wado`: then change that name too. The same line on a class of yours changes what is in that box alone. All the names, each with its value: `ui/lib/draw/names.css`. The contrast is yours to check. The colours of the others stand at the top of `look.css`, under other names in each theme.
 
+A theme can go much further than colours, with the page as it is: letters of 120 px, a drawing that moves behind a sheet, a main button over the full width. [A wild theme, with no markup](make-a-look.md#a-wild-theme-with-no-markup).
+
 {{kit}}
 
 ## All themes
