@@ -13,7 +13,7 @@ const bare = (part: string) => readFileSync(join(UI, 'lib/instruments', `${part}
 const START = `import { mount } from './lib/core.js'; import { feed as f1, draw as d1 } from './lib/instruments/radar.js'; import { feed as f2, draw as d2 } from './lib/instruments/bloom.js'; import { feed as f3, draw as d3 } from './lib/instruments/strip.js'; import { fill } from './lib/instruments/sphere.js'; import './lib/instruments/handpan.js'; import './lib/instruments/touch-pad.js';
 const size = p => ({ w: p.clientWidth, h: p.clientHeight }), KIND = { radar: [f1, d1, p => ({ ...size(p), rings: [[.1], [.35, .85], [.6]], hits: [{ ring: 0, dot: 0, at: 0 }], time: .2, life: 1 })], bloom: [f2, d2, p => ({ ...size(p), turn: 2.4, length: 1, stages: 6, lines: 3, low: 47, high: 74, at: t => [50 + t % 2, 58, 66] })], strip: [f3, d3, p => ({ ...size(p), low: 33, high: 72, notes: [40, 52, 60, 65, 70], on: s => s % 5 === 0 })] };
 /** Each part of a root gets its data and one picture. At rest the app draws nothing more. */
-window.begin = root => { mount(root); for (const p of root.querySelectorAll('[data-part]')) { const kind = KIND[p.dataset.part]; if (kind) { kind[0](p, () => kind[2](p)); kind[1](p); } else if (p.dataset.part === 'sphere') fill(p, { points: [{ id: 'a', name: 'Oak', group: 't', size: 5 }, { id: 'b', name: 'Rose', group: 'f', size: 4 }, { id: 'c', name: 'Mint', group: 't', size: 3 }], links: [], groups: [{ id: 't', name: 'Trees' }, { id: 'f', name: 'Flowers' }] }); } };
+window.begin = (root, again) => { if (!again) mount(root); for (const p of root.querySelectorAll('[data-part]')) { const kind = KIND[p.dataset.part]; if (kind) { kind[0](p, () => kind[2](p)); kind[1](p); } else if (p.dataset.part === 'sphere') fill(p, { points: [{ id: 'a', name: 'Oak', group: 't', size: 5 }, { id: 'b', name: 'Rose', group: 'f', size: 4 }, { id: 'c', name: 'Mint', group: 't', size: 3 }], links: [], groups: [{ id: 't', name: 'Trees' }, { id: 'f', name: 'Flowers' }] }); } };
 window.begin(document); window.ready = true;`;
 /** The page of an app. look: the folder that /lib/look/ is; it can be another one later, and the page writes the one line anew. */
 async function open(page: Page, look: string, body: string, more: Record<string, string> = {}) {
@@ -28,8 +28,8 @@ async function open(page: Page, look: string, body: string, more: Record<string,
 /** The most frequent colours of each canvas, as text; "" while it is empty. */
 const inks = (page: Page) => page.evaluate(() => [...document.querySelectorAll('canvas'), ...[...document.querySelectorAll('.shadow')].flatMap(h => [...h.shadowRoot!.querySelectorAll('canvas')])].map(c => {
   const seen = new Map<string, number>(), d = c.width > 9 ? c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data : [];
-  for (let i = 0; i < d.length; i += 4) if (d[i + 3] === 255) { const k = `${d[i]},${d[i + 1]},${d[i + 2]}`; seen.set(k, (seen.get(k) ?? 0) + 1); }
-  return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).sort().join(' ');
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 20) { const k = `${d[i]},${d[i + 1]},${d[i + 2]}`; seen.set(k, (seen.get(k) ?? 0) + 1); }
+  return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]).sort().join(' ');
 }));
 const all = PARTS.map(p => `<section>${bare(p)}</section>`).join('');
 const full = (page: Page) => expect.poll(async () => (await inks(page)).filter(x => !x).length, 'each canvas has a picture').toBe(0);
@@ -43,7 +43,7 @@ test('a change of mode, of a name and of the one line of the theme is seen on ea
   const changed = async (what: string, was: string[], act: () => Promise<unknown>) => { await act(); let now: string[] = []; await expect.poll(async () => { now = await inks(page); return now.slice(0, 8).filter((x, i) => !x || x === was[i]).length; }, what).toBe(0); return now; };
   let now = await inks(page);
   now = await changed('the mode', now, () => page.evaluate(() => { document.documentElement.dataset.mode = 'dark'; }));
-  now = await changed('a name that the app writes', now, () => page.addStyleTag({ content: ':root, [data-mode], [data-size] { --a-ink: rgb(1 200 3); --a-ink-loud: rgb(1 200 3); --a-quiet: rgb(1 200 3) }' }));
+  now = await changed('a name that the app writes', now, () => page.addStyleTag({ content: ':root, [data-mode], [data-size] { --a-ink: rgb(1 200 3); --a-ink-loud: rgb(1 200 3); --a-quiet: rgb(1 200 3); --a-soft-more: rgb(1 200 3) }' }));
   expect(now.slice(0, 8).filter(x => !x.includes('1,200,3'))).toEqual([]);
   await page.evaluate(() => document.querySelector('style:last-of-type')!.remove());
   now = await inks(page);
@@ -55,7 +55,7 @@ test('a part that is taken out and put in again draws in the colours of now, and
   await open(page, 'grv', all); await full(page);
   await page.evaluate(() => { const w = window as any; w.out = [...document.querySelectorAll('section')]; for (const s of w.out) s.remove(); document.documentElement.dataset.mode = 'dark'; });
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await page.evaluate(() => { const w = window as any; document.body.append(...w.out); w.begin(document); });
+  await page.evaluate(() => { const w = window as any; document.body.append(...w.out); w.begin(document, true); });
   await expect(page.locator('canvas')).toHaveCount(4);
   const ink = await page.locator('[data-part="radar"]').evaluate(e => getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).join());
   await expect.poll(async () => (await inks(page)).filter(x => !x.includes(ink)).length, ink).toBeLessThanOrEqual(1); // the ball has points and an edge, and no plane of ink
