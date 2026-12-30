@@ -1353,3 +1353,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
 - **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
+
+### TK-64: a test that was not 58 tests
+- **Changed:** nothing that a person sees. The front check can look at one share of its looks, and the tests of the repo are in other jobs.
+- **Decision:** the work is divided, and the one waste is taken out. Lost: the four classes of the template tests at the same time, for a test with a limit of 60 s then failed; a higher limit; browser flags that draw less.
+- **Numbers:** 80 tests of `template/`, 823 to 426 s on one machine; the looks took 527 s there, of which `esc` had 48 % (`docs/plans/tk-64/README.md`).
+- **Went wrong:** the row said 58 tests of 9 s each, and it was one test. The four jobs together held more than four times ten minutes, which a first cut into three shares did not see: two more pushes were red or too slow on GitHub. A new file `test_planted.py` in two folders: one hid the other.
+- **Picture:** none, for no drawing changed.

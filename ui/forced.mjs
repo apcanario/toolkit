@@ -1,5 +1,5 @@
 // Forced colours (the high contrast of Windows) and text at 200 %: each component of a theme, as an app gets it from take.py, on one page.
-//   node ui/forced.mjs [theme ...] [--at <commit>]     says what is not seen or is cut. ui/forced.test.mjs asks the same, and plants faults
+//   node ui/forced.mjs [theme ...] [--at <commit>]     says what is not seen or is cut. verify/forced.test.mjs asks the same, and plants faults
 // Nothing here names a component: what take.py gives is what is looked at. The question of forced colours: a state that changes the picture in the colours of the theme must change it with forced colours too,
 // by more than a word that moves: the pixels are counted by what they are (the colour of what is chosen, of what is off, ink, weak ink), not by where they are.
 import { chromium } from '@playwright/test';

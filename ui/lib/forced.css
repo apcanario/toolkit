@@ -1,6 +1,6 @@
 /* Forced colours: the high contrast of Windows. The system paints all grounds, lines and words in few colours, so what a theme says by a colour or a shadow alone is gone: what is on, chosen, off or wrong.
    One rule for each of these states, for every component and in every theme, whoever draws it: by names, never by a class. take.py puts this file last in look.css. With !important, for the drawing of a theme has more weight, and here the person has the last word.
-   What only one component needs stands with its drawing, in draw/<name>.css. The board does not take this file: it keeps the colours of the theme on purpose. ui/forced.test.mjs asks each component for each state. */
+   What only one component needs stands with its drawing, in draw/<name>.css. The board does not take this file: it keeps the colours of the theme on purpose. verify/forced.test.mjs asks each component for each state. */
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }

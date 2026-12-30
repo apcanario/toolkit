@@ -7,6 +7,14 @@ AR-24.8 · 2026-12-30 · 13:21 to 13:44 UTC · 23 min
 - **Eight themes are left:** scifi, eightbit, minimal, wado, rdr, rlx, ram and rstr. The parts, their size and the steps: `docs/plans/ar-24-8/README.md`. `table.py` measures it, `move.py` moves a theme.
 - **Three tests ask more:** `test_base` holds that the three have names alone and draw all; `forced.test.mjs` asks the themes of `ui/concepts/` that have a `theme.css` too; `test_undrawn` lets none of the 89 come back.
 
+## 2026-12-30 — TK-64: the unit jobs do less work (no version)
+TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16
+- **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
+- **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. The four `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
+- **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
+- **The job `design` takes about 13 minutes** and no more 3.
+- The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
+
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
 AR-24.3 · 2026-12-30 · 09:14 to 13:47 UTC · 168 min, no work from 10:24 to 10:43, from 11:26 to 12:12 and from 13:03 to 13:43
 - **165 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.
