@@ -19,6 +19,8 @@ A piece of code that a person reads and copies. The second slice of AR-24.9 (`do
 | Who reads the words? | A small reader of the library for five languages (`ui/lib/code-words.js`) | A package: the library takes none. A parser: an example needs colours and not a tree |
 | Line numbers | One empty element; the script gives it the numbers in an attribute, and CSS draws them | Numbers as text: a person would copy and hear them. A CSS counter: it needs an element for each line |
 | The button | The component `copy` round the block, with its text element as the `code` | A second button of its own |
+| A block that goes | The component looks at the changes of the page itself, and gives up the marks of a part that is out of it; it takes them again when the part is back | The call of the core: it says nothing after `stop()` or when the host of a shadow root goes |
+| `jsx` and `tsx` | They stay plain | The reader of JavaScript: it coloured the markup in the code wrong |
 | Long lines | They do not wrap; the box scrolls and takes the focus | To wrap them: a command or a line of YAML would read as two |
 | Colours | One loud colour for keywords and names, a tone of it for strings and numbers, a quiet ink for comments | A colour for each kind: a rainbow |
 
