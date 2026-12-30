@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
-AR-22.3 · 2026-12-30 · 00:13 to 04:20 UTC · 4 h 7 min
+AR-22.3 · 2026-12-30 · 00:13 to 05:34 UTC · 5 h 21 min
 - **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.
 - **The title letters and the main key of each theme** are as large and have the colour that they had, by names in the file of the theme: the wide orange key of portfolio, the coral key of a film in grv.
 - **Ornaments:** what CSS or one picture behind the thing can hold stays. The rest is in `docs/plans/ar-22/ornaments.md` with its theme and waits for AR-30; the old drawings stay in `docs/plans/ar-22/by-hand/`.
@@ -11,6 +11,7 @@ AR-22.3 · 2026-12-30 · 00:13 to 04:20 UTC · 4 h 7 min
 - **A page with rules of its own for all buttons, inputs and paragraphs** does not change the 21: 12 of the drawings left something open, as the capitals of a search field and the colour of a title.
 - **On the board an instrument wears the drawings of the parts that it holds,** and not the whole set of 2,560 rules (`worn` in `ui/gallery/board.js`). With the set a change of look with the diary in view took 201 ms in rcl at CPU 6x, and 200 are allowed; now it takes 146.
 - **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
+- **An upload keeps the room of what comes after a press on "Save" or "Save all".** The line "On its way" comes up to 100 ms later and made the row higher, so "Save all" went away from under the finger: 4 to 5 px for each row in the dense size, 31 px with no look, and there a second press fell on "Save" of the last file. Nothing moves now, in 14 looks. A row that waits is 4 to 5 px higher in the dense size; the large size is the same to the last pixel. The fault was on `main` too.
 
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
 TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
