@@ -7,7 +7,7 @@ export function Example() {
       <Progress data-is="work">
         <ProgressLabel htmlFor="files-bar">Files for July</ProgressLabel>
         <ProgressValue>3 of 12</ProgressValue>
-        <ProgressBar id="files-bar" max="12" value="3" />
+        <ProgressBar id="files-bar" max={12} value="3" />
         <ProgressSaid role="status">
           <ProgressStart>Sending 12 files</ProgressStart>
           <ProgressDone hidden>12 files are sent</ProgressDone>

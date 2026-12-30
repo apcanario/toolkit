@@ -15,7 +15,7 @@ export function Example() {
             role="slider"
             tabIndex={0}
             aria-label="How strong and how light"
-            aria-valuenow="67"
+            aria-valuenow={67}
             data-text={"{strength} percent strong, {light} percent light"}
           />
           <AnyColourHue min="0" max="359" defaultValue="200" aria-label="Hue" />
@@ -34,7 +34,7 @@ export function Example() {
           dir="ltr"
           autoCapitalize="off"
           spellCheck="false"
-          value={value} onInput={e => setValue(e.target.value)}
+          value={value} onInput={e => setValue(e.currentTarget.value)}
         />
       </AnyColour>
       <FieldHint>A code as #2f6f8f, or a name as teal</FieldHint>

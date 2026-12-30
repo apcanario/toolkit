@@ -139,3 +139,107 @@ test('a value that the app writes from outside is that of the component: it is a
   expect(faults).toEqual([]);
   expect(wrong).toEqual([]);
 });
+
+// ---- an app
+test('in an app: typing, lists, what goes away, what comes late, a shadow root', async ({ page }) => {
+  const code = await script(`await import('${fileURLToPath(new URL('./fixtures/react/app.tsx', import.meta.url))}');`, [], {}), wrong = await open(page, '<div id="root"></div>', code);
+  const knows = async (want: object) => expect.poll(async () => JSON.parse((await page.locator('#known').textContent())!)).toMatchObject(want);
+  expect(await page.evaluate(() => (window as any).tabsAre)).toBe('tabs');
+
+  await test.step('tabs: a hand, a key, and the app', async () => {
+    await page.getByRole('tab', { name: 'week' }).click();
+    await knows({ view: 'week' });
+    await page.keyboard.press('ArrowLeft');
+    await knows({ view: 'day' });
+    await page.locator('#to-year').click();
+    await expect(page.getByRole('tabpanel')).toHaveText('year');
+    await expect(page.getByRole('tab', { name: 'year' })).toHaveAttribute('tabindex', '0');
+  });
+  await test.step('what the app refuses stays as it is', async () => {
+    const one = page.locator('#refused');
+    await one.click();
+    await knows({ on: true });
+    await page.locator('#strict').click();
+    await one.click();
+    await expect(one).toHaveAttribute('aria-checked', 'true');
+    await knows({ on: true });
+  });
+  await test.step('fields: the app changes the letters while a person types, and the caret stays', async () => {
+    const name = page.locator('#name');
+    await name.pressSequentially('ana');
+    await expect(name).toHaveValue('ANA');
+    await knows({ name: 'ANA' });
+    const secret = page.locator('#secret');
+    await page.getByRole('button', { name: 'Show' }).click();
+    await expect(secret).toHaveAttribute('type', 'text');
+    await secret.press('End');
+    await secret.pressSequentially('bed');
+    await secret.press('ArrowLeft');
+    await secret.pressSequentially('nd');
+    await knows({ secret: 'riverbendd' });
+    expect(await secret.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(9);
+    await expect(secret).toHaveAttribute('type', 'text');
+    // a step is written by the library, and onChange of React hears it
+    await page.getByRole('button', { name: 'More', exact: true }).click();
+    await knows({ boxes: '4' });
+    await expect(page.locator('#boxes')).toHaveValue('4');
+  });
+  await test.step('a text of more than one piece is one text', async () => {
+    const pager = page.locator('[data-part="pager"]');
+    await pager.getByRole('button', { name: 'After' }).click();
+    await expect(pager.locator('output')).toHaveText('3 of 5');
+    await page.locator('#to-five').click();
+    await expect(pager.locator('output')).toHaveText('5 of 5');
+    await expect(pager.getByRole('button', { name: 'After' })).toBeDisabled();
+  });
+  await test.step('a list that opens, and a search with a space at its end', async () => {
+    await page.locator('#town').fill('far');
+    await page.getByRole('option', { name: 'Faro' }).click();
+    await knows({ town: 'fao' });
+    await expect(page.locator('#town')).toHaveValue('Faro');
+    const words = page.locator('#words');
+    await words.pressSequentially('blue ');
+    await knows({ words: 'blue' });
+    await expect(words).toHaveValue('blue ');
+    await page.locator('#find-iris').click();
+    await expect(words).toHaveValue('iris');
+    await expect(page.locator('#find')).toContainText('All true');
+  });
+  await test.step('a dialog that the app opens and a person closes; and one that goes away while it is open', async () => {
+    const ask = page.locator('#question');
+    for (let i = 0; i < 2; i++) {
+      await page.locator('#ask').click();
+      await expect(ask).toBeVisible();
+      await page.getByRole('button', { name: 'No', exact: true }).click();
+      await expect(ask).toBeHidden();
+      await knows({ asks: false });
+      await expect(page.locator('#ask')).toBeFocused();
+    }
+    await page.locator('#ask').click();
+    await page.locator('#gone').evaluate((el: HTMLElement) => el.click());
+    await expect(ask).toHaveCount(0);
+  });
+  await test.step('a state that the app alone knows', async () => {
+    await page.locator('#done').click();
+    await expect(page.getByText('It is there')).toBeVisible();
+  });
+  await test.step('tags: the library takes one away and so does the app; the list is turned and gets one more', async () => {
+    const tags = page.locator('#towns');
+    await page.getByRole('button', { name: 'Take lis away' }).click();
+    await expect(tags).toHaveText('FaroPorto');
+    await page.locator('#turn').click();
+    await expect(tags).toHaveText('PortoFaro');
+    await page.locator('#add').click();
+    await expect(tags).toHaveText('LisbonPortoFaro');
+    await page.getByRole('button', { name: 'Take opo away' }).click();
+    await expect(tags).toHaveText('LisbonFaro');
+  });
+  await test.step('a component whose file comes later, and one in a shadow root', async () => {
+    await page.locator('#load').click();
+    await page.getByText('More', { exact: true }).last().click();
+    await knows({ late: 'open' });
+    await page.getByRole('switch', { name: 'It is off' }).click();
+    await expect(page.getByRole('switch', { name: 'It is on' })).toHaveAttribute('aria-checked', 'true');
+  });
+  expect(wrong).toEqual([]);
+});

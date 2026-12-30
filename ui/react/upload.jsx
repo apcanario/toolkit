@@ -26,7 +26,7 @@ export function Example() {
           <Progress data-is="done">
             <ProgressLabel as="span">may.pdf</ProgressLabel>
             <ProgressValue>100%</ProgressValue>
-            <ProgressBar max="100" value="100" />
+            <ProgressBar max={100} value="100" />
             <ProgressSaid role="status">
               <ProgressStart hidden>
                 <UploadOf>may.pdf</UploadOf>
@@ -51,7 +51,7 @@ export function Example() {
           <Progress data-is="work">
             <ProgressLabel as="span">june.pdf</ProgressLabel>
             <ProgressValue>40%</ProgressValue>
-            <ProgressBar max="100" value="40" />
+            <ProgressBar max={100} value="40" />
             <ProgressSaid role="status">
               <ProgressStart>
                 <UploadOf>june.pdf</UploadOf>
@@ -76,7 +76,7 @@ export function Example() {
           <Progress data-is="failed">
             <ProgressLabel as="span">july.png</ProgressLabel>
             <ProgressValue>70%</ProgressValue>
-            <ProgressBar max="100" value="70" />
+            <ProgressBar max={100} value="70" />
             <ProgressSaid role="status">
               <ProgressStart hidden>
                 <UploadOf>july.png</UploadOf>
@@ -101,7 +101,7 @@ export function Example() {
           <Progress>
             <ProgressLabel as="span" />
             <ProgressValue />
-            <ProgressBar max="100" value="0" hidden />
+            <ProgressBar max={100} value="0" hidden />
             <ProgressSaid role="status">
               <ProgressStart hidden>
                 <UploadOf />

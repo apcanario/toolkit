@@ -7,7 +7,7 @@ export function Example() {
   return (
     <Select>
       <SelectLabel htmlFor="sound">Sound</SelectLabel>
-      <SelectInput id="sound" required value={value} onChange={e => setValue(e.target.value)}>
+      <SelectInput id="sound" required value={value} onChange={e => setValue(e.currentTarget.value)}>
         <option value="">Choose a sound</option>
         <option>Rain</option>
         <option>Wind</option>

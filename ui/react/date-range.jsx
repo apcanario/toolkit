@@ -10,7 +10,14 @@ export function Example() {
       <DateRangeName>Report</DateRangeName>
       <DateRangeFrom>
         <FieldLabel htmlFor="report-from">From</FieldLabel>
-        <FieldInput id="report-from" name="from" type="date" min="2026-01-01" max="2027-12-31" value={value} onInput={e => setValue(e.target.value)} />
+        <FieldInput
+          id="report-from"
+          name="from"
+          type="date"
+          min="2026-01-01"
+          max="2027-12-31"
+          value={value} onInput={e => setValue(e.currentTarget.value)}
+        />
         <FieldError hidden>Write a day in 2026 or 2027</FieldError>
       </DateRangeFrom>
       <DateRangeTo>

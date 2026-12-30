@@ -10,7 +10,7 @@ export function Example() {
         <p data-own="">Mill Bakery</p>
         <p data-own="">Harbour café</p>
       </TwoPanesFirst>
-      <TwoPanesBar aria-valuenow="40" data-text={"{value} percent"} data-shut="Closed" />
+      <TwoPanesBar aria-valuenow={40} data-text={"{value} percent"} data-shut="Closed" />
       <TwoPanesSecond role="region" aria-label="The stop" data-least="100">
         <p data-own="">40 loaves of rye, before seven</p>
       </TwoPanesSecond>

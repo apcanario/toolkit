@@ -38,7 +38,7 @@ export function Example() {
             <CommentsEntry>
               <CommentsComment data-value="c2">
                 <CommentsHead>
-                  <CommentsBy aria-level="4">
+                  <CommentsBy aria-level={4}>
                     <Person>
                       <PersonFace aria-hidden="true">
                         <PersonLetters>P</PersonLetters>
@@ -98,7 +98,7 @@ export function Example() {
       </CommentsList>
       <CommentsWrite>
         <CommentsLabel>Say something</CommentsLabel>
-        <CommentsField rows={3} value={value} onInput={e => setValue(e.target.value)} />
+        <CommentsField rows={3} value={value} onInput={e => setValue(e.currentTarget.value)} />
         <CommentsFoot>
           <CommentsSend data-part="button" data-kind="main">Add comment</CommentsSend>
         </CommentsFoot>

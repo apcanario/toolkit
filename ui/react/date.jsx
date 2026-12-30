@@ -10,7 +10,7 @@ export function Example() {
     <Field>
       <FieldLabel htmlFor="begins">First day of work</FieldLabel>
       <Date>
-        <DateInput id="begins" name="begins" min="2026-01-01" max="2027-12-31" value={value} onInput={e => setValue(e.target.value)} />
+        <DateInput id="begins" name="begins" min="2026-01-01" max="2027-12-31" value={value} onInput={e => setValue(e.currentTarget.value)} />
         <DateOpener aria-label="Show the calendar" />
         <DateBox aria-label="First day of work" data-from="end">
           <Month aria-label="Calendar" data-off="6 7">

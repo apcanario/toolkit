@@ -12,7 +12,7 @@ export function Example() {
         <CheckboxWords>All three</CheckboxWords>
       </CheckboxItem>
       <CheckboxItem>
-        <CheckboxBox name="remind" value="stretch" checked={on} onChange={e => setOn(e.target.checked)} />
+        <CheckboxBox name="remind" value="stretch" checked={on} onChange={e => setOn(e.currentTarget.checked)} />
         <CheckboxWords>Stretch</CheckboxWords>
       </CheckboxItem>
       <CheckboxItem>

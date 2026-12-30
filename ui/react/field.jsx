@@ -14,7 +14,7 @@ export function Example() {
         pattern="[1-9]|[12][0-9]|3[01]"
         required
         autoComplete="off"
-        value={value} onInput={e => setValue(e.target.value)}
+        value={value} onInput={e => setValue(e.currentTarget.value)}
       />
       <FieldHint>1 to 31</FieldHint>
       <FieldError hidden>Write 1 to 31.</FieldError>

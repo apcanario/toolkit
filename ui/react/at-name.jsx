@@ -9,7 +9,7 @@ export function Example() {
     <Field>
       <FieldLabel htmlFor="note">Note for the team</FieldLabel>
       <AtName>
-        <AtNameInput id="note" name="note" rows={3} value={value} onInput={e => setValue(e.target.value)} />
+        <AtNameInput id="note" name="note" rows={3} value={value} onInput={e => setValue(e.currentTarget.value)} />
         <AtNameValue name="named" hidden />
         <AtNameBox id="named">
           <AtNameList data-sign="@" aria-label="People">

@@ -18,7 +18,7 @@ export function Example() {
             pattern={"[0-9]+([.,][0-9]{1,2})?"}
             required
             autoComplete="off"
-            value={value} onInput={e => setValue(e.target.value)}
+            value={value} onInput={e => setValue(e.currentTarget.value)}
           />
         </FieldExtras>
         <FieldHint>With or without cents</FieldHint>

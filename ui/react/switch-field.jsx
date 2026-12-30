@@ -9,7 +9,7 @@ export function Example() {
       <SwitchField>
         <SwitchFieldItem>
           <SwitchFieldWords>Someone is at home</SwitchFieldWords>
-          <SwitchFieldInput role="switch" name="home" required checked={on} onChange={e => setOn(e.target.checked)} />
+          <SwitchFieldInput role="switch" name="home" required checked={on} onChange={e => setOn(e.currentTarget.checked)} />
         </SwitchFieldItem>
         <SwitchFieldHint>The driver rings one time</SwitchFieldHint>
         <SwitchFieldError hidden>Someone must be there to sign</SwitchFieldError>

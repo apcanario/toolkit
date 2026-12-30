@@ -16,7 +16,7 @@ export function Example() {
           maxLength={6}
           pattern={"[0-9]{6}"}
           required
-          value={value} onInput={e => setValue(e.target.value)}
+          value={value} onInput={e => setValue(e.currentTarget.value)}
         />
         <OneTimeCodeCells aria-hidden="true">
           <OneTimeCodeCell />

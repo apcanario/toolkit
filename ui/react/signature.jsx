@@ -32,7 +32,7 @@ export function Example() {
         <SignatureHint>Write on the line, with a finger, a pen or the mouse. Or type your name.</SignatureHint>
         <SignatureName>
           <span>Your name</span>
-          <SignatureInput maxLength={60} spellCheck="false" value={value} onInput={e => setValue(e.target.value)} />
+          <SignatureInput maxLength={60} spellCheck="false" value={value} onInput={e => setValue(e.currentTarget.value)} />
         </SignatureName>
         <SignatureClear aria-disabled="true">Clear</SignatureClear>
       </SignatureFoot>

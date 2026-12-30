@@ -17,7 +17,7 @@ export function Example() {
         <RangeSliderHighSays htmlFor="price-high" data-text={"{value} €"}>50 €</RangeSliderHighSays>
       </RangeSliderWords>
       <RangeSliderTrack>
-        <RangeSliderLow id="price-low" name="price-low" min="0" max="100" value={value} onInput={e => setValue(e.target.value)} />
+        <RangeSliderLow id="price-low" name="price-low" min="0" max="100" value={value} onInput={e => setValue(e.currentTarget.value)} />
         <RangeSliderHigh id="price-high" name="price-high" min="0" max="100" defaultValue="50" />
       </RangeSliderTrack>
     </RangeSlider>

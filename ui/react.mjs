@@ -24,7 +24,7 @@ const VOID = new Set('area base br col embed hr img input link meta source track
 const NAMES = { class: 'className', for: 'htmlFor', 'accept-charset': 'acceptCharset' };
 const CAMEL = 'tabIndex maxLength minLength autoComplete autoFocus autoCapitalize inputMode readOnly colSpan rowSpan dateTime noValidate formNoValidate contentEditable spellCheck crossOrigin srcSet enterKeyHint popoverTarget popoverTargetAction repeatCount attributeName'.split(' ');
 for (const name of CAMEL) NAMES[name.toLowerCase()] = name;
-const NUMBERS = new Set('tabIndex maxLength minLength colSpan rowSpan rows cols size width height'.split(' '));
+const NUMBERS = new Set('tabIndex maxLength minLength colSpan rowSpan rows cols size aria-level aria-valuenow aria-valuemin aria-valuemax aria-posinset aria-setsize aria-rowcount aria-colcount aria-rowindex aria-colindex'.split(' '));
 
 /** The props of a component that are functions of its script: "fill", "shown". The data comes first. */
 const callsOf = ({ types = {} }) => { const { given = {}, value } = types; return [...Object.keys(given).sort((a, b) => (b === 'fill') - (a === 'fill')), ...value && (value.name === 'shown' || value.name in (types.calls ?? {})) ? [value.name] : []]; };
@@ -163,10 +163,10 @@ function stateOf(name, all, top) {
       const clears = shapesOf(name, all).some(s => /\bvalue: ''/.test(s)) ? [root, 'onPartchange={e => setValue(e.detail.value)}'] : undefined;
       return { hear: clears, on: on(group.map(n => [n, `checked={value === ${text(n.attrs.value ?? '')}} onChange={() => setValue(${text(n.attrs.value ?? '')})}`])), start: text(was?.attrs.value ?? ''), name: 'value' };
     }
-    if (checks) return { on: on([[first, 'checked={on} onChange={e => setOn(e.target.checked)}']]), start: String('checked' in first.attrs), name: 'on' };
+    if (checks) return { on: on([[first, 'checked={on} onChange={e => setOn(e.currentTarget.checked)}']]), start: String('checked' in first.attrs), name: 'on' };
     const chosen = first.tag === 'select' && (every(first).find(o => 'selected' in o.attrs) ?? every(first).find(o => o.tag === 'option'));
     const was = chosen ? chosen.attrs.value ?? chosen.children.join('') : first.tag === 'textarea' ? first.children.join('') : first.attrs.value ?? (first.attrs.type === 'range' ? '50' : '');
-    return { on: on([[first, `value={value} ${first.tag === 'select' ? 'onChange' : 'onInput'}={e => setValue(e.target.value)}`]]), start: text(was), name: 'value' };
+    return { on: on([[first, `value={value} ${first.tag === 'select' ? 'onChange' : 'onInput'}={e => setValue(e.currentTarget.value)}`]]), start: text(was), name: 'value' };
   }
   if (value.is === 'close') return { on: on([[first, 'shown={open} onClose={() => setOpen(false)}']]), start: 'false', name: 'open', opens: first.attrs.id };
   const shapes = shapesOf(name, all), kind = kindOf(shapes, value.is), set = `set${pascal(value.is)}`, not = shapes.some(s => !keysOf(s).includes(value.is)) ? `e.detail.${value.is} !== undefined && ` : '';
@@ -187,7 +187,7 @@ function attribute(name, value, node, isPart) {
   if (name === 'checked') return 'defaultChecked';
   const prop = propOf(name);
   if (value === null || value === '' && /^(?:hidden|required|disabled|open|multiple|readOnly)$/.test(prop)) return name.startsWith('data-') && !isPart ? `${prop}=""` : prop;
-  if (NUMBERS.has(prop) && /^-?\d+$/.test(value)) return `${prop}={${value}}`;
+  if ((NUMBERS.has(prop) || ['meter', 'progress'].includes(node.tag) && /^(?:min|max|low|high|optimum)$/.test(prop)) && /^-?\d+(?:\.\d+)?$/.test(value)) return `${prop}={${value}}`;
   return `${prop}=${spelled(value)}`;
 }
 /** A text of JSX: its spaces at an end are said, for JSX takes them away with a new line. */

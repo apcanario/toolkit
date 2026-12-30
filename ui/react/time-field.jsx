@@ -9,7 +9,7 @@ export function Example() {
     <Field>
       <FieldLabel htmlFor="pick-up">Pick-up</FieldLabel>
       <TimeField>
-        <TimeFieldInput id="pick-up" name="pick-up" min="08:00" max="17:00" required value={value} onInput={e => setValue(e.target.value)} />
+        <TimeFieldInput id="pick-up" name="pick-up" min="08:00" max="17:00" required value={value} onInput={e => setValue(e.currentTarget.value)} />
         <TimeFieldOpener aria-label="Show the times" />
         <TimeFieldBox data-from="end">
           <TimeFieldList>

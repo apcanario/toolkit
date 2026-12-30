@@ -8,7 +8,7 @@ export function Example() {
     <MessageField>
       <MessageFieldLabel htmlFor="message">Message to Mill Bakery</MessageFieldLabel>
       <MessageFieldBox>
-        <MessageFieldField id="message" name="message" rows={1} dir="auto" value={value} onInput={e => setValue(e.target.value)} />
+        <MessageFieldField id="message" name="message" rows={1} dir="auto" value={value} onInput={e => setValue(e.currentTarget.value)} />
         <MessageFieldSend data-part="button" data-kind="main">Send</MessageFieldSend>
       </MessageFieldBox>
       <MessageFieldHint>Enter sends. Shift and Enter make a new line</MessageFieldHint>

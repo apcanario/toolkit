@@ -9,7 +9,7 @@ export function Example() {
     <Field>
       <FieldLabel htmlFor="street">Street</FieldLabel>
       <PickInLevels>
-        <PickInLevelsInput id="street" name="street" required value={value} onInput={e => setValue(e.target.value)} />
+        <PickInLevelsInput id="street" name="street" required value={value} onInput={e => setValue(e.currentTarget.value)} />
         <PickInLevelsOpener>
           <PickInLevelsEmpty hidden>Choose a street</PickInLevelsEmpty>
           <PickInLevelsWay>Portugal, Porto,</PickInLevelsWay>

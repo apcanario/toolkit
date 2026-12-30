@@ -47,8 +47,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Cpath fill='%23d9480f' d='M0 0h210v190H0z'/%3E%3Cpath fill='%23fff' d='M55 170V90l50-40 50 40v80z'/%3E%3Cpath fill='%23161616' d='M92 170v-45h26v45z'/%3E%3Ctext x='24' y='232' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161616'%3EThe roof%3C/text%3E%3Cpath fill='%238a8a8a' d='M24 250h162v5h-162zM24 264h108v5h-108z'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>
@@ -65,8 +65,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161616'%3EDear all%3C/text%3E%3Cpath fill='%238a8a8a' d='M24 66h162v5h-162zM24 80h162v5h-162zM24 94h162v5h-162zM24 108h162v5h-162zM24 122h162v5h-162zM24 136h162v5h-162zM24 150h162v5h-162zM24 164h162v5h-162zM24 178h162v5h-162zM24 192h162v5h-162zM24 206h162v5h-162zM24 220h162v5h-162zM24 234h162v5h-162zM24 248h108v5h-108z'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>
@@ -83,8 +83,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161616'%3EThe plan%3C/text%3E%3Cpath fill='none' stroke='%23161616' stroke-width='4' d='M26 70h158v120H26zM26 130h90M116 70v120M150 130h34'/%3E%3Cpath fill='%238a8a8a' d='M24 212h162v5h-162zM24 226h162v5h-162zM24 240h162v5h-162zM24 254h108v5h-108z'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>
@@ -101,8 +101,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161616'%3EThe sums%3C/text%3E%3Cpath fill='%23161616' d='M30 200v-60h24v60zM68 200v-90h24v90zM106 200v-40h24v40zM144 200V80h24v120z'/%3E%3Cpath fill='%23161616' d='M24 200h162v3H24z'/%3E%3Cpath fill='%238a8a8a' d='M24 222h162v5h-162zM24 236h162v5h-162zM24 250h162v5h-162zM24 264h108v5h-108z'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>
@@ -119,8 +119,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Cpath fill='%237fb3d5' d='M0 0h210v297H0z'/%3E%3Cpath fill='%234b3621' d='M0 190h210v107H0z'/%3E%3Cpath fill='%23b5442a' d='M30 150 105 80l75 70z'/%3E%3Cpath fill='%23f4e7d0' d='M45 150h120v75H45z'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>
@@ -137,8 +137,8 @@ export function Example() {
               <PageStripPicture
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='297' viewBox='0 0 210 297'%3E%3Cpath fill='%23fff' d='M0 0h210v297H0z'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161616'%3EThank you%3C/text%3E%3Cpath fill='%238a8a8a' d='M24 66h162v5h-162zM24 80h162v5h-162zM24 94h162v5h-162zM24 108h162v5h-162zM24 122h108v5h-108z'/%3E%3Cpath fill='none' stroke='%23161616' stroke-width='3' d='M30 215c20-50 25 30 45-10s15 25 35 0 20 10 45-8'/%3E%3C/svg%3E"
                 alt=""
-                width={210}
-                height={297}
+                width="210"
+                height="297"
                 loading="lazy"
               />
             </PageStripView>

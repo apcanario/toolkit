@@ -8,7 +8,7 @@ export function Example() {
     <Slider data-text={"{value} %"}>
       <SliderLabel htmlFor="level">Background</SliderLabel>
       <SliderOutput htmlFor="level">70 %</SliderOutput>
-      <SliderInput id="level" min="0" max="100" value={value} onInput={e => setValue(e.target.value)} />
+      <SliderInput id="level" min="0" max="100" value={value} onInput={e => setValue(e.currentTarget.value)} />
     </Slider>
   );
 }

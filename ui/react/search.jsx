@@ -7,7 +7,7 @@ export function Example() {
   return (
     <Search role="search">
       <SearchLabel htmlFor="find">Find a recording</SearchLabel>
-      <SearchInput id="find" name="q" enterKeyHint="search" value={value} onInput={e => setValue(e.target.value)} />
+      <SearchInput id="find" name="q" enterKeyHint="search" value={value} onInput={e => setValue(e.currentTarget.value)} />
       <SearchClear aria-label="Clear the search" />
       <SearchFound>2 of 14 recordings</SearchFound>
     </Search>

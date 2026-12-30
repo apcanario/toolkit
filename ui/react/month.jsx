@@ -12,7 +12,7 @@ export function Example() {
         max="2027-12-31"
         aria-label="Day of the visit"
         hidden
-        value={value} onInput={e => setValue(e.target.value)}
+        value={value} onInput={e => setValue(e.currentTarget.value)}
       />
       <MonthTop>
         <MonthBefore aria-label="Month before" />

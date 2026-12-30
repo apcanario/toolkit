@@ -10,7 +10,7 @@ export function Example() {
       <Field>
         <FieldLabel htmlFor="boxes">Boxes</FieldLabel>
         <NumberField>
-          <NumberFieldInput id="boxes" name="boxes" min="1" max="12" required value={value} onInput={e => setValue(e.target.value)} />
+          <NumberFieldInput id="boxes" name="boxes" min="1" max="12" required value={value} onInput={e => setValue(e.currentTarget.value)} />
           <NumberFieldLess tabIndex={-1} aria-label="One box less" />
           <NumberFieldMore tabIndex={-1} aria-label="One box more" />
         </NumberField>
