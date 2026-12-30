@@ -1,4 +1,0 @@
-<div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5">
-<button type="button">Next</button>
-<div data-keep>A place that is read or played</div>
-</div>
