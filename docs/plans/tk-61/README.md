@@ -1,5 +1,7 @@
 # TK-61: a page of the board stands still
 
+**The cause is found: `docs/plans/tk-62/README.md`.** What stands here is the state before it.
+
 The cause is **not named**. The page did not hang in a session. What is new: the log of the next red test names it by itself.
 
 ## What is known of the hangs on GitHub

@@ -8,12 +8,14 @@ import { controls } from './controls';
 import { MORE, ROOM, read, settle } from './words';
 import { drawnAfter, fontsHere } from './drawn';
 import { otherWidth } from './other-width';
-import { saysWhatStandsStill } from './stands-still';
+import { collectsOnOneThread, saysWhatStandsStill } from './stands-still';
 
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
 serveBoard();
-// some times on GitHub the page stopped, and nobody knows why (docs/plans/tk-61/README.md): the next time the log says where its script and its browser are. A page that hangs ends an expect.poll too, and then the test is red before its time is over
+// some times on GitHub the page stopped: a fault of Chromium, and this keeps the tests out of its way (docs/plans/tk-62/README.md)
+collectsOnOneThread();
+// if a page stops all the same, the log says where its script and its browser are. A page that hangs ends an expect.poll too, and then the test is red before its time is over
 saysWhatStandsStill();
 // the tiles that the page has from the build, as they stand: the groups of lib/groups.json, and in each the parts from A to Z, with the tiles of one part beside each other
 const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };

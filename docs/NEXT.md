@@ -4,6 +4,13 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
 - **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
 
+**Why a page of the board stands still (2026-12-30, step TK-62):** a fault of Chromium, made to hang on 159 and 161. It leaves tiles undone when a garbage collection comes in the same moment. Not rlx: minimal and wado hang too. `docs/plans/tk-62/README.md`. No version, and no look changed.
+- **Waits for Pedro:** the merge.
+- **For a file of tests that opens many pages and hangs:** `collectsOnOneThread()` beside `saysWhatStandsStill()`. Not in a file that measures time.
+- **When a log says "tasks for its tiles were given ... ran since ... a garbage collection came":** it is this fault, in a file without that line.
+- **With each new Chromium of Playwright:** `hunt.mjs` as it is, four at once for 17 minutes on a runner. No hang in two rounds: the line can go.
+- Open: a report to Chromium. Nobody has written one; the README has what it needs, but no small page.
+
 **`board` in six parts (2026-12-30, step TK-65):** six machines in the place of four, cut by the seconds of five runs of main. No version.
 - **Waits for Pedro:** the merge.
 - **After a slice with many tests:** `node ui/times.mjs --write` with three runs or more of main, as before. The command takes the number of parts from the job.
@@ -32,12 +39,6 @@
 - Backlog, finds that were there before: the front check with `--part thread,film` says that the head of `thread` goes out of its box at 320 px, and that the text of `film` goes out of its tile at 1000 px. It says the same of the drawings by hand; the full run does not look at instruments. `docs/plans/ds-2/build.py` cannot run since AR-22.2, for it reads `markup/button.html` of the four.
 - **The 13 of AR-22.2** may get their title sizes and main keys back in the same way; that is a later row.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
-
-**A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
-- **Waits for Pedro:** the merge.
-- **When a test is red and its log says "what stands still?":** read the lines under it, then "When it comes again" in that README. It says which line means a loop of ours and which one Chromium.
-- **For a file of tests where a page hung:** one line, `saysWhatStandsStill()`. Not in a file that measures time.
-- Not tried: the pinned Chromium 161. A session cannot load it (`cdn.playwright.dev` is not allowed there), so the search ran on 159.
 
 **Coloured code (2026-12-30, step AR-31):** `code-block`, in four themes. What was decided and what lost: `docs/plans/ar-31/README.md`. No version.
 - **Waits for Pedro:** the merge, and a look at `docs/plans/ar-31/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.

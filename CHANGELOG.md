@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
-AR-32 · 2026-12-30 · 05:26 to 09:33 UTC · 236 min, no work from 07:15 to 07:26
+AR-32 · 2026-12-30 · 05:26 to 10:09 UTC · 272 min, no work from 07:15 to 07:26
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.
 - **`grid`:** as many equal columns as have room. `data-min`, `data-gap`, and `data-wide` on a cell.
 - **`prose`:** the own text of a page by its native elements: headings, paragraphs, lists, a quote, code, small text, links. A component in it keeps its drawing.
@@ -10,6 +10,13 @@ AR-32 · 2026-12-30 · 05:26 to 09:33 UTC · 236 min, no work from 07:15 to 07:2
 - **In a stack,** a table, a chart, a toolbar and the like, which have no width of their own content, get one. A plain `<hr>` divides, h4 to h6 are told by their weight, and paragraphs keep their space in lists and sections.
 - **What the rules cost:** 5, 3 and 20 selectors in the base.
 - **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
+
+## 2026-12-30 — TK-62: why a page of the board stood still (no version)
+TK-62 · 2026-12-30 · 07:37 to 09:35 UTC · 101 min, no work from 09:18 to 09:35
+- **A fault of Chromium, and not of rlx.** It paints the tiles of a page on the threads that V8 collects its garbage on. When both come at once, tiles are left undone, and the page waits for them for good. Made to hang on Chromium 159 and 161; minimal and wado hang too (`docs/plans/tk-62/README.md`).
+- **The proof:** in 31 of 31 hangs on GitHub a collection came within 5 ms after the tiles were given, and in pages that do not hang that is so for 3 of 100. rlx as it is: 21 hangs in 1,697 opens; with V8 on one thread: none in 1,861, side by side in the same jobs.
+- **`swap-layout` and `lib-docs` keep out of its way:** V8 collects on one thread there. No question of a test and no limit changed, and no look.
+- **The log of a page that hangs is read when it falls silent,** not when the test is red: by then the trace had lost what the main thread did. It counts the tiles that were left undone, and names what each thread waits for.
 
 ## 2026-12-30 — TK-65: `board` runs in six parts (no version)
 TK-65 · 2026-12-30 · 09:05 to 09:12 UTC · 7 min
