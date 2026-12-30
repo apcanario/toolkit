@@ -1,5 +1,10 @@
 # Next
 
+**`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
+- **Waits for Pedro:** the merge. An app has the faster rule when it pins a toolkit tag or commit that has it.
+- Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.
+- Not measured: `info.html` of hikite itself and its test on GitHub. That repo is not in this session.
+
 **High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
 - **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
