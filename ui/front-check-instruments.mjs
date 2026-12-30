@@ -39,6 +39,13 @@ export function readInstruments(front, names, notes) {
     const say = (rule, reason) => front.faults.push({ look: front.look, part, rule, reason }), bare = bareOf(part), one = partOf(bare);
     const file = [part, one, sheetOf(part)].map(n => join(dir, `${n}.css`)).find(existsSync), html = read(join(dir, `${part}.html`)), css = file && readFileSync(file, 'utf8'), js = read(join(dir, `${part}.js`));
     // one file of CSS can be of three layouts: it says nothing about which of them the look draws
+    if (html === null && front.based?.markup[part] !== undefined) { // the base draws it (ui/lib/draw/) and the look gives values: the same rules of the page, on the one markup
+      const markup = front.based.markup[part].replace(/\s*\n\s*/g, '');
+      front.played[part] = { html: markup, css: front.based.css, js, lib: ['instruments', ...new Set([part, ...[...bare.matchAll(/data-part="([\w-]+)"/g)].map(m => m[1])])].map(n => read(join(LIB, `${n}.css`)) ?? '').join('\n') };
+      const held = ownedBy([part, one]), draws = [['ui/lib/draw/' + part + '.css', noComments(read(join(UI, 'lib/draw', `${part}.css`)) ?? '')], ['theme.css', noComments(read(join(front.folder, 'theme.css')) ?? '')]];
+      for (const [file, text] of draws) for (const m of text.matchAll(/(?<![\w-])(--[\w-]+)\s*:/g)) if (held.has(m[1]) && !told.has(file + m[1])) { told.add(file + m[1]); say('library name', `${file}:${lineOf(text, m.index)} gives ${m[1]} a value: the library writes it, for a size or a place of this instrument. Read it, or take another name`); }
+      continue;
+    }
     if (html === null && !existsSync(join(dir, `${part}.css`))) { away.push(part); continue; }
     if (html === null || !css) { say('missing', `instruments/${part}.${html === null ? 'html' : 'css'} is not there`); continue; }
     const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s*\n\s*/g, ''), own = places(markup), short = file.slice(front.folder.length + 1), text = noComments(css);

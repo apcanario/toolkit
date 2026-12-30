@@ -160,6 +160,8 @@
   --a-play: var(--a-accent); --a-on-play: var(--a-on-accent); --a-size-play: var(--a-size-control); --a-filter: var(--a-accent); --a-on-filter: var(--a-on-accent); --a-filter-edge: var(--a-edge-main); --a-on-picture: #fff; --a-picture: #101014;
   /* one picture that the marks of a dial and the way of a fader are cut from */
   --a-cut: radial-gradient(closest-side, transparent 80%, #000 80.5%); --a-fader-form: none;
+  /* a switch that waits for the next bar: the ring where its knob will be, on a way that is off and on one that is on */
+  --a-ring: var(--a-ink); --a-ring-on: var(--a-on-chosen);
   /* a dial: what lies under it, its ring as a mask, what is in the middle of that mask, the part that the value has passed, how much farther that goes, the rest, and the hand, which points up and turns */
   --a-mark-loud: var(--a-accent); --a-dial-face: none; --a-dial-form: var(--a-cut); --a-dial-middle: none; --a-dial-full: var(--a-ink); --a-dial-more: 0deg; --a-dial-rest: var(--a-faint); --a-dial-hand: linear-gradient(var(--a-mark-loud) 0 0) 50% 0 / 6px 34% no-repeat;
   /* a fader: how wide its way and its thumb are, their grounds and corners; the meter beside it; the box of a number that one drags */

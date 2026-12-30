@@ -46,6 +46,7 @@ stamp.innerHTML = markup;
 if (played) {
   for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = stamp.content.querySelector(at), many = (at.includes('"step"') && cell.querySelector('[data-el="row"]') || cell).querySelectorAll(at).length;
+    if (stamp.content.querySelectorAll(at).length > 1) continue; // the one markup of the base has them all
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
   }
