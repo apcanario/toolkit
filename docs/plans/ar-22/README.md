@@ -307,6 +307,8 @@ The pictures: `4-<theme>-light.jpg` and `4-<theme>-dark-dense.jpg` on a phone, `
 
 **What the review found,** and it is repaired: with forced colours, and the page in the other mode than the system, the names on the pads could not be read. What changed while a part was not displayed was lost for its canvas. An update took `look/radar.js` away from an app that imports it: `take.py` leaves a file there now that draws nothing. The picture of the base stood on under a drawing of the app. A colour of a group alone was not seen on the ball.
 
+**One planted fault of the check for forced colours has another place:** the arrow of the `pager` in portfolio was all that one saw of that key. The key of the base has an edge too, so it is seen without its arrow. The fault takes the ring of a mark of the `radar` now, which has nothing else. There are ten, as before.
+
 **Known, and there before:** at 320 px a mark of the radar goes 2 px out of its tile on the board. The check says the same of main.
 
 ## Not seen
