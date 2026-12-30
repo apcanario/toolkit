@@ -1278,6 +1278,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** three and not four: the divider is a native `<hr>`. `prose` draws only what is the page's own text. Lost: rules for each element, which would redraw a title in a card.
 - **Numbers:** 15 tests and 11 of 11 planted faults (`ui/tests/lib-page-layout.spec.ts`, `docs/plans/ar-18/faults-ar32.mjs`); lowest contrast of a text in 14 themes 4.6:1 (`docs/plans/ar-32/pictures.mjs`).
 - **Went wrong:** the first form took the sizes of `h2` and `h3` from the names for titles of a theme. In three themes a third heading was no larger than the text. The pictures script found it; no test did.
+- **After the blind review:** 34 files of parts and instruments were gone or narrow in a row of a `stack`, because a size container has no width of its own content. `stack.css` now gives one, by a list, and a test over the real markup of all parts and instruments goes red for one that is not in it (`ui/tests/lib-page-layout.spec.ts`). Lost: one rule on all children, which gives a width and does not let it grow.
+- **Went wrong too:** the first test loaded the CSS of the theme before the layouts, the other order than an app. It was green, and `card` and `slider` were still 0 px wide in a picture (`docs/plans/ar-32/repairs-grv.jpg`). The first list added about 35 % to a full style recalculation of 9,000 elements; a selector that begins at `[data-part]` took nearly all of it back.
 - **Picture:** `docs/plans/ar-32/portfolio.jpg`
 
 ### TK-59: a change of look works out what a person sees
