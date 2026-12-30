@@ -12,8 +12,9 @@ const shared = listens(BODY);
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
 const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
-/** What of a bar the menu holds too, while it lies over the page: data-menu, the id of the menu. */
-const besideOf = (el, root) => el.id ? all(root, `[data-menu="${CSS.escape(el.id)}"]`) : [];
+/** What of a bar the menu holds too, while it lies over the page: data-menu, the id of the menu. In a controlled bar the app folds it. */
+const besideOf = (el, root) => el.id ? all(root, `[data-menu="${CSS.escape(el.id)}"]`).filter(one => !one.closest('[data-part="top-bar"][data-controlled]')) : [];
+const homes = new WeakMap(); // the menu -> its root, for when it has gone
 const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
 /** What hang.js wrote on a box that is none any more. The rest of its style is of the app. */
 function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
@@ -87,7 +88,10 @@ define(PART, {
     if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, NAV)) if (one.dataset.side === media && !isControlled(one)) draw(one, root); }); }
     draw(el, root);
     watch(el);
+    homes.set(el, root);
   },
+  // the menu has gone and no other one has its id: its places are in the bar again
+  gone(el) { const root = homes.get(el); if (root && !root.getElementById(el.id)) for (const one of besideOf(el, root)) one.removeAttribute(AWAY); },
   // a button of the menu that came after it
   opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
   on: {

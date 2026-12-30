@@ -692,7 +692,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root :where([data-part="work-table"] [data-el="grid"] tr > [data-act]):where(:not([class])) { text-align: center; }
 :root:root :where([data-part="work-table"] tbody tr:last-child > *):where(:not([class])) { border-bottom: 0; }
 :root:root :where([data-part="work-table"] tbody th):where(:not([class])) { min-width: min(18ch, 30cqi); padding-block: calc((4 - 3 * var(--a-dense)) * var(--a-unit)); }
-:root:root :where([data-part="work-table"][data-whole] td[data-long]):where(:not([class])) { min-width: min(18ch, 40cqi); padding-block: calc(8 * var(--a-unit)); }
+:root:root :where([data-part="work-table"][data-whole] td[data-long]):where(:not([class])) { min-width: min(18ch, 38cqi); padding-block: calc(8 * var(--a-unit)); }
 :root:root :where([data-part="work-table"] [data-el="grid"] tr > :first-child):where(:not([class])) { padding-inline-start: var(--a-inset); }
 :root:root :where([data-part="work-table"] [data-el="grid"] tr > :last-child):where(:not([class])) { padding-inline-end: max(var(--table-side), var(--a-inset)); }
 :root:root :where([data-part="work-table"] thead :is(th, td)):where(:not([class])) { border-block: var(--a-hair) solid var(--a-ink); font: 400 var(--a-size-small)/1.2 var(--a-font-data); }
