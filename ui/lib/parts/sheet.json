@@ -9,7 +9,7 @@
   },
   "states": { "closed": ":not([open])", "open": ":modal", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
   "events": { "cancel": "native: Escape and a tap on the scrim; the app can refuse", "close": "native", "partchange": "only with data-controlled: {open}, before it opens and before it closes. The app does it" },
-  "types": { "element": "HTMLDialogElement", "partchange": ["{ open: boolean }"] },
+  "types": { "element": "HTMLDialogElement", "partchange": ["{ open: boolean }"], "value": {"in": "sheet", "name": "shown", "is": "close"} },
   "sets": ["aria-labelledby", "aria-haspopup on the opener", "closedby"],
   "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside. It still writes one thing outside the sheet: aria-haspopup on the opener",
   "front_draws": ["the open sheet and its ::backdrop", "the close control", "a focus mark with 3:1 against the ground", "a body that scrolls at 390 by 600 px"],

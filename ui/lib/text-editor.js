@@ -256,7 +256,7 @@ function mirror(el) {
 const sets = withSets(MINE, mirror);
 /** The caret went to another place. The browser says it of the document alone. */
 let writes = null;
-document.addEventListener('selectionchange', () => {
+globalThis.document?.addEventListener('selectionchange', () => {
   const el = writes;
   if (!el?.isConnected || !holds(el) || worldOf(el).composing || !marked(areaOf(el))) return;
   const w = worldOf(el), now = look(el);

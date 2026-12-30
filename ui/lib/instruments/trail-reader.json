@@ -19,7 +19,8 @@
       "close": "(part: Element) => void",
       "at": "(part: Element) => string | null",
       "way": "(part: Element) => string[]"
-    }
+    },
+    "given": {"fill": "{ draw: (id, body) => { body.append(`This is the page of ${id}.`); return { name: id === 'flour' ? 'Flour' : 'Leaven', kind: 'Basics' }; } }"}
   },
   "calls": { "fill(part, { draw, words })": "how a page is drawn; the way and the page stay", "open(part, id, { opener, quiet })": "opens a page from anywhere. opener: what gets the focus after the close; with none, what has it now; when that is gone, the first thing in beside. quiet: true for a page that is open from the start: the focus stays where it is", "back(part)": "one page back. false: there is none to go back to, and nothing happened", "close(part)": "closes, and forgets the way", "at(part), way(part)": "the id of the page, or null; the ids that lead back" },
   "gestures": { "tap": "on a link: the next page, at its top. On what is behind: it works as before" },

@@ -23,7 +23,9 @@
       "fingersOf": "(part: Element) => PadFinger[]",
       "lanesOf": "(part: Element) => HTMLElement[]",
       "isStill": "(part: Element) => boolean"
-    }
+    },
+    "tags": {"chord": "p", "now": "span", "next": "span"},
+    "value": {"in": "x, y", "name": "value", "is": "x, y"}
   },
   "calls": { "place(part, x, y)": "a value of the app itself: drawn, and no event; while a hand is on the pad nothing happens. place(part): the app is done", "wear(part, look)": "a drawing of your own; with none the CSS of the base draws all of it: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back off()", "fingersOf(part), lanesOf(part), isStill(part)": "for a look" },
   "keys": { "Tab": "one stop: the axis that had the focus last", "ArrowLeft, ArrowRight": "x, one step", "ArrowUp, ArrowDown": "y, one step or one lane; the focus goes to the axis that moves", "PageUp, PageDown, Shift and an arrow": "ten times as far, or three lanes", "Home, End": "the ends of the axis", "Enter, Space": "a finger at the place, as long as it is held" },

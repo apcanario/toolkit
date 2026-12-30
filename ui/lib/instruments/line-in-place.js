@@ -71,7 +71,7 @@ function put(w, { before = [], line, after = [], first = false, last = false }) 
   if (all) leave(w, button); else if (button) button.hidden = false;
 }
 // in a box of its own the found line begins in the middle; a page is not scrolled by the part. A box that has no size yet (a tile out of view) gets it with its first size
-const waits = new ResizeObserver(list => { for (const { target } of list) if (target.clientHeight) { waits.unobserve(target); const w = worlds.get(target.closest('[data-part]')); if (w?.line) middle(w); } });
+const waits = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) if (target.clientHeight) { waits.unobserve(target); const w = worlds.get(target.closest('[data-part]')); if (w?.line) middle(w); } });
 function middle(w) {
   const box = named(w.part, 'scroll');
   if (!box) return;

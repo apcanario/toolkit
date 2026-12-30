@@ -6,7 +6,7 @@
   "order": {"label, input": "as one reads: the name is over the input or at its left"},
   "states": {"rest": "", "hover": "input:hover", "focus": "input:focus-visible", "nothing chosen": "input:has(option[value=\"\"]:checked)", "not valid": "input[aria-invalid=\"true\"]", "disabled": "input:disabled", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"},
   "events": {"change": "native", "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app"},
-  "types": { "partchange": ["{ valid: boolean }"] },
+  "types": { "partchange": ["{ valid: boolean }"], "value": {"in": "input", "name": "value", "is": "input"} },
   "keys": {"all of them": "native: the browser opens the list, and goes to the letters that one types"},
   "rule": "required, with a first option that has an empty value: then the browser knows that nothing is chosen. Or the app's own with setCustomValidity()",
   "sets": ["for on the label, id where one is missing", "aria-describedby from the hint and the error that show", "aria-invalid, only with an error element", "role alert on the error", "hidden on the error"],

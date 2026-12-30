@@ -57,7 +57,7 @@
     "input, change": "native, and the same two at each field that the calendar changed, when both have their value",
     "sync(part)": "the app calls it after it writes a value, readOnly or the words in code"
   },
-  "types": { "partchange": ["{ from: string, to: string }", "{ open: boolean }"], "of": ["field"] },
+  "types": { "partchange": ["{ from: string, to: string }", "{ open: boolean }"], "of": ["field"], "value": {"in": "input", "name": "value", "is": "input"} },
   "keys": {
     "Tab": "native: the two fields, the opener; in the box the two buttons of the month and one stop in the days. When the focus leaves the box, it closes",
     "Enter, Space": "on the opener: opens the calendar, with the focus on the first day, or on today. On a day: the first time it is the first day, the second time the last one, and the box closes",

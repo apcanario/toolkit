@@ -58,7 +58,8 @@
   "types": {
     "partchange": ["{ value: string, on: boolean, values: string[], words: string | undefined, option: HTMLElement | null }", "{ values: string[], on: boolean, option: null }", "{ text: string, signal: AbortSignal }"],
     "of": ["field"],
-    "calls": { "open": "(el: Element) => boolean" }
+    "calls": { "open": "(el: Element) => boolean" },
+    "value": {"in": "value", "name": "value", "is": "values"}
   },
   "keys": {
     "letters": "the list opens and gets shorter: each word that is typed must be in the answer, with no regard to capitals and accents",

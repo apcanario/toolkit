@@ -25,12 +25,12 @@ export const marksOf = part => all(part, MARK);
 // ---- the drawing: it runs when the app says so, and at no other time ----
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
 export function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
-/** ask() gives the data of the app, new for each drawing. The contract has its form. */
+/** ask(part) gives the data of the app, new for each drawing. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));
 /** Draw now. */
 export function draw(part, now = performance.now()) {
-  const look = looks.get(part), data = asks.get(part)?.();
+  const look = looks.get(part), data = asks.get(part)?.(part);
   if (!data) return;
   if (look?.frame) look.frame(part, viewOf(part, data), still(part), now); else if (!look) based(part, PART, plain, now)?.(viewOf(part, data), still(part));
 }

@@ -9,7 +9,7 @@ const PART = 'side-panel', PANEL = `[data-part="${PART}"]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
 const quiet = new WeakMap(); // a panel that changes its place -> how many `close` the browser still sends, and nobody closed it
 // a native box that is open: Escape is for it, also with the focus at its button
-const BOX = CSS.supports('selector(:popover-open)') ? ':is([popover=""], [popover="auto"]):popover-open' : 'no-box';
+const BOX = globalThis.CSS?.supports('selector(:popover-open)') ? ':is([popover=""], [popover="auto"]):popover-open' : 'no-box';
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 /** Which opener is it open for? One of a list says so, and the others do not. */
 const tell = (el, root) => { const list = openersOf(el, root), at = openerOf(el, root) ?? (list.length === 1 ? list[0] : null); for (const opener of list) set(opener, 'aria-expanded', el.open && opener === at); };

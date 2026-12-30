@@ -30,7 +30,7 @@ function reach(body) {
     if (held) first(el)?.focus();
   }
 }
-const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.isConnected) reach(target); });
+const sizes = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) if (target.isConnected) reach(target); });
 
 /** Where the focus goes first: what the app says (autofocus); in a question the button that changes nothing; the first field or button in the body, when it is in view; a body that scrolls; the first button at the foot. */
 function first(el) {

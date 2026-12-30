@@ -145,7 +145,7 @@ export function jump(part, id, focus = true) {
 // what the browser skips because nobody sees it is not measured: that alone would make it lay all of it out. A scroll that brings it into view asks again
 const soon = part => { const s = strips.get(part); if (s) s.raf ||= requestAnimationFrame(() => { s.raf = 0; if (part.checkVisibility({ contentVisibilityAuto: true })) spy(part); }); };
 // a panel that opens, a list that gets another size
-const eyes = new ResizeObserver(all => { for (const { target } of all) { const part = target.closest('[data-finder]'); if (part) soon(part); } });
+const eyes = globalThis.ResizeObserver && new ResizeObserver(all => { for (const { target } of all) { const part = target.closest('[data-finder]'); if (part) soon(part); } });
 /** The strip follows the hand that scrolls, one time in a frame. */
 function watch(part) {
   if (strips.has(part) || !part.isConnected) return;

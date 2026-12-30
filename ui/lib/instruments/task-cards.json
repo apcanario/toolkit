@@ -21,7 +21,8 @@
       "close": "(part: Element, id: Id) => void",
       "opened": "(part: Element) => string[]",
       "show": "(part: Element, ids: Iterable<Id> | null) => void"
-    }
+    },
+    "given": {"fill": "{ tasks: [{ id: 'belt', name: 'Change the belt', length: '40 min', text: 'The old one has cracks.', steps: ['Take the cover off.', 'Put the new one on.'] }], open: [] }"}
   },
   "calls": { "fill(part, data)": "the data; the same call again brings other data, and what is open stays", "open(part, id, { near })": "opens a card, no event. near: it comes to the top and has the focus", "close(part, id)": "no event", "opened(part)": "the ids that are open", "show(part, ids)": "only these are in the list; null: all" },
   "gestures": { "tap": "on the head: it opens, or closes. The head stays under the finger, also when the page is shorter after it: the part gets empty room at its end (--place-room), and it goes as the person scrolls away" },

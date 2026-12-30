@@ -29,7 +29,7 @@
     "input, change": "native, with each character",
     "sync(part)": "the app calls it after it writes value in code"
   },
-  "types": { "partchange": ["{ value: string }"], "of": ["field"], "calls": { "refuse": "(el: HTMLElement, words: string) => void" } },
+  "types": { "partchange": ["{ value: string }"], "of": ["field"], "calls": { "refuse": "(el: HTMLElement, words: string) => void" }, "value": {"in": "input", "name": "value", "is": "input"} },
   "keys": {
     "Tab": "to the input, and past all of it: it is one stop (native)",
     "a digit, a letter": "into the cell of now, and on to the next one. In a cell that is full it takes the place of what is there",
