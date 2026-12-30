@@ -44,7 +44,7 @@ export function misfits(within = 'body') {
     if (e.closest('svg, script, style, option') || !seen(e)) continue;
     let small = false; for (let n: Element | null = e; n && n !== document.body; n = n.parentElement) { const r = n.getBoundingClientRect(); small ||= r.width < 2 || r.height < 2; } if (small) continue; // for a screen reader alone
     if (e.matches('input[placeholder]') && !(e as HTMLInputElement).value) {
-      const c = document.createElement('canvas').getContext('2d')!, s = getComputedStyle(e), room = e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); c.font = s.font;
+      const c = document.createElement('canvas').getContext('2d')!, s = getComputedStyle(e), room = e.getBoundingClientRect().width - ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((n, k) => n + parseFloat(s[k as 'paddingLeft']), 0) /* its clientWidth is another one in a search */; c.font = s.font;
       if (c.measureText((e as HTMLInputElement).placeholder).width > room + 1) found.push(`cut: ${named(e)}`);
       continue;
     }
@@ -58,7 +58,11 @@ export function misfits(within = 'body') {
     if (all.some(r => r.right > wide + 1 || r.left < -1)) found.push(`out of the window: ${named(e)}`);
     const top = all.filter(r => onTop(e, r)); if (top.length) words.push({ e, all: top });
   }
-  words.forEach((a, i) => { for (const b of words.slice(i + 1)) if (a.all.some(p => b.all.some(q => { const m = meet(p, q); return m.right - m.left > 1 && m.bottom - m.top > 4; }))) found.push(`over its neighbour: ${named(a.e)} and ${named(b.e)}`); });
+  /** The letters themselves, and not the room that a font keeps over and under them: a tall face with a low line has rows whose rooms meet and whose letters do not. */
+  const pen = document.createElement('canvas').getContext('2d')!;
+  const ink = (e: Element, r: Box) => { const s = getComputedStyle(e); pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const m = pen.measureText('Hg'), line = r.top + m.fontBoundingBoxAscent; return { ...r, top: Math.max(r.top, line - m.actualBoundingBoxAscent), bottom: Math.min(r.bottom, line + m.actualBoundingBoxDescent) }; };
+  for (const one of words) one.all = one.all.map(r => ink(one.e, r));
+  words.forEach((a, i) => { for (const b of words.slice(i + 1)) if (a.all.some(p => b.all.some(q => { const m = meet(p, q); return m.right - m.left > 1 && m.bottom - m.top > 1; }))) found.push(`over its neighbour: ${named(a.e)} and ${named(b.e)}`); });
 
   const press = [...document.querySelectorAll<HTMLElement>(`${within} :is(button, a[href], input:not([type="hidden"]), select, textarea, [role="switch"])`)].filter(e => seen(e) && !e.matches('p a, :disabled')).map(e => {
     const label = e.matches('[type="checkbox"], [type="radio"]') ? e.closest('label') : null, of = label ?? e; return { e, r: left(of, of.getBoundingClientRect()).now };
