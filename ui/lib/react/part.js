@@ -108,13 +108,41 @@ export const shows = (show, hide = el => el.close()) => (el, on) => {
   if (on) show(el, at === body ? null : at); else hide(el);
 };
 
+/** `feed` of a component that draws only when it is told to: it draws after each drawing of React, after what a person does in it, at a new size, and when it comes back into view. */
+export const feeds = (feed, draw, loop) => {
+  const loops = new WeakMap();
+  return Object.assign((el, ask) => {
+    feed(el, ask);
+    sync(el); // what the data says of the fields, as how many there are
+    if (!loops.has(el)) loops.set(el, loop(el, now => draw(el, now)));
+    loops.get(el).go();
+  }, { again: el => loops.get(el)?.go() });
+};
+/** What runs in a canvas from the moment that it is there until it goes: make(canvas, how) gives back { run }. The drawings can be new ones each time, and it goes on. */
+export const runs = make => {
+  const all = new WeakMap(), plain = ({ drawings, under, ...how }) => how;
+  return Object.assign((el, how) => {
+    let one = all.get(el);
+    if (!one || !same(plain(one.how), plain(how))) {
+      one?.show?.run(false);
+      one = { how, drawings: {}, under: [] };
+      one.show = make(el, { ...how, drawings: one.drawings, under: one.under });
+      all.set(el, one);
+    }
+    for (const name in one.drawings) delete one.drawings[name];
+    Object.assign(one.drawings, how.drawings);
+    one.under.splice(0, Infinity, ...how.under ?? []);
+    one.show?.run(true);
+  }, { off: el => all.get(el)?.show?.run(false) });
+};
+
 const said = new WeakMap(); // element -> the props with which React has drawn it
 /** The app has heard of a new value and gave its answer. The component wrote the value of the person; when the app says another one, or the old one, that one counts. Of an app that writes no value here nothing is changed. */
 function hold(part, { in: name, name: one, many }) {
   const prop = many && part.hasAttribute('data-many') ? many : one;
-  const all = [part, ...part.querySelectorAll(`[data-el="${name}"]`)].filter(el => (el.dataset.el === name || el.dataset.part === name) && said.has(el) && el.closest(`[data-part="${part.dataset.part}"]`) === part);
+  const names = name.split(', '), all = [part, ...part.querySelectorAll('[data-el]')].filter(el => (names.includes(el.dataset.el) || names.includes(el.dataset.part)) && said.has(el) && el.closest(`[data-part="${part.dataset.part}"]`) === part);
   if (!all.some(el => said.get(el)[prop] !== undefined)) return;
-  let other = false;
+  let other = prop === 'value'; // React has written that one again by now, and the component does not see it
   for (const el of all) {
     const want = said.get(el)[prop], aria = prop.startsWith('aria-');
     if (prop === 'value' ? el.value === String(want) : aria ? el.getAttribute(prop) === String(want ?? false) : typeof want === 'number' || typeof want === 'string' && want ? el.getAttribute(prop) === String(want) : el.hasAttribute(prop) === (want === '' || want === true)) continue;
@@ -143,6 +171,7 @@ export function element(name, tag, fixed, calls = {}, told = null) {
         const says = told && e.detail?.[told.is] !== undefined && (e.target === el || told.name.startsWith('aria-'));
         if (says) heard.current[told.name] = e.detail[told.is];
         hears.current?.(e);
+        for (const n of names) calls[n].again?.(el);
         if (e.defaultPrevented) heard.current = {}; // it stays as it was
         // drawn together with what the app writes in its listener: then hold() below looks at both
         else if (says && hears.current) setTurn(n => n + 1);
@@ -155,11 +184,12 @@ export function element(name, tag, fixed, calls = {}, told = null) {
       let gone = false, root = null;
       queueMicrotask(() => whenThere(el, () => { if (!gone) root = start(el); }));
       if (as === 'template') setPlace(el.content);
-      return () => { gone = true; waits.delete(el); if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
+      return () => { gone = true; for (const n of names) if (calls[n].off) { calls[n].off(el); delete gave.current.now?.[n]; } waits.delete(el); if (root) leave(root); el.removeEventListener('partchange', hear); for (const type of ['input', 'change']) el.removeEventListener(type, typed); };
     }, [as]);
     useCommit(() => {
       const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n]) || n === told?.name && turn !== checked.current && !same(heard.current[n], gives[n])));
       gave.current = { el: at.current, now: gives };
+      for (const n of names) if (gives[n] !== undefined && !due.includes(n)) calls[n].again?.(at.current);
       // what comes back is what the component said a moment ago: it has it, and a person can be further by now, as with one more space in a search
       for (const n of [...due]) if (n in heard.current && !fresh && same(heard.current[n], gives[n])) due.splice(due.indexOf(n), 1); else delete heard.current[n];
       // after start(), as on a page without React

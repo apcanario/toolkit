@@ -1,7 +1,7 @@
 // The components for React are what the contracts and the markup say, and their types are right. How they work: tests/lib-react.spec.ts.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -29,6 +29,9 @@ const FAULTS = [
   ['the event does not have the value', { 'parts/tabs.json': ['"is": "value"', '"is": "words"'] }, /^parts\/tabs\.json: types\.value is words of the event, and no shape/],
   ['a value has a key that nobody reads', { 'parts/tabs.json': ['"is": "value"', '"is": "value", "of": "x"'] }, /^parts\/tabs\.json: types\.value\.of is no key/],
   ['a prop has no function', { 'instruments/meter.json': ['"given": {"level"', '"given": {"loud"'] }, /^instruments\/meter\.json: types\.given has loud, and types\.calls does not/],
+  ['a field counts from another number', { 'instruments/bloom.json': ['"plus": 1', '"plus": 0'] }, /^react\/bloom\.jsx is not what/],
+  ['a value has two fields and one name', { 'instruments/touch-pad.json': ['"is": "x, y"', '"is": "x"'] }, /^instruments\/touch-pad\.json: types\.value is in x, y, and is x: as many/],
+  ['the second field of a value is not there', { 'instruments/touch-pad.json': ['"in": "x, y"', '"in": "x, z"'] }, /^instruments\/touch-pad\.json: types\.value is in z, and there is no such element/],
   ['a component was edited by hand', { 'react/tabs.js': ["'button'", "'a'"] }, /^lib\/react\/tabs\.js is not what/],
 ];
 for (const [name, changes, says] of FAULTS) test(`a planted fault is found: ${name}`, () => {
@@ -66,6 +69,10 @@ function tsc(include, more = {}) {
   cpSync(join(UI, 'tests/fixtures/react'), box, { recursive: true });
   cpSync(join(UI, 'react'), box, { recursive: true });
   cpSync(lib, join(box, 'lib'), { recursive: true });
+  mkdirSync(join(box, 'engines'));
+  writeFileSync(join(box, 'engines/stage.d.ts'), 'export declare function stage(canvas: HTMLCanvasElement, how: object): object | null;'); // the engine has tests of its own
+  // JavaScript has no words for a pair, nor for "an id or null": an app in TypeScript says SphereLink[] and useState<Id | null>(null)
+  for (const name of ['sphere', 'sphere-swap']) writeFileSync(join(box, `${name}.jsx`), readFileSync(join(box, `${name}.jsx`), 'utf8').replace('useState(null)', 'useState(/** @type {string | number | null} */ (null))').replace(/links: (.*) \};/, 'links: /** @type {[string, string][]} */ ($1) };'));
   symlinkSync(join(UI, '../node_modules'), join(box, 'node_modules'), 'junction');
   writeFileSync(join(box, 'tsconfig.json'), JSON.stringify({ include, compilerOptions: { strict: true, noEmit: true, jsx: 'react-jsx', noUncheckedIndexedAccess: true, exactOptionalPropertyTypes: true, skipLibCheck: false, target: 'ES2023', module: 'ESNext', moduleResolution: 'bundler', lib: ['ES2023', 'DOM', 'DOM.Iterable'], types: [], ...more } }));
   const { stdout, stderr, status } = spawnSync(process.execPath, [join(UI, '../node_modules/typescript/bin/tsc'), '-p', box, '--pretty', 'false'], { cwd: box, encoding: 'utf8' });
@@ -73,7 +80,7 @@ function tsc(include, more = {}) {
   return stdout;
 }
 test('the types of all of them are right, with an app and with each example', () => {
-  assert.equal(tsc(['app.tsx', 'edges.tsx', 'lib/react/*.d.ts']), '');
+  assert.equal(tsc(['app.tsx', 'edges.tsx', 'instruments.tsx', 'lib/react/*.d.ts']), '');
   // an example is JavaScript: the data of some has functions with no types
   assert.equal(tsc(['*.jsx'], { allowJs: true, checkJs: true, noImplicitAny: false }), '');
 });

@@ -14,7 +14,7 @@ import { still } from './frames.js';
 
 const PART = 'bloom', AXES = ['stage', 'line'];
 const ACROSS = 6, EDGE = 0.08, NEAR = 14, STEP = 3; // stages in view; the free part over and under the lines, of the height; px from a line to a finger; px between two samples of a line
-const looks = new WeakMap(), asks = new WeakMap(), picked = new WeakMap();
+const looks = new WeakMap(), asks = new WeakMap(), picked = new WeakMap(), wrote = new WeakMap(); // wrote: a range -> the value that it had when the part was done with it
 const NONE = { stage: -1, line: -1 };
 
 /** The system asks for less motion, or the app does (data-still). */
@@ -30,7 +30,7 @@ function geometry(data) {
 const round = (n, of) => ((n % of) + of) % of;
 /** The stage and the line at a place, in the units of w and h: { stage, line }. line -1: no line is near. */
 export function hit(part, x, y) {
-  const data = asks.get(part)?.();
+  const data = asks.get(part)?.(part);
   if (!data) return NONE;
   const g = geometry(data), t = g.time(x), heights = data.at(t);
   let line = -1, near = NEAR;
@@ -41,12 +41,12 @@ export function hit(part, x, y) {
 // ---- the drawing: it runs when the app says so, and at no other time ----
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
 export function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
-/** ask() gives the data of the app, new for each drawing and for each touch. The contract has its form. */
+/** ask(part) gives the data of the app, new for each drawing and for each touch. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));
 /** Draw now. */
 export function draw(part, now = performance.now()) {
-  const look = looks.get(part), data = asks.get(part)?.();
+  const look = looks.get(part), data = asks.get(part)?.(part);
   if (!data) return;
   if (look?.frame) look.frame(part, viewOf(part, data), still(part), now); else if (!look) based(part, PART, plain, now)?.(viewOf(part, data), still(part));
 }
@@ -63,13 +63,14 @@ function viewOf(part, data) {
 // ---- what is picked ----
 // a range counts from 1, and 0 is none: data-none is its word, data-text its words with {value} and {max} in them
 function show(part) {
-  const { stage, line } = chosenOf(part), data = asks.get(part)?.();
+  const { stage, line } = chosenOf(part), data = asks.get(part)?.(part);
   AXES.forEach((axis, i) => {
     const range = named(part, axis), value = [stage, line][i] + 1;
     if (!range) return;
     set(range, 'min', 0);
     if (data) set(range, 'max', [data.stages, data.lines][i]);
     if (range.value !== String(value)) range.value = value;
+    wrote.set(range, range.value);
     const words = value ? range.dataset.text?.replace('{value}', range.value).replace('{max}', range.max) : range.dataset.none;
     if (words) set(range, 'aria-valuetext', words); else range.removeAttribute('aria-valuetext');
   });
@@ -85,7 +86,7 @@ function stop(part, to = AXES.map(a => named(part, a)).find(r => r?.getAttribute
 /** The app picks, or nothing with -1: it is shown, and no event is sent. The app calls it too when it has more stages or fewer. */
 export function choose(part, stage = -1, line = -1) {
   if (isControlled(part)) return;
-  const data = asks.get(part)?.() ?? { stages: Infinity, lines: Infinity };
+  const data = asks.get(part)?.(part) ?? { stages: Infinity, lines: Infinity };
   picked.set(part, stage < 0 ? NONE : { stage: Math.min(stage, data.stages - 1), line: Math.min(line, data.lines - 1) });
   show(part);
 }
@@ -116,7 +117,8 @@ define(PART, {
   strokes(part) { if (isPage(part)) listens(part); else noThrow(part, '[data-part="bloom"]:not([data-swipe="page"]) [data-el="surface"]'); },
   sync(part) {
     give(part, 'role', 'group');
-    if (!picked.has(part)) picked.set(part, chosenOf(part));
+    // at the start the ranges say it, and later too when the app has written into one, as a framework does with its state
+    if (!picked.has(part) || AXES.some(a => { const range = named(part, a); return range && wrote.has(range) && wrote.get(range) !== range.value; })) { picked.delete(part); const now = chosenOf(part); picked.set(part, now.stage < 0 ? NONE : now); }
     show(part);
   },
   on: {

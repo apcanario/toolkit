@@ -32,9 +32,9 @@ const TIDY = `window.tidy = node => {
   if (node.nodeType === 3) return node.data.replace(/\\s+/g, ' ').trim();
   if (node.nodeType !== 1) return '';
   const drop = a => ['data-opens', 'selected', 'checked'].includes(a.name) || a.name === 'value' && node.matches('input') && !a.value;
-  const attrs = [...node.attributes].filter(a => !drop(a)).map(a => a.name + '="' + a.value.replace(/(part|-way)-\\d+/g, '$1-N').replace(/\\s*([:;])\\s*/g, '$1').replace(/;$/, '') + '"').sort().join(' ');
+  const attrs = [...node.attributes].filter(a => !drop(a)).map(a => a.name + '="' + a.value.replace(/(part|-way|sphere)-\\d+/g, '$1-N').replace(/\\s*([:;])\\s*/g, '$1').replace(/;$/, '') + '"').sort().join(' ');
   const state = node.matches('input, textarea, select') ? ' {' + (node.checked ?? '') + ' ' + node.value + '}' : '';
-  return '<' + node.localName + ' ' + attrs + state + '>\\n' + (window.quiet && node.matches('[role="status"], [aria-live], [data-el="told"]') ? [] : [...(node.content ?? node).childNodes]).map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
+  return '<' + node.localName + ' ' + attrs + state + '>\\n' + (window.quiet && node.matches('[role="status"], [aria-live], [data-el="told"]') ? [] : [...(node.localName === 'template' ? node.content : node).childNodes]).map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
 };
 window.shots = () => Object.fromEntries([...document.querySelectorAll('[data-example]')].map(s => [s.dataset.example, [...s.childNodes].map(tidy).filter(Boolean).join('\\n')]));`;
 const shots = (page: Page) => page.evaluate(() => (window as any).shots()) as Promise<Record<string, string>>;
@@ -120,14 +120,14 @@ test('a value that the app writes from outside is that of the component: it is a
   const faults = await page.evaluate(async values => {
     const w = window as any, faults: string[] = [], shot = (name: string) => w.shots()[name];
     w.quiet = true; // what a screen reader hears comes a moment later, so that it does not hear each letter
-    const byName: Record<string, string> = { 'any-colour': '#2f9e44', 'pick-in-levels': 'santa-catarina', 'find-all': 'iris' };
+    const byName: Record<string, string> = { 'any-colour': '#2f9e44', 'pick-in-levels': 'santa-catarina', 'find-all': 'iris', sphere: 'sage', 'sphere-swap': 'kitchen' };
     const byType: Record<string, string> = { number: '5', date: '2026-12-09', time: '10:30', range: '61' };
     for (const [name, value] of Object.entries(values)) {
       const box = document.querySelector(`[data-example="${name}"]`)!, was = w.now[name], first = shot(name);
-      const items = [...box.querySelectorAll<HTMLInputElement>(`[data-el="${value.in}"], [data-part="${value.in}"]`)], at = items[0];
+      const [el] = value.in.split(', '), items = [...box.querySelectorAll<HTMLInputElement>(`[data-el="${el}"], [data-part="${el}"]`)], at = items[0];
       const words = items.filter(i => !i.disabled && i.getAttribute('aria-disabled') !== 'true').map(i => i.getAttribute('value') ?? i.dataset.value ?? (i.id || i.textContent!.trim()));
       const options = at instanceof HTMLSelectElement ? [...at.options].map(o => o.value) : value.name.startsWith('aria-') || at.type === 'radio' ? words : [...box.querySelectorAll<HTMLElement>('[data-el="option"]')].filter(o => o.getAttribute('aria-disabled') !== 'true').map(o => o.dataset.value);
-      const to = typeof was === 'boolean' ? !was : typeof was === 'number' ? was + 1 : Array.isArray(was) ? [options[0]] : value.is === 'html' ? '<p>Bring the flour.</p>' : byName[name] ?? options.find(o => o && o !== was) ?? byType[at.type] ?? 'Faro';
+      const to = typeof was === 'boolean' ? !was : typeof was === 'number' ? was + 1 : Array.isArray(was) ? was.every(one => typeof one === 'boolean') ? was.map(one => !one) : [options[0]] : value.is === 'html' ? '<p>Bring the flour.</p>' : byName[name] ?? options.find(o => o && o !== was) ?? byType[at.type] ?? 'Faro';
       w.write[name](to);
       await w.settle();
       const now = shot(name);
@@ -293,4 +293,82 @@ test('at the edges: another answer of the app, a box that comes later, a part of
   });
   // React says of the late part that the library has written into it already: frameworks.md, "On a server"
   expect(wrong.filter(w => !/hydrat/i.test(w))).toEqual([]);
+});
+
+test('the instruments that draw: new data, a value from outside, and an app that answers with another one', async ({ page }) => {
+  const names = ['names', 'radar', 'bloom', 'strip', 'handpan', 'sphere', 'touch-pad'].map(n => read(`draw/${n}.css`)).join('\n');
+  const wrong = await open(page, `<style>${names}</style><div id="root"></div>`, await script(`await import('${fileURLToPath(new URL('./fixtures/react/instruments.tsx', import.meta.url))}');`, [], {}));
+  const knows = (want: object) => expect.poll(() => page.evaluate(() => (window as any).known)).toMatchObject(want), press = (id: string) => page.locator(`#${id}`).evaluate((el: HTMLElement) => el.click());
+  /** The picture of a canvas, when it has one. */
+  const picture = (id: string) => page.locator(`#${id} > canvas`).evaluate((c: HTMLCanvasElement) => { const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height); let sum = 0; for (let i = 0; i < data.length; i++) sum = (sum * 31 + data[i]) | 0; return data.some(v => v) ? sum : 0; });
+  const changes = async (id: string, by: () => Promise<unknown>) => { await expect.poll(() => picture(id)).not.toBe(0); const was = await picture(id); await by(); await expect.poll(() => picture(id), id).not.toBe(was); };
+
+  await test.step('radar, bloom and strip draw by themselves, and again with new data', async () => {
+    await changes('radar', () => press('dots'));
+    await changes('bloom', () => press('turn'));
+    await changes('strip', () => press('notes'));
+    await expect(page.locator('#strip [data-el="note"]')).toHaveText('note 57');
+  });
+  await test.step('a mark is drawn, with the state of the app and with its own', async () => {
+    await changes('radar', () => page.getByRole('button', { name: 'Mark 2' }).press('Enter'));
+    await knows({ on: [false, false, true, false] });
+    await changes('own', () => page.getByRole('button', { name: 'Own mark' }).press('Enter'));
+  });
+  await test.step('bloom: the app writes both ranges, and holds one of them', async () => {
+    const [stage, line] = ['Stage', 'Line'].map(name => page.getByRole('slider', { name }));
+    await changes('bloom', () => press('pick'));
+    await expect(stage).toHaveValue('2');
+    await expect(line).toHaveValue('2');
+    await expect(line).toHaveAttribute('max', '3');
+    await line.press('ArrowUp');
+    await expect(line).toHaveValue('2');
+    await line.press('ArrowDown');
+    await knows({ pick: { stage: 1, line: 0 } });
+    await stage.press('ArrowRight');
+    await knows({ pick: { stage: 2, line: 0 } });
+    await expect(stage).toHaveValue('3');
+  });
+  await test.step('a scene runs as long as it is there, with the drawings of now', async () => {
+    await knows({ drawn: 'red' });
+    await press('scene');
+    await knows({ drawn: 'blue' });
+    await press('no-scene');
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const reads = await page.evaluate(() => (window as any).known.reads);
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done)))));
+    expect(await page.evaluate(() => (window as any).known.reads)).toBe(reads);
+  });
+  await test.step('sphere: a point from outside, one that the app refuses, and none', async () => {
+    const chosen = page.locator('#sphere [aria-selected="true"]'), list = page.locator('#sphere [data-el="list"]');
+    await press('sage');
+    await expect(chosen).toContainText('Sage');
+    await list.press('ArrowDown');
+    await list.press('Enter');
+    await expect(chosen).toContainText('Sage');
+    await knows({ id: 'sage' });
+    await press('none');
+    await expect(chosen).toHaveCount(0);
+    await list.press('Home');
+    await list.press('Enter');
+    await list.press('End');
+    await list.press('Enter');
+    await knows({ id: 'sage' });
+  });
+  await test.step('touch-pad: the app writes both, and holds y', async () => {
+    const [x, y] = ['Tone', 'Edge'].map(name => page.getByRole('slider', { name }));
+    await press('far');
+    await expect(x).toHaveValue('10');
+    await expect(page.locator('#pad')).toHaveAttribute('style', /--x: 0.1;.*--y: 0.4/);
+    await y.press('End');
+    await knows({ at: { x: 10, y: 50 } });
+    await expect(y).toHaveValue('50');
+    await expect(page.locator('#pad')).toHaveAttribute('style', /--y: 0.5/);
+  });
+  await test.step('handpan: a tap is heard, and the app plays', async () => {
+    await page.locator('#pan').getByRole('button', { name: 'D' }).press('Enter');
+    await knows({ note: '50' });
+    await press('play');
+    await expect(page.locator('#pan [value="57"]')).toHaveAttribute('data-hit', /./);
+  });
+  expect(wrong).toEqual([]);
 });

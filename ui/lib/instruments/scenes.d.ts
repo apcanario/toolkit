@@ -1,6 +1,6 @@
 // Made by ui/types.mjs from instruments/scenes.json. Do not edit.
 import type {} from '../core.js';
-export type SceneFrame = { name?: string, colours?: number[][] };
+export type SceneFrame = { name?: string, colours?: number[][], level?: number, [more: string]: any };
 export type SceneDrawn = { w: number, h: number, c: number[][] };
 export type SceneShow = { run(shown: boolean, live?: boolean): void, draw(now?: number): void, cut(): void, stats: { frames: number, ms: number, times: number[] }, failed: Set<string> };
 export type ScenesLook = (g: CanvasRenderingContext2D, frame: SceneDrawn & { level: number }, ink: (colour: number[]) => string) => void;
