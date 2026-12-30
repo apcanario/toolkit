@@ -52,7 +52,7 @@ const see = async (page: Page, part: string) => {
 const fields = (page: Page) => page.locator('.played [data-cell="handpan"] [data-el="field"]');
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
-const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
+const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.matches('[data-place]') ? `${(p.getRootNode() as ShadowRoot).host?.getAttribute('data-wears')}: ${p.getAttribute('data-place')}` : p.className).join(' | ')); // what the base draws has no class: its place, and the look that its tile wears
 /** The classes that a look puts on an instrument. What the base draws has none (AR-22.3): there the values of the theme say which look it is, and a test of its own asks for them. */
 const drawnByBase = (look: string, name: string) => / data-place="/.test(JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html);
 const classIn = (look: string, name: string) => drawnByBase(look, name) ? '' : JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -61,7 +61,7 @@ const lib = (file: string) => readFileSync(new URL(`../lib/${file}`, import.meta
 const STAND = Object.keys(JSON.parse(lib('groups.json'))).flatMap(g => ALL.filter(name => groupOf(name) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0));
 /** An instrument of the board has its look. One that is not dressed yet has no class either, so what the base draws is known by its place. */
 const dressed = (page: Page, look: string, name: string) => drawnByBase(look, name) ? expect(page.locator(`.played [data-cell="${name}"] > [data-place]`), `${look}, ${name}: dressed`).toHaveCount(1) : expect(page.locator(`.played [data-cell="${name}"] > :first-child`), `${look}, ${name}: dressed`).toHaveClass(classIn(look, name));
-const dressOf = (look: string) => STAND.map(name => classIn(look, name)).join(' | ');
+const dressOf = (look: string) => STAND.map(name => drawnByBase(look, name) ? `${look}: ${name}` : classIn(look, name)).join(' | ');
 const surface = (page: Page, pad: string) => page.locator(`.played [data-cell="${pad}"] [data-el="surface"]`);
 /** A finger on the middle of a pad: down, a little to the side, up. */
 const press = async (page: Page, pad: string) => { await see(page, pad); const r = (await surface(page, pad).boundingBox())!; await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 9, r.y + r.height / 2); await page.mouse.up(); };
@@ -97,7 +97,7 @@ for (const width of [390, 1440]) test(`each look and mode dresses each tile, the
     // the sheets that all roots have are of the look. Beside them each has its own drawing, the last one before that of the page; and what the base draws has the names, the rules of the theme and the drawings of the parts that it holds, never the whole set
     // (a rule of which each data-part is a work-table is of its drawing: the theme names it beside others, in a rule for a part that is here)
     const own = () => page.locator('.played [data-cell]').evaluateAll(all => { const foreign = new Set<string>(), read = (s: CSSStyleSheet) => { const text = [...s.cssRules].map(r => r.cssText).join(''); if ([...s.cssRules].some(r => { const of = [...((r as CSSStyleRule).selectorText ?? '').matchAll(/\[data-part="([\w-]+)"\]/g)]; return of.length && of.every(([, part]) => part === 'work-table'); })) foreign.add(text); return text; }, own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(read)), shared = own[0].filter(s => own.every(o => o.includes(s))), hand = own.filter((_, i) => !all[i].querySelector('[data-place]')), base = own.filter(o => !hand.includes(o)); return [own.length, base.length, new Set(hand.map(o => o.length - shared.length)).size, new Set(own.map(o => o.at(-2))).size, base.every(o => o.length > shared.length + 1 && !o.some(s => !shared.includes(s) && foreign.has(s)))]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual(drawnByBase(look, 'dial') ? [29, 21, 1, 29, true] : [29, 0, 1, 17, true]); // what the base draws has a drawing for each of the 21
+    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual(drawnByBase(look, 'dial') ? [29, 29, 0, 29, true] : [29, 0, 1, 17, true]); // what the base draws has a drawing for each of the 29, and nothing by hand is left
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -139,8 +139,11 @@ test('a look draws on the tile again after a change of look and of mode: the pic
   await expect.poll(async () => (await inks()).light).toBeGreaterThan(dark.light + 100);
   await expect.poll(async () => (await inkOn(page)).filter(n => n > 50).length, 'the handpan and the harmony pad; the touch pad draws only a finger').toBe(2);
   await theme(page, 'esc').click();
-  await expect(page.locator('.played canvas:not([data-el="ball"])'), 'the radar, the bloom and the strip, which each look draws on a canvas').toHaveCount(3);
-  await theme(page, 'portfolio').click();
+  // each look draws these three on a canvas. That of the base comes with its first picture, so each is seen first
+  for (const part of ['radar', 'bloom', 'strip']) { await see(page, part); await expect(page.locator(`.played [data-cell="${part}"] canvas`), part).toHaveCount(1); }
+  await expect(page.locator('.played canvas:not([data-el="ball"])'), 'and no other one').toHaveCount(3);
+  await see(page, 'handpan');
+  await theme(page, 'rdr').click(); // back from a look with no canvas on the handpan
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
 });
 
@@ -153,7 +156,7 @@ test('near but not in view while the looks change fast: a look that draws on a c
     await near(page);
     await expect.poll(() => dress(page), last).toBe(dressOf(last));
     // the touch pads of rdr and of the portfolio draw on their canvas only under a finger
-    await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([true, true]);
+    await expect.poll(async () => { const all = await inkOn(page); return [all.length > 0, all.filter(n => n > 400).length >= all.length - +['rdr', 'portfolio'].includes(last)]; }, { message: `${last}: a canvas is empty` }).toEqual([!drawnByBase(last, 'handpan'), true]); // the base has no canvas on the pads and the handpan: CSS draws them. Those that it has are asked in the next line
     for (const part of ['radar', 'bloom', 'strip', 'sphere-swap']) { await see(page, part); await expect.poll(async () => (await inkOn(page, `.played [data-cell="${part}"] canvas`))[0], { message: `${last}: the ${part} is empty` }).toBeGreaterThan(300); }
   }
 });
@@ -280,7 +283,7 @@ for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony 
   await expect(page.locator('#compare-list > li > .one [data-part="touch-pad"]')).toHaveCount(LOOKS.length);
   expect(new URL(page.url()).searchParams.get('part')).toBe(pad);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), s = root.querySelector('[data-el="surface"]')!.getBoundingClientRect(), low = [...root.querySelectorAll('[data-el="lane"]')].map(l => l.getBoundingClientRect().height);
-    return { dress: root.querySelector('[data-part]')!.className, words: [...root.querySelectorAll('[data-el$="-label"], [data-el="now"], [data-el="next"]')].map(w => w.getBoundingClientRect().width > 4 ? w.textContent : 'not seen').join(), place: [s.x - box.x, s.y - box.y, s.width / box.width, s.height / box.height].map(v => Math.round(v * 100) / 100).join(), low: low.length ? Math.min(...low) >= 16 : true }; }));
+    return { dress: root.querySelector('[data-part]')!.className, words: [...root.querySelectorAll('[data-el$="-label"], [data-el="now"], [data-el="next"]')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left) /* as one reads them */.map(w => w.getBoundingClientRect().width > 4 ? w.textContent : 'not seen').join(), place: [s.x - box.x, s.y - box.y, s.width / box.width, s.height / box.height].map(v => Math.round(v * 100) / 100).join(), low: low.length ? Math.min(...low) >= 16 : true }; }));
   expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, pad), words: pad === 'touch-pad' ? 'Edge,Tone' : 'D,A', place: tiles[0].place, low: true })));
   const third = page.locator('#compare-list > li').nth(3), s = third.locator('[data-el="surface"]');
   await s.scrollIntoViewIfNeeded();
@@ -343,10 +346,10 @@ test('the ball and the thread have the garden of the page in each look: the ball
   await to(ball);
   await expect.poll(() => ball.evaluate(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'the tile is in view').toBe(true);
   // when it is red it says how far it came: dressed by the page, filled, measured, drawn
-  await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true });
+  await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className || !!c.querySelector(':scope > [data-place]') /* by the base */, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true });
   const day = await light();
   await page.locator('#mode').click();
-  await expect.poll(async () => (await light()).light).toBeLessThan(day.light - 100);
+  await expect.poll(async () => Math.abs((await light()).light - day.light)).toBeGreaterThan(40); // the ball of the base is seen through, so what counts is its points, and the colours of the groups are there by day and by night. A canvas that is not drawn again gives 0
   await ball.locator('[data-el="list"]').evaluate((l: HTMLElement) => (l.children[3] as HTMLElement).click());
   const name = await ball.locator('[data-el="title"]').textContent();
   await to(thread);
@@ -418,7 +421,7 @@ test('what the base draws has the values of its own theme, in each look with a t
     }
     expect(new Set(got.map(g => g.value)).size, `${look}: one theme on all of them`).toBe(1); expect(got[0].value, look).not.toMatch(/^\||\|\||\|$/); seen[look] = got[0].value; looked += got.length;
   }
-  expect(looked).toBe(4 * 21); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
+  expect(looked).toBe(4 * 29); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
 });
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -693,8 +696,8 @@ test('a change of the mode in esc, which holds its colours back for 0.7 s: at re
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   const c = page.locator('.played [data-cell="bloom"] canvas');
   await see(page, 'bloom');
-  /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
-  const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
+  /** The light of the line that was played, 12 px before the playhead: white by night, the dark ink by day. */
+  const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60) dark++; } return [dark > 6, white > 6]; });
   await expect.poll(light, 'night').toEqual([false, true]);
   await drawnAfter(page, 1000);
   await page.locator('#mode').click();
@@ -875,7 +878,7 @@ test('esc has its colours in the first frame in which an instrument is seen, aft
   await page.emulateMedia({ colorScheme: 'dark' });
   // the colour of a word and the shadow of a field, from the frame in which the tile has its look and for a second
   const watch = (where: string, start: string) => page.evaluate(async ([where, start]) => {
-    const find = () => where === 'board' ? [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).map(d => d.shadowRoot?.querySelector('.lagoon')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('.lagoon');
+    const find = () => where === 'board' ? [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).map(d => d.shadowRoot?.querySelector('[data-cell="handpan"] > [data-place]')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('[data-cell="handpan"] > [data-place]'); // the base draws it, and ram does it by hand
     if (start === 'scroll') document.getElementById('group-music')!.scrollIntoView(); else if (start) (document.querySelector(start) as HTMLElement).click();
     const seen = new Set<string>(), from = performance.now();
     while (performance.now() - from < 1300) { await new Promise(requestAnimationFrame); const field = find()?.querySelector('[data-el="field"]:not([data-centre])'); if (field) { const s = getComputedStyle(field); seen.add(`${s.color} ${s.boxShadow}`); } }

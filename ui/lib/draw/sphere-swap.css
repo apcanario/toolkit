@@ -1,0 +1,5 @@
+/* The default drawing of the two spheres: the button over the small one is a ring, and its name stands under it. */
+[data-part="sphere-swap"] > [data-el="swap"] { min-width: 0; border-radius: 50%; background: none; box-shadow: none; font: inherit; letter-spacing: normal; text-transform: none; border: var(--a-hair) solid transparent; color: var(--a-ink); cursor: pointer; } @media (hover: hover) { [data-part="sphere-swap"] > [data-el="swap"]:hover { border-color: var(--a-edge); } } [data-part="sphere-swap"] > [data-el="swap"]:active { border-color: var(--a-ink-loud); border-width: 3px; }
+[data-part="sphere-swap"] [data-el="to"] { width: max-content; padding: 0 5px; border-radius: var(--a-corner-word); background: var(--a-over); color: var(--a-ink); font: 400 var(--a-size-small)/20px var(--a-font); }
+[data-part="sphere-swap"] > [data-el="swap"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+[data-part="sphere-swap"] > [data-el="said"] { color: inherit; font: inherit; }

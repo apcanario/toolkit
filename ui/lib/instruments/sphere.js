@@ -8,6 +8,8 @@
 //   part.addEventListener('partchange', e => { const { phase, id, point } = e.detail; … });   select(part, id), focus(part, id), groups(part, ids): the app itself
 import { all, define, give, idOf, isControlled, isOff, named, partOf, send, set, write } from '../core.js';
 import { noThrow } from '../strokes.js';
+import { drawnBy, hears, inksOf } from '../draw/ink.js';
+import { plain } from '../draw/sphere-ink.js';
 import { drawings, still } from './frames.js';
 
 const PART = 'sphere', TAU = Math.PI * 2, GOLD = 2.39996;
@@ -110,7 +112,7 @@ export function fill(part, { points, links = [], groups: list = [], words = {}, 
   part.removeAttribute('data-over');
   dressed(w, was);
   eyes.observe(part);
-  if (!lookOf(part)) dress(part, {});
+  if (!lookOf(part)) dress(part, OPEN);
   const again = i => i >= 0 ? index.get(was.points[i].id) : undefined, kept = again(was?.chosen), at = again(was?.active);
   if (was?.chosen >= 0) { w.title = was.title; w.note = was.note; w.back = was.back; w.chosen = 0; if (kept === undefined) unchoose(w); }
   // a flight goes on to where it went, and the arcs that have grown out stay
@@ -594,6 +596,7 @@ function pace(w, gap, cost) {
 }
 const rooms = new WeakMap(), measured = stage => { const room = { W: stage.clientWidth, H: stage.clientHeight }; if (room.W && room.H) { rooms.set(stage, room); resized.observe(stage); } return room; };
 const resized = new ResizeObserver(list => { for (const { target } of list) { const was = rooms.get(target), room = { W: target.clientWidth, H: target.clientHeight }; if (was?.W === room.W && was.H === room.H) continue; rooms.set(target, room); const part = target.closest(`[data-part="${PART}"]`); if (part) paint(part); } });
+const OPEN = { frame() {} }; // nobody gave a drawing: the base is asked for one
 const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   const w = worlds.get(part), stage = named(part, 'stage'), canvas = named(part, 'ball');
   if (!w || !stage || !canvas) return false;
@@ -605,6 +608,9 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // a change of look: the small ball of two, and one that is more than half out of view, come one frame after the others, so that the tap is answered sooner
   if (w.fresh && w.drawn && !w.waited && (w.spot?.q === 1 || !w.most)) { w.waited = true; return true; }
   w.waited = false;
+  // nobody gave it a drawing: the base draws it, or the draw.js of the theme. That is asked with each change of look, and not in each frame
+  if (on.look === OPEN && (w.fresh || w.based === undefined)) w.based = drawnBy(part, PART, plain, () => fresh(part)) ?? null;
+  const look = on.look === OPEN ? w.based ?? OPEN : on.look;
   w.drawn = true; // with less motion the browser can say late that it is in view: the picture is there already
   const { spot } = w;
   // a small ball in a corner goes a hair in each frame: a few pictures in a second are enough
@@ -619,7 +625,7 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   // how near a hand has brought it is gone before the ball is half on its way: there the two pass each other
   const real = spot ? R0 + R1 * (w.zoom * beat - 1) * Math.max(0, 1 - 2 * spot.q) : R0 * w.zoom * beat;
   // a ball that is far off is a large one, seen small: its lines get thin with it. A look that stands on whole dots says `whole`, and gets b.small instead
-  const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = on.look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
+  const small = spot ? clamp((spot.q - SEEN) / (1 - SEEN), 0, 1) : 0, far = look.whole ? 1 : 1 + (FAR - 1) * small, R = real * far;
   if (w.grip !== R1) { w.grip = R1; part.style.setProperty('--sphere-grip', `${Math.round(R1 * 2.2)}px`); }
   // W and H are the room round the middle of the ball, to its farther sides
   Object.assign(b, { W: (W + 2 * Math.abs(cx)) * far, H: (H + 2 * Math.abs(cy)) * far, cx, cy, R1, small, k: Math.min([2, 1.5, 1.25, 1][w.fresh ? 3 : slow], devicePixelRatio || 1), R, R0: R0 * far, zoom: w.zoom, dim: w.dim, chosen: w.chosen, active: w.active, still: calm, held: held > 0, slow });
@@ -634,21 +640,22 @@ const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, py); g.setTransform(b.k / far, 0, 0, b.k / far, px / 2 + cx * b.k, py / 2 + cy * b.k); g.globalAlpha = 1;
   // the first frame of a look is a quick one, for a change of look waits for it: less is drawn, and the names come in the next one
   const quick = w.fresh; b.slow = quick ? 3 : slow; w.fresh = w.building = false;
-  const more = on.look.frame?.(part, b, calm, now);
+  const more = look.frame?.(part, b, calm, now, () => { hears(canvas, () => fresh(part)); return inksOf(canvas); });
   const waits = !quick && name(w, held > 0);
   pace(w, gap, performance.now() - begun);
   const goes = moves || spot?.moving || opening || (w.tip && !calm && now - w.tip.at < ARC + 50) || more || w.building || quick || waits || (!calm && w.chosen >= 0);
   if (!goes) { w.last = 0; if (w.slow && !held) { w.slow = 0; w.frames = 0; return true; } }
   return goes;
 });
-/** Put the drawing of a look on a part: { frame(part, ball, still, now) }. Gives back off(). */
+/** Put a drawing on a part: { frame(part, ball, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
 export function wear(part, look) {
-  const w = worlds.get(part), fresh = () => { if (w) { w.wide.fill(0); w.large = null; w.open = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } };
-  fresh();
+  fresh(part);
   // a face can still be on its way: then the names are measured again. The question alone makes the browser work out the page, so it waits until the change is over
-  setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(fresh); }, 200);
-  return dress(part, look);
+  setTimeout(() => { const { fonts } = part.ownerDocument; if (part.isConnected && fonts?.status === 'loading') fonts.ready.then(() => fresh(part)); }, 200);
+  return dress(part, look?.frame ? look : OPEN);
 }
+/** All that hangs on the look is worked out again. */
+function fresh(part) { const w = worlds.get(part); if (w) { w.wide.fill(0); w.large = null; w.open = null; w.fresh = true; w.tags.clear(); w.plates.clear(); w.wides.clear(); named(part, 'names')?.replaceChildren(); paint(part); } }
 
 // ---- a place that another part gives the ball: two balls in one stage (sphere-swap.js, which says it with the event `sphereplace`) ----
 const spots = new WeakMap(), SEEN = 0.4, FAR = 2.3; // the way to the corner on which the names are gone; how much larger a small ball is drawn, before it is made small

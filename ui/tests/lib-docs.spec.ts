@@ -528,8 +528,8 @@ test('the steps for an agent draw an instrument that answers', async ({ page }) 
   const field = page.locator('[data-part="handpan"] [data-el="field"]').nth(2);
   await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' });
   await expect(field).toHaveAttribute('data-hit');
-  // in this theme the script draws on a canvas: with no wear() it is blank
-  await expect.poll(() => page.locator('[data-part="handpan"] canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some(v => v > 0))).toBe(true);
+  // the instrument draws the hit itself, and the steps ask for no wear()
+  expect(script).not.toContain('wear('); expect(await field.evaluate(e => e.getAnimations({ subtree: true }).map(a => (a.effect as KeyframeEffect).pseudoElement))).toContain('::after');
 });
 test('an old address with a place goes on to where that stands now', async ({ page }) => {
   for (const [old, now] of [['index.html#music', 'components.html#music'], ['index.html#states', 'components.html#states'], ['index.html#parts', ''], ['install.html#make-it-yours', 'first-component.html#make-it-yours'], ['install.html#which-parts-there-are', 'install.html#which-components-there-are'], ['install.html#in-an-app-that-draws-its-own-state-react-preact', 'frameworks.html#react-and-preact'], ['parts/tabs.html#looks', '']]) {

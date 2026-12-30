@@ -17,9 +17,11 @@ HERE = Path(__file__).resolve().parent
 
 
 def by_hand(folder: Path) -> dict:
-    """The two parts that the base draws in the four since AR-22.3: this page keeps the drawings by hand."""
+    """The parts that the base draws in the four since AR-22.3 and AR-22.4: this page keeps the drawings by hand."""
     old = HERE.parent / "ar-22" / "by-hand" / folder.name
-    return {p: {"html": re.sub(r"\s*\n\s*", "", (old / f"{p}.html").read_text("utf-8")), "css": board.small((old / f"{p}.css").read_text("utf-8"))} for p in PARTS if (old / f"{p}.css").exists()}
+    # the two spheres of one place take the drawing of the sphere, as in read_played() of board_build.py
+    line, held = lambda p: re.sub(r"\s*\n\s*", "", (old / f"{p}.html").read_text("utf-8")), lambda p: ["sphere"] if p == "sphere-swap" else []
+    return {p: {"html": line(p).replace('<div data-el="sphere"></div>', line("sphere")), "css": board.small("\n".join(board.for_document((old / f"{n}.css").read_text("utf-8"))[1] for n in [*held(p), p]))} for p in PARTS if (old / f"{p}.css").exists()}
 
 
 def other(step: str):
@@ -91,7 +93,7 @@ def page() -> str:
             head.append(pan.faces(folder, css))
             tokens = board.small(board.tokens_css(folder, True) + board.for_document(css)[1])
             cells.append(f'<figure data-look="{folder.name}"><figcaption>{WORDS.get(folder.name, folder.name)}</figcaption>{"".join(cell(folder.name, p, drawn[p], lib, tokens) for p in PARTS)}</figure>')
-            script.append(module(folder / "instruments" / "sphere.js", f"{folder.name}_sphere"))
+            script.append(module(next(f for f in (folder / "instruments" / "sphere.js", HERE.parent / "ar-22" / "by-hand" / folder.name / "sphere.js") if f.exists()), f"{folder.name}_sphere"))
             names.append(f'{folder.name}: ${folder.name}_sphere.look')
         if cells:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')

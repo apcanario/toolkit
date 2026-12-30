@@ -146,3 +146,5 @@
 /* the step that sounds now is the red body */ [data-part="step-grid"] [data-el="step"][data-now]::after { border-color: var(--red); }
 /* AR-31, coloured code: the soft ground of the look, a hairline round nothing but the edge in ink, and the one red for the words that lead */
 :root { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }
+/* AR-22.4: the notes of a handpan are under 18 px on a phone, and thin letters are not read there */
+[data-part="handpan"] { --a-weight-note: 400; }

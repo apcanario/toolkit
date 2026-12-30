@@ -142,3 +142,5 @@
 /* layout: a key goes in a little under the hand, as each key of this look */ :is([data-part="task-cards"], [data-part="facets"], [data-part="ladder"], [data-part="find-all"], [data-part="work-steps"], [data-part="line-in-place"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="language"], [data-part="trail-reader"], [data-part="picked-card"], [data-part="thread"], [data-part="filter-rail"]) :is(button, summary):active:not(:disabled, [aria-disabled="true"], [data-play]) { scale: var(--press-scale); }
 /* AR-31, coloured code: an opaque dark or light glass, and the accent for the words that lead */
 :root { --a-source-keyword: color-mix(in srgb, var(--accent) 75%, var(--fg)); --a-source-edge: var(--accent); }
+/* AR-22.4: at the lowest value the way alone says where the slider goes, so it is stronger than under a full part */
+[data-part="slider"]:not([data-ticks]) { --a-way: color-mix(in srgb, var(--fg) 58%, transparent); }

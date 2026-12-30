@@ -11,8 +11,8 @@ The 74 on the day of the plan had eight in them that AR-21.4 moved: `field`, `se
 | **1, done in AR-22.1:** the same in the four themes but for the outer box | 20 | `contents`, `continue`, `copy`, `drawer`, `edit-list`, `fit`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `questions`, `reader`, `slider-ticks`, `table`, `theme`, `tick-row`, `wide`; `bands`, `breath-ring`, `halo` |
 | **2, done in AR-22.2:** standard components with ornaments or other classes, and `tabs` | 13 | `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tabs`, `tiles`, `toast` |
 | **3, done in AR-22.3:** instruments with other classes or ornaments | 21 | `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps` |
-| **4:** the elements in another order | 3 | `card`, `pager`, `slider` |
-| **4 too:** what draws with a script | 9 | `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip`, `touch-pad` |
+| **4, done in AR-22.4:** the elements in another order | 3 | `card`, `pager`, `slider` |
+| **4 too, done in AR-22.4:** what draws with a script | 9 | `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip`, `touch-pad` |
 
 - **`scenes` and `strip` were in the 22 of part 1 and in the 8 instruments of the last part.** Their markup is the same in the four themes, and a script draws them, so a base of CSS alone gives them nothing. The row says not to touch the instruments. They wait for part 4, and part 1 has 20.
 - **Easy ones in part 3:** 17 of the 21 have the same markup in the four; only the class of their outer box differs (`cited-answer`, `facets`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader`, `work-steps`). Their drawing is in few files: `reading.css`, `book.css`, `tasks.css`.
@@ -223,6 +223,93 @@ The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, a
 - **Four finds that were known are gone,** for the base draws those parts now: the label of `dial` and `fader` on the value in esc, the list under `trail-reader` in esc, and the label of `queued-switch` in portfolio (`ui/forced-cut.json`). `ui/fronts/rcl/forced.css` is gone too: it had rules for the old step grid alone.
 - **Two repairs of the check:** a section that grew by a part of a pixel moved the letters under it, and that counted for a state that is drawn. The same with a day of `month` that stood at half a pixel: red on GitHub alone, with a newer browser, so the cause is a reading of the numbers and was not made to happen here. And words of a list that scrolls under a solid sheet are not words on words.
 - **One planted fault has another place:** no control in grv hangs on the line round a `button` at rest any more. The fault takes the rule for what is on and cannot be changed. There are ten, as before.
+
+## Part 4: before and after
+
+The last twelve: `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip`, `touch-pad`, and with them `slider`, `pager` and `card`. So the 74 have moved, and `test_each_component_has_moved` in `ui/test_base.py` holds that: each markup of the library has a drawing in the base, and the four themes have no folder `markup/` and no folder `instruments/`.
+
+### Which canvas costs most
+
+Measured first, on main de13384a, at CPU 6x and 390 px: the time of one picture in ms, the middle one and the worst.
+
+| | rcl | esc | portfolio |
+|---|---|---|---|
+| `sphere` | 1.9, 13 | 3.2, 6.6 | 2.8, 7.9 |
+| `sphere-swap` | 4.8, 12.2 | 5.7, 10.6 | 5.3, 20.3 |
+| `handpan` | a hit 15.3 | a hit 3.7 | 4.8, 31.9 |
+| `touch-pad` | 1.3, 4.4 | none | 0.1, 3.2 |
+| `radar` | 2.3 | not seen | 2.1, 2.8 |
+| `strip` | 0.1, 3 | 0.9, 3 | 0.1, 5.7 |
+
+The ball costs most, for it is the one that is drawn in each frame at rest. So:
+
+- **The plain ball** is few paths and one picture for all its small points: no skin and no light.
+- **The two pads and the handpan have no canvas.** CSS draws them, and a hit is one animation of the browser.
+- **The radar, the bloom and the strip** draw when the app says so, and one time more when the look changes.
+
+`ui/tests/swap.spec.ts`, a change of look at CPU 6x with the part in view, in ms, corrected, 200 are allowed: the ball rcl 124, esc 128, portfolio 134, grv 129; the two balls 130, 133, 137, 136; the radar 91, 108, 97, 108.
+
+### How the base draws on a canvas
+
+- **Who draws** stands in the CSS: `--ink: var(--a-ink-by)` in `draw/<part>.css`. `plain` is the base (`draw/<part>-ink.js`), `theme` the `draw.js` of the theme: `export const instruments = { radar: { frame(part, view, still, now, pen) { … } } }`. Markup that a theme drew by hand, in a `[data-cell]`, has no `--ink`, and there `wear()` alone counts, as in 0.4.0.
+- **The inks are properties of the canvas itself** (`color`, `fill`, `stroke` and five more), made of the names `--a-...`. So the browser works out each mix of colours, and the script reads them when it draws.
+- **A change is heard by a transition of 1 ms.** Another theme, another mode and a name that an app writes start one, also in a shadow root, and its start asks for one picture. Lost: to watch the attributes of the page, for that does not see a new sheet or a new value; and to ask in each frame, for at rest nothing runs.
+- **The colour that is loud on a canvas** has names of its own, `--a-ink-loud` and `--a-ink-loud-edge`, for a canvas takes no picture as a colour. The orange of portfolio and grv is too pale alone on the light ground, so it has an edge of ink there.
+
+### The pictures
+
+`same-4.json` has all of it: 11 components, 624 pairs of pictures (`SLICE=4`), counted as for part 1: how many of a hundred pixels differ by more than 8 steps of 255, at rest, 358 px. In esc both sides stand on one flat ground. 0 pairs are equal to the last pixel. `scenes` has no pictures: what it shows is of the app.
+
+| | rcl, light | esc | portfolio | grv | rcl, dense | esc | portfolio | grv |
+|---|---|---|---|---|---|---|---|---|
+| `bloom` | 98.9 | 84.5 | 97.4 | 100 | 98.9 | 84.5 | 97.4 | 100 |
+| `card` | 53 | 90.9 | 57 | 99.5 | 62.2 | 91 | 65.3 | 99.6 |
+| `handpan` | 78.9 | 94.4 | 85.6 | 98 | 78.6 | 94.4 | 85.7 | 98 |
+| `harmony-pad` | 82.7 | 89.9 | 84.4 | 99.9 | 82.7 | 89.9 | 84.5 | 99.9 |
+| `pager` | 99.8 | 17.5 | 93.3 | 99.8 | 99.8 | 15.9 | 94.6 | 99.8 |
+| `radar` | 99.2 | 92.3 | 99.2 | 99.9 | 99.2 | 92.3 | 99.2 | 99.9 |
+| `slider` | 99.4 | 46.5 | 96.1 | 98.5 | 99.5 | 46.1 | 96.2 | 98.4 |
+| `sphere` | 96.5 | 40.6 | 95.1 | 97.9 | 96.5 | 40.5 | 95.3 | 97.9 |
+| `sphere-swap` | 95.3 | 54.7 | 94.6 | 95.5 | 95.3 | 54.7 | 94.8 | 95.5 |
+| `strip` | 98.4 | 84.6 | 97.6 | 99.7 | 98.4 | 84.6 | 97.6 | 99.7 |
+| `touch-pad` | 19.5 | 94.5 | 26.2 | 99.8 | 19.4 | 94.5 | 26 | 99.8 |
+
+The pictures: `4-<theme>-light.jpg` and `4-<theme>-dark-dense.jpg` on a phone, `4-<theme>-light-1024.jpg` and `4-<theme>-dark-1440.jpg`. What went away: `ornaments.md`.
+
+**Differences in all four, each on purpose**
+
+- **`sphere`, `sphere-swap`:** the ball is flat, with no light, no land and no ring. A point has the sign of its group and not only its colour. A name stands on a ground. The groups go on in a second row when they have no room; before, the row was cut at the edge.
+- **`handpan`:** each field is a disc with an edge. A hit is a disc in the field that gets smaller and goes, a ring when the app played it. The octave is 14 px or larger.
+- **`touch-pad`:** a line through each value and a point where they meet. Each number stands beside its name.
+- **`harmony-pad`:** one frame with a cell for each note. A note of the chord has a bar at its edge. An arrow stands for the word "next".
+- **`radar`:** thin rings, a short tail behind each dot, a mark is a ring and is full when it is on. **`bloom`:** each line has the ink; the one that is picked has the loud colour and is thicker. **`strip`:** a thin line with strokes; the bass is a ring.
+- **`slider`:** the name and the value stand over the way, and the value goes under the name when it has no room. The value has the size of a value and not of a title. **`pager`:** a key at each side, the number between them. **`card`:** a box as high as its words, with one edge.
+- **Dense is dense,** also in `slider`, `pager` and `card`.
+
+**In one theme**
+
+| Theme | What |
+|---|---|
+| rcl | No globe behind a card, a pager, a slider, a handpan and a pad. The notes of the strip are red and were black. The small fact of a card stands last and stood first |
+| esc | No glass, no water and no wave. A card has the colour of a sheet. The names are upright and were italic |
+| portfolio | No land and no cross. The words of a pad and of a harmony pad are as the app wrote them, and were in capitals. The keys of the pager have a thin sign, and had an orange arrow |
+| grv | No dark window under a radar, a bloom, a pad, a pager and a strip. The voices have one ink, and had one colour each. Words are as the app wrote them |
+
+### What the checks found
+
+- **The octave on a field under a hand** had 4.4 to 1 in rcl and grv. It has the ink there now.
+- **In `eightbit` two groups of a ball were cut at 390 px.** They go on in a second row, in each theme.
+- **A name and its value lay on each other** in a slider of 158 px. The value goes under the name.
+- **The way of the slider in esc** had 2.0 to 1 at the lowest value. It is stronger now.
+- **A step of the chord on the strip** was too much like the other steps with no colour. It is longer and 2 px wide.
+- **The old pictures were wrong first:** the script dressed one field of eight and one ball of two, the same trap as in part 3. `spread()` of `dump.py` knows them now.
+- **The front check** took a line for a screen reader, in a box of one pixel, for a word that is cut. It leaves out such a box now, and only such a one.
+
+**What the review found,** and it is repaired: with forced colours, and the page in the other mode than the system, the names on the pads could not be read. What changed while a part was not displayed was lost for its canvas. An update took `look/radar.js` away from an app that imports it: `take.py` leaves a file there now that draws nothing. The picture of the base stood on under a drawing of the app. A colour of a group alone was not seen on the ball.
+
+**One planted fault of the check for forced colours has another place:** the arrow of the `pager` in portfolio was all that one saw of that key. The key of the base has an edge too, so it is seen without its arrow. The fault takes the ring of a mark of the `radar` now, which has nothing else. There are ten, as before.
+
+**Known, and there before:** at 320 px a mark of the radar goes 2 px out of its tile on the board. The check says the same of main.
 
 ## Not seen
 
