@@ -14,9 +14,9 @@ python3 take.py --look scifi --into lib
 
 It writes in `lib/look/`, and in the lock. What you do next depends on the component. Look at its markup in your page, and at its file in `lib/look/markup/`:
 
-**Neither begins with `<div data-cell`:** nothing to do. This component has one markup for all themes but `rstr`, so your page and your script stay as they are. So it is for most components of an app, as `button`, `tabs`, `sheet`, `work-table`, `form`, `menu` and `top-bar`. An app of 20 of them: `ui/example/` in the source.
+**Neither begins with `<div data-cell`:** nothing to do. This component has one markup for all themes but `rstr`, so your page and your script stay as they are. So it is for each component. An app of 20 of them: `ui/example/` in the source.
 
-**One of the two begins with `<div data-cell`:** each theme draws it in its own way, and has its own markup, as `slider`, `pager` and `card`. For these:
+**One of the two begins with `<div data-cell`:** it is `rstr`, which draws each component in its own way, or markup of a version before 0.7.0. Then:
 
 1. Copy the markup of each one from `lib/look/markup/` into your page again, in the place of the old one. Until then it looks broken.
 2. Write your words again, and each `value`, `id`, `aria-label`, `min` and `max` that was yours. Delete again what you deleted from the demo. Your script stays as it is.

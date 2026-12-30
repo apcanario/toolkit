@@ -15,7 +15,7 @@ Open `http://localhost:8000`. Then another theme:
 python3 ../toolkit/ui/take.py --look tube --into lib
 ```
 
-It writes in `lib/look/`, and in `lib/lock.json`. At its end it names two files with another markup, `sheet` and `toast`. They are here for their script alone, so there is nothing to do: `index.html`, `app.css` and `app.js` stay as they are, for they know no theme: `app.css` says where things stand, and takes its colours and letters from the names of the base (`--a-page`, `--a-ink`, `--a-font`).
+It writes in `lib/look/`, and in `lib/lock.json`. There is nothing more to do: `index.html`, `app.css` and `app.js` stay as they are, for they know no theme: `app.css` says where things stand, and takes its colours and letters from the names of the base (`--a-page`, `--a-ink`, `--a-font`).
 
 **A theme of your own** begins with the values of one that is there. Put them after `look.css`, in a file of yours:
 

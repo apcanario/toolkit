@@ -6,8 +6,10 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
+- **Get the new `take.py` first:** `curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.7.0/ui/take.py`. The one of 0.6.0 stops at this version and changes nothing. With a clone or a download, take the new folder.
+- **45 components need their markup in your page again, one time,** in each theme but `rstr`. `python3 take.py --tag ui-v0.7.0 --into lib` updates the files and names each markup that is another one. The three groups are below. In `rstr` it names four files, and your page stays as it is.
 - **A cell with `data-long` in `work-table` is whole from the start** when the table has no button `whole`: its column takes the free room and the words wrap. With the button nothing changes. Rows can be higher.
-- **There are 8 px between two things to press** in `top-bar`, `side-nav`, `menu`, `toolbar`, `pagination`, `work-table`, `dialog`, `side-panel` and `small-question`. Set `--a-press-gap` for another space.
+- **There are 8 px between two things to press** in `top-bar`, `side-nav`, `menu`, `toolbar`, `text-editor`, `pagination`, `dialog`, `side-panel`, `small-question` and the tables. They can be higher, and `pagination` can take one line more on a phone. Set `--a-press-gap` for another space.
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
   - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
   - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
@@ -17,6 +19,8 @@ What is new for a person who uses the library, the newest version first. The for
 - **Twelve more have one markup in 14 themes,** all but `rstr`: `slider`, `pager` and `card`, and the instruments `bloom`, `handpan`, `harmony-pad`, `radar`, `scenes`, `sphere`, `sphere-swap`, `strip` and `touch-pad`. For them it is as for the twelve above: copy them into your page again. With them each component that all themes share has one markup.
   - An instrument draws itself now, in the colours of your theme, and again when the theme, the mode or a name changes. Take out `import { look } from './lib/look/radar.js'` and `wear(part, look)`. `wear()` stays for a drawing of your own.
   - In `rcl`, `esc`, `portfolio` and `grv` these scripts draw nothing any more. If you had them, `take.py` leaves a file that says so, and your script goes on.
+- **In `rcl`, `esc`, `portfolio` and `grv` the names of the theme's own colours and sizes are gone from `[data-cell]`,** as `--teal` in `grv`. The same value is there as `--theme-teal`. A colour of the new markup is changed with a name that begins with `--a-`.
+- **All themes but `rstr` draw these 45 outside a `data-cell` too.** If you wrote CSS of your own for one of them there, the theme draws over it. Say it with the names that begin with `--a-`, or write `!important` in your rule.
 - **Three things to know when you copy the first twelve:**
   - A button says what it is: `data-kind="main"`, `"danger"` or `"quiet"`, and `data-sign="play"` or `"cross"` in the place of words. Before, that was a class.
   - They are as high as what is in them, and no longer 230 px. Take out a height that you gave to `[data-cell="tabs"]` or another of them.
@@ -25,6 +29,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **Components for React 18 and 19:** all 165, with their types. `take.py --react` brings them, in `lib/react/`. How: `docs/frameworks.md`, "React".
 - **One menu on a phone:** `data-menu="<id of a side-nav>"` on a fold of `top-bar` takes its places out of the bar while that menu lies over the page, and `data-over` on a group of `side-nav` shows them there. `data-sign="menu"` draws a tool of the bar as three lines.
 - **"Your own" in "Make your kit":** set your colours, corners, spaces and typeface, and take every component in them. The theme is one file, `look/theme.css`, with its typeface in `look/fonts/`: put another one in its place, and your page stays as it is.
 - **A setting in a `row` shows its value,** a `breath-ring` can hold a level, a `handpan` can light the whole field that is hit (`data-hit-as="plate"`), and the items of a `choice` can have a picture.
@@ -45,8 +50,16 @@ What is new for a person who uses the library, the newest version first. The for
   - `take.py --look ./my-look`: a theme in a folder of your own goes into your app as one of the library does.
 - **A component from words alone:** `make()` of `dialog`, `combobox` and `breadcrumbs` writes the markup, and you put it into the page. The words go in as text, never as HTML. Markup by hand works as before. How: `docs/first-component.md`, "With no markup at all".
 
+### Changed
+
+- **`rcl`, `esc`, `portfolio` and `grv` have large titles, a main button of their own and one ornament each.** Your markup stays. A main button is large where it stands alone in the page or in a sheet; in `portfolio` its words are in capitals, and in `grv` it is violet in a form.
+- **`questions` has a plus and no arrow** in `rcl` and `portfolio`.
+
 ### Fixed
 
+- **In Safari a table with columns that stay** went to the side when something in such a column got the focus.
+- **`handles`:** a box that was hidden, written and shown again before a picture came lay outside its work.
+- **The link past the navigation in `top-bar`** leaves a link to another page to the browser, and finds an id with a `%` in it.
 - **Large text.** With text at 200 % no word is cut in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
 
 ## [0.6.0] - 2026-12-29
