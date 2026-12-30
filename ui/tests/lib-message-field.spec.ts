@@ -47,3 +47,16 @@ test('a screen reader hears one field and its button, and axe finds nothing', as
   await page.keyboard.press('Tab'); await expect(field(page)).toBeFocused(); await page.keyboard.press('Tab'); await expect(page.getByRole('button', { name: 'Send' })).toBeFocused();
   expect((await new AxeBuilder({ page }).disableRules(['page-has-heading-one']).analyze()).violations).toEqual([]);
 });
+
+// The repairs after the blind review of AR-33.
+for (const controlled of [false, true]) test(`an app that keeps the words itself${controlled ? ', with data-controlled,' : ''} empties and fills the field, and calls sync()`, async ({ page }) => {
+  await open(page, controlled ? ONE.replace('data-part="message-field"', 'data-part="message-field" data-controlled') : ONE, { css: CSS }); const one = await high(page);
+  await page.evaluate(() => { (window as any).no = () => true; }); await field(page).fill('line\n'.repeat(5)); await field(page).press('Enter');
+  const put = (text: string) => page.evaluate(text => { const w = window as any; w.one('textarea').value = text; w.sync(w.one('[data-part="message-field"]')); }, text);
+  await put(''); expect(await high(page)).toBe(one);
+  await put('a\nb\nc'); expect(await high(page)).toBe(one + 40);
+});
+test('signs of no width alone are nothing, and Arabic runs from the right', async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await field(page).fill('\u200B\u200D\u2060'); await field(page).press('Enter'); expect(await sent(page)).toEqual([]);
+  await field(page).fill('مرحبا'); await expect(field(page)).toHaveCSS('direction', 'rtl');
+});

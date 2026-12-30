@@ -6,7 +6,8 @@ AR-33 · 2026-12-30 · 06:22 to 07:54 UTC · 83 min, no work from 07:14 to 07:23
 - **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
 - **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
 - **Left out,** for armory has it: a menu on a message, copy, the face of a writer, upload, names with `@`, comments, history.
-- **Tests:** 38 in the browser and 22 planted faults, each found.
+- **After a blind review:** a history that comes, or a list drawn again, is read out to nobody; older messages at the top keep the place; the field follows a value that the app writes, after `sync()`; messages that come fast are all heard; the focus stays when a key goes; "New messages" goes when nothing new is left; Arabic runs from the right; a long name breaks.
+- **Tests:** 52 in the browser and 36 planted faults, each found.
 
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
 TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)

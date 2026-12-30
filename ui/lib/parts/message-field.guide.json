@@ -32,6 +32,8 @@
   "app_gives": [
     "a label that says to whom",
     "a listener for partchange that sends detail.text",
+    "a call of sync() after you set value: you empty the field, or put a text back",
+    "no form round it: the part is a form, and no form stands inside another one",
     "aria-disabled on the button while you cannot take a message",
     "to get the most out of it: a hint that says how a message goes out and how a new line is made"
   ],
@@ -64,6 +66,7 @@
     "on a phone the key for a new line sends: a new line needs a keyboard with a shift key",
     "no file and no picture: take upload beside it",
     "a draft is gone when the page is closed",
+    "after a send Ctrl+Z does not bring the words back",
     "only tried in Chromium",
     "no person has tested it with a screen reader"
   ],

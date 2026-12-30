@@ -34,6 +34,8 @@ Left out, with no part for it: markdown in a message (the words are text), react
 | How are mine told from theirs? | The side, the name, and a soft ground | A colour alone says nothing to some people; two boxes are two boxes too many |
 | Where does the list stay? | At its end, till a person goes up | `flex-direction: column-reverse`: the order of reading and of the markup differ |
 | How does the field grow? | A script sets its height | `field-sizing`: not in each browser, and two ways are two things to test |
+| What is a history, and what is new? | Two or more that come when no known one is left are a history: nobody is told | A sign for "loading" that the app writes: one more thing to forget |
+| Who keeps the place for older messages? | The component | The app: the browser holds it at 1 px and more, and not at 0, which is where a person asks |
 | Keys on a phone | Enter sends, there too | To ask which keyboard it is: a page cannot know |
 
 ## Rules (a) to (g)
@@ -56,6 +58,6 @@ Nothing on the web. The log, the key that composes (`keyCode` 229 in Safari) and
 
 ```
 cd ui && npx playwright test lib-message
-node docs/plans/ar-18/faults-ar33.mjs       # 22 planted faults, each is found
+node docs/plans/ar-18/faults-ar33.mjs       # 36 planted faults, each is found
 node ui/front-check.mjs ui/fronts/{rcl,esc,portfolio,grv} --part message-list,message-field
 ```

@@ -1,6 +1,6 @@
 // Message field: the field to write a message, and its button. It grows with its words; Enter sends, and Shift with Enter makes a new line. While a person composes letters (IME), Enter is theirs.
 // The component tells the app with partchange and sends nothing itself. The rule: parts/message-field.json.
-import { define, isControlled, isOff, named, partOf, send } from './core.js';
+import { define, give, isControlled, isOff, named, partOf, send } from './core.js';
 
 const PART = 'message-field', FIELD = '[data-el="field"]';
 const wide = new WeakMap(); // the field -> what watches its width
@@ -11,9 +11,8 @@ function grow(field) {
   field.style.height = 'auto';
   field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
 }
-function watch(el) {
-  const field = el.querySelector(FIELD);
-  if (!field || wide.has(field)) return;
+function watch(field) {
+  if (wide.has(field)) return;
   let width = -1;
   const sizes = new ResizeObserver(() => { if (field.clientWidth !== width) { width = field.clientWidth; grow(field); } });
   wide.set(field, sizes);
@@ -21,8 +20,14 @@ function watch(el) {
 }
 
 define(PART, {
-  sync(el) { const field = el.querySelector(FIELD); if (field) grow(field); },
-  strokes: watch, // each look at the part comes here, also with data-controlled
+  // each look at the part comes here, also with data-controlled: an app that writes the value calls sync() after it
+  strokes(el) {
+    const field = el.querySelector(FIELD);
+    if (!field) return;
+    give(field, 'dir', 'auto');
+    watch(field);
+    grow(field);
+  },
   gone(el) { const field = el.querySelector(FIELD); wide.get(field)?.disconnect(); wide.delete(field); },
   on: {
     input(e) { const el = partOf(e, PART); if (el && e.target.matches(FIELD)) grow(e.target); },
@@ -40,7 +45,8 @@ define(PART, {
       const field = el.querySelector(FIELD), button = named(el, 'send'), text = field.value.trim();
       field.focus();
       // an app that is busy turns the button off, and the words stay
-      if (!text || field.disabled || field.readOnly || button && isOff(button)) return;
+      // signs of no width alone are nothing too
+      if (/^[\s\p{Cf}]*$/u.test(text) || field.disabled || field.readOnly || button && isOff(button)) return;
       if (!send(el, { text }) || isControlled(el)) return;
       field.value = '';
       grow(field);

@@ -47,11 +47,12 @@
     "ArrowUp, ArrowDown, PageUp, PageDown, Home, End": "scroll the list that has the focus (native)",
     "Enter, Space": "press a button (native)"
   },
-  "rule": "the messages are in your markup, the oldest first, and you add and change them. The list stays at its end for a person who is at its end, also while a message grows and when a message of their own comes. A person who went up stays where they are, and a key says that there are new messages. A screen reader hears a message of another one when it is there, a growing one one time when it is whole, and that one of theirs did not go out. What you put in before the newest one that was there is older, and is not told",
+  "rule": "the messages are in your markup, the oldest first, and you add and change them. The list stays at its end for a person who is at its end, also while a message grows and when a message of their own comes. A person who went up stays where they are, and a key says that there are new messages. A screen reader hears a message of another one when it is there, a growing one one time when it is whole, and that one of theirs did not go out. What you put in before the newest one that was there is older, and is not told; a person who is not at the end keeps what they see. Two or more that come when no known one is left are a history, or a list drawn again, and are not told. A message is known by its node or its data-value. While a person has words marked in the list, it does not move for what grows",
   "sets": [
     "tabindex on the log, when it is missing",
     "the scroll of the log",
     "hidden on sent, waits, failed, again and more",
+    "dir=\"auto\" on by and words, when it is missing",
     "aria-busy on a message that grows",
     "the words of said",
     "data-is on a message that is sent again, and tabindex on it for the focus"

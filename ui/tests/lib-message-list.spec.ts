@@ -23,7 +23,8 @@ const words = (page: Page, value: string, text: string) => page.evaluate(([value
 const is = (page: Page, value: string, state: string) => page.evaluate(([value, state]) => { const li = (window as any).one(`[data-value="${value}"]`); if (state) li.dataset.is = state; else li.removeAttribute('data-is'); }, [value, state]);
 /** All that the line for the ear has said since the last question. */
 const listen = (page: Page) => page.evaluate(() => { const w = window as any, said = w.one('[data-el="said"]'); w.heard = []; new MutationObserver(() => w.heard.push(said.textContent.trim())).observe(said, { childList: true, characterData: true, subtree: true }); });
-const heard = async (page: Page) => { await drawn(page); return page.evaluate(() => (window as any).heard.splice(0) as string[]); };
+/** The line for the ear is written after a short wait of the component. A longer timer that starts later always ends later, so this is no race. */
+const heard = async (page: Page) => { await drawn(page); return page.evaluate(() => new Promise<string[]>(done => setTimeout(() => done((window as any).heard.splice(0)), 300))); };
 const more = (page: Page) => page.locator('[data-el="more"]');
 
 for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 'in the document', () => {
@@ -77,4 +78,77 @@ test('words are words: nothing in a message is run or drawn', async ({ page }) =
 test('a screen reader hears a log, and axe finds nothing', async ({ page }) => {
   await open(page, `<main>${ONE}</main>`, { css: CSS }); await expect(page.getByRole('log', { name: 'Messages with Mill Bakery' })).toBeVisible();
   expect((await new AxeBuilder({ page }).disableRules(['page-has-heading-one']).analyze()).violations).toEqual([]);
+});
+
+// The repairs after the blind review of AR-33: each as an app meets it.
+const top = (page: Page) => page.evaluate(() => Math.round((window as any).one('[data-el="log"]').scrollTop));
+const up = async (page: Page, to = 0) => { await page.evaluate(to => { (window as any).one('[data-el="log"]').scrollTop = to; }, to); await drawn(page); };
+/** Where the message is seen, from the top of the box. */
+const seen = (page: Page, value: string) => page.evaluate(value => { const w = window as any; return Math.round(w.one(`[data-value="${value}"]`).getBoundingClientRect().top - w.one('[data-el="log"]').getBoundingClientRect().top); }, value);
+const focused = (page: Page) => page.evaluate(() => { const e = (window as any).root.activeElement; return e?.dataset.value ?? e?.dataset.el; });
+/** The app writes many at once: a history, or older ones before the first. */
+const many = (page: Page, count: number, first = false) => page.evaluate(({ count, first }) => {
+  const list = (window as any).one('[data-el="list"]'), items = Array.from({ length: count }, (_, i) => { const li = document.createElement('li'); li.dataset.el = 'message'; li.dataset.value = `h${i}`; li.innerHTML = '<p data-el="head"><span data-el="by">Mill Bakery</span></p><p data-el="words"></p>'; li.lastElementChild!.textContent = `Old message ${i}`; return li; });
+  if (first) list.prepend(...items); else list.append(...items);
+}, { count, first });
+const empty = (page: Page) => page.evaluate(() => (window as any).one('[data-el="list"]').replaceChildren());
+
+test('a history that comes, or the list drawn again, is told to nobody and moves nobody', async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await empty(page); await drawn(page); await listen(page);
+  await many(page, 1); expect(await heard(page), 'the first message of a talk is new').toEqual(['Mill Bakery: Old message 0']);
+  await empty(page); await drawn(page); await many(page, 30); expect(await heard(page)).toEqual([]); await expect.poll(() => far(page)).toBe(0);
+  await up(page, 100);
+  await page.evaluate(() => { const list = (window as any).one('[data-el="list"]'); list.innerHTML = list.innerHTML; });
+  expect(await heard(page)).toEqual([]); expect(await top(page)).toBe(100); await expect(more(page)).toBeHidden();
+  await page.evaluate(() => { const list = (window as any).one('[data-el="list"]'); list.innerHTML = list.innerHTML + '<li data-el="message" data-value="n1"><p data-el="words">One more</p></li>'; });
+  expect(await heard(page)).toEqual(['One more']); expect(await top(page)).toBe(100);
+  await page.evaluate(() => { const part = (window as any).one('[data-part="message-list"]'); part.innerHTML = part.innerHTML; });
+  await drawn(page); expect(await top(page), 'the whole part drawn again').toBe(100);
+});
+// 10 px: more than 24 px from the end, and the browser anchors there
+for (const at of [0, 10]) test(`older messages put in while the list stands at ${at} px do not move what is read`, async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await expect.poll(() => far(page)).toBe(0); await up(page, at);
+  const was = await seen(page, 'm1'); await many(page, 20, true); await drawn(page); await drawn(page);
+  expect(await seen(page, 'm1')).toBe(was);
+});
+test('messages that come one after the other before the ear hears are all said', async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await listen(page);
+  for (let i = 1; i <= 5; i++) { await add(page, `n${i}`, `Loaf ${i}`); await drawn(page); }
+  expect((await heard(page)).join(' ').match(/Loaf \d/g)).toEqual(['Loaf 1', 'Loaf 2', 'Loaf 3', 'Loaf 4', 'Loaf 5']);
+});
+test('the focus stays when "new messages" goes, and the button goes when nothing new is left to see', async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await expect.poll(() => far(page)).toBe(0);
+  const show = async (value: string) => { await up(page); await add(page, value, 'Are you there?'); await expect(more(page)).toBeVisible(); await more(page).focus(); };
+  await show('n1'); await up(page, 10000); await expect(more(page)).toBeHidden(); expect(await focused(page)).toBe('log');
+  await show('n2'); await add(page, 'n3', 'Yes', { mine: true }); await expect(more(page)).toBeHidden(); expect(await focused(page)).toBe('log');
+  await show('n4'); await page.evaluate(() => (window as any).one('[data-value="n4"]').remove()); await expect(more(page), 'the new one is taken away').toBeHidden();
+  await show('n5'); await page.evaluate(() => { for (const li of [...(window as any).one('[data-el="list"]').children].slice(0, -1)) li.remove(); }); await expect(more(page), 'all that is left fits').toBeHidden();
+});
+for (const [name, app, controlled] of [
+  ['the app writes "waits" itself', `e.preventDefault(); root.querySelector('[data-value="m4"]').dataset.is = 'waits'; const b = root.querySelector('[data-value="m4"] [data-el="again"]'); b.hidden = true;`, false],
+  ['the app draws all', `const b = root.querySelector('[data-value="m4"] [data-el="again"]'); setTimeout(() => { b.hidden = true; });`, true],
+  ['the app draws the message again', `const li = root.querySelector('[data-value="m4"]'), next = li.cloneNode(true); next.dataset.is = 'waits'; next.removeAttribute('tabindex'); li.replaceWith(next);`, false],
+] as const) test(`"send again" keeps the focus on the message when ${name}`, async ({ page }) => {
+  await open(page, controlled ? ONE.replace('data-part="message-list"', 'data-part="message-list" data-controlled') : ONE, { css: CSS, app: `root.addEventListener('partchange', e => { ${app} });` });
+  await page.locator('[data-value="m4"] [data-el="again"]').press('Enter'); await expect(page.locator('[data-value="m4"] [data-el="again"]')).toBeHidden(); await drawn(page);
+  expect(await focused(page)).toBe('m4');
+});
+test('an old try that ends late does not end a newer one', async ({ page }) => {
+  await open(page, ONE, { css: CSS, app: `window.tries = []; root.addEventListener('partchange', e => { e.detail.until = new Promise(done => tries.push(done)); });` });
+  const again = page.locator('[data-value="m4"] [data-el="again"]');
+  await again.click(); await is(page, 'm4', 'failed'); await again.click(); await page.evaluate(() => (window as any).tries[0](false)); await drawn(page);
+  await expect(page.locator('[data-value="m4"]')).toHaveAttribute('data-is', 'waits');
+});
+test('a small way up leaves the end, and a selection holds the list while it grows', async ({ page }) => {
+  await open(page, ONE, { css: CSS }); await expect.poll(() => far(page)).toBe(0);
+  const end = await top(page); await up(page, end - 8); await words(page, 'm5', 'word '.repeat(80)); await drawn(page); await drawn(page); expect(await top(page)).toBe(end - 8);
+  await up(page, 10000); const now = await top(page);
+  await page.evaluate(() => getSelection()!.selectAllChildren((window as any).one('[data-value="m4"] [data-el="words"]'))); await words(page, 'm5', 'word '.repeat(160)); await drawn(page); await drawn(page); expect(await top(page)).toBe(now);
+});
+test('Arabic words and names run from the right, and a long name does not make the list wider', async ({ page }) => {
+  await open(page, ONE.replaceAll(' dir="auto"', ''), { css: CSS }); await add(page, 'n1', 'مرحبا، هل أنت هنا؟');
+  await page.evaluate(() => { (window as any).one('[data-value="n1"] [data-el="by"]').textContent = 'مخبز'; });
+  for (const name of ['by', 'words']) await expect(page.locator(`[data-value="n1"] [data-el="${name}"]`)).toHaveCSS('direction', 'rtl');
+  await page.evaluate(() => { (window as any).one('[data-value="m1"] [data-el="by"]').textContent = 'W'.repeat(100); });
+  expect(await page.evaluate(() => { const box = (window as any).one('[data-el="log"]'); return box.scrollWidth - box.clientWidth; })).toBe(0);
 });

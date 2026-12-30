@@ -24,7 +24,7 @@
     "field, send": "as one reads: the field is before the button"
   },
   "events": {
-    "partchange": "{text}: send it. The text has no spaces or lines at its ends. The field is empty right after it; preventDefault() keeps the words",
+    "partchange": "{text}: send it. The text has no spaces or lines at its ends. The field is empty right after it; preventDefault() keeps the words. After you set value, call sync()",
     "input": "native, with each character"
   },
   "types": {
@@ -41,9 +41,10 @@
   "sets": [
     "the height of the field, in its style",
     "value of the field: empty after it was taken",
+    "dir=\"auto\" on the field, when it is missing",
     "the focus: on the field after a send"
   ],
-  "controlled": "the app writes value; the component sets the height and the focus",
+  "controlled": "the app writes value and calls sync(); the component sets the height and the focus",
   "front_draws": [
     "the edge and the ground of a field",
     "the main button beside it",
