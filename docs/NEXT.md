@@ -1,5 +1,12 @@
 # Next
 
+**The theme builder, part 1 (2026-12-30, step AR-25):** "Your own" in "Make your kit": a theme from values alone draws all components. `docs/plans/ar-25/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-25/after-*.jpg` and `all-1440.jpg`, the new words of the page, and the merge.
+- **Next rows:** AR-25.2 the short code and `take.py --theme`, AR-25.3 one command for a project, AR-25.4 the way of a person beside shadcn, AR-25.5 by npm, after AR-24.4.
+- **Backlog, a find:** `own.json` of the page is large, for it has the CSS and the scripts of all components. The page could load a group when it is chosen.
+- **Backlog, a find:** `handles`, `stage` and `doors` are as high as a part of the window, also in a small box of a page.
+- Not seen: `ui.shadcn.com` is closed for the session; a real phone; Safari and Firefox.
+
 **Components for React (2026-12-30, step AR-24.3):** 165, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
 - **Waits for Pedro:** the merge, and the new words of "Use in a framework".
 - **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.

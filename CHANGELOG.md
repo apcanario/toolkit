@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — AR-25: a theme from values alone draws all components (no version)
+AR-25 · 2026-12-30 · 14:19 to @@ UTC · ## min
+- **"Your own" in "Make your kit",** and the page begins with it: a colour, a ground, corners, lines, spaces, letters, a typeface. The base draws each component from these values, and the page shows them by their group, by day and by night. The finished themes are there as before.
+- **The kit has all components,** each with the one markup, no class and no box. `index.html` shows them all, and what gets its data from an app has a small example.
+- **The theme is one file,** `look/theme.css`. Another theme takes its place, and the rest of the kit is the same but for the two texts that tell of it.
+- **The words of all components are measured** in pixels with two themes that are hard to read, in `ui/tests/lib-make.spec.ts`.
+- **The plan** for the short code, the command and the comparison with shadcn: `docs/plans/ar-25/README.md`.
+
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
 AR-24.3 · 2026-12-30 · 09:14 to 13:47 UTC · 168 min, no work from 10:24 to 10:43, from 11:26 to 12:12 and from 13:03 to 13:43
 - **165 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.

@@ -1346,3 +1346,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
 - **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
+
+### AR-25: a theme from values alone, with all components
+- **Changed:** the page "Make your kit" begins with "Your own". A person sets values and sees every component of the library in them; the theme of the kit is one short file.
+- **Decision:** the page draws with the base and with the script of the kit itself, so what one sees is what one takes. Lost: the effects on this theme, for they are drawn on the classes of the themes by hand; and a stage with all components at once, for it shows one group at a time.
+- **Numbers:** 165 components, where a kit had 42 (`ui/make/build.py`). The theme file has about 35 lines.
+- **Went wrong:** the first kit had fifteen instruments with nothing in them, for an app gives them their data. Now each takes the small example of its contract. And the edge of a tick had 2.2:1 on a picked row, so it is the ink again.
+- **Picture:** `docs/plans/ar-25/after-1440.jpg`, `docs/plans/ar-25/all-1440.jpg`
