@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
-AR-30 · 2026-12-30 · 00:20 to 02:20 UTC · 2 h 0 min
+AR-30 · 2026-12-30 · 00:20 to 02:49 UTC · 2 h 29 min
 - **A place for art in each component.** A theme names the components in `--a-art`, and `core.js` puts one `<i data-art>` into each. The theme fills it with CSS or with its `draw.js`. It is inert, takes no room and lies behind the words. An app writes nothing for it, and a theme that asks for none gets no element.
 - **Names for a voice,** each with today's drawing as its default: the width, height, shape, letters and sign of the main button; the size of the title of a page and of an error page; three arrangements of title and key in a sheet; the head and the keys of a dialog and a panel.
 - **The check of the layout** says what can break and why, in `ui/theme_check.py`: reach, the order of reading, words that are cut. A size, a place or a space in a theme is not red any more. The limits of the front check for reach and contrast are as they were.
@@ -9,6 +9,7 @@ AR-30 · 2026-12-30 · 00:20 to 02:20 UTC · 2 h 0 min
 - **The documentation:** "A wild theme, with no markup" in `ui/docs/pages/make-a-look.md`, with one worked example that `ui/tests/lib-art.spec.ts` takes out of the page and runs.
 - **What it costs an app that uses none of it:** the example app with 21 components and the theme `minimal` grows by 2.7 kB (`gzip -9`, from 118.7 to 121.4 kB of scripts and styles; 9.9 kB raw), and script, styles and layout of its start take about 0.004 seconds more (99.5 ms and not 95.8, the middle of 12). With the wild theme it is 105.7 ms.
 - **Nothing else moved** (`docs/plans/ar-30/same.mjs`, no tolerance): 336 pictures in the 14 themes, the ten from values alone among them, are the same to the last pixel. So are 144 of a page with the markup of 0.6.0, in six themes. In 130 components with art in each, no element that one sees moves.
+- **A change of theme on the board costs what it cost.** The first form took about 9 % more work for styles there, and GitHub found it: 206 ms with the chart in view, and the limit is 200. The rules for art stand in the fixed sheet of the board now, and no component is asked with `:has()`.
 - **A review by a fresh agent** found four errors, all repaired, each with a test: the width that an app gives a main button in a layer of its own, fitted words that shrank for the art, a row that lost its link, and a list with a typing mistake that stopped the page.
 - **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
 
