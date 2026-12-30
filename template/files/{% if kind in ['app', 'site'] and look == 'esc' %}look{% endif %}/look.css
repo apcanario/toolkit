@@ -1051,6 +1051,15 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="ring"]:focus-visible):where(:not([class])) { outline: 3px solid var(--a-focus); outline-offset: 5px; }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="word"]):where(:not([class])) { font: var(--a-weight-head) var(--a-size-breath)/1 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
 :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="text"]):where(:not([class])) { max-width: 62%; color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); text-align: center; text-wrap: balance; }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class])) { overflow: clip; }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::before, :root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; clip-path: inset(calc(100% - 100% * var(--level, 0)) 0 0); }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::before { background: var(--a-soft); }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::after { --in: calc(var(--a-ring) + 3px); inset: var(--in); clip-path: inset(calc((100% + 2 * var(--in)) * (1 - var(--level, 0)) - var(--in)) 0 0); border: 5px solid var(--a-ink-loud); box-shadow: inset 0 0 0 1px var(--a-ink-loud-edge); }
+:root:root :where([data-part="breath-ring"]:not([data-form]):has(> [data-el="level"]) > [data-el="text"]):where(:not([class])) { color: var(--a-ink); }
+@media (forced-colors: active) {
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::before { background: none; }
+:root:root :where([data-part="breath-ring"]:not([data-form]) > [data-el="level"]):where(:not([class]))::after { forced-color-adjust: none; border-color: Highlight; }
+}
 :root:root :where([data-part="button-group"]):where(:not([class])) { --a-main-wide: initial; min-width: min(100%, 400px); border-radius: var(--a-corner-group); box-shadow: var(--a-raise); }
 :root:root :where([data-part="button-group"] > [data-el="button"]):where(:not([class])) { padding-inline: calc((14 - 4 * var(--a-dense)) * var(--a-unit)); border-radius: 0; box-shadow: none; line-height: 1.2; }
 :root:root :where([data-part="button-group"] > [data-el="button"] + [data-el="button"]):where(:not([class])) { margin-inline-start: calc(-1 * var(--a-control-line)); }
@@ -1204,6 +1213,13 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"][aria-checked="true"]):where(:not([class]))::after { content: ""; position: absolute; inset: auto calc(6 * var(--a-unit)) calc((4 - 3 * var(--a-dense)) * var(--a-unit)); height: calc(3px - 1px * var(--a-dense)); background: var(--a-choice-mark); }
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]):where(:not([class]))::before { content: ""; box-sizing: border-box; flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: min(var(--a-corner), 3px); }
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"][aria-pressed="true"]):where(:not([class]))::before { background: currentColor; }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *):has(> [data-el="item"] > [data-el="picture"])):where(:not([class])) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc((100 - 20 * var(--a-dense)) * var(--a-unit))), 1fr)); }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:has(> [data-el="picture"])):where(:not([class])) { flex-direction: column; justify-content: flex-start; gap: 0; min-width: 0; padding: 0; overflow: clip; border-radius: min(var(--a-corner-choice), 20px); }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:has(> [data-el="picture"]) > [data-el="picture"]):where(:not([class])) { box-sizing: border-box; display: block; flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--a-soft); pointer-events: none; }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:has(> [data-el="picture"]) > [data-el="name"]):where(:not([class])) { box-sizing: border-box; display: grid; flex: 1; place-items: center; width: 100%; min-height: calc((40 - 12 * var(--a-dense)) * var(--a-unit)); padding: calc(6 * var(--a-unit)) calc(6 * var(--a-unit)) calc(8 * var(--a-unit)); overflow-wrap: anywhere; }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:has(> [data-el="picture"])):where(:not([class]))::before { position: absolute; z-index: 1; top: 8px; inset-inline-end: 8px; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: min(var(--a-corner), 5px); background: var(--a-over); }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:has(> [data-el="picture"])[aria-pressed="true"]):where(:not([class]))::before { background: var(--a-chosen); }
+:root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:has(> [data-el="picture"])[aria-pressed="true"]):where(:not([class]))::after { content: ""; position: absolute; z-index: 1; top: 12px; inset-inline-end: 12px; width: 14px; height: 14px; background: var(--a-on-chosen); clip-path: var(--a-sign-tick); }
 @media (hover: hover) {
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
 }
@@ -2374,8 +2390,12 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="handpan"] > [data-el="field"][data-down] > [data-el="octave"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="handpan"] > [data-el="field"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 :root:root :where([data-part="handpan"][aria-disabled="true"]):where(:not([class])), :root:root :where([data-part="handpan"] > [data-el="field"]:is(:disabled, [aria-disabled="true"])):where(:not([class])) { opacity: var(--a-off); cursor: default; }
+:root:root :where([data-part="handpan"][data-hit-as="plate"] > [data-el="field"]):where(:not([class]))::after { inset: calc(-1 * max(1px, var(--a-control-line))); background: color-mix(in srgb, var(--a-ink-loud) 24%, var(--a-over)); }
+:root:root :where([data-part="handpan"][data-hit-as="plate"] > [data-el="field"]:is([data-down], [data-hit="app"])):where(:not([class]))::after { background: none; }
+:root:root :where([data-part="handpan"][data-hit-as="plate"] > [data-el="field"][data-hit] > [data-el="octave"]):where(:not([class])) { color: inherit; }
 @media (forced-colors: active) {
 :root:root :where([data-part="handpan"] > [data-el="field"]):where(:not([class]))::after { forced-color-adjust: none; border-color: Highlight; background: none; }
+:root:root :where([data-part="handpan"][data-hit-as="plate"] > [data-el="field"]):where(:not([class]))::after { background: none; }
 :root:root :where([data-part="handpan"] > [data-el="field"][data-down]):where(:not([class])) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
 }
 :root:root :where([data-part="touch-pad"]):where(:not([class])) { --chord-row: minmax(40px, max-content); --chord-high: auto; }
@@ -3835,8 +3855,13 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="row"][aria-current]:not([aria-current="false"])):where(:not([class])) { background: var(--a-now); color: var(--a-on-now); font-weight: var(--a-weight-here); }
 :root:root :where([data-part="row"][aria-current]:not([aria-current="false"]) [data-el="meta"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="row"][aria-current]:not([aria-current="false"])):where(:not([class]))::before { content: ""; position: absolute; inset-inline-start: calc(var(--a-row-pad) - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: min(var(--a-corner-now), 50%); background: var(--a-mark-now); pointer-events: none; }
+:root:root :where([data-part="row"] [data-el="value"]):where(:not([class])) { flex: 0 1 auto; min-width: 0; max-width: 55%; margin-inline-start: auto; font-weight: var(--a-weight-control); text-align: end; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+:root:root :where([data-el="list"]:has(> [data-part="row"] > button[aria-haspopup]:not([aria-haspopup="false"]) > [data-el="value"]) > [data-part="row"] > button:has(> [data-el="value"])):where(:not([class]))::after { content: ""; flex: none; width: 12px; height: 12px; margin-inline-start: calc(-6 * var(--a-unit)); }
+:root:root :where([data-part="row"] > button[aria-haspopup]:not([aria-haspopup="false"]):has(> [data-el="value"])):where(:not([class]))::after { background: currentColor; clip-path: var(--a-sign-rise); rotate: 90deg; }
+:root:root :where([dir="rtl"] [data-part="row"] > button[aria-haspopup]:not([aria-haspopup="false"]):has(> [data-el="value"])):where(:not([class]))::after { rotate: -90deg; }
 :root:root :where([data-part="row"]:has(> :is(a, button):only-child, > :is(a, button):first-child + [data-art])):where(:not([class])) { padding: 0; }
 :root:root :where([data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art]))):where(:not([class])) { box-sizing: border-box; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: inherit; min-width: 0; min-height: var(--a-row-high); margin: 0; padding: calc(4 * var(--a-unit)) var(--a-row-pad); padding-inline-start: calc(var(--a-row-pad) + 10px); border: 0; border-radius: 0; background: var(--tint), var(--fill); color: var(--on-fill); font: inherit; font-stretch: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; text-align: start; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--row-move, background-color var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --tint: none; --fill: transparent; --on-fill: currentColor; }
+:root:root :where([data-part="row"] > button[aria-expanded="true"]:has(> [data-el="value"])):where(:not([class])) { --fill: var(--a-soft-more); }
 @media (hover: hover) {
 :root:root :where([data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art])):hover:not(:disabled, [aria-disabled="true"])):where(:not([class])) { --tint: linear-gradient(var(--a-soft) 0 0); }
 }
@@ -3848,6 +3873,7 @@ svg { display: block; pointer-events: none; }
 :root:root :where([data-part="row"] > :is(a, button):is(:only-child, :first-child:has(+ [data-art]))):where(:not([class])) { transition: none; }
 }
 @media (forced-colors: active) {
+:root:root :where([data-part="row"] > button[aria-haspopup]:not([aria-haspopup="false"]):has(> [data-el="value"])):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 :root:root :where([data-part="row"][aria-current]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
 }
 :root:root :where([data-part="scenes"]):where(:not([class])) { display: block; background: var(--a-over); color: var(--a-ink); fill: var(--a-ink-loud); stroke: var(--a-ink-line); caret-color: var(--a-ink-loud-edge); outline-color: var(--a-over); column-rule-color: var(--a-quiet); text-decoration-color: var(--a-soft-more); stroke-width: var(--a-hair); transition: color 1ms step-start, fill 1ms step-start, stroke 1ms step-start, caret-color 1ms step-start, outline-color 1ms step-start, column-rule-color 1ms step-start, text-decoration-color 1ms step-start, stroke-width 1ms step-start !important; }

@@ -26,6 +26,7 @@ What is new for a person who uses the library, the newest version first. The for
 ### Added
 
 - **One menu on a phone:** `data-menu="<id of a side-nav>"` on a fold of `top-bar` takes its places out of the bar while that menu lies over the page, and `data-over` on a group of `side-nav` shows them there. `data-sign="menu"` draws a tool of the bar as three lines.
+- **A setting in a `row` shows its value,** a `breath-ring` can hold a level, a `handpan` can light the whole field that is hit (`data-hit-as="plate"`), and the items of a `choice` can have a picture. <!-- TK-66 -->
 - **The documentation has an address of its own:** https://armory-kit.com/. An AI reads https://armory-kit.com/llms.txt.
 - **`stack`, `grid` and `prose`:** the layout and the text of a page, with no CSS of your own. `stack` puts things under each other or side by side with the same space between two; `grid` makes as many equal columns as have room; `prose` draws plain headings, paragraphs, lists, a quote, code, small text and links. A native `<hr>` in `stack` or `prose` divides. No script.
 - **`message-list`:** the messages of a talk: who wrote each, when, and how it stands (on its way, not sent with a way to send it again, or still growing). It stays at its end for a person who is at its end, and else a key says that there are new ones. A screen reader hears each new message one time.
