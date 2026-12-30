@@ -1,12 +1,23 @@
 # Changelog
 
 ## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
-TK-57 · 2026-12-30 · 00:01 to TIME
+TK-57 · 2026-12-30 · 00:01 to 01:17 UTC · 1 h 16 min
 - **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
 - **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
 - **The front check does the same with about 10 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
 - **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.
-- **No test is lost:** 350 tests of `verify/` before, 28 there and 322 in `ui/` now, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+- **No test is lost:** 360 tests of `verify/` on main, 28 there and 332 in `ui/` here, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+
+## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
+AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
+- **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
+- **`tabs` moved from part 4 of AR-22 to this row,** for with `button` and `sheet` it made a change of theme cost most (AR-24). Nothing of part 2 is left for AR-22.3.
+- **Ornaments** went to `::before` and `::after` of the theme, or away: the globe, the land, the notes, the pictures of a day, a week and a year.
+- **The kinds of a button are in the markup:** `data-kind="main"`, `"danger"`, `"quiet"`, and `data-sign`.
+- **How they move is a name of the theme:** `--sheet-come`, `--toast-come`, `--tabs-move`, `--switch-slide`, `--disclosure-open`, `--tiles-open`, `--gallery-change`, `--choice-move`, `--row-move`, `--button-move`.
+- **The app of the example** holds the thirteen in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, and opens the sheet, the pictures and the note.
+- **The front check** sees the sign of an alert that is drawn in `::before`; two planted faults prove it. No limit is wider, and no test is skipped.
+- **Repaired on the way:** the form page `docs/plans/fix-f/form.html` showed its fields as strips of 30 px in the four themes since AR-21.4.
 
 ## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
 AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min

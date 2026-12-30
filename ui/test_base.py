@@ -83,7 +83,7 @@ class Themes(unittest.TestCase):
     def test_a_part_of_the_base_has_no_markup_in_a_look(self):
         for f in THEMES:
             for part in PARTS:
-                if part not in ("button", "field"):         # the board has its own tile of the two until their slices
+                if part != "field":         # the board has its own tile of it
                     self.assertFalse((f.parent / "markup" / f"{part}.html").exists() or (f.parent / "instruments" / f"{part}.html").exists(), f"{f.parent.name}/{part}")
 
     def test_a_look_with_a_theme_draws_each_part_of_the_base(self):
@@ -121,11 +121,11 @@ class Values(unittest.TestCase):
             name, there = "here", {f"ui/{p.relative_to(UI).as_posix()}" for d in ("lib", "concepts", "fronts") for p in (UI / d).rglob("*") if p.is_file()}
             read = staticmethod(lambda n: (UI.parent / n).read_bytes())
         for f in VALUES:
-            got = take.look_of(f.parent.name, ["dial", "form", "tabs"], Here)          # an instrument, one of the base, one that the look draws by hand
+            got = take.look_of(f.parent.name, ["dial", "form", "pager"], Here)          # an instrument, one of the base, one that the look draws by hand
             css = got["look/look.css"].decode()
             with self.subTest(theme=f.parent.name):
                 self.assertNotIn(b"data-cell", got["look/markup/form.html"])
-                self.assertIn(b'data-cell="tabs"', got["look/markup/tabs.html"])
+                self.assertIn(b'data-cell="pager"', got["look/markup/pager.html"])
                 self.assertIn(b'data-cell="dial"', got["look/markup/dial.html"])
                 self.assertIn(take.weighed(re.sub(r"var\(--(?!a-)", "var(--theme-", f.read_text("utf-8")), theme=True), css)
 

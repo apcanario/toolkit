@@ -874,7 +874,12 @@ const check = window.check = {
   layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),
   leader: state => { const el = cell.querySelector('[data-all]'); el.checked = state === 'on'; el.indeterminate = state === 'some'; return box(el); },
-  kinds: () => all('[data-kind]').map(el => { const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); return { kind: el.dataset.kind, sign: sign ? box(sign) : null }; }),
+  kinds: () => all('[data-kind]').map(el => {
+    const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); if (sign) return { kind: el.dataset.kind, sign: box(sign) };
+    // the base draws it in ::before, which has no box to ask for: it stands in the box of the alert, inside its line
+    const s = getComputedStyle(el, '::before'), r = el.getBoundingClientRect(), [w, h] = [parseFloat(s.width), parseFloat(s.height)]; if (s.content === 'none' || s.display === 'none' || s.position !== 'absolute' || !(w > 4 && h > 4)) return { kind: el.dataset.kind, sign: null };
+    return { kind: el.dataset.kind, sign: { x: r.x + el.clientLeft + parseFloat(s.left), y: r.y + el.clientTop + parseFloat(s.top), w, h } };
+  }),
   links: () => {
     const inText = all('[data-el="text"] a'), sheet = (front ?? OWN[2].textContent).replace(/\s+/g, ' '), out = [];
     if (inText.some(a => !/underline/.test(getComputedStyle(a).textDecorationLine) && getComputedStyle(a).borderBottomWidth === '0px')) out.push('a link in a text has no line under it: colour alone does not say it');

@@ -1,4 +1,35 @@
 /* What rcl drew by hand of a desktop app, until AR-21.5, AR-21.6 and AR-21.7 moved it to the base: for the pages of this folder, which have the markup of their day. First how it goes (progress, waiting, grey forms, the messages, the error page, used space), then what the frame and the tables had together. No look and no app reads it. The drawing of today: ui/lib/draw/. */
+/* AR-22.2: and the button, the field and what else the pages take from the sheets of rcl, as they were before the base drew them */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--hit); padding: 0 16px; border: var(--hair) solid var(--fg); font: 400 var(--t-mono)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background var(--ease) var(--e), color var(--ease) var(--e), border-color var(--ease) var(--e); }
+.btn.pri { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); } .btn.pri:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); } }
+.btn:active:not(:disabled, [aria-disabled="true"]) { background: var(--fg); color: var(--bg); transition-duration: var(--touch); }
+.btn.pri:active:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); }
+.btn.pri:disabled { background: none; color: var(--fg); }
+.btn[aria-busy="true"] { position: relative; cursor: progress; }
+.btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--dot); animation: travel 2.4s var(--e) infinite alternate; }
+.picks { display: grid; grid-template-rows: minmax(0, 1fr) 62px; padding: 4px 5px 0; }
+.q { width: 100%; border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; background: none; color: var(--fg); font: 200 30px/1.2 var(--sans); letter-spacing: -.02em; caret-color: var(--red); -webkit-appearance: none; appearance: none; transition: border-color var(--ease) var(--e), box-shadow var(--ease) var(--e); }
+.q { min-height: 52px; margin-bottom: 14px; }
+.form { display: flex; flex-direction: column; gap: 13px; padding: 16px; }
+.form .q { min-height: 48px; margin: 0; font-size: 21px; font-weight: 300; }
+.form .q:focus-visible { outline-offset: 1px; }
+@media (hover: hover) { .q:hover:not(:focus-visible, :disabled, [aria-invalid="true"]) { box-shadow: 0 1px 0 var(--fg); } }
+.q::placeholder { color: var(--mut); opacity: 1; }
+.q:read-only:not(:disabled) { border-bottom-style: dashed; }
+.q[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 -1px 0 var(--red); }
+:host([data-size="dense"]) .btn { padding-inline: 10px; }
+:host([data-size="dense"]) .picks { grid-template-rows: minmax(0, 1fr) 30px; }
+:host([data-size="dense"]) .form { gap: 8px; padding: 12px; }
+:host([data-size="dense"]) .form .q { min-height: var(--hit); font-size: var(--t-text); font-weight: var(--w-text); }
+:host([data-size="dense"]) .q:not(.form .q) { min-height: 32px; font-size: 18px; }
+.p-ground { position: relative; }
+.p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: var(--w-text) var(--t-text)/1.45 var(--sans); letter-spacing: 0; color: var(--fg); }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; }
+:where(.plain legend) { margin: 0; padding: 0; font: inherit; }
+.p-alert { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); }
+.p-alert > p { grid-column: 2; }
+:host([data-size="dense"]) .p-ground > .plain { gap: 8px; padding: 12px; }
 @keyframes d-march { to { background-position: calc(100% + 4px) 0, 0 0; } } @keyframes d-beat { to { background-position: calc(var(--s) * 4.5) 0, 0 0; } } @keyframes d-along { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .d-seek { display: grid; align-content: center; padding: 16px; }
 /* ---- Progress and waiting: flat squares and no ring that turns. A known way is one full bar on a hairline, with the red at its head: so far it is. With no known end the way is cut into squares, and the red goes from one to the next;

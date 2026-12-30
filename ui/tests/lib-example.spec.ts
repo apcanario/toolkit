@@ -116,16 +116,18 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
   expect(errors).toEqual([]);
 });
 
-// AR-22.1: the components that each theme drew by hand before. The app gets a second list of them, and then another theme by one line, as before.
-const SHARED = ['contents', 'continue', 'copy', 'drawer', 'edit-list', 'fit', 'grouped-list', 'hidden-controls', 'link', 'long-press', 'questions', 'reader', 'slider-ticks', 'table', 'theme', 'tick-row', 'wide', 'bands', 'breath-ring', 'halo'];
-const file = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!, FROM = [...new Set(SHARED.map(p => existsSync(file(p).replace('.html', '.json')) ? p : readFileSync(file(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
+// AR-22: the components that each theme drew by hand before. The app gets a second list of them, that of one slice, and then another theme by one line, as before.
+const SLICES = { 'AR-22.1': ['contents', 'continue', 'copy', 'drawer', 'edit-list', 'fit', 'grouped-list', 'hidden-controls', 'link', 'long-press', 'questions', 'reader', 'slider-ticks', 'table', 'theme', 'tick-row', 'wide', 'bands', 'breath-ring', 'halo'],
+  'AR-22.2': ['alert', 'button', 'choice', 'danger', 'disclosure', 'gallery', 'row', 'sheet', 'switch', 'tabs', 'tiles', 'toast'] };
+const file = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!;
 /** The words 40 percent longer, as another language can have them. */
 const longer = (html: string) => html.replace(/>([^<>\n]*[a-z][^<>\n]*)</g, (_, words) => `>${words}${words.trim().length > 2 ? ` ${'nomena'.repeat(9).slice(0, Math.ceil(words.trim().length * .4))}` : ''}<`);
-for (const theme of THEMES) test(`${theme}: the app holds each component that the themes drew by hand before, with its one markup`, async ({ page }) => {
-  test.setTimeout(90_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} shared`, Promise.resolve(lib));
+for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)) test(`${theme}: the app holds each component that the themes drew by hand before ${slice}, with its one markup`, async ({ page }) => {
+  const FROM = [...new Set(SHARED.map(p => existsSync(file(p).replace('.html', '.json')) ? p : readFileSync(file(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
+  test.setTimeout(90_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} ${slice}`, Promise.resolve(lib));
   for (const part of SHARED) expect(readFileSync(join(lib, 'look/markup', `${part}.html`), 'utf8'), part).toBe(readFileSync(file(part), 'utf8').trim() + '\n');
   const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px' };
-  const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim)="| href="#/g, m => `${m}x-`))}</section>`).join('');
+  const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim|opens|toasts)="| href="#/g, m => `${m}x-`))}</section>`).join('');
   await page.setViewportSize({ width: 390, height: 844 }); const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
   const at = (words = (html: string) => html) => page.route('http://example.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1) || 'index.html', from = path.startsWith('lib/') ? join(lib, path.slice(4)) : join(APP, path); if (!existsSync(from)) return r.fulfill({ status: 404 }); const text = readFileSync(from);
@@ -138,6 +140,13 @@ for (const theme of THEMES) test(`${theme}: the app holds each component that th
       await page.setViewportSize({ width, height: 844 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size); await look(page, theme, `${words ? 'longer words, ' : ''}${size} ${width} px`, 40);
       // no word goes out of its box and none is cut, but in what says so itself: a line with three dots, and what scrolls
       expect(await page.evaluate(names => names.flatMap(id => [...document.querySelectorAll<HTMLElement>(`#${id} *`)].filter(e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !e.closest('[data-part="wide"], [data-part="table"], [data-el="said"]')).filter(e => { const words = document.createRange(); words.selectNodeContents(e); const w = words.getBoundingClientRect(), b = document.getElementById(id)!.getBoundingClientRect(), s = getComputedStyle(e); return s.textOverflow !== 'ellipsis' && (w.right > b.right + 1 || w.left < b.left - 1 || e.scrollWidth > e.clientWidth + 1 && s.display !== 'inline'); }).map(e => `${id} ${e.dataset.el ?? e.localName} "${e.textContent!.trim().slice(0, 30)}"`)), SHARED), `${theme}, ${size} ${width} px`).toEqual([]);
+    }
+    // what lies over the page: a sheet with a field in it, the sheet with all pictures, and a note. Open, it stays in the window, and its words are whole
+    if (slice === 'AR-22.2') for (const [size, width] of [['', 390], ['dense', 390], ['', 1024], ['', 1440]] as const) for (const [opener, box] of [['#sheet [data-el="opener"]', '#x-sheet'], ['#gallery [data-el="more"]', '#x-pictures'], ['#toast [data-el="opener"]', '#toast [data-el="note"]']]) {
+      const say = `${words ? 'longer words, ' : ''}${size} ${width} px, ${box}`; await page.setViewportSize({ width, height: 844 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
+      await page.locator(opener).evaluate((b: HTMLElement) => b.click()); /* the menu of the app has no script here, and lies over it */ await expect(page.locator(box), say).toBeVisible(); await look(page, theme, say, box === '#x-sheet' ? 5 : box === '#x-pictures' ? 1 : 10); // of a sheet its own words alone
+      expect(await page.locator(box).evaluate(e => { const r = e.getBoundingClientRect(); return [r.left >= -1, r.top >= -1, r.right <= innerWidth + 1, r.bottom <= innerHeight + 1, ...[...e.querySelectorAll<HTMLElement>('[data-el]')].filter(c => c.checkVisibility() && !c.querySelector('img')).map(c => c.scrollWidth <= c.clientWidth + 1 || getComputedStyle(c).display === 'inline' || c.outerHTML.slice(0, 60))].filter(v => v !== true); }), say).toEqual([]);
+      await page.locator(`${box} [data-el="close"]`).evaluate((b: HTMLElement) => b.click()); await expect(page.locator(box), say).toBeHidden();
     }
     await page.evaluate(() => { document.documentElement.dataset.size = ''; });
     // under a hand and under a press the words can be read too. The press ends beside the thing, so nothing happens

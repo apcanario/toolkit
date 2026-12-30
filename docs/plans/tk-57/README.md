@@ -90,4 +90,19 @@ The new one: a browser that does not start ends the check with 2. Shared browser
 
 ## On GitHub
 
-GITHUB
+Minutes of the whole job. The machine is that of `units (design)`, by the fixed work; the other jobs had machines of their own.
+
+| job | budget | main `cf2eff15` | main `c697ceed`, with AR-28 | this branch `8c5ee964` | this branch `2725092a`, with AR-28 |
+|---|---|---|---|---|---|
+| the machine of `units (design)` | | 0.86 | 0.97 | 0.84 | 1.33 |
+| `units (design)` | 15 | 11.5 | 12.9 | **5.1** | **7.8** |
+| `design` | none | 8.7 | 6.5 | **2.3** | **2.6** |
+| `front` | 12 | 10.6 | 12.2 | **10.2** | **11.7** |
+| `board 2/4` | 15 | 13.1 | 12.4 | **12.6** | **13.7** |
+| `units (gate ...)` | none | 5.3 | 5.0 | 10.8 | 14.5 |
+| `units (ui drift release)` | none | 6.6 | 4.9 | 8.5 | 8.7 |
+
+- **The four jobs are under their budget in both runs,** also in the one where `units (design)` had a machine a third slower than normal.
+- **`front` has the least room.** Its machine is not known. What stands on one machine is the 10 % for the same visits, and the third of `esc` that it no longer opens. On the slowest machines of the table above (15 minutes) this makes about 12 and a half, so on such a one it can still go over. The next look to leave it is `portfolio`, and `units (gate ...)` has no room for it.
+- **`units (gate ...)` is the job to watch now:** 14.5 minutes on a slow machine.
+- **`board 1/4` took 15.9 in the last run,** and 12.2 in the one before, with the same cut. The other three took 12.9 to 13.8 there.
