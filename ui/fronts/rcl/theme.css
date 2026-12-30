@@ -144,3 +144,5 @@
 /* the mark of a near thing grows under the hand */ [data-part="picked-card"] [data-el="tag"]:active::before { scale: 1.5; }
 /* keys of a book, a list and a diary say their words as they are written; the loud ones alone are in capitals */ :is([data-part="language"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="filter-rail"], [data-part="line-in-place"], [data-part="thread"], [data-part="film"], [data-part="work-steps"], [data-part="find-all"], [data-part="ladder"], [data-part="picked-card"] > [data-el="card"] > [data-el="near"]) { --a-case-control: none; --a-track-control: normal; }
 /* the step that sounds now is the red body */ [data-part="step-grid"] [data-el="step"][data-now]::after { border-color: var(--red); }
+/* AR-31, coloured code: the soft ground of the look, a hairline round nothing but the edge in ink, and the one red for the words that lead */
+:root { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }

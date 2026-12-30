@@ -168,6 +168,13 @@
   --a-fader-wide: 28px; --a-fader: var(--a-over); --a-fader-full: var(--a-ink); --a-corner-fader: min(var(--a-corner), 14px); --a-fader-thumb: 44px; --a-thumb-face: var(--a-thumb); --a-corner-knob: min(var(--a-corner), 14px); --a-meter: var(--a-line); --a-meter-full: var(--a-ink);
   --a-number: transparent; --a-on-number: var(--a-ink); --a-number-line: 1px; --a-number-side: 0px;
 }
+/* AR-31, coloured code: these names stand apart, for this row only. Its ground is opaque, for the numbers stay over the words. The words by kind are one loud colour (keyword, name), a tone of it (string, number) and a quiet ink (comment): each 4.5:1 or more on the ground */
+:root {
+  --a-font-source: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --a-size-source: 14px;
+  --a-source-ground: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); --a-source-ink: var(--a-ink); --a-source-edge: var(--a-ink); --a-source-edge-line: 3px;
+  --a-source-comment: color-mix(in srgb, var(--a-source-ink) 72%, var(--a-source-ground)); --a-source-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-source-ink)); --a-source-name: var(--a-source-keyword);
+  --a-source-string: color-mix(in srgb, var(--a-source-keyword) 45%, var(--a-source-ink)); --a-source-number: var(--a-source-string);
+}
 /* AR-30, what gives a look its voice: these names stand apart, for this row only. "initial": the value that stands beside the name in the drawing */
 :root {
   /* the place for art: the parts that get one, as sheet, button[data-kind="main"]. The look fills [data-art] with CSS or with its draw.js */

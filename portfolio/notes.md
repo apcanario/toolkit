@@ -1247,6 +1247,15 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
 - **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.
 
+## 2026-12-30
+
+### AR-31: coloured code
+- **Changed:** one new component, `code-block`, drawn in rcl, esc, portfolio and grv. `ui/lib/code-block.js`, `ui/lib/code-words.js`, `ui/lib/draw/code-block.css`.
+- **Decision:** a word is a range of the CSS Custom Highlight API, and the text node of the app is not touched. Lost: a `span` for each word (the library makes no element, and a framework would find other nodes than its own). One loud colour and a tone of it; a colour for each kind lost.
+- **Numbers:** 18 tests in the browser and 20 of the reader, 16 planted faults (`docs/plans/ar-18/faults-ar31.mjs`, `ui/each/code-block.json`).
+- **Went wrong:** with no drawing, the margin of a `figure` made the page 40 px wider than the screen; a test of the swipe found it. The first names of the colours, `--a-code-...`, were those of the QR code: its decoder test failed in three themes; they are `--a-source-...` now, and a test holds that a name is given one time. In grv the orange had 3.94:1 on its dark window, and is mixed with the ink now. A review found that the time grew with the square of the text: a pattern with no end was tried again from each next sign, up to 10 s for 100 kB in node; under 50 ms now (`ui/code-words.test.mjs` compares two sizes). The limit of 200,000 letters had not protected.
+- **Picture:** `docs/plans/ar-31/1440.jpg`
+
 ### TK-58: the tile that only a pull request had
 - **Changed:** the board with fewer tiles, on which a pull request is tested, gives each tile the width that it has on the whole board. In a narrow tile "Open sheet" has 7 px at its sides and not 4, and a long word of `choice` or `tabs` has a wider cell than a short one.
 - **Decision:** the width comes from the whole board, for a test should look at a tile that exists. Lost: only to repair the narrow tile, for then the two boards still show different things; and only to keep the widths, for then nobody would see the narrow tile until the day when it is back. So the narrow tile is asked for by itself, on both boards.

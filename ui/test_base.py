@@ -29,6 +29,11 @@ class Themes(unittest.TestCase):
             if said:
                 print(f"{f.parent.name}: {len(said)} with a reason")
 
+    def test_a_name_of_the_base_is_given_one_time(self):
+        # two rows that take one name: the later value wins, and the part of the first one is drawn wrong (AR-31: the QR code and the coloured code)
+        names = [p for head, body, before in flat((DRAW / "names.css").read_text("utf-8")) if head == ":root" and "@media" not in bare(before) for p, _ in pairs(body)]
+        self.assertEqual(sorted({p for p in names if names.count(p) > 1}), [])
+
     def test_the_check_says_what_breaks_and_why(self):
         for css, why in (('[data-part="tag"] { pointer-events: none; }', REACH), ('@media (hover: hover) { [data-part="tag"]:hover { display: none !important; } }', REACH), ('[data-part="tag"] { opacity: 0; }', REACH),
                          ('[data-part="sheet"] > [data-el="body"] { order: -1; }', ORDER), ('/* layout: no */ [data-part="tag"] { flex-direction: row-reverse; }', ORDER),

@@ -20,6 +20,16 @@ TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, 
 - **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
 - **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
 
+## 2026-12-30 — AR-31: coloured code, `code-block` (no version)
+AR-31 · 2026-12-30 · 00:56 to 07:07 UTC · 371 min (12 min of it wait, between the review and the repairs)
+- **`code-block`:** a piece of code that a person reads and copies, in a native `<pre><code>` in which the app writes the text. Its words are coloured by kind (comment, string, number, keyword, name) for HTML, CSS, JavaScript and TypeScript, JSON and shell; another language stays plain. The reader of the words is the library's own (`ui/lib/code-words.js`), with no package.
+- **The text is not touched:** a word is a range of the CSS Custom Highlight API. So what a person copies, finds and hears is what the app wrote. Firefox before 140 and Safari before 17.2 show it plain.
+- **Colours are names:** `--a-source-ground`, `-ink`, `-comment`, `-string`, `-number`, `-keyword`, `-name`, `-edge`. One loud colour and a tone of it, 4.5:1 or more on the ground in rcl, esc, portfolio and grv, light and dark. Plain in forced colours.
+- **Long lines scroll in the box,** by finger and by key, and the page never gets wider than the screen. `data-numbers` gives line numbers, which are not copied, found or heard. The button is the component `copy` round it.
+- **Front check:** the box of `code-block` is not asked to turn from right to left, for code runs from left to right; its own check asks the contrast of the kinds, which the check of the words cannot see.
+- **Repaired after a review:** the work of the reader is in step with the length of the text (at 100 kB, up to 10 s before and under 50 ms now, in node). The code of `<script>` and `<style>` ends before its closing tag. JavaScript: a division after `++` or `--`, a pattern after the head of `if`, `while` or `for`. Shell: a shift and a here-string are no here-document; a closing word can have any sign. CSS: each tag of `ul li a`, and a property after a rule in a rule. A block or its shadow host that goes after `stop()` keeps no mark. `jsx` and `tsx` stay plain. What is left is in the backlog of the library.
+- **Tests:** 18 in the browser, 20 of the reader of the words, 15 planted faults in what it does and 1 in how it looks, each found. Pictures: `docs/plans/ar-31/`.
+
 ## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
 TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min
 - **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.3 ms before and 17.3 after, with no brake. Five runs in a row of the test: `chart` at most 94 ms, `thread` 145, `picked-card` 104. On GitHub, on a machine of normal speed, the chart has 59 to 83 ms, and had 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
