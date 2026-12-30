@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
-AR-27 · 2026-12-30 · 12:17 to 15:22 UTC · 3 h 5 min
+AR-27 · 2026-12-30 · 12:17 to 15:43 UTC · 3 h 26 min
 - **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.
 - **8 px between two things to press,** from one name of the theme, `--a-press-gap` (4 px dense): the bar, the side menu, menus, tools, pages, the rows of a table, the feet of `dialog`, `side-panel` and `small-question`. A row of a table with ticks is 8 px higher.
 - **A long text in `work-table` wraps, and its column takes the free room.** Only with the button `whole` is it cut until one presses it.
