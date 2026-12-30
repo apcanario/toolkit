@@ -1,6 +1,8 @@
 // Page strip on the bare markup: six pages, of which one is ticked. By single presses, by key, by mouse and by finger; what is said; what the app hears, and an app that says no, late or at once, or draws the pages again; the way back; 200 pages.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { fingers } from './finger';
+import { tap } from './lib-bare';
 import { bare, open, told } from './desk-page';
 
 const PART = bare('page-strip').replace('data-el="page-strip"', 'data-el="page-strip" id="strip"'), CSS = 'body { margin: 0 } #host { width: 330px } button { min-width: 0; padding: 0 6px } [data-el="grip"] { width: 44px; height: 44px; background: #ddd }';
@@ -60,9 +62,9 @@ test('near the edge of the window the page scrolls while one drags', async ({ pa
   await page.setViewportSize({ width: 400, height: 330 }); await start(page, { css: `${CSS} #host { padding-bottom: 600px }`, app: `const list = one('[data-el="list"]'), first = list.children[1]; for (let i = 7; i <= 12; i++) { const page = first.cloneNode(true); page.dataset.value = String(i); list.append(page); }` }); const b = await box(page, 1); await page.mouse.move(b.x + 40, b.y + 40); await page.mouse.down(); await page.mouse.move(b.x + 60, 322, { steps: 4 }); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20); await expect.poll(async () => { const one = await box(page, 12); return one.y + one.height; }, 'all of the pages are in view').toBeLessThanOrEqual(331); await page.mouse.up(); expect((await order(page)).indexOf('a'), 'where the pointer is now, though it did not move').toBeGreaterThan(7);
 });
 test('by finger: a page is for the scroll, and its grip takes it', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 500 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await start(page, { css: `${CSS} #host { padding-bottom: 3000px }` }); const cdp = await context.newCDPSession(page), touch = (type: string, ...points: number[][]) => cdp.send('Input.dispatchTouchEvent', { type: type as any, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 500 } }), page = await context.newPage(); page.on('pageerror', e => errors.push(String(e))); await start(page, { css: `${CSS} #host { padding-bottom: 3000px }` }); const touch = await fingers(page);
   const stroke = async (x: number, y: number, dx: number, dy: number) => { await touch('touchStart', [x, y]); for (let i = 1; i <= 8; i++) { await touch('touchMove', [x + dx * i / 8, y + dy * i / 8]); await page.waitForTimeout(12); } await touch('touchEnd'); };
-  const grip = (await page.locator('[data-el="grip"]').nth(3).boundingBox())!, to = await box(page, 1); await stroke(grip.x + 22, grip.y + 22, to.x + 10 - grip.x - 22, to.y + 60 - grip.y - 22); expect(await order(page)).toBe('dabcef'); expect(await page.evaluate(() => scrollY)).toBe(0); await page.waitForTimeout(100); await page.touchscreen.tap(to.x + 30, to.y + 30); expect(await ticks(page), 'the next tap is one').toBe('dc');
+  const grip = (await page.locator('[data-el="grip"]').nth(3).boundingBox())!, to = await box(page, 1); await stroke(grip.x + 22, grip.y + 22, to.x + 10 - grip.x - 22, to.y + 60 - grip.y - 22); expect(await order(page)).toBe('dabcef'); expect(await page.evaluate(() => scrollY)).toBe(0); await page.waitForTimeout(100); await tap(page, { x: to.x + 30, y: to.y + 30 }); expect(await ticks(page), 'the next tap is one').toBe('dc');
   const b = await box(page, 5); await stroke(b.x + 30, b.y + 40, 0, -120); await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50); expect(await order(page)).toBe('dabcef'); expect(await said(page), 'nobody took it').toBe('2 of 6 ticked'); await context.close();
 });
 test('a turn goes on in its way, and does not spin back', async ({ page }) => {
