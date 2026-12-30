@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { FAULTS } from '../../docs/plans/i7/faults.mjs';
 import { LOOKS } from './looks';
 import { drawnAfter } from './drawn';
+import { based } from './based';
 
 const UI = new URL('../', import.meta.url), fault = FAULTS[Number(process.env.FAULT) - 1];
 const plant = (text: string, path: string) => {
@@ -485,13 +486,13 @@ test.describe('all looks', () => {
     await page.goto('http://look.test/page.html');
     for (const look of LOOKS) {
       const dir = existsSync(new URL(`fronts/${look}/`, UI)) ? `fronts/${look}` : `concepts/${look}`;
-      const seen = await page.evaluate(async ([dir, mode, html]) => {
+      const base = based(dir, 'sphere'), seen = await page.evaluate(async ([dir, mode, html, base]) => {
         const css = async (f: string) => (await fetch(`/${f}`)).text(), host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }), sheet = new CSSStyleSheet();
-        sheet.replaceSync((await Promise.all(['lib/lib.css', 'lib/instruments/sphere.css', `${dir}/design/tokens.css`, `${dir}/components.css`, `${dir}/instruments/sphere.css`].map(css))).join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
-        root.adoptedStyleSheets = [sheet]; host.dataset.mode = mode; host.style.cssText = 'width:390px;height:460px'; root.innerHTML = `<div style="height:100%">${html.replace('data-el="sphere"', 'data-el="sphere" data-part="sphere" aria-label="Garden"')}</div>`; document.body.replaceChildren(host);
-        const load = (f: string) => import(f), [sphere, { look }, { mount }, { garden }] = await Promise.all(['/lib/instruments/sphere.js', `/${dir}/instruments/sphere.js`, '/lib/core.js', '/gallery/board_data.js'].map(load));
+        sheet.replaceSync((await Promise.all(['lib/lib.css', 'lib/instruments/sphere.css', `${dir}/design/tokens.css`, `${dir}/components.css`, ...base === null ? [`${dir}/instruments/sphere.css`] : []].map(css))).concat(base ?? '').join('\n').replace(/@font-face\s*\{[^}]*\}/g, ''));
+        root.adoptedStyleSheets = [sheet]; host.dataset.mode = mode; host.style.cssText = 'width:390px;height:460px'; root.innerHTML = `<div style="height:100%">${base === null ? html.replace('data-el="sphere"', 'data-el="sphere" data-part="sphere" aria-label="Garden"') : html}</div>`; document.body.replaceChildren(host);
+        const load = (f: string) => import(f), [sphere, { look = null, plain = null }, { mount }, { garden }] = await Promise.all(['/lib/instruments/sphere.js', base === null ? `/${dir}/instruments/sphere.js` : '/lib/draw/sphere-ink.js', '/lib/core.js', '/gallery/board_data.js'].map(load));
         const part: any = root.querySelector('[data-part]'), data = garden(), stop = mount(root), found: any[] = []; let ball: any;
-        sphere.fill(part, data); sphere.wear(part, { ...look, frame(p: any, b: any, ...more: any[]) { ball = b; return look.frame(p, b, ...more); } });
+        sphere.fill(part, data); const draws = look ?? plain; sphere.wear(part, { ...draws, frame(p: any, b: any, ...more: any[]) { ball = b; return draws.frame(p, b, ...more); } });
         for (const id of [null, 'rose', 'garlic']) {
           sphere.select(part, id);
           // until the names are there and stand: the first picture of a cold browser comes late. When none come, the count below says so
@@ -505,7 +506,7 @@ test.describe('all looks', () => {
           found.push({ bad, names: all.length, chosen: id === null || all.some(a => a.i === ball.chosen) });
         }
         stop(); return found;
-      }, [dir, mode, read(`${dir}/instruments/sphere.html`)] as const);
+      }, [dir, mode, base?.html ?? read(`${dir}/instruments/sphere.html`), base?.css ?? null] as const);
       for (const [n, one] of seen.entries()) { expect(one.bad, `${look} ${n}`).toEqual([]); expect(one.chosen, `${look} ${n}: the name of what is chosen`).toBe(true); expect(one.names, `${look} ${n}: names`).toBeGreaterThanOrEqual(look === 'tube' ? 2 : 4) /* its names have no ground, so they keep off the lines too */; }
     }
   });

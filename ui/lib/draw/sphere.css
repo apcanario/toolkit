@@ -6,7 +6,7 @@
 [data-part="sphere"] [data-el="mark"] { border: 2px solid var(--a-focus); border-radius: 50%; }
 /* what has no room goes on in a second row: with wide letters or large ones a group would be cut at the edge */
 [data-part="sphere"] > [data-el="groups"] { flex-wrap: wrap; overflow: visible; border-top: var(--a-hair) solid var(--a-line); }
-[data-part="sphere"] > [data-el="groups"] > button { color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/18px var(--a-font); cursor: pointer; } [data-part="sphere"] > [data-el="groups"] > button > i { flex: none; width: 11px; height: 11px; background: var(--c); clip-path: var(--sign); }
+[data-part="sphere"] > [data-el="groups"] > button { border: 0; border-radius: 0; background: none; box-shadow: none; letter-spacing: normal; text-transform: none; color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/18px var(--a-font); cursor: pointer; } [data-part="sphere"] > [data-el="groups"] > button > i { flex: none; width: 11px; height: 11px; background: var(--c); clip-path: var(--sign); }
 [data-part="sphere"] > [data-el="groups"] > button[aria-pressed="false"] { color: var(--a-quiet); text-decoration: line-through; } [data-part="sphere"] > [data-el="groups"] > button[aria-pressed="false"] > i { opacity: .35; }
 @media (hover: hover) { [data-part="sphere"] > [data-el="groups"] > button:hover { background: var(--a-soft); } } [data-part="sphere"] > [data-el="groups"] > button:active { background: var(--a-full); color: var(--a-on-full); }
 [data-part="sphere"] > [data-el="groups"] > button:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -4px; }

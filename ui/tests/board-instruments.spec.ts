@@ -349,7 +349,7 @@ test('the ball and the thread have the garden of the page in each look: the ball
   await expect.poll(async () => ({ ...await ball.evaluate(c => ({ dressed: !!c.querySelector('[data-part]')!.className || !!c.querySelector(':scope > [data-place]') /* by the base */, filled: c.querySelectorAll('[data-group]').length, measured: c.querySelector('canvas')!.width !== 300 })), drawn: (await light()).ink > 400 })).toEqual({ dressed: true, filled: 5, measured: true, drawn: true });
   const day = await light();
   await page.locator('#mode').click();
-  await expect.poll(async () => Math.abs((await light()).light - day.light)).toBeGreaterThan(100); // the ball of the base is seen through: by night its points are lighter, where a ball with a body got darker
+  await expect.poll(async () => Math.abs((await light()).light - day.light)).toBeGreaterThan(40); // the ball of the base is seen through, so what counts is its points, and the colours of the groups are there by day and by night. A canvas that is not drawn again gives 0
   await ball.locator('[data-el="list"]').evaluate((l: HTMLElement) => (l.children[3] as HTMLElement).click());
   const name = await ball.locator('[data-el="title"]').textContent();
   await to(thread);

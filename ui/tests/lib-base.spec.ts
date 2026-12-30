@@ -442,16 +442,21 @@ test('with forced colours the signs of the frame, and of how it goes, are seen, 
 test('old and new on one page: no rule of the base reaches into a cell, and a part outside is drawn by the base', async ({ page }) => {
   // what a page made before AR-22.2 has: the button of esc in its cell, with the classes of that day
   const OLD = '<div data-cell="button"><div class="page pool-a"><button type="button" data-part="button" data-el="button" class="raise pill wide light">Start</button><button type="button" data-part="button" data-el="button" class="raise chip" aria-pressed="true">Repeat</button></div></div>';
-  const parts = ['button', 'slider', 'pager', 'card', 'nothing-here', 'tag'], to = taken('esc', parts), css = readFileSync(join(to, 'look/look.css'), 'utf8');
-  expect(markup(to, 'slider')).toContain('data-cell="slider"'); expect(markup(to, 'tag')).not.toContain('data-cell');
+  const parts = ['button', 'slider', 'pager', 'card', 'nothing-here', 'tag'], to = taken('esc', parts), base = readFileSync(join(to, 'look/look.css'), 'utf8');
+  // the slider, the pager and the card of esc as an app of before AR-22.4 has them: dressed by hand, each in its cell, with the sheet that they had
+  const [hand, ...cells]: string[] = JSON.parse(execFileSync('python3', ['-c', `import json, re, sys; from pathlib import Path; U = Path(sys.argv[1]); sys.path.insert(0, str(U)); import take
+line = lambda f: re.sub(r"\\s*\\n\\s*", "", f.read_text("utf-8")); esc = U / "fronts/esc"
+cells = [f'<div data-cell="{p}">{take.dress((U / "lib/parts" / f"{p}.html").read_text("utf-8").strip(), line(U.parent / "docs/plans/ar-22/by-hand/esc" / f"{p}.html"))}</div>' for p in ("slider", "pager", "card")]
+print(json.dumps([take.CELL + re.sub(r"(\\[data-(?:cell|mode=\"\\w+\")\\])", r":where(\\1)", take.in_page((esc / "design/tokens.css").read_text("utf-8"))) + take.begun(take.apart(take.in_page((esc / "components.css").read_text("utf-8")))[1], "div:where([data-cell])"), *cells]))`, UI], { encoding: 'utf8', maxBuffer: 1 << 26 })), css = base + hand;
+  expect(cells).toHaveLength(3); for (const one of cells) expect(one).toMatch(/^<div data-cell="\w+"><div class="page/); expect(markup(to, 'slider')).not.toContain('data-cell');
   // the same sheet with every rule of the base taken out: what the cells looked like without it
-  const from = css.indexOf(':where(:root, [data-mode]'), end = css.indexOf('/* The box of a part'); expect(from).toBeGreaterThan(0); expect(end).toBeGreaterThan(from);
+  const from = base.indexOf(':where(:root, [data-mode]'); expect(from).toBeGreaterThan(0);
   const seen = async (sheet: string) => {
-    await page.route('http://old.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>old</title><link rel="stylesheet" href="/look/look.css"><style>*, *::before, *::after { transition: none !important; animation: none !important }</style><div id="old">${OLD}${markup(to, 'slider')}${markup(to, 'pager')}${markup(to, 'card')}</div>` }); if (path === '/look/look.css') return r.fulfill({ contentType: 'text/css', body: sheet }); const f = join(to, path); return r.fulfill(existsSync(f) ? { contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) } : { status: 404 }); });
+    await page.route('http://old.test/**', r => { const path = new URL(r.request().url()).pathname; if (path === '/') return r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>old</title><link rel="stylesheet" href="/look/look.css"><style>*, *::before, *::after { transition: none !important; animation: none !important }</style><div id="old">${OLD}${cells.join('')}</div>` }); if (path === '/look/look.css') return r.fulfill({ contentType: 'text/css', body: sheet }); const f = join(to, path); return r.fulfill(existsSync(f) ? { contentType: KIND[extname(f)] ?? 'text/plain', body: readFileSync(f) } : { status: 404 }); });
     await page.goto('http://old.test/'); await page.evaluate(() => document.fonts.ready.then(() => null)); // the names of the base are inherited from the page, and nothing in a cell reads them
     const styles = await page.evaluate(() => [...document.querySelectorAll('#old, #old *')].flatMap(e => [undefined, '::before', '::after'].map(p => { const s = getComputedStyle(e, p); return [...s].filter(n => !/^--(a|theme)-/.test(n)).sort().map(n => `${n}: ${s.getPropertyValue(n)}`).join('; '); })));
     await page.unrouteAll(); return styles; };
-  const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(css.slice(0, from) + css.slice(end)));
+  const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(base.slice(0, from) + hand));
   // and the measure is a sharp one: with no guard the base does reach the buttons
   const open = css.replaceAll(":where(:not([data-cell] *), [data-place] *, [data-place]:not([data-el='about'] > p))", ''); expect(open).not.toBe(css); expect((await seen(open)).join() === both.join(), 'with no guard').toBe(false);
 });
