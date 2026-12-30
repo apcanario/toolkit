@@ -1395,6 +1395,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="date-range"] [data-el="day"][aria-current]):where(:not([class]))::after { forced-color-adjust: none; background: currentColor; }
 }
 :root:root :where([data-part="date-range"] [data-part="field"] > [data-el="input"]:dir(ltr)):where(:not([class])) { padding-inline-end: 4px; }
+:root:root :where([data-part="dial"] [data-el="input"]):where(:not([class])) { min-width: auto; box-shadow: none; text-transform: none; }
+:root:root :where([data-part="dial"] [data-el="input"][type="range"]):where(:not([class])) { border: 0; border-radius: 0; background: none; font: inherit; letter-spacing: normal; }
 :root:root :where([data-part="dial"] > :is([data-el="label"], [data-el="unit"])):where(:not([class])) { color: var(--a-ink-label); font: var(--a-style-label) var(--a-weight-label) var(--a-size-small)/16px var(--a-font-label); letter-spacing: var(--a-track-label); text-transform: var(--a-case-label); }
 :root:root :where([data-part="dial"] > [data-el="value"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight-dial) var(--a-size-dial)/24px var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); font-variant-numeric: tabular-nums; }
 :root:root :where([data-part="dial"]:not([data-form]) > [data-el="surface"]):where(:not([class])) { background: var(--a-dial-face); }
@@ -1633,6 +1635,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class])), :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::before, :root:root :where([data-part="error-page"] > [data-el="sign"]):where(:not([class]))::after { forced-color-adjust: none; --a-ink: CanvasText; --a-over: Canvas; --a-fault: Highlight; }
 }
+:root:root :where([data-part="facets"] [data-el="left"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="facets"] [data-el="close"]):where(:not([class])) { min-width: auto; }
 :root:root :where([data-part="facets"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="facets"] > [data-el="bar"]):where(:not([class])) { --a-hit: calc(44px - 12px * var(--a-dense)); }
 :root:root :where([data-part="facets"] :is([data-el="left"], [data-el="told"], [data-picked])):where(:not([class])) { font: 400 var(--a-size-small)/1.3 var(--a-font-data); }
@@ -1741,6 +1745,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="file-preview"] [data-el="kind"]):where(:not([class])) { forced-color-adjust: none; background: CanvasText; color: Canvas; }
 :root:root :where([data-part="file-preview"] [data-el="broken"]):where(:not([class]))::before { background: CanvasText; }
 }
+:root:root :where([data-part="film"] [data-el="name"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="film"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="film"] [data-el="frame"]):where(:not([class])) { background: var(--a-soft); }
 :root:root :where([data-part="film"] [data-play]):where(:not([class])) { cursor: pointer; --fill: var(--a-play); --on-fill: var(--a-on-play); }
@@ -1835,6 +1840,9 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="filter-rules"] [data-el="or"]):where(:not([class])) { border: 1px solid; }
 :root:root :where([data-part="filter-rules"] select):where(:not([class])) { -webkit-appearance: auto; appearance: auto; }
 }
+:root:root :where([data-part="find-all"] > [data-el="input"]):where(:not([class])) { letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="find-all"] [data-el="more"]):where(:not([class])) { min-width: auto; }
+:root:root :where([data-part="find-all"] [data-el="trouble"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="find-all"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="find-all"] > [data-el="input"]):where(:not([class])) { box-sizing: border-box; min-height: var(--a-hit); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: var(--a-field-shadow); color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); }
 :root:root :where([data-part="find-all"] > [data-el="input"]):where(:not([class]))::placeholder { color: var(--a-quiet); opacity: 1; }
@@ -2019,6 +2027,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="gallery"] > [data-part="choice"] > [data-el="item"][aria-checked="true"]:not(:focus-visible)):where(:not([class])) { outline: 3px solid Highlight; }
 }
+:root:root :where([data-part="glossary"] [data-el="search"]):where(:not([class])) { min-width: auto; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="glossary"] [data-el="empty"]):where(:not([class])) { min-width: auto; }
 :root:root :where([data-part="glossary"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="glossary"] [data-el="search"]):where(:not([class])) { box-sizing: border-box; min-height: var(--a-hit); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: var(--a-field-shadow); color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); }
 :root:root :where([data-part="glossary"] [data-el="search"]):where(:not([class]))::placeholder { color: var(--a-quiet); opacity: 1; }
@@ -2374,6 +2384,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="large-picture"] [data-el="enlarge"]):where(:not([class]))::after { forced-color-adjust: none; background: CanvasText; }
 }
+:root:root :where([data-part="line-in-place"] [data-el="trouble"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="line-in-place"] [data-el="more"]):where(:not([class])) { min-width: auto; }
 :root:root :where([data-part="line-in-place"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="line-in-place"] [data-el="line"]):where(:not([class])) { font: var(--a-weight) var(--a-size-read)/1.55 var(--a-font); }
 :root:root :where([data-part="line-in-place"] [data-el="line"] > em):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.3 var(--a-font-data); font-style: normal; }
@@ -2973,6 +2985,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="pick-in-levels"] [data-el="option"][aria-disabled="true"]):where(:not([class])) { color: GrayText; }
 }
 :root:root :where([data-part="pick-rows"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); }
+:root:root :where([data-part="picked-card"] :is([data-el="empty"], [data-el="name"], [data-el="said"])):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="picked-card"] [data-role]):where(:not([class])) { --c: var(--a-ink); }
 :root:root :where([data-part="picked-card"] [data-role="1"]):where(:not([class])) { --c: var(--a-role-1); }
 :root:root :where([data-part="picked-card"] [data-role="2"]):where(:not([class])) { --c: var(--a-role-2); }
@@ -3014,6 +3027,8 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 }
 :root:root :where([data-part="picked-card"] [data-el="actions"]):where(:not([class])) { flex-wrap: wrap; }
 :root:root :where([data-part="picked-card"] [data-el="action"]):where(:not([class])) { min-width: min-content; max-width: 100%; }
+:root:root :where([data-part="picture-dictionary"] [data-el="search"]):where(:not([class])) { min-width: auto; letter-spacing: normal; text-transform: none; }
+:root:root :where([data-part="picture-dictionary"] [data-el="empty"]):where(:not([class])) { min-width: auto; }
 :root:root :where([data-part="picture-dictionary"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="picture-dictionary"] [data-el="search"]):where(:not([class])) { box-sizing: border-box; min-height: var(--a-hit); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: var(--a-field-shadow); color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.2 var(--a-font); }
 :root:root :where([data-part="picture-dictionary"] [data-el="search"]):where(:not([class]))::placeholder { color: var(--a-quiet); opacity: 1; }
@@ -3300,6 +3315,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="questions"] > [data-el="question"] > [data-el="answer"] > [data-el="summary"]):where(:not([class]))::after { forced-color-adjust: none; background: ButtonText; }
 }
+:root:root :where([data-part="queued-switch"] [data-el="switch"]):where(:not([class])) { font: inherit; letter-spacing: normal; text-transform: none; }
 :root:root :where([data-part="queued-switch"] > [data-el="channel"]):where(:not([class])) { --knob: var(--a-switch-knob); --pad: calc((32px - var(--knob)) / 2); }
 :root:root :where([data-part="queued-switch"] [data-el="switch"]):where(:not([class])) { border: var(--a-row-edge) solid var(--a-row-ink); border-bottom-width: max(var(--a-row-line), var(--a-row-edge)); border-radius: var(--a-corner-row); background: var(--tint), var(--a-row); box-shadow: var(--a-row-raise); color: var(--a-ink); cursor: pointer; --tint: linear-gradient(transparent 0 0); }
 :root:root :where([data-part="queued-switch"] [data-el="words"]):where(:not([class])) { color: var(--a-ink); }
@@ -3831,6 +3847,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="state"]):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
 }
+:root:root :where([data-part="step-grid"] [data-el="step"]):where(:not([class])) { box-shadow: none; letter-spacing: normal; text-transform: none; }
 :root:root :where([data-part="step-grid"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="step-grid"] [data-el="name"]):where(:not([class])) { font: var(--a-weight-row) var(--a-size-step-name)/1.1 var(--a-font-row); white-space: normal; overflow-wrap: anywhere; }
 :root:root :where([data-part="step-grid"] [data-el="step"]):where(:not([class])) { border: 0; background: none; color: var(--a-ink); font: var(--a-weight-control) var(--a-size-small)/1 var(--a-font-data); cursor: pointer; isolation: isolate; }
@@ -4128,6 +4145,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 @media (forced-colors: active) {
 :root:root :where([data-part="theme"] > *):where(:not([class])) { forced-color-adjust: none; background: ButtonText; }
 }
+:root:root :where([data-part="thread"] [data-el="title"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="thread"] [data-role]):where(:not([class])) { --c: var(--a-ink); }
 :root:root :where([data-part="thread"] [data-role="1"]):where(:not([class])) { --c: var(--a-role-1); }
 :root:root :where([data-part="thread"] [data-role="2"]):where(:not([class])) { --c: var(--a-role-2); }
@@ -4639,6 +4657,7 @@ button, summary { font: inherit; text-transform: inherit; color: inherit; border
 :root:root :where([data-part="wide"][data-more*="l"]):where(:not([class])) { border-left-color: Highlight; }
 :root:root :where([data-part="wide"] > ol[data-el="drawing"] > li):where(:not([class]))::before { forced-color-adjust: none; background: CanvasText; }
 }
+:root:root :where([data-part="work-steps"] [data-el="now"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="work-steps"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.45 var(--a-font); }
 :root:root :where([data-part="work-steps"] > [data-el="answer"]):where(:not([class])) { font: var(--a-weight) var(--a-size-read)/1.55 var(--a-font); }
 :root:root :where([data-part="work-steps"] :is([data-el="now"], [data-el="head"])):where(:not([class])) { font: var(--a-weight-lead) var(--a-size-thing)/1.25 var(--a-font-lead); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-lead); text-transform: var(--a-case-head); word-spacing: var(--a-words-head); overflow-wrap: anywhere; }

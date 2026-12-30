@@ -201,3 +201,20 @@ The pictures: `3-<theme>-light.jpg` and `3-<theme>-dark-dense.jpg` on a phone, a
 ## Not seen
 
 A real phone, Safari, Firefox, a screen reader. WebKit runs the tests in the nightly run. The ten themes from values alone are not on the board; the test of the app holds them.
+
+### What the checks on GitHub found in part 3
+
+- **The rules of a page came in.** `button, input { ... }` and `p { color: ... }` reached 24 kinds of element of the 21, for a drawing that does not name a property leaves it to the page. Each of 12 files names them now, at the value that they had (`ui/tests/lib-base.spec.ts`).
+- **A change of look took too long with the diary in view.** Each instrument wore the whole plain set of its theme, 2,560 rules, and about five of them were of the diary. The board gives it the names, the rules of the theme and the drawings of its own parts. In ms, corrected, `ui/tests/swap.spec.ts` at CPU 6x, one machine:
+
+| | before part 3 | with the whole set | now |
+|---|---|---|---|
+| esc | 147 | 179 | 174 |
+| grv | 180 | 184 | 164 |
+| portfolio | 136 | 174 | 156 |
+| rcl | 129 | 201 | 146 |
+
+  The styles are the same with the whole set and with its part: 36,144 boxes in four themes, by day and by night, and 8 differ, all of them rows of the diary that are in view or just out of it.
+- **Four tests knew a dressed instrument by the class of a theme,** and the one markup has none. They ask for its place too.
+- **The measure of words on their ground** took the knob of a switch, beside the words, for the ground under them. It asks now if the box lies under a word.
+- **"No cell moves while the looks change in one page, 1440 px"** was red by its limit of 30 s. Alone it takes 17.5 and 18.1 s with part 3, and 15.9 and 18.4 before it (173aa548). Four of it beside each other take 25 s, and 25 to 27 before it. So the machine was full, and it is not this row.
