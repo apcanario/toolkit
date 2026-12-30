@@ -242,7 +242,8 @@ INNER = ["button", "field", "menu", "message-to-close", "nothing-here", "popover
 ASKS = {"select", "search", "combobox", "multiselect"}
 # the base draws these in some looks, and the other looks draw them by hand. A row of AR-22 that moves some of them adds them here
 SHARED = {"field", "select", "search", "checkbox", "radio",
-          "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo"}
+          "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo",
+          "alert", "button", "choice", "danger", "disclosure", "gallery", "row", "sheet", "switch", "tabs", "tiles", "toast"}
 
 
 def based(there) -> list[str]:
@@ -259,8 +260,8 @@ def stamp(part: str, bare: str) -> str:
     """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them.
     A part of SHARED has a place for each element in it, for a look that draws it by hand has boxes of its own round them: else such a box would go with what is in it."""
     deep = part in SHARED or set(re.findall(r'data-part="([\w-]+)"', bare)) <= SHARED
-    # a drawer and what lies behind it stand after the place, or the place would cut them
-    over_page = lambda n: n[1].get("data-part") == "drawer" or "data-scrim" in n[1]
+    # a drawer and what lies behind it stand after the place, or the place would cut them. A sheet and a note stand there too: when the look changes, what is open is not moved, or it would close
+    over_page = lambda n: n[1].get("data-part") in ("drawer", "sheet", "toast") or "data-scrim" in n[1]
     place = lambda n: f'<i data-el="{n[1]["data-el"]}">' + ("".join(place(c) for c in n[2] if not isinstance(c, str) and "data-el" in c[1]) if deep else "") + "</i>"
     top = [n for n in Tree(bare).top[2] if not isinstance(n, str)]
     return f'<div data-place="{part}">' + "".join(place(n) for n in top if not over_page(n)) + "</div>" + "".join(place(n) for n in top if over_page(n))

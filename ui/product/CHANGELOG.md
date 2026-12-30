@@ -6,6 +6,13 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Breaks
 
+- **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
+  - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
+  - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
+- **Three things to know when you copy them:**
+  - A button says what it is: `data-kind="main"`, `"danger"` or `"quiet"`, and `data-sign="play"` or `"cross"` in the place of words. Before, that was a class.
+  - They are as high as what is in them, and no longer 230 px. Take out a height that you gave to `[data-cell="tabs"]` or another of them.
+  - The row of `tabs` stands over what it opens, in each theme. The pictures of a day, a week and a year are gone: a picture there is yours.
 - **TypeScript with `allowJs`:** the components have types now, so `tsc` can mark a line that it let through before, as a function with one value too few. Take `allowJs` out if you had it for the library alone.
 
 ### Added

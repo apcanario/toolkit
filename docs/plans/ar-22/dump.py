@@ -1,4 +1,4 @@
-"""What a checkout draws of the twenty of AR-22.1 in the four themes, as JSON: python3 docs/plans/ar-22/dump.py <folder of the checkout> <out.json>. same.mjs and pictures.mjs read it."""
+"""What a checkout draws of the components of AR-22 in the four themes, as JSON: python3 docs/plans/ar-22/dump.py <folder of the checkout> <out.json> [1 or 2, the slice]. same.mjs and pictures.mjs read it."""
 import json
 import os
 import re
@@ -10,10 +10,12 @@ os.chdir(sys.argv[1])
 sys.path[:0] = ["ui/gallery", "ui"]
 import board_build as board  # noqa: E402
 
-PARTS = "contents continue copy drawer edit-list fit grouped-list hidden-controls link long-press questions reader slider-ticks table theme tick-row wide".split()
-PLAYED = ["bands", "breath-ring", "halo"]
+SLICE = sys.argv[3] if len(sys.argv) > 3 else "1"
+PARTS = "alert button choice danger disclosure form-buttons gallery row sheet switch tabs tiles toast".split() if SLICE == "2" else "contents continue copy drawer edit-list fit grouped-list hidden-controls link long-press questions reader slider-ticks table theme tick-row wide".split()
+PLAYED = [] if SLICE == "2" else ["bands", "breath-ring", "halo"]
 UI, text = Path("ui"), lambda f: f.read_text("utf-8")
-bare = {p: text(UI / "lib" / ("instruments" if p in PLAYED else "parts") / f"{p}.html").strip() for p in [*PARTS, *PLAYED]}
+of_form = dict(re.findall(r'<template data-tile="([\w-]+)">\n(.*?)\n</template>', text(UI / "gallery" / "board_form.html"), re.S))      # a tile that is no part of its own
+bare = {p: of_form.get(p) or text(UI / "lib" / ("instruments" if p in PLAYED else "parts") / f"{p}.html").strip() for p in [*PARTS, *PLAYED]}
 lib = "".join(text(UI / "lib" / f) for f in ("lib.css", *(f"{p}.css" for p in PARTS if (UI / "lib" / f"{p}.css").exists()), "instruments/instruments.css", "instruments/bands.css", "instruments/breath-ring.css"))
 looks = {}
 for name in ("rcl", "esc", "portfolio", "grv"):

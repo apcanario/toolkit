@@ -292,7 +292,7 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     if (book := front / "instruments" / f"{BOOK}.css").exists() and any(played):  # a drawing can need a face of its own; it is of the document, as the others
         faces.append(for_document(book.read_text("utf-8"))[0])
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
-    tiles = form if any((front / "markup" / f"{n}.html").exists() for n in form) else []
+    tiles = form if (front / "theme.css").exists() or any((front / "markup" / f"{n}.html").exists() for n in form) else []
     new, base = based(front, [*parts, *tiles, *desk])
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())] if p not in new}
     markup |= new

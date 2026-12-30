@@ -49,7 +49,10 @@ def grown(ui: Path) -> None:
         for f in [*at.glob(f"{old}.*"), *(ui / "lib").glob(f"{old}.js")]:
             f.with_name(f.name.replace(old, new, 1)).write_text(f.read_text("utf-8").replace(old, new), "utf-8")
     for look in [*(ui / "fronts").iterdir(), *(ui / "concepts").iterdir()]:
-        (look / "markup" / "leaves.html").write_text((look / "markup" / "tabs.html").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
+        if (drawn := look / "markup" / "tabs.html").exists():
+            (look / "markup" / "leaves.html").write_text(drawn.read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
+    # the looks with a theme.css get it from the base
+    (ui / "lib" / "draw" / "leaves.css").write_text((ui / "lib" / "draw" / "tabs.css").read_text("utf-8").replace('"tabs"', '"leaves"'), "utf-8")
     order = json.loads((ui / "gallery" / "board.json").read_text("utf-8"))
     order["parts"].append("leaves")
     (ui / "gallery" / "board.json").write_text(json.dumps(order), "utf-8")

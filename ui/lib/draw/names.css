@@ -119,3 +119,20 @@
   --a-sun: none; --a-moon: block;
 }
 [data-mode="light"] { --a-sun: none; --a-moon: block; } [data-mode="dark"] { --a-sun: block; --a-moon: none; }
+/* AR-22.2, the components with ornaments: these names stand apart, for this row only */
+:root {
+  /* a row of tabs: its ground, the air in it and between two, the line under it, its relief; the one that is open, and the line under that one */
+  --a-tabs: transparent; --a-tabs-pad: 0px; --a-tabs-gap: 0px; --a-tabs-line: var(--a-hair); --a-tabs-shade: none; --a-corner-tabs: 0px; --a-corner-tab: 0px; --a-tab-on: transparent; --a-on-tab: var(--a-ink); --a-tab-mark: 3px; --a-size-panel: var(--a-size-head);
+  /* a sheet: how wide at the most, its corners, its name, the time and the curve it comes with, from where, and what of it moves (translate, or clip-path) */
+  --a-sheet-wide: 560px; --a-corner-sheet: min(var(--a-corner), 24px); --a-size-sheet: calc(30px - 8px * var(--a-dense)); --a-sheet: 300ms var(--a-slide-ease); --a-sheet-from: 0 104%; --a-sheet-what: translate;
+  /* the cells of a choice: the air between two, how far one lies over the next (then they share a line), and the line at the foot of the chosen one */
+  --a-choice-gap: calc((6 - 2 * var(--a-dense)) * var(--a-unit)); --a-choice-join: 0px; --a-corner-choice: var(--a-corner-group); --a-choice-mark: currentColor;
+  /* a switch: its way, its knob, and the knob off and on. A row of a list that is now, and its point */
+  --a-switch-way: calc(52px - 14px * var(--a-dense)); --a-switch-knob: calc(22px - 6px * var(--a-dense)); --a-switch-off: var(--a-over); --a-switch-on: var(--a-on-chosen); --a-now: transparent; --a-on-now: var(--a-ink); --a-mark-now: var(--a-mark); --a-corner-now: 50%; --a-size-list: var(--a-size-row);
+  /* an alert: its ground, the air between two, how large its sign is. A note that goes by itself: its corners, its time and its curve, from where it comes, and how much of it is seen then; the same of the words that open in a disclosure */
+  --a-alert: transparent; --a-alerts-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-alert-sign: 1.25; --a-corner-note: var(--a-corner-box); --a-note: 240ms var(--a-ease); --a-note-from: 0 18px; --a-note-ink: 0; --a-fold-ink: 0;
+  /* tiles: the air between two, their edge, the ground of what opens under them, and what a name with no picture leaves free for the sign. The line under the small picture that is large now */
+  --a-tiles-gap: calc((8 - 2 * var(--a-dense)) * var(--a-unit)); --a-tile-edge: var(--a-line); --a-tile-panel: var(--a-soft); --a-tile-room: calc((30 - 5 * var(--a-dense)) * var(--a-unit)); --a-gallery-mark: var(--a-mark);
+  /* a button that works: how long its point goes one way, and how */
+  --a-busy: 2.4s ease;
+}
