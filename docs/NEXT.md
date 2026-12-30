@@ -7,6 +7,13 @@
 - **The defaults of the names of a kind** are in `ui/lib/draw/names.css`. A theme that changes `--a-source-ground` on the part, as grv, gives each other name there too: a name that stands at `:root` is worked out there.
 - Not seen: Firefox, a real Safari, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**The test of 500 answers in `multiselect` (2026-12-30, step TK-33):** its repair came with TK-41; no code changed. Numbers in the changelog.
+- **Waits for Pedro:** the merge.
+- Backlog, tests with a fixed limit in ms and no measure of the runner: `ui/tests/lib-plan.spec.ts:352` (16 ms, the middle of 20); `ui/tests/lib-text-editor.spec.ts:176` (40 ms between two times); `ui/tests/lib-work-table.spec.ts:130` (2000 ms, the middle of five); 2 ms for the middle of what the library takes of an event: `ui/tests/lib-pads.spec.ts:292`, `lib-dial.spec.ts:367`, `lib-handpan.spec.ts:178`, `lib-steps.spec.ts:260`, `lib-radar.spec.ts:208`. `lib-plan` looks like an easy call of `steady()`.
+- Backlog, the same for times of an animation or of a whole command: `ui/tests/lib-sphere-arcs.spec.ts:79`, `ui/tests/lib-sphere-swap.spec.ts:45`, `guard/test_guard.py` (lines 156, 227, 408), `narrative/test_narrative.py:653`, `template/test_template.py:769`.
+- Backlog: `ui/tests/lib-facets.spec.ts:200` and `ui/tests/lib-glossary.spec.ts:187` measure the runner but take no second look, as the swaps did before TK-32. None of this list was changed.
+- Backlog: a slow act that is planted for good in a test of `multiselect`, so that the judge of `steady.ts` cannot become too kind unseen.
+
 **The smaller board has the widths of the whole one (2026-12-30, step TK-58):** the red "room for the words" of a pull request with no component is gone. The cause and the repair: `CHANGELOG.md`. No version.
 - **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
 - **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
@@ -418,7 +425,7 @@
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.
 - Backlog, a find: `docs/plans/ar-18/pictures-*.mjs` are the same 40 lines in each step, copied. One file with a list for each step would do.
-- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file (repaired: TK-47).
+- Closed, two finds in tests: "500 answers" in `lib-multiselect.spec.ts`, 102.7 and 103 ms on GitHub with no change there (repaired: TK-41, looked at again: TK-33); and "a finger that stops a page that still runs" in `lib-radar.spec.ts` (repaired: TK-47).
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.
