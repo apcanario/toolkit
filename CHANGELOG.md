@@ -6,7 +6,7 @@ AR-24.8 · 2026-12-30 · 13:21 to 13:44 UTC · 23 min
 - **The look changed.** The ornaments by hand went (reliefs, arches, the land in lines). Each keeps its faces, its ground, a large main key, its titles and one loud colour. In academy what is on is ink, and red is for the main key.
 - **Eight themes are left:** scifi, eightbit, minimal, wado, rdr, rlx, ram and rstr. The parts, their size and the steps: `docs/plans/ar-24-8/README.md`. `table.py` measures it, `move.py` moves a theme.
 - **Three tests ask more:** `test_base` holds that the three have names alone and draw all; `forced.test.mjs` asks the themes of `ui/concepts/` that have a `theme.css` too; `test_undrawn` lets none of the 89 come back.
-- **For all themes, small:** in `own-columns` the minus and the plus are 2 px thick, for a line of 1.5 px was weak between two pixels; a repaired line of the list in a `form` has more ink; `large-number` goes in two columns from 7em, not 7.2em.
+- **For all themes, small:** in `own-columns` the minus and the plus are 2 px thick, for a line of 1.5 px was weak between two pixels; a repaired line of the list in a `form` has more ink; `large-number` goes in two columns from 7em, not 7.2em. One name more: `--a-size-time`, the letters of a time, as large as those of a field when a theme says nothing.
 - **The front check of the three has no fault,** and seven lines went out of `ui/front-known.json`.
 
 ## 2026-12-30 — WP-4: armory has its icon (no version)

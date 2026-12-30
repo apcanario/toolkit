@@ -1,12 +1,12 @@
 /* tube over the base, from values alone: amber wire on dark glass, or brown on amber: thin letters, square ends, and what goes on is full of light. No rule for a part, for ui/test_base.py lets none in. */
 :root {
-  --a-ground: var(--glass); --a-over: var(--plate); --a-ink: var(--words); --a-quiet: var(--faint); --a-line: var(--deep); --a-edge: var(--far); --a-control: transparent; --a-field: var(--glass); --a-field-edge: var(--beam); --a-control-line: 2px; --a-field-line: 2px; --a-quiet-soft: var(--words); --a-weak: 84%; --a-faint-over: color-mix(in srgb, var(--words) 66%, var(--plate));
+  --a-ground: var(--glass); --a-over: var(--plate); --a-ink: var(--words); --a-quiet: color-mix(in srgb, var(--faint) 60%, var(--words)); --a-line: var(--deep); --a-edge: var(--far); --a-control: transparent; --a-field: var(--glass); --a-field-edge: var(--beam); --a-control-line: 2px; --a-field-line: 2px; --a-quiet-soft: var(--words); --a-weak: 84%; --a-faint-over: color-mix(in srgb, var(--words) 66%, var(--plate));
   --a-accent: var(--main); --a-on-accent: var(--on-main); --a-full: color-mix(in srgb, var(--beam) 30%, var(--glass)); --a-on-full: var(--words); --a-mark: var(--beam); --a-mark-main: var(--on-main); --a-focus: var(--hot); --a-bad: var(--signal);
-  --a-font: var(--face); --a-weight: 500; --a-weight-control: 500; --a-weight-here: 500; --a-weight-head: 300; --a-weight-number: 300; --a-size: calc(14px - 2px * var(--a-dense)); --a-size-head: calc(27px - 5px * var(--a-dense)); --a-size-number: calc(36px - 8px * var(--a-dense)); --a-track-control: .03em; --a-track-head: 0;
-  --a-size-small: 12.5px; --a-size-row: calc(15px - 2px * var(--a-dense));
+  --a-font: var(--face); --a-weight: 500; --a-weight-control: 500; --a-weight-here: 500; --a-weight-head: 300; --a-weight-number: 300; --a-size: calc(14.5px - 2.5px * var(--a-dense)); --a-size-head: calc(27px - 5px * var(--a-dense)); --a-size-number: calc(36px - 8px * var(--a-dense)); --a-track-control: .03em; --a-track-head: 0;
+  --a-size-small: calc(12.25px - .25px * var(--a-dense)); --a-size-row: calc(15px - 2px * var(--a-dense));
   /* a row is a frame of wire of its own, with room before the next one */
   --a-row-ink: var(--far); --a-row-edge: 1px; --a-row-line: 0px; --a-rows-gap: 6px; --a-corner-row: 2px; --a-lines-pad: 10px;
-  --a-size-field: calc(16px - 2px * var(--a-dense)); --a-corner: 2px; --a-inset: 14px;
+  --a-size-field: calc(16px - 2px * var(--a-dense)); --a-size-time: calc(19.25px - 5.25px * var(--a-dense)); --a-corner: 2px; --a-inset: 14px;
   /* its voice: thin letters as large as the tube lets them, a key full of light, and what is chosen is lit behind its wire */
   --a-size-page: calc(34px - 8px * var(--a-dense)); --a-size-title: calc(20px - 3px * var(--a-dense)); --a-band: 3px; --a-size-breath: calc(46px - 14px * var(--a-dense)); --a-ring: 1px;
   --a-main-high: calc(52px - 12px * var(--a-dense)); --a-size-main: calc(22px - 5px * var(--a-dense)); --a-weight-main: 300;

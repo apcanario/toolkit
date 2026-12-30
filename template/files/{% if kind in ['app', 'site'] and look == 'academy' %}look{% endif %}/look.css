@@ -95,7 +95,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
   /* lines: a weak one between things, and the edge of what one presses */
   --a-line: color-mix(in srgb, var(--a-ink) 20%, var(--a-ground)); --a-edge: var(--a-ink); --a-edge-box: var(--a-edge); --a-edge-main: transparent; --a-hair: 1px; --a-control-line: 1px;
   /* what one writes in: its ground, its edge and the four widths of it, what is free beside the words, and between its name and it */
-  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
+  --a-field: var(--a-over); --a-field-edge: var(--a-ink); --a-field-line: 1px; --a-field-pad: calc(12px - 4px * var(--a-dense)); --a-field-air: 5px; --a-size-field: calc(18px - 4px * var(--a-dense)); --a-size-time: var(--a-size-field); /* the letters of a time: the dashes of an empty one are hairlines in some faces */ --a-weight-field: var(--a-weight); --a-case-label: none; --a-track-label: normal;
   /* what is loud, what is pressed, what is on, and the ink on each */
   --a-accent: var(--a-ink); --a-on-accent: var(--a-over); --a-full: var(--a-ink); --a-on-full: var(--a-over); --a-picked: var(--a-full); --a-on-picked: var(--a-on-full);
   --a-mark: var(--a-accent); --a-mark-main: var(--a-on-accent); --a-focus: var(--a-ink);
@@ -4412,6 +4412,7 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
 :root:root :where([data-part="tiles"] > [data-el="tile"]):where(:not([class]))::after { forced-color-adjust: none; background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, linear-gradient(ButtonText 0 0) 50% / 2px 12px no-repeat, ButtonFace; }
 :root:root :where([data-part="tiles"] > [data-el="tile"][aria-expanded="true"]):where(:not([class]))::after { background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, ButtonFace; }
 }
+:root:root :where([data-part="time-field"][data-part] > [data-el="input"][data-el]):where(:not([class])) { font-size: var(--a-size-time); }
 :root:root :where([data-part="time-field"] > [data-el="opener"]):where(:not([class])) { border-inline-start: var(--a-hair) solid var(--a-line); --sign: var(--a-sign-clock); --sign-size: 18px; }
 :root:root :where([data-part="time-field"] > [data-el="opener"]):where(:not([class]))::before { transform: scale(calc(1 - .2 * var(--a-dense))); }
 :root:root :where([data-part="time-field"]:not(:has(> :disabled)) > [data-el="opener"][aria-disabled="true"]):where(:not([class])) { opacity: var(--a-off-field); }
@@ -4877,8 +4878,8 @@ button, summary { font: inherit; color: inherit; cursor: pointer; touch-action: 
   --a-accent: var(--red); --a-on-accent: var(--on-accent); --a-full: var(--fg); --a-on-full: var(--bg); --a-mark: var(--red); --a-focus: var(--red); --a-picked: var(--a-soft-more); --a-on-picked: var(--fg); --a-fault: var(--red); --a-on-fault: var(--on-accent); --a-bad: var(--red); --a-field-edge: var(--muted);
   --a-font: var(--sans); --a-font-data: var(--mono); --a-size-small: 13px; --a-weight-control: 600; --a-weight-head: 600; --a-weight-number: 400; --a-font-head: var(--sans); --a-size-number: calc(44px - 14px * var(--a-dense)); --a-inset: 14px;
   --a-unit: .93px;
-  /* the course site is a little closer than the others: letters of 15.5 px, a line of 1.5 px round a key, and corners of 3 px */
-  --a-size: calc(15.5px - 1.5px * var(--a-dense)); --a-size-name: calc(16px - 2px * var(--a-dense)); --a-corner: 3px; --a-control-line: 1.5px; --a-field-line: 1.5px; --a-size-field: calc(15.5px - 1.5px * var(--a-dense)); --a-breath-wide: 12ch; --a-weight-month: 600; --a-ring: 3px; --a-size-breath: calc(36px - 9px * var(--a-dense));
+  /* the course site is a little closer than the others: letters of 15.3 px, a line of 1.5 px round a key, and corners of 3 px */
+  --a-size: calc(15.3px - 1.3px * var(--a-dense)); --a-size-name: calc(16px - 2px * var(--a-dense)); --a-corner: 3px; --a-control-line: 1.5px; --a-field-line: 1.5px; --a-size-field: calc(15.5px - 1.5px * var(--a-dense)); --a-breath-wide: 12ch; --a-weight-month: 600; --a-ring: 3px; --a-size-breath: calc(36px - 9px * var(--a-dense));
   /* its voice: names in small machine capitals, a red key that goes on to the right, square signs, a way of 2 px */
   --a-size-label: 12px; --a-case-label: uppercase; --a-track-label: .06em; --a-size-head: calc(28px - 6px * var(--a-dense)); --a-size-page: calc(34px - 8px * var(--a-dense)); --a-track-head: -.02em; --a-band: 3px;
   --a-main-high: calc(52px - 12px * var(--a-dense)); --a-size-main: calc(18px - 2px * var(--a-dense)); --a-main-pad: calc(16px - 6px * var(--a-dense)); --a-main-spread: space-between; --a-main-sign: "";

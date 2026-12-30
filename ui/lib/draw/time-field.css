@@ -1,4 +1,5 @@
 /* The default drawing of a time: the box of a field with the key of a clock at its end. The times stand on a grid of weak lines, the full hours in the full ink and those between them quiet. The chosen one is loud with a mark at its edge, one that is taken is struck out. */
+[data-part="time-field"][data-part] > [data-el="input"][data-el] { font-size: var(--a-size-time); }
 [data-part="time-field"] > [data-el="opener"] { border-inline-start: var(--a-hair) solid var(--a-line); --sign: var(--a-sign-clock); --sign-size: 18px; } [data-part="time-field"] > [data-el="opener"]::before { transform: scale(calc(1 - .2 * var(--a-dense))); }
 [data-part="time-field"]:not(:has(> :disabled)) > [data-el="opener"][aria-disabled="true"] { opacity: var(--a-off-field); } [data-part="time-field"] > [data-el="input"]:focus-visible { z-index: 1; outline-offset: 1px; }
 [data-part="time-field"] > [data-el="opener"] { border-start-end-radius: max(0px, var(--a-corner-field) - 1.5px); border-end-end-radius: max(0px, var(--a-corner-field) - 1.5px); }

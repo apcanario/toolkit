@@ -74,37 +74,25 @@ components:
   card:
     backgroundColor: "{colors.light.plate}"
     textColor: "{colors.light.words}"
-  card-meta:
-    textColor: "{colors.light.faint}"
   disclosure:
     textColor: "{colors.light.words}"
   field:
     textColor: "{colors.light.words}"
-  field-label:
-    textColor: "{colors.light.faint}"
   field-input:
     backgroundColor: "{colors.light.glass}"
-  field-hint:
-    textColor: "{colors.light.faint}"
   field-error:
     textColor: "{colors.light.words}"
   pager:
     textColor: "{colors.light.words}"
   row:
     textColor: "{colors.light.words}"
-  row-meta:
-    textColor: "{colors.light.faint}"
   sheet:
     backgroundColor: "{colors.light.plate}"
     textColor: "{colors.light.words}"
-  sheet-label:
-    textColor: "{colors.light.faint}"
   sheet-field:
     backgroundColor: "{colors.light.glass}"
   slider:
     textColor: "{colors.light.words}"
-  slider-label:
-    textColor: "{colors.light.faint}"
   slider-output:
     textColor: "{colors.light.words}"
   tabs:
