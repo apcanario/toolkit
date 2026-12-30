@@ -155,3 +155,5 @@
   --a-head-way: row; --a-page-words: 16em; --a-keys-full: 0;
 }
 @media (min-width: 720px) { :root { --a-plan-side: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 2fr) minmax(0, 3fr); } }
+/* AR-32, the text of a page: this name stands apart, for this row only. The letters of code */
+:root { --a-font-source: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }

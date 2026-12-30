@@ -1,0 +1,75 @@
+{
+  "part": "prose",
+  "is": "The text of a page: headings, paragraphs, lists, a quote, code, small text, links.",
+  "use_when": [
+    {
+      "say": "a page of help, terms or a story that a person reads from the top",
+      "seen": "docs/plans/ar-32/README.md, Cases: prose"
+    },
+    {
+      "say": "text comes from a file or a database as plain HTML with no names",
+      "seen": "docs/plans/ar-32/README.md, Cases: prose"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a piece of code of many lines that a person copies",
+      "instead": "none",
+      "why": "prose only wraps it: there is no colour and no button to copy"
+    },
+    {
+      "say": "a person writes the text",
+      "instead": "text-editor",
+      "why": "this only shows it"
+    },
+    {
+      "say": "the facts of one thing, as names and values",
+      "instead": "record-facts",
+      "why": "it ties each value to its name"
+    }
+  ],
+  "app_gives": [
+    "native elements, with no class and no data-el",
+    "one h1 on a page, and no level that is jumped over",
+    "for a wide table the component table, inside the text"
+  ],
+  "words": [
+    "headings that say what stands under them",
+    "a link says where it goes, and not \"here\""
+  ],
+  "examples": [
+    {
+      "name": "the terms of a shop",
+      "good": true,
+      "markup": "prose.terms.html",
+      "why": "plain HTML, and the levels of the headings go down one at a time"
+    },
+    {
+      "name": "a level is jumped",
+      "good": false,
+      "markup": "prose.bad-levels.html",
+      "why": "a fourth level under a first one says that two are missing, to a person who goes through a page by its headings; take h2"
+    }
+  ],
+  "access": [
+    "the elements are native, so a screen reader hears headings, lists and a quote",
+    "a link in the text has a line under it, and is told from the words by more than its colour"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "a native table is left as the browser draws it, and a wide one makes the page wider: take the component table",
+    "a definition list and a picture with words under it have no drawing of their own",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "contents",
+    "record-facts",
+    "text-editor"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "dff6b89a",
+    "reviewed": null
+  }
+}

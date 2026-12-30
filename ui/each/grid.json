@@ -1,0 +1,25 @@
+{
+  "word": "Grid",
+  "height": 230,
+  "states": "rest dense|cell widths|gap",
+  "undrawn": [
+    "ram",
+    "wado",
+    "rdr",
+    "academy",
+    "rstr",
+    "rlx",
+    "minimal",
+    "fantasy",
+    "scifi",
+    "eightbit",
+    "tube",
+    "starter"
+  ],
+  "search": "columns layout tiles cards responsive container masonry",
+  "access": {
+    "file": "lib-page-layout",
+    "wcag": "axe finds nothing, and a screen reader reads in the order of the screen",
+    "keys": {}
+  }
+}

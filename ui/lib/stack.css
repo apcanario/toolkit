@@ -1,0 +1,7 @@
+/* The layout of a stack, one for all looks: its children under each other, or side by side on as many lines as they need. The order on the screen is the order of the markup. No colour and no gap: a look gives them.
+   The margins that a browser gives a heading or a paragraph go, for the gap of the stack says the space; what stands over the page (a dialog, a box that opens) keeps its own. :where() has no weight, so one class of an app wins. */
+:where([data-part="stack"]) { display: flex; flex-direction: column; min-width: 0; overflow-wrap: break-word; }
+:where([data-part="stack"]) > :where(:not(dialog, [popover])) { min-width: 0; margin: 0; }
+:where([data-part="stack"][data-way="row"]) { flex-direction: row; flex-wrap: wrap; align-items: center; }
+:where([data-part="stack"][data-align="start"]) { align-items: flex-start; }
+:where([data-part="stack"][data-spread]) { justify-content: space-between; }
