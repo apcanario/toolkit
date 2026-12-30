@@ -136,8 +136,8 @@ def files_of(lib: Path, names: list) -> list:
     js = imported(lib, [s for n in names if (s := script_of(lib, n))] or (["core.js"] if names else []))
     if any(f.startswith("instruments/") for f in js):  # it brings this one with each instrument
         js += [f for f in ("instruments/frames.js",) if f not in js and (lib / f).exists()]
-    js += [f for f in ("art.js",) if "core.js" in js and (lib / f).exists()]  # core.js asks for it when a theme draws in the place for art
     css = ["lib.css"] + (["instruments/instruments.css"] if any(f.startswith("instruments/") for f in js) else []) + sorted({f"{n}.css" for n in [*(f[:-3] for f in js), *names] if (lib / f"{n}.css").exists()})
+    js += [f for f in ("art.js",) if "core.js" in js and (lib / f).exists()]  # core.js asks for it when a theme draws in the place for art. art.css is in look.css
     return sorted(js, key=lambda f: (f != "core.js", f)) + css
 
 
