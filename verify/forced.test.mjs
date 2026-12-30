@@ -1,11 +1,12 @@
-// Forced colours and text at 200 %, each component in each theme that has a theme.css (forced.mjs), and planted faults. `node --test ui/forced.test.mjs`
+// Forced colours and text at 200 %, each component in each theme that has a theme.css (forced.mjs), and planted faults. `node --test verify/forced.test.mjs`
+// It is a test of ui/ and no test of the rule pack: it stands here for the time, and verify/tests/looks.spec.ts starts it (docs/plans/tk-64/README.md).
 // take.py reads a commit: a change in ui/ is here after `git commit`.
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { THEMES, ask, isNew, take } from './forced.mjs';
+import { THEMES, ask, isNew, take } from '../ui/forced.mjs';
 
 const launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), made = {};
 before(async () => { await Promise.all(THEMES.map(async t => { made[t] = await take(t); })); });

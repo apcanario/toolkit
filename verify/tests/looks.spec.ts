@@ -1,5 +1,6 @@
-// Not tests of the rule pack: two shares of the front check (ui/front-check.mjs) that stand here for the time, for the job `design` runs this folder and has room
-// (docs/plans/tk-64/README.md): the look esc (APART, share `verify`), and part 4 of 6 of the planted faults (ui/tests/planted.spec.ts). The config starts them
+// Not tests of the rule pack: three checks of ui/ that stand here for the time, for the job `design` runs this folder and has room
+// (docs/plans/tk-64/README.md): the look esc (ui/front-check.mjs, APART, share `verify`), part 4 of 6 of the planted faults (ui/tests/planted.spec.ts), and forced colours
+// with text at 200 % (verify/forced.test.mjs). The config starts them
 // after the tests of the pack, so that they take no time of theirs; and one after the other, for each takes each processor.
 import { expect, test } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
@@ -16,4 +17,9 @@ test('no look of the share "verify" has a fault that is not known', () => {
 test('each planted fault of part 4 of 6 is found', () => {
   test.setTimeout(1_500_000);
   expect(run('npx', ['playwright', 'test', '-c', 'planted.config.ts', '--shard=4/6'], '../../ui'), 'the lines above say which fault was not found').toBe(0);
+});
+
+test('each component in each theme keeps its states with forced colours and its words at 200 %', () => {
+  test.setTimeout(1_500_000);
+  expect(run('node', ['--test', 'verify/forced.test.mjs'], '../..'), 'the lines above say what is not seen or is cut').toBe(0);
 });
