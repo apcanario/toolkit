@@ -886,7 +886,7 @@ def scripts(lib: Library, out: Path) -> None:
     (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + code(words_alone, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     sheet = "\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n"
-    (out / "site.css").write_text(re.sub(r" (?=[{}])|(?<=[{;:]) |; ?(?=\n?\})", "", sheet), "utf-8")  # each page has it: no room beside a brace, a colon or a semicolon, and no last semicolon
+    (out / "site.css").write_text(re.sub(r""""[^"\n]*"|'[^'\n]*'| (?=[{}])|(?<=[{;:]) |; ?(?=\n?\})""", lambda m: m[0] if m[0][0] in "\"'" else "", sheet), "utf-8")  # each page has it: no room beside a brace, a colon or a semicolon, and no last semicolon. A text in quotes stays
 
 
 def looks(lib: Library, out: Path) -> None:
