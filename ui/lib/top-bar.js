@@ -26,12 +26,12 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
-/** Does the menu of the app hold these places just now? Then they are not in the bar (side-nav, data-menu). */
-const inMenu = (el, box) => !!box.dataset.menu && !!el.getRootNode().getElementById(box.dataset.menu)?.matches('[data-part="side-nav"][popover]');
+/** Does the menu of the app hold these places just now, over the page? Then they are not in the bar (side-nav, data-menu). */
+const inMenu = box => { const { side } = box.getRootNode().getElementById(box.dataset.menu)?.dataset ?? {}; return !!side && !matchMedia(side).matches; };
 /** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || !el.getClientRects().length) return;
-  for (const box of all(el, '[data-el="fold"][data-menu]')) put(box, inMenu(el, box));
+  for (const box of all(el, FOLD)) put(box, inMenu(box));
   const list = pairs(el), wide = el.clientWidth;
   // with a box open and the same room nothing is asked: to ask is to close it. It is asked when the box is closed
   if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
@@ -63,15 +63,15 @@ function watch(el) {
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
   // an app that draws its pages itself says with aria-current alone that another one is the current one
-  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { for (const { target } of records) if (asks && target.matches('[data-el="fold"]:not([data-menu])') && one.contains(target)) put(target, false); if (asks) fit(one); tell(one); } });
+  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { if (asks) fit(one); tell(one); } });
   if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
 define(PART, {
   sync(el) { tell(el); fit(el); watch(el); },
-  // the places of a menu that an app drew again, alone
-  opens(el) { for (const box of [el, ...all(el, '[data-menu]')]) { const bar = box.matches?.('[data-menu]') && box.closest(BAR); if (bar && !isControlled(bar)) { fit(bar); tell(bar); watch(bar); } } },
+  // an app drew something in the bar again
+  opens(el) { const bar = el.closest?.(BAR); if (bar && bar !== el && !isControlled(bar)) { fit(bar); tell(bar); watch(bar); } },
   on: {
     ...shared,
     click(e, root) {

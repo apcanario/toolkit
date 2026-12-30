@@ -133,7 +133,7 @@
 /* a command that is off and marked: on the soft ground its weak ink cannot be read by night */
 [data-part="commands"] [data-el="option"][aria-disabled="true"][data-now] { color: color-mix(in srgb, var(--ink) 62%, var(--key)); }
 /* layout: on the smallest phone the words keep 8 px to the side of their key, and the name gives that room */
-@media (max-width: 340px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
+@media (max-width: 380px) { [data-part="top-bar"] > [data-el="open"]:not([data-sign]) { padding-inline: 8px; } [data-part="top-bar"] > [data-el="name"] { padding-inline: 8px; } }
 /* AR-21.7: how it goes. What the app tells stands in a window: a message, a bar and what waits. What went wrong is orange there, for red is record; more than there is room for has the hatched frame of the app */
 :root { --a-fault: var(--orange); --a-on-fault: var(--on); --a-used: var(--teal); --a-used-over: repeating-linear-gradient(-45deg, var(--orange) 0 5px, var(--win) 5px 10px); }
 [data-part="message-to-close"] > [data-el="message"] { --a-over: var(--win); --a-ink: var(--wtx); --a-line: var(--wline); --a-focus: var(--wtx); }
