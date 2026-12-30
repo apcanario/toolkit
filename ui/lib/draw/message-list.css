@@ -5,7 +5,8 @@
 [data-part="message-list"] :is([data-el="day"], [data-el="head"], [data-el="state"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 [data-part="message-list"] [data-el="head"] { gap: 0 8px; }
 [data-part="message-list"] [data-el="by"] { color: var(--a-ink); font-weight: var(--a-weight-control); }
-[data-part="message-list"] [data-el="words"] { margin-block-start: 4px; }
+[data-part="message-list"] [data-el="words"] { margin-block-start: 4px; color: inherit; font: inherit; }
+[data-part="message-list"] > [data-el="said"] { color: inherit; }
 [data-part="message-list"] [data-mine] > [data-el="words"] { padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((14 - 6 * var(--a-dense)) * var(--a-unit)); background: var(--a-soft); border-radius: min(var(--a-corner), 14px); }
 /* what still grows ends in a caret that stands still */
 [data-part="message-list"] [data-is="grows"] > [data-el="words"]::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; vertical-align: text-bottom; background: var(--a-mark); }

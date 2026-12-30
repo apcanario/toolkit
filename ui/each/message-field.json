@@ -1,6 +1,7 @@
 {
   "word": "Message field",
   "height": 190,
+  "tile": 250,
   "states": "rest hover focus disabled dense|read only|off",
   "is": ["fits"],
   "takes": { "field": ["hover", "focus", "disabled", "read only"], "send": ["PRESS", "off"] },
