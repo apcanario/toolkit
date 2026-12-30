@@ -36,7 +36,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
   test('a choice gives the focus to the card, with its name and its words, and the page does not move; the way back closes it and gives the focus to where it came from', async ({ page }) => {
     await open(page, { shadow });
     await page.setViewportSize({ width: 400, height: 160 }); // the card is below the window
-    await page.locator('#oak').focus();
+    await page.locator('#oak').focus(); await drawnAfter(page, 0); // WebKit scrolls to it a moment later
     const top = await run(page, 'scrollY');
     await page.keyboard.press('Enter');
     expect(await focused(page)).toBe('card');

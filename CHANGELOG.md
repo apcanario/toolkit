@@ -9,6 +9,26 @@ AR-31 · 2026-12-30 · 00:56 to 02:50 UTC · 114 min
 - **Front check:** the box of `code-block` is not asked to turn from right to left, for code runs from left to right; its own check asks the contrast of the kinds, which the check of the words cannot see.
 - **Tests:** 15 in the browser, 7 of the reader of the words, 14 planted faults in what it does and 1 in how it looks, each found. Pictures: `docs/plans/ar-31/`.
 
+## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
+TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
+- **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
+- **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
+- **The front check does the same with about 10 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
+- **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.
+- **No test is lost:** 360 tests of `verify/` on main, 28 there and 332 in `ui/` here, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+
+## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
+TK-50 · 2026-12-29 · 18:12 to 01:25 UTC (30 December) · 7 h 13 min (1 h 38 min of it a wait for the checks and for Pedro's yes)
+- **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
+- **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
+- **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
+- **Three faults of the board and its parts in Safari, repaired:** a change of look threw a list back to its first line; the focus was lost in a year of the thread that is out of view; a table with two columns that stay went to the side for the focus on their head.
+- **One fault in each browser, repaired:** a box with handles that was hidden, written and shown again before a picture came lay outside its work.
+- **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
+- **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
+- **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+- **The test of the lines of the documentation site** (`ui/tests/lib-docs.spec.ts`) no longer takes two lines beside each other for one when they are not at the same height. With AR-22.2 it said that a tab's line ended in the air, and it did not.
+
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
 - **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.

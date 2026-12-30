@@ -1411,6 +1411,9 @@ function merge(faults) {
   return [...lines.values()].map(({ modes, widths, at, ...f }) => ({ ...f, mode: modes.size ? [...modes].sort().reverse().join('+') : undefined, state: widths.length ? `${at ? `${at}, ` : ''}at ${widths.sort((a, b) => a - b).join(', ')} px` : f.state }));
 }
 
+/** The test runner writes a step and reads the stack for each call to the browser, and so does Playwright alone: a run makes hundreds for each part. In here they are one call, as those that Playwright makes inside of its own.
+    The browser gets the same calls. A Playwright without this name runs them as before, only slower. */
+export const asOneStep = (browser, run) => browser._wrapApiCall ? browser._wrapApiCall(run, { internal: true }) : run();
 /** `all`: what a look from outside needs that no test of this repo holds: the instruments, WebKit, the looks of this repo beside it. `siblings`: compare with the looks beside it, or only with those of a list. `beside`: compare with these folders, and with no other. `page`: each fault gets its picture. `chrome: false`: WebKit alone, for a machine that has no other. `scenes`: for the tests, the scenes whose controls are walked through, by name, or all but some: ['not', 'rail']. `undrawn`: the list of what these looks do not draw yet, in the place of theirs in ui/lib/undrawn.json. `jobs`: a tab waits most of its time for the next frame of the screen, 60 in a second, and two for each picture: so three of them share a processor. */
 export async function check(folders, { parts: only, jobs = Math.min(12, Math.max(2, 3 * cpus().length)), siblings = true, beside: near, modes = MODES, browser: given, all = false, page = false, webkit: safari = all, chrome = true, undrawn, scenes } = {}) {
   const began = Date.now(), { parts: own, faults } = contract(), standard = [...own, ...Object.keys(FORM).filter(p => only?.includes(p) || folders.some(f => existsSync(join(f, 'theme.css')) || existsSync(join(f, 'markup', `${p}.html`))))], known = [...standard, ...INSTRUMENTS], notes = [], wanted = only ?? (all ? known : standard);
@@ -1446,25 +1449,31 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
     const weight = p => INSTRUMENTS.includes(p) ? 0 : ['button', 'edit-list', 'reader', 'drawer', 'choice', 'toast', 'sheet', 'field', 'tabs', 'slider', 'disclosure'].indexOf(p) + 1 || 20;
     list.sort((a, b) => weight(a.part) - weight(b.part));
     const inOrder = [...list, ...second];
-    const work = async (list, browser, close) => {
-      try {
-        let tab = await Tab.open(browser);
-        for (let job = list.shift(); job; job = list.shift()) {
-          const { look: name } = job.front;
-          // one that hangs costs its own time and not that of all
-          let late; const limit = new Promise((_, no) => { late = setTimeout(no, 90_000, new Error('it was not ready after 90 s')); });
-          try { const r = await Promise.race([(job.does ?? look)(tab, job), limit]); job.faults = r.faults; if (!job.engine) results.set(`${job.front.folder} ${job.part} ${job.mode}`, r); }
-          catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; if (/90 s/.test(e.message)) { await tab.page.context().close().catch(() => {}); tab = await Tab.open(browser); } else { tab.touch(); await tab.page.goto('about:blank').catch(() => {}); } }
-          clearTimeout(late);
-          // a look that is only here to be compared has no faults in this run
-          if (job.stylesOnly && job.faults.length) { notes.push(`${name}, ${job.part}: not compared, for it does not start`); job.faults = []; }
-        }
-        await tab.page.context().close();
-      } finally { if (close) await browser.close(); }
-    };
+    const work = (list, browser) => asOneStep(browser, async () => {
+      let tab = await Tab.open(browser);
+      for (let job = list.shift(); job; job = list.shift()) {
+        const { look: name } = job.front;
+        // one that hangs costs its own time and not that of all
+        let late; const limit = new Promise((_, no) => { late = setTimeout(no, 90_000, new Error('it was not ready after 90 s')); });
+        try { const r = await Promise.race([(job.does ?? look)(tab, job), limit]); job.faults = r.faults; if (!job.engine) results.set(`${job.front.folder} ${job.part} ${job.mode}`, r); }
+        catch (e) { job.faults = [{ look: name, part: job.part, mode: job.mode, rule: 'script', reason: `the part could not be checked: ${String(e.message).split('\n')[0]}` }]; if (/90 s/.test(e.message)) { await tab.page.context().close().catch(() => {}); tab = await Tab.open(browser); } else { tab.touch(); await tab.page.goto('about:blank').catch(() => {}); } }
+        clearTimeout(late);
+        // a look that is only here to be compared has no faults in this run
+        if (job.stylesOnly && job.faults.length) { notes.push(`${name}, ${job.part}: not compared, for it does not start`); job.faults = []; }
+      }
+      await tab.page.context().close();
+    });
     const own = safari === true ? await webkit.launch().catch(() => null) : safari || null;
     if (safari && !own) { second.length = 0; notes.push('not looked at in WebKit, the browser of an iPhone: it is not on this machine. `npx playwright install webkit` in the folder of the toolkit brings it, then run this again'); }
-    await Promise.all([...Array.from({ length: Math.min(jobs, list.length) }, async () => work(list, given ?? await launch(), !given)), ...own ? [work(second, own, safari === true)] : []]);
+    // one browser for each processor, and its tabs share it: one for each tab costs about a tenth more time, for the same pictures
+    const tabs = Math.min(jobs, list.length), mine = [];
+    try {
+      // one that does not start ends the run, and those that did start are closed: an open browser keeps the process alive
+      const started = given ? [] : await Promise.allSettled(Array.from({ length: Math.min(tabs, cpus().length) }, async () => mine.push(await launch()))), failed = started.find(s => s.reason);
+      if (failed) throw failed.reason;
+      const browsers = given ? [given] : mine;
+      await Promise.all([...Array.from({ length: tabs }, (_, n) => work(list, browsers[n % browsers.length])), ...own ? [work(second, own)] : []]);
+    } finally { await Promise.all([...mine, ...safari === true && own ? [own] : []].map(b => b.close())); }
     // in the order of the list, not of the clock: two runs say the same
     const said = new Set(), at = f => [f.look, f.part, f.element, f.rule].join('|');
     for (const job of inOrder) for (const f of job.faults ?? []) if (!job.engine) { faults.push(f); said.add(at(f)); } else if (!said.has(at(f))) faults.push({ ...f, reason: `in WebKit: ${f.reason}` });
@@ -1553,27 +1562,13 @@ export function sift(faults, known, looks, parts) {
 }
 
 const everyLook = () => ['fronts', 'concepts'].flatMap(f => lookFolders(join(UI, f)));
-/** The looks that the job `front` leaves to another machine, `units (design)` (design/test_looks.py, `--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run. */
-export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, '..', 'design/test_looks.py'), front: { esc: 1 } }; // front: the job `front` has room for this one piece of pieces(), counted from 0, and `--apart` leaves it to that job
-/** All that `front` leaves out, in one run: each of these looks is opened one time and compared with each other one, also with esc, which is opened again for its pieces. As a test for each look, every look opened all those after it again, only to be compared. Then the pieces of esc. */
-export async function checkApart(more = {}) {
-  const [cutUp, whole] = [true, false].map(is => APART.looks().filter(f => basename(f) in APART.front === is)), runs = [await reached(whole, { ...more, beside: cutUp })];
-  for (const look of cutUp) runs.push(await reached([look], { ...more, piece: pieces(look).filter((_, n) => n !== APART.front[basename(look)]).flat(), beside: [] })); // it was beside the others in the run before
-  return runs;
-}
-/** The parts of a look in pieces, so that two machines can share it: a piece has PIECE parts that this look draws. What is counted over a whole look (how many pictures say nothing) is counted over the parts that are not in BESIDE: they stay together, in the first piece. */
-const PIECE = 45;
-export function pieces(folder) {
-  const waits = new Set(UNDRAWN[basename(folder)] ?? []), every = [...contract().parts, ...Object.keys(FORM)], out = [every.filter(p => !(p in BESIDE))];
-  let drawn = out[0].length;
-  for (const p of every.filter(p => p in BESIDE)) { if (drawn >= PIECE) { out.push([]); drawn = 0; } out.at(-1).push(p); if (!waits.has(p)) drawn++; }
-  return out;
-}
-/** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. `piece`: of these parts alone, one of pieces(). */
-export async function reached(folders, { piece, ...more } = {}, now = answer()) {
-  if (now.all) return check(folders, { ...more, parts: piece });
+/** The looks that the job `front` leaves to another machine, `units (gate ...)` (gate/test_looks.py, `--apart`): those that the base does not draw (no theme.css), and one of the four that it draws. A person who runs the command has all in one run. */
+export const APART = { looks: () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || basename(f) === 'esc'), test: join(UI, '..', 'gate/test_looks.py') };
+/** All parts of these looks, or in a pull request those that it reaches (touched.mjs). What the files say with no browser is asked each time. */
+export async function reached(folders, more = {}, now = answer()) {
+  if (now.all) return check(folders, more);
   // a tile of the group "Form" is reached by the parts that stand in it
-  const every = piece ?? [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
+  const every = [...contract().parts, ...Object.keys(FORM)], met = every.filter(p => (p in FORM ? [...bareOf(p).matchAll(/data-part="([\w-]+)"/g)].map(m => m[1]) : [p, partOf(p)]).some(n => now.parts.includes(n)));
   // how many pictures of a look say nothing is counted over all parts that are not in BESIDE (drawings()): with one of these come the others. A new component is in BESIDE
   const counts = p => !(p in BESIDE), parts = met.some(counts) ? every.filter(p => counts(p) || met.includes(p)) : met;
   return check(folders, { ...more, parts });
@@ -1587,17 +1582,11 @@ async function main(args) {
   const folders = args.map(a => a.replace(/\/$/, '')), page = to ?? (all && !json ? `${basename(resolve(folders[0]))}-check${only ? '-part' : ''}.html` : null), whole = !apart && !only && !all && !page && sameFolders(folders, everyLook()), here = whole && process.env.GITHUB_ACTIONS && existsSync(APART.test) ? folders.filter(f => !APART.looks().some(l => realpathSync(l) === realpathSync(f))) : folders, more = { all, page: !!page, ...jobs && { jobs: +jobs } };
   // the run of all looks, as GitHub makes it
   if (whole || apart) console.error(told(answer()));
-  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the job units (design) (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
-  const [result, ...rest] = apart ? await checkApart(more) : [await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }))];
+  if (here.length < folders.length) console.error(`  ${folders.length - here.length} looks have their check in the job units (gate ...) (${relative(process.cwd(), APART.test)}), each part and state of it: ${folders.filter(f => !here.includes(f)).map(f => basename(f)).join(', ')}. Here they are compared with the others`);
+  // `--apart` opens each of its looks one time and compares each two of them; the job `front` compares its own with these
+  const result = apart ? await reached(APART.looks(), { ...more, beside: [] }) : await (whole ? reached(here, { ...more, beside: folders.filter(f => !here.includes(f)) }) : check(folders, { ...more, parts: only }));
   let known = 0;
-  const file = list && JSON.parse(readFileSync(list, 'utf8')), sifted = r => { if (file) { const s = sift(r.faults, file.faults, r.looks, r.parts); r.faults = s.fresh; known += s.known; result.known = known; } };
-  sifted(result);
-  // compared with the others it is in `--apart`, so here with none
-  if (here.length < folders.length) for (const look of APART.looks()) if (basename(look) in APART.front) {
-    const own = await reached([look], { ...more, piece: pieces(look)[APART.front[basename(look)]], beside: [] });
-    own.notes.push(`${basename(look)}: ${own.parts.length} of its parts are checked here, the others in the job units (design)`); rest.push(own);
-  }
-  for (const own of rest) { sifted(own); result.faults.push(...own.faults); result.notes.push(...own.notes); result.looks.push(...own.looks); result.seconds += own.seconds; }
+  if (list) { const s = sift(result.faults, JSON.parse(readFileSync(list, 'utf8')).faults, result.looks, result.parts); result.faults = s.fresh; result.known = known = s.known; }
   if (page) writeFileSync(page, report(result));
   if (json) console.log(JSON.stringify(result, (key, v) => ['picture', 'portraits', 'states', 'folders', 'full', 'box', 'beside', 'face'].includes(key) ? undefined : v, 2));
   else {

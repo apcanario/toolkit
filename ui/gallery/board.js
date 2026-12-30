@@ -210,17 +210,20 @@ export const load = name => fronts[name].sheet ? Promise.resolve() : loads[name]
 const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () => {}); };
 
 // ---- the cells
+// moveBefore keeps the focus, the state and the place of a list in a node that moves; Safari does not have it. There the place is known from the event: to ask for it would work out the styles for each tile
+const ATOMIC = 'moveBefore' in Element.prototype, places = new WeakMap(), rolled = ({ target }) => { if (target.dataset?.el) places.set(target, [target.scrollLeft, target.scrollTop]); };
+// the read is needed: what stands in a tile that `content-visibility` leaves out scrolls nowhere before it is laid out
+const roll = one => { for (const el of Object.values(one.live).flat()) { const at = places.get(el); if (at?.some(Boolean) && el.scrollWidth) el.scrollTo({ left: at[0], top: at[1], behavior: 'instant' }); } };
 // the live elements of each cell, by name, in the order of the bare markup; and what a look put there
 // what a look put there and that stands in nothing else that it put there: with it goes all that is in it
 const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
-export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
+export const cellsOf = root => (ATOMIC || root.addEventListener('scroll', rolled, { capture: true, passive: true }), [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
   return { cell, part: cell.dataset.cell, live, stamped: outer(cell, cell.querySelectorAll('[data-el]')) };
-});
+}));
 const cells = cellsOf(grid);
-// moveBefore keeps the focus and the state of a node that moves; Safari does not have it
-const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
+const move = ATOMIC ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
 
 export function dress(one, name) {
   const { cell, live, stamped } = one, stamp = fronts[name].markup[one.part].content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
@@ -235,6 +238,7 @@ export function dress(one, name) {
     place.remove();
   }
   for (const old of stamped) old.remove();
+  if (!ATOMIC && !('boardSleeps' in cell.dataset)) roll(one);
 }
 /** `form`: with the sheet of the plain set (the group "Form"). */
 export const plain = part => whole && !!grid.querySelector(`[data-board-plain] > [data-cell="${part}"]`);
@@ -261,13 +265,37 @@ const scripts = new WeakMap(); // root -> what stops the script of the look in i
 // The board with all parts in one root: a change of look dresses the tiles that a person sees. The others cost as much again, so they wait until no other change comes, or until they
 // come near; till then the browser leaves out what is in them (as in board_instruments.js). Not a tile with the focus, or with something open: it is dressed at once
 const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
+// WebKit works out the styles of what `content-visibility` leaves out too: 1.4 s for the board in a look of the base, at each change of a sheet, and 0.12 s when what is in the tiles out of view has no box (docs/plans/tk-50/README.md).
+// So there they sleep ([data-board-sleeps] in frame.css) while the sheets change, and wake a few in a frame when the board rests. The cell keeps its place. At rest none sleeps: find in page, Tab and a screen reader reach each
+const SLEEPS = whole && navigator.vendor.startsWith('Apple'), asleep = new Set();
+let began = false; // the parts have begun: till then what sleeps is dressed all the same, for the page has loaded with all of them
+const mayWait = (cell, focus = grid.activeElement) => far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+function sleep(one) { asleep.add(one); one.cell.style.contentVisibility = 'hidden'; one.cell.dataset.boardSleeps = ''; }
 function overtake(list) {
   if (!list.length) return;
   partly.get(grid)?.(); // these are not in the drawings of the frame
-  atOnce(grid);
-  for (const one of list) { late.delete(one); dress(one, now.theme); one.cell.style.contentVisibility = ''; }
+  // what had no box begins with no transition, and the sheet of the cut would be two more rounds over all
+  if (!SLEEPS) atOnce(grid);
+  const undressed = list.filter(one => late.delete(one));
+  for (const one of undressed) dress(one, now.theme);
+  for (const one of list) { asleep.delete(one); one.cell.style.contentVisibility = ''; delete one.cell.dataset.boardSleeps; }
+  if (SLEEPS) for (const one of list) roll(one);
+  if (!undressed.length) return;
   scripts.get(grid)?.();
   scripts.set(grid, starts(grid, now.theme));
+}
+const waiting = () => [...SLEEPS ? asleep : late];
+let waking = 0;
+/** All that sleeps wakes, four at a time and for 60 ms of a frame, so that a hand is answered in between. A new change takes its place. */
+function wake() {
+  const mine = ++waking, more = () => {
+    if (mine !== waking) return;
+    // while the colours of the host fade, as in esc with another mode, each frame asks all that is awake for its styles
+    const until = host.getAnimations().some(a => a instanceof CSSTransition) ? 0 : performance.now() + 60;
+    while (asleep.size && performance.now() < until) { overtake([...asleep].slice(0, 4)); host.offsetHeight; } // the read has the browser work them out now, so the time counts them
+    if (asleep.size) requestAnimationFrame(() => setTimeout(more));
+  };
+  more();
 }
 /** Tells `meet` which of these a person sees, or nearly. What stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more. */
 export function inSight(all, meet) {
@@ -277,28 +305,38 @@ export function inSight(all, meet) {
   watch();
   addEventListener('resize', watch);
 }
+if (SLEEPS) {
+  // the page comes with all tiles, and each part that begins would ask for the styles of all of them: so they sleep from the first line on. Their places are read when none has a box
+  for (const one of cells) if (!one.cell.querySelector(OPEN)) sleep(one);
+  const near = cells.filter(({ cell }) => { const { top, bottom } = cell.parentElement.getBoundingClientRect(); return bottom > -innerHeight * .1 && top < innerHeight * 1.1; });
+  overtake(near);
+  // a key that goes on to the next field, or that opens the search or the print of the browser, finds all of them, also in the second in which they wake
+  addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'F3' || e.metaKey || e.ctrlKey) overtake(waiting()); }, { capture: true });
+  addEventListener('beforeprint', () => overtake(waiting()));
+}
 if (whole) {
   // a tile that the look of now does not draw has no box: it is not far, for the next look can put it in view
   inSight(cells.map(one => one.cell.parentElement), list => {
     for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) far.delete(target); else far.add(target);
-    overtake([...late].filter(one => !far.has(one.cell.parentElement)));
+    overtake(waiting().filter(one => !far.has(one.cell.parentElement)));
   });
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
   form ||= cells.some(one => placed(name, one.part));
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-  const all = whole && root === grid, waits = ({ cell, part }) => all && draws(name, part) && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN), waiting = new Set(cells.filter(waits));
-  root.adoptedStyleSheets = [...inFrame(root, name, form, cells.filter(one => !waiting.has(one) && draws(name, one.part)).map(one => one.cell)), CUT];
+  const all = whole && root === grid, hold = new Set(all ? cells.filter(one => draws(name, one.part) && mayWait(one.cell, focus)) : []);
+  if (all) waking++;
+  root.adoptedStyleSheets = [...inFrame(root, name, form, cells.filter(one => !hold.has(one) && draws(name, one.part)).map(one => one.cell)), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   scripts.get(root)?.();
-  if (all) late.clear();
+  if (all) { late.clear(); if (began) asleep.clear(); }
   for (const one of cells) {
-    const { cell, part } = one, has = draws(name, part), wait = waiting.has(one);
+    const { cell, part } = one, has = draws(name, part), wait = hold.has(one);
     if (all) {
       // a part that waits for its drawing in this look (ui/lib/undrawn.json) keeps its tile and says so; what a look leaves out for good stays away
       const note = cell.parentElement.querySelector('[data-board-undrawn]');
-      cell.parentElement.style.display = has || note ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : '';
+      cell.parentElement.style.display = has || note ? '' : 'none'; if (wait && SLEEPS) sleep(one); else if (!asleep.has(one)) { cell.style.contentVisibility = wait ? 'hidden' : ''; delete cell.dataset.boardSleeps; }
       if (note) { cell.toggleAttribute('data-board-waits', !has); note.style.display = has ? 'none' : ''; }
     }
     if (wait) late.add(one); else if (has) dress(one, name);
@@ -338,7 +376,7 @@ export function rested(then) {
   };
 }
 const calm = rested(() => {
-  overtake([...late]);
+  if (SLEEPS) wake(); else overtake([...late]);
   const under = document.getElementById('under'), front = fronts[now.theme];
   if (under && front.under && below !== now.theme) { under.innerHTML = front.under; below = now.theme; }
 });
@@ -348,8 +386,10 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   // the first mode does not fade in
   if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
   fresh = false;
+  const was = host.dataset.mode;
   host.dataset.mode = page.dataset.mode = mode;
   if (swap) wear(grid, cells, theme, whole);
+  else if (SLEEPS && mode !== was) { waking++; for (const one of cells) if (mayWait(one.cell)) sleep(one); }
   Object.assign(now, { theme, mode });
   for (const item of items) item.setAttribute('aria-checked', item.value === theme);
   // the place of the plate, in the group that has the look
@@ -413,6 +453,13 @@ want(first);
 mount(grid);
 mount(document);
 lock(grid);
+// all parts have begun: the page has every tile before it says that it has loaded
+began = true;
+if (SLEEPS) {
+  host.offsetHeight; // what is in view has its styles: so the cut can end now, and not in a round over all of them
+  if (!still.isConnected) settled(grid, now.theme, whole); // the page can wear the sheet that it came with
+  overtake(waiting());
+}
 
 bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.value); });
 // the look that is on sends no change: a tap on it takes back what was asked for before
@@ -447,7 +494,7 @@ async function warm(list) {
   away.ariaHidden = 'true';
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
   root.append(grid.querySelector('[data-board], [data-grid]').cloneNode(true));
-  const copies = cellsOf(root);
+  const copies = cellsOf(root).filter((one, i) => { const out = SLEEPS && far.has(cells[i].cell.parentElement); one.cell.toggleAttribute('data-board-sleeps', out); one.cell.style.contentVisibility = ''; return !out; });
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);

@@ -2,6 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, open } from './desk-page';
+import { drawn } from './drawn';
 
 const PART = bare('foot-bar'), ROWS = Array.from({ length: 50 }, (_, i) => `<p><a href="#${i}">Order ${i}</a></p>`).join('');
 const CSS = '[data-part="foot-bar"] { background: #fff; border-top: 1px solid } [data-el="link"] { min-height: 60px } main a { display: block; min-height: 30px; } svg { width: 24px; height: 24px }';
@@ -34,8 +35,8 @@ test('the room for the line of a phone is under the places, and is not in --foot
   await page.setViewportSize({ width: 390, height: 600 }); await home(page, '', `${CSS} [data-part="foot-bar"] { padding-bottom: 34px }`); expect(await foot(page)).toBe('61px'); expect((await bar(page).boundingBox())!.height).toBe(95);
 });
 test('the last row of the page is not under it, and neither is what has the focus', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 600 }); await home(page); await page.evaluate(() => scrollTo(0, 1e6)); const last = await page.locator('main a').last().boundingBox(), b = await bar(page).boundingBox(); expect(last!.y + last!.height).toBeLessThanOrEqual(b!.y);
-  await page.evaluate(() => scrollTo(0, 0)); await page.locator('main a').first().focus(); for (let i = 0; i < 49; i++) { await page.keyboard.press('Tab'); const over = await page.evaluate(() => document.activeElement!.getBoundingClientRect().bottom > document.querySelector('[data-part="foot-bar"]')!.getBoundingClientRect().top); expect(over, `row ${i + 1}`).toBe(false); }
+  await page.setViewportSize({ width: 390, height: 600 }); await home(page); await page.evaluate(() => scrollTo(0, 1e6)); await drawn(page); const last = await page.locator('main a').last().boundingBox(), b = await bar(page).boundingBox(); expect(last!.y + last!.height).toBeLessThanOrEqual(b!.y);
+  await page.evaluate(() => scrollTo(0, 0)); await page.locator('main a').first().focus(); for (let i = 0; i < 49; i++) { await page.keyboard.press('Tab'); /* WebKit scrolls a moment after the focus came */ await drawn(page); const over = await page.evaluate(() => document.activeElement!.getBoundingClientRect().bottom > document.querySelector('[data-part="foot-bar"]')!.getBoundingClientRect().top); expect(over, `row ${i + 1}`).toBe(false); }
 });
 test('a floating button stands over it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 600 }); await open(page, `${PART}${bare('floating-button')}`, { css: CSS }); await expect.poll(() => foot(page)).toBe('61px'); const f = await page.locator('[data-part="floating-button"]').boundingBox(), b = await bar(page).boundingBox(); expect(Math.round(b!.y - f!.y - f!.height)).toBe(16);
