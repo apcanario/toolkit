@@ -37,7 +37,7 @@ NEEDS = "needs JavaScript"
 SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
 DESK = "desk.css"  # the parts of a desktop app: a look can be without one, and then ui/lib/undrawn.json says so
 FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
-PIECE = re.compile(r"(/\*part:[\w -]*\*/)")  # in the CSS of the base: from here on it is the drawing of these parts, or of all. In the frame of a change of look board.js wears what is in view alone (piecesOf)
+PIECE = re.compile(r"(/\*part:[\w -]*\*/)")  # in the CSS of the base, of the library, of a theme and of the instruments: from here on it is for these parts, or for all. In the frame of a change of look board.js wears what is in view alone (needed)
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
 SOUNDS = {"handpan", "touch-pad", "dial", "step-grid", "radar", "bloom", "strip"}  # the parts that the board gives a sound (board_instruments.js): their groups have the switch
@@ -234,6 +234,57 @@ def serves(name: str, css: str) -> list:
     return sorted(parts)
 
 
+def without(one: str) -> set | None:
+    """The parts (and the tiles of the base) without which a selector matches nothing: one of them has to be there. None: it can match with none of them. Of :is(), :where() and :has() each choice has to ask for one;
+    what stands in :not() asks for nothing. Of more than one that has to be there, the last is enough."""
+    text, found, inner, deep, at = one, None, [], 0, 0
+    for m in re.finditer(r"""\[data-(?:part|place)="([\w-]+)"\]|\[[^\]]*\]|"[^"]*"|[()]""", text):
+        if m[0] == "(":
+            at = m.end() if not deep else at
+            head = re.search(r":(is|where|has)$", text[:m.start()]) if not deep else head
+            deep += 1
+        elif m[0] == ")":
+            deep -= 1
+            if not deep and head:
+                inner.append(text[at:m.start()])
+        elif m[1] and not deep:
+            found = {m[1]}
+    if found:
+        return found
+    for each in inner:
+        asked = [without(o) for o in board_base.apiece(each)]
+        if None not in asked and (found is None or len(set().union(*asked)) < len(found)):
+            found = set().union(*asked)
+    return found
+
+
+def pieced(css: str) -> str:
+    """CSS with a mark before each run of rules that the same parts need (PIECE). No rule moves, so each has the place and the weight that it had. A block (@media, @container) is one rule, for all that is in it.
+    Keyframes go with the rule before them: in the frame of a change nothing moves."""
+    def of(css):
+        out = set()
+        for head, body in board_base.rules(css):
+            name = re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip()
+            if body is None:
+                return None
+            if name.startswith("@keyframes"):
+                continue
+            asked = [of(body)] if name.startswith(("@media", "@container", "@supports")) else [None] if name.startswith("@") else [without(o) for o in board_base.apiece(name)]
+            if None in asked:
+                return None
+            out.update(*asked)
+        return out
+    out, last = "", False
+    for head, body in board_base.rules(css):
+        rule = head if body is None else f"{head}{{{body}}}"
+        parts = of(rule)
+        if parts != last and parts != set():
+            out += f"/*part:{' '.join(sorted(parts or []))}*/"
+            last = parts
+        out += rule
+    return out + css[len(PIECE.sub("", out)):]  # what stands after the last rule
+
+
 def art_of(ui: Path) -> str:
     """The rules for the place for art, as a piece of the base."""
     path = ui / "lib" / "art.css"
@@ -266,7 +317,8 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css")
     # what base_of() of board_base.py puts together, with a mark before each piece
     drawn = [f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)]]
-    css = "".join([drawn[0], art_of(ui), *drawn[1:]]) + "/*part:*/" + board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False)
+    css = "".join([drawn[0], art_of(ui), *drawn[1:]])
+    css += pieced(board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False))
     return {p: board_base.stamp(p, bare[p]) for p in parts}, keyed(css)
 
 
@@ -550,7 +602,7 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     """The JSON for <script type="application/json" id="fronts">. inline: with the looks in it; the CSS of the first one is in the page already."""
     first = next(iter(board.looks))
     looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({"instruments": drawn_as(k)} if k.played else {}), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
-    return json.dumps({"lib": board.lib, "frame": board.frame, **({"played": {"css": board.played_css, "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps({"lib": pieced(board.lib), "frame": board.frame, **({"played": {"css": pieced(board.played_css), "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def joined(paths: list) -> str:
@@ -587,7 +639,7 @@ def beside_core(core: Path, texts: list, known: list) -> list:
     return found
 
 
-def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js"), art: bool = True) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_groups.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js"), art: bool = True) -> str:
     """The library and the board. art: with the file that makes the place for art in it. Without it core.js asks for art.js beside this script, when a look wants one."""
     lib = [*([f] if art and (f := board.ui / "lib" / "art.js").exists() else []), board.ui / "lib" / "core.js", *(f for p in board.scripts or [*board.bare, *board.form] if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
