@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
-AR-24.5 · 2026-12-29 · 22:15 to 01:45 UTC (30 December) · 3 h 30 min (26 min of it a wait between two sessions)
+AR-24.5 · 2026-12-29 · 22:15 to 02:16 UTC (30 December) · 4 h 1 min (26 min of it a wait between two sessions)
 - **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
 - **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
 - **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.

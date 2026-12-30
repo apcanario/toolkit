@@ -58,6 +58,7 @@ Thirteen components (`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `di
 
 - **The choices of grv had no edge.** The rule for it asked for `[data-cell]`, which the new markup has not. The check says nothing there, for the words are seen.
 - **The point of what is ticked** in a choice had the colour of its own ground. It is full now, in the colour of the words.
+- **The row that one is at** in portfolio had lost its frame to a rule of this row. A test of AR-22.2 found it on GitHub. A row keeps its own line now.
 - **A planted fault was not found any more:** the buttons stand 4 px apart now on the page of the check, and the line of the focus of one counted for the next. They have room there now, and all ten faults are found.
 
 The pictures with forced colours are new; that of the text at 200 % shows none of the thirteen.
