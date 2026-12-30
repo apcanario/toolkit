@@ -150,8 +150,12 @@ def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict, repo: str):
             yield file.name, "is not the file of ui/docs/icons"
     for name in [*ours, *(n for n in pages if n == "404.html")]:
         up = "/" if name == "404.html" else "../" * name.count("/") or "./"
-        links = set(re.findall(r'<link rel="(icon|apple-touch-icon|manifest)" href="([^"]*)"', text[name].split("</head>")[0]))
-        if links != {("icon", f"{up}favicon.ico"), ("icon", f"{up}icon.svg"), ("apple-touch-icon", f"{up}apple-touch-icon.png"), ("manifest", f"{up}manifest.webmanifest")}:
+        asked = f"""<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="manifest" href="{up}manifest.webmanifest">"""
+        head = text[name].split("</head>")[0]
+        if asked not in head or len(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)"', head)) != 4:
             yield name, "does not ask for the icon at the root, in each of its sizes"
     for name in pages:
         told = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text[name], flags=re.S)
@@ -159,11 +163,16 @@ def at_home(out: Path, at: str, text: dict, ours: dict, pages: dict, repo: str):
             yield name, "tells a search engine of the whole site, and only the home does"
         elif name == "index.html":
             about = re.search(r'<meta name="description" content="([^"]*)">', text[name])
-            of = {one["@type"]: one for one in json.loads(told[0])["@graph"]} if len(told) == 1 else {}
-            site, code = of.get("WebSite", {}), of.get("SoftwareSourceCode", {})
-            if not about or site.get("description") != unescape(about[1]) or not code.get("description") or not site["description"].startswith(code["description"]) \
-                    or (site.get("url"), code.get("url"), code.get("codeRepository")) != (at, at, f"https://github.com/{repo}"):
-                yield name, "does not tell a search engine what it tells a person: its description, its address and where the code is"
+            about, called = unescape(about[1]) if about else "", repo.split("/")[-1].replace("toolkit", "armory")
+            want = {"@context": "https://schema.org", "@graph": [
+                {"@type": "WebSite", "url": at, "name": called, "description": about, "inLanguage": "en"},
+                {"@type": "SoftwareSourceCode", "name": called, "url": at, "description": about.split(". ")[0] + ".", "codeRepository": f"https://github.com/{repo}", "license": "https://opensource.org/license/mit"}]}
+            try:
+                same = len(told) == 1 and told[0] in text[name].split("</head>")[0] and json.loads(told[0]) == want
+            except ValueError:
+                same = False
+            if not same:
+                yield name, "does not tell a search engine what it tells a person: its name, its description, its address, its licence and where the code is"
     for name, page in ours.items():
         if page.canonical != whole[name]:
             yield name, f"says that its address is {page.canonical!r}"

@@ -335,6 +335,9 @@ class Site(unittest.TestCase):
             ("the icon is another one", change("icon.svg", "#ffffff", "#eeeeee"), "icon.svg: is not the file of ui/docs/icons"),
             ("the manifest names a picture that is not there", change("manifest.webmanifest", "icon-192.png", "icon-193.png"), "manifest.webmanifest: is not the file of ui/docs/icons"),
             ("a search engine reads other words than a person", change("index.html", '"description": "Free components for your website or app. The', '"description": "Components. The'), "index.html: does not tell a search engine"),
+            ("a search engine reads of another licence", change("index.html", "license/mit", "license/gpl"), "index.html: does not tell a search engine"),
+            ("a search engine cannot read it", change("index.html", '{"@context"', '{@context"'), "index.html: does not tell a search engine"),
+            ("the icon has no size", change("which.html", ' sizes="32x32"', ""), "which.html: does not ask for the icon"),
             ("a search engine reads of the site on another page", change("which.html", "</head>", '<script type="application/ld+json">{}</script></head>'), "which.html: tells a search engine of the whole site"),
             ("the page for a wrong address is in a search", change("404.html", 'content="noindex"', 'content="all"'), "404.html: a search engine may list it"),
         ):

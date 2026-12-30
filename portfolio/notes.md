@@ -1353,3 +1353,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** 80 tests of `template/`, 823 to 426 s on one machine; the looks took 527 s there, of which `esc` had 48 % (`docs/plans/tk-64/README.md`).
 - **Went wrong:** the row said 58 tests of 9 s each, and it was one test. The four jobs together held more than four times ten minutes, which a first cut into three shares did not see: two more pushes were red or too slow on GitHub. A new file `test_planted.py` in two folders: one hid the other.
 - **Picture:** none, for no drawing changed.
+
+### WP-4: armory gets an icon
+- **Changed:** a white a on black stands in the tab of the browser, where an empty globe was. A phone and a search engine have what they ask for too.
+- **Decision:** the files stand at the root of the one site that has the domain. Lost: an icon in each copy of the pages, for a copy stands in a site that has its own.
+- **Numbers:** a page of a component goes from 83.7 to 84.4 kB with gzip (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
+- **Picture:** `docs/plans/wp-4/tabs.jpg`

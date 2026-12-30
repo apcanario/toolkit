@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — WP-4: armory has its icon (no version)
+WP-4 · 2026-12-30 · 14:41 to @@READY@@
+- **The icon stands at the root of armory-kit.com:** `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, two sizes and one with a margin for a phone, and `manifest.webmanifest`. The files are in `ui/docs/icons/`, and `at_home()` copies them. Each page asks for them, and `404.html` from the root.
+- **A search engine reads of the site and of the library** on the home alone (JSON-LD), in the words that the home has already.
+- **Only with `--at-root`.** The examples in `try/` and a site in a folder of another one keep the empty icon.
+- **`check.py` holds it:** each file as it is in `ui/docs/icons/`, the four lines of each page, and the words for a search engine beside those for a person. Eleven planted faults, each found.
+- **`ui/product/build.py` lets these files out** by their names. A picture with another name is still a fault.
+- **Weight:** a page of a component goes from 83.7 to 84.4 kB with gzip, the picture of the icon counted. No limit went up.
+
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
 TK-64 · 2026-12-30 · 08:37 to 14:16 UTC · 270 min, no work from 12:32 to 12:37 and from 13:12 to 14:16
 - **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
