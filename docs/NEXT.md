@@ -2,6 +2,7 @@
 
 **The browser that does not start (2026-12-30, step TK-63):** the cause of its one red on GitHub is not found, and it is not speed. No code of the command changed. The numbers: the changelog. No version.
 - **Waits for Pedro:** the merge.
+- Backlog, open: why job 163103569742 got code 0 from `one browser of some that does not start` (`ui/tests/front-check-outside.spec.ts`).
 - **When `one browser of some that does not start` is red again:** read `asked` in its log. Only `started`: the command asked for one browser, look at the processors in the line above. `started` two times: the folder `first` was not there for the second one. `refused` and `started` with code 0: the command took a browser that did not start for one that did.
 
 **A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
