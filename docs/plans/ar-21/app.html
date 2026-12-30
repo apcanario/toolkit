@@ -1383,6 +1383,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -1405,6 +1407,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -1728,6 +1732,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -1750,6 +1756,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -2010,6 +2018,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -2032,6 +2042,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -2453,6 +2465,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -2475,6 +2489,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -2596,6 +2612,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -2618,6 +2636,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -2720,6 +2740,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -2742,6 +2764,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -2842,6 +2866,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -2864,6 +2890,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3020,6 +3048,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3042,6 +3072,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3214,6 +3246,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3236,6 +3270,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3305,6 +3341,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3327,6 +3365,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3429,6 +3469,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3451,6 +3493,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3534,6 +3578,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3556,6 +3602,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3653,6 +3701,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3675,6 +3725,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */
@@ -3773,6 +3825,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 @media (forced-colors: active) {
   /* at rest. A control that a theme draws by its ground alone gets a line, and what is drawn on the ground of an element gets the ink. With no weight where the focus of a theme must win */
   :where([data-cell]) :where(button, [data-part="dial"] [data-el="surface"], [data-part="touch-pad"] [data-el="surface"], [data-part="ladder"] i, [data-part="thread"] button > i) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is(:disabled, [aria-disabled="true"])) { outline-color: GrayText; }
   :where([data-cell]) :where(button):is(:disabled, [aria-disabled="true"]) { outline-color: GrayText; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"] { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 100% 2px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
@@ -3795,6 +3849,8 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
   [data-part="tabs"] [data-el="tab"][aria-selected="true"] *,
   :is([data-part="row"], [data-part="line-in-place"] [data-el="line"])[aria-current]:not([aria-current="false"]) * { color: HighlightText !important; }
   [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"], [data-part="queued-switch"] [data-el="switch"][aria-checked="true"] ~ [data-el="words"] * { forced-color-adjust: none !important; color: HighlightText !important; }
+  /* the point of what is ticked is full, and not in the colour of the ground under it */
+  [data-part="choice"][data-many] > [data-el="item"][aria-pressed="true"]::before { background: HighlightText !important; }
   /* open: the button of what is open now has a second line inside, for the first one can be thick */
   button[aria-expanded="true"]:not(:focus-visible, [data-part="tiles"] *) { outline: 2px solid ButtonText !important; outline-offset: -6px !important; }
   /* the strip of what is ticked turns its two colours round under a hand, and the system keeps the ink: words on their own colour */

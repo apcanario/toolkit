@@ -73,5 +73,6 @@ It opens one page for each theme, with all components. One component more is abo
 - A real Windows with its high contrast, and a real Firefox or Edge. Chromium played it, with its light and its dark set of colours.
 - WebKit has no forced colours.
 - Words at 200 % at other widths than 390 px.
+- The `look.css` that the template gives to a new product: its own builder does not take `ui/lib/forced.css` yet.
 
 The pictures: `rcl.jpg`, `esc.jpg`, `portfolio.jpg`, `grv.jpg` (forced colours, before and after, at 390, 1024 and 1440 px), `rcl-200.jpg` (text at 200 %).

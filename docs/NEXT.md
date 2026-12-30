@@ -6,6 +6,7 @@
 - **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
 - **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
 - Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
+- Backlog, a find: a new product of the template does not get `ui/lib/forced.css`: `look_files()` in `template/tasks.py` makes its own `look.css`, and it has only what stands in `ui/lib/draw/`. An app that takes with `take.py` has the rules.
 - Backlog, a find: the four themes were looked at, and not the ten that have values alone. They get the same `ui/lib/forced.css`. The review measured three: a few signs are gone still in ram (`pager`, `radar`, `plan`), rdr (`pager`, `touch-pad`) and rlx (`cited-answer`).
 - Backlog, a find: in rcl the numbers over the steps of `step-grid` touch the points at 200 %.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
