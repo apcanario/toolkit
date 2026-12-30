@@ -1,0 +1,20 @@
+{
+  "word": "One-time code",
+  "height": 150,
+  "states": "rest hover focus disabled dense|empty|marked|not valid|read only",
+  "takes": { "input": ["hover", "focus", "not valid", "disabled", "read only"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "search": "otp pin sms two factor 2fa verification authenticator passcode digits sign in login",
+  "access": { "file": "lib-one-time-code", "wcag": "a screen reader hears one field, and axe finds nothing", "keys": {
+      "Tab": "a screen reader hears one field, and axe finds nothing",
+      "a digit, a letter": "one wrong digit is typed over, by key and at the cell that one presses",
+      "ArrowLeft, ArrowRight, Home, End": "one wrong digit is typed over, by key and at the cell that one presses",
+      "Backspace, Delete": "typed: each digit in its cell, what does not belong is not taken, and the app hears the whole code one time",
+      "Enter": "sent with the form under its name, and an empty one is stopped"
+    } },
+  "planted": [
+    ["a one-time code", ["one-time-code"], [], []],
+    ["one-time code: digits that one cannot read", ["one-time-code"], [["theme.css", null, "[data-part=\"one-time-code\"] [data-el=\"cell\"] { color: #bbb; }"]], ["contrast / one-time-code / filled", "contrast / one-time-code / not valid"]],
+    ["one-time code: nothing shows the cell of now", ["one-time-code"], [["theme.css", null, "[data-part=\"one-time-code\"] [data-el=\"cell\"][data-now] { outline: none; border-color: var(--a-field-edge); } [data-part=\"one-time-code\"] [data-el=\"cell\"]::before { display: none; }"]], ["focus / one-time-code / dense, focus", "focus / one-time-code / focus"]]
+  ]
+}

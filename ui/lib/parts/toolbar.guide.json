@@ -45,6 +45,6 @@
     "before the script runs the tools take as many rows as they need, and there is no menu",
     "no person has tested it with a screen reader"
   ],
-  "related": ["button", "button-group", "menu", "tooltip", "choice", "act-on-many", "table-bar", "split-button", "text-editor", "undo"],
+  "related": ["button", "button-group", "menu", "tooltip", "choice", "act-on-many", "table-bar", "split-button", "text-editor", "undo", "menu-bar"],
   "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
 }

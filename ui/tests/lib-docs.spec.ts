@@ -547,7 +547,7 @@ test('what a script writes says component and theme too', async ({ page }) => {
 for (const width of [390, 1440]) test(`the menu at ${width} px: a press, Enter and Space open and close the component and a group, and it stays so on the next page`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 }); await page.goto(`${SITE}parts/tabs.html`);
   const menu = page.locator('.side'), show = async () => { if (width < 1000) await page.locator('.opener').click(); };
-  const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: 'Navigation 16' }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
+  const own = menu.getByRole('link', { name: 'Tabs', exact: true }), place = menu.getByRole('link', { name: 'Keys and access' }), group = menu.getByRole('button', { name: /^Navigation \d+$/ }), other = menu.getByRole('button', { name: /^Actions \d+$/ });
   await show();
   await expect(menu.locator('[aria-current="page"] ~ ul a')).toHaveCount(9);
   for (const [head, inside] of [[own, place], [group, own]] as const) {

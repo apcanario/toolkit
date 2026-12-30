@@ -14,6 +14,7 @@
     { "say": "there are many of them that go out together, and a wrong one can be out of view", "instead": "form", "why": "it puts the fields in groups, and has a list of what is wrong with a way to each field" },
     { "say": "it is about the whole form and about no single value", "instead": "alert", "why": "an error at one input says that this one is wrong" },
     { "say": "the words look for something and are not kept", "instead": "search", "why": "it has a button that empties it, and says how much was found" },
+    { "say": "it is a short code that came in a message or stands in an app for codes", "instead": "one-time-code", "why": "it stands in this component, shows a cell for each character, and takes a paste of all of it" },
     { "say": "a unit or a button that shows the password stands beside the input", "instead": "field-extras", "why": "it stands in this component, round the input, and the rest is the same" },
     { "say": "the value is read most of the time, and changed now and then", "instead": "edit-in-place", "why": "it stands there as words, and a press makes this part of it" },
     { "say": "it is a file, and more than one can come", "instead": "upload", "why": "it has a row for each, and says how far it is" },
@@ -58,6 +59,6 @@
     "the themes are not tested from right to left",
     "no person has tested it with a screen reader"
   ],
-  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field", "time-field", "any-colour", "at-name", "text-editor"],
+  "related": ["choice", "slider", "sheet", "form", "help-button", "field-extras", "number-field", "one-time-code", "time-field", "any-colour", "at-name", "text-editor"],
   "status": { "state": "done", "since": "361cd11", "reviewed": null }
 }
