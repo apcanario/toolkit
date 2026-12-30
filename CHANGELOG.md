@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
-AR-32 · 2026-12-30 · @TIME@
+AR-32 · 2026-12-30 · 05:26 to 06:50 UTC · 84 min
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.
 - **`grid`:** as many equal columns as have room, one on a narrow screen. `data-min`, `data-gap`, and `data-wide` on a cell.
 - **`prose`:** the own text of a page by its native elements: headings, paragraphs, lists, a quote, code, small text, links. A component in it keeps its drawing.
