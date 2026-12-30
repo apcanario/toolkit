@@ -1,11 +1,11 @@
 // A kit as files: the parts of the library as they are, the look that was made, a page that opens, and one zip. No page here: the same file runs in Node (make.mjs).
 // `data` is what build.py collected through take.py: the files, the markup, and the CSS of the starter in pieces with the classes that each piece needs.
-import { FACES, LOOKS, start, tokens, write } from './kit.js';
+import { FACES, LOOKS, bareValues, start, tokens, write } from './kit.js';
 import { mix, ratio } from './colour.js';
 import { effective, effects, ground, unmark } from './effects.js';
 
 /** What a page of a kit has round its parts: for a real look a step away from the tile, so that one sees where it ends. */
-export const pageOf = (four, kit) => kit.look === 'starter' && !effective(kit) ? four.ground : mix(four.text, 8, mix(four.ground, 45, ratio(four.text, '#ffffff') > ratio(four.text, '#000000') ? '#ffffff' : '#000000'));
+export const pageOf = (four, kit) => ['starter', 'own'].includes(kit.look) && !effective(kit) ? four.ground : mix(four.text, 8, mix(four.ground, 45, ratio(four.text, '#ffffff') > ratio(four.text, '#000000') ? '#ffffff' : '#000000'));
 
 const utf8 = new TextEncoder();
 const sorted = list => [...new Set(list)].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
@@ -41,6 +41,10 @@ export function drawing(data, look, parts) {
   for (const f of forms) if (look.own[f]) css += `${look.own[f].pages}${pieces(look.own[f].rules).trim()}\n`;
   return look.name === 'starter' ? `${css}${pieces(data.more.rules, words).trim()}\n` : css;
 }
+/** All that the page knows, with what the theme "own" brings: its parts are not in the first load. */
+export const joined = data => { const more = data.looks.own; return more ? Object.assign(data, { parts: { ...more.parts, ...data.parts }, lib: { ...more.lib, ...data.lib } }) : data; };
+/** Does this theme draw the part? */
+export const draws = (look, part) => Object.values(look.forms).some(f => [f.of].flat().includes(part));
 const block = values => Object.entries(values).map(([name, value]) => `  --${name}: ${value};\n`).join('');
 /** The values of a kit: all that changes when a person moves something, but the effects. `made`: tokens(kit, look). */
 export const values = made => `:where([data-cell]) {\n  color-scheme: light;\n${block(made.light)}}\n:where([data-mode="dark"]) :where([data-cell]) {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
@@ -61,14 +65,14 @@ export function cellOf(data, look, kit) {
 }
 /** The lines that name the faces: those of the look, and the one that a person chose. `from` gives the address of a file. */
 export function faceRules(data, look, kit, from) {
-  const id = kit.face === 'own' ? look.name === 'starter' ? 'inter' : '' : kit.face, own = data.faces[id];
+  const id = kit.face === 'own' ? ['starter', 'own'].includes(look.name) ? 'inter' : '' : kit.face, own = data.faces[id];
   const mine = own ? own.files.map(([weight, file, body]) => `@font-face { font-family: "kit/${FACES[id].word}"; font-weight: ${weight}; font-display: swap; src: url(${from(file, body)}) format("woff2"); }\n`).join('') : '';
   return (look.name === 'starter' ? '' : look.faces.replace(/url\((fonts\/[^)]+)\)/g, (_, file) => `url(${from(file.slice(6), look.files[file][1])})`)) + mine;
 }
 export const underCss = (data, parts) => under(data, parts).map(n => data.lib[n]).join('\n');
 
-/** The library as one classic script, for a page that is opened from the disk: a browser loads no module from there. */
-export function oneScript(data, parts, look) {
+/** The library as one classic script, for a page that is opened from the disk: a browser loads no module from there. `root`: the name of what it works in; when that is not the page, the script gives back what stops it. */
+export function oneScript(data, parts, look, root = 'document') {
   const order = [], add = path => {
     if (order.includes(path) || !(path in data.lib)) return;
     for (const [, to] of data.lib[path].matchAll(/^import (?:[^'"]* from )?'([^']+)';/gm)) add(new URL(to, `http://x/${path}`).pathname.slice(1));
@@ -85,17 +89,51 @@ export function oneScript(data, parts, look) {
     return `const ${id} = (() => {\n${code.replace(/^export /gm, '')}\nreturn { ${names.join(', ')} };\n})();\n`;
   };
   const worn = formsOf(look, parts).filter(f => look.scripts[f]);
-  return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}$core.mount(document);\n${worn.map(f => {
+  const gives = parts.filter(p => look.given?.[p]).map(p => `for (const el of ${root}.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${name(p)}; ${look.given[p].map(code => code.replace(/\$\./g, () => `${name(p)}.`)).join(' ')} }\n`).join('');
+  return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}${root === 'document' ? '' : 'const stop = '}$core.mount(${root});\n${worn.map(f => {
     const part = look.forms[f].of[0];
     return `for (const el of document.querySelectorAll('[data-cell="${f}"] [data-part="${part}"]')) ${name(part)}.wear(el, $look_${name(f).slice(1)}.look);\n`;
-  }).join('')}}\n`;
+  }).join('')}${gives ? `${gives.includes('$scenes.') ? `${wrap('$engine', look.stage)}const { stage } = $engine;\n` : ''}// an example, so that each shows something. Your app gives its own\n${gives}` : ''}${root === 'document' ? '' : 'return stop;\n'}}\n`;
 }
 
+/** The same of a theme from values alone. Each form stands in a data-cell for who measures, and in a data-place, for the base draws nothing in a cell alone. */
+const ownBare = (data, kit, shown, css) => {
+  const look = data.looks.own, parts = madeOf(data, shown), forms = formsOf(look, parts), html = together(look, forms);
+  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${underCss(data, parts)}${based(look, forms)}${data.forced}${themeCss(kit, tokens(kit, look), faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`))}
+body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); } [data-cell] { min-width: 0; container-type: inline-size; }${css}</style>${forms.map((f, i) => `<div data-cell="${f}"><div data-place${look.forms[f].played ? ` style="${ROOM}"` : ''}>${html[i]}</div></div>`).join('')}<script>${oneScript(data, parts, look)}</script>`;
+};
 /** A page of one kit with all in it, for the tools (plates.mjs, sweep.mjs) and the tests. */
 export function bare(data, kit, shown = Object.keys(data.parts), css = '') {
+  if (bareValues(kit)) return ownBare(joined(data), kit, shown, css);
   const look = data.looks[kit.look], parts = madeOf(data, shown), forms = formsOf(look, parts).sort((a, b) => look.forms[a].played - look.forms[b].played);
   return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${artOf(look, parts)}${drawn(data, look, parts, kit)}${effects(kit, look)}
 body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; }${css}</style>${forms.map(f => look.forms[f].html).join('')}<script>${oneScript(data, parts, look)}</script>`;
+}
+
+// ---- a theme from values alone ----
+/** The whole theme of a person, one file: put another one in its place, and nothing else changes. A box that picks a mode or a size again works the names out again. */
+export const themeCss = (kit, made, faces = '') => `/* A theme from values alone. Another one takes the place of this file, and nothing else changes.
+   Made with: ${write(kit)} */
+${faces}:root, [data-mode], [data-size] {\n${block(made.all)}}
+:root, [data-mode] {\n  color-scheme: light;\n${block(made.light)}}
+[data-mode="dark"] {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
+/** What the base draws of these forms, with no value of a person in it. In the order of base_of() in take.py. */
+export function based(look, forms) {
+  const own = new Set(forms.flatMap(f => look.forms[f].draw));
+  return look.names + Object.entries(look.draw).filter(([name]) => own.has(name)).map(([, css]) => css.replaceAll('¤', look.apart)).join('');
+}
+/** An instrument fills its box, so a page gives it one with a height. */
+export const ROOM = 'display: grid; grid-template: minmax(300px, auto) / minmax(0, 1fr); align-items: stretch;';
+/** The markup of these forms on one page: an id that stands in two of them gets the name of its form in the second one. */
+export function together(look, forms) {
+  const seen = new Set();
+  return forms.map(f => {
+    let html = look.forms[f].html;
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), twice = new Set(ids.filter(id => seen.has(id)));
+    if (twice.size) html = html.replace(/\s(id|for|list|form|href|popovertarget|commandfor|data-opens|data-for|aria-[a-z]+)="([^"]*)"/g, (all, name, value) => ` ${name}="${value.split(' ').map(v => twice.has(v.replace(/^#/, '')) && (name !== 'href' || v[0] === '#') ? `${v}-${f}` : v).join(' ')}"`);
+    for (const id of ids) seen.add(id);
+    return html;
+  });
 }
 
 // ---- the texts ----
@@ -103,7 +141,7 @@ const FOLLOW = `// light and dark, as the system says. For one of them always: w
 const dark = matchMedia('(prefers-color-scheme: dark)'), follow = () => { document.documentElement.dataset.mode = dark.matches ? 'dark' : 'light'; };
 dark.addEventListener('change', follow); follow();`;
 const grounds = (kit, { four }) => `background: ${pageOf(four.light, kit)}; }\n[data-mode="dark"] body { background: ${pageOf(four.dark, kit)}; }`;
-const faceOf = (kit, made, look) => kit.look === 'starter' ? made.light.face : made.light[(LOOKS[kit.look].face ?? [])[0]] ?? Object.values(look.tokens.light).find(v => /^"[\w-]+\//.test(v)) ?? 'sans-serif';
+const faceOf = (kit, made, look) => bareValues(kit) ? made.all['a-font'] : kit.look === 'starter' ? made.light.face : made.light[(LOOKS[kit.look].face ?? [])[0]] ?? Object.values(look.tokens.light).find(v => /^"[\w-]+\//.test(v)) ?? 'sans-serif';
 const page = (kit, made, look, cells) => `<!doctype html>
 <html lang="en">
 <head>
@@ -151,9 +189,9 @@ ${FOLLOW}
 </html>
 `;
 
-const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
+const nameOf = kit => bareValues(kit) ? 'values alone' : kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
 const facesOf = (data, kit, look) => [...Object.keys(look.files).filter(f => f.endsWith('.txt') && kit.look !== 'starter').map(f => `look/${f}`), ...licenceOf(data, kit) ? [`look/fonts/${licenceOf(data, kit)[0]}`] : []];
-const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face]?.licence;
+const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? ['starter', 'own'].includes(kit.look) ? 'inter' : '' : kit.face]?.licence;
 const readme = (data, kit, look, parts) => `# My kit
 
 1. Open \`index.html\`: ${parts.length} components, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
@@ -166,6 +204,19 @@ const readme = (data, kit, look, parts) => `# My kit
 8. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
 9. To change the kit, open "Make your kit" with this after the address: \`#${write(kit)}\`
 10. MIT licence, in \`lib/LICENSE\`. ${facesOf(data, kit, look).length ? `These have their own, and it stays with them: ${facesOf(data, kit, look).map(f => `\`${f}\``).join(', ')}.` : ''}${Object.values(look.forms).some(f => f.html.includes('data-credit')) ? ' Keep the attribute `data-credit` on a drawing: it names who made it.' : ''}
+`;
+
+const ownReadme = (data, kit, parts) => `# My kit
+
+1. Open \`index.html\`: ${parts.length} components in your theme, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
+2. In a page of your own: link \`look/look.css\` and then \`look/theme.css\`, copy the markup of a component from \`look/markup/\`, and import its module from \`lib/\`, or from \`lib/instruments/\`. \`own-page.html\` shows it with one. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html An instrument fills its box: give that one a height, as \`.room\` in \`index.html\`.
+3. **Another theme:** make it on the page, and put its \`look/theme.css\` in the place of this one, with its \`look/fonts/\`. Nothing else changes.
+4. The words are a demo. Change them, and keep each \`data-part\` and \`data-el\`: the script finds the elements by them.
+5. \`lib/\` is the library. Do not edit it. In a clone of https://github.com/${data.repo} this names each file that is not as it was: \`python3 ui/take.py --check <this folder>/lib\`
+6. A component makes no sound and stores nothing: your page listens to \`partchange\`.
+7. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
+8. To change this theme, open "Make your kit" with this after the address: \`#${write(kit)}\`
+9. MIT licence, in \`lib/LICENSE\`.${licenceOf(data, kit) ? ` The typeface has its own, and it stays with it: \`look/fonts/${licenceOf(data, kit)[0]}\`.` : ''}
 `;
 
 function design(data, kit, look, made, parts) {
@@ -208,7 +259,7 @@ components:
 
 ## Overview
 
-${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the theme ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
+${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} ${bareValues(kit) ? 'The library draws, and the values are of this kit.' : `The drawing is that of the theme ${kit.look}, with the values of this kit.`}`} All values are custom properties ${bareValues(kit) ? 'in \`look/theme.css\`' : 'at the top of \`look/look.css\`'}.
 
 ## Colors
 
@@ -217,7 +268,7 @@ ${plain ? 'One drawing, that of the starter of the library, with the values abov
 - **on-surface** is \`text\`: the words.
 - **outline** is \`line\`: rules and edges.
 
-Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
+Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain || bareValues(kit) ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
 
 ## Typography
 
@@ -250,6 +301,7 @@ ${parts.map(p => `- **${p}**: ${data.parts[p].what}`).join('\n')}
 const bytesOf = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 /** All files of a kit: Map of name -> bytes. The same kit and the same parts give the same bytes. */
 export function files(data, kit, chosen) {
+  if (bareValues(kit)) return ownFiles(joined(data), kit, chosen);
   const look = data.looks[kit.look], parts = madeOf(data, chosen), named = parts.filter(p => p in data.parts), made = tokens(kit, look), out = new Map(), put = (name, body) => out.set(name, typeof body === 'string' ? utf8.encode(body) : body);
   const forms = formsOf(look, parts), hashes = {}, markup = f => look.forms[f].html;
   const shown = [...forms.filter(f => !look.forms[f].played), ...forms.filter(f => look.forms[f].played)], title = f => f[0].toUpperCase() + f.slice(1).replaceAll('-', ' ');
@@ -266,7 +318,63 @@ export function files(data, kit, chosen) {
   for (const [name, body] of Object.entries(look.scripts)) if (forms.includes(name) || !(name in look.forms)) { put(`look/${name}.js`, body); if (look.types[name]) put(`look/${name}.d.ts`, look.types[name]); }
   // the typefaces with their licences, and the licence of a drawing by somebody else
   if (kit.look !== 'starter') for (const [name, [plain, body]] of Object.entries(look.files)) put(`look/${name}`, plain ? body : bytesOf(body));
-  const face = data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face];
+  const face = data.faces[kit.face === 'own' ? ['starter', 'own'].includes(kit.look) ? 'inter' : '' : kit.face];
+  if (face) { put(`look/fonts/${face.licence[0]}`, face.licence[1]); for (const [, file, body] of face.files) put(`look/fonts/${file}`, bytesOf(body)); }
+  for (const name of sorted(chosen.flatMap(p => data.parts[p].files))) { put(`lib/${name}`, data.lib[name]); hashes[name] = sha256(out.get(`lib/${name}`)); }
+  put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, ...data.tag ? { tag: data.tag } : {}, commit: data.commit, files: hashes }, null, 2)}\n`);
+  return out;
+}
+
+/** The kit of a theme from values alone. The markup has no box and no class, so it goes into a page as it is; `look/theme.css` is all that is of the person. */
+function ownFiles(data, kit, chosen) {
+  const look = data.looks.own, parts = madeOf(data, chosen), named = parts.filter(p => p in data.parts), made = tokens(kit, look), out = new Map(), put = (name, body) => out.set(name, typeof body === 'string' ? utf8.encode(body) : body), hashes = {};
+  const forms = formsOf(look, parts), title = f => f[0].toUpperCase() + f.slice(1).replaceAll('-', ' '), face = data.faces[kit.face === 'own' ? 'inter' : kit.face], tops = look.groups.map(([name, of]) => [name, of.filter(f => forms.includes(f))]).filter(([, of]) => of.length);
+  const html = new Map(), all = tops.flatMap(([, of]) => of); together(look, all).forEach((text, i) => html.set(all[i], text));
+  const head = title => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<link rel="stylesheet" href="look/look.css">
+<link rel="stylesheet" href="look/theme.css">
+<style>
+body { margin: 0; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); }
+main { max-width: 1160px; margin: 0 auto; padding: 24px; }`;
+  const mode = `<script>\n${FOLLOW}\n</script>\n</head>\n<body>\n`;
+  put('README.md', ownReadme(data, kit, named));
+  put('index.html', `${head('My kit')}
+main > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 32px; align-items: start; }
+section { min-width: 0; container-type: inline-size; contain: layout; }
+/* an instrument fills its box, so the box has a height */
+.room { ${ROOM} }
+/* and what an app has at the edge of its window stands at the edge of its box here */
+section:is([data-form="floating-button"], [data-form="foot-bar"]) { min-height: 160px; } section[data-form="side-nav"] { min-height: 420px; }
+h2 { margin: 64px 0 24px; font: 600 var(--a-size-head)/1.2 var(--a-font-head); }
+h3 { margin: 0 0 12px; font: var(--a-size-small)/1.4 var(--a-font); color: var(--a-quiet); }
+</style>
+${mode}<main>
+${tops.map(([name, of]) => `<h2>${name}</h2>\n<div>\n${of.map(f => `<section data-form="${f}">\n<h3>${title(f)}</h3>\n${look.forms[f].played ? `<div class="room">\n${html.get(f)}</div>\n` : html.get(f)}</section>\n`).join('')}</div>\n`).join('')}</main>
+<script src="parts.js"></script>
+</body>
+</html>
+`);
+  const one = all[0], needs = [look.forms[one].of].flat();
+  const box = look.forms[one].played, gives = needs.filter(p => look.given[p] && p !== 'scenes');     // the frames of scenes come from an engine of the app
+  put('own-page.html', `${head('My page')}${box ? `\n/* an instrument fills its box, so the box has a height */\n.room { ${ROOM} }` : ''}\n</style>\n${mode}<main>\n<!-- from look/markup/${one}.html -->\n${box ? `<div class="room">\n${look.forms[one].html}</div>\n` : look.forms[one].html}</main>
+<script type="module">
+${needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}import { mount } from './lib/core.js';
+${gives.map(p => `import * as ${p.replaceAll('-', '_')} from './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}mount(document);
+${gives.map(p => `// an example, so that it shows something. Your app gives its own\nfor (const el of document.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${p.replaceAll('-', '_')}; ${look.given[p].map(code => code.replaceAll('$.', `${p.replaceAll('-', '_')}.`)).join(' ')} }\n`).join('')}document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+</script>
+</body>
+</html>
+`);
+  put('parts.js', oneScript(data, parts, look));
+  put('DESIGN.md', design(data, kit, look, made, named));
+  put('look/theme.css', themeCss(kit, made, faceRules(data, look, kit, file => `fonts/${file}`)));
+  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}${based(look, forms)}${data.forced}`);
+  for (const f of forms) put(`look/markup/${f}.html`, look.forms[f].html);
   if (face) { put(`look/fonts/${face.licence[0]}`, face.licence[1]); for (const [, file, body] of face.files) put(`look/fonts/${file}`, bytesOf(body)); }
   for (const name of sorted(chosen.flatMap(p => data.parts[p].files))) { put(`lib/${name}`, data.lib[name]); hashes[name] = sha256(out.get(`lib/${name}`)); }
   put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, ...data.tag ? { tag: data.tag } : {}, commit: data.commit, files: hashes }, null, 2)}\n`);
