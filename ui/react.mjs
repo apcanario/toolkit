@@ -18,6 +18,8 @@ import { contractsOf, keysOf, shapesOf } from './types.mjs';
 const LIB = fileURLToPath(new URL('./lib/', import.meta.url)), EXAMPLES = fileURLToPath(new URL('./react/', import.meta.url));
 const FOLDERS = { parts: '', instruments: 'instruments/' };
 const BY_HAND = ['part.js', 'part.d.ts'];
+/** Another row changes these now (AR-22.4), and sphere-swap has a sphere in it. When it is in main, this line goes away and `node ui/react.mjs` writes them. */
+const WAITS = ['bloom', 'handpan', 'harmony-pad', 'radar', 'scenes', 'sphere', 'sphere-swap', 'strip', 'touch-pad'];
 const FIRST = '// Made by ui/react.mjs from';
 const FIXED = ['type', 'popover', 'data-part', 'autocomplete']; // what an element always has, when it has it each time in the markup
 const VOID = new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
@@ -239,10 +241,10 @@ ${back}
 }
 
 /** { name of the file, from ui/: its text }. */
-export function filesOf(lib = LIB, wait = []) {
+export function filesOf(lib = LIB) {
   const { all, made, faults } = madeOf(lib), out = {};
   for (const name of Object.keys(made)) {
-    if (wait.includes(name)) continue;
+    if (WAITS.includes(name)) continue;
     out[`lib/react/${name}.js`] = componentOf(name, made[name]);
     out[`lib/react/${name}.d.ts`] = typesOf(name, made[name]);
     out[`react/${name}.jsx`] = exampleOf(name, made, all);
@@ -260,7 +262,7 @@ export function check(lib = LIB, examples = EXAMPLES) {
   for (const [name, { folder, contract, elements }] of Object.entries(made)) {
     for (const key of callsOf(contract)) if (key !== 'shown' && !contract.types.calls?.[key]) out.push(`${folder}/${name}.json: types.given has ${key}, and types.calls does not`);
     const say = why => out.push(`${folder}/${name}.json: ${why}`), value = contract.types?.value;
-    if (!value) continue;
+    if (!value || WAITS.includes(name)) continue;
     for (const key of Object.keys(value)) if (!['in', 'name', 'is'].includes(key)) say(`types.value.${key} is no key of a value. There: in, name, is`);
     if (value.in !== name && !elements[value.in] && value.in !== made[name].root.fixed['data-el'] && !elementsOf(contract).includes(value.in)) say(`types.value is in ${value.in}, and there is no such element`);
     if (!['input', 'close'].includes(value.is) && !kindOf(shapesOf(name, all), value.is)) say(`types.value is ${value.is} of the event, and no shape in types.partchange has it`);
@@ -270,8 +272,8 @@ export function check(lib = LIB, examples = EXAMPLES) {
   for (const file of thereIn(lib, examples)) if (!files[file]) out.push(`${file} has no contract: node ui/react.mjs`);
   return out;
 }
-export function write(lib = LIB, examples = EXAMPLES, wait = []) {
-  const { files, faults } = filesOf(lib, wait);
+export function write(lib = LIB, examples = EXAMPLES) {
+  const { files, faults } = filesOf(lib);
   if (faults.length) throw new Error(faults.join('\n'));
   mkdirSync(join(lib, 'react'), { recursive: true });
   mkdirSync(examples, { recursive: true });
@@ -285,5 +287,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const found = check();
     console.log(found.join('\n') || `ui react: ok (${thereIn(LIB, EXAMPLES).length / 3} components)`);
     process.exitCode = found.length ? 1 : 0;
-  } else console.log(`ui react: ${write(LIB, EXAMPLES, (process.argv[2] ?? '').split(',').filter(Boolean))} components`);
+  } else console.log(`ui react: ${write()} components`);
 }

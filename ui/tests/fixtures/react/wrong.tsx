@@ -1,4 +1,4 @@
-// Each line that is marked is a fault, and TypeScript has to say so: lib-react.spec.ts.
+// Each line that is marked is a fault, and TypeScript has to say so: ui/react.test.mjs.
 import type { PartElement } from './lib/core.js';
 import { Card } from './lib/react/card.js';
 import { Dialog } from './lib/react/dialog.js';

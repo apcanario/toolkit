@@ -11,7 +11,7 @@ function share(el, bar) {
   if (at < 0) el.style.setProperty('--at', 'initial'); /* a slider or two panes round it have an --at too, and it would come down */ else if (el.style.getPropertyValue('--at') !== String(at)) el.style.setProperty('--at', at);
 }
 // an app may write the bar and nothing else, and core.js does not hear a value. It hears max
-const looks = new MutationObserver(all => { for (const { target } of all) { const el = target.closest('[data-part="progress"]'); if (el && !isControlled(el) && named(el, 'bar') === target) share(el, target); } });
+const looks = globalThis.MutationObserver && new MutationObserver(all => { for (const { target } of all) { const el = target.closest('[data-part="progress"]'); if (el && !isControlled(el) && named(el, 'bar') === target) share(el, target); } });
 
 define('progress', {
   sync(el, root) {

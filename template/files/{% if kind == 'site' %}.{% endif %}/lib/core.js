@@ -5,10 +5,15 @@
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
+const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
-export function define(name, part) { PARTS.set(name, part); }
+export function define(name, part) {
+  const late = !PARTS.has(name);
+  PARTS.set(name, part);
+  if (late) for (const join of JOIN) join(part);
+}
 
 export const all = (el, selector) => [...el.querySelectorAll(selector)];
 // all in el, and el itself
@@ -140,11 +145,18 @@ export function mount(root = document) {
   roots.add(root);
   const off = new AbortController(), { signal } = off;
   // before any part hears it
-  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
-  for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
+  const first = new Set();
+  const before = part => { for (const type of Object.keys(part.on ?? {})) if (!first.has(type)) { first.add(type); root.addEventListener(type, resetDone, { signal, capture: true }); } };
+  const hear = part => { for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
-  }
+  } };
+  for (const part of PARTS.values()) before(part);
+  for (const part of PARTS.values()) hear(part);
+  // a part that comes later: its file is still being read, so its elements wait until that is done
+  let soon = false;
+  const join = part => { before(part); hear(part); if (!soon) { soon = true; queueMicrotask(() => { soon = false; if (!signal.aborted) sync(root); }); } };
+  JOIN.add(join);
   root.addEventListener('keydown', turned, { signal });
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
@@ -173,5 +185,5 @@ export function mount(root = document) {
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
-  return () => { off.abort(); seen.disconnect(); waits.delete(root); if (art) for (const el of all(root, EACH)) art.unart(el); roots.delete(root); };
+  return () => { off.abort(); JOIN.delete(join); seen.disconnect(); waits.delete(root); if (art) for (const el of all(root, EACH)) art.unart(el); roots.delete(root); };
 }

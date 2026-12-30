@@ -433,6 +433,10 @@ def part_page(lib: Library, part: Part, first) -> list:
     out += made("How to use it", forms, lines("Your app gives", g["app_gives"]) if g else [],
                 [P(["Each example runs as you copy it: alone in an empty page, with ", Code("lib/"), " beside it and no theme."])] if good[1:] else [],
                 [b for e in good[1:] for b in example(part, e, up)], [Fold("The markup alone, with no script", [bare])] if good and part.bare else [])
+    if (jsx := lib.lib.parent / "react" / f"{part.name}.jsx").is_file():
+        code = jsx.read_text("utf-8").split("\n", 1)[1]
+        names = sorted(set(re.findall(r"'\./lib/react/([\w-]+)\.js'", code)))
+        out += [H(2, "React"), P(["The same component for React, with its types: ", Code(f"take.py {' '.join(names)} --react --into src/lib"), ". How it goes together: ", Link("Use in a framework", "../frameworks.html#react"), "."]), Pre(code.strip(), f"{part.name}.jsx", "jsx")]
     out += made("Get the most out of it", [Box("two", [Box("", lines("Words", g["words"])), Box("", lines("Limits", g["limits"]))])] if g else [], [b for e in part.examples if not e["good"] for b in example(part, e, up)],
                 [H(3, "Beside it"), P([x for r in g["related"] for x in (*instead(lib, r, up), ", ")][:-1])] if g.get("related") else [])
     out += made("Keys and access", [Table(["Key", "What it does"], [[[Code(k)], said(v)] for k, v in keys.items()])] if keys else [],
