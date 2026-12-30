@@ -1,5 +1,13 @@
 # Next
 
+**The smaller board has the widths of the whole one (2026-12-30, step TK-58):** the red "room for the words" of a pull request with no component is gone. The cause and the repair: `CHANGELOG.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
+- **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
+- **For who changes a small tile of the board:** no two of them share a row of a phone today, but one component less between them is enough. The layout test asks each as half of a row at 360 and 390 px, by day.
+- **To see the letters as GitHub draws them:** Chromium with `--font-render-hinting=full`. There the words of rcl and portfolio are up to 1.7 px wider than in a session, so a room that is just enough here is red there.
+- Backlog, a find: as half of a row the widths between the two are not clean. At 376 px `button`, `choice` and `tabs` of eightbit have 4 px to the side, at 380 px `choice` of wado 5.5 px, and at both widths items of `choice` (rlx, wado) are 43.3 px wide. The first two were so before this step. Nobody sees them, for each small tile has a whole row today.
+- Seen on the way: `node ui/front-check.mjs` with all looks beside another run lost its browser on a machine with 4 processors ("Target page, context or browser has been closed"), and each part after that was a fault. Alone, with the three parts, it had none.
+
 **High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
 - **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
