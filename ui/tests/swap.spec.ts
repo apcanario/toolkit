@@ -87,8 +87,8 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
 });
 
 /** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
-// 160 times, and 12 before step TK-59: with less in the frame of a change one more measure takes a twentieth of the time (18 and .8 ms at CPU 6x), so 12 of them are no slow chart any more. 160 bring a look from about 90 ms to 230: over the limit, and not far over
-const MEASURED = 160;
+// 240 times, and 12 before step TK-59: with less in the frame of a change one more measure takes a twentieth of the time (18 and .8 ms at CPU 6x), so 12 of them are no slow chart any more. 240 bring a look from about 80 ms to 260 on a normal runner: over the limit, and not far over. 160 stood at it, 189 to 223
+const MEASURED = 240;
 const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
   const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
   new MutationObserver(list => {
