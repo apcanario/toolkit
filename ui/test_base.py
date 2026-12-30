@@ -121,12 +121,13 @@ class Values(unittest.TestCase):
             name, there = "here", {f"ui/{p.relative_to(UI).as_posix()}" for d in ("lib", "concepts", "fronts") for p in (UI / d).rglob("*") if p.is_file()}
             read = staticmethod(lambda n: (UI.parent / n).read_bytes())
         for f in VALUES:
-            got = take.look_of(f.parent.name, ["dial", "form", "pager"], Here)          # an instrument, one of the base, one that the look draws by hand
+            got = take.look_of(f.parent.name, ["radar", "dial", "form", "pager"], Here)          # an instrument that the look draws by hand, one of the base, one more of the base, one that the look draws by hand
             css = got["look/look.css"].decode()
             with self.subTest(theme=f.parent.name):
                 self.assertNotIn(b"data-cell", got["look/markup/form.html"])
                 self.assertIn(b'data-cell="pager"', got["look/markup/pager.html"])
-                self.assertIn(b'data-cell="dial"', got["look/markup/dial.html"])
+                self.assertIn(b'data-cell="radar"', got["look/markup/radar.html"])
+                self.assertNotIn(b"data-cell", got["look/markup/dial.html"])
                 self.assertIn(take.weighed(re.sub(r"var\(--(?!a-)", "var(--theme-", f.read_text("utf-8")), theme=True), css)
 
 

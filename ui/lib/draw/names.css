@@ -152,8 +152,16 @@
   --a-spine: 1px; --a-body: var(--a-ink); --a-body-shade: none;
   /* a step of a grid: its edge, its corners, and one that is on */
   --a-step-edge: var(--a-faint); --a-corner-step: min(var(--a-corner), 8px); --a-step-on: var(--a-picked); --a-on-step-on: var(--a-on-picked);
+  /* the letters of a dial, of a fader and of a number that one drags: the value over it, and the large digits. The name of one step row. The cross that goes back */
+  --a-size-dial: 23px; --a-weight-dial: var(--a-weight-head); --a-size-digits: 52px; --a-weight-digits: var(--a-weight-number); --a-size-step-name: var(--a-size-small); --a-size-cross: 24px; --a-size-asking: var(--a-size-thing);
+  /* the keys of a card that one picked: the letters and the height of what one does, and the room between them. With no room they are one frame, and the line between two is this one */
+  --a-size-act: var(--a-size-control); --a-weight-act: var(--a-weight-control); --a-case-act: var(--a-case-control); --a-act-high: var(--a-hit); --a-acts-gap: 6px; --a-acts-out: 0px; --a-acts-line: none;
+  /* the key on a picture that starts it, and its letters; the key that opens a filter; what is written on a picture, and what lies under that */
+  --a-play: var(--a-accent); --a-on-play: var(--a-on-accent); --a-size-play: var(--a-size-control); --a-filter: var(--a-accent); --a-on-filter: var(--a-on-accent); --a-filter-edge: var(--a-edge-main); --a-on-picture: #fff; --a-picture: #101014;
+  /* one picture that the marks of a dial and the way of a fader are cut from */
+  --a-cut: radial-gradient(closest-side, transparent 80%, #000 80.5%); --a-fader-form: none;
   /* a dial: what lies under it, its ring as a mask, what is in the middle of that mask, the part that the value has passed, how much farther that goes, the rest, and the hand, which points up and turns */
-  --a-mark-loud: var(--a-accent); --a-dial-face: none; --a-dial-form: radial-gradient(closest-side, transparent 80%, #000 80.5%); --a-dial-middle: none; --a-dial-full: var(--a-ink); --a-dial-more: 0deg; --a-dial-rest: var(--a-faint); --a-dial-hand: linear-gradient(var(--a-mark-loud) 0 0) 50% 0 / 6px 34% no-repeat;
+  --a-mark-loud: var(--a-accent); --a-dial-face: none; --a-dial-form: var(--a-cut); --a-dial-middle: none; --a-dial-full: var(--a-ink); --a-dial-more: 0deg; --a-dial-rest: var(--a-faint); --a-dial-hand: linear-gradient(var(--a-mark-loud) 0 0) 50% 0 / 6px 34% no-repeat;
   /* a fader: how wide its way and its thumb are, their grounds and corners; the meter beside it; the box of a number that one drags */
   --a-fader-wide: 28px; --a-fader: var(--a-over); --a-fader-full: var(--a-ink); --a-corner-fader: min(var(--a-corner), 14px); --a-fader-thumb: 44px; --a-thumb-face: var(--a-thumb); --a-corner-knob: min(var(--a-corner), 14px); --a-meter: var(--a-line); --a-meter-full: var(--a-ink);
   --a-number: transparent; --a-on-number: var(--a-ink); --a-number-line: 1px; --a-number-side: 0px;

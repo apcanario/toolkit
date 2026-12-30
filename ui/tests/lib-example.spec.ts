@@ -118,7 +118,15 @@ for (const theme of THEMES) test(`${theme}: the app works and can be read, by da
 
 // AR-22: the components that each theme drew by hand before. The app gets a second list of them, that of one slice, and then another theme by one line, as before.
 const SLICES = { 'AR-22.1': ['contents', 'continue', 'copy', 'drawer', 'edit-list', 'fit', 'grouped-list', 'hidden-controls', 'link', 'long-press', 'questions', 'reader', 'slider-ticks', 'table', 'theme', 'tick-row', 'wide', 'bands', 'breath-ring', 'halo'],
-  'AR-22.2': ['alert', 'button', 'choice', 'danger', 'disclosure', 'gallery', 'row', 'sheet', 'switch', 'tabs', 'tiles', 'toast'] };
+  'AR-22.2': ['alert', 'button', 'choice', 'danger', 'disclosure', 'gallery', 'row', 'sheet', 'switch', 'tabs', 'tiles', 'toast'],
+  'AR-22.3': ['cited-answer', 'dial', 'facets', 'fader', 'film', 'filter-rail', 'find-all', 'glossary', 'ladder', 'language', 'line-in-place', 'number-drag', 'picked-card', 'picture-dictionary', 'queued-switch', 'role-rows', 'step-grid', 'task-cards', 'thread', 'trail-reader', 'work-steps'] };
+/** The 21 of AR-22.3 are empty until an app fills them: each gets the data that the board gives it (ui/gallery/board_*.js), in a box as high as its tile. */
+const HIGH: Record<string, number> = { 'cited-answer': 420, dial: 340, facets: 560, fader: 340, film: 480, 'find-all': 520, glossary: 520, ladder: 560, language: 460, 'line-in-place': 460, 'number-drag': 200, 'picked-card': 320, 'picture-dictionary': 520, 'queued-switch': 300, 'role-rows': 460, 'step-grid': 340, 'task-cards': 560, thread: 520, 'trail-reader': 480, 'work-steps': 460 };
+const FILL = `import { listUnder, week, finder, pottery, piano } from './lib/board_tasks.js'; import { reading } from './lib/board_reading.js'; import { show } from './lib/board_book.js'; import { beds, cardOf, diary, sectionsOf } from './lib/board_data.js';
+${['task-cards', 'facets', 'ladder', 'role-rows', 'thread', 'picked-card', 'filter-rail'].map((p, i) => `import * as m${i} from './lib/instruments/${p}.js';`).join(' ')}
+const at = p => document.querySelector('#' + p + ' [data-part]');
+for (const p of ['trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps']) reading[p](document.querySelector('#' + p + ' [data-part="' + p + '"]')); for (const p of ['glossary', 'picture-dictionary', 'film', 'language']) show(at(p));
+at('task-cards').dataset.scroll = ''; m0.fill(at('task-cards'), week()); listUnder(at('facets')); m1.fill(at('facets'), finder()); m2.fill(at('ladder'), pottery()); m3.fill(at('role-rows'), piano()); m4.fill(at('thread'), diary()); m5.fill(at('picked-card'), cardOf(beds(), 'rose')); m6.fill(at('filter-rail'), { sections: sectionsOf(beds()) });`;
 const file = (part: string) => ['parts', 'instruments'].map(d => join(UI, 'lib', d, `${part}.html`)).find(existsSync)!;
 /** The words 40 percent longer, as another language can have them. */
 const longer = (html: string) => html.replace(/>([^<>\n]*[a-z][^<>\n]*)</g, (_, words) => `>${words}${words.trim().length > 2 ? ` ${'nomena'.repeat(9).slice(0, Math.ceil(words.trim().length * .4))}` : ''}<`);
@@ -126,16 +134,22 @@ for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)
   const FROM = [...new Set(SHARED.map(p => existsSync(file(p).replace('.html', '.json')) ? p : readFileSync(file(p), 'utf8').match(/data-part="([\w-]+)"/)![1]))];
   test.setTimeout(90_000); const lib = mkdtempSync(join(tmpdir(), 'example-')); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, ...FROM, '--look', theme, '--into', lib]); made.set(`${theme} ${slice}`, Promise.resolve(lib));
   for (const part of SHARED) expect(readFileSync(join(lib, 'look/markup', `${part}.html`), 'utf8'), part).toBe(readFileSync(file(part), 'utf8').trim() + '\n');
-  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px' };
+  const scripts = FROM.flatMap(p => [p, `instruments/${p}`]).filter(p => existsSync(join(lib, `${p}.js`))), box: Record<string, string> = { 'breath-ring': 'height: 300px; container-type: size', halo: 'width: 162px', bands: 'height: 560px', 'hidden-controls': 'display: grid; height: 200px', ...slice === 'AR-22.3' && Object.fromEntries(Object.entries(HIGH).map(([p, high]) => [p, `display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: ${high}px`])) };
   const body = (words: (html: string) => string) => SHARED.map(p => `<section id="${p}" style="${box[p] ?? ''}">${words(readFileSync(file(p), 'utf8').replace(/ id="| for="| aria-(?:controls|labelledby)="| data-(?:drawer|scrim|opens|toasts)="| href="#/g, m => `${m}x-`))}</section>`).join('');
   await page.setViewportSize({ width: 390, height: 844 }); const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
   const at = (words = (html: string) => html) => page.route('http://example.test/**', r => {
-    const path = new URL(r.request().url()).pathname.slice(1) || 'index.html', from = path.startsWith('lib/') ? join(lib, path.slice(4)) : join(APP, path); if (!existsSync(from)) return r.fulfill({ status: 404 }); const text = readFileSync(from);
+    const path = new URL(r.request().url()).pathname.slice(1) || 'index.html', from = path.startsWith('lib/board_') ? join(UI, 'gallery', path.slice(4)) : path.startsWith('lib/') ? join(lib, path.slice(4)) : join(APP, path); if (!existsSync(from)) return r.fulfill({ status: 404 }); const text = readFileSync(from);
     return r.fulfill({ contentType: KIND[extname(from)] ?? 'text/plain', body: path !== 'index.html' ? text : text.toString().replace(/<main([^>]*)>[\s\S]*<\/main>/, (_, rest) => `<main${rest}>${body(words)}</main>`).replace(/<script type="module" src="[^"]*"><\/script>/, `<script type="module">${scripts.map(p => `import './lib/${p}.js';`).join('')} import { mount } from './lib/core.js'; mount(document); window.ready = true;</script>`) });
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const words of [undefined, longer]) {
     await at(words); await page.goto('http://example.test/'); await page.waitForFunction(() => (window as any).ready); await page.evaluate(() => document.fonts.ready.then(() => null));
+    if (slice === 'AR-22.3') {
+      await page.addScriptTag({ type: 'module', content: `${FILL} window.filled = true;` }); await page.waitForFunction(() => (window as any).filled); await settle(page);
+      for (const part of SHARED) expect(await page.locator(`#${part} [data-part="${part === 'fader' || part === 'number-drag' ? 'dial' : part}"]`).first().evaluate(e => e.childElementCount), `${part} has something in it`).toBeGreaterThan(0);
+      // what a script wrote gets its longer words where it stands
+      if (words) await page.evaluate(() => { const all = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT), nodes: Text[] = []; while (all.nextNode()) nodes.push(all.currentNode as Text); for (const n of nodes) { const w = n.data.trim(); if (w.length > 2 && /[a-z]/.test(w) && !/nomena|nom?$/.test(w)) n.data += ` ${'nomena'.repeat(9).slice(0, Math.ceil(w.length * .4))}`; } });
+    }
     for (const size of ['', 'dense']) for (const width of [390, 1024, 1440]) {
       await page.setViewportSize({ width, height: 844 }); await page.evaluate(s => { document.documentElement.dataset.size = s; }, size); await look(page, theme, `${words ? 'longer words, ' : ''}${size} ${width} px`, 40);
       // no word goes out of its box and none is cut, but in what says so itself: a line with three dots, and what scrolls
@@ -151,8 +165,10 @@ for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)
     await page.evaluate(() => { document.documentElement.dataset.size = ''; });
     // under a hand and under a press the words can be read too. The press ends beside the thing, so nothing happens
     if (!words) for (const mode of ['light', 'dark']) {
-      await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); const bad: string[] = [];
+      await page.evaluate(m => { document.documentElement.dataset.mode = m; }, mode); const bad: string[] = [], seen = new Set<string>();
       for (const one of await page.locator(SHARED.map(p => `#${p} :is(button, a, summary)`).join()).all()) if (await one.isVisible() && await one.isEnabled()) {
+        // a list of forty rows is one row for this question: one of each kind, by its part, its element and its state
+        const kind = slice === 'AR-22.3' ? await one.evaluate(e => [e.closest('section')!.id, e.parentElement!.dataset.el, e.localName, ...[...e.attributes].filter(a => /^(data-(?!role|id|to|page|item|name|text|key)|aria-(?:pressed|checked|expanded|current))/.test(a.name)).map(a => a.name + (a.value.length < 8 ? a.value : ''))].join(' ')) : String(seen.size); if (seen.has(kind)) continue; seen.add(kind);
         await one.scrollIntoViewIfNeeded(); await one.hover({ force: true }); bad.push(...(await wrong(page)).bad.map(b => `a hand: ${b}`)); await page.mouse.down(); bad.push(...(await wrong(page)).bad.map(b => `a press: ${b}`)); await page.mouse.move(0, 0); await page.mouse.up();
       }
       expect([...new Set(bad)], `${theme}, ${mode}`).toEqual([]);

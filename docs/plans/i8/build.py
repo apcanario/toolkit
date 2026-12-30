@@ -16,6 +16,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+def by_hand(folder: Path) -> dict:
+    """The two parts that the base draws in the four since AR-22.3: this page keeps the drawings by hand."""
+    old = HERE.parent / "ar-22" / "by-hand" / folder.name
+    return {p: {"html": re.sub(r"\s*\n\s*", "", (old / f"{p}.html").read_text("utf-8")), "css": board.small((old / f"{p}.css").read_text("utf-8"))} for p in PARTS if (old / f"{p}.css").exists()}
+
+
 def other(step: str):
     spec = importlib.util.spec_from_file_location(f"page_{step}", HERE.parent / step / "build.py")
     module = importlib.util.module_from_spec(spec)
@@ -79,7 +85,7 @@ def page() -> str:
         cells = []
         for path in folders:
             folder = UI / path
-            css, drawn = (folder / "components.css").read_text("utf-8"), board.read_played(folder, list(PARTS))
+            css, drawn = (folder / "components.css").read_text("utf-8"), {**by_hand(folder), **board.read_played(folder, list(PARTS))}
             if len(drawn) < len(PARTS):
                 continue
             head.append(pan.faces(folder, css))

@@ -8,11 +8,12 @@
 [data-part="picked-card"] :is([data-el="tag"], [data-el="action"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: var(--focus-out, 2px); }
 [data-part="picked-card"] :is([data-el="tag"], [data-el="action"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="picked-card"] [data-el="tag"] { border-color: var(--a-line); } [data-part="picked-card"] [data-el="tag"]::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--c); clip-path: var(--a-role-form, var(--sign)); } [data-part="picked-card"] [data-el="action"]:not([data-el="action"] ~ [data-el="action"], :active) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
-[data-part="picked-card"] :is([data-el="tag"], [data-el="action"]) { height: auto; }
+[data-part="picked-card"] :is([data-el="tag"], [data-el="action"]) { height: auto; } [data-part="picked-card"] [data-el="actions"] { gap: var(--a-acts-gap); margin-inline: var(--a-acts-out); margin-block-end: var(--a-acts-out); border-top: var(--a-acts-line); }
+[data-part="picked-card"] [data-el="action"] { min-height: var(--a-act-high); font-size: var(--a-size-act); font-weight: var(--a-weight-act); text-transform: var(--a-case-act); }
 [data-part="picked-card"] :is([data-el="back"]) { border: 0; border-radius: var(--a-corner-row); background: var(--tint), var(--fill); box-shadow: none; color: var(--on-fill); font: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; --tint: linear-gradient(transparent 0 0); --fill: transparent; --on-fill: var(--a-ink); --focus-out: -2px; }
 @media (hover: hover) { [data-part="picked-card"] :is([data-el="back"]):not(:disabled, [aria-disabled="true"]):hover { --tint: linear-gradient(var(--a-soft) 0 0); } }
 [data-part="picked-card"] :is([data-el="back"]):active:not(:disabled, [aria-disabled="true"]) { --tint: linear-gradient(transparent 0 0); --fill: var(--a-full); --on-fill: var(--a-on-full); --a-quiet: var(--a-on-full); --a-focus: var(--a-on-full); }
 [data-part="picked-card"] :is([data-el="back"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: var(--focus-out, 2px); }
 [data-part="picked-card"] :is([data-el="back"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
-[data-part="picked-card"] [data-el="back"] { width: var(--a-hit); height: var(--a-hit); min-width: 0; border-radius: var(--a-corner-control); font-size: 24px; line-height: 1; }
+[data-part="picked-card"] [data-el="back"] { width: var(--a-hit); height: var(--a-hit); min-width: 0; border-radius: var(--a-corner-control); font-size: var(--a-size-cross); line-height: 1; }
 @media (forced-colors: active) { [data-part="picked-card"] :is([data-el="kind"], [data-el="tag"])::before { forced-color-adjust: none; background: ButtonText; } }
