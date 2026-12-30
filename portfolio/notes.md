@@ -1271,5 +1271,5 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Changed:** two new components, a list of messages and the field to write one, with one markup and drawn by the base in rcl, esc, portfolio and grv.
 - **Decision:** the log is quiet for a screen reader, and a line of its own says each message when it is whole. Lost: `aria-busy` on the growing message, which screen readers do not all keep. Mine differ by side, name and ground. The app writes the messages as text; the component sends and saves nothing.
 - **Numbers:** 28 rules of drawing and none in a theme; 22 planted faults, each found (`docs/plans/ar-18/faults-ar33.mjs`).
-- **Went wrong:** the first tile was too low for the example, and the front check called each word above the end of the list cut. The field got its height a frame after the dense size, and the check read its words at the old place.
+- **Went wrong:** the first tile was too low for the example, and the front check called each word above the end of the list cut. The field got its height a frame after the dense size, and the check read its words at the old place. On GitHub the board was red: a tile of 200 px held a list of 500, and a rule of an app for `p` coloured the words of a message. The first was seen by no check of one component.
 - **Picture:** `docs/plans/ar-33/390.jpg`

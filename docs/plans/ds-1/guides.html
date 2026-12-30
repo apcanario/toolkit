@@ -721,6 +721,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 [data-cell]:where(:has(> [data-place])) [data-part="choice"]:where([data-place="choice"] > [data-part="choice"][data-many]) { gap: 3px; }
 }
 [data-cell]:where(:has(> [data-place])) [data-place]:where([data-place]:is([data-place="tabs"], [data-place="choice"])) { padding: min(12px, 4%, 10% - 12px); }
+[data-cell]:where(:has(> [data-place])) [data-place="message-list"]:where([data-place="message-list"]) { --message-list-high: none }
 [data-cell]:where(:has(> [data-place])) [data-place="skip-link"]:where([data-place="skip-link"]) { contain: layout; align-content: end; gap: 12px }</style><div data-cell="tabs" style="display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);height:100%">
 
 

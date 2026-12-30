@@ -2185,7 +2185,8 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root :where([data-part="message-list"] :is([data-el="day"], [data-el="head"], [data-el="state"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
 :root:root :where([data-part="message-list"] [data-el="head"]):where(:not([class])) { gap: 0 8px; }
 :root:root :where([data-part="message-list"] [data-el="by"]):where(:not([class])) { color: var(--a-ink); font-weight: var(--a-weight-control); }
-:root:root :where([data-part="message-list"] [data-el="words"]):where(:not([class])) { margin-block-start: 4px; }
+:root:root :where([data-part="message-list"] [data-el="words"]):where(:not([class])) { margin-block-start: 4px; color: inherit; font: inherit; }
+:root:root :where([data-part="message-list"] > [data-el="said"]):where(:not([class])) { color: inherit; }
 :root:root :where([data-part="message-list"] [data-mine] > [data-el="words"]):where(:not([class])) { padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((14 - 6 * var(--a-dense)) * var(--a-unit)); background: var(--a-soft); border-radius: min(var(--a-corner), 14px); }
 :root:root :where([data-part="message-list"] [data-is="grows"] > [data-el="words"]):where(:not([class]))::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; vertical-align: text-bottom; background: var(--a-mark); }
 :root:root :where([data-part="message-list"] [data-is="waits"] > [data-el="words"]):where(:not([class])) { color: var(--a-quiet); }
