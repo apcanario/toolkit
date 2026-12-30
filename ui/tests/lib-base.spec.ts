@@ -36,6 +36,16 @@ test('one markup: that of the library, the same in each theme, with no class', (
   for (const part of PARTS) for (const theme of THEMES) expect(markup(taken(theme), part), `${theme} ${part}`).toBe(readFileSync(own(part), 'utf8').trim() + '\n');
 });
 
+for (const theme of THEMES) test(`${theme}: after "Save all" of an upload no row and no button moves, large and dense`, async ({ page }) => {
+  const body = readFileSync(join(UI, 'lib/parts/upload.save.html'), 'utf8').match(/<main>([^]*)<\/main>/)![1], places = () => page.locator('[data-el="row"]:not([hidden]), [data-el="save-all"]').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return [r.top, r.height].map(Math.round); }));
+  for (const size of ['', 'dense']) {
+    await app(page, theme, { body, size }); await page.evaluate(async () => { const { saves } = await import('/upload.js' as string); saves(document.querySelector('[data-part="upload"]'), () => new Promise(done => { (window as any).done = done; })); });
+    await page.locator('#bills').setInputFiles(['a', 'b', 'c'].map(n => ({ name: `${n}.pdf`, mimeType: 'application/pdf', buffer: Buffer.alloc(2000) }))); const rest = await places(); expect(rest).toHaveLength(4);
+    await page.getByRole('button', { name: 'Save all' }).click(); expect(await places(), `${size} at once`).toEqual(rest); await expect(page.locator('[data-el="start"]').first()).toBeVisible(); expect(await places(), `${size} the line is there`).toEqual(rest);
+    await page.evaluate(() => (window as any).done()); await expect(page.locator('[data-el="start"]').nth(1)).toBeVisible(); expect(await places(), `${size} the first one is there and the next one goes`).toEqual(rest); await page.unrouteAll();
+  }
+});
+
 for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}, ${mode}: the parts work and stand right at 390, 1024 and 1440 px, large and dense`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await app(page, theme, { mode });
