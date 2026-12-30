@@ -102,7 +102,7 @@ function adorn(el, root) {
   if (art) art.adorn(el, names);
   else if (names) {
     waits.add(root);
-    coming ??= import('./art.js').then(file => { art = file; for (const one of waits) for (const el of all(one, EACH)) adorn(el, one); waits.clear(); }, error => console.error(error));
+    coming ??= import('./art.js').then(file => { art = file; for (const one of waits) for (const el of all(one, EACH)) adorn(el, one); waits.clear(); }, error => { console.error(error); coming = undefined; }); // it did not come: the next look at a part asks again
   }
 }
 

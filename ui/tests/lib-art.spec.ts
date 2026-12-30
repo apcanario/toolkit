@@ -114,3 +114,21 @@ test('the three arrangements of a sheet, the head and the keys of a dialog', asy
 test('the example breaks nothing that theme_check.py knows', () => {
   expect(execFileSync('python3', [join(UI, 'theme_check.py'), join(home, 'wild')], { encoding: 'utf8' })).toContain('0 that can break');
 });
+
+test('art.js that comes late, or not at the first time: the page works, a part that left and a root that stopped get nothing, and sync asks again', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
+  const go: (() => void)[] = [], arts = () => page.locator('main [data-art]').count(); let asked = 0;
+  await open(page, 'loud', bare('tabs'), { css: ':root { --a-art: none }' }); expect(await arts()).toBe(0);
+  await page.route('**/lib/art.js', async r => { if (++asked === 1) return r.abort(); await new Promise<void>(done => go.push(done)); await r.fallback(); });
+  await page.evaluate(async () => { document.documentElement.style.setProperty('--a-art', 'button, tabs'); document.querySelector('main')!.insertAdjacentHTML('beforeend', '<button type="button" data-part="button">Go</button><button type="button" data-part="button">Stay</button>'); (window as any).sync(document); });
+  await expect.poll(() => asked).toBe(1); await page.waitForTimeout(60); expect(await arts()).toBe(0);
+  await page.locator('[data-el="tab"]').nth(1).click(); expect(await page.locator('[data-el="tab"]').nth(1).getAttribute('aria-selected')).toBe('true');
+  await page.evaluate(() => (window as any).sync(document)); await expect.poll(() => go.length).toBe(1);
+  // before it is there: one part goes, and a shadow root begins and stops
+  await page.evaluate(async () => {
+    [...document.querySelectorAll('main > button')].find(b => b.textContent === 'Go')!.remove();
+    const { mount } = await import('/lib/core.js' as string), root = document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' });
+    root.innerHTML = '<div data-place="button" style="--a-art: button"><button type="button" data-part="button">In</button></div>'; mount(root)(); (window as any).root = root;
+  });
+  go[0](); await expect.poll(arts).toBe(2); expect(await page.evaluate(() => (window as any).root.querySelectorAll('[data-art]').length)).toBe(0); expect(errors).toEqual([]);
+});
