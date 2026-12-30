@@ -4,6 +4,8 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-27/phone-1.jpg`, `phone-2.jpg`, `menu.jpg`, `1024.jpg` and `1440.jpg`, and the merge.
 - **For AR-24.3 (React):** three contracts are changed: `top-bar` (`data-menu` on a fold, `data-sign="menu"` on a tool), `side-nav` (`data-over` on a group or an entry); `top-bar` writes `data-away` on a fold with `data-menu`, `work-table` (with no button `whole` it writes `data-whole`).
 - **For who draws a component with two things to press:** the space between them is `--a-press-gap`.
+- **For a test that compares two pictures:** start Chromium with `--disable-lcd-text`. GitHub smooths letters in colour, in one picture and not in the next (`launch` in `ui/forced.mjs`).
+- Backlog, a find: `ui/tests/lib-react.spec.ts` was red one time for `bands`: a field keeps `data-hit` while its note rings, and the two pictures of the test stood on both sides of its end.
 - Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
 - Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
 - **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,448 bytes, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. A new line of code there needs one taken away first.

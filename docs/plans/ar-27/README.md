@@ -23,5 +23,12 @@ Measured on the example app (`ui/example/`) by the check of this row, before any
 
 The check does not look at the dense size, at the 74 components one by one, or at `rstr`, which the base does not draw.
 
+## A test that was red on GitHub alone
+"A state that the theme draws is seen with forced colours" named `month: td, aria-selected` in grv and `menu: item, aria-checked` in rcl. The pictures of GitHub show the cause: the letters of one of the two pictures are smoothed in colour (for an LCD screen), and those of the other in grey. The place and the sharpness are the same.
+- **The day:** the attribute on `td` draws nothing. The edges of the colour in its number counted as 44 px that change, so the check wanted to see them with forced colours too.
+- **The tick:** it is drawn, about 58 px. The letters beside it changed their kind of pixel at the same time, and took it down to 13 px; the limit is 20.
+- **Made again here:** a font setting with LCD letters and the whole Chromium give the same fault in rcl, at the same place. With `--disable-lcd-text` it is gone.
+- **Repaired in the measure:** `launch` in `ui/forced.mjs` starts Chromium with grey letters, for the test and for the command. No limit is another one, and nothing is left out. `ui/tests/board-eightbit.spec.ts` does the same since before.
+
 ## Pictures
 Before at the left, after at the right: `phone-1.jpg`, `phone-2.jpg`, `1024.jpg`, `1440.jpg`. The open menu: `menu.jpg`.

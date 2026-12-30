@@ -7,6 +7,7 @@ AR-27 · 2026-12-30 · 12:17 to 14:11 UTC · 1 h 54 min
 - **A long text in `work-table` wraps, and its column takes the free room.** Only with the button `whole` is it cut until one presses it.
 - **A check** (`ui/tests/fit.ts`) finds a text that is cut or runs over its box or its neighbour, and keys that stand too close: 14 themes, three widths, and words 40 percent longer. Before: 316 kinds of fault in the example app. After: none.
 - **The front check measures the drawn box of a tick in `pick-rows`,** as in `own-columns`. It measured the 44 px round it, and was right only because the line of the row touched them. A weak tick is planted for it.
+- **The check for high contrast looks at grey letters** (`launch` in `ui/forced.mjs`). GitHub smooths letters in colour, and Chromium did so in one picture and not in the next: a day counted for a state that is drawn, and a tick for none.
 - **Contracts:** `top-bar`, `side-nav`, `work-table`. Nothing went away.
 - **Pictures and decisions:** `docs/plans/ar-27/`.
 
