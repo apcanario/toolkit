@@ -95,7 +95,11 @@ let drawings;
 /** What the look asks for, as a selector: read one time for a root, and again with sync(document). In a shadow root the names stand on the place of a part, which can come later. */
 function asked(root) {
   const at = root.documentElement ?? root.querySelector?.('[data-place]'), names = at && getComputedStyle(at).getPropertyValue('--a-art').trim();
-  if (at) ASKED.set(root, names && names !== 'none' ? names.replace(/(^|,)\s*([\w-]+)/g, '$1[data-part="$2"]') : '');
+  if (!at) return;
+  let of = names && names !== 'none' ? names.replace(/(^|,)\s*([\w-]+)/g, '$1[data-part="$2"]') : '';
+  // a list that is written wrong says so, and the page works with no art
+  try { if (of) at.matches(of); } catch (error) { reportError(error); of = ''; }
+  ASKED.set(root, of);
 }
 const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); ARTS.delete(el); } };
 function adorn(el, root) {
@@ -177,7 +181,7 @@ export function mount(root = document) {
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
       // what a look draws is no change of the part
-      if ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes[0]?.hasAttribute?.(ART)) continue;
+      if ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART))) continue;
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));

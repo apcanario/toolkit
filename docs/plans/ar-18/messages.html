@@ -324,7 +324,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 {
 const $core = (() => {
 // toolkit parts, core 1: finds parts by data-part, elements by data-el, and puts the listeners of each part on one root.
-// It makes no element, sets no class, reads no token. State is in ARIA and native attributes.
+// It sets no class. It makes one element, and only where a look asks for it by name: the place for art (--a-art). State is in ARIA and native attributes.
 // data-controlled on a part: the app draws the state. The library then writes nothing there; it sends partchange and moves the focus.
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
@@ -413,11 +413,51 @@ function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(
 /** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
 const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
 
-const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
+// The place for art: an <i data-art> as the last child of each part that the look names in --a-art, as `--a-art: sheet, button[data-kind="main"]`. The look fills it with CSS, or with its draw.js.
+// It is inert: nobody hears it, no key goes into it and no press ends on it. The base takes it out of the layout (art.css). With no such name there is none, and a part costs one question.
+const ART = 'data-art', ASKED = new WeakMap(), ARTS = new WeakMap();
+let drawings;
+/** What the look asks for, as a selector: read one time for a root, and again with sync(document). In a shadow root the names stand on the place of a part, which can come later. */
+function asked(root) {
+  const at = root.documentElement ?? root.querySelector?.('[data-place]'), names = at && getComputedStyle(at).getPropertyValue('--a-art').trim();
+  if (!at) return;
+  let of = names && names !== 'none' ? names.replace(/(^|,)\s*([\w-]+)/g, '$1[data-part="$2"]') : '';
+  // a list that is written wrong says so, and the page works with no art
+  try { if (of) at.matches(of); } catch (error) { reportError(error); of = ''; }
+  ASKED.set(root, of);
+}
+const unart = el => { const own = ARTS.get(el); if (own) { own.off.abort(); own.art.remove(); ARTS.delete(el); } };
+function adorn(el, root) {
+  if (!ASKED.has(root)) asked(root);
+  const names = ASKED.get(root);
+  let own = ARTS.get(el);
+  if (!names && !own) return;
+  // an old markup in its cell is drawn by hand, and has no such place
+  const cell = el.closest('[data-cell]');
+  if (!names || !el.matches(names) || el.matches('dialog[data-el="view"]') /* the large picture is a sheet too: a drawing would cover it */ || cell && !el.closest('[data-place]') && !cell.querySelector(':scope > [data-place]')) return unart(el);
+  if (own?.art.parentNode !== el) {
+    unart(el);
+    for (const one of [...el.children]) if (one.hasAttribute(ART)) one.remove(); // the part is a copy of another one, with its art
+    const art = document.createElement('i'), off = new AbortController();
+    art.inert = true;
+    set(art, 'aria-hidden', true);
+    ARTS.set(el, own = { art, off });
+    drawings ??= import('./art.js').then(file => file.default, error => { console.error(error); return {}; });
+    drawings.then(all => { if (!off.signal.aborted) own.again = drawn(() => all[el.dataset.part]?.(art, el, { signal: off.signal })); });
+  } else drawn(own.again);
+  // "alone": nothing else is in the part, as in a button that has a sign for its words
+  set(own.art, ART, [...el.childNodes].some(n => n !== own.art && (n.nodeType === 1 || n.data?.trim())) ? '' : 'alone');
+  if (el.lastElementChild !== own.art) el.append(own.art);
+}
+/** A drawing that breaks says so, and the part goes on. */
+const drawn = draw => { try { const again = draw?.(); return typeof again === 'function' ? again : null; } catch (error) { reportError(error); } };
+
+const look = (el, root) => { adorn(el, root); const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
   resetDone();
   const root = el.getRootNode();
+  if (el === root) asked(root);
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
 }
@@ -465,10 +505,12 @@ function mount(root = document) {
     // an output outside the part: its words are of the part that has its `for`
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
+      // what a look draws is no change of the part
+      if ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest(`[${ART}]`) || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.(ART))) continue;
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) PARTS.get(el.dataset.part)?.gone?.(el);
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { unart(el); PARTS.get(el.dataset.part)?.gone?.(el); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -477,7 +519,7 @@ function mount(root = document) {
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
-  return () => { off.abort(); seen.disconnect(); roots.delete(root); };
+  return () => { off.abort(); seen.disconnect(); for (const el of all(root, EACH)) unart(el); roots.delete(root); };
 }
 return { define, all, within, named, set, give, partOf, idOf, isSeen, holdTop, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
