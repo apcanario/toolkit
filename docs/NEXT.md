@@ -1,5 +1,12 @@
 # Next
 
+**What esc still lacked (2026-12-30, step TK-66):** a value in `row`, a level in `breath-ring`, the plate as the hit of `handpan`, pictures in `choice`. `docs/plans/tk-66/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/tk-66/before-after.jpg`, `390.jpg` and `1440.jpg`, and the merge.
+- **For esc:** the markup is in `row.settings.html`, `breath-ring.level.html`, `handpan.plate.html` and `choice.pictures.html`. The app was not read here: if its level is another thing than an amount from 0 to 100, say so before it takes the part.
+- **For a test of what an app gets:** `ui/tests/taken.ts` makes a page with `take.py`, and `contrast()` in it paints the names of a theme over each other.
+- Backlog: the board has no tile for the four, so the looks that draw by hand there do not show them.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader.
+
 **The character of the four looks (2026-12-30, step AR-29):** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again, as CSS of their `theme.css`. `docs/plans/ar-29/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-29/<look>-<light|dark>-390.jpg` and `-1440.jpg`, `open-light.jpg`, and the merge.
 - Backlog: a place on the board for the `draw.js` of a theme. Then `radar`, `bloom` and `strip` get their own hand back: points that grow in rcl, uneven rings in portfolio, a colour for each voice in grv. They are the three where rcl and portfolio are still near each other.

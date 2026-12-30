@@ -1340,3 +1340,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
 - **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
+
+### TK-66: four things that an app lacked
+- **Changed:** a row shows the value of a setting, a breath ring holds a level, the plate of a handpan is the hit, a choice has pictures.
+- **Decision:** each is an element or an attribute of a component that was there. Lost: a level as a line across the ring, for it goes through the word; and a level that breathes with the ring, for nobody can read half of it.
+- **Numbers:** 14 themes in light and dark; words on a lit plate have 4.5:1 or more in each (`ui/tests/lib-handpan.spec.ts`).
+- **Went wrong:** the first plate was lit with 40 % of the loud colour, and in four dark themes its note could not be read well: it is 24 % now. A review found that a full breath covered the line of the level.
+- **Picture:** `docs/plans/tk-66/before-after.jpg`

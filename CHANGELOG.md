@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
+TK-66 · 2026-12-30 · 13:42 to @@ UTC · ## min
+- **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
+- **`breath-ring`:** `data-el="level"`, a meter that stands still behind the ring. `follow()` reads `level`, 0 to 1.
+- **`handpan`:** `data-hit-as="plate"`: the field is lit to its edge and goes back. The round field was the target already.
+- **`choice`:** `data-el="picture"` and `data-el="name"` in each item: equal cells, and with `data-many` a tick on the picture.
+- **No new component, no new name of a theme.** grv has one rule of its own: a round key with the tick, for its lamp was lost on a picture. Four examples in the documentation, tests in the 14 themes of the base, `docs/plans/tk-66/`.
+- **The tiles of the board keep their markup,** and no limit is another one.
+
 ## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
 AR-29 · 2026-12-30 · 10:43 to 13:01 UTC · 138 min
 - **Each of the four looks has three things again:** large titles, its main key and one ornament. rcl: thin letters, an ink slab, the globe of points. esc: a narrow serif, the green pill, the round dial of porcelain and a ball of glass. portfolio: heavy capitals, the wide orange key with an arrow, the land in contour lines. grv: a key with lamps, violet in a form, and a dark window with a sequencer. Pictures before AR-22, after it and now: `docs/plans/ar-29/`.

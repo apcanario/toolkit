@@ -2385,6 +2385,8 @@
 @media (forced-colors: none) {
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"])::before { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 1.5px var(--mut); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"][aria-pressed="true"])::before { background: var(--on); box-shadow: 0 0 0 1.5px var(--on); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:has(> [data-el="picture"]))::before { width: 22px; height: 22px; border: 1.5px solid currentColor; background: var(--a-over); box-shadow: none; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:has(> [data-el="picture"])[aria-pressed="true"])::before { background: var(--a-chosen); box-shadow: none; }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"][aria-pressed="true"]:not(:active)) { --fill: var(--coral); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"]:nth-of-type(3n + 2)[aria-pressed="true"]:not(:active)) { --fill: var(--blue); }
