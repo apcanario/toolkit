@@ -1,8 +1,8 @@
 // The page "Make your kit". The kit is one object (kit.js); each control writes one field of it, and draw() brings all in line: the parts, the controls, the sentence, the address.
 import { mount, sync } from '../lib/core.js';
-import { FACES, FIELDS, LOOKS, carries, fromSeed, newSeed, read, said, seedOf, start, tokens, whole, write } from './kit.js';
+import { FACES, FIELDS, LOOKS, bareValues, carries, fromSeed, newSeed, read, said, seedOf, start, tokens, whole, write } from './kit.js';
 import { effective, effects } from './effects.js';
-import { cellOf, drawn, faceRules, files, madeOf, pageOf, underCss, values, zip } from './pack.js';
+import { ROOM, based, cellOf, draws, drawn, faceRules, files, joined, madeOf, oneScript, pageOf, themeCss, together, underCss, values, zip } from './pack.js';
 
 const $ = id => document.getElementById(id), data = window.kitData ?? JSON.parse($('k-data').textContent);
 const make = (tag, props = {}, ...inside) => { const el = Object.assign(document.createElement(tag), props); el.append(...inside); return el; };
@@ -14,9 +14,10 @@ const packed = data.looks, waits = {};
 data.looks = {};
 const open = name => waits[name] ??= (async () => {
   // in the documentation each look is a file of its own; in the page that is one file it is packed
-  if (!packed[name].pack) { const got = await fetch(`make/${name}.json`); if (!got.ok) throw new Error(got.status); data.looks[name] = await got.json(); return; }
+  if (!packed[name].pack) { const got = await fetch(`make/${name}.json`); if (!got.ok) throw new Error(got.status); data.looks[name] = await got.json(); if (name === 'own') joined(data); return; }
   const bytes = Uint8Array.from(atob(packed[name].pack), c => c.charCodeAt(0));
   data.looks[name] = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+  if (name === 'own') joined(data);
 })();
 
 // ---- the parts, live: one shadow root for light and one for dark, with the CSS that the kit will have ----
@@ -29,7 +30,30 @@ for (const host of document.querySelectorAll('.host')) {
 }
 const write_ = (el, css) => { if (el.textContent !== css) el.textContent = css; };
 let shown = '', drawnFor = '';
+/** A theme from values alone: one group of the components at a time. The drawing is made once for a group, and a change of a value writes the short file of the theme alone. */
+let group = '';
+function showOwn(made) {
+  const look = data.looks.own, forms = group ? look.groups.find(([name]) => name === group)[1] : ['button', 'choice', 'field', 'work-table', 'card', 'switch', 'slider', 'tabs', 'alert', 'month', 'dial', 'chart'], key = `own ${group}`;
+  if (!faced.has(`own${kit.face}`)) { faced.add(`own${kit.face}`); document.head.append(make('style', { textContent: faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`) })); }
+  const css = themeCss(kit, made), used = madeOf(data, forms.flatMap(f => look.forms[f].of)), text = key === drawnFor ? '' : `${based(look, forms)}${data.forced}`.replaceAll(':root:root ', '.page.page ');
+  // the script of the kit, with the example that an instrument needs: what one sees here is what goes into the zip
+  const run = key === drawnFor ? null : new Function('root', oneScript(data, used, look, 'root'));
+  for (const [mode, host] of Object.entries(hosts)) {
+    write_(host.look, css); write_(host.more, '');
+    host.page.style.background = '';
+    if (key === drawnFor) continue;
+    write_(host.under, `${underCss(data, used)}\n.page { --a-dense: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 32px; align-items: start; padding: 24px 16px 40px; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); } .page > section { min-width: 0; container-type: inline-size; contain: layout; } .room { ${ROOM} } section:is([data-form="floating-button"], [data-form="foot-bar"]) { min-height: 160px; } section[data-form="side-nav"] { min-height: 420px; }`);
+    host.still.textContent = text;
+    host.stop?.();
+    const html = together(look, forms);
+    host.page.innerHTML = forms.map((f, i) => `<section data-form="${f}" aria-label="${upper(f.replaceAll('-', ' '))}">${look.forms[f].played ? `<div class="room">${html[i]}</div>` : html[i]}</section>`).join('');
+    host.stop = run(host.root);
+  }
+  drawnFor = key; shown = 'own'; document.documentElement.dataset.kit = write(kit);
+}
 function show(made) {
+  $('k-group').closest('p').hidden = !bareValues(kit);
+  if (bareValues(kit)) return showOwn(made);
   const look = data.looks[kit.look], css = values(made), fx = effects(kit, look), forms = data.shown.filter(f => look.forms[f]), key = `${kit.look} ${effective(kit)}`;
   // a face is loaded when it is first used
   if (!faced.has(kit.look + kit.face)) { faced.add(kit.look + kit.face); document.head.append(make('style', { textContent: faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`) })); }
@@ -73,6 +97,7 @@ async function turnTo(next, done, from) {
   draw();
   if (done) settle();
 }
+$('k-group').addEventListener('change', e => { group = e.target.value; draw(); });
 const change = (some, done = true, from = seed) => become(whole({ ...coming ?? kit, ...some }), done || !!coming, from);
 function undo() {
   if (coming) { asked++; coming = null; draw(); return; }             // the look that is on its way does not come
@@ -129,7 +154,7 @@ for (const box of document.querySelectorAll('[data-wheel]')) {
 for (const name of Object.keys(LOOKS)) {
   const dots = make('span', { className: 'dots' });
   for (const c of packed[name].dots) dots.append(attrs(make('i'), { style: `background:${c}` }));
-  $('k-start').append(attrs(make('button', { type: 'button', value: name }, dots, upper(name)), { 'data-el': 'item' }));
+  $('k-start')[name === 'own' ? 'prepend' : 'append'](attrs(make('button', { type: 'button', value: name }, dots, name === 'own' ? 'Your own' : upper(name)), { 'data-el': 'item' }));
 }
 // another look keeps the colour and the effects: so one sees the same kit in another drawing
 const KEPT = ['main', 'turn', 'ground', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'motion'];
@@ -187,14 +212,24 @@ function draw() {
   $('k-main').value = nowMain(); $('k-second').value = `#${kit.second}`;
   if (document.activeElement !== $('k-hex')) $('k-hex').value = nowMain();
   $('k-seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('k-seed').textContent = `Seed ${seed}`;
+  list();
   told = said(kit, made).join(' ');
   if ($('k-said').textContent !== told) tell(told, false);
 }
 function choose(box, value) { for (const item of box.children) item.setAttribute('aria-checked', String(item.value === value)); sync(box); }
 
 // ---- take it ----
-const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked).map(b => b.value);
-for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked && !b.disabled).map(b => b.value);
+let listed_ = null;
+/** The parts that this theme draws. Those of "Your own" come with it, and all of them are ticked there. */
+function list() {
+  const all = Object.entries(data.parts), look = data.looks[kit.look];
+  for (const [name, part] of all) if (!$(`t-${name}`)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', id: `t-${name}`, value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+  const own = bareValues(kit);
+  for (const b of boxes()) { b.disabled = b.parentElement.hidden = !draws(look, b.value); if (own !== listed_) b.checked = own || data.shown.includes(b.value); }
+  listed_ = own;
+  count();
+}
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
   $('k-zip').disabled = !list.length;
@@ -209,14 +244,13 @@ $('k-zip').addEventListener('click', async () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   $('k-sum').textContent = `my-kit.zip, ${Math.round(body.length / 1024)} kB. Unpack it and open index.html.`;
 });
-count();
 
-const first = read(location.hash), begin = first ?? start('starter');
+const first = read(location.hash), begin = first ?? start('own');
 if (first) seed = settledSeed = seedOf(location.hash);
 settled = write(begin);
 if (!globalThis[Symbol.for('toolkit.lib.roots')]?.has(document)) mount(document);   // the frame of the documentation did it already
 become(begin, false, seed).then(() => {
   if (location.hash) address();
-  if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the starter.');
+  if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the first theme.');
   document.documentElement.dataset.ready = '';
 });

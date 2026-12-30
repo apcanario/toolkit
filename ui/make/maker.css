@@ -15,6 +15,8 @@
 .maker[data-show="light"] [data-of="dark"], .maker[data-show="dark"] [data-of="light"] { display: none; }
 .host { display: block; }
 
+#k-show { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 8px var(--side) 0; font-size: 15px; } #k-show[hidden] { display: none; } #k-show label { font-weight: 600; } #k-group { min-height: 44px; padding: 0 8px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--plate); color: inherit; font: inherit; font-size: 16px; }
+
 /* ---- the controls */
 #k-desk { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: clamp(300px, 47dvh, 420px); background: var(--ground); border-top: 1px solid var(--edge); outline: 0; }
 #k-desk > [data-part="tabs"] { padding: 0 calc(var(--side) - 8px); } #k-desk [data-el="tab"] { flex: 1 1 auto; padding: 0 6px; font-size: 15px; }

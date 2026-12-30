@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { LOOKS, fromSeed, newSeed, read, start, write } from '../make/kit.js';
 import { measure } from '../make/measure.mjs';
-import { bare } from '../make/pack.js';
+import { bare, joined } from '../make/pack.js';
 import { fontsHere } from './drawn';
 
 const MAKE = fileURLToPath(new URL('../make/', import.meta.url));
@@ -34,7 +34,8 @@ const small = (page: Page) => page.evaluate(() => {
   }));
   return [...bad, ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls to the side'] : []];
 });
-const go = async (page: Page, address = '') => { await page.goto(PAGE + address); await page.waitForSelector('html[data-ready]'); };
+// the page begins with "Your own" now; what stands here is of the drawn themes, so it begins with the starter
+const go = async (page: Page, address = '#look=starter') => { await page.goto(PAGE + address); await page.waitForSelector('html[data-ready]'); };
 const tab = (page: Page, name: string) => page.getByRole('tab', { name }).click();
 const accent = (page: Page, mode: string) => page.evaluate(m => { const cell = document.querySelector(`[data-of="${m}"] .host`)!.shadowRoot!.querySelector('[data-cell]')!; return getComputedStyle(cell).getPropertyValue('--accent').trim(); }, mode);
 
@@ -78,7 +79,7 @@ test('200 random kits on all looks: what one presses in the parts stays as large
 // 200 kits in pixels: node ui/make/sweep.mjs. Here one of each look, with the strongest effects, in one file for each project
 for (const mode of ['light', 'dark']) for (const half of [0, 1]) test(`each word of each look can be read with the strongest effects, in pixels, ${mode}, ${half + 1} of 2`, async ({ browser }) => {
   test.setTimeout(60_000);
-  const data = JSON.parse(readFileSync(join(MAKE, 'out/data.json'), 'utf8')), names = Object.keys(LOOKS), bad: string[] = [];
+  const data = JSON.parse(readFileSync(join(MAKE, 'out/data.json'), 'utf8')), names = Object.keys(LOOKS).filter(n => n !== 'own'), bad: string[] = [];          // own carries no effect: it has a test of its own
   const surfaces = ['gloss', 'glass', 'metal', 'paper', 'lines'], depths = ['raised', 'pressed', 'floating'], shadows = ['soft', 'long', 'hard', 'coloured', 'glow'], mains = ['1f6feb', 'ffd400', 'e0457b', '0a9a6e'];
   await Promise.all([half, half + 2].map(async k => {
     const page = await browser.newPage({ viewport: { width: 940, height: 760 } }), eye = await browser.newPage();
@@ -385,4 +386,31 @@ for (const part of ['tabs', 'handpan']) test(`own-page.html of a kit works from 
     else { const field = page.locator('[data-el="field"]').first(); await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' }); await expect(field).toHaveAttribute('data-hit'); }
     noise = noise.filter(n => !n.includes('favicon') && !n.includes('404'));
   } finally { server.close(); }
+});
+
+// "Your own": values alone, and each component that has a drawing. One page with all of them, and colours that are hard to read
+for (const [mode, kit] of [['light', 'look=own&main=ffd400&lead=main&ground=10&contrast=0'], ['dark', 'look=own&main=1d2b8a&lead=main&ground=-10&contrast=0&corner=24&line=3&title=loud&space=75']]) test(`a theme from values alone: each word of all components can be read, ${mode}`, async ({ page, context }) => {
+  test.setTimeout(60_000);
+  const data = joined(JSON.parse(readFileSync(join(MAKE, 'out/data.json'), 'utf8'))), eye = await context.newPage(), forms = Object.keys(data.looks.own.forms);
+  await page.setViewportSize({ width: 1240, height: 14000 });
+  await page.setContent(bare(data, read(kit), undefined, '[data-cell] { contain: layout; }').replace('<!doctype html>', `<!doctype html><html data-mode="${mode}">`));
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(14000);
+  expect(await page.locator('[data-cell]').count()).toBe(forms.length);
+  const bad = (await measure(page, eye)).filter((w: { ratio: number, least: number }) => w.ratio && w.ratio < w.least - .2).map((w: { cell: string, text: string, ratio: number, least: number }) => `${w.cell} "${w.text}" ${w.ratio.toFixed(2)} of ${w.least}`);
+  expect(bad).toEqual([]);
+});
+
+test('"Your own" is what the page begins with: a group of the components, a colour, and all of them in the zip', async ({ page }) => {
+  await go(page, '');
+  expect(await page.evaluate(() => document.documentElement.dataset.kit)).toBe('look=own');
+  await page.getByLabel('Components', { exact: true }).selectOption('Lists and data');
+  const stage = page.locator('[data-of="light"] .host');
+  await expect(stage.locator('[data-part="work-table"]').first()).toBeVisible();
+  await tab(page, 'Colour');
+  await page.getByLabel('Main colour as a number').fill('#0a7a4b');
+  await expect.poll(() => stage.locator('.page').evaluate(el => getComputedStyle(el).getPropertyValue('--a-loud'))).toBe('#0a7a4b');
+  expect(await small(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Take it' }).click();
+  await expect(page.locator('#k-sum')).toHaveText(`${await page.locator('#k-take input').count()} components`);
 });
