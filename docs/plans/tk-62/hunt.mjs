@@ -1,12 +1,15 @@
 // Opens the note and the sheet of the board again and again, till a page stands still, and says what stands-still.ts says of it.
 // python3 ui/gallery/board_build.py --files; node docs/plans/tk-62/hunt.mjs <fast|test> <look,look> <seconds> [browser]
+// a look can lose a part: rlx-scrim (a flat scrim, no dots), rlx-cut (no clip-path on the sheet), rlx-font (letters of the machine), rlx-note (the note is not pressed). small: a page with the sheet of rlx and its scrim alone
 // fast: the presses from a script, as fast as frames come. test: as swap-layout.spec.ts does it, with axe, and a new page for each four opens.
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http'; import { readFileSync } from 'node:fs'; import { extname } from 'node:path'; import { createRequire } from 'node:module';
 import { arm, begin, standsStill } from '../../../ui/tests/stands-still.ts';
 const [how = 'fast', looks = 'rlx', seconds = '50', exe] = process.argv.slice(2), end = Date.now() + seconds * 1000, LOOKS = looks.split(','), OUT = new URL('../../../ui/gallery/out', import.meta.url).pathname, rest = ms => new Promise(r => setTimeout(r, ms));
+const LESS = { scrim: '.sheet::backdrop { background: #0007 !important; }', cut: '.sheet { clip-path: none !important; }', font: '* { font-family: sans-serif !important; }' };
+const SMALL = () => { const css = readFileSync(new URL('../../../ui/fronts/rlx/components.css', import.meta.url), 'utf8').split('\n').filter(l => /^(\.sheet|\s+clip-path: polygon\(0 9px|@media \(min-width: 720px\) \{ \.sheet|@media \(prefers-reduced-motion)/.test(l)).join('\n'), names = readFileSync(new URL('../../../ui/fronts/rlx/design/tokens.css', import.meta.url), 'utf8'); return `<!doctype html><meta charset="utf-8"><title>small</title><style>${names + css}</style><div id="grid"></div><p id="group-inputs">A page</p><script>const g = document.getElementById('grid').attachShadow({ mode: 'open' }); g.innerHTML = '<style>' + document.querySelector('style').textContent + '</style><button data-toasts>note</button><button data-opens="sheet">sheet</button><dialog class="sheet"><h2>A sheet</h2><button>Close</button><p>Some words</p></dialog>'; g.querySelector('[data-opens]').onclick = () => g.querySelector('dialog').showModal();<\/script>`.replace('<\\/', '</'); };
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' }, axe = createRequire(import.meta.url).resolve('axe-core');
-const server = createServer((q, r) => { const f = decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'); try { const b = readFileSync(OUT + f); r.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });
+const server = createServer((q, r) => { if (q.url.startsWith('/small')) return r.writeHead(200, { 'content-type': 'text/html' }).end(SMALL()); const f = decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'); try { const b = readFileSync(OUT + f); r.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end(); } });
 await new Promise(d => server.listen(0, '127.0.0.1', d));
 const at = `http://127.0.0.1:${server.address().port}/`, opens = {}, hangs = {};
 let browser = await chromium.launch(exe ? { executablePath: exe } : {});
@@ -17,7 +20,8 @@ for (let load = 0; Date.now() < end; load++) {
   const page = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }).then(c => c.newPage());
   await arm(page);
   const tick = () => { n++; seen = Date.now(); }, work = (async () => {
-    await page.goto(`${at}site/?theme=${look}${load % 2 ? '&mode=dark' : ''}`); await rest(700); seen = Date.now();
+    const [name, less] = look.split('-'); await page.goto(name === 'small' ? `${at}small` : `${at}site/?theme=${name}${load % 2 ? '&mode=dark' : ''}`); await rest(700);
+    await page.evaluate(([less, css]) => { const g = document.getElementById('grid').shadowRoot; if (css) { const s = new CSSStyleSheet(); s.replaceSync(css); g.adoptedStyleSheets = [...g.adoptedStyleSheets, s]; } if (less === 'note') g.querySelector('[data-toasts]').click = () => {}; }, [less, LESS[less]]); seen = Date.now();
     if (how === 'fast') { await page.exposeFunction('tick', tick); await page.evaluate(async () => {
       const g = document.getElementById('grid').shadowRoot, frame = () => new Promise(r => requestAnimationFrame(r)), until = performance.now() + 15000;
       for (let i = 1; performance.now() < until; i++) { g.querySelector('[data-toasts]').click(); if (i % 3) await frame(); g.querySelector('[data-opens="sheet"]').click(); for (let k = 0; k < 1 + i % 4; k++) await frame(); if (i % 5 === 0) { document.getElementById('group-inputs').scrollIntoView({ behavior: 'instant' }); await frame(); }
