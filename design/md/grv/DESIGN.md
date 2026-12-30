@@ -126,10 +126,10 @@ components:
   button:
     rounded: "{rounded.r}"
   card:
-    backgroundColor: "{colors.light.body}"
     textColor: "{colors.light.ink}"
   card-meta:
-    textColor: "{colors.light.mut}"
+    textColor: "{colors.light.wtx}"
+    rounded: "{rounded.r}"
   disclosure:
     textColor: "{colors.light.ink}"
   disclosure-summary:
@@ -153,6 +153,8 @@ components:
     textColor: "{colors.light.ink}"
   pager-step:
     backgroundColor: "{colors.light.key}"
+    rounded: "{rounded.r}"
+  pager-output:
     rounded: "{rounded.r}"
   row:
     textColor: "{colors.light.ink}"

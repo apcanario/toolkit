@@ -10,6 +10,17 @@ AR-27 · 2026-12-30 · 12:17 to 13:54 UTC · 1 h 37 min
 - **Contracts:** `top-bar`, `side-nav`, `work-table`. Nothing went away.
 - **Pictures and decisions:** `docs/plans/ar-27/`.
 
+## 2026-12-30 — AR-29: the character of rcl, esc, portfolio and grv comes back (no version)
+AR-29 · 2026-12-30 · 10:43 to 13:01 UTC · 138 min
+- **Each of the four looks has three things again:** large titles, its main key and one ornament. rcl: thin letters, an ink slab, the globe of points. esc: a narrow serif, the green pill, the round dial of porcelain and a ball of glass. portfolio: heavy capitals, the wide orange key with an arrow, the land in contour lines. grv: a key with lamps, violet in a form, and a dark window with a sequencer. Pictures before AR-22, after it and now: `docs/plans/ar-29/`.
+- **CSS of the four `theme.css` alone.** No markup, no class and no script. The components are higher where the picture before was: a card, a slider, a pager.
+- **Three names more in the base,** for the art of any theme: `--a-art-1`, `--a-art-2` and `--a-art-room`. The base draws nothing with them.
+- **A main key is large where it stands alone on the page or in a sheet.** In a component, or after another key, it is as high as those beside it. An app that wants it as before writes `--a-main-high: initial; --a-size-main: initial`. A narrow column of an app needs `container-type: inline-size`, or the letters are those of a wide window.
+- **Four tests know what is new.** `test_base` lets a theme read the three names that a script writes (`--at`, `--sphere-grip`, `--sphere-in`) and wants the three names for art to be used by a theme; `test_take` knows the same three; `test_world` lets a theme draw under the ball; `lib-ink` asks its question in rcl, for in grv the canvases stand in a window that is dark in both modes.
+- **"Make your kit" brings the place for art.** No look had asked for it, so a kit that is opened from the disk had no `art.js`, and its page said so in the console. A kit also names the parts with art at the root of its page, for there `core.js` asks (`ui/make/pack.js`, `ui/make/build.py`, `ui/tests/lib-make.spec.ts`).
+- **Not back:** what the canvases of `radar`, `bloom` and `strip` drew by hand. It needs a `draw.js`, and the board has no place for one (`docs/NEXT.md`).
+- **No limit is another one.** A change of look at CPU 6x with the ball in view takes 99 to 106 ms in the four on GitHub, and 200 are allowed.
+
 ## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
 AM-11 · 2026-12-30 · 11:40 to 12:15 UTC · 35 min
 - **`SITE` is `https://armory-kit.com/`,** and with it the sentence for an AI on the home, on each component and in the README of armory. The address before, `systems/library/` of the portfolio, stands in no file any more but in old plans. The sentence waits for the yes of its owner.

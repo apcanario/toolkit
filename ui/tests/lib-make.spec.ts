@@ -205,7 +205,7 @@ test('a surprise has a seed, and the seed gives it again', async ({ page }) => {
   await expect(page.locator('#k-said')).toContainText('no seed');
 });
 
-for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', 'dark', 'depth=floating&tilt=6'], ['academy', 'light', 'surface=paper&main=1f6feb'], ['rstr', 'dark', 'thick=5&face=saira']]) test(`the zip opens from the disk and its parts work: ${look}, ${mode}`, async ({ page }) => {
+for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', 'dark', 'depth=floating&tilt=6'], ['academy', 'light', 'surface=paper&main=1f6feb'], ['rstr', 'dark', 'thick=5&face=saira'], ['rcl', 'light', '']]) test(`the zip opens from the disk and its parts work: ${look}, ${mode}`, async ({ page }) => {
   await page.emulateMedia({ colorScheme: mode as 'light' });
   await go(page, `#look=${look}&${more}`);
   await page.getByRole('button', { name: 'Take it' }).click();
@@ -217,6 +217,8 @@ for (const [look, mode, more] of [['starter', 'light', 'shadow=hard'], ['esc', '
   execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), '--check', join(to, 'my-kit/lib')]);
   await page.goto(pathToFileURL(join(to, 'my-kit/index.html')).href);
   await expect(page.locator('html')).toHaveAttribute('data-mode', mode);
+  // the look asks for art, and the kit brings it
+  if (look === 'rcl') await expect(page.locator('[data-cell="card"] [data-art]')).toBeVisible();
   const motion = page.getByRole('switch', { name: 'Motion' }).first();
   await motion.click();
   await expect(motion).toBeChecked();
