@@ -1,0 +1,245 @@
+{
+ "part": "date-range",
+ "group": "inputs",
+ "page": "parts/date-range.md",
+ "take": [
+  "date-range",
+  "field"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "calendar.js",
+  "date-range.js",
+  "entry.js",
+  "field.js",
+  "hang.js",
+  "lib.css",
+  "date-range.css",
+  "hang.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "date-range",
+  "group": "inputs",
+  "source": "The line \"From date to date\" of docs/plans/ar-17/README.md, and the date picker dialog of WAI-ARIA. No app has it yet",
+  "elements": {
+   "date-range": "any element round all of it; it is the part, and it is heard as a group",
+   "name": "optional when the part has aria-label: what the days are for",
+   "from": "the part `field` with a native input type=\"date\": its label, its hint and its error, with all of its contract",
+   "to": "the same for the last day. Its error stands for a last day that is before the first one too, so its words say both",
+   "input": "in each of the two. min, max and required as in any date input: the calendar takes min of the first one and max of the last one",
+   "opener": "optional: a native button with type=\"button\" and a name. The library ties it to the box. With no opener the two fields are typed, and the last day is still looked at",
+   "box": "a native popover (the attribute popover) in the part, with aria-label",
+   "before": "in the box: a native button with a name, for the month before",
+   "month": "in the box: the library writes the month and the year in it. aria-live=\"polite\" makes a change heard",
+   "after": "in the box: a native button with a name, for the next month",
+   "days": "in the box: a table with a name. Its attributes have the words, see `takes`",
+   "weekday": "7 th in the head of the table, in the order of the week of the app: the first one is the first day of the week. data-day: 1 is Monday, 7 is Sunday. The short word stands in it, the whole one in abbr",
+   "day": "6 rows of 7 cells, each a td with an empty native button in it",
+   "said": "optional: round the two lines below; it is heard as they change",
+   "pick-from": "in it: what to do first, \"Pick the first day\"",
+   "pick-to": "in it: what to do next, \"Pick the last day\", with hidden"
+  },
+  "takes": {
+   "data-months": "on days: the 12 names, from January on, with a comma between them",
+   "data-title": "on days: the words over a month. \"{month} {year}\" when it is missing",
+   "data-name": "on days: how a day is read aloud. \"{weekday} {day} {month} {year}\" when it is missing",
+   "data-from, data-to, data-both, data-today": "on days: what is read for the first day, the last one, one day that is both, and today, as \"{date}, first day\"",
+   "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+  },
+  "layout": "date-range.css: the two fields share a line, and the button stands at its end. hang.css: the place of the box. A month always has the height of six weeks",
+  "states": {
+   "rest": "",
+   "hover": ":hover, of each control",
+   "focus": ":focus-visible, of each control",
+   "pressed": ":active, of a button",
+   "closed": "box:not(:popover-open)",
+   "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+   "opening": "@starting-style",
+   "closing": "transition-behavior: allow-discrete",
+   "empty": "an input with no value",
+   "not valid": "input[aria-invalid=\"true\"]",
+   "disabled": "input:disabled, or read only; the opener has aria-disabled",
+   "first day": "day[data-is=\"from\"]",
+   "last day": "day[data-is=\"to\"]",
+   "one day": "day[data-is=\"both\"]",
+   "in between": "day[data-is=\"in\"]: also while the last day is still looked for",
+   "today": "day[aria-current=\"date\"]",
+   "off": "day[aria-disabled=\"true\"], out of min and max; before and after when there is no such month",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "from, to": "as one reads",
+   "before, after": "as one reads"
+  },
+  "events": {
+   "partchange": "{from, to}, two days as \"2026-12-28\", before the calendar writes them. preventDefault() leaves the fields as they are. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the fields",
+   "input, change": "native, and the same two at each field that the calendar changed, when both have their value",
+   "sync(part)": "the app calls it after it writes a value, readOnly or the words in code"
+  },
+  "types": {
+   "partchange": [
+    "{ from: string, to: string }",
+    "{ open: boolean }"
+   ],
+   "of": [
+    "field"
+   ]
+  },
+  "keys": {
+   "Tab": "native: the two fields, the opener; in the box the two buttons of the month and one stop in the days. When the focus leaves the box, it closes",
+   "Enter, Space": "on the opener: opens the calendar, with the focus on the first day, or on today. On a day: the first time it is the first day, the second time the last one, and the box closes",
+   "Space, F4, Alt+ArrowDown": "in a field: opens the calendar, where the browser would open its own",
+   "ArrowLeft, ArrowRight": "in the days: a day back or on",
+   "ArrowUp, ArrowDown": "in the days: a week back or on",
+   "Home, End": "in the days: the first or the last day of the week",
+   "PageUp, PageDown": "in the days: a month back or on. The same number, or the last day of a shorter month",
+   "Shift+PageUp, Shift+PageDown": "in the days: a year back or on",
+   "Escape": "closes the box, and the fields stay as they were, also after the first of two days. The focus goes back to the opener, or to the field when a key in it opened the box"
+  },
+  "rule": "a last day before the first one is not valid, and no form goes out with it. In the calendar the two days may be picked in any order: the earlier one is the first. From right to left the two side arrows change places. No key and no press goes out of min and max. Today is that of the clock of the person",
+  "sets": [
+   "value on the two inputs, after the second day was picked",
+   "setCustomValidity() on the last day, when it is before the first; an error that the app wrote there stays",
+   "the number, value, aria-label, aria-disabled, aria-current, tabindex, hidden and data-is on each day; aria-selected on its cell",
+   "autofocus on one day, while the box opens",
+   "the text of month",
+   "hidden on pick-from and pick-to",
+   "role group and aria-labelledby on the part, role grid and aria-multiselectable on days, role dialog and aria-describedby on the box, role status on said",
+   "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+   "aria-disabled on before and after",
+   "what hang.js sets on the box: left, top, data-hangs"
+  ],
+  "controlled": "with data-controlled on the part the app writes the values, the roles, the names and aria-expanded, and ties the opener to the box. The library sends partchange, and draws the calendar",
+  "front_draws": [
+   "what `field` asks for, two times",
+   "a sign on the opener, on before and on after",
+   "the first and the last day in a way that differs from those between them, with no colour too",
+   "today in another way than a day that is picked",
+   "a day that is off, quieter than the others",
+   "a focus mark with 3:1 against the ground, also on a day that is picked",
+   "days of 44 by 44 px, 24 px or more when dense; on a window of 320 px they are as wide as there is room"
+  ],
+  "library_never": [
+   "makes a node, or a word: the names of months and days are those of the app",
+   "changes a day that a person typed",
+   "writes a first day with no last one",
+   "knows which days are free"
+  ]
+ },
+ "guide": {
+  "part": "date-range",
+  "is": "A first and a last day: two fields to type in, and one calendar where two presses pick both.",
+  "use_when": [
+   {
+    "say": "a person asks for what happened in some days: a report, a list of bookings",
+    "seen": "docs/plans/ar-17/README.md, the line \"From date to date\": takes a start date and an end date"
+   },
+   {
+    "say": "a thing has a first and a last day, as a holiday or a stay",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"From, to\": a report for some days"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "some pieces of work each have a first and a last day, and one sees them together",
+    "instead": "plan",
+    "why": "it has a bar for each, on one line of time"
+   },
+   {
+    "say": "there is one day",
+    "instead": "date",
+    "why": "it has one field, and one press picks the day"
+   },
+   {
+    "say": "nearly all take the same few spans: today, this week, this month",
+    "instead": "choice",
+    "why": "one press is enough. Put this component behind the last answer, \"Other days\""
+   },
+   {
+    "say": "it is a range of amounts, as a price",
+    "instead": "range-slider",
+    "why": "about right is enough there, and a day is exact"
+   },
+   {
+    "say": "hours count too",
+    "instead": "native:input[type=datetime-local]",
+    "why": "the calendar here knows whole days alone"
+   }
+  ],
+  "app_gives": [
+   "the two fields with their labels, their errors and the same least and most day",
+   "the words of the calendar in the language of the page: twelve months, seven days, how a day is read aloud",
+   "the first day of the week: it is the first head of the table",
+   "six rows of seven empty buttons; a loop writes them",
+   "sync(part) after it writes a value or the words in code",
+   "to get the most out of it: begin with the days that most people want, so that most press nothing"
+  ],
+  "words": [
+   "the two labels are short: \"From\" and \"To\", or \"Arrival\" and \"Departure\"",
+   "the error of the last day says both things: \"Write the first day or a later one\"",
+   "the lines in the calendar say what to do now: \"Pick the first day\"",
+   "the short names of the days have two or three letters, and all have the same number"
+  ],
+  "examples": [
+   {
+    "name": "days for a report",
+    "good": true,
+    "markup": "date-range.report.html",
+    "why": "the week begins as the app says, the days of last week are there already, and a wrong pair is not sent"
+   },
+   {
+    "name": "arrival with no word for a wrong pair",
+    "good": false,
+    "markup": "date-range.bad-silent.html",
+    "why": "the last field has no error: a last day before the first one stops the form, and nobody reads why"
+   }
+  ],
+  "access": [
+   "the two fields are native: a person who types needs no calendar at all",
+   "it is heard as a group with its name, and each field with its own",
+   "each day is read in full, with its weekday, its month and its year, and says if it is the first or the last one",
+   "the days are one stop of the keyboard, for the arrows go through them",
+   "what to do next is said when the first day is picked"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "the order of day, month and year in the fields is that of the browser of the person, and not that of the page",
+   "on a phone a tap on a field opens the calendar of the phone, and the button opens this one. In Firefox a click on a field may do the same: not tried",
+   "one month is in view. A year that is far is typed, or reached by key",
+   "it does not know days that are taken: the app says so with an error of its own",
+   "the numbers of the days are 1 to 31 in Latin digits, and the calendar is the Gregorian one",
+   "a language that writes the name of a month in another form in a date has one form for both here",
+   "before the script runs the button opens an empty box, and one types",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "time-field",
+   "field",
+   "form",
+   "range-slider",
+   "popover"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "68c541a9",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "days for a report",
+   "good": true,
+   "page": "try/date-range.report.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/date-range.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"date-range\"] { gap: 4px 12px; max-width: 420px; }\n[data-part=\"date-range\"] > [data-el=\"name\"] { margin: 0; }\n[data-el=\"opener\"] { align-self: end; }\n[data-el=\"top\"] { display: flex; justify-content: space-between; align-items: center; }\n[data-el=\"days\"] { border-collapse: collapse; }\n[data-el=\"day\"] { width: 44px; height: 44px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"day\"]:is([data-is=\"from\"], [data-is=\"to\"], [data-is=\"both\"]) { border-color: currentColor; }\n[data-el=\"day\"][data-is=\"in\"] { text-decoration: underline; }\n[data-el=\"day\"][aria-current] { font-weight: bold; }\n[data-el=\"day\"][aria-disabled=\"true\"] { opacity: .5; }\n</style>\n\n<form>\n<div data-part=\"date-range\" data-el=\"date-range\">\n<p data-el=\"name\">Days of the report</p>\n<div data-part=\"field\" data-el=\"from\">\n<label data-el=\"label\" for=\"days-from\">From</label>\n<input data-el=\"input\" id=\"days-from\" name=\"from\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" required>\n<p data-el=\"error\" hidden>Write a day in 2026 or 2027</p>\n</div>\n<div data-part=\"field\" data-el=\"to\">\n<label data-el=\"label\" for=\"days-to\">To</label>\n<input data-el=\"input\" id=\"days-to\" name=\"to\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" required>\n<p data-el=\"error\" hidden>Write the first day or a later one</p>\n</div>\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the calendar\">▦</button>\n<div data-el=\"box\" popover aria-label=\"Days of the report\" data-from=\"end\">\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\">‹</button>\n<p data-el=\"month\" aria-live=\"polite\"></p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\">›</button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-from=\"{date}, first day\" data-to=\"{date}, last day\" data-both=\"{date}, first and last day\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n</tbody>\n</table>\n<div data-el=\"said\" role=\"status\"><p data-el=\"pick-from\">Pick the first day</p><p data-el=\"pick-to\" hidden>Pick the last day</p></div>\n</div>\n</div>\n<button>Make the report</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/date-range.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  const sent = new FormData(e.target);\n  document.querySelector('form + [role=\"status\"]').textContent = `A report from ${sent.get('from')} to ${sent.get('to')}`;\n});\n</script>"
+  },
+  {
+   "name": "arrival with no word for a wrong pair",
+   "good": false,
+   "page": "try/date-range.bad-silent.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/date-range.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"date-range\"] { gap: 4px 12px; max-width: 420px; }\n[data-part=\"date-range\"] > [data-el=\"name\"] { margin: 0; }\n[data-el=\"opener\"] { align-self: end; }\n[data-el=\"top\"] { display: flex; justify-content: space-between; align-items: center; }\n[data-el=\"days\"] { border-collapse: collapse; }\n[data-el=\"day\"] { width: 44px; height: 44px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"day\"]:is([data-is=\"from\"], [data-is=\"to\"], [data-is=\"both\"]) { border-color: currentColor; }\n[data-el=\"day\"][data-is=\"in\"] { text-decoration: underline; }\n[data-el=\"day\"][aria-current] { font-weight: bold; }\n[data-el=\"day\"][aria-disabled=\"true\"] { opacity: .5; }\n</style>\n\n<form>\n<div data-part=\"date-range\" data-el=\"date-range\">\n<p data-el=\"name\">Your stay</p>\n<div data-part=\"field\" data-el=\"from\">\n<label data-el=\"label\" for=\"stay-from\">Arrival</label>\n<input data-el=\"input\" id=\"stay-from\" name=\"from\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" required>\n</div>\n<div data-part=\"field\" data-el=\"to\">\n<label data-el=\"label\" for=\"stay-to\">Departure</label>\n<input data-el=\"input\" id=\"stay-to\" name=\"to\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" required>\n</div>\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the calendar\">▦</button>\n<div data-el=\"box\" popover aria-label=\"Days of the stay\" data-from=\"end\">\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\">‹</button>\n<p data-el=\"month\" aria-live=\"polite\"></p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\">›</button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-from=\"{date}, first day\" data-to=\"{date}, last day\" data-both=\"{date}, first and last day\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n</tbody>\n</table>\n<div data-el=\"said\" role=\"status\"><p data-el=\"pick-from\">Pick the first day</p><p data-el=\"pick-to\" hidden>Pick the last day</p></div>\n</div>\n</div>\n<button>Book</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/date-range.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  const sent = new FormData(e.target);\n  document.querySelector('form + [role=\"status\"]').textContent = `Booked from ${sent.get('from')} to ${sent.get('to')}`;\n});\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"date-range\" data-el=\"date-range\">\n<p data-el=\"name\">Report</p>\n<div data-part=\"field\" data-el=\"from\">\n<label data-el=\"label\" for=\"report-from\">From</label>\n<input data-el=\"input\" id=\"report-from\" name=\"from\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" value=\"2026-12-07\">\n<p data-el=\"error\" hidden>Write a day in 2026 or 2027</p>\n</div>\n<div data-part=\"field\" data-el=\"to\">\n<label data-el=\"label\" for=\"report-to\">To</label>\n<input data-el=\"input\" id=\"report-to\" name=\"to\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" value=\"2026-12-18\">\n<p data-el=\"error\" hidden>Write the first day or a later one</p>\n</div>\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the calendar\"></button>\n<div data-el=\"box\" popover aria-label=\"Days of the report\" data-from=\"end\">\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\"></button>\n<p data-el=\"month\" aria-live=\"polite\">December 2026</p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\"></button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-from=\"{date}, first day\" data-to=\"{date}, last day\" data-both=\"{date}, first and last day\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n</tbody>\n</table>\n<div data-el=\"said\" role=\"status\"><p data-el=\"pick-from\">Pick the first day</p><p data-el=\"pick-to\" hidden>Pick the last day</p></div>\n</div>\n</div>"
+}

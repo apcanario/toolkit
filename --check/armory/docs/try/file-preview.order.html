@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File preview: the files of an order</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/file-preview.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; max-width: 720px; padding: 0; list-style: none; }
+[data-el="view"] { background: #eee; color: #000; --preview-air: 12px; }
+[data-el="kind"] { font-weight: 700; }
+[data-part="file-preview"]:has(a:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+</style>
+
+<main>
+<ul id="files" aria-label="Files of the order">
+<li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><a data-el="name" href="#harbour.jpg">harbour.jpg</a><span data-el="size">2.4 MB</span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true">JPG</span><img data-el="picture" alt="" width="480" height="320" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'%3E%3Cpath fill='%23f2c14e' d='M0 0h480v320H0z'/%3E%3Cpath fill='%23101014' d='M0 230h480v90H0z'/%3E%3Cpath fill='%23d8433f' d='M232 48v150H112z'/%3E%3Cpath fill='%23fff' d='M248 80v118h96z'/%3E%3Cpath fill='%23101014' d='M104 210h272l-40 40H144z'/%3E%3C/svg%3E"><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div>
+</div></li>
+<li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><a data-el="name" href="#offer.pdf">offer.pdf</a><span data-el="size">0.4 MB</span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true">PDF</span><img data-el="picture" alt="" width="320" height="420" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='420'%3E%3Cpath fill='%23fff' d='M0 0h320v420H0z'/%3E%3Cg fill='%239a9a96'%3E%3Cpath d='M40 150h220v8H40z'/%3E%3Cpath d='M40 174h240v8H40z'/%3E%3Cpath d='M40 198h232v8H40z'/%3E%3Cpath d='M40 222h160v8H40z'/%3E%3Cpath d='M40 262h240v8H40z'/%3E%3Cpath d='M40 286h226v8H40z'/%3E%3Cpath d='M40 310h120v8H40z'/%3E%3C/g%3E%3Cpath fill='%23101014' d='M40 44h150v22H40zM40 78h90v10H40z'/%3E%3Cpath fill='%23d8433f' d='M40 112h240v4H40z'/%3E%3C/svg%3E"><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div>
+</div></li>
+<li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><span data-el="name">orders.zip</span><span data-el="size">18 MB</span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true">ZIP</span><img data-el="picture" alt=""><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div>
+</div></li>
+<li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><span data-el="name">scan.tif</span><span data-el="size">6.1 MB</span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true">TIF</span><img data-el="picture" alt="" width="480" height="320" src="data:image/png,none"><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div>
+</div></li>
+</ul>
+<template id="tile"><li><div data-part="file-preview" data-el="file-preview">
+<div data-el="text"><span data-el="name"></span><span data-el="size"></span></div>
+<div data-el="view"><span data-el="kind" aria-hidden="true"></span><img data-el="picture" alt=""><span data-el="none" hidden>No picture</span><span data-el="broken" hidden>Cannot be shown</span></div>
+</div></li></template>
+<label>One more <input type="file" id="more"></label>
+</main>
+
+<script type="module">
+import { show } from './lib/file-preview.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('more').addEventListener('change', ({ target }) => {
+  const [file] = target.files, tile = document.getElementById('tile').content.cloneNode(true).firstElementChild;
+  if (!file) return;
+  document.getElementById('files').append(tile);
+  // a picture is its own. For a paper an app gives the first page as the third value
+  show(tile.firstElementChild, file);
+});
+</script>
+</body>
+</html>

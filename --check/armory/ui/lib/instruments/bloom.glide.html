@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/bloom.css">
+
+<style>[data-part="bloom"]:focus-within { outline: 2px solid; }</style>
+<div style="height: 300px">
+<div data-swipe="page" data-part="bloom" data-el="bloom" aria-label="Three chords, one line for each voice">
+<canvas aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
+<div data-el="surface"></div>
+<input data-el="stage" type="range" min="0" max="3" value="0" aria-label="Chord" data-text="{value} of {max}" data-none="none">
+<input data-el="line" type="range" min="0" max="3" value="0" aria-label="Voice" data-text="{value} of {max}" data-none="all">
+</div>
+</div>
+<p>Picked: <output>nothing</output></p>
+
+<script type="module">
+import { feed, wear, draw } from './lib/instruments/bloom.js';
+import { mount } from './lib/core.js';
+
+// the canvas has the size of its box
+const canvas = document.querySelector('canvas'), g = canvas.getContext('2d');
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight, k = devicePixelRatio; if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); } g.setTransform(k, 0, 0, k, 0, 0); return { w, h }; };
+const sound = new AudioContext();
+const part = document.querySelector('[data-part="bloom"]'), CHORDS = [[57, 60, 64], [53, 60, 65], [55, 59, 67]], LONG = 3;
+// each voice holds its note, and glides to the next one in the first second of a chord
+function at(turn) {
+  const n = Math.floor(turn / LONG), chord = i => CHORDS[((i % 3) + 3) % 3], share = Math.min(1, turn - n * LONG);
+  return chord(n).map((to, voice) => chord(n - 1)[voice] + (to - chord(n - 1)[voice]) * share);
+}
+const hz = note => 440 * 2 ** ((note - 69) / 12), loud = new GainNode(sound, { gain: 0.08 }), voices = at(0).map(note => new OscillatorNode(sound, { type: 'triangle', frequency: hz(note) }));
+loud.connect(sound.destination);
+for (const voice of voices) voice.connect(loud);
+// a phone lets a page sound when a finger goes up
+let begun = false;
+for (const input of ['pointerup', 'keydown']) addEventListener(input, () => { sound.resume(); if (!begun) voices.forEach(voice => voice.start()); begun = true; });
+feed(part, () => ({ ...size(), turn: sound.currentTime, length: LONG, stages: 3, lines: 3, low: 51, high: 69, at }));
+part.addEventListener('partchange', e => { const { stage, line } = e.detail; document.querySelector('output').value = stage < 0 ? 'nothing' : `chord ${stage + 1}, ${line < 0 ? 'all voices' : `voice ${line + 1}`}`; });
+wear(part, { frame(_, view) {
+  g.clearRect(0, 0, view.w, view.h);
+  for (const { stage, from, to } of view.stages) { g.fillStyle = view.chosen?.stage === stage ? '#ddd' : '#fff'; g.fillRect(from, 0, to - from, view.h); g.fillStyle = '#999'; g.fillRect(from, 0, 1, view.h); }
+  for (let voice = 0; voice < view.lines; voice++) for (const [points, colour] of [[view.past, '#000'], [view.next, '#888']]) {
+    g.strokeStyle = colour; g.lineWidth = view.chosen?.line === voice ? 4 : 1.5;
+    g.beginPath(); for (const [x, values] of points) g.lineTo(x, view.y(values[voice])); g.stroke();
+  }
+  g.fillStyle = '#000'; g.fillRect(view.head, 0, 1, view.h);
+} });
+const frame = () => { at(sound.currentTime).forEach((note, i) => { voices[i].frequency.value = hz(note); }); draw(part); requestAnimationFrame(frame); };
+frame();
+mount(document);
+</script>

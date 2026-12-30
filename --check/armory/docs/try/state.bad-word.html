@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State: a sign with no word that says it</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<ul data-el="group" aria-label="Invoices">
+<li>Mill Bakery <span data-part="state" data-el="state" data-kind="fault">Attention</span></li>
+<li>Harbour School <span data-part="state" data-el="state" data-kind="success">OK</span></li>
+</ul>
+
+<script type="module">
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

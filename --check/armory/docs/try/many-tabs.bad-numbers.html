@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many tabs: a row that hides its rest</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/many-tabs.css">
+
+<h1>Mill Bakery</h1>
+<div data-part="many-tabs" data-el="many-tabs">
+<div data-part="tabs" data-el="tabs">
+<button type="button" data-el="tab" value="v1" aria-controls="of-v1" aria-selected="true">View 1</button>
+<button type="button" data-el="tab" value="v2" aria-controls="of-v2">View 2</button>
+<button type="button" data-el="tab" value="v3" aria-controls="of-v3">View 3</button>
+<button type="button" data-el="tab" value="v4" aria-controls="of-v4">View 4</button>
+<button type="button" data-el="tab" value="v5" aria-controls="of-v5">View 5</button>
+<button type="button" data-el="tab" value="v6" aria-controls="of-v6">View 6</button>
+<button type="button" data-el="tab" value="v7" aria-controls="of-v7">View 7</button>
+<button type="button" data-el="tab" value="v8" aria-controls="of-v8">View 8</button>
+</div>
+<button type="button" data-el="more" popovertarget="more-tabs" data-away>More</button>
+<div data-part="menu" data-el="menu" id="more-tabs" popover>
+<button type="button" data-el="item" value="v1">View 1</button>
+<button type="button" data-el="item" value="v2">View 2</button>
+<button type="button" data-el="item" value="v3">View 3</button>
+<button type="button" data-el="item" value="v4">View 4</button>
+<button type="button" data-el="item" value="v5">View 5</button>
+<button type="button" data-el="item" value="v6">View 6</button>
+</div>
+</div>
+<div data-el="panel" id="of-v1">What view 1 shows.</div>
+<div data-el="panel" id="of-v2" hidden>What view 2 shows.</div>
+<div data-el="panel" id="of-v3" hidden>What view 3 shows.</div>
+<div data-el="panel" id="of-v4" hidden>What view 4 shows.</div>
+<div data-el="panel" id="of-v5" hidden>What view 5 shows.</div>
+<div data-el="panel" id="of-v6" hidden>What view 6 shows.</div>
+<div data-el="panel" id="of-v7" hidden>What view 7 shows.</div>
+<div data-el="panel" id="of-v8" hidden>What view 8 shows.</div>
+
+<script type="module">
+import './lib/many-tabs.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

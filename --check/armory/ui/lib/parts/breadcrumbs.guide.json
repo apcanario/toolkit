@@ -1,0 +1,43 @@
+{
+  "part": "breadcrumbs",
+  "is": "Where a page stands in an app, and the way back up, in one line over its heading.",
+  "use_when": [
+    { "say": "a record stands three levels down or more, and a person came to it from a search or from a link", "seen": "docs/plans/ar-17/README.md, the line \"Breadcrumbs\": row of links that shows where the page is and lets a person go back up" },
+    { "say": "a person goes from one record up to its list, or to what the list belongs to", "seen": "WAI-ARIA pattern breadcrumb" }
+  ],
+  "not_when": [
+    { "say": "the app has one level of pages", "instead": "none", "why": "the main menu says already where one is; one link back is enough" },
+    { "say": "it shows how far a person is in a row of steps", "instead": "ladder", "why": "those steps are done one after the other; these stand one in the other" },
+    { "say": "it leads to the page before and the page after", "instead": "pager", "why": "that way goes on, and this one goes up" },
+    { "say": "it is the way between the main pages", "instead": "side-nav", "why": "this line has only what stands over the page" }
+  ],
+  "app_gives": [
+    "a name for the line",
+    "a link for each level, from the top of the app down, always in the same order",
+    "the number of steps in the name of the button: \"2 steps between\"",
+    "an id on the list in the middle, when there are more than three steps"
+  ],
+  "words": [
+    "the name of the page that the link leads to, as its heading says it",
+    "the first step has the name of the app"
+  ],
+  "examples": [
+    { "name": "the way up from an invoice", "good": true, "markup": "breadcrumbs.record.html", "why": "make the window narrow: the first step and the last two stay, and the others are one tap away" },
+    { "name": "the pages that a person has seen", "good": false, "markup": "breadcrumbs.bad-visited.html", "why": "it tells the history, which the browser has, and not the place; the signs between the steps are read aloud, and the last step is a link to the page that is open already" }
+  ],
+  "access": [
+    "a screen reader finds it as a region with a name, and hears how many steps there are",
+    "the last step is said as the current page",
+    "the signs between the steps are not read",
+    "each link is in the page one time, folded or not"
+  ],
+  "limits": [
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+    "the middle folds in one go and not step by step",
+    "a name that is cut has no way to be read whole in the line: the heading of the page has it",
+    "before the script runs it takes as many lines as it needs",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["page-head", "side-nav", "top-bar", "pager"],
+  "status": { "state": "progress", "since": "ab3b47f0", "reviewed": null }
+}

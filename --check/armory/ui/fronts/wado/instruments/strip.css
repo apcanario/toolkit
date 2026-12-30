@@ -1,0 +1,4 @@
+/* wado, the strip: a thin way with a place for each voice, in the colours of the grades. The steps of the chord are red, and the bass is the knot of the black belt.
+   From github.com/apcanario/wado-ryu at 9ac063a. The way and its places: index.html:2094 (KATA_IMAGES). The colours of the grades: :1584-1742. The knot of this look: ../components.css, "Slider". Colours: ../design/tokens.css. */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

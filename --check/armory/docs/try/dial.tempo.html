@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial: a tempo to drag or to type</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/dial.css">
+<style>
+/* a theme draws the scale. With no theme these lines do */
+[data-el="surface"] { border: 2px solid; }
+[data-el="input"] { font-size: 48px; }
+[data-mark] { border-top: 4px solid; }
+[data-typing] [data-el="surface"] { outline: 3px solid; }
+</style>
+
+<div style="height: 160px">
+<div data-part="dial" data-el="dial" data-form="number">
+<span data-el="label">Tempo</span>
+<span data-el="unit">bpm</span>
+<div data-el="surface"><i data-scale><i data-mark></i></i><input data-el="input" type="number" inputmode="decimal" min="60" max="180" value="96" autocomplete="off"></div>
+</div>
+</div>
+<p>One beat takes 0.63 s.</p>
+
+<script type="module">
+import './lib/instruments/dial.js';
+import { mount } from './lib/core.js';
+
+document.querySelector('[data-part="dial"]').addEventListener('partchange', e => { document.querySelector('p').textContent = `One beat takes ${(60 / e.detail.value).toFixed(2)} s.`; });
+mount(document);
+</script>
+</body>
+</html>

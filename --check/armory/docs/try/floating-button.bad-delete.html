@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating button: a button that throws away</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/floating-button.css">
+<style>button { min-width: 44px; min-height: 44px; font: inherit; } main { padding-bottom: 92px; }</style>
+
+<div data-part="floating-button" data-el="floating-button">
+<button type="button" data-el="button"><span data-el="words">Delete all</span></button>
+</div>
+<main>
+<h1>Orders</h1>
+<p>Mill Bakery, twelve rye loaves</p>
+</main>
+
+<script type="module">
+import './lib/floating-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

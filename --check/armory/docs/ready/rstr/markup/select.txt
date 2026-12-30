@@ -1,0 +1,18 @@
+<div data-cell="select">
+  <div class="p-ground tile form">
+    <div data-part="select" data-el="select" class="form-line">
+      <label data-el="label" for="sound" class="capt">Sound</label>
+      <div class="p-hold">
+        <select data-el="input" id="sound" required class="field p-in p-pick">
+<option value="">Choose a sound</option>
+<option selected>Rain</option>
+<option>Wind</option>
+<option>Sea</option>
+</select>
+        <i class="p-open"></i>
+      </div>
+      <p data-el="hint" class="hint">It plays when you write.</p>
+      <p data-el="error" hidden class="hint warn">Choose one of the sounds.</p>
+    </div>
+  </div>
+</div>

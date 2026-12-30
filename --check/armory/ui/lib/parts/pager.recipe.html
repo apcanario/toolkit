@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="pager" data-el="pager" data-at="1" data-count="4" data-text="{at} of {count}" aria-label="Steps of the soup">
+<button type="button" data-el="step" data-step="-1" aria-label="Step before">←</button>
+<output data-el="output">1 of 4</output>
+<button type="button" data-el="step" data-step="1" aria-label="Step after">→</button>
+</div>
+<p aria-live="polite">Cut two onions.</p>
+
+<script type="module">
+import './lib/pager.js';
+import { mount } from './lib/core.js';
+
+const steps = ['Cut two onions.', 'Fry them for ten minutes, slowly.', 'Add a litre of water and salt.', 'Cook it for half an hour.'];
+// the pager counts from 1, a list from 0
+document.querySelector('[data-part="pager"]').addEventListener('partchange', e => { document.querySelector('p').textContent = steps[e.detail.at - 1]; });
+mount(document);
+</script>

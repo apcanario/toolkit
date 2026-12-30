@@ -1,0 +1,16 @@
+/* A round board with a thick line, in the paper and the ink of components.css. */
+.x-stage { position: absolute; inset: 14px; container-type: size; }
+.x-breath { width: 100%; height: 100%; }
+/* where the breath goes to: the ring is there when a person has breathed in */
+.x-breath::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.x-ring { padding: 0; background: none; cursor: pointer; }
+/* the small form, round a thing of the app */
+.x-around { position: absolute; inset: 0; margin: auto; width: 132px; height: 132px; display: grid; place-items: center; }
+/* the two thin lines: where it comes from and where it goes to */
+.x-core, .x-around::after { width: 108px; height: 108px; border-radius: 50%; border: 4px dotted var(--fg); } .x-around::after { content: ""; position: absolute; width: 162px; height: 162px; }
+.x-halo { position: absolute; inset: 6px; opacity: .3; transition: transform 6s ease-in-out, opacity 6s; }
+.x-halo:is([data-phase="in"], [data-phase="hold"]) { opacity: 1; transform: scale(1.3); transition: transform 4s ease-in-out, opacity 4s; }
+.x-breath::before { border: 4px dotted var(--fg); } .x-ring { border: 8px solid var(--fg); background: var(--bg); } .x-ring:active { background: var(--lamp); } .x-ring:focus-visible { outline: 8px solid var(--lamp); box-shadow: 0 0 0 16px var(--ink); }
+.x-word { font: var(--t-4)/52px var(--great); } .x-left { padding: 2px 4px; font: 16px/16px var(--slim); background: var(--bg); } .x-breath { --breath-ring-gap: 10px; }
+.x-halo { border: 6px solid var(--lamp); }
+@media (prefers-reduced-motion: reduce) { .x-halo, .x-halo[data-phase] { transform: none; transition: opacity 4s; } }

@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/app-message.css">
+<style>body { margin: 0; } [data-part="app-message"] { background: #101014; color: #fff; } [data-el="words"] { padding: 10px 16px; } [data-el="message"] :is(button, a) { min-width: 44px; min-height: 44px; color: inherit; background: none; border: 1px solid; } main { padding: 16px; }</style>
+<div data-part="app-message" data-el="app-message" id="for-all">
+<div data-el="message" data-kind="fault" data-when="offline" hidden><div data-el="body"><div data-el="words"><p data-el="title">No network</p><p data-el="text">What you write is kept on this computer.</p></div></div></div>
+<div data-el="message" data-kind="info" data-is="on"><div data-el="body"><div data-el="words"><p data-el="title">Closed on Friday from 20:00 to 21:00</p></div></div><button type="button" data-el="shut" aria-label="Close">×</button></div>
+<div data-el="message" data-kind="success" data-when="back" hidden><div data-el="body"><div data-el="words"><p data-el="title">The network is back</p></div></div></div>
+</div>
+<main><h1>Orders</h1><p><button type="button" id="cut">Act as if the network was gone</button></p><p><label>Note <input type="text" value="Two bags more"></label></p></main>
+<script type="module">
+  import "./lib/app-message.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+  // turn the network of this computer off, and the strip comes by itself. The button does the same by hand, as an app does when its own server does not answer
+  const gone = document.querySelector('[data-when="offline"]');
+  document.getElementById("cut").addEventListener("click", () => { gone.dataset.is = gone.dataset.is === "on" ? "off" : "on"; });
+</script>

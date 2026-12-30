@@ -1,0 +1,12 @@
+name = "wado"
+line = "The handbook of a karate student: grades, kata, terms and drills."
+live = "https://apcanario.github.io/wado-ryu/"
+source = "https://github.com/apcanario/wado-ryu"
+case = "wado-ryu"
+
+[new]
+modes = []
+parts = ["switch", "slider", "tabs", "pager", "toast"]
+
+[not_shown]
+traits = ["the lines of the ground that drift all the time", "the photos and drawings of the kata", "the Portuguese words"]

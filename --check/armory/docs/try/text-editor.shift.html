@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text editor: the report of a shift</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/text-editor.css">
+<style>[data-el="toolbar"] { gap: 4px; padding: 4px 0; } button { min-height: 44px; font: inherit; } button[aria-pressed="true"] { background: #161616; color: #fff; } [data-el="area"] { padding: 12px; border: 1px solid; } [data-el="box"] { padding: 12px; border: 1px solid; background: Canvas; }</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="report">Report of the day</label>
+<div data-part="text-editor" data-el="text-editor">
+<textarea data-el="input" id="report" name="report" required><h3>Morning shift</h3><p>The new oven is <strong>two degrees too hot</strong>. Bake ten minutes less.</p><ul><li>Rye bread: sold out at ten</li><li>Oat rolls: <a href="https://mill.example/oats">order more flour</a></li></ul></textarea>
+<div data-part="toolbar" data-el="toolbar" aria-label="Form of the text">
+<button type="button" data-part="button" data-el="tool" value="bold" aria-pressed="false">Bold</button>
+<button type="button" data-part="button" data-el="tool" value="italic" aria-pressed="false">Italic</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="heading" aria-pressed="false">Heading</button>
+<button type="button" data-part="button" data-el="tool" value="bullets" aria-pressed="false">List</button>
+<button type="button" data-part="button" data-el="tool" value="numbers" aria-pressed="false">Numbers</button>
+<button type="button" data-part="button" data-el="tool" value="link" aria-pressed="false">Link</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="undo" aria-disabled="true">Undo</button>
+<button type="button" data-part="button" data-el="tool" value="redo" aria-disabled="true">Redo</button>
+<button type="button" data-part="button" data-el="more" popovertarget="report-more" data-away>More</button>
+<div data-part="menu" data-el="menu" id="report-more" popover>
+<button type="button" data-el="item" value="italic" aria-checked="false">Italic</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="heading" aria-checked="false">Heading</button>
+<button type="button" data-el="item" value="bullets" aria-checked="false">List</button>
+<button type="button" data-el="item" value="numbers" aria-checked="false">Numbers</button>
+<button type="button" data-el="item" value="link" aria-checked="false">Link</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="undo" aria-disabled="true">Undo</button>
+<button type="button" data-el="item" value="redo" aria-disabled="true">Redo</button>
+</div>
+</div>
+<div data-el="area"></div>
+<p data-el="lost" hidden>Pictures were left out. Only the words came in.</p>
+<div data-el="box" id="report-link" popover aria-label="Link">
+<label data-el="asks" for="report-address">Address of the link</label>
+<input data-el="address" id="report-address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+<p data-el="refused" hidden>Write a web address or an email address</p>
+<div data-el="answers"><button type="button" data-part="button" data-el="put" data-kind="main">Set link</button><button type="button" data-part="button" data-el="remove" hidden>Remove link</button></div>
+</div>
+</div>
+<p data-el="hint">For the next shift</p>
+<p data-el="error" hidden>Write what the next shift must know</p>
+</div>
+<p id="state" role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import { htmlOf } from './lib/text-editor.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="text-editor"]'), state = document.getElementById('state');
+let late;
+// an invented app: it keeps the text a second after the last letter, and says so
+part.querySelector('[data-el="area"]').addEventListener('input', () => { state.textContent = 'Not saved yet'; clearTimeout(late); late = setTimeout(() => { sessionStorage.setItem('report', htmlOf(part)); state.textContent = 'Draft saved'; }, 1000); });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* tube, the data sphere: a globe of wire. Its near side is bright, and one sees the far side through it, dim. A point has the sign of its group; the chosen one is lit in the colour of the signal, with a square round it, and bright lines go from it.
+   From the parts of this look: ../components.css, "the beam" (near, far, bright ends), "Sheet" (a square far away); docs/plans/look-scifi-2/src/tube.js (the globe of the day). */
+.sp-title { font: 300 26px/28px var(--face); } .sp-note { font: 500 13px/18px var(--face); color: var(--faint); }
+.sp-names > * { padding: 0 4px; text-shadow: 0 0 2px var(--back), 0 0 2px var(--back), 0 0 3px var(--back), 0 0 4px var(--back); color: var(--words); font: 500 12.500px/18px var(--face); } .sp-names > [data-chosen] { background: var(--back); text-shadow: none; box-shadow: 0 0 0 1.500px var(--signal); font-size: 15px; line-height: 22px; }
+.sp-names > [data-word] { background: var(--back); text-shadow: none; color: var(--faint); box-shadow: 0 0 0 1px var(--beam); }
+.sp-mark { border: 2.500px dashed var(--hot); }
+.sp-groups { box-shadow: 0 -1px 0 var(--far); } .sp-groups > button { font: 500 12px/18px var(--face); color: var(--words); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--beam); } .sp-groups > button[aria-pressed="false"] { color: var(--faint); text-decoration-line: line-through; text-decoration-thickness: 1.500px; } .sp-groups > button[aria-pressed="false"] > i { background: var(--far); }
+.sp-groups > button:focus-visible { outline: 2px solid var(--hot); outline-offset: -4px; }

@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/ladder.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-rung], [data-way] > i { border: 2px solid; border-radius: 50%; } [data-is="done"] [data-rung], [data-way] > [data-is="done"] { background: currentColor; } [data-is="now"] [data-rung], [data-way] > [data-is="now"] { border-width: 7px; } [data-is="later"] [data-rung], [data-way] > [data-is="later"] { border-style: dotted; } [data-box] { border: 2px solid; } [data-ask="done"] > [data-box] { background: currentColor; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="ladder" data-el="ladder" data-address="stage" aria-label="Pottery course">
+<div data-el="scroll">
+<div data-el="here"></div>
+<ol data-el="stages"></ol>
+</div>
+<script type="application/json" data-el="data">
+{
+ "at": "coil",
+ "stages": [
+  {
+   "id": "clay",
+   "name": "Clay",
+   "about": "Know the material",
+   "asks": [
+    "Wedge one kilo with no air in it"
+   ]
+  },
+  {
+   "id": "pinch",
+   "name": "Pinch pot",
+   "about": "One ball, two thumbs",
+   "asks": [
+    "Three bowls with an even wall"
+   ]
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "about": "Build upwards",
+   "asks": [
+    "A vase of 25 cm",
+    "A lid that fits"
+   ]
+  },
+  {
+   "id": "wheel",
+   "name": "Wheel",
+   "about": "Centre and pull",
+   "text": "The first weeks nothing stands. That is the way it goes.",
+   "asks": [
+    {
+     "text": "Centre the clay in a minute",
+     "done": true
+    },
+    "A cylinder of 15 cm",
+    "Six equal cups"
+   ]
+  },
+  {
+   "id": "glaze",
+   "name": "Glaze",
+   "about": "Colour and chemistry",
+   "asks": [
+    "Mix two glazes from powder"
+   ]
+  },
+  {
+   "id": "kiln",
+   "name": "Kiln",
+   "about": "Load it and fire it",
+   "asks": [
+    "Fire one full load alone"
+   ]
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/ladder.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

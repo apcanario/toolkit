@@ -1,0 +1,83 @@
+{
+  "part": "large-picture",
+  "is": "A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.",
+  "use_when": [
+    {
+      "say": "the detail matters: small print on a label, a scratch, a plan",
+      "seen": "docs/plans/ar-17/README.md, the line \"Large picture\": opens it large, with zoom, turn and next"
+    },
+    {
+      "say": "a scan or a photo lies on its side",
+      "seen": "docs/plans/ar-17/README.md, the line \"Large picture\": states: zoomed, turned"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one compares pictures of a thing that is for sale, beside its text",
+      "instead": "gallery",
+      "why": "the large one stands in the page, and nothing opens"
+    },
+    {
+      "say": "the picture is only there to look nice",
+      "instead": "none",
+      "why": "a plain img: a window would promise more"
+    },
+    {
+      "say": "it is a film",
+      "instead": "film",
+      "why": "it plays in its place"
+    }
+  ],
+  "app_gives": [
+    "a small file and a large one for each picture, and its words",
+    "width and height on each small one, or the page jumps",
+    "a server that sends the large file only to those who may see it"
+  ],
+  "words": [
+    "the alt says what is on it: \"The label on the crate\"",
+    "a short name for the head when the alt is long",
+    "the buttons have names, for they show signs alone"
+  ],
+  "examples": [
+    {
+      "name": "pictures of a delivery",
+      "good": true,
+      "markup": "large-picture.delivery.html",
+      "why": "one reads the small print with + and the arrows, and a scan on its side is turned with R"
+    },
+    {
+      "name": "the same small file, only larger",
+      "good": false,
+      "markup": "large-picture.bad-same.html",
+      "why": "one comes nearer and sees squares. Link the large file"
+    }
+  ],
+  "access": [
+    "all of it goes by key, and nothing needs two fingers or a drag",
+    "the name, which one of how many, the size and the turn are heard",
+    "when it closes the focus is on the picture that was seen last",
+    "with less motion the picture is at its new size at once"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "before the script runs the link opens the file as a page",
+    "the keys are letters and signs of one press: they work only while the window is open",
+    "a turn is not kept: the next time the picture is as it was",
+    "eight times is the end; for a map or a plan of a city take a map",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "gallery",
+    "sheet",
+    "picture-dictionary",
+    "picture-row",
+    "compare",
+    "file-preview",
+    "stage"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "c74ee47b",
+    "reviewed": null
+  }
+}

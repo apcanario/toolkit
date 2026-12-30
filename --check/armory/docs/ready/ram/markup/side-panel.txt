@@ -1,0 +1,12 @@
+<div data-el="frame">
+<div data-el="page">
+<button type="button" data-part="button" data-el="opener" id="row-mill" data-opens="about-one">Mill Bakery</button>
+<button type="button" data-part="button" data-el="opener" id="row-north" data-opens="about-one">North Garage</button>
+<button type="button" data-part="button" data-el="opener" id="row-lake" data-opens="about-one">Lake School</button>
+</div>
+<dialog data-part="side-panel" data-el="side-panel" id="about-one" data-side="(min-width: 900px)">
+<div data-el="head"><h2 data-el="heading">Mill Bakery</h2><button type="button" data-el="close" aria-label="Close"></button></div>
+<div data-el="body"><p data-el="text">A customer since 2019. 41 invoices, 2 not paid.</p></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="act">Write to them</button></div>
+</dialog>
+</div>

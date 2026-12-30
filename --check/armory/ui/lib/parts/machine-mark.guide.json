@@ -1,0 +1,44 @@
+{
+  "part": "machine-mark",
+  "is": "A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.",
+  "use_when": [
+    { "say": "a machine wrote a summary, and a person may send it on as their own", "seen": "docs/plans/ar-17/short-list.md, the line \"Machine mark\": a machine wrote this" },
+    { "say": "one value among others is a guess of a machine, and the others were counted", "seen": "docs/plans/ar-17/README.md, the line \"Mark on what a machine wrote\": says that a machine wrote or worked out a value, and opens an explanation" }
+  ],
+  "not_when": [
+    { "say": "each fact of an answer has a source that one can open", "instead": "cited-answer", "why": "there each fact leads to its own place; this mark is for the whole" },
+    { "say": "a person watches a machine at its work, step by step", "instead": "work-steps", "why": "it shows what goes on now; this mark says who made what is done" },
+    { "say": "a word needs an explanation, and no machine is in it", "instead": "help-button", "why": "this sign has one meaning, and it is lost when it stands for help too" },
+    { "say": "a plain sum or a sort", "instead": "none", "why": "it is always right, and a mark on each number is soon not seen any more" }
+  ],
+  "app_gives": [
+    "the knowledge that a machine made it, and since when",
+    "what it was made from, and how wrong it can be, in the box",
+    "the end of the mark: when a person writes over it, take it away",
+    "for a small one an aria-label that says what it opens"
+  ],
+  "words": [
+    "the button says who and what, in up to four words: \"Written by a machine\", \"Counted by a machine\"",
+    "the box says it so that one can check it: \"Made from: 14 invoices\", and not \"made with care\"",
+    "how wrong it can be, with a number where there is one: \"Most years it is wrong by up to 4,000\""
+  ],
+  "examples": [
+    { "name": "a summary, and one value", "good": true, "markup": "machine-mark.week.html", "why": "one sees which words are the machine's, and the box says what it read. When a person writes over the value the mark goes" },
+    { "name": "a mark that says nothing more", "good": false, "markup": "machine-mark.bad-empty.html", "why": "\"Made with a clever machine\" is no answer: nobody knows what it read, or if one can trust it" }
+  ],
+  "access": [
+    "the mark is a button with words, so a screen reader hears that a machine made it",
+    "the words of the box stand right after the button: a screen reader says that it is open, and reads them next",
+    "it needs no hover, and stays until a person has read it",
+    "the strip at the edge is drawn and is not heard: the button says it"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "words that are copied into another program lose the mark",
+    "one mark for a table is better than one in each row: each is one more stop for a person with a keyboard",
+    "with no script the box opens still, and does not hang at its button",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["cited-answer", "work-steps", "help-button", "state"],
+  "status": { "state": "progress", "since": "0c2eb12b", "reviewed": null }
+}

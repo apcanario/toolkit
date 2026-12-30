@@ -1,0 +1,12 @@
+/* fantasy, the data sphere: a globe as an engraver draws it. Its circles are lines in the paper, and the shade is made of more lines, not of a grey. A point is a mark of the ink, and each group has its own sign, for this look has no colours to give.
+   The chosen one is a round cut in the globe with the lamp behind it, and its links are cuts too. A group that is seen has an open cut under its name.
+   From the parts of this look: ../components.css, "The cut", "Toast" (the round cut), "A plate". */
+.sp { --r1: var(--text); --r2: var(--text); --r3: var(--text); --r4: var(--text); --r5: var(--text); --r6: var(--text); }
+.sp-title { font-size: 26px; } .sp-note { font-size: 16px; color: var(--quiet); }
+.sp-names > * { padding: 0 6px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: 500 15.500px/20px var(--face); } .sp-names > [data-chosen] { padding: 1px 9px 8px; background: linear-gradient(var(--lit), var(--lit)) 50% calc(100% - 5px) / calc(100% - 18px) 3px no-repeat, linear-gradient(var(--slot), var(--slot)) 50% calc(100% - 4px) / calc(100% - 16px) 5px no-repeat, var(--raised); font-size: 19px; line-height: 23px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--paper); box-shadow: none; color: var(--text); font: 500 15px/18px var(--face); }
+.sp-mark { border: 2px solid var(--text); border-radius: 50%; box-shadow: 0 0 0 2px var(--paper), inset 0 0 0 2px var(--paper); }
+.sp-groups > button { position: relative; font: 500 16px/18px var(--face); color: var(--text); padding: 0 3px 6px; } .sp-groups > button > i { flex: none; width: 11px; height: 11px; background: currentColor; clip-path: var(--sign); }
+.sp-groups > button::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 6px; height: 3px; background: var(--lit); box-shadow: 0 0 0 1px var(--slot); }
+.sp-groups > button[aria-pressed="false"] { color: var(--quiet); } .sp-groups > button[aria-pressed="false"]::after { bottom: 7px; height: 1px; background: var(--line); box-shadow: 0 1px 0 var(--shine); }
+.sp-groups > button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }

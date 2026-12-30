@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combobox: two answers with the same words</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/combobox.css">
+
+<form>
+<div data-part="combobox" data-el="combobox">
+<label data-el="label" for="customer">Customer</label>
+<input data-el="input" id="customer" type="text" autocomplete="off" required>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<input data-el="value" name="customer" autocomplete="off" hidden>
+<p data-el="error" hidden>Invalid value</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="c1">Mill Bakery</li>
+<li data-el="option" data-value="c2">Mill Bakery</li>
+<li data-el="option" data-value="c3">Mill Press</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>None</p></div>
+</div>
+</div>
+<button data-part="button">Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/combobox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

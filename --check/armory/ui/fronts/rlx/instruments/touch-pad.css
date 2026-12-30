@@ -1,0 +1,14 @@
+/* rlx, the touch pad: the pool table by the sea. The value is the white ball, and two lines of dots, the aim, go from it to the cushions at the left and at the foot: there one reads both values. A finger is a ring of dots round the
+   ball. All is made of dots of 3 px, and nothing goes by itself.
+   From the parts of this look: ../components.css, "Choice" (.table, its cushion; .aim), ../markup/pager.html and ../markup/toast.html (the ball, the pocket, the dots of the aim). */
+.felt-of { background: var(--sand-wall); --spark: var(--keel); --wood: color-mix(in srgb, var(--sand-wall) 62%, var(--shade-target)); } :host([data-mode="dark"]) .felt-of { --spark: var(--white); }
+.table-of { background: var(--sand); box-shadow: inset 0 0 0 3px var(--wood), inset 0 0 0 9px var(--wet-sand); }
+.well-of { position: absolute; top: calc(50% - 22.5px); } .well-of.w1 { left: -21px; } .well-of.w2 { right: -21px; }
+.lines-to { position: absolute; background: repeating-linear-gradient(var(--dir), var(--ink) 0 3px, transparent 3px 9px); opacity: .62; } .lines-to.across { --dir: 90deg; left: 9px; bottom: round(calc(var(--y) * 100% - 1.5px), 3px); height: 3px; width: calc(var(--x) * 100% - 27px); } .lines-to.along { --dir: 0deg; bottom: 12px; left: round(calc(var(--x) * 100% - 1.5px), 3px); width: 3px; height: calc(var(--y) * 100% - 30px); }
+/* the ball lies on the dots, and does not go over the cushion */
+.cue-of { position: absolute; left: round(clamp(9px, var(--x) * 100% - 16.5px, 100% - 45px), 3px); bottom: round(clamp(6px, var(--y) * 100% - 19.5px, 100% - 42px), 3px); }
+.dots-of { position: absolute; left: round(calc(var(--x) * 100% - 33px), 3px); bottom: round(calc(var(--y) * 100% - 33px), 3px); width: 66px; height: 66px; display: none; } .dots-of[data-down] { display: block; } .dots-of > svg { fill: var(--spark); }
+.tag-of { padding: 0 6px 3px; background: var(--sand); color: var(--ink); font: 400 var(--t15)/1 var(--font); } .numbers > output + output { margin-left: .5em; }
+[data-focus] .table-of { outline: 3px solid var(--ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--coral); color: var(--on-body); }
+.felt-of[aria-disabled="true"] .table-of { opacity: .45; }

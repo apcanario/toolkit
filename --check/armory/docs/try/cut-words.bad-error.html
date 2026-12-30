@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut words: an error</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/cut-words.css">
+<style>main { max-width: 340px; } button { min-height: 44px; }</style>
+<main>
+<div data-part="cut-words" data-el="cut-words" data-lines="1"><p data-el="words" role="alert">The order was not sent: the bank said no to the card. Take another card, or pay by bank.</p><button type="button" data-el="all"><span data-el="more">Show all</span><span data-el="less" hidden>Show less</span></button></div>
+</main>
+<script type="module">
+  import "./lib/cut-words.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>
+</body>
+</html>

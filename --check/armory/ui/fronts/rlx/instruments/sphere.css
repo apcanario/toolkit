@@ -1,0 +1,12 @@
+/* rlx, the data sphere: the striped ball of the pool table by the sea, in dots of 3 px. The band and the two caps go round when a hand turns it; the light stays at the top left. A point with a name is a pip of its colour with a dark line; the aim, a
+   row of dots, goes from the chosen one to its links.
+   From the parts of this look: ../markup/pager.html and ../components.css, "Pager" (the balls, their light in steps and their drop), "Choice" (the table and the dots of the aim), ../components.css:24-25 (the unit --u). */
+.sp { --r1: var(--brick-8); --r2: var(--brick-1); --r3: var(--sun); --r4: var(--ink-cloud); --r5: var(--brick-3); --r6: var(--glint); --line-of: var(--on-body); --body-of: var(--body-blue); --band: #FFFAF3; --shadow: color-mix(in srgb, var(--sand) var(--drop), var(--shade-target)); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 400 var(--t2)/28px var(--font); } .sp-note { font: 400 var(--t1)/18px var(--font); }
+.sp-names > * { padding: 0 6px; border: 3px solid var(--on-body); background: var(--band); color: var(--on-body); font: 400 var(--t1)/15px var(--font); } .sp-names > [data-chosen] { background: var(--on-body); color: var(--band); font-size: var(--t15); line-height: 21px; }
+.sp-names > [data-word] { padding: 0 6px; border: 0; background: var(--on-body); color: var(--band); font: 400 var(--t1)/18px var(--font); }
+.sp-mark { border: 3px dashed var(--ink); outline: 3px solid var(--sand); }
+.sp-groups { margin-inline: -3px; } .sp-groups > button { font: 400 var(--t1)/18px var(--font); color: var(--ink); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 12px; height: 12px; border: 3px solid var(--on-body); background: var(--c); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 3px; } .sp-groups > button[aria-pressed="false"] > i { background: none; }
+:host([data-mode="dark"]) .sp-groups > button > i { border-color: var(--court-line); }
+.sp-groups > button:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }

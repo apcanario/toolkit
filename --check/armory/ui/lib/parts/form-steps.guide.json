@@ -1,0 +1,99 @@
+{
+  "part": "form-steps",
+  "is": "A long form in three steps or more, one after the other, with a line that says which are done.",
+  "use_when": [
+    {
+      "say": "a long task has sections that come in an order, and each one asks for the answers of the one before",
+      "seen": "docs/plans/ar-17/README.md, the line \"Form in steps (wizard)\": shows the steps of a longer task, which are done, and where the person is now"
+    },
+    {
+      "say": "a person who is new to it would be put off by all fields at once",
+      "seen": "docs/plans/ar-17/README.md, the line \"Form in steps (wizard)\": a longer task, with optional steps and a small size"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are one or two steps, or all fields fit on a screen or two",
+      "instead": "form",
+      "why": "groups under each other need no press, and one sees all that is asked"
+    },
+    {
+      "say": "any order is right",
+      "instead": "tabs",
+      "why": "steps say that one comes after the other, and hold a person back until the answers are right"
+    },
+    {
+      "say": "it is a way of weeks or months, as grades",
+      "instead": "ladder",
+      "why": "nobody types in it, and what it asks is done outside the page"
+    },
+    {
+      "say": "a person only reads, step by step",
+      "instead": "reader",
+      "why": "there is no answer that could be wrong"
+    },
+    {
+      "say": "a machine works in steps and one waits for it",
+      "instead": "work-steps",
+      "why": "it says what is being done now, and nobody goes back in it"
+    }
+  ],
+  "app_gives": [
+    "one native form round all steps, with a rule at each field",
+    "a value for each step: it is what you hear when one goes on, and what you give to go there",
+    "a line in the list of errors for each field of each step",
+    "a listener for submit: it comes one time, after the last step",
+    "a listener for the change of step, when your server must look at the answers first, or when you keep a draft",
+    "an id on the component, when it is drawn again in your listener: else the focus is lost",
+    "a last step in which one reads what one is about to send, when the step cannot be taken back"
+  ],
+  "words": [
+    "a step has one or two words, and says what it asks: \"Delivery\", and not \"Step 2\"",
+    "the last button says what is done: \"Send the order\", and not \"Finish\"",
+    "say at the first step how many come, when there is no room for the line",
+    "a step that one can pass with nothing in it says so in its heading: \"Notes (optional)\""
+  ],
+  "examples": [
+    {
+      "name": "an order in four steps",
+      "good": true,
+      "markup": "form-steps.order.html",
+      "why": "each step asks for one thing, one goes back without losing an answer, and the last one shows all of it before it is sent"
+    },
+    {
+      "name": "three numbers and no names",
+      "good": false,
+      "markup": "form-steps.bad-numbers.html",
+      "why": "nobody knows what comes, or where to go back to for the address; and one field for each step is two presses too many"
+    }
+  ],
+  "access": [
+    "after a step the focus is on the name of the new one, and a screen reader hears it",
+    "the present step is told as the current one, a step that is done or wrong has the word for it in its button, and one that is to come is off",
+    "when an answer is wrong the focus is on the list of errors, also when the answer stands in an earlier step",
+    "back asks nothing and loses nothing",
+    "before the script runs one sees the first step; with no script all fields and the button that sends"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "the back button of the browser leaves the page: an app that wants it to go one step back writes the address itself",
+    "it keeps no draft: with the page the answers are gone",
+    "the title of the window stays: write the step into it in the listener, as the W3C asks",
+    "the steps are known before: none comes or goes with an answer",
+    "across the page alone, not down at its side",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "form",
+    "ladder",
+    "reader",
+    "tabs",
+    "progress",
+    "work-steps"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "a1f91368",
+    "reviewed": null
+  }
+}

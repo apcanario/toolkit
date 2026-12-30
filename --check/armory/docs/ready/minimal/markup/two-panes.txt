@@ -1,0 +1,5 @@
+<div data-part="two-panes" data-el="two-panes">
+<div data-el="first" id="stops" role="region" aria-label="Stops" data-least="84"><p data-own>Mill Bakery</p><p data-own>Harbour café</p></div>
+<div data-el="bar" aria-valuenow="40" data-text="{value} percent" data-shut="Closed"></div>
+<div data-el="second" role="region" aria-label="The stop" data-least="100"><p data-own>40 loaves of rye, before seven</p></div>
+</div>

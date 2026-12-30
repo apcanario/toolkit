@@ -1,0 +1,16 @@
+<div data-cell="slider-ticks">
+  <div class="tile x-g">
+    <div class="x">
+      <div data-part="slider" data-el="slider" data-ticks="10" data-text="{value} %" class="x-slide">
+        <div class="say">
+          <label data-el="label" for="level">Background</label>
+          <output data-el="output" for="level">70 %</output>
+        </div>
+        <div class="x-way">
+          <i class="x-ticks"></i>
+          <input data-el="input" id="level" type="range" min="0" max="100" value="70" class="range x-range">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

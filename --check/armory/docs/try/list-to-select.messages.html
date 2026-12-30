@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List to select: messages, and the one that is open</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/list-to-select.css">
+<style>[data-el="item"] { min-height: 52px; padding: 4px 12px; column-gap: 12px; } [aria-selected="true"] { box-shadow: inset 4px 0; font-weight: 600; } main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } @media (min-width: 600px) { main { grid-template-columns: 260px minmax(0, 1fr); } }</style>
+
+<main>
+<ul data-part="list-to-select" data-el="list-to-select" id="messages" aria-label="Messages">
+<li data-el="item" data-value="mill" aria-selected="true"><span data-el="name">Mill Bakery</span> <span data-el="end">9:40</span> <span data-el="about">The oven is here</span></li>
+<li data-el="item" data-value="harbour"><span data-el="name">Harbour School</span> <span data-el="end">8:15</span> <span data-el="about">Twelve chairs, or fourteen?</span></li>
+<li data-el="item" data-value="garage"><span data-el="name">North Garage</span> <span data-el="end">Sunday</span> <span data-el="about">Paint for the gate</span></li>
+</ul>
+<section aria-labelledby="from"><h2 id="from">Mill Bakery</h2><p id="text">The oven is here, and it fits through the door.</p></section>
+</main>
+<script type="module">
+import './lib/list-to-select.js';
+import { mount } from './lib/core.js';
+
+const TEXTS = { mill: 'The oven is here, and it fits through the door.', harbour: 'We counted again. Do you have fourteen chairs?', garage: 'Two colours, please: red for the gate and grey for the doors.' };
+document.getElementById('messages').addEventListener('partchange', ({ detail }) => {
+  document.getElementById('from').textContent = detail.item.querySelector('[data-el="name"]').textContent;
+  document.getElementById('text').textContent = TEXTS[detail.value];
+});
+mount(document);
+</script>
+</body>
+</html>

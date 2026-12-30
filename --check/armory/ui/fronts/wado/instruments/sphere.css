@@ -1,0 +1,13 @@
+/* wado, the data sphere: a ball wound of white cloth, with the belts of the grades round it. The weave and the belts turn with the ball. A point with a name is a white place with a thin line; the chosen one is the one red, the sun, and red steps go
+   from it to its links.
+   From github.com/apcanario/wado-ryu at b305f05. The belts in their order: index.html:4196. The white places on thin lines, and the step: index.html:2094 (the diagram of a kata). The red: tokens.css. */
+.sp { --r1: var(--accent-teal); --r2: var(--accent-orange); --r3: var(--accent-gold); --r4: var(--accent-purple); --r5: var(--accent-blue); --r6: var(--accent-brown); --cloth: #f0eeeb; --knot: var(--belt-black); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 800 24px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 14px/18px var(--sans); color: var(--text-secondary); }
+.sp-names > * { padding: 0 6px; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font: 700 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--border-active); } .sp-names > [data-chosen] { background: var(--accent-red); color: var(--on-accent); box-shadow: none; font-size: 15px; line-height: 21px; } :host([data-mode="dark"]) .sp-names > [data-chosen] { color: var(--belt-black); }
+.sp-names > [data-word] { padding: 0 5px; border-radius: 5px; background: var(--bg-card); color: var(--text-secondary); font: 400 12.500px/17px var(--sans); box-shadow: none; }
+.sp-mark { border: 2.500px solid var(--text-primary); outline: 2px solid var(--bg-card); border-radius: 50%; }
+.sp-groups > button { font: 700 12.500px/18px var(--sans); color: var(--text-primary); } .sp-groups > button > i { flex: none; width: 12px; height: 5px; border-radius: 1px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--text-muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1px currentColor; }
+.sp-groups > button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; border-radius: 10px; }
+/* the black belt is wound under the points: a step lighter than their ink */
+.sp { --wound: color-mix(in srgb, #14181b 74%, var(--cloth)); }

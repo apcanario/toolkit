@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden controls: controls over a place to read, away after five seconds</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<style>[data-part="hidden-controls"] { min-height: 240px; padding: 16px; } [data-part="hidden-controls"] button { transition: opacity .3s, visibility 0s; } [data-part="hidden-controls"][data-hidden] button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }</style>
+<div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5">
+<button type="button">Next</button>
+<div data-keep>A place that is read or played</div>
+</div>
+
+<script type="module">
+import './lib/hidden-controls.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>
+</body>
+</html>

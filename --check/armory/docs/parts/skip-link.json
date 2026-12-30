@@ -1,0 +1,166 @@
+{
+ "part": "skip-link",
+ "group": "navigation",
+ "page": "parts/skip-link.md",
+ "take": [
+  "skip-link",
+  "side-nav"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "hang.js",
+  "side-nav.js",
+  "skip-link.js",
+  "skip.js",
+  "tooltip.js",
+  "lib.css",
+  "hang.css",
+  "side-nav.css",
+  "skip-link.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "skip-link",
+  "group": "navigation",
+  "source": "Technique G1 of WCAG 2.2, and the comparison with other kits of 28 December 2026 (AR-24.9): Carbon has it. The element `skip` of `top-bar` did the same before, for that bar alone",
+  "elements": {
+   "skip-link": "a native link to the id of the content (href=\"#content\"), the first thing in the page that takes the focus. It is the part",
+   "content": "not of the part: what the link names, as a rule a native main with that id. It needs no tabindex"
+  },
+  "layout": "skip-link.css: over the start of the page, on top of a bar that stays there. It takes no room",
+  "states": {
+   "rest": "not seen, and a screen reader finds it",
+   "hover": ":hover, while it has the focus",
+   "focus": ":focus: it is seen, also after a script gave it the focus",
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "click": "native. preventDefault() leaves the jump to the app"
+  },
+  "types": {
+   "element": "HTMLAnchorElement"
+  },
+  "keys": {
+   "Tab": "the first one in the page brings the focus here, and shows it; the next one goes on into the navigation. After Enter it goes on in the content",
+   "Enter": "the focus goes to the content, and the page with it"
+  },
+  "rule": "the focus goes to the content, and not only the page: else the next Tab would be back in the navigation. The head of the content stands under a bar that sticks when the page gives scroll-padding-top, as top-bar.css does. A key held with the press (a new tab) stays with the browser. Before the script runs the link is the browser's own",
+  "sets": [
+   "tabindex=\"-1\" on the content, at the first jump, when it has none"
+  ],
+  "controlled": "nothing to draw: the same with data-controlled",
+  "front_draws": [
+   "a ground and an ink that stand out of what is under it, in light and in dark: text at 4.5:1",
+   "a focus mark with 3:1 against its ground",
+   "a hit area of 44 by 44 px or more, 24 or more when dense",
+   "no opacity and no place: these are the library's"
+  ],
+  "library_never": [
+   "makes the link",
+   "writes the address of the page anew",
+   "finds the content by itself: the link names it"
+  ]
+ },
+ "guide": {
+  "part": "skip-link",
+  "is": "The first link of a page: by keyboard it leads past the navigation to the content.",
+  "use_when": [
+   {
+    "say": "a page has a menu at its side, or a head with links, before its content",
+    "seen": "docs/plans/ar-28/README.md, Skip link: a page whose navigation comes first"
+   },
+   {
+    "say": "pages of a site begin with the same links",
+    "seen": "docs/plans/ar-28/README.md, Skip link: the rule 2.4.1 of WCAG"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the page has a `top-bar`",
+    "instead": "top-bar",
+    "why": "that bar has such a link in it as one of its elements, and two would say the same"
+   },
+   {
+    "say": "a list of the headings of a long text",
+    "instead": "contents",
+    "why": "it is seen by all, and leads to more than one place"
+   },
+   {
+    "say": "the content is the first thing in the page",
+    "instead": "none",
+    "why": "there is nothing to jump past, and one more stop costs a press"
+   },
+   {
+    "say": "a way back to the start of a long page",
+    "instead": "native:a",
+    "why": "that link is for all, so it is always seen"
+   }
+  ],
+  "app_gives": [
+   "its place: the first thing in the body, before a bar or a menu",
+   "an id on the content, as a rule on the one main of the page",
+   "scroll-padding-top on html, as high as a bar that sticks: else the head of the content is under the bar",
+   "to get the most out of it: let main begin with the heading of the page, so that this is what one hears after the jump",
+   "to get the most out of it: in an app that draws a new page without a load, give the focus to that heading yourself, and not to this link"
+  ],
+  "words": [
+   "what one comes to: \"To the content\"; or the thing itself: \"To the orders\"",
+   "the same words on each page of a site",
+   "no \"click here\", and no \"skip navigation\" alone: it says what one leaves and not where one goes"
+  ],
+  "examples": [
+   {
+    "name": "a page with a menu at its side",
+    "good": true,
+    "markup": "skip-link.side-menu.html",
+    "why": "the first stop of the keyboard shows the link, and the next thing after the jump is in the list of orders and not in the menu"
+   },
+   {
+    "name": "a link after the menu",
+    "good": false,
+    "markup": "skip-link.bad-place.html",
+    "why": "a person has gone through all links of the menu when it comes, and there is nothing left to jump past"
+   }
+  ],
+  "access": [
+   "a person with a keyboard comes to the content with two presses, on each page",
+   "the focus moves too, so a screen reader reads on from there",
+   "it is seen as long as it has the focus, over all that sticks to the start of the page"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "a page has one: for two places, as the content and a search, put a second landmark into the page and no second link",
+   "it does not know if the id is there: with a wrong one it does nothing",
+   "a dialog that is open lies over it",
+   "only tried in Chromium; Safari on a Mac goes to links by keyboard only when a setting of it is on",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "top-bar",
+   "side-nav",
+   "contents"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "f57221d6",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a page with a menu at its side",
+   "good": true,
+   "page": "try/skip-link.side-menu.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/skip-link.css\">\n<link rel=\"stylesheet\" href=\"./lib/side-nav.css\">\n<style>\n[data-part=\"skip-link\"] { padding: 14px 20px; background: #000; color: #fff; }\n.page { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }\n/* as high as its rows, and not as the window: an example has no window of its own */\n#menu:not([popover]) { height: auto; }\n</style>\n\n<a data-part=\"skip-link\" data-el=\"skip-link\" href=\"#content\">To the orders</a>\n<div class=\"page\">\n<nav data-part=\"side-nav\" data-el=\"side-nav\" id=\"menu\" aria-label=\"Main\">\n<button type=\"button\" data-el=\"rail\" aria-expanded=\"true\"><span data-el=\"sign\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\"><path d=\"M3 3.5h14v13H3zM8 3.5v13\"/></svg></span> <span data-el=\"words\">Menu</span></button>\n<button type=\"button\" data-el=\"close\">Close</button>\n<ul data-el=\"list\">\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#today\"><span data-el=\"sign\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\"><path d=\"M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5\"/></svg></span> <span data-el=\"words\">Today</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#orders\" aria-current=\"page\"><span data-el=\"sign\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\"><path d=\"M5 2.5h10v15H5zM8 7h4M8 10h4\"/></svg></span> <span data-el=\"words\">Orders</span></a></li>\n</ul>\n</nav>\n<main data-el=\"content\" id=\"content\">\n<h1>Orders</h1>\n<p><a href=\"#order-114\">Order 114, oats</a></p>\n<p><a href=\"#order-115\">Order 115, rye</a></p>\n</main>\n</div>\n\n<script type=\"module\">\nimport './lib/skip-link.js';\nimport './lib/side-nav.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "a link after the menu",
+   "good": false,
+   "page": "try/skip-link.bad-place.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/skip-link.css\">\n<style>[data-part=\"skip-link\"] { padding: 14px 20px; background: #000; color: #fff }</style>\n\n<nav aria-label=\"Pages\"><a href=\"#today\">Today</a> <a href=\"#orders\">Orders</a> <a href=\"#people\">People</a></nav>\n<a data-part=\"skip-link\" data-el=\"skip-link\" href=\"#content\">To the content</a>\n<main data-el=\"content\" id=\"content\"><h1>Orders</h1></main>\n\n<script type=\"module\">\nimport './lib/skip-link.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<a data-part=\"skip-link\" data-el=\"skip-link\" href=\"#orders\">To the content</a>\n<div data-el=\"content\" id=\"orders\">The content of the page</div>"
+}

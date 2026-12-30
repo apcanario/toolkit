@@ -1,0 +1,6 @@
+/* The layout of a form, one for all looks: one column, and two where the app asks for them and there is room for two of 17 times the size of the letters. As one reads: the Tab key goes as the eye does.
+   The columns ask for no size of the form, so it can stand in a box that is as wide as what is in it. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="form"]) :where(fieldset) { min-width: 0; }
+:where([data-part="form"]) :where([data-el="fields"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+:where([data-part="form"]) :where([data-el="fields"][data-columns="2"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17em, 40%)), 1fr)); }
+:where([data-part="form"]) :where([data-wide]) { grid-column: 1 / -1; }

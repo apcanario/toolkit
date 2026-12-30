@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small question: invoices that go one by one</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<style>#sure { width: 280px; padding: 12px; border: 1px solid; } button { min-height: 44px; } li { display: flex; gap: 12px; align-items: center; justify-content: space-between; max-width: 340px; }</style>
+
+<ul id="invoices">
+<li>1042, Mill Bakery <button type="button" data-el="opener" popovertarget="sure" value="1042" data-name="invoice 1042" aria-label="Delete invoice 1042">Delete</button></li>
+<li>1041, Harbour School <button type="button" data-el="opener" popovertarget="sure" value="1041" data-name="invoice 1041" aria-label="Delete invoice 1041">Delete</button></li>
+<li>1039, North Garage <button type="button" data-el="opener" popovertarget="sure" value="1039" data-name="invoice 1039" aria-label="Delete invoice 1039">Delete</button></li>
+</ul>
+<div data-part="small-question" data-el="small-question" id="sure" popover>
+<p data-el="ask" data-text="Delete {name}?">Delete this invoice?</p>
+<p data-el="text">Nobody can bring it back.</p>
+<p data-el="said" role="status"><span data-el="start" hidden>It is being deleted</span><span data-el="failed" hidden>It is still there. Try it again</span></p>
+<div data-el="foot">
+<button type="button" data-el="keep">Keep it</button>
+<button type="button" data-el="act">Delete it</button>
+</div>
+</div>
+<script type="module">
+import './lib/small-question.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('sure').addEventListener('partchange', e => {
+  if (!e.detail.yes) return;
+  // your server: the box waits for this promise, and says so when it fails
+  e.detail.until = new Promise(done => setTimeout(done, 600)).then(() => e.detail.at.closest('li').remove());
+});
+</script>
+</body>
+</html>

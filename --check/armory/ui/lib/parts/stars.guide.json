@@ -1,0 +1,45 @@
+{
+  "part": "stars",
+  "is": "One to five stars: a person gives them, or reads what others gave.",
+  "use_when": [
+    { "say": "people say in one press how good a thing was, and others read it before they buy", "seen": "docs/plans/ar-17/short-list.md, the line \"Stars\": for shops" },
+    { "say": "a list shows how well each thing did, with a number that one can compare", "seen": "docs/plans/ar-17/README.md, the line \"Stars\": gives or shows a score with a row of stars" }
+  ],
+  "not_when": [
+    { "say": "the answers are no steps from bad to good", "instead": "radio", "why": "a star says more or less of one thing, and nothing else" },
+    { "say": "it is yes or no", "instead": "switch-field", "why": "five steps ask for an answer that nobody has" },
+    { "say": "one must know what went wrong", "instead": "field", "why": "two stars say that it was bad, and not why. Ask for a word beside them" },
+    { "say": "it is how hard a task is, or how sure a value", "instead": "role-rows", "why": "stars are heard as praise" }
+  ],
+  "app_gives": [
+    "the question, and five names from bad to good",
+    "the score and how many gave one: the library counts nothing",
+    "what becomes of the stars, where they go out",
+    "one vote for each person, checked on the server"
+  ],
+  "words": [
+    "the question names the thing: \"How was the rye bread?\"",
+    "each star has a number and a word: \"4 stars: good\"",
+    "a score says of how many: \"4.3 of 5\", and who gave it: \"128 opinions\""
+  ],
+  "examples": [
+    { "name": "stars for a bread, and those of others", "good": true, "markup": "stars.bread.html", "why": "one press gives them, the words say what was given, and one can take them back" },
+    { "name": "numbers with no word", "good": false, "markup": "stars.bad-names.html", "why": "\"Rating\" does not say of what, and who hears \"1\" does not know if it is the best or the worst" }
+  ],
+  "access": [
+    "the stars to give are radio buttons with names, and one stop of the keyboard",
+    "a score is heard as its number in words; the drawing is not heard",
+    "the way back is a button with words, for a second press on a star is a thing that nobody finds",
+    "a full star has another form than an empty one"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "always five stars. A scale of ten is a slider, or a field",
+    "nobody gives half a star; half of one is only shown",
+    "no error of its own: with required the browser shows one, in its own words",
+    "with no script the stars can be given, and the words under them stay as they are in the markup",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["radio", "choice", "slider", "large-number"],
+  "status": { "state": "progress", "since": "def5ec2a", "reviewed": null }
+}

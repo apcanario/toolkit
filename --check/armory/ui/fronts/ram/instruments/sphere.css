@@ -1,0 +1,11 @@
+/* ram, the data sphere: a ball sewn from flat patches, one hue for each group and a thick seam between them. A point with a name is a box; its hue says its group wherever it lies. The chosen one is a box full of ink with its tick, and thick lines
+   go to its links. A group that is put away takes the colour off its patch.
+   From github.com/apcanario/ram at 2e309fa. The hues held by rules: www/css/app.css:452 (.day-tile). The box and its tick: www/js/app.js:200 (itemButton), www/css/app.css:525-535 (.frow .box). */
+.sp { --r1: var(--work); --r2: var(--personal); --r3: var(--coaching); --r4: var(--family); --r5: var(--sports); --r6: var(--apps); --dark: var(--press); --pale: var(--stock); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 400 28px/28px var(--head); text-transform: uppercase; } .sp-note { font: 400 15px/18px var(--body); }
+.sp-names > * { padding: 1px 5px; border: 2px solid var(--press); background: var(--stock); color: var(--press); font: 400 13px/16px var(--head); text-transform: uppercase; letter-spacing: .02em; } .sp-names > [data-chosen] { background: var(--press); color: var(--stock); border-color: var(--stock); font-size: 16px; line-height: 19px; }
+.sp-names > [data-word] { padding: 1px 4px; border: 0; background: var(--press); color: var(--stock); font: 400 14px/17px var(--body); text-transform: none; letter-spacing: 0; }
+.sp-mark { border: 3px solid var(--line); outline: 2px solid var(--ground); }
+.sp-groups { gap: 4px; } .sp-groups > button { flex: 1 1 auto; box-shadow: inset 0 0 0 var(--line-width) var(--line); background: var(--c); color: var(--press); font: 400 13px/18px var(--head); text-transform: uppercase; letter-spacing: .02em; } .sp-groups > button > i { display: none; } .sp-groups > button[aria-pressed="false"] { background: var(--ground); color: var(--text); text-decoration: line-through 2px; }
+.sp-groups > button:focus-visible { outline: 3px solid var(--line); outline-offset: -6px; }

@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/own-columns.css">
+<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } [data-bar] { border-inline-end: 1px solid; } [data-line] button { width: 44px; height: 44px; } [value="narrower"]::before { content: "−"; } [value="wider"]::before { content: "+"; } [value="earlier"]::before { content: "↑"; } [value="later"]::before { content: "↓"; }</style>
+
+<div data-part="own-columns" data-el="own-columns" id="invoices">
+<div data-el="top"><button type="button" data-el="open" popovertarget="own-columns-box">Columns</button></div>
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Invoices of this year</caption>
+<thead><tr><th scope="col" data-column="customer" data-stays><button type="button">Customer</button><span data-bar aria-hidden="true"></span></th><th scope="col" data-column="what">For what<span data-bar aria-hidden="true"></span></th><th scope="col" data-column="day" aria-sort="descending"><button type="button">Day</button><span data-bar aria-hidden="true"></span></th><th scope="col" data-column="price" data-number><button type="button">Price</button><span data-bar aria-hidden="true"></span></th></tr></thead>
+<tbody>
+<tr><th scope="row" data-column="customer">Mill Bakery</th><td data-column="what">Trays</td><td data-column="day" data-value="20260304">4 Mar</td><td data-column="price" data-number data-value="240.00">240.00</td></tr>
+<tr><th scope="row" data-column="customer">Harbour School</th><td data-column="what">Chairs</td><td data-column="day" data-value="20260228">28 Feb</td><td data-column="price" data-number data-value="75.50">75.50</td></tr>
+<tr><th scope="row" data-column="customer">North Garage</th><td data-column="what">Paint</td><td data-column="day" data-value="20260221">21 Feb</td><td data-column="price" data-number data-value="118.00">118.00</td></tr>
+<tr><th scope="row" data-column="customer">Old Mill Press</th><td data-column="what">Paper</td><td data-column="day" data-value="20260209">9 Feb</td><td data-column="price" data-number data-value="310.00">310.00</td></tr>
+</tbody>
+</table>
+</div>
+<div data-el="foot"></div>
+</div>
+<div data-part="popover" data-el="box" id="own-columns-box" data-from="end" popover>
+<h3 data-el="heading">Columns</h3>
+<ul data-el="list">
+<li data-line="customer"><label><input type="checkbox" checked autocomplete="off">Customer</label><button type="button" value="narrower" aria-label="Customer: narrower"></button><button type="button" value="wider" aria-label="Customer: wider"></button><button type="button" value="earlier" aria-label="Customer: earlier"></button><button type="button" value="later" aria-label="Customer: later"></button></li>
+<li data-line="what"><label><input type="checkbox" checked autocomplete="off">For what</label><button type="button" value="narrower" aria-label="For what: narrower"></button><button type="button" value="wider" aria-label="For what: wider"></button><button type="button" value="earlier" aria-label="For what: earlier"></button><button type="button" value="later" aria-label="For what: later"></button></li>
+<li data-line="day"><label><input type="checkbox" checked autocomplete="off">Day</label><button type="button" value="narrower" aria-label="Day: narrower"></button><button type="button" value="wider" aria-label="Day: wider"></button><button type="button" value="earlier" aria-label="Day: earlier"></button><button type="button" value="later" aria-label="Day: later"></button></li>
+<li data-line="price"><label><input type="checkbox" checked autocomplete="off">Price</label><button type="button" value="narrower" aria-label="Price: narrower"></button><button type="button" value="wider" aria-label="Price: wider"></button><button type="button" value="earlier" aria-label="Price: earlier"></button><button type="button" value="later" aria-label="Price: later"></button></li>
+</ul>
+<p data-el="said" role="status" data-moved="{name} is column {at} of {of}" data-sized="{name} is {wide} px wide"></p>
+<button type="button" data-el="reset">As it was</button>
+</div>
+</div>
+<script type="module">
+import { setColumns } from './lib/own-columns.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const table = document.getElementById('invoices'), KEY = 'columns of the invoices';
+// a page with no storage begins as the markup is
+let kept = null;
+try { kept = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing is kept */ }
+if (Array.isArray(kept)) setColumns(table, kept);
+table.addEventListener('partchange', e => {
+  if (e.target !== table) return;
+  try { localStorage.setItem(KEY, JSON.stringify(e.detail.columns)); } catch { /* nothing is kept */ }
+});
+</script>

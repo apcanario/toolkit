@@ -1,0 +1,12 @@
+/* The touch pad of the starter: a plate with a line, as the field in ../components.css. A cross of two thin lines and a dot stand where the values are. A finger is a ring that one sees round a thumb.
+   Files: touch-pad.html, .css, .js. You read: --x and --y, 0 to 1, on the part (the value) and on each finger (its place); data-down on a finger; data-focus="x" or "y" on the part: the axis that has the keys.
+   The names and the numbers have a ground and stand over the fingers. */
+.plate { border-radius: var(--corner); background: var(--ground); } .plate::after { content: ""; position: absolute; inset: 0; border: var(--weight) solid var(--line); border-radius: inherit; } /* the frame is a box of the look, over the drawing: the plate itself has its size from the part */
+.over { position: absolute; background: var(--thin); } .over.wide { left: 0; right: 0; bottom: calc(var(--y) * 100%); height: 1px; } .over.high { top: 0; bottom: 0; left: calc(var(--x) * 100%); width: 1px; }
+.dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 16px; height: 16px; translate: -50% 50%; border-radius: 50%; background: var(--accent); }
+.finger { position: absolute; display: none; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 64px; height: 64px; translate: -50% 50%; border: 2px solid var(--accent); border-radius: 50%; } .finger[data-down] { display: block; }
+.plate > .words { padding: 0 var(--unit); background: var(--ground); font-size: var(--small); color: var(--soft); }
+.plate > .numbers { color: var(--text); font-weight: var(--strong); font-variant-numeric: tabular-nums; } .numbers > output + output { margin-inline-start: 12px; }
+[data-focus] > .plate { outline: 2px solid var(--text); outline-offset: 2px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { color: var(--ground); background: var(--text); }
+[aria-disabled="true"] > .plate { opacity: .5; } [aria-disabled="true"] .dot { background: var(--thin); }

@@ -1,0 +1,216 @@
+{
+ "part": "thread",
+ "group": "lists",
+ "page": "parts/thread.md",
+ "take": [
+  "thread"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "instruments/frames.js",
+  "instruments/thread.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/thread.css"
+ ],
+ "import": "import { fill, open, select, order, opened } from './lib/instruments/thread.js';",
+ "contract": {
+  "part": "thread",
+  "group": "lists",
+  "source": "An app of the same person that is not public: the line, the stem and its length, the disc as large as the year is full, the small points that go round it, the opening of a year in its place, the days that come in one after the other, the order that turns round. New here: the arrows, the words for a date that is not exact, the years with nothing, the words of the app",
+  "elements": {
+   "thread": "any element with an aria-label; it is the part. data-gaps: years with nothing between two others are shown, as high as they are long. data-still: less motion",
+   "head": "optional: the line over the years",
+   "title": "optional: the name",
+   "turn": "optional: the button that turns the order round; pressed is: the oldest first",
+   "years": "empty: the library writes the years in it, and on each if it is in view (data-view: in, out); a look draws nothing for that",
+   "data": "optional: script type=application/json with { items, groups, order, words }, for small data"
+  },
+  "data": {
+   "items": "[{ id, date, name, group, weight }]: date is \"2019\", \"2019-05\", \"2019-05-12\" or \"~2019\" (about). weight says which thing stands beside the year: the highest",
+   "groups": "[{ id, name, role }]: role 1 to 6 is the number of a colour of the look (--r1 to --r6), and of a sign (--sign)",
+   "order": "\"back\" (now, going back) or \"start\"",
+   "words": "what the part says, when it is not English: lang, things, more, year, about, some, day, item, gap; things, more and gap have the plural of the language. The names of the months come from the browser. WORDS has the English ones"
+  },
+  "layout": "thread.css, the same in each look: the line 20 px from the left, a stem of half to all of a third of the width, the disc at its end, the words at the right. A year is 96 px high or more, a day 44 px. In a box with a height the years scroll in it; with none the page scrolls",
+  "states": {
+   "closed": "aria-expanded=\"false\"",
+   "open": "aria-expanded=\"true\"; data-unfolded on the row; its days are in the page only then",
+   "seen": "data-seen: a person has scrolled to the year, and it came in",
+   "chosen": "aria-current=\"true\" on a day",
+   "nothing": "data-gap on a row, with --years",
+   "focus": ":focus-visible on a year or a day",
+   "off": "aria-disabled=\"true\" on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
+  },
+  "events": {
+   "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"open\", year, on, by }, { phase: \"choose\", id, item, by }, { phase: \"order\", order, by }. by: hand, key"
+  },
+  "types": {
+   "names": {
+    "ThreadItem": "{ id: Id, date: string, name: string, group: Id, weight?: number }",
+    "ThreadWords": "{ lang: string, things: Plural, more: Plural, year: string, about: string, some: string, day: string, item: string, gap: Plural }"
+   },
+   "partchange": [
+    "{ phase: 'open', year: number, on: boolean, by: 'hand' | 'key' }",
+    "{ phase: 'choose', id: Id, item: ThreadItem, by: 'hand' | 'key' }",
+    "{ phase: 'order', order: 'back' | 'start', by: 'hand' | 'key' }"
+   ],
+   "calls": {
+    "WORDS": "ThreadWords",
+    "fill": "(part: Element, data: { items: ThreadItem[], groups?: { id: Id, name: string, role?: Role }[], order?: 'back' | 'start', words?: Partial<ThreadWords> }) => void",
+    "open": "(part: Element, year: number, on?: boolean) => void",
+    "select": "(part: Element, id: Id | null) => void",
+    "order": "(part: Element, way: 'back' | 'start') => void",
+    "opened": "(part: Element) => number[]"
+   }
+  },
+  "calls": {
+   "fill(part, { items, groups, order, words })": "the data; the same call again brings other data, and what is open and chosen stays",
+   "open(part, year, on)": "opens a year, or closes it with false; no event",
+   "select(part, id)": "a day is the chosen one, and its year is open; null: none. No event",
+   "order(part, way)": "\"back\" or \"start\"; no event",
+   "opened(part)": "the years that are open"
+  },
+  "gestures": {
+   "tap": "on a year: it opens in its place, or closes; many can be open. On a day: it is chosen",
+   "scroll": "the years come in as one gets to them. In a box with a height a swipe scrolls the years; at the first or the last year a swipe that goes on outward scrolls the page. The swipe that comes to the end stops there, and the next one is of the page"
+  },
+  "keys": {
+   "Tab": "one stop for the years, then one for the days of each open year",
+   "ArrowDown, ArrowUp": "from year to year, from day to day",
+   "ArrowRight": "opens the year; again: its first day",
+   "ArrowLeft": "closes the year; on a day: back to its year",
+   "Home, End": "the first, the last",
+   "PageDown, PageUp": "ten years",
+   "Enter, Space": "opens and closes, chooses",
+   "Escape": "from a day back to its year"
+  },
+  "sets": [
+   "role=\"group\" on the part, role=\"list\" on years",
+   "all that is in years",
+   "aria-pressed on turn",
+   "data-calm on the part: less motion",
+   "--thread-r and --thread-long on a row, --years on a gap"
+  ],
+  "controlled": "data-controlled: a tap and a key only send partchange; the app calls open(), select() and order()",
+  "front_draws": [
+   "the line, and the line where there is nothing",
+   "the stem",
+   "the disc: full, and open as another thing, not by colour alone",
+   "the small points",
+   "a day, and the chosen one",
+   "a focus mark with 3:1",
+   "words with 4.5:1"
+  ],
+  "library_never": [
+   "knows what a thing is",
+   "has a colour",
+   "makes a node outside years",
+   "has the days of a closed year in the page"
+  ]
+ },
+ "guide": {
+  "part": "thread",
+  "is": "A line of years down the page: it shows which were full and which were empty, and each year opens in its place.",
+  "use_when": [
+   {
+    "say": "things have dates over many years, and a person goes down them in order",
+    "seen": "docs/plans/i7/cases.md, thread 1: many years in order, full ones and empty ones"
+   },
+   {
+    "say": "a year must open in its place, with the others still there",
+    "seen": "docs/plans/i7/cases.md, thread 2: one year opens between the others"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "all is in one month or one day, and the hour matters",
+    "instead": "history",
+    "why": "one year is one disc: there is nothing to compare. A history has the time of each event"
+   },
+   {
+    "say": "what is linked to what is the point",
+    "instead": "sphere",
+    "why": "the thread knows an order and no links"
+   },
+   {
+    "say": "a person looks for one thing by its name",
+    "instead": "field",
+    "why": "a closed year does not show what is in it"
+   },
+   {
+    "say": "how long a thing went on is the point",
+    "instead": "none",
+    "why": "a thing has one date and no end. A chart with bars does it, and the library has none yet"
+   }
+  ],
+  "app_gives": [
+   "the things as plain data, each with a date and a name",
+   "a weight for the most important thing of a year",
+   "~ before a year that is a guess",
+   "data-gaps, when a silence must be seen",
+   "the words, when they are not English",
+   "a listener that shows the thing that was chosen"
+  ],
+  "words": [
+   "the title has up to 14 letters on a phone, for it stands beside the button",
+   "the name of a thing has up to 34 letters: two lines beside its year",
+   "the button says the other order in two words: Oldest first"
+  ],
+  "examples": [
+   {
+    "name": "the diary of a garden",
+    "good": true,
+    "markup": "thread.diary.html",
+    "why": "the data stands in the markup, so it works when it is copied; it has a guess, a date with no day, and a silence that is seen"
+   },
+   {
+    "name": "the plan of one day",
+    "good": false,
+    "markup": "thread.bad-day.html",
+    "why": "all things have one date: the line has one disc, and what matters is the hour, which the thread does not know"
+   }
+  ],
+  "access": [
+   "a year says how many things it has, the most important one, and if it is open",
+   "a date that is not exact is said as such: about 1987, some time in 2019",
+   "the keyboard stops one time at the years and one time at the days of each open year",
+   "with less motion the years stand still and open at once",
+   "not tested: a person who uses it with a screen reader"
+  ],
+  "limits": [
+   "5 to 100 years, 20 to 5,000 things",
+   "1 to 150 things in a year are best: all of them come into the page when it opens",
+   "in a box with a height a swipe scrolls the years, and the page only from the first or the last year on. Where a person must get past it fast, give it no height: then the page scrolls and nothing holds a finger",
+   "no hours, no spans of time"
+  ],
+  "related": [
+   "sphere",
+   "disclosure",
+   "row",
+   "history"
+  ],
+  "status": {
+   "state": "done",
+   "since": "cc1dbce",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the diary of a garden",
+   "good": true,
+   "page": "try/thread.diary.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/thread.css\">\n\n<div style=\"height: 480px\">\n<div data-part=\"thread\" data-el=\"thread\" aria-label=\"Garden diary\" data-gaps>\n<div data-el=\"head\"><p data-el=\"title\">Diary</p><button data-el=\"turn\" type=\"button\">Oldest first</button></div>\n<ol data-el=\"years\"></ol>\n<script type=\"application/json\" data-el=\"data\">\n{\n \"items\": [\n  {\"id\": 0, \"date\": \"~2008\", \"name\": \"First bed dug\", \"group\": \"roots\", \"weight\": 2},\n  {\"id\": 1, \"date\": \"2009-04-18\", \"name\": \"Oak planted\", \"group\": \"trees\", \"weight\": 5},\n  {\"id\": 2, \"date\": \"2009-05-02\", \"name\": \"Rose sown\", \"group\": \"flowers\", \"weight\": 1},\n  {\"id\": 3, \"date\": \"2010-09\", \"name\": \"Apple picked\", \"group\": \"trees\", \"weight\": 2},\n  {\"id\": 4, \"date\": \"2014-03-20\", \"name\": \"Sage sown\", \"group\": \"roots\", \"weight\": 3},\n  {\"id\": 5, \"date\": \"2014\", \"name\": \"Path laid\", \"group\": \"roots\", \"weight\": 1},\n  {\"id\": 6, \"date\": \"2015-06-11\", \"name\": \"Iris in flower\", \"group\": \"flowers\", \"weight\": 4},\n  {\"id\": 7, \"date\": \"2015-07-01\", \"name\": \"Beet dug up\", \"group\": \"roots\", \"weight\": 1},\n  {\"id\": 8, \"date\": \"2015-10-24\", \"name\": \"Hazel planted\", \"group\": \"trees\", \"weight\": 2}\n ],\n \"groups\": [\n  {\"id\": \"trees\", \"name\": \"Trees\", \"role\": 1},\n  {\"id\": \"flowers\", \"name\": \"Flowers\", \"role\": 2},\n  {\"id\": \"roots\", \"name\": \"Roots\", \"role\": 3}\n ]\n}\n</script>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/instruments/thread.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "the plan of one day",
+   "good": false,
+   "page": "try/thread.bad-day.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/thread.css\">\n\n<div style=\"height: 480px\">\n<div data-part=\"thread\" data-el=\"thread\" aria-label=\"Plan of the day\">\n<div data-el=\"head\"><p data-el=\"title\">Today</p><button data-el=\"turn\" type=\"button\">Oldest first</button></div>\n<ol data-el=\"years\"></ol>\n<script type=\"application/json\" data-el=\"data\">\n{\n \"items\": [\n  {\"id\": 0, \"date\": \"2026-05-12\", \"name\": \"Water at 8\", \"group\": \"work\"},\n  {\"id\": 1, \"date\": \"2026-05-12\", \"name\": \"Weed at 10\", \"group\": \"work\"},\n  {\"id\": 2, \"date\": \"2026-05-12\", \"name\": \"Plant at 14\", \"group\": \"work\"}\n ],\n \"groups\": [\n  {\"id\": \"work\", \"name\": \"Work\", \"role\": 1}\n ]\n}\n</script>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/instruments/thread.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"thread\" data-el=\"thread\" aria-label=\"Garden diary\" data-gaps>\n<div data-el=\"head\"><p data-el=\"title\">Diary</p><button data-el=\"turn\" type=\"button\">Oldest first</button></div>\n<ol data-el=\"years\"></ol>\n</div>"
+}

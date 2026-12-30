@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long press: the only way to delete</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<div data-part="long-press" data-el="held">Throw all away</div>
+
+<script type="module">
+import './lib/long-press.js';
+import { mount } from './lib/core.js';
+
+// no focus and no button: a person with keys never gets here
+document.addEventListener('partchange', e => { e.target.textContent = 'All is gone'; });
+mount(document);
+</script>
+</body>
+</html>

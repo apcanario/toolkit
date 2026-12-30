@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/radar.css">
+
+<div style="height: 360px">
+<div data-swipe="page" data-part="radar" data-el="radar" aria-label="Radar">
+<div data-el="surface"></div>
+<button data-el="mark" type="button" aria-pressed="true" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" style="border: 0; background: none"></button>
+</div>
+</div>
+
+<script type="module">
+import { marksOf } from './lib/instruments/radar.js';
+import { mount } from './lib/core.js';
+
+// "mark on", but which one? A person who hears the page cannot tell one button from the other
+document.querySelector('[data-part="radar"]').addEventListener('partchange', e => console.log(e.detail.index, marksOf(e.currentTarget).length));
+mount(document);
+</script>

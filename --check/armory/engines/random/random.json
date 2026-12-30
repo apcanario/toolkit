@@ -1,0 +1,37 @@
+{
+  "name": "random",
+  "what": "Random numbers from a seed: the same seed gives the same numbers, on each machine.",
+  "interface": 1,
+  "apps": {
+    "esc": "engine/gen.js:8",
+    "groovebox": "src/music/random.ts:14",
+    "rstr": "src/engine/rng.ts:5",
+    "4rk4d3": "games/pool/pool.js:82"
+  },
+  "exports": {
+    "rng": {
+      "params": ["seed"],
+      "does": "Starts a row of numbers (mulberry32). Only the last 32 bits of the seed count.",
+      "gives": {
+        "next": "next() gives the next number, from 0 up to but not 1",
+        "clone": "clone() gives a second row that goes on from here with the same numbers; the two do not touch each other"
+      }
+    },
+    "pick": {
+      "params": ["r", "items"],
+      "does": "Takes one number of the row r and gives one item of the list.",
+      "gives": "an item; undefined for an empty list"
+    },
+    "shuffle": {
+      "params": ["r", "items"],
+      "does": "Puts the list in a new order, in place. Takes one number less than the list is long.",
+      "gives": "the same list"
+    }
+  },
+  "never": [
+    "It does not make a seed: the app gives it.",
+    "It does not use Math.random, the clock or the storage.",
+    "It is not for a secret: a person who sees some numbers can work out the next."
+  ],
+  "phone": []
+}

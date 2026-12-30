@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<style>[data-part="hidden-controls"] { min-height: 240px; padding: 16px; } [data-part="hidden-controls"] button { transition: opacity .3s, visibility 0s; } [data-part="hidden-controls"][data-hidden] button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }</style>
+<div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5">
+<button type="button">Next</button>
+<div data-keep>A place that is read or played</div>
+</div>
+
+<script type="module">
+import './lib/hidden-controls.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>

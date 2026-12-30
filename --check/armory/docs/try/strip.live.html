@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strip: a strip that tells each change</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/strip.css">
+
+<div data-part="strip" data-el="strip" aria-label="The notes that sound">
+<ul data-el="notes" role="list" aria-live="polite">
+<li>Voice 1 <span data-el="note"></span></li>
+<li>Voice 2 <span data-el="note"></span></li>
+</ul>
+</div>
+
+<script type="module">
+import { feed, draw } from './lib/instruments/strip.js';
+import { mount } from './lib/core.js';
+
+// each new note is read out, over the one before, and it never stops
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], name = step => NAMES[step % 12] + (Math.floor(step / 12) - 1);
+const part = document.querySelector('[data-part="strip"]');
+feed(part, () => ({ w: 300, h: 28, low: 45, high: 72, notes: [48, 60].map(note => note + performance.now() / 1000 % 12), name }));
+setInterval(() => draw(part), 100);
+mount(document);
+</script>
+</body>
+</html>

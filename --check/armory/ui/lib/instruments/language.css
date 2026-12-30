@@ -1,0 +1,12 @@
+/* Where the switch is, the same in each look: one button for each language, side by side, each with its own name. With an element `page` in the part, only that changes, and the switch stands over it; without one it is the whole page. A look draws the buttons, and the text of `page` when it is there. */
+[data-part="language"][data-el="language"] { position: relative; box-sizing: border-box; display: block; min-width: 0; padding: 0 !important; white-space: normal; text-align: start; }
+:where([data-part="language"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+[data-part="language"] [data-el="choices"] { display: flex; flex-wrap: wrap; }
+[data-part="language"] [data-el="choices"] > [data-to] { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* heard, not seen: the whole page says it to the eye */
+[data-part="language"] [data-el="said"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="language"][data-el="language"]:has(> [data-el="page"]) { isolation: isolate; container-type: inline-size !important; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; }
+[data-part="language"]:has(> [data-el="page"]) > [data-el="bar"] { position: sticky; z-index: 2; top: 0; padding: 12px 14px 8px; }
+[data-part="language"] > [data-el="page"] { min-width: 0; min-height: 0; overflow: hidden auto; padding: 0 16px 18px; overflow-wrap: anywhere; }
+[data-part="language"] > [data-el="page"] :is(h2, h3, p, ol, ul) { margin: 0; }
+@media print { [data-part="language"] > [data-el="bar"] { display: none; } [data-part="language"][data-el="language"], [data-part="language"] > [data-el="page"] { display: block; height: auto; overflow: visible; } }

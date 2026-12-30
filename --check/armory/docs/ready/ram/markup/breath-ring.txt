@@ -1,0 +1,5 @@
+<div data-part="breath-ring" data-el="breath-ring">
+<button type="button" data-el="ring" aria-label="Stop"></button>
+<b data-el="word" aria-live="polite">in</b>
+<span data-el="text">Unwind · 4:32 left</span>
+</div>

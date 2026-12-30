@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter rail: the beds of a garden</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/filter-rail.css">
+
+<div data-part="filter-rail" data-el="filter-rail">
+<button data-el="rail" type="button" aria-label="Filter"><span data-el="marks"></span><span data-el="count">All</span></button>
+<div data-el="list" popover="auto" aria-label="Filter"></div>
+<script type="application/json" data-el="data">
+{
+ "sections": [
+  {
+   "id": "beds",
+   "name": "Beds",
+   "items": [
+    {
+     "id": "trees",
+     "name": "Trees",
+     "count": 18
+    },
+    {
+     "id": "flowers",
+     "name": "Flowers",
+     "count": 24
+    },
+    {
+     "id": "herbs",
+     "name": "Herbs",
+     "count": 16
+    },
+    {
+     "id": "fruit",
+     "name": "Fruit",
+     "count": 15
+    },
+    {
+     "id": "roots",
+     "name": "Roots",
+     "count": 13
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "name": "State",
+   "items": [
+    {
+     "id": "grown",
+     "name": "Grown",
+     "count": 71
+    },
+    {
+     "id": "planned",
+     "name": "Planned",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "name": "Order",
+   "kind": "order",
+   "items": [
+    {
+     "id": "name",
+     "name": "Name",
+     "ways": [
+      "A to Z",
+      "Z to A"
+     ]
+    },
+    {
+     "id": "size",
+     "name": "Size",
+     "ways": [
+      "large first",
+      "small first"
+     ]
+    }
+   ]
+  }
+ ]
+}
+</script>
+</div>
+<p id="set"></p>
+
+<script type="module">
+import './lib/instruments/filter-rail.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('[data-part="filter-rail"]').addEventListener('partchange', e => { document.getElementById('set').textContent = JSON.stringify(e.detail.set); });
+</script>
+</body>
+</html>

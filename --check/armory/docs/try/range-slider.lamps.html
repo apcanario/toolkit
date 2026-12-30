@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range slider: lamps from 20 to 80 euros</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/range-slider.css">
+<style>
+/* a theme draws it. With no theme the browser draws the two thumbs, and this line the track */
+[data-el="low"], [data-el="high"] { background: none; }
+</style>
+
+<div data-part="range-slider" data-el="range-slider">
+<span data-el="name" id="lamp">Price</span>
+<span data-el="words"><label data-el="low-label" for="lamp-low">from</label> <output data-el="low-says" for="lamp-low" data-text="{value} €">0 €</output> <label data-el="high-label" for="lamp-high">to</label> <output data-el="high-says" for="lamp-high" data-text="{value} €">120 €</output></span>
+<div data-el="track">
+<input data-el="low" id="lamp-low" name="low" type="range" min="0" max="120" step="5" value="0" autocomplete="off">
+<input data-el="high" id="lamp-high" name="high" type="range" min="0" max="120" step="5" value="120" autocomplete="off">
+</div>
+</div>
+<ul>
+<li data-price="25">Desk lamp, 25 €</li>
+<li data-price="60">Floor lamp, 60 €</li>
+<li data-price="110">Ceiling lamp, 110 €</li>
+</ul>
+<p role="status">3 lamps</p>
+
+<script type="module">
+import './lib/range-slider.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const low = document.getElementById('lamp-low'), high = document.getElementById('lamp-high'), lamps = [...document.querySelectorAll('[data-price]')];
+document.addEventListener('input', () => { for (const lamp of lamps) lamp.hidden = +lamp.dataset.price < +low.value || +lamp.dataset.price > +high.value; });
+// said when the thumb has come to rest, and not at each step
+document.addEventListener('change', () => { document.querySelector('[role="status"]').textContent = `Lamps in the list: ${lamps.filter(lamp => !lamp.hidden).length}`; });
+</script>
+</body>
+</html>

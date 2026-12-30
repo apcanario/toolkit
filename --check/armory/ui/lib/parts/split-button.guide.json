@@ -1,0 +1,42 @@
+{
+  "part": "split-button",
+  "is": "One main action, and an arrow beside it with the other ways to do the same thing.",
+  "use_when": [
+    { "say": "most people send now, and some want it tomorrow, or with a copy", "seen": "docs/plans/ar-17/README.md, the line \"Split button\": one main action plus a menu" },
+    { "say": "a place has room for one button, and the job has three ways to end", "seen": "docs/plans/ar-17/README.md, the line \"Split button\": a split or combo form also has one main action beside it" }
+  ],
+  "not_when": [
+    { "say": "no way is more usual than the others", "instead": "menu", "why": "one button with one name opens all of them, and none looks like the right one" },
+    { "say": "there are two actions", "instead": "button", "why": "two buttons are both seen, and need one press each" },
+    { "say": "the actions are different things, as print and delete", "instead": "toolbar", "why": "a person looks for another thing under its own name, and not behind an arrow of this one" },
+    { "say": "a person sets a value, and it stays", "instead": "select", "why": "an item here does its work at once" }
+  ],
+  "app_gives": [
+    "two native buttons, the main one first, and a name for the arrow: \"Other ways to send\"",
+    "a menu with an id and a value on each item",
+    "what each one does: the click of the main button, and the value that the menu tells",
+    "while it works: the busy state on the main button, and no second answer to a click"
+  ],
+  "words": [
+    "the main button is a verb: \"Send\"",
+    "an item says the whole action, with its verb: \"Send tomorrow\"",
+    "what the main button does is not in the menu again"
+  ],
+  "examples": [
+    { "name": "send now, tomorrow, or keep it", "good": true, "markup": "split-button.send.html", "why": "one press for most people, and the others see that there is more" },
+    { "name": "delete behind the arrow of save", "good": false, "markup": "split-button.bad-other.html", "why": "it is no way to save: who looks for it does not find it, and who opens the menu can press it by mistake" }
+  ],
+  "access": [
+    "two buttons with two names: a person hears that there is more, and what kind",
+    "the menu has the name of the arrow, and the keys of each menu here",
+    "the arrow keeps the focus while it is off, so the place is not lost"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "the last way is not remembered: the main button is always the same",
+    "before the script runs the menu opens, and its place is that of the browser",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["button", "menu", "toolbar"],
+  "status": { "state": "progress", "since": "17ab22e0", "reviewed": null }
+}

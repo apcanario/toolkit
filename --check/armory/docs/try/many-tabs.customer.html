@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many tabs: ten views of a customer</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/many-tabs.css">
+
+<h1>Mill Bakery</h1>
+<div data-part="many-tabs" data-el="many-tabs">
+<div data-part="tabs" data-el="tabs" aria-label="Mill Bakery">
+<button type="button" data-el="tab" value="facts" aria-controls="of-facts" aria-selected="true">Facts</button>
+<button type="button" data-el="tab" value="people" aria-controls="of-people">People</button>
+<button type="button" data-el="tab" value="invoices" aria-controls="of-invoices">Invoices</button>
+<button type="button" data-el="tab" value="orders" aria-controls="of-orders">Orders</button>
+<button type="button" data-el="tab" value="prices" aria-controls="of-prices">Prices</button>
+<button type="button" data-el="tab" value="letters" aria-controls="of-letters">Letters</button>
+<button type="button" data-el="tab" value="deliveries" aria-controls="of-deliveries">Deliveries</button>
+<button type="button" data-el="tab" value="agreements" aria-controls="of-agreements">Agreements</button>
+<button type="button" data-el="tab" value="notes" aria-controls="of-notes">Notes</button>
+<button type="button" data-el="tab" value="history" aria-controls="of-history">History</button>
+</div>
+<button type="button" data-el="more" popovertarget="more-tabs" data-away>More</button>
+<div data-part="menu" data-el="menu" id="more-tabs" popover>
+<button type="button" data-el="item" value="facts">Facts</button>
+<button type="button" data-el="item" value="people">People</button>
+<button type="button" data-el="item" value="invoices">Invoices</button>
+<button type="button" data-el="item" value="orders">Orders</button>
+<button type="button" data-el="item" value="prices">Prices</button>
+<button type="button" data-el="item" value="letters">Letters</button>
+<button type="button" data-el="item" value="deliveries">Deliveries</button>
+<button type="button" data-el="item" value="agreements">Agreements</button>
+<button type="button" data-el="item" value="notes">Notes</button>
+<button type="button" data-el="item" value="history">History</button>
+</div>
+</div>
+<div data-el="panel" id="of-facts">A customer since 2019.</div>
+<div data-el="panel" id="of-people" hidden>Two people to write to.</div>
+<div data-el="panel" id="of-invoices" hidden>41 invoices, 2 not paid.</div>
+<div data-el="panel" id="of-orders" hidden>One order each Monday.</div>
+<div data-el="panel" id="of-prices" hidden>Prices of the year 2026.</div>
+<div data-el="panel" id="of-letters" hidden>The last letter is of May.</div>
+<div data-el="panel" id="of-deliveries" hidden>Each day at six, by the back door.</div>
+<div data-el="panel" id="of-agreements" hidden>One agreement, until 2028.</div>
+<div data-el="panel" id="of-notes" hidden>Ring before you come.</div>
+<div data-el="panel" id="of-history" hidden>The address was changed in March.</div>
+
+<script type="module">
+import './lib/many-tabs.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

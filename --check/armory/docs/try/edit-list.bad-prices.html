@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit list: prices with no names</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<div data-part="edit-list" data-el="edit-list" role="group" aria-label="Prices">
+<div data-el="row" data-value="1200"><input data-el="name" type="text" aria-label="Price of the first" value="1200"><button type="button" data-el="remove" aria-label="Remove the first"></button></div>
+<div data-el="row" data-value="900"><input data-el="name" type="text" aria-label="Price of the second" value="900"><button type="button" data-el="remove" aria-label="Remove the second"></button></div>
+</div>
+
+<script type="module">
+import './lib/edit-list.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

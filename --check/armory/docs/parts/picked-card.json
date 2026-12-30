@@ -1,0 +1,194 @@
+{
+ "part": "picked-card",
+ "group": "layout",
+ "page": "parts/picked-card.md",
+ "take": [
+  "picked-card"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "instruments/frames.js",
+  "instruments/picked-card.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/picked-card.css"
+ ],
+ "import": "import { show, close, shown } from './lib/instruments/picked-card.js';",
+ "contract": {
+  "part": "picked-card",
+  "group": "layout",
+  "source": "An app of the same person that is not public: the kind, the name, one line, the near things as tags, the actions. New here: where the focus goes and comes back to, and that a screen reader hears it one time",
+  "elements": {
+   "picked-card": "any element; it is the part, and the place in which the card stands",
+   "card": "the card itself, hidden at the start",
+   "kind": "what kind of thing it is",
+   "name": "its name: a heading of the level that the page needs",
+   "line": "one line about it",
+   "near": "the place of the tags, with an aria-label",
+   "tag": "up to six buttons with a text in each: a near thing",
+   "actions": "the place of the actions",
+   "action": "up to three buttons with a text in each",
+   "back": "the button that closes the card, with an aria-label",
+   "empty": "optional: what is there while nothing is chosen",
+   "said": "an element with role=\"status\""
+  },
+  "data": {
+   "thing": "{ id, kind, role, name, line, near, actions }: role 1 to 6 is the number of a colour of the look, and of a sign (--sign); what is left out is not there",
+   "near": "[{ id, name, role }]: the first six are shown",
+   "actions": "[{ id, name }]: the first three are shown. A look draws the first one as the main one"
+  },
+  "layout": "picked-card.css, the same in each look: the card stands at the foot of the part, 12 px from its edges, and scrolls in itself when it has no room. Kind, name and line, then the tags in rows, then the actions in one row; the way back is at the top right. Each target has 44 px. A look decides the ground of the card, the type, the tag, the action",
+  "states": {
+   "nothing chosen": "hidden on card",
+   "chosen": "data-chosen=\"<id>\" on the part; data-role on card, when the thing has one",
+   "focus": ":focus-visible on card: it can take the focus, and is no tab stop",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
+  },
+  "events": {
+   "partchange": "{ phase: \"go\", id, from, by }: a tag; nothing changes until the app calls show(). { phase: \"act\", act, id, by }: an action. { phase: \"back\", id, by }: before the card goes; preventDefault() keeps it. by: hand, key, back (the way back of a phone)"
+  },
+  "types": {
+   "names": {
+    "CardThing": "{ id: string, kind?: string, role?: Role, name: string, line?: string, near?: { id: string, name: string, role?: Role }[], actions?: { id: string, name: string }[] }"
+   },
+   "partchange": [
+    "{ phase: 'go', id: string, from: string, by: 'hand' | 'key' }",
+    "{ phase: 'act', act: string, id: string, by: 'hand' | 'key' }",
+    "{ phase: 'back', id: string, by: 'hand' | 'key' | 'back' }"
+   ],
+   "calls": {
+    "show": "(part: Element, thing: CardThing, how?: { focus?: boolean, from?: HTMLElement }) => void",
+    "close": "(part: Element) => void",
+    "shown": "(part: Element) => string | null"
+   }
+  },
+  "calls": {
+   "show(part, thing, { focus, from })": "the card of this thing, with no event. The focus goes to the card and the page does not move; from: what gets the focus back, else what had it. focus: false: the focus stays, and the live region says the thing; only when it was on a tag that goes, it is on the card",
+   "close(part)": "the card goes, with no event. The focus goes back when it was in the card",
+   "shown(part)": "the id, or null"
+  },
+  "gestures": {
+   "tap": "on a tag: the next thing. On the way back: the card goes"
+  },
+  "keys": {
+   "Tab": "the tags, the actions, the way back",
+   "Escape": "in the card: it goes, and the focus is where the choice came from. Where the browser has CloseWatcher (Chrome 126, Firefox 149, Safari 27.3) also when the focus is elsewhere, and with the way back of a phone, once show() gave the card the focus. A card that show() put there with focus: false takes no key of the page, and one that is not in the page or not seen takes none"
+  },
+  "sets": [
+   "the words of kind, name, line, tag and action",
+   "hidden on card, empty, line, tag, action and their places",
+   "role=\"group\", tabindex=\"-1\", aria-labelledby and aria-describedby on card",
+   "data-id and data-role on tag and action",
+   "the words of said, only when the focus does not go to the card"
+  ],
+  "controlled": "data-controlled: the way back only sends partchange; the app calls close()",
+  "front_draws": [
+   "the ground of the card",
+   "kind, name and line, with 4.5:1, a name of 24 px or more with 3:1",
+   "a tag with the colour or the sign of its role",
+   "the first action as the main one",
+   "the focus on the card and on each button"
+  ],
+  "library_never": [
+   "knows what chose the thing",
+   "shows the next thing itself",
+   "writes in the history of the page"
+  ]
+ },
+ "guide": {
+  "part": "picked-card",
+  "is": "What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.",
+  "use_when": [
+   {
+    "say": "a person chose one of many things, and the rest must stay in view",
+    "seen": "docs/plans/i8/cases.md, card 1: what is chosen, beside the whole"
+   },
+   {
+    "say": "a person goes from a thing to a near one, and on from there",
+    "seen": "docs/plans/i8/cases.md, card 2: from a thing to the next"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the thing has more than a line: a text, a picture, a form",
+    "instead": "sheet",
+    "why": "the card is as high as its few words; a sheet has room, and a page behind it"
+   },
+   {
+    "say": "nobody chose it: it is one of many cards in a grid",
+    "instead": "card",
+    "why": "this one takes the focus and has a way back"
+   },
+   {
+    "say": "it says that something happened",
+    "instead": "toast",
+    "why": "the card stays until a person closes it"
+   }
+  ],
+  "app_gives": [
+   "the thing as plain data",
+   "a listener that shows the next thing for a tag",
+   "a listener that lets go of the choice when the card closes",
+   "one voice: where the ball or the list says the choice itself, aria-live=\"off\" on its words",
+   "a call that closes it from the history of the page, where the browser has no signal for the way back"
+  ],
+  "words": [
+   "the kind is one noun, a group and not a sentence",
+   "the line has up to 60 letters",
+   "a tag is the name of a thing, up to 16 letters",
+   "an action is one verb"
+  ],
+  "examples": [
+   {
+    "name": "a list of plants",
+    "good": true,
+    "markup": "picked-card.plants.html",
+    "why": "the list and the card know each other by events alone; a tag goes on, and the way back ends at the plant in the list"
+   },
+   {
+    "name": "a card that asks",
+    "good": false,
+    "markup": "picked-card.bad-question.html",
+    "why": "it asks if a thing may be deleted, and one can go on without an answer: a question that must be answered is a sheet"
+   }
+  ],
+  "access": [
+   "a new thing is heard one time: by the focus on the card, or by the live region, never by both",
+   "the way back gives the focus to the thing that was chosen",
+   "the page does not move when the card comes: the app must have it in view",
+   "not tested: a person who uses it with a screen reader"
+  ],
+  "limits": [
+   "six near things and three actions; the app says which are the most important ones",
+   "in a browser with no CloseWatcher (before Chrome 126, Firefox 149, Safari 27.3) the way back of the phone does not close it by itself",
+   "a card with two rows of tags needs 300 px"
+  ],
+  "related": [
+   "card",
+   "sheet",
+   "sphere",
+   "row"
+  ],
+  "status": {
+   "state": "done",
+   "since": "0b616dc",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a list of plants",
+   "good": true,
+   "page": "try/picked-card.plants.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/picked-card.css\">\n\n<ul id=\"plants\">\n<li><button type=\"button\" value=\"rose\">Rose</button></li>\n<li><button type=\"button\" value=\"garlic\">Garlic</button></li>\n<li><button type=\"button\" value=\"apple\">Apple</button></li>\n</ul>\n<div style=\"height: 320px\">\n<div data-part=\"picked-card\" data-el=\"picked-card\">\n<p data-el=\"empty\">Tap a plant</p>\n<div data-el=\"card\" hidden>\n<p data-el=\"kind\">Kind</p>\n<h3 data-el=\"name\">Name</h3>\n<p data-el=\"line\">Line</p>\n<div data-el=\"near\" role=\"group\" aria-label=\"Near\">\n<button data-el=\"tag\" type=\"button\" hidden>1</button>\n<button data-el=\"tag\" type=\"button\" hidden>2</button>\n<button data-el=\"tag\" type=\"button\" hidden>3</button>\n<button data-el=\"tag\" type=\"button\" hidden>4</button>\n<button data-el=\"tag\" type=\"button\" hidden>5</button>\n<button data-el=\"tag\" type=\"button\" hidden>6</button>\n</div>\n<div data-el=\"actions\">\n<button data-el=\"action\" type=\"button\" hidden>1</button>\n<button data-el=\"action\" type=\"button\" hidden>2</button>\n<button data-el=\"action\" type=\"button\" hidden>3</button>\n</div>\n<button data-el=\"back\" type=\"button\" aria-label=\"Close\">×</button>\n</div>\n<p data-el=\"said\" role=\"status\">&nbsp;</p>\n</div>\n</div>\n\n<script type=\"module\">\nimport { close, show } from './lib/instruments/picked-card.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst PLANTS = {\n  rose: { kind: 'Flowers', role: 2, name: 'Rose', line: 'Flowers from June on.', near: ['garlic', 'apple'] },\n  garlic: { kind: 'Roots', role: 3, name: 'Garlic', line: 'Keeps mice away from the rose.', near: ['rose'] },\n  apple: { kind: 'Trees', role: 1, name: 'Apple', line: 'Two of them, planted in 1998.', near: ['rose', 'garlic'] },\n};\nconst list = document.getElementById('plants'), card = document.querySelector('[data-part=\"picked-card\"]');\nconst thing = id => ({ ...PLANTS[id], id, near: PLANTS[id].near.map(id => ({ id, name: PLANTS[id].name, role: PLANTS[id].role })), actions: [{ id: 'water', name: 'Water' }, { id: 'move', name: 'Move' }] });\nconst choose = id => { for (const b of list.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id); };\n\nlist.addEventListener('click', e => { const id = e.target.value; if (id) { choose(id); show(card, thing(id), { from: e.target }); } });\ncard.addEventListener('partchange', e => {\n  const { phase, id, act } = e.detail;\n  if (phase === 'go') { choose(id); show(card, thing(id)); }\n  if (phase === 'back') choose(null);\n  if (phase === 'act' && act === 'move') { choose(null); close(card); }\n});\n</script>"
+  },
+  {
+   "name": "a card that asks",
+   "good": false,
+   "page": "try/picked-card.bad-question.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/picked-card.css\">\n\n<div style=\"height: 320px\">\n<div data-part=\"picked-card\" data-el=\"picked-card\">\n<p data-el=\"empty\">Tap a plant</p>\n<div data-el=\"card\" hidden>\n<p data-el=\"kind\">Kind</p>\n<h3 data-el=\"name\">Name</h3>\n<p data-el=\"line\">Line</p>\n<div data-el=\"near\" role=\"group\" aria-label=\"Near\">\n<button data-el=\"tag\" type=\"button\" hidden>1</button>\n<button data-el=\"tag\" type=\"button\" hidden>2</button>\n<button data-el=\"tag\" type=\"button\" hidden>3</button>\n<button data-el=\"tag\" type=\"button\" hidden>4</button>\n<button data-el=\"tag\" type=\"button\" hidden>5</button>\n<button data-el=\"tag\" type=\"button\" hidden>6</button>\n</div>\n<div data-el=\"actions\">\n<button data-el=\"action\" type=\"button\" hidden>1</button>\n<button data-el=\"action\" type=\"button\" hidden>2</button>\n<button data-el=\"action\" type=\"button\" hidden>3</button>\n</div>\n<button data-el=\"back\" type=\"button\" aria-label=\"Close\">×</button>\n</div>\n<p data-el=\"said\" role=\"status\">&nbsp;</p>\n</div>\n</div>\n\n<script type=\"module\">\nimport { show } from './lib/instruments/picked-card.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nshow(document.querySelector('[data-part=\"picked-card\"]'), { id: 'delete', kind: 'Question', name: 'Delete the rose?', line: 'It does not come back.', actions: [{ id: 'yes', name: 'Yes' }, { id: 'no', name: 'No' }] }, { focus: false });\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"picked-card\" data-el=\"picked-card\">\n<p data-el=\"empty\">Tap a plant</p>\n<div data-el=\"card\" hidden>\n<p data-el=\"kind\">Kind</p>\n<h3 data-el=\"name\">Name</h3>\n<p data-el=\"line\">Line</p>\n<div data-el=\"near\" role=\"group\" aria-label=\"Near\">\n<button data-el=\"tag\" type=\"button\" hidden>1</button>\n<button data-el=\"tag\" type=\"button\" hidden>2</button>\n<button data-el=\"tag\" type=\"button\" hidden>3</button>\n<button data-el=\"tag\" type=\"button\" hidden>4</button>\n<button data-el=\"tag\" type=\"button\" hidden>5</button>\n<button data-el=\"tag\" type=\"button\" hidden>6</button>\n</div>\n<div data-el=\"actions\">\n<button data-el=\"action\" type=\"button\" hidden>1</button>\n<button data-el=\"action\" type=\"button\" hidden>2</button>\n<button data-el=\"action\" type=\"button\" hidden>3</button>\n</div>\n<button data-el=\"back\" type=\"button\" aria-label=\"Close\">×</button>\n</div>\n<p data-el=\"said\" role=\"status\">&nbsp;</p>\n</div>"
+}

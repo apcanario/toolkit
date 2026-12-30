@@ -1,0 +1,49 @@
+{
+  "part": "right-click",
+  "is": "The menu of a thing opens where the mouse is, with a right click, a key or a hold.",
+  "use_when": [
+    { "say": "a person works through a long list with the mouse, and does something with many of its lines", "seen": "docs/plans/ar-17/README.md, the line \"Menu on right click\": opens a menu of actions for the thing under the pointer" },
+    { "say": "each row of a table has a menu at its end, and the mouse is far from there", "seen": "docs/plans/ar-17/README.md, the line \"Menu on right click\": the same items as the row menu" },
+    { "say": "an app on a desktop, where people know the right click from other programs", "seen": "WAI-ARIA pattern menubar" }
+  ],
+  "not_when": [
+    { "say": "no button in the thing opens the same menu", "instead": "menu", "why": "nobody sees that a right click does something. Write the button first; then this component comes round it" },
+    { "say": "a hold does one single thing, and opens no menu", "instead": "long-press", "why": "it says that a thing was held, and the app does the rest" },
+    { "say": "a person marks many things first, and then acts on all of them", "instead": "toolbar", "why": "the menu here is of one thing alone" },
+    { "say": "there is one action", "instead": "button", "why": "a menu with one item is a tap too many" },
+    { "say": "the things are links or pictures that a person wants to save, copy or open in a new window", "instead": "none", "why": "for these the menu of the browser is the better one, and people miss it" }
+  ],
+  "app_gives": [
+    "a menu, and in each thing a button that opens it, always in sight",
+    "a value on each button, and a name that says which thing: \"Actions for Rent for March\"",
+    "one listener for partchange on the component: detail.thing and detail.value. It hears the button, the mouse, the key and the finger",
+    "for an item that is not for each thing: aria-disabled on it, written when the event with open: true comes",
+    "to get the most out of it: put it round a work table and write data-el=\"thing\" on each row, and nothing else changes"
+  ],
+  "words": [
+    "the words of the menu, with the most frequent action first: it stands next to the mouse",
+    "what cannot be taken back stands last, after a line",
+    "say one time, in a help text or a first use, that a right click opens it"
+  ],
+  "examples": [
+    { "name": "three files", "good": true, "markup": "right-click.files.html", "why": "a right click, the key, a hold and the button open the same menu, and one line of code hears all four" },
+    { "name": "a right click and no button", "good": false, "markup": "right-click.bad-only-way.html", "why": "nothing shows that there is a menu. A person with a keyboard cannot come to it, so the library opens none and the browser shows its own" }
+  ],
+  "access": [
+    "the button is the way for all: the keyboard, a screen reader, a person who cannot hold still",
+    "by key the menu opens at what has the focus, and the focus goes back to there",
+    "the menu has the name of the button, so one hears which thing it is for",
+    "the menu of the browser is never lost: one more key held with the right button brings it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "one thing at a time: it does not know which others are marked",
+    "a Mac has no key for it: there the button is the way by keyboard",
+    "it does not open on an empty place between the things",
+    "on a touch screen the words of a thing cannot be marked, for a hold opens the menu",
+    "the finger was tried in Chromium on a computer, with a hand that the test plays: not on a real phone, and not in Safari",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["menu", "work-table", "long-press"],
+  "status": { "state": "progress", "since": "f454e9a1", "reviewed": null }
+}

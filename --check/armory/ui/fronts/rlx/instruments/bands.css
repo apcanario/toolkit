@@ -1,0 +1,10 @@
+/* The wall of bricks of components.css: each brick its colour, warm at the top and cold at the foot. A brick that is hit shows its light rim, and one under a finger goes white. */
+.x-strip { --bands-pad: 0px; --bands-gap: 9px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-strip { padding: 3px; } .x-band { --e: color-mix(in srgb, var(--f) 45%, var(--shade-target)); padding: 0 15px 3px; border: 0; border-radius: 0; background: var(--f); color: var(--on-body); font: 400 var(--t15)/1 var(--font); cursor: pointer; box-shadow: inset 0 3px color-mix(in srgb, var(--f) 45%, #fff), 0 -3px var(--e), 0 3px var(--e), -3px 0 var(--e), 3px 0 var(--e); }
+.x-band { --f: var(--brick-2); } .x-band:nth-child(n+2) { --f: var(--brick-3); } .x-band:nth-child(n+3) { --f: var(--brick-4); } .x-band:nth-child(n+4) { --f: var(--brick-5); } .x-band:nth-child(n+5) { --f: var(--brick-6); } .x-band:nth-child(n+6) { --f: var(--brick-7); } .x-band:nth-child(n+7) { --f: var(--brick-9); } .x-band:nth-child(n+8) { --f: var(--brick-8); } .x-band:last-child { font-size: var(--t2); }
+.x-oct { font-size: var(--t1); margin-top: .6em; } .x-band::after { box-shadow: inset 0 0 0 6px var(--sun); } .x-band[data-hit="app"]::after { box-shadow: none; border: 6px dotted var(--sun); }
+.x-band[data-down] { background: var(--white); } .x-band:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; z-index: 1; } .x-band:disabled { background: none; box-shadow: none; outline: 3px dotted color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: -3px; color: var(--ink); }

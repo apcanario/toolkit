@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App message: an offer over the whole app</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/app-message.css">
+<style>body { margin: 0; } [data-part="app-message"] { background: #101014; color: #fff; } [data-el="words"] { padding: 10px 16px; } [data-el="message"] button { min-width: 44px; min-height: 44px; color: inherit; background: none; border: 1px solid; }</style>
+<div data-part="app-message" data-el="app-message">
+<div data-el="message" data-kind="info" data-is="on"><div data-el="body"><div data-el="words"><p data-el="title">Try our new reports!</p><p data-el="text">Twenty percent off until Sunday.</p></div></div><button type="button" data-el="shut" aria-label="Close">×</button></div>
+</div>
+<main><h1>Orders</h1></main>
+<script type="module">
+  import "./lib/app-message.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>
+</body>
+</html>

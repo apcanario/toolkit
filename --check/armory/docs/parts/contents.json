@@ -1,0 +1,160 @@
+{
+ "part": "contents",
+ "group": "navigation",
+ "page": "parts/contents.md",
+ "take": [
+  "contents"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "contents.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "contents",
+  "group": "navigation",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:121 (barState), :145 (inView) and :147",
+  "elements": {
+   "contents": "any element round the links, best a nav or an ol with a name; it is the part",
+   "link": "an a with href=\"#<id of the place>\", in the order of the page, 2 or more",
+   "pane": "optional: what scrolls, when it is not the page: any element round the places"
+  },
+  "order": {
+   "link": "as one reads: the order of the places"
+  },
+  "takes": {
+   "data-at": "which one is read, from 1. The app or a reader writes it",
+   "data-follow": "the scroll says which one. After a change of it: sync(part)",
+   "data-under": "optional: the id of what covers the head of the page, a bar that stays. Not needed when the list is in an element data-el=\"bar\"",
+   "data-line": "optional: where the line is, as a part of the height of the window, or of the pane: \"40%\" marks a place when it is near the middle. Without it the line is 40 px under what covers the head. With it data-under says nothing",
+   "data-current": "optional: the word for aria-current, \"step\" or \"location\"; else \"true\""
+  },
+  "states": {
+   "rest": "",
+   "current": "link[aria-current]",
+   "hover": ":hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{at, link, by: \"scroll\"}, before the change. Not when the app writes data-at"
+  },
+  "types": {
+   "partchange": [
+    "{ at: number, link: HTMLAnchorElement, by: 'scroll' }"
+   ]
+  },
+  "keys": {
+   "Enter": "native, on a link"
+  },
+  "sets": [
+   "aria-current on the links",
+   "data-at"
+  ],
+  "controlled": "the app writes aria-current; the library sends nothing",
+  "front_draws": [
+   "current in more than its colour",
+   "a place that is not under the bar when one goes to it: scroll-margin-top on the headings",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "makes the list from the headings: the app writes it, so it is there with no script",
+   "scrolls the page",
+   "changes the address"
+  ]
+ },
+ "guide": {
+  "part": "contents",
+  "is": "A list of links to the places of one page, that marks the place where a person reads.",
+  "use_when": [
+   {
+    "say": "a long page has headings, and a person jumps between them",
+    "seen": "docs/plans/2026-12-23-components.md, The page: breadcrumbs, contents: sees the place; jumps to a heading"
+   },
+   {
+    "say": "the list stands beside the text and goes with it",
+    "seen": "learning kit/shell.js: inView() and barState(), the outline of a unit while the whole unit scrolls, at 9daef92"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the links go to other pages",
+    "instead": "drawer",
+    "why": "this component measures places of the page that is shown"
+   },
+   {
+    "say": "one place is shown at a time",
+    "instead": "tabs",
+    "why": "a scroll has nothing to follow then; for a text with an order take a reader"
+   },
+   {
+    "say": "it is a way back up through the pages",
+    "instead": "native:nav",
+    "why": "breadcrumbs are links and need no code"
+   }
+  ],
+  "app_gives": [
+   "the links with the words of the headings, in the order of the page",
+   "an id on each heading",
+   "what covers the head of the page, when something does"
+  ],
+  "words": [
+   "the words of the link are the words of the heading, or the first part of them",
+   "a name for the list: \"On this page\""
+  ],
+  "examples": [
+   {
+    "name": "on this page",
+    "good": true,
+    "markup": "contents.on-this-page.html",
+    "why": "scroll, and the mark goes along; the links work with no script"
+   },
+   {
+    "name": "a list of other pages",
+    "good": false,
+    "markup": "contents.bad-pages.html",
+    "why": "no place of this page has these ids, so nothing is ever marked"
+   }
+  ],
+  "access": [
+   "a screen reader hears which link is the place, and is not told while the page scrolls",
+   "the links are native, so each way to go to a place works"
+  ],
+  "limits": [
+   "one app has it",
+   "in a shadow root it follows a pane that scrolls, and not the page itself",
+   "a last place that is too short never gets to the head of the page, so the one before it stays marked"
+  ],
+  "related": [
+   "reader",
+   "drawer",
+   "tabs"
+  ],
+  "status": {
+   "state": "done",
+   "since": "12b62dc",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "on this page",
+   "good": true,
+   "page": "try/contents.on-this-page.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\nbody { display: grid; grid-template-columns: 160px 1fr; gap: 24px; }\nnav a { display: block; padding: 10px 0 10px 10px; border-left: 3px solid transparent; }\nnav a[aria-current] { border-left-color: currentColor; font-weight: 700; }\nmain { height: 20rem; overflow: auto; }\nsection { min-height: 20rem; }\n</style>\n\n<nav data-part=\"contents\" data-el=\"contents\" data-follow aria-label=\"On this page\">\n<a data-el=\"link\" href=\"#take\">Take the files</a>\n<a data-el=\"link\" href=\"#write\">Write the markup</a>\n<a data-el=\"link\" href=\"#draw\">Draw it</a>\n</nav>\n<main tabindex=\"0\" aria-label=\"The text\">\n<section><h2 id=\"take\">Take the files</h2><p>One command brings them, with a lock.</p></section>\n<section><h2 id=\"write\">Write the markup</h2><p>A name on the component, a name on each element.</p></section>\n<section><h2 id=\"draw\">Draw it</h2><p>The state is in attributes.</p></section>\n</main>\n\n<script type=\"module\">\nimport './lib/contents.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "a list of other pages",
+   "good": false,
+   "page": "try/contents.bad-pages.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<nav data-part=\"contents\" data-el=\"contents\" data-follow aria-label=\"Pages\">\n<a data-el=\"link\" href=\"/install\">Install</a>\n<a data-el=\"link\" href=\"/looks\">Themes</a>\n</nav>\n<main><h1>Home</h1></main>\n\n<script type=\"module\">\nimport './lib/contents.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<nav data-part=\"contents\" data-el=\"contents\" data-at=\"1\" data-follow aria-label=\"On this page\"><a data-el=\"link\" href=\"#c-land\">The land</a><a data-el=\"link\" href=\"#c-river\">The river</a><a data-el=\"link\" href=\"#c-city\">The city</a></nav>\n<div data-el=\"pane\" tabindex=\"0\" role=\"region\" aria-label=\"The text\">\n<h3 id=\"c-land\">The land</h3><p>Two hills and a plain between them.</p>\n<h3 id=\"c-river\">The river</h3><p>It floods in the third month of each year, and the plain is a lake for nine days.</p>\n<h3 id=\"c-city\">The city</h3><p>Its walls are older than its name. Nobody knows who was here before.</p>\n</div>"
+}

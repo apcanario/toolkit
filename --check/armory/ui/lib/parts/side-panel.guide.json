@@ -1,0 +1,106 @@
+{
+  "part": "side-panel",
+  "is": "More about one thing at the side, while the page beside it stays in use.",
+  "use_when": [
+    {
+      "say": "a person goes through a list and looks at one row after the other",
+      "seen": "docs/plans/ar-17/README.md, the line \"Panel at the right that leaves the page in use\": Panel from the right side for details or a short task, while the page stays in view"
+    },
+    {
+      "say": "a short task needs what stands in the page: a note about what one reads there",
+      "seen": "docs/plans/ar-17/plan.md, slice 5: the panel leaves the page in use"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person must answer before anything goes on",
+      "instead": "dialog",
+      "why": "nobody has to look at a panel: the page beside it goes on"
+    },
+    {
+      "say": "the page is needed only when the box is closed again, on each screen",
+      "instead": "sheet",
+      "why": "it covers the page, and gives the task all of the room"
+    },
+    {
+      "say": "a line or two are enough",
+      "instead": "disclosure",
+      "why": "they open under their row, and nothing gets narrower"
+    },
+    {
+      "say": "what is in it has links from page to page",
+      "instead": "trail-reader",
+      "why": "that one knows the way back, and the place in each page"
+    },
+    {
+      "say": "it is the way through the app",
+      "instead": "side-nav",
+      "why": "that one is always there, and says which page is open"
+    },
+    {
+      "say": "it is settings that one filters a list with",
+      "instead": "facets",
+      "why": "it counts what is left, and writes it for an address"
+    },
+    {
+      "say": "the details are as long as a page, or somebody sends their address",
+      "instead": "link",
+      "why": "a page has an address and the whole width"
+    }
+  ],
+  "app_gives": [
+    "one frame with the page and the panel in it, and nothing else",
+    "what is in the panel: write it in partchange, for the row in item",
+    "at which width there is room for both",
+    "an id for each row that opens it, when the list is drawn again",
+    "what happens to words that were typed when another row takes the panel over: keep them, or say no",
+    "a table or a list that still works when it gets narrower"
+  ],
+  "words": [
+    "the heading is the name of the thing, the same as in its row",
+    "the act says what it does with that thing: \"Write to them\"",
+    "no word for the cross but its name for a screen reader: \"Close\""
+  ],
+  "examples": [
+    {
+      "name": "customers, one after the other",
+      "good": true,
+      "markup": "side-panel.customers.html",
+      "why": "press a row and then another one: the panel changes and the list never goes away"
+    },
+    {
+      "name": "a question at the side",
+      "good": false,
+      "markup": "side-panel.bad-question.html",
+      "why": "it asks if something may be deleted, and nothing stops the person from going on: a question belongs into a dialog"
+    }
+  ],
+  "access": [
+    "a screen reader hears a dialog with the name of its heading, and still finds the page beside it",
+    "a row says that it opens something, and if it is open now",
+    "who closes it with a key is back at the row that they came from",
+    "where there is no room beside the page it holds the focus, so nobody is lost behind it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "the focus goes into the panel with each row: who only wants to look goes back with one key",
+    "nothing says aloud that the words in it changed while the focus is in the page",
+    "a person cannot drag it wider",
+    "in a shadow root the page behind can still scroll when it lies over it: write the rule of side-panel.css for the page yourself",
+    "with no script it does not open",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "list-to-select",
+    "open-rows",
+    "two-panes",
+    "dialog",
+    "sheet",
+    "trail-reader"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "99e57a7a",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload: a file is refused, and nobody says why</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/upload.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="upload"] { max-width: 420px; }
+[data-el="area"] { display: grid; place-items: center; min-height: 88px; border: 1px dashed; }
+[data-el="area"][data-over] { border-style: solid; background: #ddd; color: #000; }
+[data-el="area"]:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+[data-el="again"], [data-el="remove"] { min-width: 44px; min-height: 44px; }
+</style>
+
+<main>
+<div data-part="upload" data-el="upload" data-most="5000000">
+<div data-part="field" data-el="field">
+<label data-el="label" for="bills">Bills</label>
+<div data-el="area"><input data-el="input" id="bills" type="file" multiple accept=".pdf,image/*"><label data-el="call" for="bills">Choose files, or drop them here</label></div>
+<p data-el="hint">PDF or picture, up to 5 MB. At most 3 files</p>
+</div>
+<p data-el="full" role="status" data-text="There is room for 3 files. Left out: {count}"></p>
+<ul data-el="rows" aria-label="Files" hidden>
+<li data-el="row" hidden><div data-part="progress" data-el="progress"><span data-el="label"></span> <span data-el="value"></span> <progress data-el="bar" max="100" value="0" hidden></progress><p data-el="said" role="status"><span data-el="start" hidden><span data-el="of"></span> On its way</span><span data-el="done" hidden><span data-el="of"></span> Is here</span><span data-el="failed" hidden><span data-el="of"></span> <span data-el="why"></span></span></p></div><span data-el="size"></span> <button type="button" data-el="again" aria-label="Try again" hidden>↻</button> <button type="button" data-el="remove" aria-label="Remove">✕</button></li>
+<li data-el="row" hidden><div data-part="progress" data-el="progress"><span data-el="label"></span> <span data-el="value"></span> <progress data-el="bar" max="100" value="0" hidden></progress><p data-el="said" role="status"><span data-el="start" hidden><span data-el="of"></span> On its way</span><span data-el="done" hidden><span data-el="of"></span> Is here</span><span data-el="failed" hidden><span data-el="of"></span> <span data-el="why"></span></span></p></div><span data-el="size"></span> <button type="button" data-el="again" aria-label="Try again" hidden>↻</button> <button type="button" data-el="remove" aria-label="Remove">✕</button></li>
+<li data-el="row" hidden><div data-part="progress" data-el="progress"><span data-el="label"></span> <span data-el="value"></span> <progress data-el="bar" max="100" value="0" hidden></progress><p data-el="said" role="status"><span data-el="start" hidden><span data-el="of"></span> On its way</span><span data-el="done" hidden><span data-el="of"></span> Is here</span><span data-el="failed" hidden><span data-el="of"></span> <span data-el="why"></span></span></p></div><span data-el="size"></span> <button type="button" data-el="again" aria-label="Try again" hidden>↻</button> <button type="button" data-el="remove" aria-label="Remove">✕</button></li>
+</ul>
+</div>
+</main>
+
+<script type="module">
+import './lib/field.js';
+import './lib/progress.js';
+import './lib/upload.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

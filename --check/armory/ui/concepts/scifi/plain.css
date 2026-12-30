@@ -1,0 +1,100 @@
+/* The plain set of scifi, in the grammar of rings: select, checkbox, radio, link, danger, search, alert, table. A mark at rest is thin and open; a mark that is on is heavy, closed and red.
+   Danger: the edge is cut in teeth, in the warning colour, and the words have the warning sign. It is no ring and it is not red, so it cannot say "on"; nothing else in this look has teeth. */
+.p-ground { position: relative; }
+.p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; font: 450 15px/1.45 var(--face); letter-spacing: 0; color: var(--words); }
+.plain :where(p, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; font: inherit; } :where(.plain legend) { margin: 0; padding: 0; font: inherit; }
+
+.p-hint { font-size: 14px; line-height: 1.35; color: var(--words); }
+
+/* ---- Select and search: the line of the group "Form" in components.css (label, input, error), with a sign in it ---- */
+.p-hold { isolation: isolate; position: relative; display: grid; align-items: center; }
+.p-hold > * { grid-area: 1 / 1; } .p-hold > :not(.p-in) { z-index: 3; } /* some looks lift an input that has the focus */
+.form-line > .p-hold > .p-in {  width: 100%; margin: 0; padding-inline: 12px 48px; text-align: start; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.p-find { padding-inline-start: calc(12px + 26px) !important; }
+.p-lens { justify-self: start; width: 16px; height: 16px; margin: 0; margin-inline-start: 13px; pointer-events: none; background: var(--rest); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='auto'%3E%3Cpath d='M6.5 0a6.5 6.5 0 1 0 3.9 11.7l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 6.5 0zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z'/%3E%3C/svg%3E") 50% / contain no-repeat; }
+.p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; }
+.p-pick option { background: var(--solid); color: var(--words); }
+.p-pick:has(option[value=""]:checked) { font-style: italic; }
+.p-open { justify-self: end; width: 14px; height: 14px; margin: 0; margin-inline-end: 17px; pointer-events: none; background: var(--rest); clip-path: polygon(0 26%, 12% 14%, 50% 54%, 88% 14%, 100% 26%, 50% 80%);  } .p-pick:disabled + .p-open { opacity: .4; }
+
+.p-clear { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; color: var(--hi); cursor: pointer; }
+.p-cross { width: 14px; height: 14px; background: currentColor; clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
+.p-clear:active { color: var(--live); } .p-clear:focus-visible { outline: 2px solid var(--hi); outline-offset: -5px; }
+@media (hover: hover) { .p-clear:hover:not(:active) .p-cross { scale: 1.3; } }
+
+/* ---- Checkbox and radio: the mark, and the words that can be tapped with it ---- */
+.p-set > legend { margin-bottom: 4px; font: var(--caps); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); }
+.p-words { color: var(--hi); }
+.p-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+
+.p-row:has([data-all]) ~ .p-row { margin-inline-start: 38px; }
+/* a box has four corners that stand apart, a radio two arcs; on, both are closed, heavy and red. "Some of them" is red and still open at its two sides */
+.p-mark { --c: var(--rest); --h: linear-gradient(var(--c), var(--c)); -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; cursor: inherit; border: 0; border-radius: 0; color: var(--hi); transition: background-color var(--near);
+  background: var(--h) 0 0 / 9px 2px, var(--h) 100% 0 / 9px 2px, var(--h) 0 100% / 9px 2px, var(--h) 100% 100% / 9px 2px, var(--h) 0 0 / 2px 9px, var(--h) 100% 0 / 2px 9px, var(--h) 0 100% / 2px 9px, var(--h) 100% 100% / 2px 9px, var(--veil); background-repeat: no-repeat; }
+.p-mark::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(6% 54%, 20% 40%, 40% 60%, 80% 16%, 94% 30%, 40% 88%); opacity: 0; }
+.p-mark:checked { border: 4px solid var(--live); background: var(--ember); box-shadow: 0 0 10px 1px var(--halo); } .p-mark:checked::before { opacity: 1; }
+.p-mark[type="checkbox"]:indeterminate { border: solid var(--live); border-width: 4px 0; background: var(--ember); } .p-mark[type="checkbox"]:indeterminate::before { opacity: 1; clip-path: inset(5.5px 1px); }
+.p-mark[type="radio"] { border-radius: 50%; } .p-mark[type="radio"]:not(:checked) { border: 2px solid; border-color: transparent var(--c); background: var(--veil) padding-box; }
+.p-mark[type="radio"]:checked { border-width: 5px; } .p-mark[type="radio"]::before { width: 8px; height: 8px; border-radius: 50%; clip-path: none; }
+
+.p-row:active:not(:has(:disabled)) .p-mark { --c: var(--live); background-color: var(--ember); }
+.p-mark:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
+.p-row:has(:disabled) { cursor: default; opacity: .5; } .p-mark:disabled:not(:checked, :indeterminate) { border: 1.8px dashed var(--rest); background: none; } .p-mark:disabled { box-shadow: none; }
+@media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark { box-shadow: 0 0 0 2px var(--air), 0 0 0 3.5px var(--rest); } .p-row:hover:not(:has(:disabled)) .p-words { text-decoration: underline 1.5px var(--rest); text-underline-offset: 4px; } }
+
+/* ---- Link ---- */
+.p-link { color: var(--hi); text-decoration: underline 1.8px var(--rest); text-underline-offset: 4px; }
+.p-link:is(:visited, [data-visited]) { color: var(--words); text-decoration-color: var(--words); } .p-link[data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.p-links { gap: 0 !important; } .p-links > p { margin-bottom: 4px !important; line-height: 1.75 !important; }
+.p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: var(--rest); clip-path: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%); }
+.p-link:active { background: var(--ember); text-decoration-color: var(--live); } .p-link:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; } .p-link:not(.p-alone):focus-visible { outline-offset: 0; }
+@media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 3px; } }
+
+/* ---- Danger: what goes away, the way back, and the act at the other side ---- */
+.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
+/* side by side they stand at the two ends; with no room for that they are under each other, equally wide */
+.p-danger > button { flex: 1 1 auto; justify-content: center; width: auto; max-width: 250px; overflow-wrap: anywhere; min-height: 48px; margin: 0; padding: 0 14px; text-align: center; }
+.p-danger > .p-keep { min-height: 52px; font-size: 14px; }
+
+/* the teeth stand on a line, above and under the words, a whole number of them at each width */
+.p-act { --c: var(--warn); --h: linear-gradient(var(--c), var(--c)); position: relative; font: 550 15px/1.2 var(--face); letter-spacing: 0; text-transform: none; cursor: pointer; color: var(--warn); border: 0; border-radius: 0;
+  background: var(--h) 0 8px / 100% 2px no-repeat, var(--h) 0 calc(100% - 8px) / 100% 2px no-repeat, var(--h) 0 50% / 2px calc(100% - 16px) no-repeat, var(--h) 100% 50% / 2px calc(100% - 16px) no-repeat; }
+/* one tooth is one piece, and the first pixel is cut off: there a browser lets the foot of a piece shine through */
+.p-act::after { content: ""; position: absolute; inset: 0; pointer-events: none; clip-path: inset(1px 0); background: conic-gradient(from 135deg at 50% 0, var(--c) 90deg, transparent 0) 0 0 / 16px 8.5px round no-repeat, conic-gradient(from -45deg at 50% 100%, var(--c) 90deg, transparent 0) 0 100% / 16px 8.5px round no-repeat; }
+.p-danger > .p-act { min-height: 56px; padding: 12px 14px; }
+.p-act::before { content: "!"; display: inline-grid; place-content: end center; width: 19px; height: 17px; margin-inline-end: 8px; vertical-align: -3px; font: 600 12px/14px var(--face); color: var(--on-flag); background: var(--flag); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.p-act:active:not(:disabled) { color: var(--on-flag); background-color: var(--flag); --c: var(--on-flag); } .p-act:active:not(:disabled)::before { color: var(--flag); background: var(--on-flag); } .p-act:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
+.p-act:disabled { cursor: default; opacity: .5; background: none; border: 1.8px dotted var(--warn); } .p-act[aria-busy="true"] { cursor: progress; background: none; border: 1.8px dashed var(--warn); } .p-act:is(:disabled, [aria-busy="true"])::after { content: none; }
+@media (hover: hover) { .p-act:hover:not(:active, :disabled, [aria-busy="true"]) { background-color: color-mix(in srgb, var(--flag) 16%, transparent); } }
+
+/* ---- Alert: each kind has a sign with a form of its own; the title says it too ---- */
+.p-alerts { gap: 8px !important; }
+.p-alert { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-items: start; padding: 10px 12px; background: var(--veil); border: 0; box-shadow: inset 0 -1px 0 var(--soft); }
+.p-alert > p { grid-column: 2; } .p-alert > .p-title { font: 550 16px/1.35 var(--face); color: var(--hi); letter-spacing: 0; text-transform: none; }
+.p-sign { grid-area: 1 / 1 / 3 / 2; display: block; width: 24px; height: 24px; margin: 0; fill: currentColor; stroke: none; overflow: visible; color: var(--val); } .p-sign path { fill: currentColor; stroke: none; }
+.p-warning > .p-sign { color: var(--warn); }
+/* what went wrong has the stripes of all that is wrong, and no red: red says "on" */
+.p-fault { padding-inline-start: 18px; background: repeating-linear-gradient(135deg, var(--warn) 0 5px, transparent 5px 10px) 0 0 / 7px 100% no-repeat, var(--veil); box-shadow: inset 0 0 0 1.8px var(--warn); } .p-fault:dir(rtl) { background-position: 100% 0, 0 0; } .p-fault > .p-sign { color: var(--warn); }
+
+/* ---- Table: the box is the tile. The head and the names have a ground, and the rows go under them ---- */
+.p-ground > .p-table { position: absolute; inset: 0; font: 450 15px/1.45 var(--face); letter-spacing: 0; color: var(--words); overflow: auto; background: var(--solid); }
+/* the head and the names lie over the edge of the box, so its focus mark is drawn over all of it */
+.p-table:focus-visible { outline: 0; }
+.p-ground:has(> .p-table:focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: 2px; border: 3px solid var(--hi); border-radius: inherit; pointer-events: none; }
+.p-grid caption { padding: 14px 16px 8px; font: 300 22px/1.3 var(--face); letter-spacing: 0; text-transform: none; color: var(--hi); }
+.p-grid :is(th, td) { height: 44px; padding: 0 14px; font-weight: inherit; background: var(--solid); border-bottom: 1px solid var(--faint); } .p-grid tbody th { color: var(--hi); }
+.p-grid :is(tbody, tfoot) tr > :first-child { padding-inline-start: 16px;  }
+.p-grid thead tr { background: var(--solid); }
+.p-grid thead th { padding: 0; background: var(--solid); border-bottom: 2px solid var(--rest); } .p-grid thead th[aria-sort] { border-bottom: 4px solid var(--live); } .p-grid tfoot :is(th, td) { border-bottom: 0; border-top: 1.5px solid var(--rest); color: var(--hi); font-weight: 550; }
+.p-grid button { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 0; background: none; color: var(--hi); font: 500 14px/1.2 var(--face); letter-spacing: 0; text-transform: none; text-align: start; cursor: pointer; }
+.p-grid tr > :first-child button { padding-inline-start: 16px; } .p-grid [data-number] button { flex-direction: row-reverse; }
+/* two small signs: it can be sorted. One large sign: it is, and it points to where the numbers get larger */
+.p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: var(--rest); clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); }
+.p-grid [aria-sort] button::after { width: 12px; height: 11px; background: var(--live); clip-path: polygon(50% 0, 100% 100%, 0 100%); } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
+.p-grid [aria-sort] button { font-weight: 600; }
+.p-grid button:active { background: var(--ember); } .p-grid button:focus-visible { outline: 2px solid var(--hi); outline-offset: -5px; }
+@media (hover: hover) { .p-grid button:hover:not(:active) { text-decoration: underline 1.5px var(--rest); text-underline-offset: 4px; } }
+/* on a small phone longer words of another language still have their place */
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-alert { padding-block: 5px; } }

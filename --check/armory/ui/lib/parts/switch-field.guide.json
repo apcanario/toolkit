@@ -1,0 +1,47 @@
+{
+  "part": "switch-field",
+  "is": "A setting in a form that is on or off, and is saved when the form is sent.",
+  "use_when": [
+    { "say": "a form has a setting that stays on or off after it is saved, among fields that are saved with it", "seen": "docs/plans/ar-17/README.md, the line \"Switch\": its value does not go out with a form" },
+    { "say": "\"on\" and \"off\" are the words that a person would say for it", "seen": "WAI-ARIA pattern switch" }
+  ],
+  "not_when": [
+    { "say": "it works at once, with nothing to save", "instead": "switch", "why": "a person who turns it on looks for what changed; that one tells the app at each turn" },
+    { "say": "a person agrees to something, or ticks what is true", "instead": "checkbox", "why": "\"I have read it\" is ticked, and not turned on" },
+    { "say": "a person picks some of a list", "instead": "checkbox", "why": "a list of ticks is read faster, and one box can lead the others" },
+    { "say": "the two values have names of their own", "instead": "radio", "why": "\"By post\" and \"by hand\": nobody can say which of them is \"on\", and both go out with the form" }
+  ],
+  "app_gives": [
+    "a name for the input, and checked when it is on at the start",
+    "a button that saves the form, in view near it",
+    "on the server: no entry with that name means off",
+    "a fieldset with a legend round two or more that belong together",
+    "to get the most out of it: put the likely state in, and say in the hint what one gets when it is on",
+    "to get the most out of it: take only this one or only `switch` on one page, so that nobody has to ask what is saved already"
+  ],
+  "words": [
+    "the name says what is there when it is on: \"Send me a message\"",
+    "the name is the same in both states: no \"on\" or \"off\" in it",
+    "no \"not\" in the name: \"No messages\", off, is a riddle"
+  ],
+  "examples": [
+    { "name": "two settings of a parcel, and Save", "good": true, "markup": "switch-field.parcel.html", "why": "each name says what one gets, and the line under the form says what was sent" },
+    { "name": "a setting that one would see at once", "good": false, "markup": "switch-field.bad-at-once.html", "why": "the page could turn dark at the press; a person who sees nothing change thinks that it is broken. Take switch" }
+  ],
+  "access": [
+    "it is heard as a switch with its name, on or off",
+    "all of the line can be pressed, so it is easy to hit",
+    "the hint and the error are heard with it",
+    "the theme shows on and off with no colour: the front check asks for it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "off sends nothing with the form, as a checkbox does",
+    "a drag of the thumb does nothing: it is a press",
+    "it cannot be read only, for a checkbox cannot: write its state as words",
+    "in a browser that does not know the role it is heard as a checkbox",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["switch", "checkbox", "form", "field"],
+  "status": { "state": "progress", "since": "d352d31a", "reviewed": null }
+}

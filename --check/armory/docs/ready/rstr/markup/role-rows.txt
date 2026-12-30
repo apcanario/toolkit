@@ -1,0 +1,8 @@
+<div data-cell="role-rows" data-played>
+  <div data-part="role-rows" data-el="role-rows" aria-label="Who does what" class="tile tk">
+    <div data-el="scroll">
+      <ul data-el="rows"></ul>
+      <div data-el="key"></div>
+    </div>
+  </div>
+</div>

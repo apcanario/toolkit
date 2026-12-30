@@ -1,0 +1,4 @@
+/* eightbit, the strip: the roof of the house. A low bar for each step, a high one for a step of the chord, a chimney for each voice and the lit door for the bass.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px, and all on whole dots. From the parts there: "The slot" (a person, a door and a window are one slot). */
+.lot.strip-of { display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.st > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }

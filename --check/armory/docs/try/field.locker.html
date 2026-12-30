@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field: three digits</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="locker">Locker</label>
+<input data-el="input" id="locker" type="text" inputmode="numeric" pattern="[0-9]{3}" required autocomplete="off">
+<p data-el="hint">Three digits, on the door</p>
+<p data-el="error" hidden>Write three digits, as 042.</p>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "part": "record-facts",
+  "is": "All that is known of one thing, as names with their values: one customer, one order.",
+  "use_when": [
+    {
+      "say": "a person opens one record and reads its facts: when, how much, who",
+      "seen": "docs/plans/ar-17/README.md, the line \"The facts of one record\": the facts of one record as pairs of a name and a value"
+    },
+    {
+      "say": "some facts are not known yet, and one is long",
+      "seen": "docs/plans/ar-17/README.md, the line \"The facts of one record\": empty value, long value that takes more columns"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are many things with one fact each",
+      "instead": "row",
+      "why": "a list is read from top to bottom"
+    },
+    {
+      "say": "a person compares two records or more",
+      "instead": "table",
+      "why": "there the same fact stands in one column"
+    },
+    {
+      "say": "a person changes the facts",
+      "instead": "form",
+      "why": "a field looks like one that can be written in; this is only read"
+    },
+    {
+      "say": "the names are words that need an explanation",
+      "instead": "glossary",
+      "why": "there a word is looked up in the middle of a text"
+    }
+  ],
+  "app_gives": [
+    "a title that says which record: \"Invoice 1042\"",
+    "the facts in the order of what a person asks first",
+    "words for a value that is not there: \"Not paid yet\"",
+    "the mark for a long value, so that it has the whole line"
+  ],
+  "words": [
+    "a name of one to three words, with no colon: \"Paid on\"",
+    "a value as a person says it: \"4 March 2026\", and the unit with the number",
+    "no dash and no \"N/A\" for what is not there: say why, or what is still to come"
+  ],
+  "examples": [
+    {
+      "name": "one invoice",
+      "good": true,
+      "markup": "record-facts.invoice.html",
+      "why": "the title says which one, what is not there says so in words, and the long value has its own line"
+    },
+    {
+      "name": "dashes",
+      "good": false,
+      "markup": "record-facts.bad-dashes.html",
+      "why": "a dash is not heard, and nobody knows if the bill is not paid or if the app does not know it"
+    }
+  ],
+  "access": [
+    "a screen reader hears a name and its value together, and how many facts there are",
+    "a person who goes by key stops at its action and at a link in a value, and at nothing else",
+    "the order that is heard is the order that is seen"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "it has as many columns as have room: an app cannot ask for a number of them",
+    "no groups in one list: take two of it, each with its title",
+    "nothing folds away: with more than about twenty facts take some of them out",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "row",
+    "table",
+    "form",
+    "card",
+    "work-table",
+    "copy",
+    "large-number",
+    "history"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "13ff370b",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/cells-to-edit.css">
+<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } td[aria-busy] { font-style: italic; } td[aria-invalid] { outline: 2px solid; outline-offset: -2px; } [data-el="error"] { padding: 8px 12px; }</style>
+
+<div data-part="cells-to-edit" data-el="cells-to-edit" id="prices">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Prices of the bakery</caption>
+<thead><tr><th scope="col" data-column="bread"><button type="button">Bread</button></th><th scope="col" data-column="shelf">Shelf</th><th scope="col" data-column="price" data-number>Price</th><th scope="col" data-column="sold" data-number>Sold</th></tr></thead>
+<tbody>
+<tr data-row="rye"><th scope="row">Rye</th><td data-value="window">Window</td><td data-number data-value="5.40">5.40</td><td data-number>41</td></tr>
+<tr data-row="spelt"><th scope="row">Spelt</th><td data-value="window">Window</td><td data-number data-value="6.20">6.20</td><td data-number>18</td></tr>
+<tr data-row="oat"><th scope="row">Oat</th><td data-value="back">Back</td><td data-number data-value="4.90">4.90</td><td data-number>23</td></tr>
+<tr data-row="plait"><th scope="row">Plait</th><td data-value="counter">Counter</td><td data-number data-value="3.10">3.10</td><td data-number>60</td></tr>
+</tbody>
+</table>
+</div>
+<div data-el="foot"></div>
+</div>
+<div data-el="outcome"><p data-el="said" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" hidden>Saved</span><span data-el="failed" hidden>Not saved. What you typed is still in its cell</span></p></div>
+<p data-el="error" role="alert" popover="manual"></p>
+<div data-el="fields" hidden>
+<div data-field="shelf"><select autocomplete="off"><option value="window">Window</option><option value="counter">Counter</option><option value="back">Back</option></select></div>
+<div data-field="price"><input type="text" inputmode="decimal" required pattern="[0-9]+[.][0-9][0-9]" autocomplete="off" data-wrong="Write the price as 5.40"></div>
+</div>
+</div>
+<script type="module">
+import { isUnsaved } from './lib/cells-to-edit.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const prices = document.getElementById('prices');
+/** Here your app writes. A promise that fails keeps what was typed in its cell. */
+const write = (row, column, value) => new Promise(done => setTimeout(done, 600, { row, column, value }));
+prices.addEventListener('partchange', e => {
+  const { row, column, value } = e.detail;
+  if (e.target === prices && value !== undefined) e.detail.until = write(row, column, value);
+});
+addEventListener('beforeunload', e => { if (isUnsaved(prices)) e.preventDefault(); });
+</script>

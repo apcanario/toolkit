@@ -1,0 +1,109 @@
+{
+  "part": "dialog",
+  "is": "A box in the middle that stops the page until a person answers or closes it.",
+  "use_when": [
+    {
+      "say": "a person starts something new with a few fields, and then goes on where they were",
+      "seen": "docs/plans/ar-17/README.md, the line \"Dialog in the middle\": Window in the middle that stops the rest of the app until a person answers or closes it"
+    },
+    {
+      "say": "something goes away for good, and a person must say yes before",
+      "seen": "WAI-ARIA pattern alertdialog"
+    },
+    {
+      "say": "one box leads to a short question over it, and then back",
+      "seen": "docs/plans/ar-17/plan.md, slice 5: two over each other, Escape closes the one on top, and the focus goes back twice"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the page must stay in use: a person looks from the list to the details and back",
+      "instead": "side-panel",
+      "why": "this box covers the page, and nothing under it can be pressed"
+    },
+    {
+      "say": "it is an app for a phone first",
+      "instead": "sheet",
+      "why": "it comes from below, where the thumb is; this one stands in the middle of a wide window"
+    },
+    {
+      "say": "it only says that something is done",
+      "instead": "toast",
+      "why": "a person who has to close each message stops to read them"
+    },
+    {
+      "say": "the thing that goes away can come back",
+      "instead": "toast",
+      "why": "do it, and give a button that takes it back: no question before each press"
+    },
+    {
+      "say": "it has some groups of fields, or more than about seven",
+      "instead": "form",
+      "why": "a page of its own has an address and room, and no key closes it by accident"
+    },
+    {
+      "say": "a few settings hang on one button",
+      "instead": "popover",
+      "why": "a click beside it closes it, and the page does not wait"
+    },
+    {
+      "say": "there would be a third box over the second one",
+      "instead": "native:a",
+      "why": "nobody knows any more where the way back leads: make it a page"
+    }
+  ],
+  "app_gives": [
+    "a native dialog with an id, a heading, and one button or more that closes it",
+    "what opens it: a button with data-opens. Your own code calls show()",
+    "what the act does: hear its click, do it, and then call close() of the dialog. While it waits the act is busy",
+    "the role alertdialog when it is a question that costs something",
+    "where the focus goes when what opened it is gone, as a row that was deleted",
+    "a no in partchange when what was typed would be lost"
+  ],
+  "words": [
+    "the heading says the task, or asks with the thing in it: \"Take Mill Bakery away?\"",
+    "the buttons are verbs that need no heading: \"Keep it\" and \"Take it away\", and not \"No\" and \"Yes\"",
+    "the text says what goes with it, and if it can come back"
+  ],
+  "examples": [
+    {
+      "name": "a customer, and the question before it is deleted",
+      "good": true,
+      "markup": "dialog.customer.html",
+      "why": "two boxes over each other: the way back closes the question alone, and the focus is at the button that asked it"
+    },
+    {
+      "name": "a question that says yes and no",
+      "good": false,
+      "markup": "dialog.bad-yes.html",
+      "why": "who does not read the text cannot know what \"Yes\" does, and the focus stands on it: one press, and the customer is gone"
+    }
+  ],
+  "access": [
+    "a screen reader hears a dialog with the name of its heading; in a question it hears the text at once too",
+    "nothing under the one on top can be reached, by key or by a screen reader",
+    "long words in it can be scrolled with the arrows",
+    "a click beside it never loses what was typed, and never answers a question"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "an app that changes what is in it from step to step brings the focus to the new heading itself",
+    "the browser puts the body back at its top each time it opens",
+    "a second try to leave right after a refused one closes it in Chrome: the browser does not let an app hold a person",
+    "in a shadow root the page behind can still scroll: write the rule of dialog.css for the page yourself",
+    "with no script it does not open",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "small-question",
+    "sheet",
+    "side-panel",
+    "danger",
+    "form"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "99e57a7a",
+    "reviewed": null
+  }
+}

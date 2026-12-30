@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer: a form in a drawer</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/drawer.css">
+<style>
+[data-part="drawer"] { padding: 16px; background: Canvas; border-inline-end: 1px solid; }
+[data-part="drawer"] a { display: block; padding: 12px 0; }
+[data-scrim][data-open] { background: rgb(0 0 0 / .4); }
+</style>
+
+<button type="button" data-drawer="form" aria-expanded="false" aria-controls="form">New entry</button>
+<aside id="form" data-part="drawer" data-el="drawer" aria-label="New entry" aria-hidden="true">
+<button type="button" data-el="close">Close</button>
+<label for="title">Title</label> <input id="title" type="text">
+<button type="button">Save</button>
+</aside>
+<div data-scrim="form"></div>
+<main><a href="#other">Another page</a></main>
+
+<script type="module">
+import './lib/drawer.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

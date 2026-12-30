@@ -1,0 +1,42 @@
+{
+  "name": "stage",
+  "what": "A canvas with the size of its box, and the frames to draw on it; or a small picture on it in whole pixels.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/stage.js:15",
+    "rdr": "screen.js:86",
+    "4rk4d3": "shared/frames.js:28, shared/pixel.js:44"
+  },
+  "exports": {
+    "stage": {
+      "params": ["canvas", "how"],
+      "does": "Binds a canvas. how is { draw(g, t, still), scale?, fps?, box? }: draw makes one frame, scale is a share of the screen's pixels, fps the most frames in a second, box() gives [width, height] in CSS pixels when it is not that of the canvas. With no box the canvas needs a width and a height from CSS: without them it takes its size from its own pixels and grows with each frame. Nothing is drawn before start or poke. Gives null where there is no canvas to draw on.",
+      "gives": {
+        "start": "start() draws frame after frame. A second start adds no second loop",
+        "stop": "stop() ends it. A frame that was already asked for still comes, with still true",
+        "poke": "poke() asks for one frame: after a change while it stands. True when it asked, false when one was on its way already. A frame sooner after the last one than fps allows is left out",
+        "drop": "drop() takes back the frame that was asked for, and ends the loop: nothing comes until start or poke. For a page that goes behind another app",
+        "draw": "draw() draws one frame at once, before it comes back: for a canvas that a new size has cleared, which the page would show empty until the next frame. It does not count for fps, and a frame that is on its way still comes. t never goes back. An error of the drawing goes to the caller. Not from inside draw",
+        "asked": "true while a frame is on its way",
+        "size": "size() fits the canvas to its box and gives { w, h, k }: the box in CSS pixels, and the pixels of the canvas for each. A canvas that is not shown gives w and h 0: draw nothing then. Call it first in draw. A new size clears the canvas"
+      }
+    },
+    "pixelStage": {
+      "params": ["canvas", "how"],
+      "does": "A small picture that fills the canvas in whole steps: each of its pixels is a square of the same size, and what is left over round it goes on with its last column and row, in line with the big pixels, and a corner with the pixel in it. how is { draw(g, size), width, rows?, edges? }: draw paints the small picture, all of it; width is its width in pixels, always; rows the fewest pixels in its height, and the step gets smaller for it; edges() gives the safe edges [top, right, bottom, left] in CSS pixels, when they are not those that the browser says for this page (a page in a frame); it is asked at each new size of the canvas, and a change of the edges alone is then not heard. draw does not call render(). The canvas needs a width and a height from CSS, no border, no padding and no CSS zoom; it fills the screen when safe is used, and has image-rendering: pixelated. It is made once for a canvas and lives as long as the page. It counts the true pixels of the screen, hears each new size by itself (in Safari and before Chrome 84 not a change of the ratio alone) and draws at once, for the first time when the page is laid out. It has no frames: call stage(canvas, …) after it, and render() in that draw. Gives null where there is no canvas to draw on or no ResizeObserver.",
+      "gives": {
+        "render": "render() paints the picture at once and puts it on the canvas. Nothing before the first size",
+        "at": "at(x, y) gives { x, y }: a place on the page in CSS pixels (clientX, clientY of a finger) in pixels of the picture, with a fraction, also outside the picture",
+        "size": "size() gives { w, h, k, x, y, safe }: the pixels of the picture, the pixels of the screen for each, where the picture begins on the canvas, and safe { top, right, bottom, left }, the pixels of the picture that a camera, a round corner or a bar can cover, counted from each side of the canvas. h is 0 before the first size. A new object for each new size"
+      }
+    }
+  },
+  "never": [
+    "It does not clear the canvas, scale the drawing or choose a colour: draw does it.",
+    "stage does not hear a change of the window: the app pokes it when the canvas is in view. pixelStage hears it.",
+    "stage does not know the true pixels of the screen: size() rounds, and can be one pixel short. Do not call it on the canvas of a pixelStage.",
+    "pixelStage does not smooth, and does not reset what draw sets on the small picture (a transform, a clip).",
+    "It does not hide an error of draw. In a frame it goes to the page, and a loop goes on; from draw() and render() it goes to the caller. A new size whose drawing throws leaves the canvas empty until the next render()."
+  ],
+  "phone": ["Is the drawing as smooth and as sharp as before?", "Does it go on after the screen was locked?", "pixelStage: is each big pixel of the same size on a screen of 1080 pixels, and is nothing under the camera after a half turn?"]
+}

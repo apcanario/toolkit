@@ -1,0 +1,12 @@
+<div data-cell="radio">
+  <div class="tile p-ground">
+    <div class="plain">
+      <fieldset data-part="radio" data-el="set" class="p-set">
+
+
+
+
+<legend data-el="label" class="capt">Remind me</legend><label data-el="item" class="slip p-row"><input data-el="box" type="radio" name="when" value="0" class="mark p-mark"><span data-el="words" class="p-words">When it starts</span></label><label data-el="item" class="slip p-row"><input data-el="box" type="radio" name="when" value="10" checked class="mark p-mark"><span data-el="words" class="p-words">10 minutes before</span></label><label data-el="item" class="slip p-row"><input data-el="box" type="radio" name="when" value="60" class="mark p-mark"><span data-el="words" class="p-words">1 hour before</span></label></fieldset>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+name = "ram"
+line = "A planner for one day with four slots and no more."
+live = "https://apcanario.github.io/ram/"
+source = "https://github.com/apcanario/ram"
+case = "ram"
+
+[new]
+modes = ["dark"]
+parts = ["switch", "slider"]
+
+[not_shown]
+traits = ["speech", "the swipe that puts a toast away"]
+
+[same_on_purpose]
+"sheet.backdrop" = "the app has no shade and no grey: a sheet is held by its rule, and what is behind it stays as it is"

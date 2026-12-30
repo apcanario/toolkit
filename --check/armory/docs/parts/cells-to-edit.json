@@ -1,0 +1,231 @@
+{
+ "part": "cells-to-edit",
+ "group": "lists",
+ "page": "parts/cells-to-edit.md",
+ "take": [
+  "cells-to-edit"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "cells-to-edit.js",
+  "hang.js",
+  "menu.js",
+  "said.js",
+  "table.js",
+  "waiting.js",
+  "work-table.js",
+  "lib.css",
+  "cells-to-edit.css",
+  "hang.css",
+  "table.css",
+  "waiting.css",
+  "work-table.css"
+ ],
+ "import": "import { isUnsaved } from './lib/cells-to-edit.js';",
+ "contract": {
+  "part": "cells-to-edit",
+  "group": "lists",
+  "source": "The line \"Cells that one edits\" of docs/plans/ar-17/README.md, and the pattern grid of WAI-ARIA. No app has it yet",
+  "elements": {
+   "cells-to-edit": "any element; it is the part, round one `work-table`. Round `pick-rows` or `open-rows` when the rows have ticks or open",
+   "work-table": "the part `work-table`, with all of its contract, but for the role of the table",
+   "table": "in work-table: the part `table`",
+   "grid": "the native table, with one row of heads",
+   "foot": "in work-table: its line",
+   "outcome": "optional: what holds the three lines below, under the table. Only for an app that gives `until`",
+   "said": "in it: a screen reader hears when one of the lines comes",
+   "start": "in said: \"Saving\", with hidden",
+   "done": "in said: \"Saved\", with hidden",
+   "failed": "in said: \"Not saved. What you typed is still in its cell\", with hidden",
+   "error": "beside the table: one element with popover=\"manual\", for what is wrong: it hangs at the cell",
+   "fields": "beside the table: one element with hidden: the fields stand in it while no cell is open"
+  },
+  "inside": {
+   "th[data-column]": "a head with the name of its column. The cells have it too when `own-columns` stands round the table",
+   "tr[data-row]": "on each row: which one it is",
+   "[data-field]": "in fields: one for each column in which a person writes, with the name of the column. In it stands one native input, select or textarea, with no name attribute: it is no field of a form",
+   "[data-field] [data-wrong]": "on the input: the words for a value that required, pattern, min or max refuse",
+   "td[aria-readonly=\"true\"]": "optional: this one cannot be changed, though its column has a field",
+   "td[data-value]": "the value, where the words of the cell are others: \"back\" for Back"
+  },
+  "takes": {
+   "data-text": "on [data-field], optional: the words round the value, as \"{value} €\""
+  },
+  "layout": "cells-to-edit.css, and work-table.css, table.css and hang.css with it. The field lies over its cell, so no row and no column moves",
+  "states": {
+   "rest": "",
+   "hover": "a cell that one can change, a head: :hover",
+   "focus": "a cell, the field: :focus-visible",
+   "pressed": "a head: :active",
+   "editing": "the cell that holds [data-field]",
+   "not valid": "[aria-invalid=\"true\"] on the field: error hangs at the cell",
+   "saving": "[aria-busy=\"true\"] on the cell",
+   "failed": "[aria-invalid=\"true\"] on the cell: what was typed is still in it",
+   "read only": "[aria-readonly=\"true\"] on the cell",
+   "saved": "outcome[data-is=\"done\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{open, row, column, cell}, before a cell opens, and before it closes with the old value; preventDefault() leaves it. {row, column, value, was, words, cell}, before a new value is taken: was is the last one that was saved. preventDefault() keeps the cell open with what was typed; write why with setCustomValidity() on its field. Set e.detail.words when the cell shows other words than the value, and e.detail.until to the promise of the write: the person types on meanwhile, and when it fails, or gives false, the cell says so. The events of the table come up too: look at e.target"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean, row: string, column: string, cell: HTMLTableCellElement }",
+    "{ row: string, column: string, value: string, was: string, words: string, cell: HTMLTableCellElement }"
+   ],
+   "of": [
+    "work-table"
+   ],
+   "listener": "{ until?: PromiseLike<unknown>, words?: string }",
+   "calls": {
+    "isUnsaved": "(el: Element) => boolean"
+   }
+  },
+  "calls": {
+   "isUnsaved(el)": "is something typed and not saved, on its way, or refused by the server? Ask it before a person leaves the page"
+  },
+  "keys": {
+   "Tab": "one stop for all cells. In a field: saves, and opens the next cell that one can change; from the last one it goes on out of the table",
+   "ArrowRight, ArrowLeft, ArrowDown, ArrowUp": "on a cell: the next one on that side; at the edge it stays. A tick, an arrow or the button of a row is a cell too. In a field they move the caret",
+   "Home, End": "on a cell: the first one of the row, the last one",
+   "Ctrl+Home, Ctrl+End": "on a cell: the first one of the table, the last one",
+   "PageDown, PageUp": "on a cell: ten rows on, ten rows back",
+   "Enter": "on a cell: opens it, with its words picked. In a field: saves, and goes one down; with Shift one up",
+   "F2, Space": "on a cell: opens it. F2 in a field: saves, and stays at the cell",
+   "a letter, a digit": "on a cell: opens it and takes the place of what stands there",
+   "Delete, Backspace": "on a cell: opens it empty. Nothing is lost before it is saved",
+   "Escape": "in a field: the old value is back, and the focus is on the cell. What is round it hears no Escape, so a dialog stays open"
+  },
+  "rule": "it is a grid, for here a person goes from cell to cell. One press on a cell opens it, so nobody has to know that a cell can be opened. Enter, Tab and leaving the field save; only Escape throws away. A value that did not change is not sent. A wrong one is not taken: the cell stays open and says why. While a value is on its way that cell does not open, and all others do. When it could not be saved, what was typed stays in the cell: open it and press Enter to send it once more. When the window loses the focus nothing is saved. A row that the app draws again keeps the focus, and also a field that is open in it",
+  "sets": [
+   "role grid on the table, aria-readonly on the cells of a column with no field, data-edits on the head of one that has one",
+   "tabindex on the cell that the Tab key stops at",
+   "the field into the open cell and back, its value, aria-labelledby, aria-invalid and aria-describedby",
+   "the words of a cell and its data-value, after a save",
+   "aria-busy and aria-invalid on a cell, data-is on outcome, hidden on its three lines",
+   "the text of error"
+  ],
+  "controlled": "the app writes the role, the cells, tabindex, aria-busy and aria-invalid. The library opens the field, sends partchange, and moves the focus",
+  "front_draws": [
+   "a sign in the head of a column in which one writes: with no mouse nobody sees the hover",
+   "the cell of the focus, and the field in it with the letters of the cell, so that nothing jumps",
+   "a ground for the field, or the words show through",
+   "a cell that is on its way, and one that was not saved, also with no colour",
+   "error as a small box, and a place for the three lines",
+   "what `work-table` asks for"
+  ],
+  "library_never": [
+   "keeps or sends a value: that is the listener's",
+   "throws away what was typed, but for Escape",
+   "writes a number format, or a word of its own",
+   "adds a row, or counts a sum",
+   "goes into a second table of this kind in a row that is open"
+  ]
+ },
+ "guide": {
+  "part": "cells-to-edit",
+  "is": "A table in which one types as in a sheet: go to a cell, write, and go on to the next one.",
+  "use_when": [
+   {
+    "say": "many values of the same kind change one after the other, as the prices of a week",
+    "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": lets a person change a value in its place and stay in the table"
+   },
+   {
+    "say": "a person compares a value with the rows beside it while changing it",
+    "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": read, hover with edit sign, editing, changed, saving, error, read-only cell"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "one value on a page changes now and then",
+    "instead": "edit-in-place",
+    "why": "it has its label over it, and a button to save"
+   },
+   {
+    "say": "a change asks for more than one value of a record",
+    "instead": "side-panel",
+    "why": "a form beside the table has room for all of them, and saves them together"
+   },
+   {
+    "say": "nobody changes anything in it",
+    "instead": "work-table",
+    "why": "a screen reader reads a table in its own way, and there are fewer keys to know"
+   },
+   {
+    "say": "people count with it, or paste whole columns",
+    "instead": "none",
+    "why": "that is a sheet of its own: give them a file to take out and to bring in"
+   }
+  ],
+  "app_gives": [
+   "which row and which column each cell is of",
+   "one field for each column in which one writes, with what is right in it",
+   "the words for what is wrong",
+   "the write, and a promise of it, so that the cell can say when it did not go through",
+   "a question before a person leaves the page with something that is not saved"
+  ],
+  "words": [
+   "what is wrong says what to write: \"Write the price as 5.40\", and not \"Not valid\"",
+   "the unit stands in the head",
+   "after a write that failed: that it is not saved, and that nothing is lost"
+  ],
+  "examples": [
+   {
+    "name": "prices of a bakery",
+    "good": true,
+    "markup": "cells-to-edit.prices.html",
+    "why": "one goes from price to price, a wrong one says how it is written, and the sum of the day cannot be changed"
+   },
+   {
+    "name": "a long text in a cell",
+    "good": false,
+    "markup": "cells-to-edit.bad-text.html",
+    "why": "a letter of ten lines does not fit into one line of a table: open it beside the table"
+   }
+  ],
+  "access": [
+   "the keyboard stops one time at the cells and goes on with the arrows, as a screen reader knows it from a sheet",
+   "the field has the name of its row and of its column",
+   "a screen reader hears which cells cannot be changed, and what is wrong",
+   "the focus is not lost when the app draws the rows again"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "one cell at a time: no block of cells, no copy and paste of many",
+   "no way back after a save: keep the last value, and offer it",
+   "the field is as wide as its column: a narrow one shows the end of a long text alone",
+   "a tick or a switch in a cell is not of this part",
+   "no second table of this kind in a row that is open",
+   "with no script it is a table to read",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "work-table",
+   "own-columns",
+   "edit-in-place",
+   "side-panel",
+   "field"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "51b916c6",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "prices of a bakery",
+   "good": true,
+   "page": "try/cells-to-edit.prices.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/cells-to-edit.css\">\n<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } td[aria-busy] { font-style: italic; } td[aria-invalid] { outline: 2px solid; outline-offset: -2px; } [data-el=\"error\"] { padding: 8px 12px; }</style>\n\n<div data-part=\"cells-to-edit\" data-el=\"cells-to-edit\" id=\"prices\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Prices of the bakery</caption>\n<thead><tr><th scope=\"col\" data-column=\"bread\"><button type=\"button\">Bread</button></th><th scope=\"col\" data-column=\"shelf\">Shelf</th><th scope=\"col\" data-column=\"price\" data-number>Price</th><th scope=\"col\" data-column=\"sold\" data-number>Sold</th></tr></thead>\n<tbody>\n<tr data-row=\"rye\"><th scope=\"row\">Rye</th><td data-value=\"window\">Window</td><td data-number data-value=\"5.40\">5.40</td><td data-number>41</td></tr>\n<tr data-row=\"spelt\"><th scope=\"row\">Spelt</th><td data-value=\"window\">Window</td><td data-number data-value=\"6.20\">6.20</td><td data-number>18</td></tr>\n<tr data-row=\"oat\"><th scope=\"row\">Oat</th><td data-value=\"back\">Back</td><td data-number data-value=\"4.90\">4.90</td><td data-number>23</td></tr>\n<tr data-row=\"plait\"><th scope=\"row\">Plait</th><td data-value=\"counter\">Counter</td><td data-number data-value=\"3.10\">3.10</td><td data-number>60</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-el=\"outcome\"><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved. What you typed is still in its cell</span></p></div>\n<p data-el=\"error\" role=\"alert\" popover=\"manual\"></p>\n<div data-el=\"fields\" hidden>\n<div data-field=\"shelf\"><select autocomplete=\"off\"><option value=\"window\">Window</option><option value=\"counter\">Counter</option><option value=\"back\">Back</option></select></div>\n<div data-field=\"price\"><input type=\"text\" inputmode=\"decimal\" required pattern=\"[0-9]+[.][0-9][0-9]\" autocomplete=\"off\" data-wrong=\"Write the price as 5.40\"></div>\n</div>\n</div>\n<script type=\"module\">\nimport { isUnsaved } from './lib/cells-to-edit.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst prices = document.getElementById('prices');\n/** Here your app writes. A promise that fails keeps what was typed in its cell. */\nconst write = (row, column, value) => new Promise(done => setTimeout(done, 600, { row, column, value }));\nprices.addEventListener('partchange', e => {\n  const { row, column, value } = e.detail;\n  if (e.target === prices && value !== undefined) e.detail.until = write(row, column, value);\n});\naddEventListener('beforeunload', e => { if (isUnsaved(prices)) e.preventDefault(); });\n</script>"
+  },
+  {
+   "name": "a long text in a cell",
+   "good": false,
+   "page": "try/cells-to-edit.bad-text.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/cells-to-edit.css\">\n<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } td[aria-busy] { font-style: italic; } td[aria-invalid] { outline: 2px solid; outline-offset: -2px; } [data-el=\"error\"] { padding: 8px 12px; }</style>\n\n<div data-part=\"cells-to-edit\" data-el=\"cells-to-edit\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Letters to customers</caption>\n<thead><tr><th scope=\"col\" data-column=\"who\">To</th><th scope=\"col\" data-column=\"text\">Letter</th></tr></thead>\n<tbody>\n<tr data-row=\"1\"><th scope=\"row\">Mill Bakery</th><td>Dear friends, the oven comes on Monday, and two people bring it up. Please leave the door of the yard open, and keep the cat inside.</td></tr>\n<tr data-row=\"2\"><th scope=\"row\">Harbour School</th><td>Dear friends, the chairs are ready. We can bring them in the holidays, or on a Saturday, when the yard is empty.</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-el=\"outcome\"><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved</span></p></div>\n<p data-el=\"error\" role=\"alert\" popover=\"manual\"></p>\n<div data-el=\"fields\" hidden><div data-field=\"text\"><input type=\"text\" autocomplete=\"off\"></div></div>\n</div>\n<script type=\"module\">\nimport './lib/cells-to-edit.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"cells-to-edit\" data-el=\"cells-to-edit\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Prices of the bakery</caption>\n<thead><tr><th scope=\"col\" data-column=\"bread\"><button type=\"button\">Bread</button></th><th scope=\"col\" data-column=\"shelf\">Shelf</th><th scope=\"col\" data-column=\"price\" data-number>Price</th><th scope=\"col\" data-column=\"sold\" data-number>Sold</th></tr></thead>\n<tbody>\n<tr data-row=\"rye\"><th scope=\"row\">Rye</th><td data-value=\"window\">Window</td><td data-number data-value=\"5.40\">5.40</td><td data-number>41</td></tr>\n<tr data-row=\"spelt\"><th scope=\"row\">Spelt</th><td data-value=\"window\">Window</td><td data-number data-value=\"6.20\">6.20</td><td data-number>18</td></tr>\n<tr data-row=\"oat\"><th scope=\"row\">Oat</th><td data-value=\"back\">Back</td><td data-number data-value=\"4.90\">4.90</td><td data-number>23</td></tr>\n<tr data-row=\"plait\"><th scope=\"row\">Plait</th><td data-value=\"counter\">Counter</td><td data-number data-value=\"3.10\">3.10</td><td data-number>60</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-el=\"outcome\"><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved. What you typed is still in its cell</span></p></div>\n<p data-el=\"error\" role=\"alert\" popover=\"manual\"></p>\n<div data-el=\"fields\" hidden>\n<div data-field=\"shelf\"><select autocomplete=\"off\"><option value=\"window\">Window</option><option value=\"counter\">Counter</option><option value=\"back\">Back</option></select></div>\n<div data-field=\"price\"><input type=\"text\" inputmode=\"decimal\" required pattern=\"[0-9]+[.][0-9][0-9]\" autocomplete=\"off\" data-wrong=\"Write the price as 5.40\"></div>\n</div>\n</div>"
+}

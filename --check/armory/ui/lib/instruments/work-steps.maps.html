@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/work-steps.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; } [data-run] { border: 3px dotted; border-radius: 50%; animation: turn 2s linear infinite; } @keyframes turn { to { rotate: 1turn; } } @media (prefers-reduced-motion: reduce) { [data-run] { animation: none; } } #ask { min-height: 44px; margin: 12px 18px; padding: 0 16px; }</style>
+
+<button type="button" id="ask">Ask for a map of the river</button>
+<div data-part="work-steps" data-el="work-steps" role="group" aria-label="Answer of the helper">
+<details data-part="disclosure" data-el="fold" hidden><summary data-el="head"></summary><ol data-el="steps"></ol></details>
+<p data-el="now" hidden></p>
+<button data-el="stop" type="button" hidden>Stop</button>
+<p data-el="told" role="status"></p>
+<div data-el="answer"></div>
+</div>
+
+<script type="module">
+import { done, failed, start, step } from './lib/instruments/work-steps.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="work-steps"]'), answer = document.querySelector('[data-el="answer"]');
+let late = 0;
+// in your app the steps come from the machine that works; here a clock gives them
+const WORK = [() => step(part, 'looks for: river maps, 1780 to 1820'), () => step(part, 'reads: map 9'), () => failed(part, 'it is being repaired'), () => step(part, 'reads: map 14'), () => { answer.textContent = 'Map 14 is the one: it has the old bridge.'; done(part); }];
+document.querySelector('#ask').addEventListener('click', () => {
+  clearTimeout(late);
+  answer.textContent = '';
+  start(part);
+  const next = i => { WORK[i]?.(); if (i < WORK.length) late = setTimeout(next, 900, i + 1); };
+  next(0);
+});
+part.addEventListener('partchange', e => { if (e.detail.phase === 'stop') { clearTimeout(late); answer.textContent = 'You stopped it.'; } });
+</script>

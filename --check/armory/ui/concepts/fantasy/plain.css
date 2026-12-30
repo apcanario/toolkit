@@ -1,0 +1,64 @@
+/* The plain set of fantasy: select, checkbox, radio, link, danger, search, alert, table, on the sheet of components.css. What one reads or writes in lies deep, what one presses stands up, and what is on is light in a slot: the check is a cut, and a radio that is chosen is a full moon.
+   Danger: four lines of 3 px that run over their corners, as a knife goes when a piece is cut out of the sheet. No plate, no ink and no light in it: ink is the main button, amber is what is on, and the old red is a wrong value. */
+.p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px var(--pad); line-height: 1.25; }
+.plain fieldset { border: 0; } .plain legend { padding: 0; line-height: 22px; }
+
+/* ---- Select and search: the field of the group "Form" in components.css. The plate at its end is what opens it, or empties it ---- */
+.p-hold { position: relative; display: grid; align-items: center; } .p-hold > * { grid-area: 1 / 1; } .p-in { padding-inline: 14px 54px; text-align: start; text-overflow: ellipsis; }
+.p-find { padding-inline-start: 46px; } .p-lens { justify-self: start; margin: 0; margin-inline-start: 13px; color: var(--quiet); } .p-find:disabled + .p-lens { color: var(--faint); }
+.p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; } .p-pick option { background: var(--raised); color: var(--text); } .p-pick:has(option[value=""]:checked) { color: var(--quiet); }
+/* for the browser a select is always read only: it is not drawn so */
+.well.p-pick:not(:disabled, [aria-invalid="true"]) { background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade), 0 1px 0 var(--shine); } @media (hover: hover) { .well.p-pick:hover:not(:focus-visible, :disabled, [aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--line), inset 2px 3px 4px var(--shade); } }
+.well.p-pick[aria-invalid="true"]:not(:disabled) { background: var(--sunk); box-shadow: inset 0 0 0 2px var(--wrong), inset 0 0 0 4px var(--sunk), inset 0 0 0 5px var(--wrong); }
+.p-open, .p-clear::before { width: 36px; height: 36px; background-color: color-mix(in srgb, var(--raised) 46%, var(--paper)); box-shadow: inset 0 0 0 1px var(--line), inset 2px 2px 0 -.500px var(--shine), 1px 2px 2px var(--shade); transition: background-color var(--touch), box-shadow var(--touch); }
+.p-open { justify-self: end; display: grid; margin-inline-end: 6px; } .p-pick:active:not(:disabled) + .p-open, .p-clear:active::before { background-color: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade); } .p-pick:disabled + .p-open { background: none; box-shadow: inset 0 0 0 1px var(--faint); color: var(--faint); }
+.p-clear { justify-self: end; position: relative; display: grid; place-items: center; width: 48px; height: 48px; } .p-clear::before { content: ""; position: absolute; inset: 6px; } .p-clear > .arrow { position: relative; } .p-clear:focus-visible { outline: 0; } .p-clear:focus-visible::before { outline: 2px solid var(--text); outline-offset: 1px; }
+@media (hover: hover) { .p-pick:hover:not(:active, :disabled) + .p-open, .p-clear:hover:not(:active)::before { background-color: var(--raised); } }
+
+/* ---- Checkbox and radio: a hole in the paper. On, it goes through the sheet, and the light in it has the form of the answer ---- */
+.p-set > legend { margin-bottom: 2px; } .p-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .p-words { overflow-wrap: anywhere; }
+/* those that hang on the first one hang on a line */
+.p-row:has([data-all]) ~ .p-row { margin-inline-start: 38px; } .p-row:has([data-all]) ~ .p-row::before { content: ""; position: absolute; inset-inline-start: -26px; top: -22px; bottom: 22px; width: 16px; border: solid var(--line); border-width: 0 0 1px; border-inline-start-width: 1px; } .p-row:has([data-all]) + .p-row.p-row::before { top: -9px; }
+.p-mark { -webkit-appearance: none; appearance: none; flex: none; position: relative; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 0; outline: 0; cursor: inherit; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade), 0 1px 0 var(--shine); transition: background-color var(--touch), box-shadow var(--touch); }
+.p-mark::before { content: ""; width: 20px; height: 20px; background: linear-gradient(90deg, var(--lit-high), var(--lit) 55%, var(--lit-low)); clip-path: polygon(3% 55%, 18% 38%, 40% 60%, 82% 12%, 98% 27%, 42% 91%); opacity: 0; transition: opacity var(--touch); }
+.p-mark:is(:checked, [type="checkbox"]:indeterminate) { background: var(--slot); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--shine); } .p-mark:is(:checked, [type="checkbox"]:indeterminate)::before { opacity: 1; } .p-mark[type="checkbox"]:indeterminate::before { width: 16px; height: 5px; clip-path: none; }
+.p-mark[type="radio"] { border-radius: 50%; } .p-mark[type="radio"]::before { width: 16px; height: 16px; border-radius: 50%; clip-path: none; background: linear-gradient(75deg, var(--lit-high) 40%, var(--lit)); }
+.p-row:active:not(:has(:disabled)) .p-mark { box-shadow: inset 0 0 0 3px var(--line), inset 4px 5px 6px var(--shade); } .p-mark:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.p-row:has(:disabled) { cursor: default; color: var(--faint); } .p-mark.p-mark:disabled { background: none; box-shadow: inset 0 0 0 1px var(--faint); } .p-mark:disabled::before { background: var(--faint); }
+@media (hover: hover) { .p-row:hover:not(:active, :has(:disabled)) .p-mark { box-shadow: inset 0 0 0 2px var(--line), 0 1px 0 var(--shine); } }
+
+/* ---- Link: a line in the paper under the words. Read, the line is pricked and the words are quiet ---- */
+.p-links.p-links { gap: 0; } .p-links > p { margin-bottom: 6px; line-height: 1.5; }
+.p-link { color: inherit; text-decoration: underline 1.500px; text-underline-offset: 4px; } .p-link:is(:visited, [data-visited]) { color: var(--quiet); } .p-link[data-visited] { text-decoration: underline dotted 2px; }
+.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; }
+.p-link[rel~="external"]::after { content: ""; flex: none; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.800px no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 1.800px 100% no-repeat, linear-gradient(to bottom right, transparent calc(50% - 1px), currentColor calc(50% - .600px) calc(50% + .600px), transparent calc(50% + 1px)); }
+.p-link:active { background: var(--sunk); box-shadow: 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade); } .p-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } .p-link:not(.p-alone):focus-visible { outline-offset: 0; }
+@media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 3px; } }
+
+/* ---- Danger: what goes away, the way back, and the act at the other side ---- */
+.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; } .p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
+/* side by side they stand at the two ends; with no room for that they are under each other, equally wide */
+.p-danger > button { flex: 1 1 auto; max-width: 250px; min-height: 52px; padding: 0 16px; white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+.p-act { --cut-out: var(--text); color: var(--text); background: linear-gradient(var(--cut-out), var(--cut-out)) 0 5px / 100% 3px, linear-gradient(var(--cut-out), var(--cut-out)) 0 calc(100% - 5px) / 100% 3px, linear-gradient(var(--cut-out), var(--cut-out)) 5px 0 / 3px 100%, linear-gradient(var(--cut-out), var(--cut-out)) calc(100% - 5px) 0 / 3px 100%, linear-gradient(var(--fill, transparent), var(--fill, transparent)) 50% / calc(100% - 13px) calc(100% - 13px); background-repeat: no-repeat; }
+.p-act:active:not(:disabled) { --fill: var(--text); color: var(--paper); } .p-act:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; } .p-act:disabled { cursor: default; --cut-out: var(--faint); color: var(--faint); } @media (hover: hover) { .p-act:hover:not(:active, :disabled) { --fill: var(--raised); } }
+.p-act[aria-busy="true"] { --cut-out: var(--line); }
+
+/* ---- Alert: one reads it, so it lies deep. Each kind has a sign with a form of its own; the title says it too. A fault has the second line of a wrong value ---- */
+.p-alerts.p-alerts { gap: 8px; } .p-alert { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 9px 13px; background: var(--sunk); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent), inset 2px 3px 4px var(--shade), 0 1px 0 var(--shine); }
+.p-alert > p { grid-column: 2; font-size: 17px; line-height: 21px; overflow-wrap: anywhere; } .p-alert > .p-title { font-size: 20px; line-height: 24px; } .p-sign { grid-area: 1 / 1 / 3 / 2; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.800; }
+.p-success > .p-sign { stroke-width: 2.600; } .p-fault { box-shadow: inset 0 0 0 2px var(--wrong), inset 0 0 0 4px var(--sunk), inset 0 0 0 5px var(--wrong); } .p-fault > :is(.p-sign, .p-title) { color: var(--wrong); }
+
+/* ---- Table: ruled paper. The head stands up, for one presses it; the column that it is sorted by has its cut open ---- */
+.p-ground > .p-table { position: absolute; inset: 1px; overflow: auto; } .p-grid :is(th, td) { font-weight: inherit; }
+/* the head and the names lie over the edge of the box, so its focus mark is drawn over all of it */
+.p-table:focus-visible { outline: 0; } .p-ground:has(> .p-table:focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: 3px; border: 2px solid var(--text); pointer-events: none; }
+.p-grid caption { padding: 13px 14px 9px; font-size: 22px; line-height: 26px; }
+.p-grid :is(td, th) { height: 43px; padding: 0 14px; } .p-grid :is(tbody, tfoot) tr > * { background: var(--paper); box-shadow: inset 0 1px 0 var(--shine), inset 0 -1px 0 color-mix(in srgb, var(--line) 50%, transparent); }
+.p-grid thead th { padding: 0; background: var(--paper); }
+.p-grid button { position: relative; display: flex; align-items: center; gap: 7px; width: 100%; min-height: 48px; padding: 0 14px 7px; background: color-mix(in srgb, var(--raised) 46%, var(--paper)); box-shadow: inset 0 0 0 1px var(--line), inset 2px 2px 0 -.500px var(--shine); text-align: start; } .p-grid [data-number] button { flex-direction: row-reverse; }
+.p-grid button::before { content: ""; position: absolute; inset-inline: 14px; bottom: 8px; height: 1px; background: var(--line); } .p-grid [aria-sort] button::before { bottom: 6px; height: 5px; background: linear-gradient(90deg, var(--lit-high), var(--lit) 55%, var(--lit-low)); box-shadow: 0 0 0 1.500px var(--slot); }
+/* the column that it is sorted by has a sign too: it points to where the numbers get larger */
+.p-grid [aria-sort] button::after { content: ""; flex: none; width: 11px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
+.p-grid button:active { background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade); } .p-grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; } @media (hover: hover) { .p-grid button:hover:not(:active) { background: var(--raised); } }
+/* on a small phone longer words of another language still have their place */
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 8px; } .p-alert { padding: 6px 12px; } }

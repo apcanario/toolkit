@@ -1,0 +1,4 @@
+<div data-part="thread" data-el="thread" aria-label="Garden diary" data-gaps>
+<div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
+<ol data-el="years"></ol>
+</div>

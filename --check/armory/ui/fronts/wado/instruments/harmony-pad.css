@@ -1,0 +1,19 @@
+/* wado, the harmony pad: the belts. A note that fits the chord is a belt with its rows of stitches, in the order of the grades from white up; a note between is a line of the page that fades at both ends. Under a finger the
+   belt has a red edge and its name stands on red, and the red ring is round the finger.
+   From github.com/apcanario/wado-ryu at 9ac063a. The bar of belts over the grades: index.html:4196, its style :272. The order and the colours: :1584-1742. The line that fades: :300 (the rules between two tiles). The same belts in
+   this look: ../components.css, "Slider". Colours: tokens.css. */
+.dojo-of > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chord-row { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; } .grade-is { font: 800 34px/40px var(--sans); letter-spacing: -.02em; } .grade-next { font: 700 13px/1 var(--mono); color: var(--text-secondary); } .grade-next::before { content: "next "; }
+.rack-of { border-radius: 9px; background: color-mix(in srgb, var(--surface-bg) 78%, transparent); }
+.strap { display: flex; align-items: center; padding: 0 10px; font: 700 12px/1 var(--mono); color: var(--text-secondary); white-space: nowrap; }
+.strap:not([data-wide])::before { content: ""; position: absolute; left: 34px; right: 0; top: calc(50% - .5px); height: 1px; background: linear-gradient(90deg, transparent, var(--text-dim) 20% 80%, transparent); }
+.strap[data-wide]::before { content: ""; position: absolute; inset: 3px 0; border-block: 1px solid color-mix(in srgb, var(--text-primary) 30%, transparent); background: repeating-linear-gradient(0deg, transparent 0 6px, rgba(0, 0, 0, .2) 6px 7px), var(--b); }
+.strap:nth-child(1 of [data-wide]) { --b: var(--belt-white); } .strap:nth-child(2 of [data-wide]) { --b: var(--accent-gold); } .strap:nth-child(3 of [data-wide]) { --b: var(--accent-orange); } .strap:nth-child(4 of [data-wide]) { --b: var(--accent-teal); }
+.strap > .nm { padding: 2px 5px; border-radius: 5px; background: var(--surface-bg); } .strap[data-wide] > .nm { padding: 5px 9px; font: 800 17px/1 var(--sans); letter-spacing: -.02em; color: var(--text-primary); }
+.strap[data-hit]::before { height: auto; border-block: 4px solid var(--accent-ink); } .strap[data-hit]:not([data-wide])::before { height: 4px; border: 0; top: calc(50% - 2px); background: var(--accent-ink); }
+.strap[data-hit] > .nm { background: var(--accent); color: var(--on-accent); }
+.hoop { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 62px; height: 62px; translate: -50% 50%; border-radius: 50%; border: 3px solid var(--accent-ink); outline: 2px solid var(--surface-bg); display: none; } .hoop[data-down] { display: block; }
+[data-focus] .rack-of { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; } .strap[data-chosen] > .nm { box-shadow: 0 0 0 2.5px var(--accent-ink); }
+[data-focus] .rack-of::after { content: ""; position: absolute; background: var(--accent-ink); outline: 2px solid var(--surface-bg); }
+[data-focus="x"] .rack-of::after { left: calc(var(--x) * 100%); bottom: 0; width: 4px; height: 22px; margin-left: -2px; } [data-focus="y"] .rack-of::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 4px; margin-bottom: -2px; }
+.dojo-of[aria-disabled="true"] .rack-of { opacity: .5; }

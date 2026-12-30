@@ -1,0 +1,96 @@
+{
+  "part": "compare",
+  "is": "Two states of one thing lie on each other, and a person slides the line between them.",
+  "use_when": [
+    {
+      "say": "a thing before and after a change, seen from the same place: a house, a scan, a screen",
+      "seen": "docs/plans/ar-23/README.md, the line \"Compare\": two states of one thing and a line to slide between them"
+    },
+    {
+      "say": "the difference is small, and one looks for it nearer",
+      "seen": "docs/plans/ar-23/README.md, the line \"Compare\": the names of both and zoom"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the two show different things, or one thing from two sides",
+      "instead": "none",
+      "why": "nothing lies on its match, so the line cuts through both. Two pictures side by side are a figure each"
+    },
+    {
+      "say": "there are three states or more",
+      "instead": "gallery",
+      "why": "a line has two sides. There one picture comes after the other in the same place"
+    },
+    {
+      "say": "one picture is to be seen large",
+      "instead": "large-picture",
+      "why": "it takes the whole page, and turns too"
+    },
+    {
+      "say": "a person sets an amount",
+      "instead": "slider",
+      "why": "the line here changes nothing but what one sees"
+    },
+    {
+      "say": "the states are numbers or words",
+      "instead": "table",
+      "why": "two columns say the difference, and can be read aloud"
+    }
+  ],
+  "app_gives": [
+    "two pictures from the same place and with the same cut. They can have different sizes, but one form: what is wider or higher in one has nothing under it in the other",
+    "width and height on both, or the page jumps when they come",
+    "the words of each picture, and in the text beside it what has changed: that is what a person who does not see it needs",
+    "files that are large enough for coming nearer",
+    "where the line stands at the start: at the place of the largest change, and not always in the middle"
+  ],
+  "words": [
+    "a name is one word or a year: \"Before\", \"2026\"",
+    "both names are of one kind: \"Before\" and \"After\", or two years",
+    "the alt says what this state shows: \"The front in 2019: grey, with walls where windows were\""
+  ],
+  "examples": [
+    {
+      "name": "the front of a house",
+      "good": true,
+      "markup": "compare.front.html",
+      "why": "both are drawn from one place, and the smaller file lies on the larger one without a gap"
+    },
+    {
+      "name": "two different houses",
+      "good": false,
+      "markup": "compare.bad-other.html",
+      "why": "no window lies on a window. Stand the two beside each other"
+    }
+  ],
+  "access": [
+    "the line is a native range: a screen reader says how much of each state one sees, and can change it",
+    "nobody must drag: a press on the picture puts the line there, and a press on a name shows all of that state",
+    "nobody must use two fingers: buttons come nearer, and four more go over the picture",
+    "both pictures have their words, whatever the line covers",
+    "the line is seen on light and on dark pictures",
+    "with less motion the picture is at its new size at once"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "a screen reader hears the words of both pictures, and not what changed between them: write that beside it",
+    "what is on the picture cannot be pressed",
+    "the line goes from side to side, and not up and down",
+    "with a finger a piece is moved with two fingers or with the buttons, for one finger is the line's and the page's",
+    "with no script the two stand under each other",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "large-picture",
+    "gallery",
+    "slider",
+    "doors",
+    "stage"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "0d19a11a",
+    "reviewed": null
+  }
+}

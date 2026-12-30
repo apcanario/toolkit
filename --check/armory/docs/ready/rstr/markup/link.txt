@@ -1,0 +1,10 @@
+<div data-cell="link">
+  <div class="tile p-ground">
+    <div data-el="group" class="plain p-links">
+      <p data-el="text">Rain and a handpan for a long evening, from <a data-part="link" data-el="link" href="#slow-water" class="p-link">Slow water</a></p>
+      <a data-part="link" data-el="link" href="#recordings" class="p-link p-alone">All recordings</a>
+      <a data-part="link" data-el="link" href="#start" data-visited class="p-link p-alone">How to start</a>
+      <a data-part="link" data-el="link" href="https://www.w3.org/WAI/" rel="external" class="p-link p-alone">Help for all at w3.org</a>
+    </div>
+  </div>
+</div>

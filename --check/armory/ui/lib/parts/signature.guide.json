@@ -1,0 +1,88 @@
+{
+  "part": "signature",
+  "is": "A person writes their name by hand, or types it, and the app gets a picture of it.",
+  "use_when": [
+    {
+      "say": "a name by hand is to stand on a paper: a contract, a delivery, a permission",
+      "seen": "docs/plans/ar-23/README.md, the line \"Signature\": draw it or type it, clear it, and the app gets it as a picture"
+    },
+    {
+      "say": "somebody signs on the phone of another person, at a door or a desk",
+      "seen": "docs/plans/ar-23/README.md, the line \"Signature\": the part keeps and sends nothing itself"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a yes is enough: \"I have read this\"",
+      "instead": "checkbox",
+      "why": "one press, and nobody has to draw"
+    },
+    {
+      "say": "only the name is needed, as text",
+      "instead": "field",
+      "why": "a picture of a name cannot be searched or read aloud"
+    },
+    {
+      "say": "the signature is there already, as a file",
+      "instead": "upload",
+      "why": "it takes the picture as it is"
+    },
+    {
+      "say": "a person draws a sketch or marks a picture",
+      "instead": "none",
+      "why": "the paper has one shape, one line and no colours"
+    }
+  ],
+  "app_gives": [
+    "what is signed, in words beside it, and the button that sends it",
+    "the picture to where it belongs: the component stores nothing and sends nothing",
+    "a word beside it when it is empty and must not be",
+    "a face for a typed name, if it is to look the same on each device",
+    "what the signature is worth: a drawn or typed name is no proof of who wrote it"
+  ],
+  "words": [
+    "\"Your signature\", or whose it is: \"Signature of the driver\"",
+    "\"Draw\" and \"Type\" say the two ways in one word",
+    "\"Clear\" and not \"Reset\": it takes away what one sees"
+  ],
+  "examples": [
+    {
+      "name": "a delivery",
+      "good": true,
+      "markup": "signature.delivery.html",
+      "why": "what is signed stands over it, one button sends it, and the app shows the picture that it got"
+    },
+    {
+      "name": "with drawing alone",
+      "good": false,
+      "markup": "signature.bad-draw.html",
+      "why": "who cannot hold a mouse or a pen cannot sign. The way to type is hidden, and nothing on the page says so"
+    }
+  ],
+  "access": [
+    "nobody must draw: with the keyboard alone one takes the other way and types",
+    "a screen reader hears if the paper is empty, that a drawing is there, or which name is typed",
+    "to change the way loses nothing",
+    "a finger draws only on the paper, and while one types it scrolls there too",
+    "the picture is dark on light, also when the page is dark"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "it has no error of its own: the app says that a signature is missing",
+    "one cannot take back a single stroke, only all of it",
+    "the letters of a typed name are those of the device, unless the app brings a face",
+    "it says nothing on who signed",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "field",
+    "checkbox",
+    "upload",
+    "form"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "cfafccf2",
+    "reviewed": null
+  }
+}

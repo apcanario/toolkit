@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split button: send now, tomorrow, or keep it</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/split-button.css">
+
+<div data-part="split-button" data-el="split-button">
+<button type="button" data-el="main">Send</button>
+<button type="button" data-el="more" popovertarget="ways" aria-label="Other ways to send">&#9662;</button>
+<div data-part="menu" data-el="menu" id="ways" popover>
+<button type="button" data-el="item" value="later">Send tomorrow</button>
+<button type="button" data-el="item" value="copy">Send with a copy to me</button>
+<button type="button" data-el="item" value="draft">Keep as a draft</button>
+</div>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/split-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const say = words => { document.querySelector('[role="status"]').textContent = words; };
+document.querySelector('[data-el="main"]').addEventListener('click', () => say('sent'));
+// a menu that opens or closes sends the same event, with no value
+document.getElementById('ways').addEventListener('partchange', ({ detail }) => { if (detail.value) say(detail.value); });
+</script>
+</body>
+</html>

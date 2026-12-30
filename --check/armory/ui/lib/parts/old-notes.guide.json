@@ -1,0 +1,48 @@
+{
+  "part": "old-notes",
+  "is": "What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.",
+  "use_when": [
+    { "say": "a note over the page goes away after some seconds, and a person looked at another place", "seen": "docs/plans/ar-17/short-list.md, the line \"Old notes\": read them again" },
+    { "say": "things happen while nobody is there, such as a backup in the night", "seen": "docs/plans/ar-17/README.md, the line \"List of past notes\": a panel with the past messages of the system, to read or act on later" }
+  ],
+  "not_when": [
+    { "say": "it is about one record: who changed it, and when", "instead": "history", "why": "that stands at the record, and all people see the same" },
+    { "say": "it was done just now, and can be taken back", "instead": "several-notes", "why": "each note there has its Undo; here it can be read, and no more" },
+    { "say": "a person must do something before the work goes on", "instead": "alert", "why": "behind a button nobody sees it" },
+    { "say": "people write to each other", "instead": "none", "why": "a letter wants an answer and stays unread until one says so" }
+  ],
+  "app_gives": [
+    "the notes of before, when the page loads: the library stores none",
+    "the ones that were seen, kept from partchange, so that they are not new the next day",
+    "data-takes with the id of the notes over the page, or add() for what came in the night",
+    "a no for what nobody wants to read again, such as \"Copied\"",
+    "drop() when what a note says is not true any more"
+  ],
+  "words": [
+    "what it is about stands in the sentence: \"The reminder for invoice 1042 did not go out\", and not \"Sending failed\"",
+    "the day and the hour: \"28 Dec, 14:05\", and not \"2 hours ago\", which is wrong an hour later",
+    "the link says what it opens: \"Open the invoice\""
+  ],
+  "examples": [
+    { "name": "what the shop has told", "good": true, "markup": "old-notes.shop.html", "why": "what the note over the page said is kept, and goes when one takes it back. \"Copied\" is not kept" },
+    { "name": "notes with no name in them", "good": false, "markup": "old-notes.bad-words.html", "why": "\"Done\" and \"Failed\": a day later nobody knows what" }
+  ],
+  "access": [
+    "the button is heard with the number: \"Notes 2 new\"",
+    "each new note has the word \"New\" in it, and not a colour alone",
+    "the list scrolls by key, and the links in it are stops",
+    "nothing is said aloud when a note comes in: the note over the page said it",
+    "when the box closes the focus is back at the button"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "with a new load of the page all is gone that the app does not write again",
+    "in view is not read: a person who opens the box and looks away has seen the first ones",
+    "when the app keeps a note over the page after an Undo and takes it away later with away(), nothing is heard of it: call drop()",
+    "one list: no groups, and no search in it",
+    "with no script the box opens still, and all marks stay as they are in the markup",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["several-notes", "toast", "history", "count", "app-message"],
+  "status": { "state": "progress", "since": "0c2eb12b", "reviewed": null }
+}

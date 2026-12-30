@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record facts: dashes</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/record-facts.css">
+
+<div data-part="record-facts" data-el="record-facts">
+<dl data-el="facts">
+<div data-el="fact"><dt data-el="name">Customer:</dt><dd data-el="value">Mill Bakery</dd></div>
+<div data-el="fact"><dt data-el="name">Paid on:</dt><dd data-el="value">-</dd></div>
+<div data-el="fact"><dt data-el="name">Weight:</dt><dd data-el="value">12</dd></div>
+</dl>
+</div>
+
+<script type="module">
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

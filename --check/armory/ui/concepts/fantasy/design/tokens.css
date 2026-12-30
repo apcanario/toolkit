@@ -1,0 +1,52 @@
+:host {
+  --paper: #cfc6b2;
+  --raised: #ddd5c3;
+  --sunk: #c4bba6;
+  --line: #6a604f;
+  --faint: #a2977f;
+  --text: #26252a;
+  --quiet: #4f4841;
+  --ink: #232226;
+  --on-ink: #e4dcca;
+  --shine: rgba(255, 253, 244, 0.85);
+  --shade: rgba(58, 46, 36, 0.5);
+  --lit: #d99a4e;
+  --lit-high: #f6dca6;
+  --lit-low: #a5622a;
+  --slot: #2a2018;
+  --on-lit: #1c1008;
+  --brass: #7b5f33;
+  --wrong: #86281f;
+  --veil: rgba(38, 37, 42, 0.5);
+  --face: "fantasy/EB Garamond", Garamond, serif;
+  --t-s: 16px;
+  --t-m: 18px;
+  --t-l: 24px;
+  --pad: 14px;
+  --cut: 4px;
+  --touch: 0.09s;
+  --open: 0.26s;
+  --slide: 0.32s;
+  --even: cubic-bezier(.4, 0, .2, 1);
+}
+:host([data-mode="dark"]) {
+  --paper: #1e1e22;
+  --raised: #37363b;
+  --sunk: #141417;
+  --line: #8f8877;
+  --faint: #4d4a46;
+  --text: #d8d0be;
+  --quiet: #aca593;
+  --ink: #cfc6b2;
+  --on-ink: #232226;
+  --shine: rgba(214, 216, 222, 0.16);
+  --shade: rgba(0, 0, 0, 0.8);
+  --lit: #dca45c;
+  --lit-high: #f6dca6;
+  --lit-low: #a66f36;
+  --slot: #0a0806;
+  --on-lit: #1c1008;
+  --brass: #b08d52;
+  --wrong: #e09a88;
+  --veil: rgba(0, 0, 0, 0.66);
+}

@@ -1,0 +1,213 @@
+{
+ "part": "film",
+ "group": "reading",
+ "page": "parts/film.md",
+ "take": [
+  "film"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "instruments/film.js",
+  "instruments/frames.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/film.css"
+ ],
+ "import": "import { fill, play, stop, state } from './lib/instruments/film.js';",
+ "contract": {
+  "part": "film",
+  "group": "reading",
+  "source": "wado-ryu site/index.html, KataDetailView and KumiteFormDetailView at 5b5b03a: a frame of a video host under the text, in a place of 16 by 9. New here: the still, nothing from another host before a tap, the words, no network, one film at a time, the text beside it",
+  "drawn_in": "book",
+  "elements": {
+   "film": "any element; it is the part, and has the name of the film",
+   "box": "what holds the place and the text",
+   "frame": "empty: the place of the film",
+   "beside": "what stands beside it",
+   "name": "a heading: the name",
+   "said": "role=status: where the film comes from, that it is on its way, that it plays, that it does not come",
+   "ways": "empty: Stop, and the link to the page of the host",
+   "text": "the text; the library writes text and steps in it, or the app has its own markup there",
+   "data": "optional: script type=application/json with what fill() takes"
+  },
+  "data": {
+   "src": "the address of the player, or of a film file (mp4, webm, mov). Needed",
+   "name": "needed",
+   "host": "the name of the host in the words; without it the name in the address",
+   "page": "optional: the page of the film at the host",
+   "still": "optional: a picture of the page itself. One of another host is refused",
+   "length": "2:14",
+   "ratio": "16 / 9 when it is not there; 9 / 16 for a film that stands",
+   "text, steps": "a line or lines; a list with numbers",
+   "file": "true: src is a film file with no such ending",
+   "words, lang": "play, label, stop, page, rest, own, waits, plays, playsOwn, offline, back, late, lateOwn. WORDS has the English ones"
+  },
+  "layout": "film.css, the same in each look. The place has the ratio of the film from the first moment, and a film that stands is not higher than 68 % of the screen. Narrow: the text under it; from 640 px beside it. The lines under the place do not move when the words change",
+  "states": {
+   "rest, back": "data-state on the part: the still with its button",
+   "waits, plays": "the film is in the place, and Stop is there",
+   "offline, late": "the still, and words that say why",
+   "a still that did not come": "the img is hidden; the button is there",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
+  },
+  "events": {
+   "partchange": "{ phase: \"play\", by } and { phase: \"stop\", by } before the change; preventDefault() keeps it as it is. by: hand, key, app. { phase: \"stop\", by: \"other\" } comes after it, because another film began: it cannot be refused. { phase: \"fail\", why } after it: offline, late"
+  },
+  "types": {
+   "names": {
+    "FilmWords": "{ play: string, label: string, stop: string, page: string, rest: string, own: string, waits: string, plays: string, playsOwn: string, offline: string, back: string, late: string, lateOwn: string }",
+    "FilmData": "{ src: string, name: string, host?: string, page?: string, still?: string, length?: string, ratio?: string, text?: string | string[], steps?: string[], file?: boolean, words?: Partial<FilmWords>, lang?: string }"
+   },
+   "partchange": [
+    "{ phase: 'play', by: 'hand' | 'key' | 'app' }",
+    "{ phase: 'stop', by: 'hand' | 'key' | 'app' | 'other' }",
+    "{ phase: 'fail', why: 'offline' | 'late' }"
+   ],
+   "calls": {
+    "WORDS": "FilmWords",
+    "fill": "(part: Element, data: FilmData) => void",
+    "play": "(part: Element) => boolean",
+    "stop": "(part: Element) => boolean",
+    "state": "(part: Element) => string | undefined"
+   }
+  },
+  "calls": {
+   "fill(part, data)": "the film; the same call again with the same src, in another language, does not stop it",
+   "play(part), stop(part)": "as a tap does. A browser plays with sound only after a tap",
+   "state(part)": "the word of data-state"
+  },
+  "gestures": {
+   "tap": "anywhere on the still: the film begins"
+  },
+  "keys": {
+   "Tab": "the still, or the film; Stop; the link",
+   "Enter, Space": "on the still: the film begins and has the focus"
+  },
+  "sets": [
+   "role=\"group\", aria-label and data-state on the part",
+   "all that is in frame and ways",
+   "the words of name and said, and of text when it is in the data"
+  ],
+  "controlled": "no: the library draws the state. An app that refuses the event can play the film itself",
+  "front_draws": [
+   "the place when there is no still",
+   "the button on the still: its sign, its word and the length, each on its own ground, for the still has any colour",
+   "a finger on the still",
+   "the name, the words, Stop, the link",
+   "the text and the steps",
+   "a focus mark on any still: a light line in a dark one"
+  ],
+  "library_never": [
+   "asks another host for anything before a tap, also not for a picture or for a connection",
+   "plays by itself, also not when the network comes back",
+   "knows how long a film was seen",
+   "plays again by itself when the part left the page and is put back"
+  ]
+ },
+ "guide": {
+  "part": "film",
+  "is": "A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.",
+  "use_when": [
+   {
+    "say": "a text explains a movement, and a film of another host shows it",
+    "seen": "wado-ryu site/index.html: KataDetailView, a frame of YouTube under the text of a kata, at 5b5b03a"
+   },
+   {
+    "say": "a person reads with no network, or with little of it, and the text must stay where it is",
+    "seen": "docs/plans/i10/cases.md, Film: with no network the frame is an empty box, and no word says why"
+   },
+   {
+    "say": "nobody should be counted by another firm for reading a page",
+    "seen": "docs/plans/i10/cases.md, Film: the frame is asked for when a person scrolls near it, with no tap"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a film of the page itself is the page, and there is no text to it",
+    "instead": "native:video",
+    "why": "the browser has the picture, the buttons and the words already"
+   },
+   {
+    "say": "it is only heard",
+    "instead": "native:audio",
+    "why": "a place of 16 by 9 for a sound is an empty box"
+   },
+   {
+    "say": "a movement of some seconds with no sound says it all",
+    "instead": "none",
+    "why": "such a picture should move by itself and stop for a person who wants less motion. The library does not have it"
+   },
+   {
+    "say": "some films stand side by side to be chosen",
+    "instead": "card",
+    "why": "a wall of stills with a button on each asks for a choice, and a card opens the page of one"
+   }
+  ],
+  "app_gives": [
+   "the address of the player; at YouTube the one of youtube-nocookie.com",
+   "a still as a file beside the page, with the rights for it",
+   "the page of the film, for a person who wants it there or whose browser blocks the player",
+   "the text: what to look for, and the steps",
+   "the words in the language of the page",
+   "a place with a width; with a height too the text scrolls in it"
+  ],
+  "words": [
+   "the line says where the film comes from and that nothing loads before the tap; it does not ask to agree to something",
+   "the name says what one sees: The paper boat, and not Video 1"
+  ],
+  "examples": [
+   {
+    "name": "a knot, and the steps to it",
+    "good": true,
+    "markup": "film.knot.html",
+    "why": "the text is enough alone, and the film shows the movement. The player of the example is in the page, so it works when it is copied and with no network"
+   },
+   {
+    "name": "a film that has to say it all",
+    "good": false,
+    "markup": "film.bad-alone.html",
+    "why": "with no text a person with no network, or with no sound, has nothing"
+   }
+  ],
+  "access": [
+   "the button says the name and the length",
+   "the focus goes into the film, and back to the button after Stop",
+   "that the film is on its way, plays, or does not come is said",
+   "the text is there with and without the film",
+   "words under the film for one who does not hear are of the film: the library cannot add them",
+   "not tested: a person who uses it with a screen reader"
+  ],
+  "limits": [
+   "little use yet: one public app has the case, with code of its own",
+   "a player that is refused, or shows a fault in its own frame, cannot be told from one that plays: so the words say what to do when nothing shows, and the link is always there",
+   "after the tap the other host knows that the film is seen",
+   "before the script runs there is no film and no link: write the address in the text when that counts"
+  ],
+  "related": [
+   "card",
+   "disclosure",
+   "picture-dictionary"
+  ],
+  "status": {
+   "state": "done",
+   "since": "0e99c2b",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a knot, and the steps to it",
+   "good": true,
+   "page": "try/film.knot.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/film.css\">\n<style>\n/* a theme draws all of it. With no theme these lines do */\nbody { margin: 0; font: 16px/1.45 system-ui, sans-serif; }\n[data-el=\"frame\"] { background: #1c3a46; }\n[data-play] > * { background: white; color: black; } [data-play]:focus-visible { outline: 4px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 7px black; }\n[data-stop] { border: 1px solid; }\n</style>\n\n<div data-part=\"film\" data-el=\"film\">\n<div data-el=\"box\">\n<div data-el=\"frame\"></div>\n<div data-el=\"beside\">\n<h2 data-el=\"name\"></h2>\n<p data-el=\"said\" role=\"status\"></p>\n<div data-el=\"ways\"></div>\n<div data-el=\"text\"></div>\n</div>\n</div>\n</div>\n\n<script type=\"module\">\nimport { fill } from './lib/instruments/film.js';\nimport { mount } from './lib/core.js';\n\n// the player and the still of this example are in the page. Yours: src: 'https://www.youtube-nocookie.com/embed/…', host: 'YouTube', page: 'https://www.youtube.com/watch?v=…', still: 'stills/knot.jpg'\nconst rope = moves => `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\" width=\"640\" height=\"360\"><path d=\"M0 0h320v180H0z\" fill=\"#1c3a46\"/><path d=\"M20 130h110c70 0 70-90 10-90s-60 90 10 90h150\" fill=\"none\" stroke=\"#e8c98a\" stroke-width=\"12\" pathLength=\"100\" stroke-dasharray=\"100\">${moves ? '<animate attributeName=\"stroke-dashoffset\" from=\"100\" to=\"0\" dur=\"4s\" repeatCount=\"indefinite\"/>' : ''}</path></svg>`;\nfill(document.querySelector('[data-part=\"film\"]'), {\n  name: 'A loop that holds', lang: 'en', length: '0:04',\n  src: `data:text/html,${encodeURIComponent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${rope(true)}`)}`,\n  still: `data:image/svg+xml,${encodeURIComponent(rope(false))}`,\n  text: 'It holds a boat, and one hand opens it.',\n  steps: ['Lay the rope over itself, so that it makes a ring.', 'Bring the end up through the ring.', 'Go round the long part, and down through the ring again.', 'Pull the long part. The loop keeps its size.'],\n});\nmount(document);\n</script>"
+  },
+  {
+   "name": "a film that has to say it all",
+   "good": false,
+   "page": "try/film.bad-alone.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/film.css\">\n<style>\n/* a theme draws all of it. With no theme these lines do */\nbody { margin: 0; font: 16px/1.45 system-ui, sans-serif; }\n[data-el=\"frame\"] { background: #1c3a46; }\n[data-play] > * { background: white; color: black; } [data-play]:focus-visible { outline: 4px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 7px black; }\n[data-stop] { border: 1px solid; }\n</style>\n\n<div data-part=\"film\" data-el=\"film\">\n<div data-el=\"box\">\n<div data-el=\"frame\"></div>\n<div data-el=\"beside\">\n<h2 data-el=\"name\"></h2>\n<p data-el=\"said\" role=\"status\"></p>\n<div data-el=\"ways\"></div>\n<div data-el=\"text\"></div>\n</div>\n</div>\n</div>\n\n<script type=\"module\">\nimport { fill } from './lib/instruments/film.js';\nimport { mount } from './lib/core.js';\n\nfill(document.querySelector('[data-part=\"film\"]'), { name: 'Video 1', lang: 'en', src: `data:text/html,${encodeURIComponent('<p>The film says what to do, and nobody else does.</p>')}` });\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"film\" data-el=\"film\">\n<div data-el=\"box\">\n<div data-el=\"frame\"></div>\n<div data-el=\"beside\">\n<h3 data-el=\"name\"></h3>\n<p data-el=\"said\" role=\"status\"></p>\n<div data-el=\"ways\"></div>\n<div data-el=\"text\"></div>\n</div>\n</div>\n</div>"
+}

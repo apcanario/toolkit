@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/range-slider.css">
+<style>
+/* a theme draws it. With no theme the browser draws the two thumbs, and this line the track */
+[data-el="low"], [data-el="high"] { background: none; }
+</style>
+
+<div data-part="range-slider" data-el="range-slider" aria-label="Price">
+<div data-el="track">
+<input data-el="low" name="low" type="range" min="0" max="120" step="5" value="20" aria-label="Price">
+<input data-el="high" name="high" type="range" min="0" max="120" step="5" value="80" aria-label="Price">
+</div>
+</div>
+
+<script type="module">
+import './lib/range-slider.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

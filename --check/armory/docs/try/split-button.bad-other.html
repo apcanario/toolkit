@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split button: delete behind the arrow of save</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/split-button.css">
+
+<div data-part="split-button" data-el="split-button">
+<button type="button" data-el="main">Save</button>
+<button type="button" data-el="more" popovertarget="others" aria-label="More">&#9662;</button>
+<div data-part="menu" data-el="menu" id="others" popover>
+<button type="button" data-el="item" value="print">Print</button>
+<button type="button" data-el="item" value="delete">Delete the invoice</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/split-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

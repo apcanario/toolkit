@@ -1,0 +1,14 @@
+name = "grv"
+case = "groovebox"
+line = "A phone groovebox: pick a vibe, switch sections, turn knobs while it plays."
+live = "https://apcanario.github.io/groovebox/"
+source = "https://github.com/apcanario/groovebox"
+
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
+[new]
+modes = ["dark"]
+parts = ["disclosure", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the sound", "a tap that waits for the next bar", "the notes that light under the playhead", "many fingers at one time"]

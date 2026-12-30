@@ -1,0 +1,15 @@
+<div data-part="field" data-el="field">
+<label data-el="label" for="note">Note for the team</label>
+<div data-part="at-name" data-el="at-name">
+<textarea data-el="input" id="note" name="note" rows="3">The oven is ready at six. @Night Shift </textarea>
+<textarea data-el="value" name="named" hidden></textarea>
+<div data-el="box" id="named" popover="manual">
+<ul data-el="list" data-sign="@" aria-label="People"><li data-el="option" data-value="front"><span data-el="name">Front Desk</span> <span data-el="more">Team</span></li><li data-el="option" data-value="mill"><span data-el="name">Mill Bakery</span> <span data-el="more">Customer</span></li><li data-el="option" data-value="night"><span data-el="name">Night Shift</span> <span data-el="more">Team</span></li><li data-el="option" data-value="pedro"><span data-el="name">Pedro</span> <span data-el="more">Owner</span></li></ul>
+<ul data-el="list" data-sign="#" aria-label="Orders" hidden><li data-el="option" data-value="order-1042"><span data-el="name">1042</span> <span data-el="more">Rye bread, 40</span></li><li data-el="option" data-value="order-1043"><span data-el="name">1043</span> <span data-el="more">Spelt rolls, 120</span></li></ul>
+<div data-el="said"><p data-el="wait" hidden>Looking for names…</p><p data-el="none" hidden>Nobody has these letters</p></div>
+</div>
+<span data-el="told" data-one="1 name. Enter takes it" data-text="{count} names. Arrows go through them, Enter takes one"></span>
+</div>
+<p data-el="hint">Write @ for a person, # for an order</p>
+<p data-el="error" hidden>Write a few words</p>
+</div>

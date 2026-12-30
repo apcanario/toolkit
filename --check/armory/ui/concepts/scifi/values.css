@@ -1,0 +1,6 @@
+/* scifi over the base, from values alone: a console: a stretched face, thin blue lines, and red for what is on. No rule for a part, for ui/test_base.py lets none in. */
+:root {
+  --a-ground: var(--air); --a-over: var(--solid); --a-ink: var(--hi); --a-quiet: var(--words); --a-line: color-mix(in srgb, var(--rest) 38%, var(--air)); --a-edge: var(--rest); --a-control: var(--solid); --a-soft: var(--veil); --a-soft-more: var(--lit); --a-field-edge: var(--rest); --a-quiet-soft: var(--hi);
+  --a-accent: var(--rest); --a-on-accent: var(--air); --a-full: var(--rest); --a-on-full: var(--air); --a-mark: var(--live); --a-mark-main: var(--air); --a-focus: var(--live); --a-fault: var(--flag); --a-on-fault: var(--on-flag); --a-bad: var(--live); --a-warn: var(--warn);
+  --a-font: var(--face); --a-size: calc(16px - 2px * var(--a-dense)); --a-weight: 450; --a-weight-control: 500; --a-weight-head: 300; --a-weight-number: 600; --a-stretch-head: 100%; --a-size-head: calc(32px - 9px * var(--a-dense)); --a-size-number: calc(42px - 12px * var(--a-dense)); --a-track-control: .04em; --a-track-head: .01em; --a-inset: 14px;
+}

@@ -1,0 +1,15 @@
+<section data-part="history" data-el="history" aria-labelledby="history-title">
+<h3 data-el="title" id="history-title">History of invoice 1042</h3>
+<h4 data-el="day">Today, 28 December</h4>
+<ol data-el="events">
+<li data-el="event" data-kind="work"><time data-el="when" datetime="2026-12-28T14:05">14:05</time><div data-el="what"><p data-el="line">The bank checks the payment</p></div></li>
+<li data-el="event"><time data-el="when" datetime="2026-12-28T09:12">09:12</time><div data-el="what"><p data-el="line"><b data-el="who">Mill Bakery</b> paid 240.00</p><p data-el="note">By bank, with the number of the invoice</p></div></li>
+</ol>
+<h4 data-el="day">Monday, 21 December</h4>
+<ol data-el="events">
+<li data-el="event" data-kind="fault"><time data-el="when" datetime="2026-12-21T08:30">08:30</time><div data-el="what"><p data-el="line">The reminder did not reach <b data-el="who">Mill Bakery</b></p><p data-el="note">The address of the office is wrong</p></div></li>
+<li data-el="event"><time data-el="when" datetime="2026-12-21T08:29">08:29</time><div data-el="what"><p data-el="line"><b data-el="who">The office</b> sent a reminder</p></div></li>
+</ol>
+<button type="button" data-part="button" data-el="more">Show earlier</button>
+<p data-el="said"><span data-el="start" hidden>The earlier ones are on their way</span><span data-el="failed" hidden>The earlier ones did not come. Try it again.</span></p>
+</section>

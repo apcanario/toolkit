@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form steps: three numbers and no names</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/form.css">
+<link rel="stylesheet" href="./lib/form-steps.css">
+
+<div data-part="form-steps" data-el="form-steps">
+<nav data-el="steps" aria-label="Steps">
+<ol data-el="fold" id="n-steps">
+<li data-el="step" data-is="now"><button type="button" data-el="go" value="1" aria-current="step"><span data-el="name">Step 1</span> <span data-el="done" hidden>Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+<li data-el="step" data-is="later"><button type="button" data-el="go" value="2" disabled><span data-el="name">Step 2</span> <span data-el="done" hidden>Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+<li data-el="step" data-is="later"><button type="button" data-el="go" value="3" disabled><span data-el="name">Step 3</span> <span data-el="done" hidden>Done</span><span data-el="wrong" hidden>To repair</span></button></li>
+</ol>
+</nav>
+<form data-part="form" data-el="form" aria-label="Order">
+<section data-el="page"><h2 data-el="title" tabindex="-1">Step 1</h2><div data-part="field" data-el="field"><label data-el="label" for="n-name">Name</label><input data-el="input" id="n-name" name="n-name" type="text" required autocomplete="off"><p data-el="error" hidden>Wrong</p></div></section>
+<section data-el="page"><h2 data-el="title" tabindex="-1">Step 2</h2><div data-part="field" data-el="field"><label data-el="label" for="n-street">Street</label><input data-el="input" id="n-street" name="n-street" type="text" required autocomplete="off"><p data-el="error" hidden>Wrong</p></div></section>
+<section data-el="page"><h2 data-el="title" tabindex="-1">Step 3</h2><div data-part="field" data-el="field"><label data-el="label" for="n-mail">Email</label><input data-el="input" id="n-mail" name="n-mail" type="email" required autocomplete="off"><p data-el="error" hidden>Wrong</p></div></section>
+<div data-el="foot"><button type="button" data-part="button" data-el="back" hidden>Back</button><button data-part="button" data-el="ahead"><span data-el="onward" hidden>OK</span><span data-el="last">Finish</span></button></div>
+</form>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import './lib/field.js';
+import './lib/form.js';
+import './lib/form-steps.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => e.preventDefault());
+</script>
+</body>
+</html>

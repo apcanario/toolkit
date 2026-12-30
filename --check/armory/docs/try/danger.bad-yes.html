@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danger: yes and no</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="danger" data-el="danger">
+<p data-el="text">Are you sure?</p>
+<button type="button" data-part="button" data-el="act">Yes</button>
+<button type="button" data-part="button" data-el="keep">No</button>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

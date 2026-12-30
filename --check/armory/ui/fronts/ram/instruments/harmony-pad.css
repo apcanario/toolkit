@@ -1,0 +1,24 @@
+/* ram, the harmony pad: the large view of one slot. The slot has its hue, the chord is its name, and each note that fits it is a row with its box; a note between is a line of the paper, in the serif. Under a finger the box has its tick
+   and the rule of the row is thick, as all that a hand does in ram; an open box with a thick rule goes with the finger. One hue: the four of the touch pad are the four slots of a day, and this is one of them.
+   Model, github.com/apcanario/ram at 3283251: www/css/app.css:488-526 (.sheet.focus, .focus-name, .frow and its .box), www/js/app.js:204 (itemButton: the box and its tick). Colours, sizes and rules: www/css/tokens.css. */
+.groups { border: 0; }
+.chord-head { display: flex; align-items: baseline; justify-content: space-between; }
+.chord-head .date { text-transform: none; font: 400 var(--text-date)/.92 var(--head); } .chord-head .sub { margin: 0; font-size: var(--text-body); } .chord-head .sub::before { content: "then "; }
+.bands { background: var(--work); }
+.band { display: flex; align-items: center; gap: var(--space-head); padding: 0 var(--space-edge); font: 400 var(--text-small)/1 var(--body); color: var(--text); background: var(--ground); box-shadow: inset 0 var(--line-width) 0 var(--press); white-space: nowrap; }
+.band[data-wide] { font: 400 var(--text-band)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--work); }
+.tick-of { display: none; } .band[data-wide] > .tick-of { display: block; flex: none; width: 30px; height: 30px; border: var(--line-width) solid var(--press); }
+.band[data-hit] > .tick-of { background: linear-gradient(45deg, transparent 46%, var(--stock) 46% 58%, transparent 58%) 5px 3px / 18px 18px no-repeat, var(--press); -webkit-mask: none; }
+.band[data-hit] > .tick-of::before { content: ""; display: block; width: 14px; height: 7px; margin: 6px 0 0 6px; border: solid var(--stock); border-width: 0 0 4px 4px; rotate: -45deg; } .band[data-hit] > .tick-of { background: var(--press); }
+.band[data-hit] { box-shadow: inset 0 0 0 6px var(--press); } .band:not([data-wide])[data-hit] { background: var(--fill); color: var(--on-fill); box-shadow: inset 0 var(--line-width) 0 var(--press); }
+.band[data-chosen] > .called { text-decoration: underline var(--line-width-strong); text-underline-offset: 4px; }
+/* the box of a finger goes behind the name, which has the ground of its band */
+.called { background: inherit; padding: 0 6px; margin: 0 -6px; } .band:not([data-wide]) > .called { margin-top: 3px; }
+.bands::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--line-width) var(--text); }
+/* two rules, dark and light: one of them is seen on each band */
+.token { display: none; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; translate: -50% 50%; border: 5px solid var(--press); outline: var(--line-width) solid var(--stock); }
+.token[data-down] { display: block; }
+[data-focus] .bands { outline: var(--line-width-strong) solid var(--text); outline-offset: 3px; }
+[data-focus] .bands::before { content: ""; position: absolute; z-index: 1; background: var(--press); outline: var(--line-width) solid var(--stock); }
+[data-focus="x"] .bands::before { left: calc(var(--x) * 100%); bottom: 0; width: 6px; height: 24px; margin-left: -3px; } [data-focus="y"] .bands::before { bottom: calc(var(--y) * 100%); right: 0; height: 6px; width: 24px; margin-bottom: -3px; }
+.groups[aria-disabled="true"] .bands { opacity: var(--dim); }

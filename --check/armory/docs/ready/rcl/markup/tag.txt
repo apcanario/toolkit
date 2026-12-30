@@ -1,0 +1,5 @@
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag"><span data-el="words">12 invoices</span></li>
+<li data-part="tag" data-el="tag" data-value="late"><span data-el="words">Late</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="porto"><span data-el="words">Porto</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>

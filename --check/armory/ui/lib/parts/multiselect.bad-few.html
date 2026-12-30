@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/multiselect.css">
+
+<form>
+<div data-part="multiselect" data-el="multiselect">
+<label data-el="label" for="days">Days</label>
+<input data-el="input" id="days" type="text" autocomplete="off" required>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<textarea data-el="value" name="days" autocomplete="off" hidden></textarea>
+<p data-el="error" hidden>Invalid value</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="mo">Monday</li>
+<li data-el="option" data-value="tu">Tuesday</li>
+<li data-el="option" data-value="we">Wednesday</li>
+<li data-el="option" data-value="th">Thursday</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>None</p></div>
+</div>
+</div>
+<button data-part="button">Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/multiselect.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // one entry for each value
+  document.querySelector('[role="status"]').textContent = `Sent: ${new FormData(e.target).getAll('days').join(' and ')}`;
+});
+</script>

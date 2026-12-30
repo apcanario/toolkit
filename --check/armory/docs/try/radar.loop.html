@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar: four rings and eight marks</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/radar.css">
+
+<div style="height: 360px">
+<div data-swipe="page" data-part="radar" data-el="radar" aria-label="Radar: four rings and eight marks">
+<canvas aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
+<div data-el="surface"></div>
+<button data-el="mark" type="button" aria-pressed="true" aria-label="Mark 1" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 2" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 3" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 4" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="true" aria-label="Mark 5" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 6" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 7" style="border: 0; background: none"></button>
+<button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 8" style="border: 0; background: none"></button>
+</div>
+</div>
+
+<script type="module">
+import { feed, wear, draw, marksOf } from './lib/instruments/radar.js';
+import { mount } from './lib/core.js';
+
+// the canvas has the size of its box
+const canvas = document.querySelector('canvas'), g = canvas.getContext('2d');
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight, k = devicePixelRatio; if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); } g.setTransform(k, 0, 0, k, 0, 0); return { w, h }; };
+// a phone lets a page sound when a finger goes up
+const sound = new AudioContext();
+for (const input of ['pointerup', 'keydown']) addEventListener(input, () => sound.resume());
+const part = document.querySelector('[data-part="radar"]'), LAP = 6, PITCH = [220, 277, 330, 440], REST = [[0.1], [0.35, 0.85], [0.6], [0.05, 0.45]];
+let hits = [], last = 0;
+const place = (rest, lap) => (rest + lap) % 1;
+function tone(pitch) {
+  const osc = new OscillatorNode(sound, { type: 'triangle', frequency: pitch }), fade = new GainNode(sound, { gain: 0.2 }), now = sound.currentTime;
+  fade.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+  osc.connect(fade).connect(sound.destination);
+  osc.start(now); osc.stop(now + 1.2);
+}
+// the clock of the app: a dot that passes a mark that is on sounds, and is a hit
+function pass(time) {
+  const marks = marksOf(part), on = marks.map(m => m.getAttribute('aria-pressed') === 'true');
+  REST.forEach((dots, ring) => dots.forEach((rest, dot) => {
+    const from = Math.floor((rest + last / LAP) * marks.length), to = Math.floor((rest + time / LAP) * marks.length);
+    if (to > from && on[to % marks.length]) { hits.push({ ring, dot, at: time }); tone(PITCH[ring]); }
+  }));
+  hits = hits.filter(hit => time - hit.at < 1);
+  last = time;
+}
+feed(part, () => ({ ...size(), rings: REST.map(dots => dots.map(rest => place(rest, sound.currentTime / LAP))), hits, time: sound.currentTime, life: 1 }));
+wear(part, { frame(_, view) {
+  const spot = (at, r) => [view.left + view.centre + r * Math.sin(at * 2 * Math.PI), view.top + view.centre - r * Math.cos(at * 2 * Math.PI)];
+  g.clearRect(0, 0, view.w, view.h);
+  g.strokeStyle = g.fillStyle = 'black';
+  for (const ring of view.rings) {
+    g.lineWidth = 1 + 2 * ring.level;
+    g.beginPath(); g.arc(view.left + view.centre, view.top + view.centre, ring.radius, 0, 7); g.stroke();
+    for (const dot of ring.dots) { g.beginPath(); g.arc(...spot(dot.at, ring.radius), 4 + 4 * dot.level, 0, 7); g.fill(); }
+  }
+  g.lineWidth = 1;
+  for (const mark of view.marks) { const [x, y] = spot(mark.at, view.side * 0.465); if (mark.on) g.fillRect(x - 5, y - 5, 10, 10); else g.strokeRect(x - 5, y - 5, 10, 10); }
+} });
+const frame = () => { pass(sound.currentTime); draw(part); requestAnimationFrame(frame); };
+frame();
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Person: letters alone</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/person.css">
+<style>[data-part="person"] { gap: 12px; } [data-el="face"] { width: 44px; height: 44px; background: #101014; color: #fff; }</style>
+<p>Who bakes tonight?</p>
+<span data-part="person" data-el="person" data-alone title="Night Shift"><span data-el="face" aria-hidden="true"><span data-el="letters">NS</span></span><span data-el="text"><span data-el="name">Night Shift</span></span></span>
+<script type="module">
+  import "./lib/person.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiles: tiles as a setting</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<div data-part="tiles" data-el="tiles">
+<button type="button" data-el="tile" value="low" aria-controls="set-low" aria-expanded="true">Low</button>
+<button type="button" data-el="tile" value="high" aria-controls="set-high" aria-expanded="false">High</button>
+<div data-el="place" data-open>
+<p data-el="panel" id="set-low">Low is on.</p>
+<p data-el="panel" id="set-high" hidden>High is on.</p>
+</div>
+</div>
+
+<script type="module">
+import './lib/tiles.js';
+import { mount } from './lib/core.js';
+
+// a second tap on Low closes it, and then no level is on. One of many that always has one is a choice
+mount(document);
+</script>
+</body>
+</html>

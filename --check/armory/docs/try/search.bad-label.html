@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search: a sign with no name</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<form data-part="search" data-el="search" role="search">
+<span data-el="label"></span>
+<input data-el="input" type="search" placeholder="Search" autocomplete="off">
+<button type="button" data-el="clear">&times;</button>
+</form>
+
+<script type="module">
+import './lib/search.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* rstr, the strip: a rule of the machine, and for each voice a slip of paper in three strips. A step of the chord is a heavy rule, the bass a block of the machine. The colours come from the hidden print: ../front.js, `strip`.
+   From github.com/apcanario/rstr at 652497f. The rules: src/engine/graphics/rulings.ts. The bars: graphics/bars.ts:7. */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 10px; background: var(--plate); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facets: three things and one group</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/facets.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [aria-pressed="true"], [aria-checked="true"] { outline: 3px solid; outline-offset: -3px; font-weight: 700; } [aria-disabled="true"] { opacity: .6; text-decoration: line-through; } [data-cross]::before { content: "\00D7"; } [data-el="results"] { padding: 12px; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="facets" data-el="facets" aria-label="Find a cup">
+<div data-el="bar"><button data-el="opener" type="button">Filter</button><p data-el="left" role="status"></p></div>
+<ul data-el="chips" aria-label="Filters that are on"></ul>
+<div data-el="side"></div>
+<dialog data-part="sheet" data-el="sheet">
+<div data-el="top"><h2 data-el="heading">Filter</h2><button data-el="clear" type="button">Clear all</button></div>
+<div data-el="groups"></div>
+<div data-el="foot"><p data-el="told" role="status"></p><button data-el="close" type="button">Show</button></div>
+</dialog>
+<div data-el="results"><ul>
+<li id="a">Red cup</li>
+<li id="b">Blue cup</li>
+<li id="c">Small red cup</li>
+</ul></div>
+<script type="application/json" data-el="data">
+{
+ "groups": [
+  {
+   "id": "colour",
+   "name": "Colour",
+   "choices": [
+    {
+     "id": "red",
+     "name": "Red"
+    },
+    {
+     "id": "blue",
+     "name": "Blue"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "a",
+   "in": {
+    "colour": "red"
+   }
+  },
+  {
+   "id": "b",
+   "in": {
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "c",
+   "in": {
+    "colour": "red"
+   }
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/facets.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('[data-part="facets"]').addEventListener('partchange', e => {
+  for (const li of document.querySelectorAll('[data-el="results"] li')) li.hidden = !e.detail.ids.includes(li.id);
+});
+</script>
+</body>
+</html>

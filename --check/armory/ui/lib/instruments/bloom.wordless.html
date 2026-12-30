@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/bloom.css">
+
+<div style="height: 300px">
+<div data-swipe="page" data-part="bloom" data-el="bloom" aria-label="Three chords, one line for each voice">
+<div data-el="surface"></div>
+<input data-el="stage" type="range" min="0" max="3" value="0" aria-label="Chord">
+<input data-el="line" type="range" min="0" max="3" value="0" aria-label="Voice">
+</div>
+</div>
+
+<script type="module">
+import { feed } from './lib/instruments/bloom.js';
+import { mount } from './lib/core.js';
+
+feed(document.querySelector('[data-part="bloom"]'), () => ({ w: 300, h: 300, turn: 0, length: 1, stages: 3, lines: 3, low: 0, high: 3, at: () => [1, 2, 3] }));
+mount(document);
+</script>

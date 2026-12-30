@@ -1,0 +1,176 @@
+{
+ "part": "cut-words",
+ "group": "lists",
+ "page": "parts/cut-words.md",
+ "take": [
+  "cut-words"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "cut-words.js",
+  "said.js",
+  "lib.css",
+  "cut-words.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "cut-words",
+  "group": "lists",
+  "source": "The line \"Long words that are cut\" of docs/plans/ar-17/README.md, the pattern disclosure of WAI-ARIA, and \"Show more\" of Carbon. No app has it yet",
+  "elements": {
+   "cut-words": "any block; it is the part",
+   "words": "the text, in a p or a div. All of it is in the page",
+   "start": "optional, in words: the piece that is cut, when the end must be seen: the name of a file, a long number. For one line. On a page from right to left give words dir=\"auto\", and a name in Latin letters is read as it is written",
+   "end": "optional, with start: the piece that always stands whole, 20 letters or less",
+   "all": "a native button, after the words. It is there only when something is cut. In a list it says what it belongs to: aria-describedby with the id of the title",
+   "more": "in the button: a span with its words when the text is cut",
+   "less": "in the button: a span with its words when all of it is there; hidden in the markup"
+  },
+  "takes": {
+   "data-lines": "on the part: how many lines stand, 1 to 6. With none it is 3"
+  },
+  "layout": "cut-words.css",
+  "states": {
+   "cut": ":not([data-open])",
+   "open": "[data-open], with aria-expanded=\"true\" on the button",
+   "whole": "all[hidden]: nothing is cut, and there is no button",
+   "hover": "all:hover",
+   "focus": "all:focus-visible",
+   "pressed": "all:active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{open}, before all of it is shown or cut again. preventDefault() stops it"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ]
+  },
+  "keys": {
+   "Tab": "to the button, and to a link in the words: when that link is in what is cut, all of it is shown",
+   "Enter, Space": "on the button: shows all of it, and cuts it again"
+  },
+  "rule": "nothing is cut with no way to read it, and there is no button that does nothing: in another width and another face it is measured again. On paper all of it stands. A button that has the focus stays until one goes on",
+  "sets": [
+   "data-open on the part, aria-expanded and aria-controls on the button",
+   "hidden on the button, on more and on less",
+   "an id on the words when they have none"
+  ],
+  "controlled": "the app writes data-open, aria-expanded and hidden. The library sends partchange and measures nothing",
+  "front_draws": [
+   "the button in a paint that is not that of the words",
+   "a hit area of 44 by 44 px or more, 24 or more when dense",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1",
+   "the button near the words that it opens"
+  ],
+  "library_never": [
+   "takes a word out of the page",
+   "cuts by a number of letters",
+   "writes a title: a finger and a keyboard get nothing from it",
+   "makes a node"
+  ]
+ },
+ "guide": {
+  "part": "cut-words",
+  "is": "A text that is cut after some lines, with a button that shows all of it.",
+  "use_when": [
+   {
+    "say": "a note or a description of unknown length stands in a list or a record, and one reads most of them only in part",
+    "seen": "docs/plans/ar-17/README.md, the line \"Long words that are cut\": show more and show less"
+   },
+   {
+    "say": "a long name of a file must fit in one line, and its end says which one it is",
+    "seen": "docs/plans/ar-17/README.md, the line \"Long words that are cut\": cut at the start, middle or end"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is a title, a label or an error",
+    "instead": "none",
+    "why": "let it break into more lines: one must read all of it before one does anything"
+   },
+   {
+    "say": "many cells of a table are long",
+    "instead": "work-table",
+    "why": "it has one button that shows all of them, and not one in each cell"
+   },
+   {
+    "say": "it is a name on a button or a tile",
+    "instead": "fit",
+    "why": "there is no room for a second button, and a smaller size often is enough"
+   },
+   {
+    "say": "what is away is a piece of its own, with a title",
+    "instead": "disclosure",
+    "why": "the title says what is in it before one opens it"
+   }
+  ],
+  "app_gives": [
+   "all of the words, and how many lines stand",
+   "the words of the button for both ways",
+   "for a name that is cut in the middle: its two pieces",
+   "in a list: which thing the button belongs to"
+  ],
+  "words": [
+   "what the button does, in two words: \"Show all\", \"Show less\"",
+   "the first line says what matters: most people read no more",
+   "no three dots of your own"
+  ],
+  "examples": [
+   {
+    "name": "a note, and the name of a file",
+    "good": true,
+    "markup": "cut-words.note.html",
+    "why": "two lines are enough to see what the note is about, and of the file one sees the number at its end"
+   },
+   {
+    "name": "an error",
+    "good": false,
+    "markup": "cut-words.bad-error.html",
+    "why": "what one must do stands in the piece that is cut"
+   }
+  ],
+  "access": [
+   "a screen reader reads all the words also while they are cut",
+   "the button says if all of it is there, and the focus stays on it",
+   "a link in what is cut is shown when the focus comes to it"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "before the script runs the words are cut, and the button does nothing",
+   "each text is measured when its place changes: for some hundred rows take a table",
+   "a name that is cut in the middle can have a space at the cut when one copies it",
+   "it goes line by line: a picture or a table in the words can be cut in the middle",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "fit",
+   "disclosure",
+   "work-table",
+   "tooltip"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "3b02da72",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a note, and the name of a file",
+   "good": true,
+   "page": "try/cut-words.note.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/cut-words.css\">\n<style>main { max-width: 340px; } button { min-height: 44px; }</style>\n<main>\n<h1 id=\"order\">Order 1042</h1>\n<div data-part=\"cut-words\" data-el=\"cut-words\" data-lines=\"2\"><p data-el=\"words\">The bakery is closed on Monday, so bring the flour on Tuesday before seven. The door at the back is open then. Ring two times, and put the bags on the wooden boards and not on the floor, for it is wet in the morning.</p><button type=\"button\" data-el=\"all\" aria-describedby=\"order\"><span data-el=\"more\">Show all</span><span data-el=\"less\" hidden>Show less</span></button></div>\n<h2 id=\"paper\">Papers</h2>\n<div data-part=\"cut-words\" data-el=\"cut-words\" data-lines=\"1\"><p data-el=\"words\" dir=\"auto\"><span data-el=\"start\">Quotation for the kitchen of the school by the river, second version, </span><span data-el=\"end\">2026-1104.pdf</span></p><button type=\"button\" data-el=\"all\" aria-describedby=\"paper\"><span data-el=\"more\">Show all</span><span data-el=\"less\" hidden>Show less</span></button></div>\n</main>\n<script type=\"module\">\n  import \"./lib/cut-words.js\";\n  import { mount } from \"./lib/core.js\";\n  mount(document);\n</script>"
+  },
+  {
+   "name": "an error",
+   "good": false,
+   "page": "try/cut-words.bad-error.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/cut-words.css\">\n<style>main { max-width: 340px; } button { min-height: 44px; }</style>\n<main>\n<div data-part=\"cut-words\" data-el=\"cut-words\" data-lines=\"1\"><p data-el=\"words\" role=\"alert\">The order was not sent: the bank said no to the card. Take another card, or pay by bank.</p><button type=\"button\" data-el=\"all\"><span data-el=\"more\">Show all</span><span data-el=\"less\" hidden>Show less</span></button></div>\n</main>\n<script type=\"module\">\n  import \"./lib/cut-words.js\";\n  import { mount } from \"./lib/core.js\";\n  mount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"cut-words\" data-el=\"cut-words\" data-lines=\"2\"><p data-el=\"words\">The bakery is closed on Monday, so bring the flour on Tuesday before seven. The door at the back is open then. Ring two times, and put the bags on the wooden boards and not on the floor, for it is wet in the morning.</p><button type=\"button\" data-el=\"all\"><span data-el=\"more\">Show all</span><span data-el=\"less\" hidden>Show less</span></button></div>\n<div data-part=\"cut-words\" data-el=\"cut-words\" data-lines=\"1\"><p data-el=\"words\"><span data-el=\"start\">Quotation for the kitchen of the school by the river, second version, </span><span data-el=\"end\">2026-1104.pdf</span></p><button type=\"button\" data-el=\"all\"><span data-el=\"more\">Show all</span><span data-el=\"less\" hidden>Show less</span></button></div>"
+}

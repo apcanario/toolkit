@@ -1,0 +1,34 @@
+{
+  "part": "menu",
+  "group": "actions",
+  "source": "The line \"Menu of actions\" of docs/plans/ar-17/README.md, and the patterns menu-button and menubar of WAI-ARIA. No app has it yet",
+  "elements": {
+    "menu": "a native popover with an id: the attribute popover, with no value. It is the part. A second one in it is the level below. In a `menu-bar` there can be more",
+    "opener": "a button with popovertarget=\"<id>\"",
+    "item": "a native button in the menu, with a value. aria-checked: it has a tick, on or off. aria-disabled=\"true\": it is off. popovertarget=\"<id>\": it opens the level below",
+    "line": "optional: a native hr between two groups"
+  },
+  "takes": { "data-side": "optional: \"over\" or \"beside\". With none the menu is under its button, and a level below stands beside its item", "data-from": "optional: \"end\". Under or over, the menu ends where its button ends" },
+  "calls": ["openMenu(el, at, end): open it in code, at a button or at anything with getBoundingClientRect(), as a point; the focus goes to the first item, or to the last"],
+  "layout": "hang.css: the box is fixed, as high as its room at the most, and scrolls when it is higher",
+  "states": {
+    "closed": ":not(:popover-open)", "open": ":popover-open; at the button aria-expanded=\"true\"", "opening": "@starting-style", "closing": "transition-behavior: allow-discrete",
+    "rest": "", "hover": ":hover, and the item has the focus then", "focus": ":focus-visible", "pressed": ":active", "off": "[aria-disabled=\"true\"]", "on": "[aria-checked=\"true\"]", "level below open": "[aria-expanded=\"true\"] on its item", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": { "partchange": "{value, on, item} for an item that a person chose: the menu is closed and the button has the focus. on: what the tick becomes; with no tick true. preventDefault() leaves the tick to the app. And {open}, before a menu opens and before it closes; preventDefault() stops the opening. Do not take the menu out of the page in answer to {open: false}: the value comes after it" },
+  "types": { "partchange": ["{ value: string, on: boolean, item: HTMLElement }", "{ open: boolean }"], "calls": { "openMenu": "(el: HTMLElement, at?: Place, end?: boolean) => void" } },
+  "keys": {
+    "Enter, Space": "on the button: opens it, the focus on the first item. On an item: does it, or opens its level below",
+    "ArrowDown, ArrowUp": "on the button: opens it, the focus on the first item or on the last. In the menu: the next one, the one before, and round",
+    "ArrowRight, ArrowLeft": "into the level below, and back out of it; from right to left the other way round",
+    "Home, End": "the first item, the last one",
+    "a letter": "the next item that begins with it",
+    "Escape": "closes the level that has the focus; the focus goes back to what opened it",
+    "Tab": "closes all levels; the focus goes on from the button"
+  },
+  "rule": "one level below and no more: a third one does not open, but in a `menu-bar`, where each level opens. An item that is off takes the focus and does nothing, so a person can find it. The mouse gives its item the focus, and a level below opens after 200 ms",
+  "sets": ["role menu, menuitem and menuitemcheckbox", "tabindex -1 on the items", "aria-labelledby on the menu, from its button", "aria-haspopup and aria-expanded on what opens a menu", "aria-checked", "left, top, --hang-wide and --hang-high on the menu", "data-hangs: the side that it took: under, over, left or right"],
+  "controlled": "the browser has open and closed. The app writes the roles, the tabindex, the names, aria-expanded and aria-checked; the library opens, places, moves the focus and sends partchange",
+  "front_draws": ["the box: a ground, an edge that tells it from the page, a padding", "no place, no greatest height and no overflow: these are the library's", "`display` on :popover-open only, or the menu always shows", "the item of the mouse and that of the keyboard", "a tick, a sign for a level below that turns from right to left, and the line", "a hit area of 44 px for an item, 24 px or more when dense", "a focus mark with 3:1 against the ground, in the box: it scrolls and cuts", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["makes a node", "writes a word", "does what the item says: the app does it"]
+}

@@ -1,0 +1,10 @@
+/* rstr, the radar: a target that is cut in three strips, each of another poster: at the two cuts the rings go on in other inks. A seed deals the inks and the pattern of each ring. What goes round is of the machine: a disc with a wedge behind it.
+   A mark is a hole of the machine, and one that is on has ink. The colours come from the hidden print: ../front.js, `radar`.
+   From github.com/apcanario/rstr at 652497f. The rings: src/engine/graphics/rings.ts. The disc: graphics/disc.ts:13. The rules: graphics/rulings.ts. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.bed { background: var(--plate); } .ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--inner); box-shadow: inset 0 0 0 2px var(--main); opacity: .8; }
+.mk[aria-pressed="true"]::before { inset: 1px; background: var(--main); box-shadow: none; opacity: 1; }
+.mk:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 1px; border-radius: 50%; }
+.tile[aria-disabled="true"] { opacity: .5; }

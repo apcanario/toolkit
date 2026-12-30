@@ -1,0 +1,10 @@
+<div data-cell="grouped-list">
+  <div class="tile x-g">
+    <div class="x x-fill">
+      <div data-part="grouped-list" data-el="grouped-list" data-show="2" class="x x-groups">
+        <section data-el="group" data-value="house" class="x-group"><h3 data-el="heading" class="capt x-head">House</h3><ul data-el="rows" class="x-rows"><li data-el="row" class="x-row"><button type="button">Fix the tap</button></li><li data-el="row" class="x-row"><button type="button">Paint the door</button></li><li data-el="row" class="x-row"><button type="button">Oil the hinge</button></li><li data-el="row" class="x-row"><button type="button">Clean the lamp</button></li></ul><button type="button" data-el="more" data-text="+{n} older" class="key form-quiet x-more">+2 older</button></section>
+        <section data-el="group" data-value="post" class="x-group"><h3 data-el="heading" class="capt x-head">Post</h3><ul data-el="rows" class="x-rows"><li data-el="row" class="x-row"><button type="button">Answer the letter</button></li></ul><button type="button" data-el="more" data-text="+{n} older" hidden class="key form-quiet x-more">+0 older</button></section>
+      </div>
+    </div>
+  </div>
+</div>

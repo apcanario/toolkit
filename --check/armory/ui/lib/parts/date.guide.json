@@ -1,0 +1,88 @@
+{
+  "part": "date",
+  "is": "One day: typed as in any field, or picked from a month that opens beside it.",
+  "use_when": [
+    {
+      "say": "a form asks for a day, and some people know it and others want to see the week",
+      "seen": "docs/plans/ar-17/README.md, the line \"Date\": takes one date, typed or picked from a small calendar"
+    },
+    {
+      "say": "some days are not free, and one who types such a day must be told",
+      "seen": "docs/plans/ar-17/README.md, the line \"Date\": min and max dates, days not free"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the day is the main thing on the page",
+      "instead": "month",
+      "why": "it is open from the start, and one press is enough"
+    },
+    {
+      "say": "there is a first and a last day",
+      "instead": "date-range",
+      "why": "one calendar picks both, and the last day is not before the first"
+    },
+    {
+      "say": "a time is asked for, and no day",
+      "instead": "time-field",
+      "why": "a day has no hours"
+    },
+    {
+      "say": "only the month or the year counts",
+      "instead": "select",
+      "why": "a day that nobody knows would have to be made up"
+    }
+  ],
+  "app_gives": [
+    "the least and the most day, when there are some",
+    "which days are not free: a day of the week, or a date",
+    "the words of the month in the language of the page, and the first day of the week",
+    "six rows of seven buttons, empty or with the numbers of the first month; a loop writes them",
+    "the same check on the server: what comes is a text"
+  ],
+  "words": [
+    "the label says what happens on that day: \"First day of work\", and not \"Date\"",
+    "the hint says which days are right: \"A day from Monday to Friday\"",
+    "the error says the same and all of it, for it stands for each wrong day",
+    "no hint for the order of day and month: the browser shows it in the field"
+  ],
+  "examples": [
+    {
+      "name": "the first day of work",
+      "good": true,
+      "markup": "date.first-day.html",
+      "why": "one who knows the day types it, the month shows which days are free, and a Sunday that is typed is held back with words"
+    },
+    {
+      "name": "an error that says nothing",
+      "good": false,
+      "markup": "date.bad-error.html",
+      "why": "\"Not valid\" does not say that the office is closed at the weekend, so a person tries the next wrong day"
+    }
+  ],
+  "access": [
+    "the input is native: a screen reader says the day, the month and the year apart, and a person who types needs no calendar",
+    "the box is heard with the name of the field, and the focus is on the day that was there",
+    "after a day is picked the focus is where it was before the box opened",
+    "a wrong day is told by the field, when one leaves it"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "the order of day, month and year in the field is that of the browser of the person, and not that of the page",
+    "on a phone a tap on the field opens the calendar of the phone, which does not know the days that are not free: they are held back after it. The button opens this one. In Firefox a click on the field may do the same: not tried",
+    "one month is in view. A year that is far is typed, or reached by key",
+    "with no script the input works alone, and the button opens nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "month",
+    "date-range",
+    "field",
+    "time-field"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "c9fd47be",
+    "reviewed": null
+  }
+}

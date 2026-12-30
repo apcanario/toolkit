@@ -1,0 +1,145 @@
+{
+ "part": "link",
+ "group": "navigation",
+ "page": "parts/link.md",
+ "take": [],
+ "files": [
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "link",
+  "group": "navigation",
+  "tile": "form",
+  "elements": {
+   "link": "an a with an href; it is the part",
+   "text": "optional: a line of text with a link in it",
+   "group": "optional: what holds them"
+  },
+  "states": {
+   "rest": "",
+   "hover": ":hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "visited": ":visited, [data-visited]",
+   "leaves the site": "[rel~=\"external\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "click": "native"
+  },
+  "keys": {
+   "Enter": "goes there (native)"
+  },
+  "visited": "a browser lets :visited change a colour and no more, and it does not say what it is. An app that knows itself what was read writes data-visited",
+  "sets": [],
+  "front_draws": [
+   "a line under it in a text: colour alone does not say that it is a link",
+   "visited in another colour, with 4.5:1",
+   "a sign beside one that leaves the site",
+   "alone: a height of 44 px or more. In a text it has the height of its line",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file",
+   "opens a new window"
+  ]
+ },
+ "guide": {
+  "part": "link",
+  "is": "Words that take a person to another place: a page, a part of a page, another site.",
+  "use_when": [
+   {
+    "say": "a tap goes to a page with an address of its own",
+    "seen": "WAI-ARIA pattern link"
+   },
+   {
+    "say": "a thing in a list has a page of its own",
+    "seen": "learning kit/build.py: card(), a course whose card is the link to it, at 9daef92f"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it does something and the address stays",
+    "instead": "button",
+    "why": "a person opens a link in a new window, copies it and sends it: nothing of that works with \"Save\""
+   },
+   {
+    "say": "it opens more in the place where it is",
+    "instead": "disclosure",
+    "why": "a link goes away from here"
+   },
+   {
+    "say": "it goes between views of one thing in one place",
+    "instead": "tabs",
+    "why": "the views have no address"
+   },
+   {
+    "say": "it goes back to the page that a person left days ago",
+    "instead": "continue",
+    "why": "the address changes with each page that is read, and before the first one there is another way"
+   }
+  ],
+  "app_gives": [
+   "a native a with an href that is right with no script",
+   "rel=\"external\" on one that leaves the site",
+   "data-visited, when the app itself knows what a person has read"
+  ],
+  "words": [
+   "the words say where it goes: \"All recordings\", and not \"here\" or \"more\"",
+   "one that leaves the site has the name of the site in its words: \"Help for all at w3.org\"",
+   "in a text two to five words, and not the whole sentence"
+  ],
+  "examples": [
+   {
+    "name": "in a text, alone, and to another site",
+    "good": true,
+    "markup": "link.places.html",
+    "why": "each says where it goes when it is read alone, and the last one says that it leaves"
+   },
+   {
+    "name": "click here",
+    "good": false,
+    "markup": "link.bad-here.html",
+    "why": "in a list of the links of the page there are two times \"here\""
+   }
+  ],
+  "access": [
+   "it is heard as a link with its words, and some screen readers say that it was visited",
+   "the sign of a link that leaves the site is drawn, and nobody hears it: so the name of the site is in the words"
+  ],
+  "limits": [
+   "no public app runs on this component yet",
+   "a theme can give a visited link another colour and nothing more: browsers do not let a page find out where a person was",
+   "a new window is not opened, and the component does not warn of one",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "button",
+   "row",
+   "card"
+  ],
+  "status": {
+   "state": "done",
+   "since": "ffec0da",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "in a text, alone, and to another site",
+   "good": true,
+   "page": "try/link.places.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-el=\"group\">\n<p data-el=\"text\">A handpan has nine fields. <a data-part=\"link\" data-el=\"link\" href=\"#tuning\">How they are tuned</a></p>\n<a data-part=\"link\" data-el=\"link\" href=\"#recordings\">All recordings</a>\n<a data-part=\"link\" data-el=\"link\" href=\"https://www.w3.org/WAI/\" rel=\"external\">Help for all at w3.org</a>\n</div>"
+  },
+  {
+   "name": "click here",
+   "good": false,
+   "page": "try/link.bad-here.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<p data-el=\"text\">For the opening hours click <a data-part=\"link\" data-el=\"link\" href=\"#hours\">here</a>.</p>\n<p>For the prices click <a data-part=\"link\" data-el=\"link\" href=\"#prices\">here</a>.</p>"
+  }
+ ],
+ "markup": "<div data-el=\"group\">\n<p data-el=\"text\">Rain and a handpan for a long evening, from <a data-part=\"link\" data-el=\"link\" href=\"#slow-water\">Slow water</a></p>\n<a data-part=\"link\" data-el=\"link\" href=\"#recordings\">All recordings</a>\n<a data-part=\"link\" data-el=\"link\" href=\"#start\" data-visited>How to start</a>\n<a data-part=\"link\" data-el=\"link\" href=\"https://www.w3.org/WAI/\" rel=\"external\">Help for all at w3.org</a>\n</div>"
+}

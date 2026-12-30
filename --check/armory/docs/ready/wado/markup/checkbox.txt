@@ -1,0 +1,7 @@
+<fieldset data-part="checkbox" data-el="set">
+<legend data-el="label">Remind me of</legend>
+<label data-el="item"><input data-el="box" type="checkbox" data-all><span data-el="words">All three</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="remind" value="stretch" checked><span data-el="words">Stretch</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="remind" value="write"><span data-el="words">Write</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="remind" value="run" checked><span data-el="words">Long run</span></label>
+</fieldset>

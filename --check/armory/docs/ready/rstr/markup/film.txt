@@ -1,0 +1,13 @@
+<div data-cell="film" data-played>
+  <div data-part="film" data-el="film" class="tile bk">
+    <div data-el="box">
+      <div data-el="frame"></div>
+      <div data-el="beside">
+        <h3 data-el="name"></h3>
+        <p data-el="said" role="status"></p>
+        <div data-el="ways"></div>
+        <div data-el="text"></div>
+      </div>
+    </div>
+  </div>
+</div>

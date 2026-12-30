@@ -1,0 +1,14 @@
+/* The default drawing of a tag: a word on the soft ground with a weak line, and no key: only its cross is one. The tag has the height of a hit, and what one sees of it is less. */
+[data-el="tags"]:has(> [data-part="tag"]) { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--a-dense)) calc((8 - 2 * var(--a-dense)) * var(--a-unit)); min-width: 0; margin: 0; padding: 0; list-style: none; }
+[data-el="tags"]:has(> [data-part="tag"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+[data-part="tag"] { position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; min-width: 0; min-height: var(--a-hit); max-width: 100%; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.2 var(--a-font); }
+[data-part="tag"]::before { content: ""; position: absolute; z-index: -1; box-sizing: border-box; inset: calc(6px - 4px * var(--a-dense)) 0; border: var(--a-hair) solid var(--a-line); border-radius: var(--a-corner); background: var(--a-soft); }
+[data-part="tag"] > [data-el="words"] { min-width: 0; padding: calc((10 - 6 * var(--a-dense)) * var(--a-unit)) calc((12 - 4 * var(--a-dense)) * var(--a-unit)); overflow-wrap: anywhere; }
+[data-part="tag"] > [data-el="words"]:has(+ [data-el="remove"]) { padding-inline-end: 0; }
+[data-part="tag"] > [data-el="remove"] { min-width: 0; box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; flex: none; display: grid; place-items: center; width: var(--a-hit); height: var(--a-hit); margin: 0; padding: calc(8px - 4px * var(--a-dense)); border: 0; border-radius: var(--a-corner); background: none; background-clip: content-box; color: var(--a-ink); font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+[data-part="tag"] > [data-el="remove"]::before { content: ""; width: calc(12px - 2px * var(--a-dense)); height: calc(12px - 2px * var(--a-dense)); background: currentColor; clip-path: var(--a-sign-cross); }
+@media (hover: hover) { [data-part="tag"] > [data-el="remove"]:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--a-faint); } }
+[data-part="tag"] > [data-el="remove"]:active:not(:disabled, [aria-disabled="true"]) { background-color: var(--a-full); color: var(--a-on-full); }
+[data-part="tag"] > [data-el="remove"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: calc(-8px + 4px * var(--a-dense)); }
+[data-part="tag"] > [data-el="remove"]:is(:disabled, [aria-disabled="true"]) { cursor: default; color: var(--a-faint); }
+@media (forced-colors: active) { [data-part="tag"] > [data-el="remove"]::before { forced-color-adjust: none; background: ButtonText; } [data-part="tag"] > [data-el="remove"]:is(:disabled, [aria-disabled="true"])::before { background: GrayText; } }

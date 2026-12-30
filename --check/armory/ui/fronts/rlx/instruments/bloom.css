@@ -1,0 +1,7 @@
+/* rlx, the bloom: balls that fly over the shore. The way that a ball has done is a full line in its colour, the way to come is the row of dots of the aim, in the same colour. The post in the middle is now, and the piece of sky that is picked is in the light.
+   From the parts of this look: ../components.css, "Choice" (the aim, a row of dots), "The tile" (the bands of the sky), "A body"; ../markup/pager.html (the ball and its inks). One dot is 3 px. */
+.shore-of { background: linear-gradient(var(--sky-top) 25%, color-mix(in srgb, var(--sky-top) 50%, var(--sky-bottom)) 25% 60%, var(--sky-bottom) 60%); }
+.shore-of { --light-on: color-mix(in srgb, var(--sun) 62%, transparent); } :host([data-mode="dark"]) .shore-of { --light-on: color-mix(in srgb, var(--ink) 24%, transparent); }
+.shore-of > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.shore-of:focus-within { outline: 3px solid var(--ink); outline-offset: -9px; }
+.tile[aria-disabled="true"] { opacity: .45; }

@@ -1,0 +1,14 @@
+/* The layout of a list that one puts in order, one for all looks: a handle, the name, and at the end one short thing, or the two buttons of the row that is in the hand. Their place is kept, so nothing moves but the rows. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="move-by-hand"] [data-el="list"]) { margin: 0; padding: 0; list-style: none; }
+:where([data-part="move-by-hand"] [data-el="row"]) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; }
+:where([data-part="move-by-hand"] [data-el="name"]) { grid-area: 1 / 2; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="move-by-hand"] [data-el="end"]) { grid-area: 1 / 3 / auto / span 2; justify-self: end; white-space: nowrap; }
+:where([data-part="move-by-hand"] [data-el="up"]) { grid-area: 1 / 3; } :where([data-part="move-by-hand"] [data-el="down"]) { grid-area: 1 / 4; }
+[data-part="move-by-hand"] [data-el="row"]:not([data-held]) > :is([data-el="up"], [data-el="down"]), [data-part="move-by-hand"] [data-held]:has(> [data-el="up"]) > [data-el="end"] { visibility: hidden; }
+/* the handle is for the drag, also under a finger; the row in the hand goes with it, over the others */
+[data-part="move-by-hand"] [data-el="handle"] { grid-area: 1 / 1; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
+[data-part="move-by-hand"] [data-el="handle"]:is(:disabled, [aria-disabled="true"]) { touch-action: auto; cursor: default; }
+[data-part="move-by-hand"] [data-held] { position: relative; z-index: 1; transform: translateY(var(--by, 0px)); }
+[data-part="move-by-hand"]:has([data-held]) { -webkit-user-select: none; user-select: none; } [data-part="move-by-hand"] [data-held] > [data-el="handle"] { cursor: grabbing; }
+/* heard and not seen: each move */
+[data-part="move-by-hand"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

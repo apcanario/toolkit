@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick in levels: a team whose names come later</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/pick-in-levels.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="field"] { max-width: 420px; }
+[data-el="opener"], [data-el="option"], [data-el="back"] { min-height: 44px; }
+[data-el="option"], [data-el="back"] { padding: 0 12px; border: 1px solid transparent; background: none; color: inherit; }
+[data-el="option"][aria-expanded]::after { content: " \203A"; }
+:is([data-el="option"][aria-expanded="true"], [data-el="option"][aria-selected="true"], [data-holds]) { border-color: currentColor; }
+[data-el="option"][aria-disabled="true"] { opacity: .6; }
+[data-el="head"] { padding: 8px 12px; background: Canvas; }
+</style>
+
+<form>
+<div data-part="field" data-el="field">
+<label data-el="label" for="team">Team</label>
+<div data-part="pick-in-levels" data-el="pick-in-levels" data-levels="2">
+<input data-el="input" id="team" name="team" type="text" required>
+<button type="button" data-el="opener"><span data-el="empty">Choose a team</span><span data-el="way"></span> <span data-el="last"></span></button>
+<div data-el="box" popover>
+<button type="button" data-el="back" hidden>Back from <span data-el="up"></span></button>
+<div data-el="list">
+<div data-el="level"><p data-el="head">Department</p><button type="button" data-el="option" value="sales">Sales</button><button type="button" data-el="option" value="store">Store</button></div>
+<div data-el="level" data-of="sales" hidden><p data-el="head">Team</p></div>
+<div data-el="level" data-of="store" hidden><p data-el="head">Team</p></div>
+</div>
+<div data-el="said"><p data-el="wait" hidden>One moment</p><p data-el="fault" hidden>They did not come. Go back and open it again</p></div>
+</div>
+</div>
+<p data-el="hint">Who looks after this customer</p>
+<p data-el="error" hidden>Choose a team</p>
+</div>
+<button>Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/pick-in-levels.js';
+import { mount } from './lib/core.js';
+
+// your server knows the teams
+const TEAMS = { sales: [['north', 'North'], ['south', 'South']], store: [['day', 'Day'], ['night', 'Night']] };
+const ask = of => new Promise(done => setTimeout(() => done(TEAMS[of]), 600));
+document.addEventListener('partchange', e => {
+  const { into, item } = e.detail;
+  if (!into) return;
+  const level = document.querySelector(`[data-el="level"][data-of="${into}"]`);
+  if (level.querySelector('button')) return;
+  // with this the part knows when it is over, also when nothing came
+  e.detail.until = ask(into).then(teams => level.insertAdjacentHTML('beforeend', teams.map(([value, name]) => `<button type="button" data-el="option" value="${value}">${name}</button>`).join('')));
+});
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelector('form + [role="status"]').textContent = `Saved: ${new FormData(e.target).get('team')}`;
+});
+</script>
+</body>
+</html>

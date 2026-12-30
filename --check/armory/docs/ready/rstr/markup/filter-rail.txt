@@ -1,0 +1,6 @@
+<div data-cell="filter-rail" data-played>
+  <div data-part="filter-rail" data-el="filter-rail" class="tile fr">
+    <div data-el="list" popover="auto" aria-label="Filter" class="fr-list"></div>
+    <button data-el="rail" type="button" aria-label="Filter" class="fr-rail"><span data-el="marks" class="fr-marks"></span><span data-el="count" class="fr-count">All</span></button>
+  </div>
+</div>

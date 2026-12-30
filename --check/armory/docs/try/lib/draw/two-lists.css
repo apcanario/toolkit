@@ -1,0 +1,33 @@
+/* The default drawing of two lists: two open boxes with one line round each, a weak line between the items, and a box for the tick before each. What went over just now has the point of the theme: it is the one loud thing here. */
+[data-part="two-lists"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --gap: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); --side: calc((12 - 2 * var(--a-dense)) * var(--a-unit)); --lists-high: calc((376 - 80 * var(--a-dense)) * var(--a-unit)); }
+[data-part="two-lists"] > [data-el="lists"] { gap: var(--gap); }
+[data-part="two-lists"] :is([data-el="from"], [data-el="to"]) { overflow: hidden; border: var(--a-hair) solid var(--a-ink); border-radius: min(var(--a-corner), 14px); background: var(--a-over); }
+[data-part="two-lists"] [data-el="head"] { gap: 0 calc(12 * var(--a-unit)); padding: calc((10 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); border-bottom: var(--a-hair) solid var(--a-ink); }
+[data-part="two-lists"] [data-el="name"] { padding: 0; color: inherit; font: var(--a-weight-control) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-transform: none; }
+[data-part="two-lists"] :is([data-el="count"], [data-el="said"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="two-lists"] [data-el="search"] { min-width: 0; min-height: var(--a-hit); margin: 0; padding: 0 var(--side); border: 0; border-bottom: var(--a-hair) solid var(--box); border-radius: 0; background: linear-gradient(var(--tint) 0 0), var(--a-over); box-shadow: none; color: inherit; font: var(--a-weight) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-transform: none; -webkit-appearance: none; appearance: none; --tint: transparent; --box: color-mix(in srgb, var(--a-ink) 58%, var(--a-ground)); }
+[data-part="two-lists"] [data-el="search"]::placeholder { color: var(--a-quiet); opacity: 1; }
+@media (hover: hover) { [data-part="two-lists"] [data-el="search"]:hover { --tint: var(--a-soft); --box: var(--a-ink); } [data-part="two-lists"] [data-el="search"]:hover::placeholder { color: var(--a-ink); } }
+[data-part="two-lists"] [data-el="search"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="two-lists"] [data-el="item"] { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); min-height: var(--a-hit); padding: calc((6 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[data-part="two-lists"] [data-el="item"]:not(:last-child) { border-bottom: var(--a-hair) solid var(--a-line); }
+/* the tick is cut out of the full box, so it has the colour of what is under it */
+[data-part="two-lists"] [data-el="item"]::before { content: ""; flex: none; box-sizing: border-box; width: calc(20px - 4px * var(--a-dense)); height: calc(20px - 4px * var(--a-dense)); border: 1.5px solid var(--a-ink); border-radius: min(var(--a-corner), 4px); }
+[data-part="two-lists"] [data-el="item"][aria-selected="true"] { background: var(--a-soft); }
+[data-part="two-lists"] [data-el="item"][aria-selected="true"]::before { border: 0; background: var(--a-full); -webkit-mask: linear-gradient(var(--a-ink) 0 0) exclude, var(--tick) center / 70% no-repeat; mask: linear-gradient(var(--a-ink) 0 0) exclude, var(--tick) center / 70% no-repeat; --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8.600 2.800 6.800 6.400 10.400 13.200 2.600 15 4.300 6.500 14z'/%3E%3C/svg%3E"); }
+[data-part="two-lists"] [data-new]::after { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--a-mark); }
+/* one that stays where it is has a lock, and no box to tick */
+[data-part="two-lists"] [data-el="item"][aria-disabled="true"] { color: var(--a-quiet); } [data-part="two-lists"] [data-el="item"][aria-disabled="true"]::before { width: 16px; height: 16px; margin-inline: calc(2px - 2px * var(--a-dense)); border: 0; background: currentColor; clip-path: var(--a-sign-lock); }
+@media (hover: hover) { [data-part="two-lists"] [data-el="item"]:hover:not([aria-disabled="true"]) { background: var(--a-soft); } [data-part="two-lists"] [data-el="item"][aria-selected="true"]:hover:not([aria-disabled="true"]) { background: var(--a-soft-more); } }
+[data-part="two-lists"] [data-el="item"]:active:not([aria-disabled="true"]) { background: var(--a-soft-more); }
+[data-part="two-lists"] [data-el="item"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="two-lists"] :is([data-el="none"], [data-el="nothing"]) { padding: var(--side); color: var(--a-quiet); }
+[data-part="two-lists"] :is([data-el="ways"], [data-el="order"]) { gap: calc(8 * var(--a-unit)); }
+/* off it is weak and not seen through, for it can have the focus, and that mark must be whole */
+[data-part="two-lists"] [data-el="ways"] [data-part="button"][aria-disabled="true"] { opacity: 1; border-color: var(--a-faint); box-shadow: none; --on-fill: var(--a-faint); }
+[data-part="two-lists"] [data-el="order"] > [data-part="button"] { padding: 0; }
+[data-part="two-lists"] [data-sign="plus"] { --sign: var(--a-sign-plus); } [data-part="two-lists"] [data-sign="minus"] { --sign: var(--a-sign-minus); }
+[data-part="two-lists"] [data-sign="up"] { --sign: var(--a-sign-up); } [data-part="two-lists"] [data-sign="down"] { --sign: var(--a-sign-down); } [data-part="two-lists"] :is([data-sign="up"], [data-sign="down"])::before { width: 14px; height: 14px; }
+/* its line is always there, so nothing moves when words come */
+[data-part="two-lists"] > [data-el="said"] { min-height: 1.35em; padding: calc(8 * var(--a-unit)) 0 0; }
+@media (forced-colors: active) { [data-part="two-lists"] [data-el="item"]:is([aria-selected="true"], [aria-disabled="true"])::before, [data-part="two-lists"] [data-new]::after { forced-color-adjust: none; background: CanvasText; } }

@@ -1,0 +1,17 @@
+/* Where a term is, the same in each look: the term, its reading under it, its meaning; from 440 px the meaning is at the right. The rest of the layout is of finder.css. A look draws the type and the lines. */
+[data-part="glossary"] [data-el="order"] { grid-area: order; display: flex; }
+[data-part="glossary"] [data-by] { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0 12px; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+[data-part="glossary"] [data-term] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px 14px; padding: 9px 0 10px; }
+/* a strip of letters has no numbers: a letter is a small target already. The :has() stays on the order alone: on the part, with [hidden] in it, Safari looked through the whole list again for each term that a search hides */
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] { justify-content: center; padding: 0; }
+[data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ :where([data-el="strip"]) [data-to] > [data-n] { display: none; }
+@container (min-width: 440px) {
+  [data-part="glossary"] [data-term] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  [data-part="glossary"] :is(dt, [data-reading]) { grid-column: 1; }
+  [data-part="glossary"] [data-meaning] { grid-area: 1 / 2 / span 2; }
+}
+@container (min-width: 680px) {
+  [data-part="glossary"] [data-el="order"] > [data-by] { flex: 1; }
+  [data-part="glossary"] :where([data-el="order"]):is([hidden], :has(> [data-by="letter"][aria-checked="true"])) ~ [data-el="strip"] { flex-flow: row wrap; align-content: start; }
+}
+@media print { [data-part="glossary"] [data-term] { break-inside: avoid; } }

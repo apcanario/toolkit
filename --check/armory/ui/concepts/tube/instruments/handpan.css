@@ -1,0 +1,9 @@
+/* tube, the handpan: a hull of wire, seen from over it. The fields are plates that stand out of the hull, near and bright; the hull is far and dim. A hit is answered at its plate: it is lit in the colour of the signal, and one line goes out from it and fades.
+   From the parts of this look: ../components.css, "a plate" (.face: thin when far, thick with bright corners when near). */
+.hull > .call { left: 14px; font-size: 25px; }
+.facet { display: grid; place-items: center; border: 0; background: none; }
+.id { position: relative; font-size: max(14px, var(--pan) * .056); font-weight: 500; line-height: 1; } .oct { font-size: .74em; color: var(--faint); } .facet[data-centre] .id { font-size: max(19px, var(--pan) * .084); }
+.facet[data-hit] .oct { color: inherit; }
+.facet:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.facet:disabled { cursor: default; color: var(--faint); }
+@media (hover: hover) { .facet:hover:not(:disabled) .id { text-decoration-line: underline; text-decoration-thickness: 1.500px; text-underline-offset: 5px; } }

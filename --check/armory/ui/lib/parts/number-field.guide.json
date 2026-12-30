@@ -1,0 +1,51 @@
+{
+  "part": "number-field",
+  "is": "A field for a number that a person types, or changes a little with minus and plus.",
+  "use_when": [
+    { "say": "a person says how many of a thing: boxes, guests, days", "seen": "docs/plans/ar-17/README.md, the line \"Number with minus and plus\": a number that a person types or changes in steps" },
+    { "say": "a number has a least and a most, and a person goes a little up or down from where it is", "seen": "WAI-ARIA pattern spinbutton" }
+  ],
+  "not_when": [
+    { "say": "it is written with digits and is no number: a phone, a card, a post code, a year of birth", "instead": "field", "why": "one more is no answer there, and a number loses the zero at its start" },
+    { "say": "a price or a weight has its unit in the line, or is typed with a comma", "instead": "field-extras", "why": "that is an input of text: it takes 12,50 and 12.50 in each browser, and shows the unit" },
+    { "say": "about the right amount is enough, and one sees or hears it change", "instead": "slider", "why": "a finger finds the place faster than some presses" },
+    { "say": "a least and a most, and about right is enough", "instead": "range-slider", "why": "one sees the whole span, and two drags set it" },
+    { "say": "a number in an instrument, that one drags", "instead": "dial:number", "why": "it is changed while something sounds or moves, and sends nothing with a form" },
+    { "say": "there are five answers or less", "instead": "choice", "why": "all of them are in view, with one press for each" }
+  ],
+  "app_gives": [
+    "the component `field` round it, with its label, its hint and its error",
+    "a name for the input, and min, max and step as the server wants them",
+    "a name for each button that says what changes: \"One guest more\"",
+    "sync(part) after it writes a new value in code",
+    "to get the most out of it: begin with the number that most people want, so that most press nothing",
+    "to get the most out of it: data-by when the smallest step is too small to press, as 5 for a price in cents"
+  ],
+  "words": [
+    "the label is the thing, in the plural: \"Guests\"; with a unit it says the unit: \"Weight in kilograms\"",
+    "the hint says the least and the most: \"1 to 12\"",
+    "the error says what to write: \"Write a whole number, 1 to 12\"",
+    "the signs are − and +, and the names of the buttons are words"
+  ],
+  "examples": [
+    { "name": "chairs, and what one may cost", "good": true, "markup": "number-field.order.html", "why": "it begins at a likely number, the hint says the limits, and the price goes in steps of 5 and still takes cents" },
+    { "name": "a year of birth", "good": false, "markup": "number-field.bad-year.html", "why": "nobody goes from 2000 to 1961 by a button: it is typed, so minus and plus only take room" }
+  ],
+  "access": [
+    "it is heard as a number field with its name, its number, and its least and most",
+    "it is one stop of the keyboard, for the arrows do what the two buttons do",
+    "the buttons have names, so a voice can press them",
+    "a button that has nowhere to go says that it is off, and keeps its place"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a point or a comma for the parts of one: the browser decides it by its own language, and not by that of the page",
+    "a unit does not stand in the line; the label says it",
+    "a button that is held goes one step, and not on and on",
+    "with a screen reader on a phone a press on plus does not say the new number: one hears it in the input",
+    "before the script runs the two buttons do nothing, and one types",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["field", "field-extras", "slider", "form"],
+  "status": { "state": "progress", "since": "d352d31a", "reviewed": null }
+}

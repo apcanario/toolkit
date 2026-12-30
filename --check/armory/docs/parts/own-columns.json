@@ -1,0 +1,232 @@
+{
+ "part": "own-columns",
+ "group": "lists",
+ "page": "parts/own-columns.md",
+ "take": [
+  "own-columns"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "hang.js",
+  "menu.js",
+  "own-columns.js",
+  "popover.js",
+  "said.js",
+  "table.js",
+  "waiting.js",
+  "work-table.js",
+  "lib.css",
+  "hang.css",
+  "own-columns.css",
+  "table.css",
+  "waiting.css",
+  "work-table.css"
+ ],
+ "import": "import { columnsOf, setColumns } from './lib/own-columns.js';",
+ "contract": {
+  "part": "own-columns",
+  "group": "lists",
+  "source": "The line \"Columns: width, order, away\" of docs/plans/ar-17/README.md, the pattern window splitter of WAI-ARIA for what a width is, and 2.5.7 of WCAG 2.2: what a drag does, one press does too. No app has it yet",
+  "elements": {
+   "own-columns": "any element; it is the part, round one `work-table`. Round `pick-rows`, `open-rows` or `cells-to-edit` when the table has one of them",
+   "top": "optional: what holds the button. The button can stand anywhere in the part, or in a `table-bar` round the table",
+   "open": "a native button with popovertarget: it opens the box",
+   "work-table": "the part `work-table`, with all of its contract",
+   "table": "in work-table: the part `table`",
+   "grid": "the native table, with one row of heads",
+   "foot": "in work-table: its line",
+   "box": "the part `popover`, in this part and beside the table; its place, its Escape and the way back of the focus are of that part",
+   "heading": "in the box: its name",
+   "list": "in the box: a list with one line for each column",
+   "said": "optional, in the box: one line that says where the column is now. It is heard too",
+   "reset": "optional, in the box: a native button that brings the columns back as the markup had them"
+  },
+  "inside": {
+   "th[data-column]": "a head with the name of its column. The heads with a name stand beside each other, after a tick and before the button of a row",
+   "th[data-stays]": "on the first head, that of the names: it can get another width, and it cannot go away or move",
+   "tbody [data-column]": "each cell has the name of its column too, so that rows that come later find their place",
+   "[data-bar]": "optional, the last thing in a head: a span with aria-hidden=\"true\" that one drags. It is for a mouse and a finger alone: what it does the box does by key",
+   "[data-line]": "in list: one li for each column, with its name",
+   "[data-line] input[type=\"checkbox\"]": "in a label with the name of the column: is it there?",
+   "[data-line] button[value]": "native buttons with a name that says the column: narrower, wider, earlier, later"
+  },
+  "takes": {
+   "data-wide": "on a head, optional: the width in px that it has from the start",
+   "data-moved": "on said: the words after a move, with {name}, {at} and {of}",
+   "data-sized": "on said: the words after another width, with {name} and {wide}"
+  },
+  "layout": "own-columns.css, and work-table.css, table.css and hang.css with it. A column has the width of its head, and one column with no width of its own takes the room that is left",
+  "states": {
+   "rest": "",
+   "hover": "open, reset, a tick, a button of a line, a bar: :hover",
+   "focus": ":focus-visible",
+   "pressed": ":active; a bar while one drags it",
+   "box open": "open: [aria-expanded=\"true\"]",
+   "away": "the head and its cells: [hidden]; its tick is empty",
+   "at an end": "a button of a line: [aria-disabled=\"true\"]: it can go no further, or the column is away",
+   "stays": "the tick: :disabled",
+   "another width": "the head: [data-wide]; its cells: [data-cut]",
+   "dragging": "[data-drags]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{column, wide}, {column, hidden}, {column, to} or {reset: true}, before it changes, and each with columns: all of them as they will be, [{column, hidden, wide}] in their order. That list is what to keep for the next visit. wide null: as wide as its words. While one drags nothing comes; it comes one time, at the end. preventDefault() leaves the columns as they are. The events of the table come up too: look at e.target"
+  },
+  "types": {
+   "names": {
+    "OwnColumn": "{ column: string, hidden: boolean, wide: number | null }"
+   },
+   "partchange": [
+    "{ column: string, wide: number | null, columns: OwnColumn[] }",
+    "{ column: string, hidden: boolean, columns: OwnColumn[] }",
+    "{ column: string, to: number, columns: OwnColumn[] }",
+    "{ reset: true, columns: OwnColumn[] }"
+   ],
+   "of": [
+    "work-table"
+   ],
+   "calls": {
+    "setColumns": "(el: Element, columns: OwnColumn[]) => void",
+    "columnsOf": "(el: Element) => OwnColumn[]"
+   }
+  },
+  "calls": {
+   "setColumns(el, columns)": "puts the columns as they were kept. A column that is not there any more is left out, a new one stands at the end. No event comes",
+   "columnsOf(el)": "how they stand now, the same list"
+  },
+  "keys": {
+   "Enter, Space": "native: opens the box, ticks, presses a button",
+   "Tab": "in the box: the tick and the buttons of one line, then reset",
+   "ArrowDown, ArrowUp": "in a line: the same tick or button of the next line, of the one before",
+   "Home, End": "in a line: the same one of the first line, of the last one",
+   "Escape": "closes the box; while one drags, the width of before is back"
+  },
+  "rule": "the heads are the truth: their order, hidden and data-wide, and the cells follow. A press moves a column by one place, or by 24 px. No column is narrower than its head, for a head is never cut; a number is never cut either, for a cut number is another one. Words are cut with three dots, and the button for whole words of `work-table` shows them. The name takes a second line, and at most half of the box. A line that moves keeps the focus. Two presses on a bar take the width away again",
+  "sets": [
+   "the order of the heads, the cells and the lines",
+   "hidden on heads and cells, data-wide and --wide on heads, data-loose on the one that takes the room that is left, data-cut on cells",
+   "checked and disabled on the ticks, aria-disabled and tabindex on what is in the lines",
+   "colspan on the td below a row of `open-rows`",
+   "the text of said"
+  ],
+  "controlled": "the app draws the columns and the lines. The library sends partchange, and moves the focus",
+  "front_draws": [
+   "a tick and four signs in a line, each 44 by 44 px, 24 or more when dense, one under the other",
+   "a sign that can go no further",
+   "a bar at the end of a head: quiet, clear under the mouse, and loud while one holds it",
+   "a place for said, so that nothing moves",
+   "what `work-table` and `popover` ask for"
+  ],
+  "library_never": [
+   "keeps the columns: that is the listener's",
+   "makes a node or writes a word of its own",
+   "takes the names away",
+   "cuts a head or a number"
+  ]
+ },
+ "guide": {
+  "part": "own-columns",
+  "is": "The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.",
+  "use_when": [
+   {
+    "say": "a table has more columns than one person needs, and each person needs others",
+    "seen": "docs/plans/ar-17/README.md, the line \"Columns: width, order, away\": lets a person make the table fit the task: width, order, groups and which columns are visible"
+   },
+   {
+    "say": "people come back to the same table each day and want it as they left it",
+    "seen": "docs/plans/ar-17/README.md, the line \"Columns: width, order, away\": save the widths for the next visit"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "all people do the same work in it",
+    "instead": "work-table",
+    "why": "choose the right columns yourself, and nobody has to"
+   },
+   {
+    "say": "a person wants to see fewer rows",
+    "instead": "table-bar",
+    "why": "a search and filters take rows away, and not columns"
+   },
+   {
+    "say": "only the words of one column are cut",
+    "instead": "work-table",
+    "why": "it has one button that shows all long words whole"
+   },
+   {
+    "say": "there are three or four columns",
+    "instead": "table",
+    "why": "all of them fit, and the box would be larger than the table"
+   }
+  ],
+  "app_gives": [
+   "the name of its column on each head and on each cell",
+   "one line in the box for each column, with a name for each button that says the column",
+   "a place where the columns are kept for this person, and they put back at the next visit",
+   "the same columns in a file that one takes out of the table, if there is one"
+  ],
+  "words": [
+   "the button says \"Columns\", and not \"Settings\"",
+   "a line has the same word as the head",
+   "the way back says \"As it was\""
+  ],
+  "examples": [
+   {
+    "name": "kept for the next visit",
+    "good": true,
+    "markup": "own-columns.kept.html",
+    "why": "the columns are there again when the page is loaded once more"
+   },
+   {
+    "name": "the names can go away",
+    "good": false,
+    "markup": "own-columns.bad-names.html",
+    "why": "no head says that it stays, so a person can take the names away and does not know any more whose price it is"
+   }
+  ],
+  "access": [
+   "all that a drag does is done by one press and by key too",
+   "a screen reader hears where a column is after a move, and how wide it is",
+   "a line that moves keeps the focus, so one can press again",
+   "a column that is away is away for a screen reader too"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "one row of heads, and no cell over two columns",
+   "a column is moved in the box, and not by a drag of its head",
+   "it does not say that a filter or a sort belongs to a column that is away",
+   "with no script all columns are there, and the box does nothing",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "huge-table",
+   "work-table",
+   "cells-to-edit",
+   "table-bar",
+   "popover",
+   "move-by-hand",
+   "two-lists"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "51b916c6",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "kept for the next visit",
+   "good": true,
+   "page": "try/own-columns.kept.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/own-columns.css\">\n<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } [data-bar] { border-inline-end: 1px solid; } [data-line] button { width: 44px; height: 44px; } [value=\"narrower\"]::before { content: \"−\"; } [value=\"wider\"]::before { content: \"+\"; } [value=\"earlier\"]::before { content: \"↑\"; } [value=\"later\"]::before { content: \"↓\"; }</style>\n\n<div data-part=\"own-columns\" data-el=\"own-columns\" id=\"invoices\">\n<div data-el=\"top\"><button type=\"button\" data-el=\"open\" popovertarget=\"own-columns-box\">Columns</button></div>\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Invoices of this year</caption>\n<thead><tr><th scope=\"col\" data-column=\"customer\" data-stays><button type=\"button\">Customer</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"what\">For what<span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"day\" aria-sort=\"descending\"><button type=\"button\">Day</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"price\" data-number><button type=\"button\">Price</button><span data-bar aria-hidden=\"true\"></span></th></tr></thead>\n<tbody>\n<tr><th scope=\"row\" data-column=\"customer\">Mill Bakery</th><td data-column=\"what\">Trays</td><td data-column=\"day\" data-value=\"20260304\">4 Mar</td><td data-column=\"price\" data-number data-value=\"240.00\">240.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Harbour School</th><td data-column=\"what\">Chairs</td><td data-column=\"day\" data-value=\"20260228\">28 Feb</td><td data-column=\"price\" data-number data-value=\"75.50\">75.50</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">North Garage</th><td data-column=\"what\">Paint</td><td data-column=\"day\" data-value=\"20260221\">21 Feb</td><td data-column=\"price\" data-number data-value=\"118.00\">118.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Old Mill Press</th><td data-column=\"what\">Paper</td><td data-column=\"day\" data-value=\"20260209\">9 Feb</td><td data-column=\"price\" data-number data-value=\"310.00\">310.00</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-part=\"popover\" data-el=\"box\" id=\"own-columns-box\" data-from=\"end\" popover>\n<h3 data-el=\"heading\">Columns</h3>\n<ul data-el=\"list\">\n<li data-line=\"customer\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Customer</label><button type=\"button\" value=\"narrower\" aria-label=\"Customer: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Customer: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Customer: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Customer: later\"></button></li>\n<li data-line=\"what\"><label><input type=\"checkbox\" checked autocomplete=\"off\">For what</label><button type=\"button\" value=\"narrower\" aria-label=\"For what: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"For what: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"For what: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"For what: later\"></button></li>\n<li data-line=\"day\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Day</label><button type=\"button\" value=\"narrower\" aria-label=\"Day: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Day: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Day: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Day: later\"></button></li>\n<li data-line=\"price\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Price</label><button type=\"button\" value=\"narrower\" aria-label=\"Price: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Price: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Price: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Price: later\"></button></li>\n</ul>\n<p data-el=\"said\" role=\"status\" data-moved=\"{name} is column {at} of {of}\" data-sized=\"{name} is {wide} px wide\"></p>\n<button type=\"button\" data-el=\"reset\">As it was</button>\n</div>\n</div>\n<script type=\"module\">\nimport { setColumns } from './lib/own-columns.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst table = document.getElementById('invoices'), KEY = 'columns of the invoices';\n// a page with no storage begins as the markup is\nlet kept = null;\ntry { kept = JSON.parse(localStorage.getItem(KEY)); } catch { /* nothing is kept */ }\nif (Array.isArray(kept)) setColumns(table, kept);\ntable.addEventListener('partchange', e => {\n  if (e.target !== table) return;\n  try { localStorage.setItem(KEY, JSON.stringify(e.detail.columns)); } catch { /* nothing is kept */ }\n});\n</script>"
+  },
+  {
+   "name": "the names can go away",
+   "good": false,
+   "page": "try/own-columns.bad-names.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/own-columns.css\">\n<style>th, td { height: 44px; padding: 0 12px; background: Canvas; } [data-bar] { border-inline-end: 1px solid; } [data-line] button { width: 44px; height: 44px; } [value=\"narrower\"]::before { content: \"−\"; } [value=\"wider\"]::before { content: \"+\"; } [value=\"earlier\"]::before { content: \"↑\"; } [value=\"later\"]::before { content: \"↓\"; }</style>\n\n<div data-part=\"own-columns\" data-el=\"own-columns\">\n<div data-el=\"top\"><button type=\"button\" data-el=\"open\" popovertarget=\"own-columns-box\">Columns</button></div>\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Invoices of this year</caption>\n<thead><tr><th scope=\"col\" data-column=\"customer\"><button type=\"button\">Customer</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"what\">For what<span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"day\" aria-sort=\"descending\"><button type=\"button\">Day</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"price\" data-number><button type=\"button\">Price</button><span data-bar aria-hidden=\"true\"></span></th></tr></thead>\n<tbody>\n<tr><th scope=\"row\" data-column=\"customer\">Mill Bakery</th><td data-column=\"what\">Trays</td><td data-column=\"day\" data-value=\"20260304\">4 Mar</td><td data-column=\"price\" data-number data-value=\"240.00\">240.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Harbour School</th><td data-column=\"what\">Chairs</td><td data-column=\"day\" data-value=\"20260228\">28 Feb</td><td data-column=\"price\" data-number data-value=\"75.50\">75.50</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">North Garage</th><td data-column=\"what\">Paint</td><td data-column=\"day\" data-value=\"20260221\">21 Feb</td><td data-column=\"price\" data-number data-value=\"118.00\">118.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Old Mill Press</th><td data-column=\"what\">Paper</td><td data-column=\"day\" data-value=\"20260209\">9 Feb</td><td data-column=\"price\" data-number data-value=\"310.00\">310.00</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-part=\"popover\" data-el=\"box\" id=\"own-columns-box\" data-from=\"end\" popover>\n<h3 data-el=\"heading\">Columns</h3>\n<ul data-el=\"list\">\n<li data-line=\"customer\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Customer</label><button type=\"button\" value=\"narrower\" aria-label=\"Customer: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Customer: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Customer: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Customer: later\"></button></li>\n<li data-line=\"what\"><label><input type=\"checkbox\" checked autocomplete=\"off\">For what</label><button type=\"button\" value=\"narrower\" aria-label=\"For what: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"For what: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"For what: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"For what: later\"></button></li>\n<li data-line=\"day\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Day</label><button type=\"button\" value=\"narrower\" aria-label=\"Day: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Day: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Day: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Day: later\"></button></li>\n<li data-line=\"price\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Price</label><button type=\"button\" value=\"narrower\" aria-label=\"Price: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Price: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Price: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Price: later\"></button></li>\n</ul>\n<p data-el=\"said\" role=\"status\" data-moved=\"{name} is column {at} of {of}\" data-sized=\"{name} is {wide} px wide\"></p>\n<button type=\"button\" data-el=\"reset\">As it was</button>\n</div>\n</div>\n<script type=\"module\">\nimport './lib/own-columns.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"own-columns\" data-el=\"own-columns\">\n<div data-el=\"top\"><button type=\"button\" data-el=\"open\" popovertarget=\"own-columns-box\">Columns</button></div>\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Invoices of this year</caption>\n<thead><tr><th scope=\"col\" data-column=\"customer\" data-stays><button type=\"button\">Customer</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"what\">For what<span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"day\" aria-sort=\"descending\"><button type=\"button\">Day</button><span data-bar aria-hidden=\"true\"></span></th><th scope=\"col\" data-column=\"price\" data-number><button type=\"button\">Price</button><span data-bar aria-hidden=\"true\"></span></th></tr></thead>\n<tbody>\n<tr><th scope=\"row\" data-column=\"customer\">Mill Bakery</th><td data-column=\"what\">Trays</td><td data-column=\"day\" data-value=\"20260304\">4 Mar</td><td data-column=\"price\" data-number data-value=\"240.00\">240.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Harbour School</th><td data-column=\"what\">Chairs</td><td data-column=\"day\" data-value=\"20260228\">28 Feb</td><td data-column=\"price\" data-number data-value=\"75.50\">75.50</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">North Garage</th><td data-column=\"what\">Paint</td><td data-column=\"day\" data-value=\"20260221\">21 Feb</td><td data-column=\"price\" data-number data-value=\"118.00\">118.00</td></tr>\n<tr><th scope=\"row\" data-column=\"customer\">Old Mill Press</th><td data-column=\"what\">Paper</td><td data-column=\"day\" data-value=\"20260209\">9 Feb</td><td data-column=\"price\" data-number data-value=\"310.00\">310.00</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\"></div>\n</div>\n<div data-part=\"popover\" data-el=\"box\" id=\"own-columns-box\" data-from=\"end\" popover>\n<h3 data-el=\"heading\">Columns</h3>\n<ul data-el=\"list\">\n<li data-line=\"customer\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Customer</label><button type=\"button\" value=\"narrower\" aria-label=\"Customer: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Customer: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Customer: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Customer: later\"></button></li>\n<li data-line=\"what\"><label><input type=\"checkbox\" checked autocomplete=\"off\">For what</label><button type=\"button\" value=\"narrower\" aria-label=\"For what: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"For what: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"For what: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"For what: later\"></button></li>\n<li data-line=\"day\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Day</label><button type=\"button\" value=\"narrower\" aria-label=\"Day: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Day: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Day: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Day: later\"></button></li>\n<li data-line=\"price\"><label><input type=\"checkbox\" checked autocomplete=\"off\">Price</label><button type=\"button\" value=\"narrower\" aria-label=\"Price: narrower\"></button><button type=\"button\" value=\"wider\" aria-label=\"Price: wider\"></button><button type=\"button\" value=\"earlier\" aria-label=\"Price: earlier\"></button><button type=\"button\" value=\"later\" aria-label=\"Price: later\"></button></li>\n</ul>\n<p data-el=\"said\" role=\"status\" data-moved=\"{name} is column {at} of {of}\" data-sized=\"{name} is {wide} px wide\"></p>\n<button type=\"button\" data-el=\"reset\">As it was</button>\n</div>\n</div>"
+}

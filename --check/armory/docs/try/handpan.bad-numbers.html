@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handpan: a number pad made of a handpan</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/handpan.css">
+
+<div style="height: 360px">
+<div data-part="handpan" data-el="handpan" aria-label="Phone number">
+<button data-el="field" data-centre type="button" value="0"><span data-el="note">0</span><span data-el="octave">+</span></button>
+<button data-el="field" type="button" value="1"><span data-el="note">1</span><span data-el="octave"></span></button>
+<button data-el="field" type="button" value="2"><span data-el="note">2</span><span data-el="octave">ABC</span></button>
+<button data-el="field" type="button" value="3"><span data-el="note">3</span><span data-el="octave">DEF</span></button>
+<button data-el="field" type="button" value="4"><span data-el="note">4</span><span data-el="octave">GHI</span></button>
+<button data-el="field" type="button" value="5"><span data-el="note">5</span><span data-el="octave">JKL</span></button>
+<button data-el="field" type="button" value="6"><span data-el="note">6</span><span data-el="octave">MNO</span></button>
+<button data-el="field" type="button" value="7"><span data-el="note">7</span><span data-el="octave">PQRS</span></button>
+<button data-el="field" type="button" value="8"><span data-el="note">8</span><span data-el="octave">TUV</span></button>
+<button data-el="field" type="button" value="9"><span data-el="note">9</span><span data-el="octave">WXYZ</span></button>
+</div>
+</div>
+<p>Number: <output></output></p>
+
+<script type="module">
+import './lib/instruments/handpan.js';
+import { mount } from './lib/core.js';
+
+// a slide types too, nothing takes a digit back, and no form sends the number
+document.querySelector('[data-part="handpan"]').addEventListener('partchange', e => { document.querySelector('output').value += e.detail.value; });
+mount(document);
+</script>
+</body>
+</html>

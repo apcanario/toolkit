@@ -1,0 +1,224 @@
+{
+ "part": "huge-table",
+ "group": "lists",
+ "page": "parts/huge-table.md",
+ "take": [
+  "huge-table"
+ ],
+ "files": [
+  "core.js",
+  "act-on-many.js",
+  "art.js",
+  "hang.js",
+  "huge-table.js",
+  "menu.js",
+  "pick-rows.js",
+  "plural.js",
+  "said.js",
+  "table.js",
+  "toolbar.js",
+  "waiting.js",
+  "work-table.js",
+  "lib.css",
+  "act-on-many.css",
+  "hang.css",
+  "huge-table.css",
+  "pick-rows.css",
+  "table.css",
+  "toolbar.css",
+  "waiting.css",
+  "work-table.css"
+ ],
+ "import": "import { showRows, goToRow, putRows } from './lib/huge-table.js';",
+ "contract": {
+  "part": "huge-table",
+  "group": "lists",
+  "source": "The line \"Thousands of rows\" of docs/plans/ar-17/README.md, and of WAI-ARIA the practice for tables of which only some rows are in the page. No app has it yet",
+  "limit": {
+   "rows": 10000,
+   "why": "Measured with 10,000 rows of 8 columns, also on a computer that is 6 times slower: docs/plans/ar-18/measure-24.mjs. About 70 rows are in the page, however long the list is"
+  },
+  "elements": {
+   "huge-table": "any element; it is the part, with data-total. Round one `work-table`, or round `pick-rows` with one in it, and `own-columns` can stand round it",
+   "work-table": "the part `work-table`, with its contract, but for whole and [data-more]: a row has one height",
+   "table": "in work-table: the part `table`. It needs a height, or a height at most: it is what scrolls",
+   "grid": "the native table, with one tbody and one row of heads",
+   "foot": "in work-table: its line",
+   "place": "optional, in the foot: which rows one sees, as \"401 to 420 of 10,000\""
+  },
+  "inside": {
+   "tbody tr[data-at]": "each row has its place in the list: 0 is the first one. The rows stand in this order",
+   "tr[aria-busy=\"true\"]": "optional: a row whose words are not there yet. It has its cells, so it is as high as the others, and no tick and no button",
+   "th[data-longest]": "optional: the longest word or number of the column, so that it is as wide from the start. A look can put it in the type of the cells",
+   "th[data-names]": "on the head of the names: on a phone they take at most half of the box"
+  },
+  "takes": {
+   "data-total": "how many rows the list has. It is not read again by itself: call showRows(el, total)",
+   "data-text": "on place: the words, with {from}, {to} and {total}"
+  },
+  "layout": "huge-table.css, and work-table.css, table.css, waiting.css and hang.css with it. All rows are of one height, that of the first one: no word takes a second line, a long one is cut with three dots, a number never",
+  "states": {
+   "rest": "",
+   "hover": "what `work-table` has: a head, a tick, a button of a row: :hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "on its way": "tr[aria-busy=\"true\"]: its cells are empty",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more. The row at the top stays there"
+  },
+  "events": {
+   "partchange": "{rows, fresh}: the places of the rows that must be in the page now, in their order: those that one sees, some before and after, and the one with the focus. The app draws these and no others. fresh: the list is another one, so the rows that are there are of the old one. Listen before mount(), or call showRows(el) after it. Of the table comes {column, order}, when a head was pressed: sort your list in this listener; the library marks the head and asks for the first rows. preventDefault() on it: you do both yourself. Of `pick-rows` comes {span: [value, value], values}, when a person ticks with Shift: put the values from the one to the other into e.detail.values, with both"
+  },
+  "types": {
+   "partchange": [
+    "{ rows: number[], fresh: boolean }",
+    "{ span: [string, string], values: string[] }"
+   ],
+   "of": [
+    "work-table",
+    "pick-rows",
+    "table"
+   ],
+   "calls": {
+    "showRows": "(el: Element, total?: number, how?: { top?: boolean }) => void",
+    "goToRow": "(el: Element, at: number) => void",
+    "putRows": "(el: Element, detail: { rows: number[], fresh?: boolean }, make: (at: number) => HTMLTableRowElement) => void"
+   }
+  },
+  "calls": {
+   "showRows(el, total, {top})": "the list is another one: a filter, a new row, one that went. It asks for the rows again. When a ticked row went from the list, take its value out with pick() of `pick-rows`. top: from the first one on",
+   "goToRow(el, at)": "the row with this place stands in the middle. The focus stays where it is",
+   "putRows(el, detail, make)": "for an app with no framework: puts the rows of the event in. make(at) gives a tr. A row that is there already stays, and so does its focus"
+  },
+  "keys": {
+   "Tab": "as in `work-table` and `pick-rows`: one stop for all ticks, one for all buttons of the rows. It comes in at the row of before, or at the first one in view when that one is out of view",
+   "ArrowDown, ArrowUp": "on a tick or a button of a row: the next row, the one before, also when it was not in the page yet. On the box: scroll (native)",
+   "PageDown, PageUp": "on a tick or a button of a row: as many rows as one sees, less one",
+   "Home, End": "on a tick or a button of a row: the first row of the list, the last one",
+   "Space, Enter": "on a row that is out of view: it comes into view, and the key does what it does",
+   "Control+A": "on a tick: all of the list"
+  },
+  "rule": "the row with the focus is always in the page, also when a person scrolls away from it: an arrow goes on from there. What is ticked is a list of values, so it stays when its row goes out of the page. The tick in the head is for all of the list, so `pick-rows` has its entire here. The number of the rows is of the list, and so is the number of each row; the head is row 1, as the W3C says it. After a sort one is at the top. When all rows get higher or lower, the one at the top stays",
+  "sets": [
+   "aria-rowcount on the grid, aria-rowindex on the head and on each row",
+   "data-gap and a height on a row that the next one does not follow; --before and --after on the tbody",
+   "aria-sort on the heads",
+   "data-total, by showRows()",
+   "the text of place"
+  ],
+  "controlled": "the app writes aria-rowcount, aria-rowindex, aria-sort and place. The library says which rows it needs, keeps the room of the others, and moves the focus",
+  "front_draws": [
+   "all rows of one height, with no border that only some of them have",
+   "a row that is on its way, and a least width for the ticks and the buttons, so that no column moves when its words come",
+   "a place for the words of place, so that nothing moves",
+   "what `work-table` and `pick-rows` ask for"
+  ],
+  "library_never": [
+   "makes a row or writes a word of its own",
+   "loads, sorts or filters",
+   "says aloud which rows one sees"
+  ]
+ },
+ "guide": {
+  "part": "huge-table",
+  "is": "A table for thousands of rows, with no pages and no wait: only the rows that one sees are drawn.",
+  "use_when": [
+   {
+    "say": "a person goes through thousands of records by eye, sorts them, and looks from one end to the other",
+    "seen": "docs/plans/ar-17/README.md, the line \"Thousands of rows\": keeps a table with thousands of rows fast: it draws only the rows in view and loads more on scroll"
+   },
+   {
+    "say": "rows are ticked all over a long list, and something is done with all of them",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"Huge table\": thousands of rows, no wait"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "there are up to 500 rows",
+    "instead": "work-table",
+    "why": "it draws all of them, so the browser finds words in it, and a row can be as high as its words"
+   },
+   {
+    "say": "a person comes back to the same place, or sends somebody the address of it",
+    "instead": "pagination",
+    "why": "a page has a number, and a place in a long scroll has none"
+   },
+   {
+    "say": "a person looks for one record and knows its name",
+    "instead": "find-all",
+    "why": "some letters are faster than a scroll through thousands"
+   },
+   {
+    "say": "nobody knows how many rows there are",
+    "instead": "pagination",
+    "why": "it can say that there is a next page and no more; here the bar at the side needs the number"
+   }
+  ],
+  "app_gives": [
+   "how many rows there are, and the rows that the event asks for, each with its place in the list",
+   "the list in its new order when a head is pressed, or when a filter is on",
+   "the longest word or number of each column",
+   "with ticks: the values between two rows, when a person ticks all from the one to the other",
+   "a search over it: that of the browser finds only the rows that are drawn"
+  ],
+  "words": [
+   "the caption says what the rows are: \"Orders of 2026\"",
+   "the place is numbers with two small words: \"401 to 420 of 10,000\"",
+   "short words in the cells: a long one is cut, and stands whole where one opens the record"
+  ],
+  "examples": [
+   {
+    "name": "10,000 orders with ticks",
+    "good": true,
+    "markup": "huge-table.orders.html",
+    "why": "scroll to the end and back: a row that was ticked still is, and the arrows go on from where one was"
+   },
+   {
+    "name": "columns that move",
+    "good": false,
+    "markup": "huge-table.bad-widths.html",
+    "why": "no head says how long its longest number is, so a column gets wider while one scrolls, and all others go to the side"
+   }
+  ],
+  "access": [
+   "a screen reader hears how many rows the list has, and the number of each row, also when 70 of them are in the page",
+   "the row with the focus is never taken out of the page",
+   "all rows are reached by key, and one stop is enough for them",
+   "nobody ticks a row that is out of view: it comes back into view first"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "the search of the browser, a print and a copy of all have only the rows that are drawn: give a search, and a file to take out",
+   "all rows are of one height, so long words are cut and no row opens under itself: not for `open-rows`",
+   "a screen reader that goes through the cells with its own keys comes to the end of the drawn rows, and new ones come only when the box scrolls with it. No person has tried that: for people who need all of it, offer pages",
+   "not tried with `cells-to-edit`",
+   "with no script one sees the rows that the page came with"
+  ],
+  "related": [
+   "work-table",
+   "pagination",
+   "pick-rows",
+   "own-columns",
+   "find-all"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "39de7e09",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "10,000 orders with ticks",
+   "good": true,
+   "page": "try/huge-table.orders.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/toolbar.css\">\n<link rel=\"stylesheet\" href=\"./lib/act-on-many.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/huge-table.css\">\n<style>th, td { box-sizing: border-box; height: 44px; padding: 0 12px; background: Canvas; } [data-part=\"table\"] { height: 420px; } [data-tick] input { width: 24px; height: 24px; } button { min-width: 44px; min-height: 44px; } [data-part=\"act-on-many\"] { display: flex; align-items: center; gap: 12px; min-height: 48px; }</style>\n\n<div data-part=\"huge-table\" data-el=\"huge-table\" id=\"orders\" data-total=\"10000\">\n<div data-part=\"pick-rows\" data-el=\"pick-rows\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Orders of 2026</caption>\n<thead><tr><td data-tick><input type=\"checkbox\" aria-label=\"Tick all orders\"></td><th scope=\"col\" data-names data-longest=\"Harbour School\"><button type=\"button\">Customer</button></th><th scope=\"col\" data-number data-longest=\"10,000\"><button type=\"button\">Order</button></th><th scope=\"col\" data-number data-longest=\"1,019.75\"><button type=\"button\">Price</button></th></tr></thead>\n<tbody></tbody>\n</table>\n</div>\n<div data-el=\"foot\"><p data-el=\"place\" data-text=\"{from} to {to} of {total}\"></p></div>\n</div>\n<textarea data-el=\"value\" name=\"orders\" autocomplete=\"off\" hidden></textarea><input type=\"checkbox\" data-el=\"entire\" name=\"all-orders\" autocomplete=\"off\" hidden>\n<div data-part=\"act-on-many\" data-el=\"acts\" data-none=\"Nothing is ticked\" data-one=\"1 ticked\" data-text=\"{count} ticked\">\n<p data-el=\"said\" role=\"status\">Nothing is ticked</p><button type=\"button\" data-el=\"clear\">Take all ticks away</button>\n<div data-part=\"toolbar\" data-el=\"toolbar\" aria-label=\"For the ticked orders\"><button type=\"button\" data-el=\"tool\" value=\"send\">Send</button></div>\n</div>\n</div>\n</div>\n<script type=\"module\">\nimport { putRows } from './lib/huge-table.js';\nimport { mount } from './lib/core.js';\n\nconst table = document.getElementById('orders'), NAMES = ['Mill Bakery', 'Harbour School', 'North Garage', 'West Clinic'];\nconst orders = Array.from({ length: 10000 }, (_, i) => ({ number: 10000 - i, name: NAMES[i * 7 % 4], price: 20 + i * 37 % 4000 / 4 }));\nconst digits = (n, places = 0) => n.toLocaleString('en', { minimumFractionDigits: places });\nconst by = [null, (a, b) => a.name.localeCompare(b.name), (a, b) => a.number - b.number, (a, b) => a.price - b.price];\n\nfunction row(at) {\n  const { number, name, price } = orders[at], tr = document.createElement('tr');\n  tr.innerHTML = `<td data-tick><input type=\"checkbox\" value=\"${number}\" aria-label=\"Tick order ${number}\"></td><th scope=\"row\"></th><td data-number>${digits(number)}</td><td data-number>${digits(price, 2)}</td>`;\n  tr.querySelector('th').textContent = name; // words of a person are no markup\n  return tr;\n}\ntable.addEventListener('partchange', ({ detail }) => {\n  if (detail.rows) putRows(table, detail, row);\n  // a head was pressed: the list gets its order here\n  if (detail.order) orders.sort((a, b) => by[detail.column](a, b) * (detail.order === 'ascending' ? 1 : -1));\n  // a tick with Shift: all from the one to the other\n  if (detail.span) {\n    const [from, to] = detail.span.map(value => orders.findIndex(order => String(order.number) === value)).sort((a, b) => a - b);\n    detail.values = orders.slice(from, to + 1).map(order => order.number);\n  }\n});\nmount(document);\n</script>"
+  },
+  {
+   "name": "columns that move",
+   "good": false,
+   "page": "try/huge-table.bad-widths.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/table.css\">\n<link rel=\"stylesheet\" href=\"./lib/waiting.css\">\n<link rel=\"stylesheet\" href=\"./lib/work-table.css\">\n<link rel=\"stylesheet\" href=\"./lib/huge-table.css\">\n<style>th, td { box-sizing: border-box; height: 44px; padding: 0 12px; background: Canvas; } [data-part=\"table\"] { height: 420px; } button { min-width: 44px; min-height: 44px; }</style>\n\n<div data-part=\"huge-table\" data-el=\"huge-table\" id=\"orders\" data-total=\"10000\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Orders of 2026</caption>\n<thead><tr><th scope=\"col\">No</th><th scope=\"col\" data-number>Kilos</th><th scope=\"col\" data-number>Sum</th></tr></thead>\n<tbody></tbody>\n</table>\n</div>\n<div data-el=\"foot\"><p data-el=\"place\" data-text=\"{from} to {to} of {total}\"></p></div>\n</div>\n</div>\n<script type=\"module\">\nimport { putRows } from './lib/huge-table.js';\nimport { mount } from './lib/core.js';\n\nconst table = document.getElementById('orders');\nfunction row(at) {\n  const tr = document.createElement('tr');\n  tr.innerHTML = `<th scope=\"row\">${at + 1}</th><td data-number>${at}</td><td data-number>${(at * at * 7).toLocaleString('en')}.00</td>`;\n  return tr;\n}\ntable.addEventListener('partchange', ({ detail }) => { if (detail.rows) putRows(table, detail, row); });\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"huge-table\" data-el=\"huge-table\" data-total=\"5\">\n<div data-part=\"work-table\" data-el=\"work-table\">\n<div data-part=\"table\" data-el=\"table\">\n<table data-el=\"grid\">\n<caption>Orders of 2026</caption>\n<thead><tr><th scope=\"col\" data-names data-longest=\"Harbour School\"><button type=\"button\">Customer</button></th><th scope=\"col\" data-number data-longest=\"9,412\" aria-sort=\"descending\"><button type=\"button\">Order</button></th><th scope=\"col\" data-longest=\"24 Dec\">Day</th><th scope=\"col\" data-number data-longest=\"1,180.00\"><button type=\"button\">Price</button></th></tr></thead>\n<tbody>\n<tr data-at=\"0\"><th scope=\"row\">Mill Bakery</th><td data-number>9,412</td><td>24 Dec</td><td data-number>240.00</td></tr>\n<tr data-at=\"1\"><th scope=\"row\">Harbour School</th><td data-number>9,411</td><td>24 Dec</td><td data-number>75.50</td></tr>\n<tr data-at=\"2\"><th scope=\"row\">North Garage</th><td data-number>9,410</td><td>23 Dec</td><td data-number>1,180.00</td></tr>\n<tr data-at=\"3\"><th scope=\"row\">Old Mill Press</th><td data-number>9,409</td><td>23 Dec</td><td data-number>310.00</td></tr>\n<tr data-at=\"4\"><th scope=\"row\">West Clinic</th><td data-number>9,408</td><td>22 Dec</td><td data-number>96.20</td></tr>\n</tbody>\n</table>\n</div>\n<div data-el=\"foot\">\n<p data-el=\"place\" data-text=\"{from} to {to} of {total}\">1 to 5 of 5</p>\n</div>\n</div>\n</div>"
+}

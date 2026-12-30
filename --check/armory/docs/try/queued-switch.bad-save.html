@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queued switch: settings that wait for Save</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/queued-switch.css">
+<style>
+[data-el="switch"] { border: 1px solid; background: none; }
+[data-lamp] { border: 2px solid; }
+[aria-checked="true"] [data-lamp] { background: #555; }
+</style>
+
+<div style="height: 90px">
+<div data-part="queued-switch" data-el="queued-switch" data-words="Off|On|After Save" aria-label="Mail">
+<div data-el="channel"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Weekly letter</span><span data-el="state">Off</span></p></div>
+</div>
+</div>
+<button type="button" data-part="button" data-el="button">Save</button>
+
+<script type="module">
+import './lib/button.js';
+import { bar } from './lib/instruments/queued-switch.js';
+import { mount } from './lib/core.js';
+
+// no clock: a person who forgets Save leaves with a switch that waits for ever
+document.querySelector('[data-part="button"]').addEventListener('click', () => bar(document.querySelector('[data-part="queued-switch"]')));
+mount(document);
+</script>
+</body>
+</html>

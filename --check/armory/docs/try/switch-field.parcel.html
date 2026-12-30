@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch field: two settings of a parcel, and Save</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<form>
+<fieldset>
+<legend>On the day</legend>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Send me a message</span><input data-el="input" type="checkbox" role="switch" name="message" value="yes" checked></label>
+<p data-el="hint">One hour before the driver comes</p>
+</div>
+<div data-part="switch-field" data-el="switch-field">
+<label data-el="item"><span data-el="words">Leave it with a neighbour</span><input data-el="input" type="checkbox" role="switch" name="neighbour" value="yes"></label>
+</div>
+</fieldset>
+<button>Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/switch-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // off sends nothing, so ask if the name is there
+  const sent = new FormData(e.target), on = [['message', 'a message'], ['neighbour', 'a neighbour']].filter(([name]) => sent.has(name)).map(([, words]) => words);
+  document.querySelector('[role="status"]').textContent = `Saved: ${on.join(' and ') || 'nothing is on'}`;
+});
+</script>
+</body>
+</html>

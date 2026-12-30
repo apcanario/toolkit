@@ -1,0 +1,5 @@
+<div data-part="slider" data-el="slider" data-ticks="10" data-text="{value} %">
+<label data-el="label" for="level">Background</label>
+<output data-el="output" for="level">70 %</output>
+<input data-el="input" id="level" type="range" min="0" max="100" value="70">
+</div>

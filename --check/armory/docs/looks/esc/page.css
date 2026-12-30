@@ -1,0 +1,14 @@
+@font-face { font-family: "esc/Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #19b3b0; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #35c48e; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --b1 { syntax: "<color>"; inherits: true; initial-value: #0b3558; }
+@property --b2 { syntax: "<color>"; inherits: true; initial-value: #0f5a4c; }
+@font-face { font-family: "stand-in esc/Inter"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 106.3%; ascent-override: 91.2%; descent-override: 22.7%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: "stand-in esc/Inter"; font-weight: 500; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 107.2%; ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: "stand-in esc/Instrument Serif"; font-weight: 400; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 80.4%; ascent-override: 123.1%; descent-override: 38.6%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: "stand-in esc/Instrument Serif"; font-style: italic; font-weight: 400; src: local("Times New Roman Italic"), local("Liberation Serif Italic"); size-adjust: 88.1%; ascent-override: 112.4%; descent-override: 35.2%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0, U+B7, U+C0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }

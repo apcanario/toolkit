@@ -1,0 +1,46 @@
+/* The default drawing of a chart: hairlines on one ground, a full line at the foot, and one loud line, which is thick and has the colour of the theme. The others are thin inks, each with a stroke and a point of its own: so one tells them apart with no colour too. Bars are flat: the loud one is full, the others have an edge and a filling of their own. Points: the loud ones are full, the others are open forms. */
+[data-part="chart"] { margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); letter-spacing: normal; text-transform: none; }
+[data-part="chart"] [data-el="heading"] { padding: 0; color: inherit; font: var(--a-weight-head) var(--a-size-title)/1.25 var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="chart"] :is([data-el="text"], [data-el="at"], [data-el="unit"], [data-el="none"], [data-el="said"]) { margin: 0; padding: 0; color: inherit; font: inherit; }
+[data-part="chart"] [data-el="text"] { max-width: 60ch; margin-block-start: calc(4 * var(--a-unit)); }
+[data-part="chart"] > [data-el="stage"] { margin-block-start: calc((20 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-part="chart"] [data-el="at"] { font-weight: var(--a-weight-control); }
+[data-part="chart"] [data-el="key"] { gap: calc(4 * var(--a-unit)) calc((24 - 8 * var(--a-dense)) * var(--a-unit)); margin: calc(4 * var(--a-unit)) 0 0; padding: 0; }
+[data-part="chart"] :is([data-el="one"], [data-el="place"]) { gap: calc(8 * var(--a-unit)); margin: 0; padding: 0; }
+[data-part="chart"] [data-el="value"] { font: var(--a-weight-control) var(--a-size)/1.4 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="chart"] [data-el="unit"] { margin-block: calc((20 - 8 * var(--a-dense)) * var(--a-unit)) calc(6 * var(--a-unit)); color: var(--a-quiet); font-size: var(--a-size-small); }
+[data-part="chart"] [data-el="along"] { color: var(--a-quiet); font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
+[data-part="chart"] :is([data-el="tick"], [data-el="day"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.2 var(--a-font-data); font-variant-numeric: tabular-nums; }
+[data-part="chart"] [data-el="name"] { color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
+[data-part="chart"][data-lying] [data-el="day"] { color: inherit; font: var(--a-weight) var(--a-size-small)/1.3 var(--a-font); }
+[data-part="chart"] svg [data-el] { fill: none; stroke: var(--a-line); stroke-width: 1px; }
+/* weak in each theme, also where the line of the theme is a full one: the numbers are what is loud */
+[data-part="chart"] svg [data-el="grid"] { stroke: color-mix(in srgb, var(--a-ink) 22%, transparent); }
+[data-part="chart"] svg :is([data-el="base"], [data-el="notch"]) { stroke: var(--a-ink); }
+/* a foot that is not 0 is a broken line */
+[data-part="chart"] svg [data-broken] { stroke-dasharray: 2 6; stroke-width: 2px; }
+[data-part="chart"] svg [data-el="lead"] { stroke: var(--a-quiet); }
+[data-part="chart"] svg [data-line] { --ink: var(--a-ink); stroke: var(--ink); stroke-width: 1.500px; stroke-linejoin: round; }
+[data-part="chart"] svg [data-main] { --ink: var(--a-mark); }
+[data-part="chart"] svg [data-main][data-el="line"] { stroke-width: 3px; }
+[data-part="chart"] svg [data-el="line"][data-line="2"] { stroke-dasharray: 7 4; } [data-part="chart"] svg [data-el="line"][data-line="3"] { stroke-dasharray: 2 3; } [data-part="chart"] svg [data-el="line"][data-line="4"] { stroke-dasharray: 12 3 2 3; }
+/* the main one is full, the others are rings */
+[data-part="chart"] svg [data-el="point"] { fill: var(--a-ground); stroke-dasharray: none; } [data-part="chart"] svg [data-el="point"][data-main] { fill: var(--ink); }
+[data-part="chart"] svg [data-el="cross"] > path:not([data-el]) { fill: none; stroke: var(--a-ink); stroke-width: 1px; } [data-part="chart"] svg [data-el="cross"] [data-el="point"] { fill: var(--ink); stroke: var(--a-ground); stroke-width: 1px; }
+/* points: one sees what lies under an open form, and full ones that touch have a line of the ground between them */
+[data-part="chart"][data-kind="points"] svg > [data-el="point"][data-main] { stroke: var(--a-ground); stroke-width: 1px; } [data-part="chart"][data-kind="points"] svg > [data-el="point"]:not([data-main]) { fill: transparent; }
+/* bars: one edge, and in it nothing, lines or points. 0 is a thick line on the ground, and a pile that lacks a number has a broken line over it */
+[data-part="chart"] svg [data-el="bar"] { fill: var(--a-ground); stroke-linejoin: miter; } [data-part="chart"] svg [data-main][data-el="bar"] { fill: var(--ink); } [data-part="chart"] svg [data-el="hatch"] { stroke-width: 1px; } [data-part="chart"] svg [data-el="dots"] { stroke-width: 2px; stroke-linecap: round; }
+[data-part="chart"] svg [data-el="zero"] { stroke-width: 3px; } [data-part="chart"] svg [data-el="lack"] { stroke: var(--a-ink); stroke-width: 1.500px; stroke-dasharray: 3 3; }
+[data-part="chart"] [data-el="hand"] { border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; min-width: 0; outline: none; } [data-part="chart"] [data-el="hand"]::-moz-range-track { background: none; } [data-part="chart"] [data-el="hand"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+[data-part="chart"] > :is([data-el="none"], [data-el="said"]) { margin-block-start: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); } [data-part="chart"] > [data-el="none"] { color: var(--a-quiet); } [data-part="chart"] > [data-el="said"]:not(:has(> :not([hidden]))) { margin: 0; }
+[data-part="chart"] [data-el="failed"] { font-weight: var(--a-weight-control); }
+[data-part="chart"] > [data-el="numbers"] { margin-block-start: calc((12 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-part="chart"] [data-el="summary"] { box-sizing: border-box; display: flex; align-items: center; gap: calc(8 * var(--a-unit)); width: fit-content; list-style: none; min-height: var(--a-hit); padding: calc((var(--a-hit) - 1.4em) / 2) 0; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+[data-part="chart"] [data-el="summary"]::-webkit-details-marker { display: none; } [data-part="chart"] [data-el="summary"]::before { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; clip-path: var(--a-sign-play); } [data-part="chart"] [data-el="summary"]:dir(rtl)::before { scale: -1 1; } [data-part="chart"] [open] > [data-el="summary"]::before { rotate: 90deg; scale: 1 1; }
+@media (hover: hover) { [data-part="chart"] [data-el="summary"]:hover { text-decoration-thickness: 2px; } } [data-part="chart"] [data-el="summary"]:active { text-decoration: underline 2px var(--a-mark); }
+[data-part="chart"] :is([data-el="summary"], [data-el="scroll"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; } [data-part="chart"] [data-el="scroll"]:focus-visible { outline-offset: -2px; }
+[data-part="chart"] [data-el="table"] { margin: 0; border-collapse: collapse; font: inherit; }
+[data-part="chart"] :is(th, td) { padding: calc((9 - 5 * var(--a-dense)) * var(--a-unit)) 0; padding-inline-start: calc(12 * var(--a-unit)); border: 0 solid var(--a-line); border-block-end-width: var(--a-hair); background: none; color: inherit; font: inherit; text-align: end; vertical-align: baseline; } [data-part="chart"] :is(th, td):first-child { padding-inline-start: 0; text-align: start; }
+[data-part="chart"] thead th { border-color: var(--a-ink); font-weight: var(--a-weight-control); } [data-part="chart"] td { font-family: var(--a-font-data); font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) { [data-part="chart"] svg { forced-color-adjust: none; } [data-part="chart"] [data-el="summary"]::before { forced-color-adjust: none; background: CanvasText; } [data-part="chart"] svg [data-el] { stroke: GrayText; } [data-part="chart"] svg :is([data-el="base"], [data-el="notch"], [data-el="lead"], [data-el="lack"], [data-el="cross"] > path) { stroke: CanvasText; } [data-part="chart"] svg [data-line] { --ink: CanvasText; stroke: var(--ink); } [data-part="chart"] svg [data-main] { --ink: Highlight; } [data-part="chart"] svg :is([data-el="point"], [data-el="bar"]) { fill: Canvas; } [data-part="chart"] svg :is([data-el="point"], [data-el="bar"])[data-main] { fill: var(--ink); } [data-part="chart"][data-kind="points"] svg > [data-el="point"]:not([data-main]) { fill: transparent; } }

@@ -1,0 +1,14 @@
+<div data-part="field" data-el="field">
+<label data-el="label" for="paint">Colour of the shop</label>
+<div data-part="any-colour" data-el="any-colour">
+<button type="button" data-el="opener" popovertarget="paint-box" aria-label="Pick a colour"></button>
+<div data-el="box" id="paint-box" popover aria-label="Pick a colour">
+<div data-el="area" role="slider" tabindex="0" aria-label="How strong and how light" aria-valuenow="67" data-text="{strength} percent strong, {light} percent light"></div>
+<input data-el="hue" type="range" min="0" max="359" value="200" aria-label="Hue">
+<div data-el="ready" role="radiogroup" aria-label="Colours of the shop"><button type="button" data-el="option" value="#2f6f8f">River</button><button type="button" data-el="option" value="#c8452d">Brick</button><button type="button" data-el="option" value="#e0a526">Crust</button><button type="button" data-el="option" value="#4f7a4a">Sage</button><button type="button" data-el="option" value="#6b4a7d">Plum</button><button type="button" data-el="option" value="#efe8da">Flour</button></div>
+</div>
+<input data-el="input" id="paint" name="paint" type="text" value="#2f6f8f" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+</div>
+<p data-el="hint">A code as #2f6f8f, or a name as teal</p>
+<p data-el="error" hidden>This is no colour. Write a code as #2f6f8f</p>
+</div>

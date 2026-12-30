@@ -1,0 +1,191 @@
+{
+ "part": "right-click",
+ "group": "actions",
+ "page": "parts/right-click.md",
+ "take": [
+  "right-click"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "hang.js",
+  "long-press.js",
+  "menu.js",
+  "right-click.js",
+  "lib.css",
+  "hang.css",
+  "right-click.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "right-click",
+  "group": "actions",
+  "source": "The line \"Menu on right click\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern menubar (\"a command, such as Shift + F10, that opens a context specific menu\"). No app has it yet",
+  "elements": {
+   "right-click": "any element round the things and their menu; it is the part",
+   "thing": "what a person points at: a line of a list, a card, the tr of a work table. With a value of its own in data-value, or in the button",
+   "opener": "in each thing: a native button with popovertarget=\"<id>\" and a name that says which thing. In a work table it is the button of the row, as it is there",
+   "menu": "the part `menu`. One for all things, or one for each: it is the one that the button opens",
+   "item": "in the menu: what can be done with the thing"
+  },
+  "layout": "right-click.css, and hang.css for the menu",
+  "states": {
+   "rest": "",
+   "hover": "the thing: :hover. The button: :hover",
+   "focus": "the button: :focus-visible",
+   "pressed": "the button: :active",
+   "menu open": "the thing: :has([aria-expanded=\"true\"]). The button: [aria-expanded=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{thing, open, act} before the menu of a thing opens: act is its button. Now the app can turn items off for this thing; preventDefault() opens nothing. {thing, value, on, item, act} after a person chose: the menu is closed. Both come on the part, for a press on the button too. The events of the menu come up as well: look at e.target. In a work table that part says it, with {row}"
+  },
+  "types": {
+   "partchange": [
+    "{ thing: string, open: boolean, act: HTMLElement }",
+    "{ thing: string, value: string, on: boolean, item: HTMLElement, act: HTMLElement }"
+   ],
+   "of": [
+    "menu",
+    "work-table"
+   ]
+  },
+  "keys": {
+   "Shift+F10, ContextMenu": "on what has the focus in a thing: opens its menu there",
+   "Enter, Space": "on the button: opens the menu at the button (native)",
+   "Escape": "closes the menu; the focus goes back to where it was"
+  },
+  "gestures": {
+   "right button of the mouse": "opens the menu of the thing at the mouse",
+   "a hold of half a second": "the same at the finger, which moves less than 10 px"
+  },
+  "rule": "the same menu as the button, never a second one. The browser keeps its own menu on a link, in a field, on words that are marked, with Shift, and where the button is missing or off. The menu begins at the point, goes along when the page scrolls, and closes when its thing is out of view. When the app draws the things again, the menu stays with the one whose button has the same value, and closes when there is none",
+  "sets": [
+   "nothing of its own: the menu and its button are those of `menu`, or of `work-table`",
+   "it holds back the menu of the browser, and the click at the end of a hold"
+  ],
+  "controlled": "no difference: there is no state. What `menu` says of it is true here",
+  "front_draws": [
+   "the button in each thing, in sight at all times: 44 px, 24 px or more when dense",
+   "the thing whose menu is open, so a person sees what the menu is for",
+   "what `menu` asks for"
+  ],
+  "library_never": [
+   "makes a node or writes a word",
+   "opens a menu that no button opens",
+   "takes the menu of the browser from a link or a field",
+   "says that a thing can be held"
+  ]
+ },
+ "guide": {
+  "part": "right-click",
+  "is": "The menu of a thing opens where the mouse is, with a right click, a key or a hold.",
+  "use_when": [
+   {
+    "say": "a person works through a long list with the mouse, and does something with many of its lines",
+    "seen": "docs/plans/ar-17/README.md, the line \"Menu on right click\": opens a menu of actions for the thing under the pointer"
+   },
+   {
+    "say": "each row of a table has a menu at its end, and the mouse is far from there",
+    "seen": "docs/plans/ar-17/README.md, the line \"Menu on right click\": the same items as the row menu"
+   },
+   {
+    "say": "an app on a desktop, where people know the right click from other programs",
+    "seen": "WAI-ARIA pattern menubar"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "no button in the thing opens the same menu",
+    "instead": "menu",
+    "why": "nobody sees that a right click does something. Write the button first; then this component comes round it"
+   },
+   {
+    "say": "a hold does one single thing, and opens no menu",
+    "instead": "long-press",
+    "why": "it says that a thing was held, and the app does the rest"
+   },
+   {
+    "say": "a person marks many things first, and then acts on all of them",
+    "instead": "toolbar",
+    "why": "the menu here is of one thing alone"
+   },
+   {
+    "say": "there is one action",
+    "instead": "button",
+    "why": "a menu with one item is a tap too many"
+   },
+   {
+    "say": "the things are links or pictures that a person wants to save, copy or open in a new window",
+    "instead": "none",
+    "why": "for these the menu of the browser is the better one, and people miss it"
+   }
+  ],
+  "app_gives": [
+   "a menu, and in each thing a button that opens it, always in sight",
+   "a value on each button, and a name that says which thing: \"Actions for Rent for March\"",
+   "one listener for partchange on the component: detail.thing and detail.value. It hears the button, the mouse, the key and the finger",
+   "for an item that is not for each thing: aria-disabled on it, written when the event with open: true comes",
+   "to get the most out of it: put it round a work table and write data-el=\"thing\" on each row, and nothing else changes"
+  ],
+  "words": [
+   "the words of the menu, with the most frequent action first: it stands next to the mouse",
+   "what cannot be taken back stands last, after a line",
+   "say one time, in a help text or a first use, that a right click opens it"
+  ],
+  "examples": [
+   {
+    "name": "three files",
+    "good": true,
+    "markup": "right-click.files.html",
+    "why": "a right click, the key, a hold and the button open the same menu, and one line of code hears all four"
+   },
+   {
+    "name": "a right click and no button",
+    "good": false,
+    "markup": "right-click.bad-only-way.html",
+    "why": "nothing shows that there is a menu. A person with a keyboard cannot come to it, so the library opens none and the browser shows its own"
+   }
+  ],
+  "access": [
+   "the button is the way for all: the keyboard, a screen reader, a person who cannot hold still",
+   "by key the menu opens at what has the focus, and the focus goes back to there",
+   "the menu has the name of the button, so one hears which thing it is for",
+   "the menu of the browser is never lost: one more key held with the right button brings it"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "one thing at a time: it does not know which others are marked",
+   "a Mac has no key for it: there the button is the way by keyboard",
+   "it does not open on an empty place between the things",
+   "on a touch screen the words of a thing cannot be marked, for a hold opens the menu",
+   "the finger was tried in Chromium on a computer, with a hand that the test plays: not on a real phone, and not in Safari",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "menu",
+   "work-table",
+   "long-press"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "f454e9a1",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "three files",
+   "good": true,
+   "page": "try/right-click.files.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/right-click.css\">\n\n<div data-part=\"right-click\" data-el=\"right-click\" id=\"files\">\n<ul aria-label=\"Files\">\n<li data-el=\"thing\"><span>Letter to the bank</span> <button type=\"button\" data-el=\"opener\" value=\"letter\" popovertarget=\"actions\" aria-label=\"Actions for Letter to the bank\">…</button></li>\n<li data-el=\"thing\"><span>Plan of the garden</span> <button type=\"button\" data-el=\"opener\" value=\"plan\" popovertarget=\"actions\" aria-label=\"Actions for Plan of the garden\">…</button></li>\n<li data-el=\"thing\"><span>Rent for March</span> <button type=\"button\" data-el=\"opener\" value=\"rent\" popovertarget=\"actions\" aria-label=\"Actions for Rent for March\">…</button></li>\n</ul>\n<div data-part=\"menu\" data-el=\"menu\" id=\"actions\" popover>\n<button type=\"button\" data-el=\"item\" value=\"open\">Open</button>\n<button type=\"button\" data-el=\"item\" value=\"copy\">Make a copy</button>\n<hr data-el=\"line\">\n<button type=\"button\" data-el=\"item\" value=\"bin\">Put in the bin</button>\n</div>\n</div>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/right-click.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.getElementById('files').addEventListener('partchange', ({ detail: { thing, open, value } }) => {\n  if (!thing) return; // the menu itself, on its way up\n  // before it opens: the rent is paid from here, so nobody throws it away\n  if (open) document.querySelector('[value=\"bin\"]').setAttribute('aria-disabled', thing === 'rent');\n  else document.querySelector('[role=\"status\"]').textContent = `${thing}: ${value}`;\n});\n</script>"
+  },
+  {
+   "name": "a right click and no button",
+   "good": false,
+   "page": "try/right-click.bad-only-way.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/right-click.css\">\n\n<div data-part=\"right-click\" data-el=\"right-click\">\n<p>Click a file with the right button to see what you can do.</p>\n<ul aria-label=\"Files\">\n<li data-el=\"thing\">Letter to the bank</li>\n<li data-el=\"thing\">Plan of the garden</li>\n</ul>\n<!-- the one button that opens the menu stands in no file, and nobody sees it -->\n<button type=\"button\" data-el=\"opener\" popovertarget=\"actions\" hidden>Actions</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"actions\" popover aria-label=\"Actions\">\n<button type=\"button\" data-el=\"item\" value=\"open\">Open</button>\n<button type=\"button\" data-el=\"item\" value=\"bin\">Put in the bin</button>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/right-click.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"right-click\" data-el=\"right-click\">\n<ul data-el=\"things\" aria-label=\"Files\">\n<li data-el=\"thing\"><span data-el=\"name\">Letter to the bank</span><button type=\"button\" data-el=\"opener\" value=\"letter\" popovertarget=\"file-actions\" aria-label=\"Actions for Letter to the bank\"></button></li>\n<li data-el=\"thing\"><span data-el=\"name\">Plan of the garden</span><button type=\"button\" data-el=\"opener\" value=\"plan\" popovertarget=\"file-actions\" aria-label=\"Actions for Plan of the garden\"></button></li>\n<li data-el=\"thing\"><span data-el=\"name\">Rent for March</span><button type=\"button\" data-el=\"opener\" value=\"rent\" popovertarget=\"file-actions\" aria-label=\"Actions for Rent for March\"></button></li>\n</ul>\n<div data-part=\"menu\" data-el=\"menu\" id=\"file-actions\" popover>\n<button type=\"button\" data-el=\"item\" value=\"open\">Open</button>\n<button type=\"button\" data-el=\"item\" value=\"copy\">Make a copy</button>\n<hr data-el=\"line\">\n<button type=\"button\" data-el=\"item\" value=\"bin\">Put in the bin</button>\n</div>\n</div>"
+}

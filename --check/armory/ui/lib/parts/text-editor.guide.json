@@ -1,0 +1,50 @@
+{
+  "part": "text-editor",
+  "is": "A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.",
+  "use_when": [
+    { "say": "people write a text that others read, and it needs headings or lists to be found through", "seen": "docs/plans/ar-17/README.md, the line \"Text editor with a toolbar\": text with styles, lists and links" },
+    { "say": "people paste from a mail or a text program, and the form of the text has to stay", "seen": "docs/plans/ar-17/README.md, the line \"Text editor with a toolbar\": text with styles, lists and links" }
+  ],
+  "not_when": [
+    { "say": "a few sentences are enough", "instead": "field", "why": "a text area asks nothing of the server, and nobody thinks about the form of a short note" },
+    { "say": "people talk about a thing, one after the other", "instead": "comments", "why": "it has who said it, when, and the answers" },
+    { "say": "somebody has to be named in the text and told", "instead": "at-name", "why": "it knows the people; here a name is only a word" },
+    { "say": "two people write in one text at the same time, or it has tables and pictures", "instead": "none", "why": "it takes an editor made for that, with a server beside it; the last one who saves would win here" }
+  ],
+  "app_gives": [
+    "the text that was saved, as the value, and what happens when it is saved",
+    "a second cleaning on the server: a request can come from somewhere else than this field",
+    "clean nodes where the text is read, with the same function that this component uses",
+    "the words for a picture that was left out, and an upload beside it when pictures count",
+    "the check on how long a text may be"
+  ],
+  "words": [
+    "the label says what the text is for: \"Report of the day\", not \"Text\"",
+    "a tool has one word: \"Bold\", \"List\", \"Link\"",
+    "the tools that people need least stand at the end, for they go into the menu first"
+  ],
+  "examples": [
+    { "name": "the report of a shift", "good": true, "markup": "text-editor.shift.html", "why": "the text has a heading and a list, and a line under it says when the draft is saved" },
+    { "name": "an editor for one line", "good": false, "markup": "text-editor.bad-tools.html", "why": "a name needs no bold and no heading, the tools are letters that one has to guess, and nothing takes a step back" }
+  ],
+  "access": [
+    "the text is a text box of more than one line, with the name, the hint and the error of its field",
+    "the bar is one stop, and says of each tool if it is on",
+    "all of it goes by key, and the keyboard is never held in the text",
+    "a picture that was left out is heard, and an address that is none is heard too"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no pictures, tables, colours, quotes or code: of these only the words stay",
+    "no tool makes a list in a list: one that was pasted or saved so stays, and an item can be taken out of it",
+    "one level of headings: a text with chapters under chapters loses their order",
+    "a link to a page of the app itself needs its whole address",
+    "words cannot be moved with a drag, neither in the text nor out of it",
+    "two people who write at the same time: the one who saves last wins",
+    "in a page with the rule require-trusted-types-for the browser refuses to read a pasted form, and only plain words would be safe: it was not built",
+    "with no script there is nothing to write in",
+    "Firefox and Safari were not tried by hand, no phone with its keyboard, and no person has tested it with a screen reader"
+  ],
+  "related": ["field", "comments", "at-name", "toolbar", "upload", "undo"],
+  "status": { "state": "progress", "since": "2127b2e4", "reviewed": null }
+}

@@ -1,0 +1,19 @@
+/* Where all of a handpan is. The places and the gestures belong to the part, and they are the same in each look: a hand that knows one knows all. A look draws on it: material, colour, line, type, light, and how a hit shows.
+   The round pan of esc (github.com/apcanario/esc at 93614ef, style.css:45-53): the low note in the middle, 30 % of the pan; the others 19 %, on a circle of 35 % round it, low notes at the foot. The name of the scale is over it. */
+[data-part="handpan"][data-el="handpan"] { position: relative; box-sizing: border-box; container-type: size; display: block; height: 100%; margin: 0; padding: 0 !important; overflow: hidden; }
+/* (a look says how much its tiles are padded, some of them again for a small phone: here that would move the pan) */
+/* --pan: how wide the pan is; --x and --y: its middle */
+[data-part="handpan"] > * { --pan: min(100cqw - 20px, 100cqh - 52px); --x: 50cqw; --y: calc(42px + (100cqh - 52px) / 2); }
+/* data-room="none": no room round it, for a name or at the sides: the pan is as large as its box, and stands in the middle of it. For an app with a stage of its own.
+   The box needs a size from the app; its shadow may go out of it */
+[data-part="handpan"][data-room="none"] { container-type: size; overflow: visible; }
+[data-part="handpan"][data-room="none"] > * { --pan: min(100cqw, 100cqh); --x: 50cqw; --y: 50cqh; }
+[data-part="handpan"] > [data-el="field"] { --size: calc(var(--pan) * .19); position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
+  left: calc(var(--x) + var(--pan) * .35 * sin(var(--turn, 0) * 1turn) - var(--size) / 2); top: calc(var(--y) + var(--pan) * .35 * cos(var(--turn, 0) * 1turn) - var(--size) / 2);
+  /* a target never moves, grows or shrinks: not at rest and not in a hit. No move of a look is stronger than this */
+  transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
+[data-part="handpan"] > [data-el="field"][data-centre] { --size: calc(var(--pan) * .3); left: calc(var(--x) - var(--size) / 2); top: calc(var(--y) - var(--size) / 2); }
+[data-part="handpan"] > [data-el="tuning"] { position: absolute; z-index: 1; left: 14px; top: 10px; margin: 0; line-height: 1.15; white-space: nowrap; pointer-events: none; }
+/* what a look draws in the form of the pan: under the fields it holds a finger, so that a slide can begin between two of them; over them ("over") it takes no touch */
+[data-part="handpan"] > [data-pan] { position: absolute; box-sizing: border-box; width: var(--pan); height: var(--pan); left: calc(var(--x) - var(--pan) / 2); top: calc(var(--y) - var(--pan) / 2); margin: 0; border-radius: 50%; pointer-events: auto; touch-action: none; }
+[data-part="handpan"] > [data-pan="over"] { z-index: 2; pointer-events: none; }

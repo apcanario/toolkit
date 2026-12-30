@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbar: tools that have no way into the menu</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+
+<div data-part="toolbar" data-el="toolbar">
+<button type="button" data-part="button" data-el="tool">Task</button>
+<button type="button" data-part="button" data-el="tool">Weeks</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool">Undo</button>
+<button type="button" data-part="button" data-el="tool">Print</button>
+<button type="button" data-part="button" data-el="more" popovertarget="other" data-away>More</button>
+<div data-part="menu" data-el="menu" id="other" popover>
+<button type="button" data-el="item" value="help">Help</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import './lib/toolbar.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

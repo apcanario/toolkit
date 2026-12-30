@@ -1,0 +1,95 @@
+{
+  "part": "file-preview",
+  "is": "One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.",
+  "use_when": [
+    {
+      "say": "a record has some files, and one knows them by how they look: photos, papers, drawings",
+      "seen": "docs/plans/ar-23/README.md, the line \"File preview\": one file as a tile, with its picture or first page, name and size"
+    },
+    {
+      "say": "a person has picked one file and wants to see that it is the right one before it goes",
+      "seen": "docs/plans/ar-23/README.md, the line \"Upload\": one file fills the whole place"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the thing is no file: an offer, a course, a place",
+      "instead": "card",
+      "why": "a card has a title and words of its own. This one has the name of a file and nothing to add"
+    },
+    {
+      "say": "the pictures belong together and one looks through them",
+      "instead": "gallery",
+      "why": "there the picture is all, and its file name says nothing to anybody"
+    },
+    {
+      "say": "one picture is to be seen large",
+      "instead": "large-picture",
+      "why": "this tile leads there: its name is the button that opens it"
+    },
+    {
+      "say": "many files, and one looks for a name or a date",
+      "instead": "work-table",
+      "why": "rows can be sorted, and a hundred names are read faster than a hundred tiles"
+    },
+    {
+      "say": "files are on their way to a server",
+      "instead": "upload",
+      "why": "it says how far each one is. With one file it shows this tile in its place"
+    }
+  ],
+  "app_gives": [
+    "the name of the file with its end, and its size",
+    "a small picture, and for a paper its first page as a picture. The library does not read a file",
+    "a width and a height on each picture, or the browser does not know its form before it is there",
+    "the words for no picture and for one that cannot be shown. Without them a person sees a mark and does not know what it means",
+    "the grid: a list with columns of 160 px or more",
+    "to get the most out of it: make the name the link that opens the file, so that all of the tile is a target; make the pictures about 600 px wide, so that they are sharp and quick; and give the first page of each paper, for that is what one knows it by"
+  ],
+  "words": [
+    "the name as the person gave it, with its end: \"offer-may.pdf\", and not \"Document 3\"",
+    "for no picture two words and no excuse: \"No picture\"",
+    "for one that cannot be shown say that, and not that the file is broken: \"Cannot be shown\". A browser does not draw each kind of picture, and the file can be well"
+  ],
+  "examples": [
+    {
+      "name": "the files of an order",
+      "good": true,
+      "markup": "file-preview.order.html",
+      "why": "a photo, a first page, a file with no picture and one that cannot be shown stand on one grid, and each says what it is. Pick a file under them, and it stands there too"
+    },
+    {
+      "name": "a picture that did not come, and no word",
+      "good": false,
+      "markup": "file-preview.bad-silent.html",
+      "why": "the words are missing: one sees a torn sheet and does not know if the file is lost"
+    }
+  ],
+  "access": [
+    "the name is heard first, then the size, then that there is no picture or that it cannot be shown",
+    "the letters on the sheet are not heard: they are the end of the name",
+    "all of the tile is one target, and its name is the name of the file",
+    "no picture and a broken one differ in their form and in their words, and not in colour alone"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "it reads no file: with no picture from the app a paper shows the end of its name",
+    "a picture with no size of its own, as some svg files, can count as one that cannot be shown",
+    "a long name goes on to more lines, and its tile gets higher than the others",
+    "before the script runs a picture that does not come leaves the end of the name, with no word",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "card",
+    "gallery",
+    "upload",
+    "large-picture",
+    "person",
+    "stage"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "4c0e9690",
+    "reviewed": null
+  }
+}

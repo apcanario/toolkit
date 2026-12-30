@@ -1,0 +1,16 @@
+/* wado, the touch pad: the floor of a kata. The thin lines and their places are the embusen, the way that a kata takes, and they stay. The value is the red sun, and a line goes from the place where each kata begins to
+   it: the step. A finger has a red ring round it, and no line: four lines from one place are a fan.
+   From github.com/apcanario/wado-ryu at 9ac063a. The embusen of a kata: index.html:3785, :3802 (the drawings are KATA_IMAGES, :2094). The sun: index.html:2700. The lines behind: :4284 (TOPO_SVG).
+   The same drawing in this look: ../markup/card.html (.embusen), ../markup/sheet.html (the sun). Colours: tokens.css. */
+.dojo-of > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.floor-of { container-type: size; border-radius: 9px; background: color-mix(in srgb, var(--surface-bg) 78%, transparent); box-shadow: inset 0 0 0 1px var(--border-active); }
+.way-of { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--text-dim); stroke-width: 1.4; stroke-linecap: round; opacity: .8; } .way-of .at { stroke-width: 11; } .way-of .in { stroke: var(--surface-bg); stroke-width: 8; }
+/* from the first place, 86 % down on the middle line, to where --x and --y are */
+.pace { --dx: calc((var(--x) - .5) * 100cqw); --dy: calc((var(--y) - .14) * 100cqh); position: absolute; left: 50%; bottom: 14%; width: hypot(var(--dx), var(--dy)); height: 2.5px; margin-bottom: -1.25px; transform-origin: 0 50%; transform: rotate(calc(-1 * atan2(var(--dy), var(--dx)))); background: var(--accent-ink); }
+.sun-of { position: absolute; left: clamp(15px, var(--x) * 100%, 100% - 15px); bottom: clamp(15px, var(--y) * 100%, 100% - 15px); width: 30px; height: 30px; translate: -50% 50%; border-radius: 50%; background: var(--accent); }
+.hoop { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 62px; height: 62px; translate: -50% 50%; border-radius: 50%; border: 2.5px solid var(--accent-ink); display: none; } .hoop[data-down] { display: block; }
+.sign-of { padding: 2px 7px; border-radius: 5px; background: var(--surface-bg); font: 700 13px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.numbers.sign-of { font: 800 20px/1.1 var(--sans); letter-spacing: -.02em; color: var(--text-primary); } .numbers > output + output { margin-left: .5em; }
+[data-focus] .floor-of { outline: 2.5px solid var(--accent-ink); outline-offset: 3px; }
+[data-focus="x"] [data-el="x-label"], [data-focus="y"] [data-el="y-label"] { background: var(--accent); color: var(--on-accent); }
+.dojo-of[aria-disabled="true"] .floor-of { opacity: .5; }

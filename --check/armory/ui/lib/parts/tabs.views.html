@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="tabs" data-el="tabs" aria-label="Plan">
+<button type="button" data-el="tab" value="day" aria-controls="plan-day" aria-selected="true">Day</button>
+<button type="button" data-el="tab" value="week" aria-controls="plan-week">Week</button>
+<button type="button" data-el="tab" value="year" aria-controls="plan-year">Year</button>
+</div>
+<div data-el="panel" id="plan-day"><h3 data-el="title">Thu 24 Dec</h3><p data-el="text">Stretch, write, run.</p></div>
+<div data-el="panel" id="plan-week" hidden><h3 data-el="title">Week 52</h3><p data-el="text">Three days are free.</p></div>
+<div data-el="panel" id="plan-year" hidden><h3 data-el="title">2027</h3><p data-el="text">Two trips and one race.</p></div>
+
+<script type="module">
+import './lib/tabs.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

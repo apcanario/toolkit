@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combobox: a town for a delivery</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/combobox.css">
+
+<form>
+<div data-part="combobox" data-el="combobox">
+<label data-el="label" for="town">Town</label>
+<input data-el="input" id="town" type="text" autocomplete="off" required>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<input data-el="value" name="town" autocomplete="off" hidden>
+<p data-el="error" hidden>Choose a town from the list</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="ave">Aveiro</li>
+<li data-el="option" data-value="bga">Braga</li>
+<li data-el="option" data-value="cbr">Coimbra</li>
+<li data-el="option" data-value="evr">Évora</li>
+<li data-el="option" data-value="fao">Faro</li>
+<li data-el="option" data-value="lei">Leiria</li>
+<li data-el="option" data-value="lis">Lisbon</li>
+<li data-el="option" data-value="opo">Porto</li>
+<li data-el="option" data-value="set">Setúbal</li>
+<li data-el="option" data-value="vis">Viseu</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>No town has these letters</p></div>
+</div>
+</div>
+<button data-part="button">Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/combobox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelector('[role="status"]').textContent = `Sent: ${new FormData(e.target).get('town')}`;
+});
+</script>
+</body>
+</html>

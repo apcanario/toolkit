@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continue: a course with a place</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<nav id="go" data-part="continue" data-el="continue" aria-label="Course">
+<a data-el="link" href="" hidden>Continue: <b data-el="words"></b></a>
+<a data-el="start" href="#u1">Begin: 1 The land</a>
+</nav>
+<main><h2 id="u1"><a href="#u1">1 The land</a></h2><h2 id="u2"><a href="#u2">2 The river</a></h2></main>
+
+<script type="module">
+import { resume } from './lib/continue.js';
+import { mount } from './lib/core.js';
+
+const show = () => {
+  const id = localStorage.getItem('last'), unit = id && document.getElementById(id);
+  resume(document.getElementById('go'), unit ? { href: `#${id}`, words: unit.textContent } : null);
+};
+// the browser tells of a new address a moment later: who leaves before that, or comes in by a link to a unit, is kept too
+const keep = () => { if (location.hash) localStorage.setItem('last', location.hash.slice(1)); show(); };
+for (const type of ['hashchange', 'pagehide']) addEventListener(type, keep);
+mount(document);
+keep();
+</script>
+</body>
+</html>

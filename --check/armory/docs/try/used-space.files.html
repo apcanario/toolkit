@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used space: the files of a shop</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/used-space.css">
+<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part="used-space"] { gap: 6px 16px; } meter { height: 20px; } button { min-height: 44px; padding: 0 12px; }</style>
+<main>
+<h1>Files of the shop</h1>
+<div data-part="used-space" data-el="used-space" id="space">
+<label data-el="label" for="files-bar">Files</label><span data-el="value">8 of 10 GB</span>
+<meter data-el="bar" id="files-bar" min="0" max="10" high="9" value="8"></meter>
+<p data-el="said" role="status"><span data-el="near" hidden>Nearly full. Soon no film goes in</span><span data-el="full" hidden>Full. New files do not come in</span><span data-el="over" hidden>Over the limit. New files do not come in</span></p>
+<a data-el="offer" href="#largest">Show the largest files</a>
+</div>
+<p><button type="button" id="more">Add a film</button> <button type="button" id="less">Take one away</button></p>
+</main>
+<script type="module">
+import './lib/used-space.js';
+import { mount } from './lib/core.js';
+
+const space = document.getElementById('space'), bar = document.getElementById('files-bar'), value = space.querySelector('[data-el="value"]'), digits = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
+// the number for the bar and the words, both in one go. By half a gigabyte
+const put = by => {
+  const now = Math.max(0, Math.min(10, Number(bar.getAttribute('value')) + by));
+  bar.setAttribute('value', now);
+  value.textContent = `${digits.format(now)} of 10 GB`;
+};
+document.getElementById('more').addEventListener('click', () => put(.5));
+document.getElementById('less').addEventListener('click', () => put(-.5));
+mount(document);
+</script>
+</body>
+</html>

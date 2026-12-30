@@ -1,0 +1,69 @@
+/* The starter, the parts beside the switchboard: rows that one ticks off, a list that one edits, groups, a long press, fitted words, controls that go away, the slider with ticks.
+   They stand on components.css: the tile, .key, .text, .range and .rows are there. An app has no use for one? Take its file in markup/ out, and its lines here. */
+
+/* ---- What fills a row: a wash when one is near, a darker one when it is down, and the one mark of the focus ---- */
+.tick, .hold, .entry > button, .older { width: 100%; min-height: 44px; text-align: start; border-radius: var(--corner); }
+@media (hover: hover) { :is(.tick, .hold, .entry > button, .older):hover { background-color: var(--wash); } }
+:is(.tick, .hold, .entry > button, .older):active { background-color: color-mix(in srgb, var(--text) 20%, var(--ground)); }
+:is(.tick, .hold, .entry > button, .older, .stage > button):focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.list { gap: 0; } .list > * + * { border-top: var(--weight) solid var(--thin); }
+
+/* ---- Tick row: done is a full box with its tick, and a line through the words ---- */
+.tick { display: flex; align-items: center; gap: calc(3 * var(--unit)); padding: 0 var(--unit); }
+.box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: var(--weight) solid var(--line); border-radius: var(--corner); }
+.tick[aria-pressed="true"] > .box { background: var(--accent); border-color: var(--accent); } .tick[aria-pressed="true"] > span { text-decoration: line-through; }
+.tick[aria-pressed="true"] > .box::before { content: ""; width: 6px; height: 11px; border: solid var(--ground); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -1px; }
+.tick:disabled > .box { border-color: var(--thin); }
+
+/* ---- Long press: a line at the foot is as long as the hold has lasted, half a second or what data-hold says ---- */
+.hold { padding: 0 var(--unit); background: linear-gradient(var(--text), var(--text)) 0 100% / 0 2px no-repeat; -webkit-touch-callout: none; } .hold:dir(rtl) { background-position-x: 100%; }
+.hold:active { background-size: 100% 2px; transition: background-size .5s linear; } .hold[data-hold="700"]:active { transition-duration: .7s; }
+.hold[aria-pressed="true"] { font-weight: var(--strong); }
+
+/* ---- Tiles: equal squares in one row, and one place under all of them that folds. The sign in the corner is a cross, and a line when the panel is open ---- */
+.goods { --tiles: 3; display: grid; grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); gap: calc(2 * var(--unit)); }
+.goods:has(> .good:nth-of-type(4):nth-last-of-type(1)) { --tiles: 2; } .good { position: relative; display: flex; flex-direction: column; padding: var(--unit); text-align: start; border: var(--weight) solid var(--line); border-radius: var(--corner); }
+.good > img, .small-one > img, .whole-one > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.called { display: block; padding: var(--unit) 0 0; overflow-wrap: anywhere; hyphens: auto; }
+.good::after { content: ""; position: absolute; inset-block-start: var(--unit); inset-inline-end: var(--unit); width: 24px; height: 24px; background: linear-gradient(currentColor, currentColor) 50% / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 12px no-repeat, var(--ground); }
+.good[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 -4px var(--accent); font-weight: var(--strong); } .good[aria-expanded="true"]::after { color: var(--ground); background: linear-gradient(currentColor, currentColor) 50% / 12px 2px no-repeat, var(--accent); }
+@media (hover: hover) { .good:hover { background-color: var(--wash); } } .good:active { background-color: color-mix(in srgb, var(--text) 20%, var(--ground)); } .good:disabled { border-color: var(--thin); } .good:disabled > img, .small-one:disabled > img { opacity: .4; }
+.good:focus-visible, .small-one:focus-visible, .whole-one:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; } .place[data-open] { grid-template-rows: 1fr; } .piece { min-height: 0; overflow: hidden; }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 calc(2 * var(--unit)); padding: var(--unit); } .inner > h3 { overflow-wrap: anywhere; } .inner > p { grid-column: 1; } .inner > .key { grid-area: 1 / 2 / span 2; }
+
+/* ---- Gallery: one large picture, whole, and equal squares. The sheet with all of them is that of the sheet ---- */
+.views { display: grid; justify-items: start; gap: calc(2 * var(--unit)); } .whole-one { display: block; width: 100%; max-width: 400px; } .whole-one > .large { aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .2s; } .views[data-changing] .large { opacity: 0; }
+.small-ones { display: flex; flex-wrap: wrap; gap: var(--unit); } .small-one { width: 56px; padding: 0 0 8px; } .small-one[aria-checked="true"] { box-shadow: inset 0 -5px var(--accent); }
+@media (hover: hover) { .small-one:hover:not([aria-checked="true"]) { box-shadow: inset 0 -2px var(--line); } } .small-one:active { background-color: color-mix(in srgb, var(--text) 40%, var(--ground)); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: calc(2 * var(--unit)); margin: 0; padding: 4px; list-style: none; }
+
+/* ---- Fitted words: the size here is the largest one; the library makes it smaller, and at the smallest the words are cut ---- */
+.pair { display: grid; grid-template-columns: 3fr 2fr; gap: calc(2 * var(--unit)); align-content: center; }
+.fitted { display: block; min-width: 0; padding: 0 calc(2 * var(--unit)); font-size: 24px; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fitted::before { inset: 0; } .fitted:focus-visible::before { outline-offset: -3px; }
+
+/* ---- Edit list: a field, up, down, away ---- */
+.edits { display: grid; gap: var(--unit); } .edit { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; } .edit > .key { padding: 0; } .edit > .key::before { border-color: transparent; }
+.more-room { grid-template-columns: minmax(0, 1fr) auto; gap: calc(2 * var(--unit)); } .more-room > .key { padding: 0 calc(4 * var(--unit)); } .more-room > .key:not(:disabled)::before { border-color: var(--line); }
+.edit > .text:focus-visible { outline-offset: -2px; }
+.lift { width: 9px; height: 9px; border: solid currentColor; border-width: 2px 0 0 2px; rotate: 45deg; translate: 0 2px; } .lower { rotate: 225deg; translate: 0 -2px; }
+
+/* ---- Grouped list: the first rows of each group, and a button for the rest ---- */
+.groups { display: grid; align-content: center; gap: calc(3 * var(--unit)); } .entry + .entry { border-top: var(--weight) solid var(--thin); } .entry > button, .older { padding: 0 var(--unit); }
+.older { display: block; color: var(--soft); font-size: var(--small); } .older:active { color: var(--text); } .older[hidden] { display: none; }
+
+/* ---- Hidden controls: they fade, and then no finger and no key reaches them ---- */
+.stage { display: grid; grid-template-rows: 1fr auto; gap: calc(2 * var(--unit)); height: 100%; } .stage > [data-keep] { grid-row: 1; align-self: center; font-size: var(--large); }
+.stage > button { grid-row: 2; justify-self: end; min-height: 44px; padding: 0 calc(4 * var(--unit)); border: var(--weight) solid var(--line); border-radius: var(--corner); transition: opacity .3s, visibility 0s; }
+@media (hover: hover) { .stage > button:hover { background: var(--wash); } } .stage > button:active { background: color-mix(in srgb, var(--text) 20%, var(--ground)); }
+.stage[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+
+/* ---- Slider with ticks: ten steps, and those that the value has passed are in the accent. The thumb is 20 px, so the first tick is 10 px from the edge ---- */
+.way { position: relative; flex: 1 0 100%; height: 44px; } .way > .range { position: relative; display: block; }
+.ticks { --mark: var(--line); --step: calc((100% - 2px) / 10); position: absolute; inset: 34px 9px auto; height: 6px; }
+.ticks, .ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 2px, transparent 2px var(--step)); }
+.ticks::before { --mark: var(--accent); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); } .ticks:dir(rtl)::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
+/* a finger is on it: the thumb is open, and the ticks grow */
+.level[data-held] .range::-webkit-slider-thumb { border-color: var(--accent); background: var(--ground); } .level[data-held] .range::-moz-range-thumb { border-color: var(--accent); background: var(--ground); } .level[data-held] .ticks { height: 10px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

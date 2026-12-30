@@ -1,0 +1,15 @@
+/* rstr, the timeline thread: a roll of tickets. The line is whole where there are days, and a perforation in the years with none. Each year is a round poster in three strips, larger with more days in it. The signs are of the machine. Open, the poster has a heavy ring; a day that is chosen has ink.
+   A seed deals twelve posters (../front.js, `thread`); the values here are for a page with no script and no seed.
+   From github.com/apcanario/rstr at 652497f. The disc: src/engine/graphics/disc.ts:13. The parts of a poster that are thrown one by one: src/app/App.tsx:1135. */
+.th { background: var(--plate); color: var(--ink); } .th > ol > li { --p0: #F2EFE8; --q0: #1B3FAB; --p1: #E4002B; --q1: #161616; --p2: #F6C700; --q2: #141414; }
+.th [data-el="title"] { font: 700 22px/28px var(--sans); } .th [data-el="turn"] { padding: 0 14px; background: var(--inner); border-radius: var(--radius-seg); font: 500 14px/1 var(--sans); } .th [data-el="turn"][aria-pressed="true"] { background: var(--main); color: var(--on-main); font-weight: 700; }
+.th [data-line] { width: 2px; margin-left: -1px; background: var(--edge); } .th [data-gap] [data-line] { background: repeating-linear-gradient(var(--edge) 0 4px, transparent 4px 9px); } .th [data-stem] { border-top: 1.5px solid var(--edge); }
+/* a circle in the middle goes through all three strips, and in each it has the ink of that strip */
+.th [data-disc] { --c: circle calc(var(--thread-r) * .56); box-shadow: 0 0 0 1.5px var(--edge); background: radial-gradient(var(--c) at 50% 150%, var(--q0) 97%, var(--p0) 100%) 0 0 / 100% calc(33.4% - 1px) no-repeat, radial-gradient(var(--c) at 50% 50%, var(--q1) 97%, var(--p1) 100%) 0 50% / 100% calc(33.4% - 1px) no-repeat, radial-gradient(var(--c) at 50% -50%, var(--q2) 97%, var(--p2) 100%) 0 100% / 100% calc(33.4% - 1px) no-repeat, var(--plate); }
+.th [aria-expanded="true"] [data-disc] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 7px var(--main); }
+.th [data-moon] > i { width: 7px; height: 7px; top: -3.5px; background: var(--main); clip-path: var(--sign); }
+.th [data-when] { font: 700 24px/27px var(--sans); } .th [data-top] { font: 500 14.5px/17px var(--sans); } .th [data-more], .th [data-gap] { font: 400 13px/17px var(--caption); color: var(--ink-2); }
+.th [data-month] { font: 700 17px/23px var(--sans); } .th [data-item] { font: 500 14.5px/19px var(--sans); border-radius: var(--radius-seg); } .th [data-item] > i { width: 11px; height: 11px; background: currentColor; clip-path: var(--sign); } .th [data-day] { font: 400 13px/18px var(--caption); }
+@media (hover: hover) { .th button:hover:not([aria-current="true"], [aria-pressed="true"]) { background: var(--on); } .th [data-open]:hover { border-radius: var(--radius-plate); } }
+.th [aria-current="true"] { background: var(--main); color: var(--on-main); }
+.th button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -4px; border-radius: var(--radius-seg); } .th [aria-current="true"]:focus-visible, .th [aria-pressed="true"]:focus-visible { outline-color: var(--on-main); }

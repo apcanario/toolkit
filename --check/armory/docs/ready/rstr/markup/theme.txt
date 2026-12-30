@@ -1,0 +1,7 @@
+<div data-cell="theme">
+  <div class="tile r-g">
+    <div class="r-in">
+      <button type="button" data-part="theme" data-el="theme" aria-label="Switch theme" class="r-sq key"><i data-el="sun" aria-hidden="true" class="r-sun"><svg class="r-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"></path></svg></i><i data-el="moon" aria-hidden="true" class="r-moon"><svg class="r-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 6.500 6.500 0 0 0 20 14.500z"></path></svg></i></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line in place: the log of a lighthouse</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/line-in-place.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [aria-current="true"]::before { background: currentColor; } [aria-current="true"] > [data-text] { font-weight: 700; } em { font-size: 14px; }</style>
+
+<div style="height: 420px">
+<section data-part="line-in-place" data-el="line-in-place" aria-label="Log of the lighthouse">
+<div data-el="scroll" tabindex="0"><div data-el="lines"></div></div>
+<p data-el="told" role="status"></p>
+<p data-el="trouble"></p>
+<button data-el="more" type="button">More of the log</button>
+</section>
+</div>
+
+<script type="module">
+import { fill } from './lib/instruments/line-in-place.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const SAID = ['Wind from the west, four.', 'Nothing to say.', 'Oil for nine nights.', 'Fog since noon.', 'Cleaned the glass.'];
+const LOG = Array.from({ length: 60 }, (_, i) => ({ when: `1931-02-${String(1 + (i >> 2)).padStart(2, '0')}`, who: i % 2 ? 'Rui' : 'Marta', text: SAID[i * 3 % 5] }));
+LOG[31].text = 'The horn is broken.\nI ring the bell by hand.';
+fill(document.querySelector('[data-part="line-in-place"]'), {
+  id: 31,
+  lines(id, before, after) {
+    const from = Math.max(0, id - before), to = Math.min(LOG.length, id + after + 1);
+    return { before: LOG.slice(from, id), line: LOG[id], after: LOG.slice(id + 1, to), first: from === 0, last: to === LOG.length };
+  },
+});
+</script>
+</body>
+</html>

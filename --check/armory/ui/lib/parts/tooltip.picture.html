@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" aria-labelledby="undo">&#8630;</button>
+<button type="button" data-el="opener" aria-describedby="lock">Close the month</button>
+<div data-part="tooltip" data-el="tooltip" id="undo" popover="manual">Undo</div>
+<div data-part="tooltip" data-el="tooltip" id="lock" popover="manual">Nobody can change December after this</div>
+
+<script type="module">
+import './lib/tooltip.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

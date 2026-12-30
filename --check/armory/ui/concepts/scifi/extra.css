@@ -1,0 +1,70 @@
+/* scifi, the parts beside the switchboard, in the grammar of rings: a thing at rest is thin and open, a thing that is on is one heavy closed ring with a core. Blue is what rests and the values, red is what is on or held. */
+.x-g { position: relative; display: block; padding: 12px; }
+.x { position: relative; width: 100%; height: 100%; display: grid; align-content: center; gap: 6px; }
+/* the slider with ticks: ten steps, and those that the value has passed are full */
+.x-slide { display: grid; grid-template: auto 44px / minmax(0, 1fr) auto; align-items: baseline; }
+.x-way { --t: 4px; --way: 90deg; --from: 0%; grid-column: 1 / -1; position: relative; height: 44px; }
+.x-range { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.x-range::-webkit-slider-runnable-track { height: 44px; }
+.x-range:disabled { opacity: .4; cursor: default; }
+.x-ticks { --step: calc((100% - 2px) / 10); position: absolute; left: calc(var(--t) / 2 - 1px); right: calc(var(--t) / 2 - 1px); }
+.x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 2px, transparent 2px var(--step)); }
+.x-ticks::before { --mark: var(--past); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); }
+/* from right to left: the finger drags from the right, so the fill and the steps that are passed begin there */
+.x-way:dir(rtl) { --way: -90deg; --from: 100%; } .x-way:dir(rtl) .x-ticks::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
+/* the rows */
+.x-tick, .x-hold { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: start; }
+.x-box { flex: none; position: relative; }
+.x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-rows { list-style: none; margin: 0; padding: 0; } .x-head { margin: 0; }
+.x-more::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-start: 9px; vertical-align: -1px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); rotate: 180deg; }
+.x-row > button, .x-more { display: block; width: 100%; min-height: 44px; text-align: start; }
+.x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 4px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; }
+.x-field { width: 100%; height: 48px; margin: 0; }
+.x-sq { display: grid; place-items: center; min-height: 44px; padding: 0; }
+.x-sq::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); } .x-down::before { rotate: 180deg; } .x-gone::before { clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+/* held: the line at the foot is as long as the hold has lasted, half a second or what data-hold says */
+.x-hold { background-repeat: no-repeat; background-position: 0 100%; } .x-hold:active { transition: background-size .5s linear !important; } .x-hold[data-hold="700"]:active { transition-duration: .7s !important; }
+.x-hold { -webkit-touch-callout: none; }
+/* tiles: equal squares in one row that stays whole, and one place under all of them that folds. The sign in the corner is a cross, and a line when the panel is open. gallery: one large picture, whole, and equal squares */
+.x-g:has(.x-tiles) { container-type: inline-size; height: auto; min-height: 100%; } .x-g:has(.x-gallery) { container-type: inline-size; height: auto; min-height: 100%; }
+.x-tiles { --tiles: 3; grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); align-content: start; gap: 8px; } .x-tiles:has(> .x-tile:nth-of-type(4):nth-last-of-type(1)) { --tiles: 2; } .x-tile { --sign-bar: 2px; --sign-arm: 12px; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 6px; border: 0; text-align: start; }
+.x-tile > img, .x-thumb > img, .x-whole > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } .x-called { display: block; padding: 6px 2px 2px; white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+.x-tile::after { content: ""; position: absolute; inset-block-start: 10px; inset-inline-end: 10px; width: 24px; height: 24px; color: var(--sign-ink); background: linear-gradient(currentColor, currentColor) 50% / var(--sign-arm) var(--sign-bar) no-repeat, linear-gradient(currentColor, currentColor) 50% / var(--sign-bar) var(--sign-arm) no-repeat, var(--sign); }
+.x-tile[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) 50% / var(--sign-arm) var(--sign-bar) no-repeat, var(--sign); }
+.x-place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; } .x-place[data-open] { grid-template-rows: 1fr; } .x-panel { min-height: 0; overflow: hidden; }
+.x-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; padding: 12px; } .x-title { margin: 0; overflow-wrap: anywhere; } .x-say { grid-column: 1; margin: 0; } .x-shut { grid-area: 1 / 2 / span 2; }
+.x-gallery { align-content: start; gap: 8px; } .x-full, .x-whole { display: block; } .x-full { max-width: 400px; } .x-large { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .2s; } .x-gallery[data-changing] .x-large { opacity: 0; }
+.x-thumbs { display: flex; flex-wrap: wrap; gap: 6px; } .x-thumb { display: block; width: 56px; padding: 5px; border: 0; } .x-open { justify-self: start; }
+.x-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 0; padding: 4px; list-style: none; }
+.x-tile { --sign: var(--air); --sign-ink: var(--rest); padding: 7px; font: 500 15px/1.3 var(--face); color: var(--hi); background: transparent; border: 1.8px solid; border-color: transparent var(--rest); border-radius: 22px; transition: border-color var(--near), background-color var(--near); } .x-tile > img { border-radius: 14px; } .x-called { text-align: center; } .x-tile::after { inset-block-start: 11px; inset-inline-end: 11px; border-radius: 50%; }
+.x-tile:hover { border-color: var(--rest); } .x-tile:active { border-color: var(--live); background: var(--ember); } .x-tile:disabled { color: var(--words); opacity: .5; border-color: transparent var(--soft); border-style: dotted; cursor: default; } .x-tile:focus-visible, .x-thumb:focus-visible, .x-full:focus-visible, .x-whole:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.x-tile[aria-expanded="true"] { --sign: var(--live); --sign-ink: var(--air); padding: 5px; border: 3.8px solid var(--live); box-shadow: 0 0 9px 1px var(--halo); }
+.x-inner { padding: 12px 16px; border: 1px solid var(--soft); border-radius: 22px; background: var(--veil); } .x-title { font: 300 24px/1.25 var(--face); color: var(--hi); } .x-say { font: 450 16px/1.4 var(--face); color: var(--words); } .x-shut, .x-open { min-height: 46px; }
+.x-full { border-radius: 22px; } .x-large { border-radius: 22px; background: var(--veil); } .x-thumb { padding: 4px; border: 2px solid transparent; border-radius: 16px; background: none; } .x-thumb > img { border-radius: 10px; } .x-whole { border-radius: 14px; } .x-whole > img { border-radius: 14px; }
+.x-thumb:hover { border-color: transparent var(--rest); } .x-thumb:active { background: var(--ember); border-color: var(--live); } .x-thumb:disabled { opacity: .5; border: 2px dotted var(--soft); cursor: default; } .x-thumb[aria-checked="true"] { padding: 3px; border: 3px solid var(--live); box-shadow: 0 0 9px 1px var(--halo); }
+/* fitted words: the size here is the largest one */
+.x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { min-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+/* hidden controls: a fade, and then no touch and no focus */
+.x-see { align-content: stretch; } .x-hide { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .x-hide > [data-keep] { grid-row: 1; } .x-hide > button { grid-row: 2; justify-self: end; min-height: 44px; }
+.x-hide > button { transition: opacity .3s, visibility 0s; } .x-hide[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+/* the drawing */
+.x { font-size: 15px; } .x-name { font: var(--caps); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); } .x-value { font-size: 25px; font-weight: 300; color: var(--hi); }
+.x-range { background: repeating-linear-gradient(90deg, var(--val) 0 4px, transparent 4px 6px) 0 11px / calc(var(--at) * 100%) 8px no-repeat, linear-gradient(var(--soft), var(--soft)) 0 8px / 100% 1px no-repeat, linear-gradient(var(--soft), var(--soft)) 0 21px / 100% 1px no-repeat; } .x-way:dir(rtl) .x-range { background-position: 100% 11px, 0 8px, 0 21px; }
+.x-range::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 26px; margin-top: 2px; border: 0; border-radius: 0; background: var(--hi); box-shadow: 0 0 0 3px var(--air); } .x-range::-moz-range-thumb { width: 4px; height: 26px; border: 0; border-radius: 0; background: var(--hi); box-shadow: 0 0 0 3px var(--air); }
+.x-ticks { --mark: var(--soft); --past: var(--hi); left: 1px; right: 1px; top: 31px; height: 8px; } .x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 1.5px, transparent 1.5px var(--step)); } .x-range:focus-visible { outline: 2px solid var(--hi); outline-offset: -2px; }
+.x-slide[data-held] .x-range { --val: var(--live); } .x-slide[data-held] .x-range::-webkit-slider-thumb { background: var(--live); } .x-slide[data-held] .x-range::-moz-range-thumb { background: var(--live); }
+/* a button is a held word: two arcs that stand apart, and they close under a finger */
+:is(.x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button) { --in: var(--rest); position: relative; padding: 0 18px; font: 500 15px/1.3 var(--face); color: var(--hi); background-color: transparent; border: 1.8px solid; border-color: transparent var(--in); border-radius: 24px; transition: border-color var(--near), background-color var(--near); }
+:is(.x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):hover { border-color: var(--rest); } :is(.x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):active { border-color: var(--live); background-color: var(--ember); } :is(.x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; } :is(.x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):is(:disabled, [aria-disabled="true"]) { color: var(--words); opacity: .5; border-color: transparent var(--soft); border-style: dotted; background-color: transparent; cursor: default; }
+/* a row to tick: a lamp at its left, and a line under its word */
+.x-list { gap: 5px; } .x-tick { padding: 0 10px; font: 500 16px/1.3 var(--face); color: var(--hi); background: linear-gradient(var(--soft), var(--soft)) 0 100% / 100% 1px no-repeat; border: 0; transition: background-color var(--near); } .x-tick:hover { background-color: var(--veil); } .x-tick:active { background-color: var(--ember); } .x-tick:focus-visible { outline: 2px solid var(--hi); outline-offset: -2px; } .x-tick:is(:disabled, [aria-disabled="true"]) { opacity: .5; cursor: default; }
+.x-box { width: 30px; height: 30px; border-radius: 50%; } .x-box::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid var(--rest); mask: conic-gradient(from 20deg, #000 140deg, transparent 0 180deg, #000 0 320deg, transparent 0); } .x-box::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--faint); }
+.x-tick[aria-pressed="true"] .x-box::before { inset: 2px; border: 5px solid var(--live); background: radial-gradient(circle, var(--hi) 4.5px, transparent 5px); mask: none; box-shadow: 0 0 9px 1px var(--halo); } .x-tick[aria-pressed="true"] { font-weight: 600; }
+.x-head { font: 300 22px/1.35 var(--face); color: var(--hi); } .x-rows { display: grid; gap: 3px; } .x-row > button { padding: 0 14px 0 20px; padding-inline: 20px 14px; border: 0; border-radius: 0; background: radial-gradient(circle at 5px 50%, var(--rest) 3px, transparent 3.6px) no-repeat, linear-gradient(var(--soft), var(--soft)) 0 100% / 100% 1px no-repeat; } .x-row > button:dir(rtl) { background: radial-gradient(circle at calc(100% - 5px) 50%, var(--rest) 3px, transparent 3.6px) no-repeat, linear-gradient(var(--soft), var(--soft)) 0 100% / 100% 1px no-repeat; } .x-row > button:hover { background-color: var(--veil); } .x-row > button:active { background-color: var(--ember); box-shadow: inset 0 0 0 2px var(--live); }
+.x-field { padding: 0 12px; font: 450 16px/1.35 var(--face); color: var(--hi); background: linear-gradient(var(--rest), var(--rest)) 0 100% / 100% 2px no-repeat, var(--veil); border: 1px solid var(--soft); border-bottom: 0; border-radius: 0; } .x-field:focus-visible { outline: 2px solid var(--hi); outline-offset: 1px; } .x-field::placeholder { color: var(--words); opacity: 1; }
+.x-sq { padding: 0; border-radius: 50%; } .x-add { padding: 0 22px; border-width: 4px; font-weight: 600; }
+.x-hold { background-image: repeating-linear-gradient(90deg, var(--live) 0 5px, transparent 5px 7px); background-size: 0 5px; } .x-hold:active { background-size: 100% 5px; } .x-fit { font-size: 25px; font-weight: 300; }
+.x-hide > [data-keep] { font-size: 29px; font-weight: 300; line-height: 1.15; color: var(--hi); text-wrap: balance; } .x-hide > button { padding: 0 30px; }
+/* a finger is on the slider: the marks grow */
+.x-slide[data-held] .x-ticks { height: 13px; }
+@media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }

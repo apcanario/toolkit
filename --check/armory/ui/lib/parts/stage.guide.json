@@ -1,0 +1,102 @@
+{
+  "part": "stage",
+  "is": "One piece of work lies in a place of the page, and a person moves it and comes nearer.",
+  "use_when": [
+    {
+      "say": "a page, a slide or a poster is larger than the room for it, and one has to read the small print too",
+      "seen": "docs/plans/ar-23/README.md, the line \"Stage\": it is for pages of a PDF, slides, pictures and a poster"
+    },
+    {
+      "say": "the work is what the page is for, and the tools for it stand round it",
+      "seen": "docs/plans/ar-23/README.md, the line \"Stage\": the place where the work lies"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a small picture in a text, that one opens to see it large",
+      "instead": "large-picture",
+      "why": "it takes the whole window and closes again. The stage stays in the page"
+    },
+    {
+      "say": "two states of one thing are to be held against each other",
+      "instead": "compare",
+      "why": "both have one size and one place there, and a line goes between them"
+    },
+    {
+      "say": "it is text that a person reads",
+      "instead": "none",
+      "why": "write it in the page: there it breaks at the width of the phone, and can be marked, searched and read aloud. A page on the stage does none of that"
+    },
+    {
+      "say": "many files, to find one",
+      "instead": "file-preview",
+      "why": "a tile for each says which it is. The one that is chosen goes on the stage"
+    },
+    {
+      "say": "pictures that one looks through",
+      "instead": "gallery",
+      "why": "it goes from one to the next. The stage has one work and no next"
+    },
+    {
+      "say": "something on the work is to be placed, sized or turned",
+      "instead": "handles",
+      "why": "it is this stage with a box on it, and with the numbers of its place"
+    }
+  ],
+  "app_gives": [
+    "the work, with a width and a height of its own in px",
+    "a name for the place that says what lies there, and which one of how many: \"The report, page 3 of 12\"",
+    "for a page that is drawn on a canvas: a sharper drawing when the size has come to rest. The event says how large it is, and a canvas with twice the points in the same box needs nothing else",
+    "place() with no second argument when the next page comes, or the old place when a person comes back to one",
+    "what is to be pressed or read aloud beside the stage, and not on the work",
+    "some of the page beside the place, when it gets another height: that is where a thumb scrolls"
+  ],
+  "words": [
+    "the name of the place is that of the work, and not \"viewer\"",
+    "\"Whole\" and \"Width\" say what one will see, in one word",
+    "no sentence on how to use two fingers: the buttons say what can be done"
+  ],
+  "examples": [
+    {
+      "name": "a page of a report",
+      "good": true,
+      "markup": "stage.page.html",
+      "why": "it is made for paper, 794 px wide. \"Width\" brings it to the size at which one reads, at its top"
+    },
+    {
+      "name": "two sentences on a stage",
+      "good": false,
+      "markup": "stage.bad-words.html",
+      "why": "they need no place to be moved in. In the page they would be large at once, on each window"
+    }
+  ],
+  "access": [
+    "nobody must drag or use two fingers: a button does each thing, and a key too",
+    "one finger scrolls the page again as soon as the work ends on that side, or all of it is in view",
+    "the keys work only while the focus is in the stage, and at the end of the work an arrow scrolls the page",
+    "the size is said aloud when it changes",
+    "a screen reader hears the name of the place, and the words of the work as they stand in the markup: an img and a canvas need theirs",
+    "with less motion it is at its new place at once"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "the work itself cannot be pressed or marked: no link and no field. A box over it can: see the component for that",
+    "all of the work is as large as the place, so a file of 40 px is blown up",
+    "it goes from the whole work to eight times that, and no further",
+    "it does not turn the work, and opens no file: a PDF is drawn by the app",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "handles",
+    "large-picture",
+    "compare",
+    "file-preview",
+    "gallery",
+    "page-strip"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "0d19a11a",
+    "reviewed": null
+  }
+}

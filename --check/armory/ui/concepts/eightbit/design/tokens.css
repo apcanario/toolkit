@@ -1,0 +1,35 @@
+:host {
+  --ink: #1f1435;
+  --bone: #f6ecd2;
+  --lamp: #ffc533;
+  --rust: #c4532c;
+  --verdigris: #24897b;
+  --lilac: #8576dc;
+  --bg: #f6ecd2;
+  --fg: #1f1435;
+  --slim: "eightbit/Slim", ui-monospace, monospace;
+  --block: "eightbit/Block", ui-monospace, monospace;
+  --tall: "eightbit/Tall", ui-monospace, monospace;
+  --great: "eightbit/Great", ui-monospace, monospace;
+  --t-1: 16px;
+  --t-2: 32px;
+  --t-4: 64px;
+  --dot: 2px;
+  --bold-line: 4px;
+  --cell: 16px;
+  --slot: 40px;
+  --short: 0.25s;
+  --walk: 0.5s;
+  --steps-3: steps(3, end);
+  --steps-6: steps(6, end);
+}
+:host([data-mode="dark"]) {
+  --ink: #1f1435;
+  --bone: #f6ecd2;
+  --lamp: #ffc533;
+  --rust: #c4532c;
+  --verdigris: #24897b;
+  --lilac: #8576dc;
+  --bg: #1f1435;
+  --fg: #f6ecd2;
+}

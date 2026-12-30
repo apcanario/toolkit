@@ -1,0 +1,11 @@
+<div data-part="select" data-el="select">
+<label data-el="label" for="sound">Sound</label>
+<select data-el="input" id="sound" required>
+<option value="">Choose a sound</option>
+<option selected>Rain</option>
+<option>Wind</option>
+<option>Sea</option>
+</select>
+<p data-el="hint">It plays when you write.</p>
+<p data-el="error" hidden>Choose one of the sounds.</p>
+</div>

@@ -1,0 +1,15 @@
+/* minimal, the harmony pad: two sizes. A note that fits the chord is a black block with its name in the large size; a note between is a small name on white. The hand is the one colour: it stands one unit wide at the edge of the
+   block, as in each part of this look when a hand is near, and a square of one unit is round the finger.
+   From the parts of this look: ../components.css, "What one presses" (one unit of colour at the left), .act (the black block), the two sizes. */
+.page-of { background: var(--paper); }
+.line-of { display: flex; align-items: flex-end; justify-content: space-between; } .now-large { font-size: 46px; line-height: .92; letter-spacing: -.05em; } .next-small { font-size: 16px; } .next-small::before { content: "Next "; }
+.blocks { background: var(--paper); }
+.block-of { display: flex; align-items: center; padding: 0 12px; font-size: 14px; line-height: 1; white-space: nowrap; }
+.block-of[data-wide] { background: var(--ink); color: var(--paper); font-size: 32px; letter-spacing: -.05em; }
+.block-of[data-hit] { box-shadow: inset var(--bar) 0 0 var(--hand); } .block-of[data-wide][data-hit] { box-shadow: inset var(--bar) 0 0 var(--hand), inset 0 calc(-1 * var(--bar)) 0 var(--hand); }
+.block-of:not([data-wide])[data-hit]::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--hand); }
+.hand-of { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 66px; height: 66px; translate: -50% 50%; border: var(--bar) solid var(--hand); display: none; } .hand-of[data-down] { display: block; }
+[data-focus] .blocks { outline: 3px solid var(--ink); outline-offset: 3px; } .block-of[data-chosen]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--bar); background: var(--thin); }
+[data-focus] .blocks::after { content: ""; position: absolute; background: var(--ink); outline: 2px solid var(--paper); }
+[data-focus="x"] .blocks::after { left: calc(var(--x) * 100%); bottom: 0; width: var(--bar); height: 24px; margin-left: -3px; } [data-focus="y"] .blocks::after { right: 0; bottom: calc(var(--y) * 100%); width: 24px; height: var(--bar); margin-bottom: -3px; }
+.page-of[aria-disabled="true"] .blocks { opacity: .4; }

@@ -1,0 +1,235 @@
+{
+ "part": "sheet",
+ "group": "layout",
+ "page": "parts/sheet.md",
+ "take": [
+  "sheet",
+  "button",
+  "facets",
+  "cited-answer"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "button.js",
+  "choice.js",
+  "disclosure.js",
+  "instruments/cited-answer.js",
+  "instruments/facets.js",
+  "instruments/frames.js",
+  "instruments/make.js",
+  "sheet.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/cited-answer.css",
+  "instruments/facets.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "sheet",
+  "group": "layout",
+  "elements": {
+   "sheet": "a native dialog with an id; it is the part",
+   "heading": "h1 to h3: it names the sheet",
+   "close": "a button, 1 or more",
+   "body": "scrolls"
+  },
+  "opener": "any element with data-opens=\"<id>\"",
+  "takes": {
+   "--sheet-come": "how the sheet and what lies behind it come and go, as a transition of translate (or clip-path), opacity, display and overlay, the last two with allow-discrete: of the look",
+   "--a-sheet, --a-sheet-from, --a-sheet-what": "the time and the curve alone, from where it comes, and what of it moves"
+  },
+  "states": {
+   "closed": ":not([open])",
+   "open": ":modal",
+   "opening": "@starting-style",
+   "closing": "transition-behavior: allow-discrete",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "cancel": "native: Escape and a tap on the scrim; the app can refuse",
+   "close": "native",
+   "partchange": "only with data-controlled: {open}, before it opens and before it closes. The app does it"
+  },
+  "types": {
+   "element": "HTMLDialogElement",
+   "partchange": [
+    "{ open: boolean }"
+   ]
+  },
+  "sets": [
+   "aria-labelledby",
+   "aria-haspopup on the opener",
+   "closedby"
+  ],
+  "controlled": "the app opens and closes the dialog; the library sends partchange {open} for the opener, the close button, the scrim and Escape, and keeps the focus inside. It still writes one thing outside the sheet: aria-haspopup on the opener",
+  "front_draws": [
+   "the open sheet and its ::backdrop",
+   "the close control",
+   "a focus mark with 3:1 against the ground",
+   "a body that scrolls at 390 by 600 px"
+  ],
+  "browser": {
+   "focus": "showModal() moves the focus: to the element with `autofocus`, or the first that can take it, or the dialog itself. A tap in the sheet that hits no control gives the focus to the dialog: a front end that wants no ring round it says so",
+   "scroll": "showModal() puts a sheet that scrolls back at its top. An app that wants the old place reads scrollTop in its own listener on the opener, which runs before the library, and writes it back in a later listener of the same tap. close() stops a scroll that is still moving",
+   "back": "the back button and the back gesture of Android close a native dialog, in Chromium with closedby=\"any\" (what the library gives) and \"closerequest\". An app that writes closedby=\"none\" keeps back for itself: then Escape is the app's to hear too, and a tap on the scrim still closes, by the library. Chrome 126 to 133 does not know closedby, and back closes there",
+   "scrim": "iOS gives a click only to an element that listens for one: the library puts an empty listener on the dialog. iOS can then flash a tap on an empty place of the sheet: -webkit-tap-highlight-color: transparent on the dialog, by the front end"
+  },
+  "library_never": [
+   "sets the position or the size",
+   "adds a scrim element",
+   "animates",
+   "locks the scroll in JS (the rule is in lib.css)"
+  ]
+ },
+ "guide": {
+  "part": "sheet",
+  "is": "One task or one question over the page, which waits under it until a person is done.",
+  "use_when": [
+   {
+    "say": "all settings of a one-page app, which a person opens, changes and leaves",
+    "seen": "esc index.html: #sheet, \"Settings\", with data-part=\"sheet\", at 070c8f4"
+   },
+   {
+    "say": "some choices that belong together come before one action",
+    "seen": "rstr src/app/App.tsx: data-testid=\"export-sheet\", formats, size and file, then Save, at 652497f"
+   },
+   {
+    "say": "a person must answer before something large goes away",
+    "seen": "ram www/js/app.js: confirmDelete(), which asks one time before a category goes, at 95a79eb"
+   },
+   {
+    "say": "what one can do with one thing: rename it, copy it, throw it away",
+    "seen": "groovebox src/ui/sheets.tsx: the sheet \"Section A\" with a field and its buttons, at 762b969"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it only says that something is done",
+    "instead": "toast",
+    "why": "a person who has to close each message stops to read them"
+   },
+   {
+    "say": "a person needs to see or use the page meanwhile",
+    "instead": "disclosure",
+    "why": "the sheet covers the page and holds the focus; a disclosure opens beside the rest"
+   },
+   {
+    "say": "it has some groups, and a person goes back and forth between them and the page",
+    "instead": "tabs",
+    "why": "a panel that stays in the page needs no opening and closing"
+   },
+   {
+    "say": "it is long, or somebody sends its address to another person",
+    "instead": "link",
+    "why": "a page has an address, and the way back of the browser goes to the place before"
+   },
+   {
+    "say": "a small thing goes away, and it can come back",
+    "instead": "toast",
+    "why": "do it, and give a button that takes it back: no question before each tap"
+   },
+   {
+    "say": "the controls lie over a picture, and go away while nobody touches them",
+    "instead": "hidden-controls",
+    "why": "a sheet lies over the page for one task, and waits until it is closed"
+   },
+   {
+    "say": "a person reads page after page, and the list behind it must stay in use",
+    "instead": "trail-reader",
+    "why": "the reader holds nobody, and knows the way back"
+   },
+   {
+    "say": "it is the way through a site with many pages",
+    "instead": "drawer",
+    "why": "a person goes on from it and answers nothing; on a wide screen it is a list in the page"
+   },
+   {
+    "say": "a small box beside its button is enough, and the page stays in use",
+    "instead": "popover",
+    "why": "a click beside it closes it, and nothing of the page waits"
+   },
+   {
+    "say": "it is an app for a wide window, and the box asks or takes a few fields",
+    "instead": "dialog",
+    "why": "it stands in the middle, its buttons stay in view, and a click beside it never loses what was typed"
+   },
+   {
+    "say": "a person looks at one row of a list after the other",
+    "instead": "side-panel",
+    "why": "it stands beside the list, and the list stays in use"
+   },
+   {
+    "say": "it is a short list of what one can do with one thing, on a screen with a mouse",
+    "instead": "menu",
+    "why": "the menu opens at its button and goes away with the choice; on a phone the sheet has more room"
+   }
+  ],
+  "app_gives": [
+   "a native dialog with an id, a heading in it, and one button or more with data-el=\"close\"",
+   "what opens it: any element with data-opens=\"<id>\". Your own code calls showModal()",
+   "what counts when it closes. Three ways close it: the button, a tap beside it, and the way back. So save each change at once, or treat all three as the same answer",
+   "autofocus on the element that comes first, when it is not the first one",
+   "display on the open dialog only: a theme that gives it to a closed one shows it always"
+  ],
+  "words": [
+   "the heading says the task or the thing: \"Name of the list\"",
+   "the button that closes says what it leaves: \"Done\" when all is saved already, \"Cancel\" when nothing is",
+   "a question is one sentence with the thing in it, and its buttons are verbs: \"Throw away\" and \"Keep\", and not \"Yes\" and \"No\""
+  ],
+  "examples": [
+   {
+    "name": "one word to change",
+    "good": true,
+    "markup": "sheet.name.html",
+    "why": "one task and one way out: each close keeps what was typed, so nobody loses a word"
+   },
+   {
+    "name": "a message that waits for OK",
+    "good": false,
+    "markup": "sheet.bad-message.html",
+    "why": "nothing is asked, and the page is shut until a person taps: a toast says it and goes away"
+   }
+  ],
+  "access": [
+   "a screen reader hears a dialog with the name of its heading, and the page under it is not there for it",
+   "the focus stays in the sheet, and goes back to what opened it",
+   "a tap beside it and the way back of a phone close it too. An app that refuses this in cancel must say why",
+   "each opener is heard as one that opens a dialog"
+  ],
+  "limits": [
+   "one sheet over another one works, and is a sign that the first one is two tasks",
+   "the browser puts a sheet that scrolls back at its top each time it opens",
+   "in a shadow root the page behind can still scroll: write the rule of lib.css for the page yourself",
+   "Chrome 126 to 133 does not know closedby: there the way back closes a sheet also when you wrote closedby=\"none\"",
+   "with no script it does not open",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "toast",
+   "disclosure",
+   "field"
+  ],
+  "status": {
+   "state": "done",
+   "since": "034ebda",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "one word to change",
+   "good": true,
+   "page": "try/sheet.name.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"list\">Name the list</button>\n<dialog id=\"list\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Name of the list</h2>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">Done</button>\n<div data-el=\"body\">\n<p data-el=\"text\">It stands over the list, on each phone that has it.</p>\n<label data-el=\"label\" for=\"name\">Name</label>\n<input data-el=\"field\" id=\"name\" type=\"text\" value=\"Saturday market\" autocomplete=\"off\">\n</div>\n</dialog>\n<p id=\"said\">The list is “Saturday market”.</p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/sheet.js';\nimport { mount } from './lib/core.js';\n\nconst sheet = document.querySelector('[data-part=\"sheet\"]'), said = document.querySelector('#said');\n// Done, a tap beside it and the way back: each of them ends in `close`, so what was typed is kept\nsheet.addEventListener('close', () => { said.textContent = `The list is “${document.querySelector('[data-el=\"field\"]').value.trim() || 'No name'}”.`; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "a message that waits for OK",
+   "good": false,
+   "page": "try/sheet.bad-message.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"saved\">Save</button>\n<dialog id=\"saved\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Saved</h2>\n<div data-el=\"body\"><p data-el=\"text\">Your list is saved.</p></div>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">OK</button>\n</dialog>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/sheet.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"sheet\">Open sheet</button>\n<dialog id=\"sheet\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Settings</h2>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">Done</button>\n<div data-el=\"body\">\n<p data-el=\"text\">This sheet stays open when the look changes. So do the words and the focus.</p>\n<label data-el=\"label\" for=\"words\">The words</label>\n<input data-el=\"field\" id=\"words\" type=\"text\" value=\"Slow water\" autocomplete=\"off\">\n<button type=\"button\" data-part=\"button\" data-el=\"next\" data-kind=\"main\">Next look</button>\n</div>\n</dialog>"
+}

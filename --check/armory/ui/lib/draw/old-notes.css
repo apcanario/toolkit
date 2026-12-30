@@ -1,0 +1,30 @@
+/* The default drawing of the old notes: a sheet with one line for each note, its sign in a column at the start. A new one has its word on the full tone, so it is told with no colour. */
+[data-part="old-notes"] > [data-el="opener"] { gap: calc(8 * var(--a-unit)); }
+/* the number on a button that is full is the other way round */
+[data-part="old-notes"] > [data-el="opener"]:is(:active, [aria-expanded="true"]) [data-part="count"] { background: var(--a-on-full); color: var(--a-full); }
+[data-part="old-notes"] > [data-el="opener"][aria-expanded="true"] { --fill: var(--a-full); --on-fill: var(--a-on-full); --tint: none; }
+[data-part="old-notes"] > [data-el="box"] { width: min(400px, var(--hang-wide, 100vw)); padding: 0; border: var(--a-hair) solid var(--a-edge-box); border-radius: var(--a-corner-box); background: var(--a-over); box-shadow: var(--a-raise-over); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); --side: calc((16 - 4 * var(--a-dense)) * var(--a-unit)); opacity: 0; transition: opacity var(--a-fade) var(--a-ease), display var(--a-fade) allow-discrete, overlay var(--a-fade) allow-discrete; }
+[data-part="old-notes"] > [data-el="box"]:popover-open { opacity: 1; } @starting-style { [data-part="old-notes"] > [data-el="box"]:popover-open { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-part="old-notes"] > [data-el="box"] { transition: none; } }
+[data-part="old-notes"] > [data-el="box"] > [data-el="heading"] { margin: 0; padding: var(--side); color: inherit; font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); letter-spacing: var(--a-track-head); text-transform: var(--a-case-head); }
+[data-part="old-notes"] :is([data-el="none"], [data-el="text"]) { margin: 0; color: inherit; }
+[data-part="old-notes"] [data-el="none"] { padding: 0 var(--side) var(--side); }
+[data-part="old-notes"] [data-el="list"] { border-top: var(--a-hair) solid var(--a-line); }
+[data-part="old-notes"] [data-el="note"] { gap: calc(4 * var(--a-unit)); padding: calc((12 - 4 * var(--a-dense)) * var(--a-unit)) var(--side); padding-inline-start: calc(var(--side) + 28px); --sign: var(--a-sign-none); --sign-ink: currentColor; }
+[data-part="old-notes"] [data-el="note"] + [data-el="note"] { border-top: var(--a-hair) solid var(--a-line); }
+[data-part="old-notes"] [data-el="note"]::before { content: ""; position: absolute; inset-inline-start: var(--side); top: calc((12 - 4 * var(--a-dense)) * var(--a-unit) + .675em - 8px); width: 16px; height: 16px; background: var(--sign-ink); clip-path: var(--sign); }
+[data-part="old-notes"] [data-el="note"][data-kind="info"] { --sign: var(--a-sign-info); }
+[data-part="old-notes"] [data-el="note"][data-kind="work"] { --sign: var(--a-sign-work); }
+[data-part="old-notes"] [data-el="note"][data-kind="success"] { --sign: var(--a-sign-good); --sign-ink: var(--a-good); }
+[data-part="old-notes"] [data-el="note"][data-kind="warning"] { --sign: var(--a-sign-warn); --sign-ink: var(--a-warn); }
+[data-part="old-notes"] [data-el="note"][data-kind="fault"] { --sign: var(--a-sign-bad); --sign-ink: var(--a-bad); }
+[data-part="old-notes"] [data-el="about"] { gap: 0 calc(8 * var(--a-unit)); color: var(--a-quiet); font: 400 var(--a-size-small)/1.4 var(--a-font-data); }
+[data-part="old-notes"] [data-el="fresh"] { padding: 0 calc(6 * var(--a-unit)); border-radius: min(var(--a-corner), 10px); background: var(--a-full); color: var(--a-on-full); }
+[data-part="old-notes"] :is([data-el="go"], [data-el="settings"]) { box-sizing: border-box; display: inline-flex; align-items: center; min-height: var(--a-hit); color: var(--a-ink); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+[data-part="old-notes"] [data-el="go"] { margin: calc(-8px * (1 - var(--a-dense))) -6px; padding: 0 6px; }
+[data-part="old-notes"] [data-el="settings"] { min-height: calc(var(--a-hit) + 4px); padding: 0 var(--side); border-top: var(--a-hair) solid var(--a-ink); }
+@media (hover: hover) { [data-part="old-notes"] :is([data-el="go"], [data-el="settings"]):hover { text-decoration-thickness: 3px; } }
+[data-part="old-notes"] :is([data-el="go"], [data-el="settings"]):active { background: var(--a-full); color: var(--a-on-full); }
+[data-part="old-notes"] :is([data-el="go"], [data-el="list"], [data-el="settings"]):focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="old-notes"] [data-el="go"]:focus-visible { outline-offset: calc(-6px + 5px * var(--a-dense)); }
+@media (forced-colors: active) { [data-part="old-notes"] [data-el="note"]::before { forced-color-adjust: none; background: CanvasText; } [data-part="old-notes"] [data-el="fresh"] { border: 1px solid; } }

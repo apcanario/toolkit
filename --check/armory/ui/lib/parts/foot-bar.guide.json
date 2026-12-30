@@ -1,0 +1,85 @@
+{
+  "part": "foot-bar",
+  "is": "The three to five main places of an app, in a bar at the foot of a phone.",
+  "use_when": [
+    {
+      "say": "people go to and fro between a few places all day, with the phone in one hand",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Foot bar\": phone menu"
+    },
+    {
+      "say": "the main menu at the side has no room on a phone, and its first places are used most",
+      "seen": "docs/plans/ar-17/README.md, the line \"Bar at the foot of a phone\": the few main places of the app"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are more than five places",
+      "instead": "side-nav",
+      "why": "six words have no room beside each other, and in the menu they stand in groups"
+    },
+    {
+      "say": "it does something and goes nowhere",
+      "instead": "floating-button",
+      "why": "a person who looks for a place must not send or write something"
+    },
+    {
+      "say": "it shows another part of the same page",
+      "instead": "tabs",
+      "why": "the bar goes to another page, and the way back of the browser comes back"
+    },
+    {
+      "say": "it is a window with a mouse",
+      "instead": "top-bar",
+      "why": "the foot is near to a thumb, and far from a mouse"
+    }
+  ],
+  "app_gives": [
+    "the places, in the order of how often people go there",
+    "aria-current on the one that is open",
+    "the number of what is new, when a person must know it",
+    "the other menu for a wide window, and the rule that takes the bar away there"
+  ],
+  "words": [
+    "one short word for each place: \"Orders\", and not \"Order management\"",
+    "the same word as over the page that it opens",
+    "the count says of what: \"3 new\""
+  ],
+  "examples": [
+    {
+      "name": "the four places of a bakery",
+      "good": true,
+      "markup": "foot-bar.bakery.html",
+      "why": "four words that one knows, the open one is marked, and in a wide window the same places stand at the top"
+    },
+    {
+      "name": "signs with no words, and an act between places",
+      "good": false,
+      "markup": "foot-bar.bad-signs.html",
+      "why": "nobody knows what a sign alone means, nothing says where one is, and one of them is no place"
+    }
+  ],
+  "access": [
+    "a landmark with a name, and in it a list: a screen reader says how many places there are",
+    "the open place is told by aria-current, and to the eye by a line, stronger words and a stronger sign",
+    "what has the focus is not under the bar: the browser scrolls it clear",
+    "with larger letters the words take two lines, and the page keeps more room free"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no menu in it for what has no place: the rest stands in side-nav, or on a page of its own",
+    "a second press on the open place does not go to the top of the page",
+    "with no script --foot is not there: the last row can be under it, unless the app writes one",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "side-nav",
+    "top-bar",
+    "floating-button",
+    "tabs"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "def5ec2a",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message to close: an order that is not saved</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/message-to-close.css">
+<style>[data-el="message"] { border: 1px solid; max-width: 560px; } [data-el="words"] { padding: 10px 12px; } [data-el="message"] button { min-width: 44px; min-height: 44px; }</style>
+<div data-part="message-to-close" data-el="message-to-close" id="not-saved"><div data-el="message" data-kind="fault" hidden><div data-el="body"><div data-el="words"><p data-el="title">Order 1042 is not saved</p><p data-el="text">Your changes are still here.</p><p data-el="again" hidden>That did not work either. Your changes are still here.</p></div><button type="button" data-el="action">Try again</button></div><button type="button" data-el="shut" aria-label="Close">×</button></div></div>
+<p><label>Bags of flour <input type="text" inputmode="numeric" value="12"></label> <button type="button" id="save">Save</button></p>
+<p id="how">Not saved yet</p>
+<script type="module">
+  import "./lib/message-to-close.js";
+  import { mount } from "./lib/core.js";
+  const place = document.getElementById("not-saved"), message = place.querySelector('[data-el="message"]'), how = document.getElementById("how");
+  let tries = 0;
+  // your own code: it writes the order, and gives true when it is there. Here the first two do not work
+  const write = () => new Promise(done => setTimeout(() => { const good = ++tries > 2; if (good) how.textContent = "Saved"; done(good); }, 600));
+  document.getElementById("save").addEventListener("click", async () => {
+    // away with the old one first: then the next one is heard, also when it says the same
+    message.hidden = true;
+    message.hidden = await write();
+  });
+  place.addEventListener("partchange", e => {
+    if (e.detail.action) e.detail.until = write();
+    // the cross: keep it, if the message must not come back on the next visit
+    else console.log("closed");
+  });
+  mount(document);
+</script>
+</body>
+</html>

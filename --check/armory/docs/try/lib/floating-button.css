@@ -1,0 +1,10 @@
+/* The layout of a floating button, one for all looks: at the foot of the window, as far from its lower edge as from the end of the line. data-in="frame": at the foot of the box that the app gives a `position`, and not of the window.
+   --floating-edge: how far from both edges. --foot: what the page keeps free at its foot, as a bar. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="floating-button"]) { position: fixed; z-index: 2; display: flex; inset-block-end: calc(var(--floating-edge, 16px) + var(--foot, 0px) + env(safe-area-inset-bottom, 0px)); inset-inline-end: calc(var(--floating-edge, 16px) + env(safe-area-inset-right, 0px)); max-width: calc(100% - 2 * var(--floating-edge, 16px)); }
+:where([data-part="floating-button"][data-in="frame"]) { position: absolute; }
+/* with no room for them the words are still the name of the button */
+:where([data-part="floating-button"] [data-el="words"]) { display: inline-block; vertical-align: bottom; min-width: 0; overflow: clip; white-space: nowrap; text-overflow: ellipsis; }
+:where([data-part="floating-button"][data-small] [data-el="words"]) { width: 0; }
+/* where the focus goes by key is not under the button: the browser scrolls it clear. One rule of the app for the same thing wins */
+:where(:root:has([data-part="floating-button"]:not([data-in])), :has(> [data-part="floating-button"])) { scroll-padding-block-end: calc(var(--floating-edge, 16px) + var(--foot, 0px) + 72px); }
+@media print { :where([data-part="floating-button"]) { display: none; } }

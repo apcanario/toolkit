@@ -1,0 +1,2 @@
+/* The layout of rows to pick, one for all looks: the table is that of work-table.css, and the line for many stands under it. In a place with a height of its own the rows scroll, and the line stays. :where() has no weight, so one class of a look wins. */
+:where([data-part="pick-rows"]) { justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-width: 0; min-height: 0; max-height: 100%; }

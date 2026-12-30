@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several notes: things off a list, one after the other</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/several-notes.css">
+<style>
+/* a theme draws the notes and says where they stand. With no theme these lines do */
+[data-el="box"] { inset: auto 16px 16px; border: 1px solid; background: #fff; } [data-el="note"] { padding: 0 0 0 16px; } button { min-width: 44px; min-height: 44px; } #list li { display: flex; align-items: center; gap: 16px; }
+</style>
+<h1 tabindex="-1">To buy</h1>
+<ul id="list" role="list"></ul>
+<section data-part="several-notes" data-el="several-notes" id="notes" aria-label="Notes">
+<p data-el="told" role="status"></p>
+<div data-el="box" popover="manual">
+<ol data-el="list" role="list">
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+</ol>
+<button type="button" data-el="rest" aria-expanded="false" hidden><span data-el="more" data-text="{count} more"></span><span data-el="less" hidden>Show fewer</span></button>
+</div>
+</section>
+
+<script type="module">
+import { note } from './lib/several-notes.js';
+import { mount } from './lib/core.js';
+
+const list = document.querySelector('#list'), notes = document.querySelector('#notes');
+const things = ['Bread', 'Tea', 'Milk', 'Rice', 'Salt'], gone = new Set();
+function draw() {
+  list.replaceChildren(...things.filter(thing => !gone.has(thing)).map(thing => {
+    const row = document.createElement('li'), button = document.createElement('button');
+    row.append(thing, button);
+    button.type = 'button';
+    button.textContent = 'Take off';
+    button.setAttribute('aria-label', `Take ${thing} off`);
+    button.addEventListener('click', () => {
+      const at = [...list.children].indexOf(row);
+      gone.add(thing);
+      draw();
+      // the button went with its row, so the focus goes to the next one, and to the title when none is left
+      ((list.children[at] ?? list.lastElementChild)?.querySelector('button') ?? document.querySelector('h1')).focus();
+      note(notes, `${thing} is off the list`, { value: thing });
+    });
+    return row;
+  }));
+}
+// value says which one: each note has its own
+notes.addEventListener('partchange', e => {
+  if (e.detail.why !== 'action') return;
+  const { value } = e.detail;
+  gone.delete(value);
+  draw();
+  // the note goes after this. Then, if nothing has the focus, the thing that came back gets it
+  queueMicrotask(() => { if (document.activeElement === document.body) list.querySelector(`[aria-label="Take ${value} off"]`).focus(); });
+});
+draw();
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<div data-cell="continue">
+  <div class="tile r-g">
+    <div class="r-in">
+      <div data-part="continue" data-el="continue" class="r-go">
+        <a data-el="link" href="#walls" class="r-main main r-way"><span data-el="say" class="r-say">Continue </span><b data-el="words" class="r-name">7 The walls</b></a>
+        <a data-el="start" href="#land" hidden class="r-main main r-way"><span data-el="say" class="r-say">Begin </span><b data-el="first" class="r-name">1 The land</b></a>
+      </div>
+    </div>
+  </div>
+</div>

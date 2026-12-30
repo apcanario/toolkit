@@ -1,0 +1,229 @@
+/* ram: pseudo-Swiss. Cream ground, one black ink, seven flat hues, 2 px rules. No radius, no shadow, no gradient, no grey.
+   Chosen is black. Disabled is the same ink at 35 %. Two motions only: a line that draws, and a sheet that slides up.
+   From the app's app.css; the class names are the app's own where it has the part. The tokens: design/ (front_tokens.py). */
+@font-face { font-family: "ram/Anton"; font-weight: 400; font-display: swap; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "ram/Newsreader"; font-weight: 400; font-display: swap; src: url(fonts/newsreader-latin-400-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+h2, h3, p, ul { margin: 0; }
+i { display: block; font-style: normal; }
+button { font: inherit; color: inherit; border-radius: var(--radius); cursor: pointer; touch-action: manipulation; user-select: none; }
+/* the frame of a tile is the line of the page, also round a hue */
+:host { --frame: var(--rule); }
+
+/* A tile is a slot of the board: a rule round it, and what is in it goes from rule to rule. The app fits each word to its
+   box by code (fit.js); here a word takes its size from the tile */
+.tile, .sheet, .toast { font: 400 var(--text-body)/1.4 var(--body); color: var(--text); }
+.tile { container-type: size; display: flex; flex-direction: column; gap: var(--space-gap); padding: var(--space-edge); background: var(--ground); border: var(--frame); overflow: hidden; }
+.flush { padding: 0; gap: 0; }
+.work { --c: var(--work); } .personal { --c: var(--personal); } .family { --c: var(--family); } .sports { --c: var(--sports); }
+.coaching { --c: var(--coaching); } .apps { --c: var(--apps); }
+/* a hue keeps black words and black rules in both modes */
+.hue { --ground: var(--c); --text: var(--press); --line: var(--press); --fill: var(--press); --on-fill: var(--stock); --rule: var(--line-width) solid var(--press); color: var(--press); background: var(--c); }
+
+/* ---- Controls: capitals, 2 px, square. A press turns the ink around, at once. What can be on is black when it is on, so a press
+   there draws a thick frame inside, and the ground stays ---- */
+.btn, .chip {
+  min-width: var(--target); min-height: var(--target); padding: 0 var(--space-head); font: 400 var(--text-button)/1 var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--text); background: var(--ground); border: var(--rule);
+}
+.chip, .pick, .tab { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
+.chip { padding: 0 var(--space-line); font-size: clamp(14px, 9cqw, var(--text-body)); }
+.wide { width: 100%; min-height: var(--target-wide); font-size: clamp(17px, 12cqw, var(--text-lead)); }
+.primary, .chip[aria-pressed="true"], .btn:active:not(:disabled, .play) { background: var(--fill); color: var(--on-fill); }
+.primary:active:not(:disabled) { background: var(--ground); color: var(--text); }
+:is(.chip, .play, .tab):active:not(:disabled) { box-shadow: inset 0 0 0 5px currentColor; }
+:is(.btn, .chip):is(:disabled, [aria-disabled="true"]) { opacity: var(--dim); cursor: default; }
+:is(.pick, .tab, .head, .field):disabled { opacity: var(--dim); cursor: default; }
+/* at work: a dashed frame inside, as an open slot */
+:is(.btn, .chip, .head)[aria-busy="true"] { outline: var(--line-width) dashed currentColor; outline-offset: -8px; cursor: progress; }
+@media (hover: hover) { :is(.play, .sq):hover:not(:disabled) i { scale: 1.25; } .field:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--text); } :is(.btn, .chip, .pick, .tab, .tick, .ptile, .head):hover:not(:disabled) { text-decoration: underline var(--line-width); text-underline-offset: 4px; } .step:hover:not([aria-disabled="true"]) .on { translate: 4px 0; } .step:hover:not([aria-disabled="true"]) .back { translate: -4px 0; } }
+:is(.btn, .chip, .field):focus-visible { outline: var(--line-width) solid var(--line); outline-offset: 2px; }
+/* where the control goes from rule to rule, the mark is inside */
+:is(.pick, .tab, .tick, .ptile, .step, .park, .bar, .head):focus-visible { outline: var(--line-width) solid currentColor; outline-offset: -6px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); }
+/* the button that stops the recording: one tap, no aim */
+.stop { flex: 1; width: 100%; font-size: min(36px, 24cqw); }
+.play { flex: none; display: grid; place-items: center; min-height: var(--target); }
+.play i { grid-area: 1 / 1; }
+.tri { border-left: 20px solid currentColor; border-block: 12px solid transparent; }
+.bars { width: 20px; height: 24px; border-inline: 7px solid currentColor; }
+.play:not([aria-pressed="true"]) .bars, .play[aria-pressed="true"] .tri { visibility: hidden; }
+.play[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }
+
+/* ---- Choice. One of many: hues held by rules, and a black frame inside the chosen one (the swatches of a category). Over them a
+   board of three slots, no control: one, two or three of them have the chosen hue. Many: the chips of the baseline ---- */
+.hues { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--line-width); border-block: var(--rule); background: var(--line); }
+.tile:has(.pick:nth-child(1)[aria-checked="true"]) .level :nth-child(3) { --c: var(--sports); } .tile:has(.pick:nth-child(2)[aria-checked="true"]) .level :nth-child(n+2) { --c: var(--coaching); } .tile:has(.pick:nth-child(3)[aria-checked="true"]) .level i { --c: var(--shomen); }
+.pick { min-height: 48px; padding: 0 7px; font: 400 min(10.6cqw, var(--text-name))/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); border: 0; }
+.pick:nth-child(1) { --c: var(--sports); } .pick:nth-child(2) { --c: var(--coaching); } .pick:nth-child(3) { --c: var(--shomen); }
+.pick[aria-checked="true"] { box-shadow: inset 0 0 0 3px var(--c), inset 0 0 0 calc(3px + var(--line-width-strong)) var(--press); }
+.pick:active { background: var(--press); color: var(--c); }
+.pick:focus-visible { outline-offset: -10px; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-gap); padding: var(--space-edge); }
+
+/* ---- Switch: the row of the focus view, and its tick box. The tick draws itself, as the strike does ---- */
+.tick { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-snug); width: 100%; min-height: var(--target); padding: 0 var(--space-edge); font: 400 clamp(20px, 13cqw, var(--text-tile))/1 var(--head); text-align: start; text-transform: uppercase; overflow-wrap: anywhere; background: none; border: 0; }
+.tick + .tick { border-top: var(--rule); }
+.box { flex: none; width: 36px; height: 36px; border: var(--rule); }
+.box::after { content: ""; display: block; height: 100%; background: linear-gradient(var(--on-fill), var(--on-fill)) 0 0 / 0% 100% no-repeat; clip-path: polygon(18% 50%, 28% 40%, 43% 55%, 73% 24%, 83% 34%, 43% 75%); }
+.tick[aria-checked="true"] .box { background: var(--fill); }
+.tick[aria-checked="true"] .box::after { background-size: 100% 100%; transition: background-size var(--time-draw) ease-out; }
+.tick:active:not(:disabled) .box { outline: var(--line-width-strong) solid var(--line); outline-offset: 3px; }
+.tick:disabled { opacity: var(--dim); cursor: default; }
+
+/* ---- Slider, drawn for the gallery: the tile is the scale. Ink comes over the hue from the left, and the words turn around where it passes ---- */
+.meter { --p: calc(var(--at) * (100% - 24px) + 12px); flex: 1; display: flex; flex-direction: column; background: linear-gradient(90deg, var(--fill) var(--p), var(--ground) var(--p)); }
+.name, .huge { padding: var(--space-edge) var(--space-edge) 0; font: 400 var(--text-title)/1 var(--head); text-transform: uppercase; white-space: nowrap; color: transparent; background: linear-gradient(90deg, var(--ground) var(--p), var(--text) var(--p)); background-clip: text; -webkit-background-clip: text; }
+.huge { flex: 1; display: grid; align-items: center; padding-block: 0; font-size: min(35cqw, 100cqh - 96px); }
+.bar { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; border: 0; background: none; cursor: pointer; }
+.bar::-webkit-slider-runnable-track { height: 48px; }
+.bar::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 40px; margin-top: 8px; border: var(--line-width) solid var(--press); border-bottom: 0; border-radius: 0; background: linear-gradient(var(--press), var(--press)) center / 4px 18px no-repeat, var(--stock); }
+.bar::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 40px; translate: 0 4px; border: var(--line-width) solid var(--press); border-bottom: 0; border-radius: 0; background: linear-gradient(var(--press), var(--press)) center / 4px 18px no-repeat, var(--stock); }
+.bar:active:not(:disabled)::-webkit-slider-thumb { background: linear-gradient(var(--stock), var(--stock)) center / 4px 18px no-repeat, var(--press); }
+.bar:active:not(:disabled)::-moz-range-thumb { background: var(--press); }
+.bar:disabled { opacity: var(--dim); cursor: default; }
+.bar:focus-visible { outline-color: var(--stock); }
+.bar:focus-visible::-webkit-slider-thumb { outline: var(--line-width-strong) solid var(--press); }
+.bar:focus-visible::-moz-range-thumb { outline: var(--line-width-strong) solid var(--press); }
+
+/* ---- The board of a day: hues held by rules, the gap shows the line. An open slot is the paper: nobody can put a thing in it here, so it has no plus ---- */
+.board { display: grid; gap: var(--line-width); background: var(--line); }
+.board i { background: var(--c, var(--ground)); }
+.board .open { background: var(--ground); }
+.day { grid-template: 1fr 1fr / 1fr 1fr; }
+.week { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.year { grid-template-columns: repeat(6, 1fr); }
+
+/* ---- Tabs: at the foot, the chosen one black. A view has the date as its head, then its board ---- */
+.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--rule); }
+.tab { min-height: 54px; padding: 0; font: 400 var(--text-item)/1 var(--head); text-transform: uppercase; background: none; border: 0; }
+.tab + .tab { border-left: var(--rule); }
+.tab[aria-selected="true"] { background: var(--fill); color: var(--on-fill); }
+.view { flex: 1; min-height: 0; display: grid; grid-template-rows: auto 1fr; }
+.when { padding: var(--space-snug) var(--space-edge); }
+.date { font: 400 var(--text-date)/.92 var(--head); text-transform: uppercase; letter-spacing: -.005em; white-space: nowrap; }
+.view .date { font-size: min(19cqw, 76px); }
+.sub { margin-top: var(--space-line); font-size: var(--text-small); line-height: 1.25; }
+.view .board { border-top: var(--rule); }
+.view .day { grid-template: 1fr / repeat(4, 1fr); }
+@container (min-width: 340px) {
+  .view { grid-template: 1fr / 1.15fr 1fr; }
+  .when { align-self: center; }
+  .view .date { font-size: min(10.8cqw, 76px); }
+  .sub { font-size: var(--text-item); margin-top: var(--space-snug); }
+  .view .board { border-top: 0; border-left: var(--rule); }
+  .view .day { grid-template: 1fr 1fr / 1fr 1fr; }
+}
+
+/* ---- Sheet: it slides up over the board and is gone at once. In its cell its edge is over the board, and the tap is on its head ---- */
+.tile > .board { flex: 1; min-height: 0; }
+.head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-snug); width: 100%; min-height: 48px; padding: 0 var(--space-edge); font: 400 var(--text-lead)/1 var(--head); text-align: left; text-transform: uppercase; background: var(--ground); border: 0; border-top: var(--rule); }
+.head .on { rotate: -90deg; margin-inline: 3px; }
+.head:active { background: var(--fill); color: var(--on-fill); }
+.sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 90vh; margin: 0 auto; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-top: var(--rule); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--ground);
+}
+.sheet[open] { transition: transform var(--time-slide) ease-out; }
+@starting-style { .sheet[open] { transform: translateY(100%); } }
+.sheet::backdrop { background: none; }
+.sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-edge); padding: var(--space-head) var(--space-edge) var(--space-edge); background: var(--ground); border-bottom: var(--rule); }
+.sec { padding: var(--space-edge) var(--space-edge) 24px; }
+.act-text { margin-bottom: var(--space-edge); font-size: var(--text-item); line-height: 1.3; }
+.label { display: block; margin: var(--space-gap) 0 var(--space-line); font-size: var(--text-small); line-height: 1.2; }
+.field { display: block; width: 100%; min-height: var(--target); padding: 0 var(--space-inner); font: 400 var(--text-body)/1.2 var(--body); color: var(--text); background: var(--ground); border: var(--rule); border-radius: var(--radius); -webkit-appearance: none; appearance: none; }
+.sec .field { margin-bottom: var(--space-edge); }
+.field::placeholder { color: inherit; opacity: .68; }
+.field:read-only:not(:disabled) { border-style: dashed; }
+/* the app has two: as high as the screen for a long one, and this one, at the foot, for a short one. On a wide screen a rule goes round it */
+@media (min-width: 720px) { .sheet { width: 560px; border: var(--rule); border-bottom: 0; } }
+
+/* ---- Disclosure: a group of Parked. Its head is a band in its hue, and its row opens in place, at once ---- */
+.group { display: flex; flex-direction: column; border-top: var(--rule); }
+.group:first-child { border-top: 0; }
+.group[open] { flex: 1; }
+.group:not([open]) { flex: none; }
+.tile > .group:not([open]):has(+ .group:not([open])), .group:not([open]) + .group:not([open]) { flex: 1; }
+.ptile { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--target); height: 52px; padding: 0 var(--space-edge); font: 400 var(--text-band)/1 var(--head); text-transform: uppercase; color: var(--press); background: var(--c); list-style: none; cursor: pointer; user-select: none; }
+.group:not([open]):has(+ .group:not([open])) .ptile, .group:not([open]) + .group:not([open]) .ptile { height: 100%; }
+.ptile::-webkit-details-marker { display: none; }
+.ptile:active { background: var(--press); color: var(--c); }
+.group[open] .ptile { border-bottom: var(--rule); }
+.inside { text-wrap: balance; padding: var(--space-inner) var(--space-edge); font-size: clamp(var(--text-body), min(8.6cqw, 12cqh), 28px); line-height: 1.25; }
+/* the sign after a name: go on */
+.on { flex: none; width: 12px; height: 18px; background: currentColor; clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 52% 50%); }
+.group[open] .on { rotate: 90deg; }
+.back { rotate: 180deg; }
+
+/* ---- Pager: the head of Plan. The place is as large as a date, and each page has a hue as each slot has ---- */
+.pager { flex: 1; display: grid; grid-template: 1fr 16px 56px / 1fr 1fr; }
+.pager[data-at="1"] { --c: var(--work); } .pager[data-at="2"] { --c: var(--personal); } .pager[data-at="3"] { --c: var(--family); } .pager[data-at="4"] { --c: var(--sports); } .pager[data-at="5"] { --c: var(--coaching); }
+.place { grid-column: 1 / -1; display: grid; align-items: center; padding: 0 var(--space-edge); font: 400 min(36cqw, 100cqh - 84px, 126px)/1 var(--head); text-transform: uppercase; white-space: nowrap; }
+.strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); border-block: var(--rule); }
+.strip i + i { border-left: var(--rule); }
+.pager[data-at="1"] .strip :nth-child(1), .pager[data-at="2"] .strip :nth-child(-n+2), .pager[data-at="3"] .strip :nth-child(-n+3), .pager[data-at="4"] .strip :nth-child(-n+4), .pager[data-at="5"] .strip i { background: var(--fill); border-left-color: var(--ground); }
+.step { display: grid; place-items: center; min-height: var(--target); padding: 0; background: none; border: 0; }
+.step ~ .step { border-left: var(--rule); }
+.step .on { width: 18px; height: 26px; }
+.step:active:not([aria-disabled="true"]) { background: var(--fill); color: var(--on-fill); }
+.step[aria-disabled="true"] { cursor: default; }
+.step[aria-disabled="true"] .on { opacity: var(--dim); }
+
+/* ---- Field: the name of a category: capitals on a band of its hue, as high as a finger, a small caption over it ---- */
+.entry { margin-block: auto; display: flex; flex-direction: column; }
+.entry .label { margin-top: 0; }
+.cat-name { --text: var(--press); --ground: var(--c); /* WebKit keeps the full line of the face in an input: 1.5 for Anton */ flex: none; height: 48px; padding: 0 var(--space-inner); font: 400 34px/1.1 var(--head); text-transform: uppercase; }
+.note { flex: none; margin-top: var(--space-gap); font-size: var(--text-small); line-height: var(--small-line); }
+.note:has(+ .wrong:not([hidden])) { display: none; }
+.wrong { width: fit-content; padding: 0 var(--space-gap); background: var(--shomen); color: var(--press); }
+.field[aria-invalid="true"] { --c: var(--shomen); border-width: 5px; } .cat-name[aria-invalid="true"] { padding: 0 calc(var(--space-inner) - 3px); }
+
+/* ---- Card: a slot of Plan: the name, a line, and a small frame at the foot ---- */
+.set { gap: 0; }
+.slot { white-space: nowrap; font: 400 min(19.5cqw, 56px)/1 var(--head); text-transform: uppercase; }
+.text { flex: 1; margin-top: var(--space-gap); font-size: clamp(var(--text-small), 9cqw, var(--text-read)); line-height: 1.25; }
+.tag { align-self: flex-start; padding: 7px var(--space-inner); font: 400 var(--text-small)/1 var(--head); text-transform: uppercase; border: var(--rule); }
+
+/* ---- Row: a line of Today. What is before the line of now is done: a rule goes through it ---- */
+.frows { flex: 1; display: grid; grid-auto-rows: 1fr; padding: 0; list-style: none; }
+.frows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-snug); min-height: var(--target); padding: 0 var(--space-edge); font-size: clamp(var(--text-button), 10cqw, var(--text-read)); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.frows li + li { border-top: var(--rule); }
+.frows li[aria-current="true"] { background: var(--fill); color: var(--on-fill); }
+.t { text-decoration: line-through var(--line-width) transparent; transition: text-decoration-color var(--time-draw) ease-out; }
+.frows li:has(~ [aria-current="true"]) .t { text-decoration-color: currentColor; }
+/* the app has .5, which leaves the words at 3:1 */
+.frows li:has(~ [aria-current="true"]) { color: color-mix(in srgb, var(--press) 74%, var(--c)); }
+
+/* ---- Toast: a band over the tab bar, from edge to edge. Its button is a band of ink, as high as a finger; over it the week, and Friday takes its hue while the toast is there ---- */
+[data-el="toast"]:has(:popover-open) ~ .tile .week i:nth-child(5) { background: var(--work); }
+.park { flex: none; width: 100%; min-height: 56px; border: 0; border-top: var(--frame); font-size: var(--text-tile); }
+.toast { position: fixed; inset: auto 0 var(--foot, 0px); width: 100%; max-width: none; margin: 0; padding: var(--space-snug) var(--space-edge); align-items: center; gap: var(--space-gap); background: var(--ground); border: 0; border-block: var(--rule); }
+.toast:popover-open { display: flex; transition: transform var(--time-slide) ease-out; }
+@starting-style { .toast:popover-open { transform: translateY(100%); } }
+.toast-text { flex: 1; font: 400 var(--text-title)/1.1 var(--head); text-transform: uppercase; }
+.sq { flex: none; display: grid; place-items: center; width: var(--target); padding: 0; }
+.cross { width: 18px; height: 18px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat; }
+@media (min-width: 720px) { .toast { width: 480px; margin: 0 auto; border: var(--rule); border-bottom: 0; } }
+
+/* ---- A tile of two tracks: the words are larger ---- */
+@container (min-width: 400px) {
+  .inside { padding: var(--space-head) var(--space-edge); font-size: clamp(28px, 16cqh, 40px); line-height: 1.12; }
+  .slot { font-size: clamp(56px, 46cqh, 112px); }
+  .set .text { font-size: clamp(var(--text-read), 13cqh, 34px); }
+  .tag { font-size: var(--text-lead); }
+}
+
+@container (max-width: 160px) { .tab { font-size: 18px; } }
+@media (max-width: 379px) { .chips { gap: var(--space-line); padding: var(--space-snug); } .ptile { height: var(--target); } }
+@media (forced-colors: active) { .name, .huge { color: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open], .toast:popover-open, .box::after, .tick[aria-checked="true"] .box::after, .t { transition: none; } }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; }
+.form-line .label { margin: 0 0 var(--space-line); } .form-line .field[aria-invalid="true"] { padding-left: 18px; box-shadow: inset 10px 0 0 var(--shomen); }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-gap); margin-block: auto; } .form-keys > .btn { min-height: 48px; padding: 0 6px; }
+.form-quiet:not(:active) { background: none; border-color: transparent; } .form-quiet { text-decoration: underline var(--line-width); text-underline-offset: 4px; }
+@media (hover: hover) { .form-quiet:hover:not(:active, :disabled) { text-decoration-thickness: 5px; } }

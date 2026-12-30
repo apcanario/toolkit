@@ -1,0 +1,192 @@
+{
+ "part": "menu-bar",
+ "group": "actions",
+ "page": "parts/menu-bar.md",
+ "take": [
+  "menu-bar"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "hang.js",
+  "menu-bar.js",
+  "menu.js",
+  "lib.css",
+  "hang.css",
+  "menu-bar.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "menu-bar",
+  "group": "actions",
+  "source": "The pattern menubar of WAI-ARIA, and the comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui has it. The menus in it are the part `menu`",
+  "elements": {
+   "menu-bar": "any element with a name (aria-label); it is the part",
+   "opener": "a child of it, one for each menu: a native button with its name in it and popovertarget=\"<id>\" of its menu. aria-disabled=\"true\": it is off",
+   "menu": "the part `menu`, right after its name and in the bar, with all of its contract: items, ticks, lines, and the levels below",
+   "item": "as in `menu`. popovertarget=\"<id>\" opens the level below, which stands right after it"
+  },
+  "layout": "menu-bar.css: the names in one line, and in more lines where there is no room. The menus: hang.css",
+  "states": {
+   "rest": "",
+   "hover": "opener:hover",
+   "focus": "opener:focus-visible",
+   "pressed": "opener:active",
+   "menu open": "opener[aria-expanded=\"true\"]",
+   "off": "opener[aria-disabled=\"true\"]. Also :disabled, and then no key reaches it",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "opener": "as one reads"
+  },
+  "events": {
+   "partchange": "that of `menu`, and it comes through the bar: {value, on, item} for an item that a person chose, at any level, and {open} before a menu opens or closes. One listener on the bar hears all"
+  },
+  "types": {
+   "of": [
+    "menu"
+   ]
+  },
+  "keys": {
+   "Tab": "to the name that had the focus last, and out of the bar: it is one stop. In a menu: closes all, and the focus goes on",
+   "ArrowRight, ArrowLeft": "on a name: the next name, the one before, and round. In a menu: into the level below and back out of it; where there is no such level, the menu of the next name or of the one before opens; at a name that is off nothing is open any more, and one opens the next by hand. From right to left the other way round",
+   "ArrowDown, ArrowUp": "on a name: opens its menu, the focus on the first item or on the last. In a menu: the next item, the one before",
+   "Enter, Space": "on a name: opens its menu. On an item: does it, or opens its level below",
+   "Home, End": "the first and the last name, or item",
+   "a letter": "the next name, or item, that begins with it",
+   "Escape": "closes one level; from the first one the focus goes back to the name"
+  },
+  "rule": "a press on a name opens its menu, and the next press closes it. With one menu open, the mouse opens the next one as it goes along the names. In the bar a menu has as many levels as the app writes; outside of it, one below and no more. A name that is off takes the focus and opens nothing",
+  "sets": [
+   "role menubar on the part and menuitem on the names",
+   "tabindex: 0 on one name and -1 on the others",
+   "what `menu` sets on the names and the menus"
+  ],
+  "controlled": "the app writes the roles and the tabindex; the library moves the focus and opens the menus",
+  "front_draws": [
+   "the row, told from the page",
+   "the name whose menu is open, in more than its colour or with 3:1",
+   "a hit area of 44 by 44 px or more, 24 or more when dense",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1",
+   "what `menu` asks for"
+  ],
+  "library_never": [
+   "makes a node",
+   "folds a name away",
+   "does what the item says: the app does it"
+  ]
+ },
+ "guide": {
+  "part": "menu-bar",
+  "is": "A row of names with a menu behind each: all that a program can do, in one place.",
+  "use_when": [
+   {
+    "say": "an editor or another tool has twenty or more commands, and a person looks for one of them by its kind",
+    "seen": "docs/plans/ar-28/README.md, Menu bar: a program with many commands"
+   },
+   {
+    "say": "a person knows the same row from the programs of a computer, and uses the tool all day",
+    "seen": "WAI-ARIA pattern menubar"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the entries are the pages of a site or an app",
+    "instead": "top-bar",
+    "why": "a page is a link: one opens it in a new window, and it says which one is open. It folds by itself where there is no room"
+   },
+   {
+    "say": "on a phone, beside the button with the three lines",
+    "instead": "drawer",
+    "why": "two places to look for the way: a person opens both and finds half in each. Put what is needed into the drawer, and leave this row away under about 600 px"
+   },
+   {
+    "say": "there are five actions for one thing",
+    "instead": "menu",
+    "why": "one button is enough, and takes less room"
+   },
+   {
+    "say": "the same few tools are used again and again",
+    "instead": "toolbar",
+    "why": "one press and not two, and each tool is seen"
+   },
+   {
+    "say": "a person knows what the command is called",
+    "instead": "commands",
+    "why": "a few letters find it at any depth"
+   }
+  ],
+  "app_gives": [
+   "a name for the row (aria-label): that of the program or of the thing",
+   "each menu right after its name, and each level below right after its item, in the same row",
+   "one listener for partchange on the row: detail.value says which item, at any level",
+   "aria-disabled on what cannot be done now, and never an item that comes and goes",
+   "to get the most out of it: the order that people know, from the file at the start to the help at the end",
+   "to get the most out of it: put the ten that are used most into a toolbar too, and the same values, so that one listener does both"
+  ],
+  "words": [
+   "a name is one word: \"File\", \"Edit\", \"View\"",
+   "an item is a verb, or a verb and a noun: \"Make a copy\"",
+   "three dots at the end when more is asked before it is done: \"Open…\"",
+   "what cannot be taken back stands last, after a line"
+  ],
+  "examples": [
+   {
+    "name": "the row of a drawing program",
+    "good": true,
+    "markup": "menu-bar.drawing.html",
+    "why": "three names, one item that leads two levels down, ticks for what is shown, and one listener for all of it"
+   },
+   {
+    "name": "the pages of a shop",
+    "good": false,
+    "markup": "menu-bar.bad-pages.html",
+    "why": "these are links: nobody can open one in a new window, a screen reader says menu where a person looks for the way, and on a phone it stands beside the other menu"
+   }
+  ],
+  "access": [
+   "it is one stop of the keyboard, and all of it is reached from there",
+   "a screen reader hears a menu bar with its name, and at each name that a menu is behind it",
+   "an item that is off is reached and heard as off",
+   "by mouse, by finger and by keyboard the same is there; a finger opens each level with a tap",
+   "with text of twice the size the names go on in the next line, and none is cut"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "three levels are the most that a hand can follow, and nothing stops you at the fourth",
+   "on a narrow window a level below stands under or over its item, and covers what is there",
+   "the names go on in a second line and do not fold away",
+   "no short cut of the keyboard is shown beside an item",
+   "no item that is one of some, as in a set of radios",
+   "only tried in Chromium; the finger is one that the test plays",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "menu",
+   "toolbar",
+   "commands",
+   "top-bar"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "f57221d6",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the row of a drawing program",
+   "good": true,
+   "page": "try/menu-bar.drawing.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/menu-bar.css\">\n<style>[data-part=\"menu\"] > button { display: block; width: 100%; min-height: 44px; text-align: start } [aria-checked=\"true\"]::before { content: \"✓ \" } [data-part=\"menu\"] [popovertarget]::after { content: \" ›\" }</style>\n\n<div data-part=\"menu-bar\" data-el=\"menu-bar\" aria-label=\"Drawing\">\n<button type=\"button\" data-el=\"opener\" popovertarget=\"file\">File</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"file\" popover>\n<button type=\"button\" data-el=\"item\" value=\"open\">Open…</button>\n<button type=\"button\" data-el=\"item\" popovertarget=\"save-as\">Save as</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"save-as\" popover>\n<button type=\"button\" data-el=\"item\" popovertarget=\"picture\">Picture</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"picture\" popover>\n<button type=\"button\" data-el=\"item\" value=\"small\">Small</button>\n<button type=\"button\" data-el=\"item\" value=\"large\">Large</button>\n</div>\n<button type=\"button\" data-el=\"item\" value=\"paper\">Paper</button>\n</div>\n</div>\n<button type=\"button\" data-el=\"opener\" popovertarget=\"edit\">Edit</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"edit\" popover>\n<button type=\"button\" data-el=\"item\" value=\"undo\" aria-disabled=\"true\">Undo</button>\n<button type=\"button\" data-el=\"item\" value=\"copy\">Copy</button>\n</div>\n<button type=\"button\" data-el=\"opener\" popovertarget=\"view\">View</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"view\" popover>\n<button type=\"button\" data-el=\"item\" value=\"grid\" aria-checked=\"true\">Show the grid</button>\n<button type=\"button\" data-el=\"item\" value=\"rulers\" aria-checked=\"false\">Show the rulers</button>\n</div>\n</div>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/menu-bar.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// one listener for all of it: an item that was chosen has a value, a menu that opens or closes has none\ndocument.querySelector('[data-part=\"menu-bar\"]').addEventListener('partchange', ({ detail }) => {\n  if (detail.value) document.querySelector('[role=\"status\"]').textContent = detail.item.hasAttribute('aria-checked') ? `${detail.value} is ${detail.on ? 'on' : 'off'}` : `Done: ${detail.value}`;\n});\n</script>"
+  },
+  {
+   "name": "the pages of a shop",
+   "good": false,
+   "page": "try/menu-bar.bad-pages.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/menu-bar.css\">\n\n<div data-part=\"menu-bar\" data-el=\"menu-bar\" aria-label=\"Pages\">\n<button type=\"button\" data-el=\"opener\" popovertarget=\"shop\">Shop</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"shop\" popover>\n<button type=\"button\" data-el=\"item\" value=\"/oats\">Oats</button>\n<button type=\"button\" data-el=\"item\" value=\"/rye\">Rye</button>\n</div>\n<button type=\"button\" data-el=\"opener\" popovertarget=\"help\">Help</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"help\" popover>\n<button type=\"button\" data-el=\"item\" value=\"/post\">Post and prices</button>\n<button type=\"button\" data-el=\"item\" value=\"/back\">Send it back</button>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/menu-bar.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('[data-part=\"menu-bar\"]').addEventListener('partchange', ({ detail }) => { if (detail.value) location.hash = detail.value; });\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"menu-bar\" data-el=\"menu-bar\" aria-label=\"Drawing\">\n<button type=\"button\" data-el=\"opener\" popovertarget=\"file\">File</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"file\" popover>\n<button type=\"button\" data-el=\"item\" value=\"open\">Open…</button>\n<button type=\"button\" data-el=\"item\" popovertarget=\"save-as\">Save as</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"save-as\" popover>\n<button type=\"button\" data-el=\"item\" popovertarget=\"picture\">Picture</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"picture\" popover>\n<button type=\"button\" data-el=\"item\" value=\"small\">Small</button>\n<button type=\"button\" data-el=\"item\" value=\"large\">Large</button>\n</div>\n<button type=\"button\" data-el=\"item\" value=\"paper\">Paper</button>\n</div>\n</div>\n<button type=\"button\" data-el=\"opener\" popovertarget=\"edit\">Edit</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"edit\" popover>\n<button type=\"button\" data-el=\"item\" value=\"undo\" aria-disabled=\"true\">Undo</button>\n<button type=\"button\" data-el=\"item\" value=\"copy\">Copy</button>\n</div>\n<button type=\"button\" data-el=\"opener\" popovertarget=\"view\">View</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"view\" popover>\n<button type=\"button\" data-el=\"item\" value=\"grid\" aria-checked=\"true\">Show the grid</button>\n<button type=\"button\" data-el=\"item\" value=\"rulers\" aria-checked=\"false\">Show the rulers</button>\n</div>\n</div>"
+}

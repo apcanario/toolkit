@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lists: the columns of a report</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/two-lists.css">
+<style>button, input { box-sizing: border-box; min-width: 44px; min-height: 44px; font: inherit; } [data-el="lists"] { gap: 16px; } [data-el="from"], [data-el="to"] { border: 1px solid; } [data-el="head"], [data-el="none"] { padding: 8px; } [data-el="item"] { min-height: 44px; padding: 0 8px; } [data-el="item"][aria-selected="true"] { font-weight: 700; } [data-el="item"][aria-selected="true"]::before { content: "\2713\00a0"; } [aria-disabled="true"] { opacity: .6; }</style>
+
+<form id="report">
+<div data-part="two-lists" data-el="two-lists" role="group" aria-label="Columns of the report">
+<div data-el="lists">
+<div data-el="from">
+<div data-el="head"><h2 data-el="name">Not in the report</h2><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">4 in all</span></div>
+<ul data-el="list">
+<li data-el="item" data-value="tax"><span data-el="words">Tax</span></li>
+<li data-el="item" data-value="due"><span data-el="words">Due date</span></li>
+<li data-el="item" data-value="phone"><span data-el="words">Phone</span></li>
+<li data-el="item" data-value="note"><span data-el="words">Note</span></li>
+</ul>
+<p data-el="none" hidden>All of them are in the report</p>
+</div>
+<div data-el="ways">
+<button type="button" data-el="add" data-text="{count} added">Add</button>
+<button type="button" data-el="take" data-text="{count} taken out">Take out</button>
+<div data-el="order">
+<button type="button" data-el="up" data-one="{name} is number {at} of {all}" data-text="{count} went up">Up</button>
+<button type="button" data-el="down" data-one="{name} is number {at} of {all}" data-text="{count} went down">Down</button>
+</div>
+</div>
+<div data-el="to">
+<div data-el="head"><h2 data-el="name">In the report</h2><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">3 in all</span></div>
+<ul data-el="list">
+<li data-el="item" data-value="number" aria-disabled="true"><span data-el="words">Invoice number</span></li>
+<li data-el="item" data-value="customer"><span data-el="words">Customer</span></li>
+<li data-el="item" data-value="sum"><span data-el="words">Sum</span></li>
+</ul>
+<p data-el="none" hidden>Nothing is in the report yet</p>
+</div>
+</div>
+<p data-el="said" role="status"></p>
+<input type="hidden" data-el="value" name="columns">
+</div>
+<button type="submit">Make the report</button> <button type="reset">As it was</button>
+</form>
+
+<script type="module">
+import './lib/two-lists.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('report').addEventListener('submit', e => {
+  e.preventDefault();
+  console.log('columns, in this order:', new FormData(e.target).get('columns').split('\n'));
+});
+</script>
+</body>
+</html>

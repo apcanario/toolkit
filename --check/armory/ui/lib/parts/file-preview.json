@@ -1,0 +1,68 @@
+{
+  "part": "file-preview",
+  "group": "lists",
+  "source": "The line \"File preview\" of docs/plans/ar-23/README.md. No app has it yet",
+  "elements": {
+    "file-preview": "any element round all of it; it is the part",
+    "text": "round the name and the size. It comes first in the markup, and one sees it under the picture",
+    "name": "in it: the whole name of the file, with its end. A span; or an a or a button when a press opens the file: then all of the tile can be pressed",
+    "size": "optional, in it: how large the file is. show() writes it",
+    "view": "the place of the picture",
+    "kind": "in it: a span with aria-hidden=\"true\". The library writes the end of the name in it, \"PDF\". One sees it when there is no picture",
+    "picture": "in it: an img with alt=\"\", for the name says which file it is, or with words when they say more than the name. With a width and a height. With no src there is no picture",
+    "none": "in it, with hidden: the words when there is no picture, \"No picture\"",
+    "broken": "in it, with hidden: the words when it cannot be shown, \"Cannot be shown\""
+  },
+  "takes": {
+    "data-letters": "on the part: other letters than the end of the name, five at the most",
+    "data-broken": "on the part: the app knows that the file itself is broken. After mount(): then call sync(part)",
+    "--preview-come": "how the picture comes, as a transition of opacity and scale: of the look. With none it is there at once",
+    "--preview-from-ink, --preview-from-size": "from which opacity and which scale the picture comes, for --preview-come: of the look. With none it is whole from the beginning"
+  },
+  "layout": "file-preview.css: the picture stands whole in the middle of a place of one shape, 6 to 5. --preview-air: what is free round it",
+  "states": {
+    "picture": "[data-is=\"picture\"]",
+    "on its way": "[data-is=\"waits\"]: the letters are there until the picture is",
+    "no picture": "[data-is=\"none\"]",
+    "broken": "[data-is=\"broken\"]: the picture did not come, or the browser cannot draw it, or data-broken",
+    "hover": "name:hover, when it is an a or a button",
+    "focus": "name:focus-visible, to be drawn round the tile",
+    "pressed": "name:active",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": {
+    "name, size": "as one reads"
+  },
+  "events": {},
+  "types": { "calls": { "show": "(part: Element, file?: File | null, picture?: string | Blob | null) => void", "sizeOf": "(part: Element, bytes: number) => string" } },
+  "calls": {
+    "show(part, file, picture)": "puts a File in the tile: its name, its size and its picture. A file that is a picture is its own; for another one picture is the address of its first page, or a Blob. With no file the tile is empty",
+    "sizeOf(part, bytes)": "\"2.4 MB\", in the language of the page",
+    "sync(part)": "the app calls it after it writes data-broken or data-letters"
+  },
+  "keys": {
+    "Tab": "native: the name, when it is a link or a button",
+    "Enter": "native: opens the file"
+  },
+  "roles": "none of its own. Some of them stand in a list of the app",
+  "sets": [
+    "data-is on the part",
+    "hidden on none and on broken",
+    "the text of kind",
+    "with show(): the text of name and of size, and the src of picture"
+  ],
+  "controlled": "the app writes data-is, hidden and the text of kind",
+  "front_draws": [
+    "a place of one shape, with the same air round each picture",
+    "a picture that is white at its edge told from the ground",
+    "no picture, on its way and broken told from each other with no colour",
+    "a file that opens, and the focus round all of its tile",
+    "the letters at 4.5:1, five wide ones in their sheet too"
+  ],
+  "library_never": [
+    "reads what is in a file: the first page of a paper is a picture that the app gives",
+    "sends or loads a file",
+    "stretches or cuts a picture",
+    "writes a word"
+  ]
+}

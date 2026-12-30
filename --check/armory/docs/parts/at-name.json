@@ -1,0 +1,223 @@
+{
+ "part": "at-name",
+ "group": "inputs",
+ "page": "parts/at-name.md",
+ "take": [
+  "at-name",
+  "field"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "at-name.js",
+  "entry.js",
+  "field.js",
+  "hang.js",
+  "pick-list.js",
+  "plural.js",
+  "lib.css",
+  "at-name.css",
+  "hang.css"
+ ],
+ "import": "import { namesIn } from './lib/at-name.js';",
+ "contract": {
+  "part": "at-name",
+  "group": "inputs",
+  "source": "The line \"@ and a name in a text\" of docs/plans/ar-17/README.md, and the pattern combobox of WAI-ARIA with a first answer that is marked at once. No app has it yet",
+  "elements": {
+   "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+   "at-name": "any element in the field, round the input, the box and the line that is heard; it is the part",
+   "input": "a native textarea, or an input with type=\"text\", with an id and a name: the text goes out as one wrote it",
+   "value": "optional: a second textarea after it, with a name and hidden. It takes the values of those who are named, one on each line, and goes with the form. What the app wrote there for a name that it has not offered stays for as long as the text stands as it was, from its first sign on. Of two with one name it says which one",
+   "box": "a native popover with popover=\"manual\", for the lists and the words under them",
+   "list": "in the box: a ul with an aria-label, one for each sign",
+   "option": "in a list: one answer, 0 to about 500, with data-value; with none its value is its words. aria-disabled=\"true\": it is there and cannot be picked",
+   "name": "optional, in an option: the words that go into the text. With none it is all of the option",
+   "more": "optional, in an option, after the name and a space: what one knows it by. It is searched too",
+   "said": "in the box: what holds the lines wait, none and full. A screen reader hears when one comes",
+   "wait": "optional, needed with data-asks: words for the time until the answers are there, with hidden in the markup",
+   "none": "words for a list with no answer, with hidden in the markup",
+   "full": "optional, for an input with maxlength: words for a name that has no room, with hidden in the markup",
+   "told": "an empty element after the box, heard and not seen: how many answers there are, and which key takes one"
+  },
+  "takes": {
+   "data-sign": "on a list: the sign that opens it, one character such as \"#\". With none it is \"@\"",
+   "data-asks": "optional, on the part: the app finds the answers, as on a server. With none all of them are in the markup. For a text that names somebody already, put their options into the list at the start: then they count as each other name",
+   "data-side": "optional, on the box: \"over\", for a field at the foot of a chat. With none it is under the field, and over it when there is more room",
+   "data-one, data-text": "on told: the words for one answer, and for {count} of them; data-few and so on as in `count`"
+  },
+  "layout": "at-name.css and hang.css: the input takes the line, and the box is as wide as the input. The list in it scrolls. --pick-high: the greatest height of a list",
+  "states": {
+   "rest": "",
+   "hover": "input:hover, option:hover",
+   "focus": "input:focus-visible",
+   "pressed": "option:active",
+   "empty": "input:placeholder-shown",
+   "closed": "box:not(:popover-open)",
+   "open": "box:popover-open",
+   "marked": "option[data-now]: Enter takes this one",
+   "off": "option[aria-disabled=\"true\"]",
+   "waits": "list[aria-busy=\"true\"], and wait shows",
+   "none found": "none:not([hidden]), and the list is hidden",
+   "not valid": "input[aria-invalid=\"true\"]",
+   "disabled": "input:disabled",
+   "read only": "input:read-only",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "input, change": "native, at the input. A name that was picked comes as if it was typed, so one Ctrl Z takes it back",
+   "partchange": "{value, words, sign, option}, before a name is put in; preventDefault() leaves the text as it is. {text, sign, signal}, with data-asks: the app is asked, at the sign and 200 ms after the last letter. {valid} comes from the field",
+   "sync(part)": "the app calls it after it writes the text in code"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string, words: string, sign: string, option: HTMLElement }",
+    "{ text: string, sign: string, signal: AbortSignal }"
+   ],
+   "of": [
+    "field"
+   ],
+   "calls": {
+    "namesIn": "(el: Element) => { value: string, words: string, sign: string, from: number, to: number }[]"
+   }
+  },
+  "calls": {
+   "namesIn(part)": "those who are named, in the order of the text: [{value, words, sign, from, to}]. For a link round each name where the text is read"
+  },
+  "answers": "with data-asks the library writes aria-busy=\"true\" on the list and sends {text, sign, signal}. The app writes the options, and takes aria-busy away, also when it found none and when it failed; then it writes into none that it failed. A newer question aborts the signal of the older one: give it to fetch(). After \"pez\" has no answer \"peze\" is not asked",
+  "keys": {
+   "@, #": "at the beginning, or after a space, a line or a bracket: the list of that sign opens, with the first name marked. In \"pedro@mill\" it does not",
+   "letters": "the list gets shorter: each word that is typed must be in the answer, with no regard to capitals and accents. After a space the name must go on as it is typed",
+   "ArrowDown, ArrowUp": "with the list open: the next name, the one before, and round. Else native",
+   "Enter, Tab": "with a name marked: it stands in the text with a space after it, and the list closes. The app does not hear this key. With no list, and with no answer: native",
+   "Escape": "closes the list and keeps the text; for this sign it stays closed",
+   "ArrowLeft, ArrowRight, Home, End": "native, in the text. The list follows, and closes when one leaves the name",
+   "Shift+Enter, Shift+Tab": "native, also with the list open"
+  },
+  "rule": "a name is words in the text and nothing else, so a person can change it, copy it and take it away. It counts for as long as it stands there whole after its sign, with no regard to capitals: value and namesIn() are read from the text at each letter. A whole name that was typed and not picked counts too, but not when two have the same one: then the one that was picked counts, until the text is empty or a reset comes. Words with a space that nobody has close the list, for they are a sentence. With maxlength a name that has no room is not put in",
+  "sets": [
+   "the text of the input, after a pick, and the value",
+   "aria-autocomplete, aria-haspopup, aria-controls and aria-activedescendant on the input; autocomplete=\"off\" on both",
+   "role listbox and tabindex -1 on the lists, role option and aria-selected on the options, data-now on the marked one",
+   "hidden on the options, the lists, wait, none and full; aria-busy=\"true\" on the list",
+   "role status on said and on told, and the words of told",
+   "disabled on the value, from the input",
+   "what hang.js sets on the box: left, top, data-hangs; data-side while it is over the field"
+  ],
+  "controlled": "with data-controlled on the part the app writes the text, the value, the options and their hidden, aria-busy, and all roles. The library opens and closes the box, moves the mark and sends partchange",
+  "front_draws": [
+   "what `field` asks for, and the input with room for a few lines",
+   "the box: a ground, an edge that tells it from the page, a padding; no place and no width",
+   "the marked name in more than its colour, and one that is off",
+   "the lines under the list",
+   "a hit area of 44 px for a name, 24 px or more when dense",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "makes a node",
+   "draws a name in the field in another way than the words round it",
+   "asks a server",
+   "tells anybody that they were named"
+  ]
+ },
+ "guide": {
+  "part": "at-name",
+  "is": "A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.",
+  "use_when": [
+   {
+    "say": "a message is for somebody, and the app has to tell them",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"@name\": for chats"
+   },
+   {
+    "say": "a note is about a thing that the app knows, such as an order",
+    "seen": "docs/plans/ar-17/README.md, the line \"@ and a name in a text\": more than one sign"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the answer is one name and no text",
+    "instead": "combobox",
+    "why": "nobody has to know a sign, and what is none of the names is held back"
+   },
+   {
+    "say": "several names are the answer",
+    "instead": "tag-field",
+    "why": "each stands as a tag that one can take away"
+   },
+   {
+    "say": "one looks for a thing to go there",
+    "instead": "commands",
+    "why": "the list opens with a key from everywhere, and nothing is written"
+   }
+  ],
+  "app_gives": [
+   "the names with their values, or the answers for the letters",
+   "the words of the hint, or nobody finds the sign",
+   "who is told, and when: after it was sent, and not while one types",
+   "the same check on the server: may this person name that one?"
+  ],
+  "words": [
+   "the hint says the signs: \"Write @ for a person, # for an order\"",
+   "after the name stands what one knows them by: \"Mill Bakery, Customer\"",
+   "with no answer the line says it for people: \"Nobody has these letters\""
+  ],
+  "examples": [
+   {
+    "name": "a note for a team",
+    "good": true,
+    "markup": "at-name.team.html",
+    "why": "the hint says both signs, each name has a second word, and under the note stands who will be told"
+   },
+   {
+    "name": "a sign that nobody finds",
+    "good": false,
+    "markup": "at-name.bad-hint.html",
+    "why": "no hint says that a sign does something, two lines are the same, and \"No data\" helps nobody"
+   }
+  ],
+  "access": [
+   "all of it goes by key, and the focus stays in the text",
+   "a line that is heard says how many names there are and which key takes one: HTML allows no other role on a text area",
+   "the marked name is told by aria-activedescendant",
+   "the list can be closed with the text as it is, and then the keyboard leaves the field again"
+  ],
+  "limits": [
+   "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+   "in the field a name looks as the words round it: a native text area has one drawing for all",
+   "the list hangs on the field, and not on the letter: in a high field it is far from the line that one writes",
+   "two people with the same name: the one that was picked last counts, for all places in the text",
+   "a sign right after a letter opens nothing: in a script with no spaces, as Chinese, one writes a space before it",
+   "no button that writes the sign for one who does not find it on a phone",
+   "with no script it is a text area",
+   "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+   "field",
+   "combobox",
+   "tag-field",
+   "comments",
+   "text-editor"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "def5ec2a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a note for a team",
+   "good": true,
+   "page": "try/at-name.team.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/at-name.css\">\n<style>textarea { font: inherit; padding: 8px; } [data-el=\"box\"] { padding: 4px; border: 1px solid; background: Canvas; } [data-el=\"option\"] { min-height: 44px; padding: 0 12px; align-items: center; } [data-el=\"option\"][data-now] { background: #161616; color: #fff; }</style>\n\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"note\">Note for the team</label>\n<div data-part=\"at-name\" data-el=\"at-name\">\n<textarea data-el=\"input\" id=\"note\" name=\"note\" rows=\"3\">The oven is ready at six. @Night Shift </textarea>\n<textarea data-el=\"value\" name=\"named\" hidden></textarea>\n<div data-el=\"box\" id=\"named\" popover=\"manual\">\n<ul data-el=\"list\" data-sign=\"@\" aria-label=\"People\"><li data-el=\"option\" data-value=\"front\"><span data-el=\"name\">Front Desk</span> <span data-el=\"more\">Team</span></li><li data-el=\"option\" data-value=\"mill\"><span data-el=\"name\">Mill Bakery</span> <span data-el=\"more\">Customer</span></li><li data-el=\"option\" data-value=\"night\"><span data-el=\"name\">Night Shift</span> <span data-el=\"more\">Team</span></li><li data-el=\"option\" data-value=\"pedro\"><span data-el=\"name\">Pedro</span> <span data-el=\"more\">Owner</span></li></ul>\n<ul data-el=\"list\" data-sign=\"#\" aria-label=\"Orders\" hidden><li data-el=\"option\" data-value=\"order-1042\"><span data-el=\"name\">1042</span> <span data-el=\"more\">Rye bread, 40</span></li><li data-el=\"option\" data-value=\"order-1043\"><span data-el=\"name\">1043</span> <span data-el=\"more\">Spelt rolls, 120</span></li></ul>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>Looking for names…</p><p data-el=\"none\" hidden>Nobody has these letters</p></div>\n</div>\n<span data-el=\"told\" data-one=\"1 name. Enter takes it\" data-text=\"{count} names. Arrows go through them, Enter takes one\"></span>\n</div>\n<p data-el=\"hint\">Write @ for a person, # for an order</p>\n<p data-el=\"error\" hidden>Write a few words</p>\n</div>\n<p id=\"who\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport { namesIn } from './lib/at-name.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"at-name\"]'), who = document.getElementById('who');\n// told to people after it was sent, and shown while one writes\nconst show = () => { const words = namesIn(part).filter(one => one.sign === '@').map(one => one.words); who.textContent = words.length ? `Will be told: ${words.join(', ')}` : 'Nobody will be told'; };\npart.addEventListener('input', show); show();\n</script>"
+  },
+  {
+   "name": "a sign that nobody finds",
+   "good": false,
+   "page": "try/at-name.bad-hint.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/at-name.css\">\n<style>textarea { font: inherit; padding: 8px; } [data-el=\"box\"] { padding: 4px; border: 1px solid; background: Canvas; } [data-el=\"option\"] { min-height: 44px; padding: 0 12px; align-items: center; } [data-el=\"option\"][data-now] { background: #161616; color: #fff; }</style>\n\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"note\">Message</label>\n<div data-part=\"at-name\" data-el=\"at-name\">\n<textarea data-el=\"input\" id=\"note\" name=\"note\" rows=\"3\"></textarea>\n<div data-el=\"box\" id=\"named\" popover=\"manual\">\n<ul data-el=\"list\" aria-label=\"List\"><li data-el=\"option\" data-value=\"1\">Front Desk</li><li data-el=\"option\" data-value=\"2\">Front Desk</li></ul>\n<div data-el=\"said\"><p data-el=\"none\" hidden>No data</p></div>\n</div>\n<span data-el=\"told\" data-text=\"{count}\"></span>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/at-name.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"note\">Note for the team</label>\n<div data-part=\"at-name\" data-el=\"at-name\">\n<textarea data-el=\"input\" id=\"note\" name=\"note\" rows=\"3\">The oven is ready at six. @Night Shift </textarea>\n<textarea data-el=\"value\" name=\"named\" hidden></textarea>\n<div data-el=\"box\" id=\"named\" popover=\"manual\">\n<ul data-el=\"list\" data-sign=\"@\" aria-label=\"People\"><li data-el=\"option\" data-value=\"front\"><span data-el=\"name\">Front Desk</span> <span data-el=\"more\">Team</span></li><li data-el=\"option\" data-value=\"mill\"><span data-el=\"name\">Mill Bakery</span> <span data-el=\"more\">Customer</span></li><li data-el=\"option\" data-value=\"night\"><span data-el=\"name\">Night Shift</span> <span data-el=\"more\">Team</span></li><li data-el=\"option\" data-value=\"pedro\"><span data-el=\"name\">Pedro</span> <span data-el=\"more\">Owner</span></li></ul>\n<ul data-el=\"list\" data-sign=\"#\" aria-label=\"Orders\" hidden><li data-el=\"option\" data-value=\"order-1042\"><span data-el=\"name\">1042</span> <span data-el=\"more\">Rye bread, 40</span></li><li data-el=\"option\" data-value=\"order-1043\"><span data-el=\"name\">1043</span> <span data-el=\"more\">Spelt rolls, 120</span></li></ul>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>Looking for names…</p><p data-el=\"none\" hidden>Nobody has these letters</p></div>\n</div>\n<span data-el=\"told\" data-one=\"1 name. Enter takes it\" data-text=\"{count} names. Arrows go through them, Enter takes one\"></span>\n</div>\n<p data-el=\"hint\">Write @ for a person, # for an order</p>\n<p data-el=\"error\" hidden>Write a few words</p>\n</div>"
+}

@@ -1,0 +1,95 @@
+{
+  "part": "undo",
+  "is": "The steps of a whole tool go back and come again, one by one, by two buttons and by the keys.",
+  "use_when": [
+    {
+      "say": "a person makes something in many small steps, such as a plan or a drawing, and tries things out",
+      "seen": "docs/plans/ar-23/README.md, the line \"Undo\": steps back and forward for a whole tool, by two buttons and the keys"
+    },
+    {
+      "say": "the steps are of many kinds, in a field, on a drawing and in a list, and one order holds all of them",
+      "seen": "docs/plans/ar-23/README.md, the line \"Undo\": the app gives the steps, and the component holds their order"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a row was just taken off a list, and only that can come back",
+      "instead": "several-notes",
+      "why": "the note says which row it was and has the way back on it. Nobody has to know how many steps ago that was"
+    },
+    {
+      "say": "it is one text that a person writes",
+      "instead": "text-editor",
+      "why": "the browser takes back the typing there, letter by letter, and knows the place in the words"
+    },
+    {
+      "say": "one wants to read who changed what last week",
+      "instead": "history",
+      "why": "the steps here are gone when the page is closed"
+    },
+    {
+      "say": "it cannot be taken back, such as a letter that is sent",
+      "instead": "small-question",
+      "why": "it asks before. A step that says it goes back and does not is worse than none"
+    }
+  ],
+  "app_gives": [
+    "one call of did() for each thing that a person did, when it is done: what it was, how it goes back, and how it is done again",
+    "one step for one act: a drag is one when the hand is off, a field is one at change, and not one for each letter",
+    "no did() after an await in back() or forward(): it would count as a new step",
+    "clear() when another piece of work is opened",
+    "data-of with the id of the tool, when a page has two tools that each have their steps",
+    "false or a failed promise when a step did not work: then it stays where it was and a word says so",
+    "the five sentences on the line that is said, in the language of the page"
+  ],
+  "words": [
+    "a step is a verb and its thing, as one would tell it: \"Move the title\". It stands in a sentence: \"Undone: Move the title\"",
+    "no number and no \"Change\": five steps with one name say nothing",
+    "the buttons are one word each: \"Undo\", \"Redo\""
+  ],
+  "examples": [
+    {
+      "name": "a plan of a room",
+      "good": true,
+      "markup": "undo.room.html",
+      "why": "things come in, move and get a name, and all of it lies in one order. In the field of the name the keys take back the letters; outside it they take back the last thing that was done"
+    },
+    {
+      "name": "steps with no names",
+      "good": false,
+      "markup": "undo.bad-names.html",
+      "why": "each step is called \"Change\". One hears \"Undone: Change\" and does not know what went, and a person who cannot see the plan never finds out"
+    }
+  ],
+  "access": [
+    "what went back is said aloud and stands beside the buttons, also when a key did it",
+    "each button says which step is next, when a person asks for more than its name",
+    "a button with no step left keeps the focus and is heard as off; a key says that there is nothing more",
+    "a field keeps its own undo: no key is taken there",
+    "when the thing with the focus goes with its step, the focus is on the button and not nowhere. The app can bring it to a better place in back() and forward()",
+    "nothing glides and nothing moves"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "the steps are gone when the page is loaded anew, and when the element of the component is drawn anew",
+    "the list of steps is not shown, so one cannot go back ten at once",
+    "it stands beside a toolbar and not in it: a tool there calls back() and forward()",
+    "small steps of one kind, such as ten presses of an arrow, stay ten steps",
+    "a sentence of more than two rows moves what is under it",
+    "a field in a closed shadow root is not known as a field: stop the key there",
+    "in a frame of another page the keys are of that page",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "several-notes",
+    "toolbar",
+    "text-editor",
+    "edit-list",
+    "history"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "60b3e4c8",
+    "reviewed": null
+  }
+}

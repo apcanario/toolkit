@@ -1,0 +1,13 @@
+/* rstr, the step grid: a beat that prints. The first row is the heads, the second the middles, the third the feet: so the three steps of one beat are one poster. On has ink, off is the sheet before it has any, and over what is now
+   stands the bar of the machine. The strips: ../front.js.
+   From github.com/apcanario/rstr at 652497f. The parts of a poster that are thrown one by one: src/app/App.tsx:1135. Steps, discs and rays: src/engine/graphics/steps.ts:11, disc.ts:13, rays.ts:12. */
+.sg-name { font: 700 14px/1 var(--sans); }
+.sg-step { --high: min(var(--step-high) - 19px, var(--step-wide) / 2 - 3px); align-items: end !important; padding: 0 3px 3px !important; color: var(--ink-2); font: 500 12px/14px var(--sans); }
+.sg-step { grid-template: 13px minmax(0, 1fr) / minmax(0, 1fr); justify-items: start !important; } .sg-step .sheet { grid-area: 2 / 1; align-self: center; width: 100%; height: var(--high); --of: 1; }
+.sg-step[aria-pressed="false"] .wet { transform: translateY(-101px); } .sg-step[aria-pressed="false"] .dry { transform: none; }
+.sg-step[data-first]::before { content: ""; pointer-events: none; position: absolute; left: -1px; top: 4px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--edge); }
+.sg-step[data-now]::after { content: ""; pointer-events: none; position: absolute; left: 3px; right: 3px; top: calc(50% + 5px - var(--high) / 2); height: 5px; margin-top: -2px; border-radius: 2px; background: var(--main); box-shadow: 0 0 0 1.5px var(--plate); } .sg-step[data-now] { color: var(--ink); font-weight: 700; }
+.sg-step[data-down] .sheet { box-shadow: 0 0 0 2.5px var(--ink); } .sg-step > .sheet > svg > * { transition-duration: var(--time); }
+.sg-step:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -1px; border-radius: 6px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .sg-step > .sheet > svg > * { transition: none; } }

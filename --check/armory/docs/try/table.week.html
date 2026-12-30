@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table: a week in five lines</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/table.css">
+<style>th, td { padding: 8px 12px; background: Canvas; }</style>
+
+<div data-part="table" data-el="table" style="max-height: 240px">
+<table data-el="grid">
+<caption>This week</caption>
+<thead><tr>
+<th scope="col" aria-sort="ascending"><button type="button">Thing</button></th>
+<th scope="col"><button type="button">Day</button></th>
+<th scope="col" data-number><button type="button">Minutes</button></th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Long run</th><td data-value="6">Saturday</td><td data-number>95</td></tr>
+<tr><th scope="row">Read</th><td data-value="7">Sunday</td><td data-number>40</td></tr>
+<tr><th scope="row">Stretch</th><td data-value="1">Monday</td><td data-number>15</td></tr>
+<tr><th scope="row">Swim</th><td data-value="3">Wednesday</td><td data-number>50</td></tr>
+<tr><th scope="row">Write</th><td data-value="2">Tuesday</td><td data-number>120</td></tr>
+</tbody>
+</table>
+</div>
+
+<script type="module">
+import './lib/table.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

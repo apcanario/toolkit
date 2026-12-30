@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit in place: a value with no sign</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/edit-in-place.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="edit-in-place"] { max-width: 320px; }
+[data-el="show"], [data-el="save"], [data-el="cancel"] { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; }
+[data-el="show"] { padding: 0; }
+[data-el="input"] { min-height: 44px; box-sizing: border-box; }
+</style>
+
+<main>
+<div data-part="edit-in-place" data-el="edit-in-place">
+<div data-part="field" data-el="field">
+<label data-el="label" for="phone">Phone</label>
+<button type="button" data-el="show"><span data-el="words">+351 210 000 000</span></button>
+<div data-el="edit" hidden>
+<input data-el="input" id="phone" type="tel" value="+351 210 000 000" minlength="9" required autocomplete="off">
+<button type="button" data-el="save" aria-label="Save">✓</button>
+<button type="button" data-el="cancel" aria-label="Cancel">✕</button>
+</div>
+<p data-el="error" hidden>Write the whole number, with 9 digits or more</p>
+<p data-el="said" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" hidden>Saved</span><span data-el="failed" hidden>Not saved. Your words are still here</span></p>
+</div>
+</div>
+</main>
+
+<script type="module">
+import './lib/field.js';
+import './lib/edit-in-place.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// a server that is made up: it needs a second
+const write = value => new Promise(done => setTimeout(done, 1000, value));
+document.addEventListener('partchange', e => { if ('was' in e.detail) e.detail.until = write(e.detail.value); });
+</script>
+</body>
+</html>

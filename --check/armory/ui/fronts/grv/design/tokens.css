@@ -1,0 +1,82 @@
+:host {
+  --coral: #e27a5e;
+  --teal: #66ad97;
+  --blue: #7aa2cc;
+  --purple: #a48fd0;
+  --yellow: #e2b04a;
+  --orange: #e67d45;
+  --red: #c9503f;
+  --body: #d0cdc5;
+  --key: #eeebe4;
+  --win: #3c3b37;
+  --track: #c2bfb7;
+  --ink: #2b2a27;
+  --mut: #524f49;
+  --wtx: #e6e3da;
+  --wmut: #b3b0a6;
+  --wline: #4a4944;
+  --led: #b3b0a8;
+  --r: 8px; /** The one radius (spec 8.12, Shapes). */
+  --pad: 14px;
+  --gap: 6px;
+  --group: 12px;
+  --key-gap: 6px;
+  --area-gap: 12px;
+  --hit: 48px; /** smallest touch target */
+  --rowhead: 76px; /** the Play grid's row labels, and the strip's indent under them */
+  --p16: -1; /** Motion (src/ui/motion.ts): playhead in steps, fraction of the bar, fraction of the beat. */
+  --p: 0;
+  --beat: 0;
+  --shade: rgba(0, 0, 0, 0.6);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --type-11: 11px;
+  --type-11-5: 11.5px;
+  --type-12: 12px;
+  --type-12-5: 12.5px;
+  --type-13: 13px;
+  --type-14: 14px;
+  --type-15: 15px;
+  --type-16: 16px;
+  --type-17: 17px;
+  --type-19: 19px;
+  --type-20: 20px;
+  --type-22: 22px;
+  --type-24: 24px;
+  --stroke-hair: 1px;
+  --stroke-line: 2px;
+  --stroke-edge: 4px;
+  --sans: "grv/DM Sans", sans-serif;
+  --on: #2b2a27;
+  --amount: #3c3b37;
+  --rim: #3c3b37;
+  --cap: #eeebe4;
+  --wipe: 0.14s;
+  --step: 0.5s;
+}
+:host([data-mode="dark"]) {
+  --red: #d65a48;
+  --body: #2f2e2a;
+  --key: #4e4c45;
+  --win: #151411;
+  --track: #1e1d1a;
+  --ink: #eeebe4;
+  --mut: #c9c5ba;
+  --wline: #34332e;
+  --led: #858176;
+  --amount: #b3b0a8;
+  --rim: #97938a;
+}

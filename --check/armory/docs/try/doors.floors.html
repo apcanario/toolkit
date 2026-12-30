@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doors: the floors of a house</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/doors.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } [data-part="doors"] { border: 1px solid #161616; } [data-el="door"] { transition: flex-grow .25s, grid-template-rows .25s; } [data-el="door"] + [data-el="door"] { border-inline-start: 1px solid #767676; } [data-el="name"] { gap: 10px; border: 0; background: #fff; color: #161616; font: 500 16px/1.2 system-ui, sans-serif; padding: 12px; } [data-el="name"]::before { content: "+"; } [data-el="name"][aria-expanded="true"]::before { content: "\2013"; } [data-el="name"]:focus-visible { outline: 2px solid #161616; outline-offset: -4px; } [data-el="body"] { padding: 0 12px 12px; } [data-el="body"] p { margin: 0; } @media (prefers-reduced-motion: reduce) { [data-el="door"] { transition: none; } }</style>
+
+<main>
+<div data-part="doors" data-el="doors">
+<section data-el="door"><h2 data-el="head"><button type="button" data-el="name" aria-expanded="false">Cellar</button></h2>
+<div data-el="body"><p>Flour and salt, dry and cold. The lift stops here first.</p></div></section>
+<section data-el="door"><h2 data-el="head"><button type="button" data-el="name" aria-expanded="true">Ground</button></h2>
+<div data-el="body"><p>The shop, open to the street on two sides. Bread comes out at seven.</p></div></section>
+<section data-el="door"><h2 data-el="head"><button type="button" data-el="name" aria-expanded="false">First floor</button></h2>
+<div data-el="body"><p>The kitchen, with two ovens and one long table.</p></div></section>
+<section data-el="door"><h2 data-el="head"><button type="button" data-el="name" aria-expanded="false">Second floor</button></h2>
+<div data-el="body"><p>Four rooms to rent, each with a window to the yard.</p></div></section>
+<section data-el="door"><h2 data-el="head"><button type="button" data-el="name" aria-expanded="false">Roof</button></h2>
+<div data-el="body"><p>Herbs in boxes, and the water for them.</p></div></section>
+</div>
+</main>
+
+<script type="module">
+import './lib/doors.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

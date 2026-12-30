@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search: a list that gets shorter</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<form data-part="search" data-el="search" role="search">
+<label data-el="label" for="find">Find a recording</label>
+<input data-el="input" id="find" type="search" autocomplete="off">
+<button type="button" data-el="clear" aria-label="Clear the search">&times;</button>
+<p data-el="found">5 of 5 recordings</p>
+</form>
+<ul id="list">
+<li>Rain on a roof</li>
+<li>Rain and wind</li>
+<li>Sea at six</li>
+<li>Slow water</li>
+<li>Wind in a wood</li>
+</ul>
+
+<script type="module">
+import './lib/search.js';
+import { mount } from './lib/core.js';
+
+const list = [...document.querySelectorAll('#list li')], found = document.querySelector('[data-el="found"]');
+document.addEventListener('submit', e => e.preventDefault());
+document.addEventListener('input', e => {
+  for (const li of list) li.hidden = !li.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());
+  const left = list.filter(li => !li.hidden).length;
+  found.textContent = left ? `${left} of ${list.length} recordings` : 'No recording has this word';
+});
+mount(document);
+</script>
+</body>
+</html>

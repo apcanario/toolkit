@@ -1,0 +1,92 @@
+{
+  "part": "month",
+  "is": "The days of one month in the page, to pick one from.",
+  "use_when": [
+    {
+      "say": "a person looks for a day that suits, and sees which ones are free: a visit, a delivery",
+      "seen": "docs/plans/ar-17/README.md, the line \"Month to pick from\": shows the days of a month in a grid, to pick a day"
+    },
+    {
+      "say": "the day is the main thing on the page, and there is room for it",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Month\": to pick a day from"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person knows the day already, such as a date of birth",
+      "instead": "date",
+      "why": "typing is the shortest way, and the month waits behind a button"
+    },
+    {
+      "say": "it is one field of many in a form",
+      "instead": "date",
+      "why": "a month takes the room of eight fields"
+    },
+    {
+      "say": "there is a first and a last day",
+      "instead": "date-range",
+      "why": "two presses pick both, and the days between them are marked"
+    },
+    {
+      "say": "one of the next three days is right",
+      "instead": "choice",
+      "why": "all of them are in sight, with their names"
+    }
+  ],
+  "app_gives": [
+    "the words in the language of the page: twelve months, seven days, how a day is read aloud",
+    "the first day of the week: it is the first head of the table",
+    "six rows of seven buttons, empty or with the numbers of the first month; a loop writes them",
+    "which days are not free. It can write those of the next month when that one is asked for",
+    "sync(part) after it writes a value or the days that are not free in code",
+    "a check on the server: two people can pick the same day in the same minute"
+  ],
+  "words": [
+    "the name says what the day is for: \"Day of the visit\", and not \"Calendar\"",
+    "a line over it says why some days are off: \"We are closed on Sundays\"",
+    "the short names of the days have two or three letters, and all have the same number",
+    "the word for the picked day is one that is said after the date: \"Friday, 18 December 2026, picked\""
+  ],
+  "examples": [
+    {
+      "name": "a day for a visit",
+      "good": true,
+      "markup": "month.visit.html",
+      "why": "a line says which days are off and why, the days that are not free are struck out, and the page says the day in words"
+    },
+    {
+      "name": "days that are off with no reason",
+      "good": false,
+      "markup": "month.bad-why.html",
+      "why": "half of the days cannot be picked, and nobody reads why: a person tries one after the other"
+    }
+  ],
+  "access": [
+    "it is heard as a group with its name, and the days as a table",
+    "each day is read in full, with its weekday, its month and its year, and says if it is picked or today",
+    "a day that is not free can be reached by key, and is heard as off",
+    "another month is said when it comes",
+    "the days are one stop of the keyboard, for the arrows go through them"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "one month is in view. A year that is far takes many presses, or a key",
+    "in a place of less than 308 px a day is narrower than 44 px: 41 px on a phone of 320 px with a margin of 16",
+    "the numbers of the days are 1 to 31 in Latin digits, and the calendar is the Gregorian one",
+    "a language that writes the name of a month in another form in a date has one form for both here",
+    "no numbers of the weeks, and nothing in a day but its number",
+    "before the script runs a press on a day does nothing, and the days are empty when the app wrote no numbers",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "date",
+    "date-range",
+    "time-field",
+    "choice"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "c9fd47be",
+    "reviewed": null
+  }
+}

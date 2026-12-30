@@ -1,0 +1,13 @@
+<style>
+[data-el="words"] { display: block; width: 150px; font: 400 24px/1.3 sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+</style>
+
+<button type="button" data-part="fit" data-el="words">Garden and balcony</button>
+<button type="button" data-part="fit" data-el="words">Coaching</button>
+
+<script type="module">
+import './lib/fit.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role rows: stars for a shop</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/role-rows.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="role-rows" data-el="role-rows" aria-label="Shops">
+<div data-el="scroll">
+<ul data-el="rows"></ul>
+<div data-el="key"></div>
+</div>
+<script type="application/json" data-el="data">
+{
+ "scale": [
+  "Bad",
+  "Poor",
+  "Fair",
+  "Good",
+  "Best"
+ ],
+ "roles": [
+  {
+   "name": "Shoe shop",
+   "at": 4
+  },
+  {
+   "name": "Bakery",
+   "at": 5
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/role-rows.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

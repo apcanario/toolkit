@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/thread.css">
+
+<div style="height: 480px">
+<div data-part="thread" data-el="thread" aria-label="Garden diary" data-gaps>
+<div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
+<ol data-el="years"></ol>
+<script type="application/json" data-el="data">
+{
+ "items": [
+  {"id": 0, "date": "~2008", "name": "First bed dug", "group": "roots", "weight": 2},
+  {"id": 1, "date": "2009-04-18", "name": "Oak planted", "group": "trees", "weight": 5},
+  {"id": 2, "date": "2009-05-02", "name": "Rose sown", "group": "flowers", "weight": 1},
+  {"id": 3, "date": "2010-09", "name": "Apple picked", "group": "trees", "weight": 2},
+  {"id": 4, "date": "2014-03-20", "name": "Sage sown", "group": "roots", "weight": 3},
+  {"id": 5, "date": "2014", "name": "Path laid", "group": "roots", "weight": 1},
+  {"id": 6, "date": "2015-06-11", "name": "Iris in flower", "group": "flowers", "weight": 4},
+  {"id": 7, "date": "2015-07-01", "name": "Beet dug up", "group": "roots", "weight": 1},
+  {"id": 8, "date": "2015-10-24", "name": "Hazel planted", "group": "trees", "weight": 2}
+ ],
+ "groups": [
+  {"id": "trees", "name": "Trees", "role": 1},
+  {"id": "flowers", "name": "Flowers", "role": 2},
+  {"id": "roots", "name": "Roots", "role": 3}
+ ]
+}
+</script>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/thread.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

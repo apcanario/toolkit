@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiselect: customers from a slow server</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/multiselect.css">
+
+<form>
+<div data-part="multiselect" data-el="multiselect" data-text="{count} picked" data-asks>
+<label data-el="label" for="customers">Customers</label>
+<input data-el="input" id="customers" type="text" autocomplete="off" required>
+<span data-el="count" hidden>0 picked</span>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<textarea data-el="value" name="customers" autocomplete="off" hidden></textarea>
+<p data-el="names" hidden></p>
+<p data-el="error" hidden>Pick one or more customers from the list</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+</ul>
+<div data-el="said"><p data-el="wait" hidden>Looking for customers…</p><p data-el="none" hidden>No customer has these letters</p></div>
+<div data-el="acts"><button type="button" data-el="all">Pick all of these</button> <button type="button" data-el="clear">Pick none</button></div>
+</div>
+</div>
+<button data-part="button">Make the report</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/multiselect.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// a server that needs a second. In an app: await fetch(`/customers?q=${encodeURIComponent(text)}`, { signal })
+const NAMES = ['Harbour School', 'Mill Bakery', 'Mill Press', 'North Clinic', 'North Library'];
+const find = (text, signal) => new Promise((done, stop) => {
+  setTimeout(() => done(NAMES.filter(name => name.toLowerCase().includes(text.toLowerCase()))), 1000);
+  signal.addEventListener('abort', () => stop(signal.reason));
+});
+document.querySelector('[data-part="multiselect"]').addEventListener('partchange', async ({ target, detail: { text, signal } }) => {
+  if (text === undefined) return;
+  const list = target.querySelector('[data-el="list"]');
+  let names = [], none = 'No customer has these letters';
+  try { names = await find(text, signal); } catch { none = 'The list did not come. Type again'; }
+  // a newer question came: this answer is old
+  if (signal.aborted) return;
+  list.replaceChildren(...names.map(name => Object.assign(document.createElement('li'), { textContent: name })));
+  for (const one of list.children) one.dataset.el = 'option';
+  target.querySelector('[data-el="none"]').textContent = none;
+  list.removeAttribute('aria-busy');
+});
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // one entry for each value
+  document.querySelector('[role="status"]').textContent = `Sent: ${new FormData(e.target).getAll('customers').join(' and ')}`;
+});
+</script>
+</body>
+</html>

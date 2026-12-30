@@ -1,0 +1,17 @@
+/* What the pads need to work, and where all of it is: the layout is the same in each look, a look draws on it. */
+/* a finger on the surface plays; beside it the page scrolls. What lies on the surface takes no touch: the surface has it all */
+:where([data-part="touch-pad"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="touch-pad"][data-el="touch-pad"] { box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 8px; height: 100%; padding: 12px !important; border: 0; }
+/* (a look says how much its tiles are padded, some of them again for a small phone: here that would move the surface) */
+[data-part="touch-pad"][data-el="touch-pad"]:has(> [data-el="chord"]) { grid-template-rows: 40px minmax(0, 1fr); }
+[data-part="touch-pad"] > [data-el="chord"] { box-sizing: border-box; min-width: 0; height: 40px; margin: 0; overflow: hidden; }
+[data-part="touch-pad"] > [data-el="surface"] { position: relative; inset: auto; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 0; overflow: hidden; touch-action: none; }
+[data-part="touch-pad"] [data-el="surface"] * { pointer-events: none; }
+[data-part="touch-pad"] [data-el="surface"] > [data-el="lane"] { position: absolute; box-sizing: border-box; left: 0; right: 0; bottom: calc(var(--from) * 100%); height: calc(var(--share) * 100%); margin: 0; transform: none; }
+/* the names and the numbers of a pad with no lanes: over what the fingers draw */
+[data-part="touch-pad"] [data-el="surface"] > :is([data-el="x-label"], [data-el="y-label"], .numbers) { position: absolute; z-index: 1; margin: 0; }
+[data-part="touch-pad"] [data-el="surface"] > [data-el="y-label"] { left: 12px; top: 11px; } [data-part="touch-pad"] [data-el="surface"] > [data-el="x-label"] { left: 12px; bottom: 11px; } [data-part="touch-pad"] [data-el="surface"] > .numbers { right: 12px; bottom: 11px; }
+/* the name of a lane is over the marks of the fingers too */
+[data-part="touch-pad"] [data-el="name"] { position: relative; z-index: 1; }
+/* the ranges are there for the keys and for a screen reader; the look draws the values, and the mark of the focus */
+:where([data-part="touch-pad"] :is([data-el="x"], [data-el="y"])) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }

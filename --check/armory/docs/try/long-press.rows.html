@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long press: two rows that can be held</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<style>
+[data-el="held"] { -webkit-touch-callout: none; user-select: none; display: block }
+</style>
+
+<button type="button" data-part="long-press" data-el="held">Letter to the bank</button>
+<button type="button" data-part="long-press" data-el="held">Order paper</button>
+<p role="status"></p>
+
+<script type="module">
+import './lib/long-press.js';
+import { mount } from './lib/core.js';
+
+const said = document.querySelector('[role="status"]');
+document.addEventListener('click', e => { if (e.target.matches('button')) said.textContent = `Open: ${e.target.textContent}`; });
+document.addEventListener('partchange', e => { if (e.detail.hold) said.textContent = `What to do with: ${e.target.textContent}`; });
+mount(document);
+</script>
+</body>
+</html>

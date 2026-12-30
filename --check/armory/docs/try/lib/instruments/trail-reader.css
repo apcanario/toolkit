@@ -1,0 +1,26 @@
+/* Where all of the trail reader is, the same in each look. The stage is the box round what stays (a list, a map) and the reader; it needs a height. In a narrow stage the reader comes from the foot and leaves the top of the list free, in a wide one it comes from the side. A look draws its ground, its edge, the arrow, the cross and the type of a page.
+   --reader-high: how much of a narrow stage the reader takes. --reader-wide: how wide it is at the side. */
+[data-el="stage"]:has(> [data-part="trail-reader"]) { --reader-high: 74%; --reader-wide: min(440px, 62%); position: relative; isolation: isolate; box-sizing: border-box; container-type: inline-size !important; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0; place-content: stretch; place-items: stretch; height: 100%; min-width: 0; padding: 0 !important; overflow: clip; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+[data-el="stage"]:has(> [data-part="trail-reader"]) > [data-el="beside"] { box-sizing: border-box; min-width: 0; min-height: 0; height: 100%; overflow: hidden auto; }
+/* what the reader covers can be scrolled free of it */
+[data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"] { scroll-padding-block-end: var(--reader-high); &::after { content: ""; display: block; height: var(--reader-high); } }
+:where([data-part="trail-reader"] button) { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+[data-part="trail-reader"][data-el="trail-reader"] { position: absolute; z-index: 1; inset: auto 0 0; box-sizing: border-box; height: var(--reader-high); min-width: 0; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); translate: 0 0; transition: translate .26s cubic-bezier(.2, .8, .2, 1), opacity .16s, display .26s allow-discrete; }
+[data-part="trail-reader"][data-el="trail-reader"][hidden] { translate: 0 100%; } @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { translate: 0 100%; } }
+[data-part="trail-reader"] > [data-el="top"] { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px; box-sizing: border-box; }
+[data-part="trail-reader"] :is([data-el="back"], [data-el="close"]) { box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; touch-action: manipulation; } [data-part="trail-reader"] [data-el="back"][aria-disabled="true"] { cursor: default; }
+[data-part="trail-reader"] [data-el="kind"] { min-width: 0; text-align: center; }
+[data-part="trail-reader"] > [data-el="body"] { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden auto; overscroll-behavior: auto; padding: 6px 20px 28px; }
+[data-part="trail-reader"] > [data-el="body"] > :first-child { margin-top: 0; }
+/* a finger needs more than the line of a link: the space over and under it is of the link too, and moves no line */
+[data-part="trail-reader"] a[data-el="link"] { padding-block: 11px; touch-action: manipulation; }
+[data-part="trail-reader"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (min-width: 600px) {
+  [data-part="trail-reader"][data-el="trail-reader"] { inset: 0 0 0 auto; inset-inline: auto 0; width: var(--reader-wide); height: 100%; }
+  [data-part="trail-reader"][data-el="trail-reader"][hidden] { translate: 100% 0; } [data-part="trail-reader"][data-el="trail-reader"][hidden]:dir(rtl) { translate: -100% 0; }
+  @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { translate: 100% 0; } [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]):dir(rtl) { translate: -100% 0; } }
+  [data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"] { scroll-padding-block-end: 0; padding-inline-end: var(--reader-wide); &::after { display: none; } }
+}
+[data-part="trail-reader"]:dir(rtl) [data-el="back"] > * { scale: -1 1; }
+@media (prefers-reduced-motion: reduce) { [data-part="trail-reader"][data-el="trail-reader"] { translate: 0 0 !important; transition-property: opacity, display; } [data-part="trail-reader"][data-el="trail-reader"][hidden] { opacity: 0; } @starting-style { [data-part="trail-reader"][data-el="trail-reader"]:not([hidden]) { opacity: 0; } } }
+@media print { [data-el="stage"]:has(> [data-part="trail-reader"]) { display: block; height: auto; overflow: visible; } [data-el="stage"]:has(> [data-part="trail-reader"]:not([hidden])) > [data-el="beside"], [data-part="trail-reader"] > [data-el="top"] { display: none; } [data-part="trail-reader"][data-el="trail-reader"] { position: static; display: block; width: auto; height: auto; } [data-part="trail-reader"] > [data-el="body"] { overflow: visible; } }

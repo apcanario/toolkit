@@ -1,0 +1,2 @@
+Eightbit Slim, Block, Tall and Great were drawn dot by dot for this repository (docs/plans/s14/letters.py; Tall and Great: docs/plans/s16/eightbit_letters.py). No other font was a source.
+They have the licence of the repository: see LICENSE at its root.

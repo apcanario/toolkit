@@ -1,0 +1,17 @@
+{
+  "part": "button",
+  "group": "actions",
+  "elements": { "button": "one button or a; it is the part. data-kind=\"main\" goes on, \"danger\" costs something, \"quiet\" is less than the rest; data-sign puts a sign before the words, or in the place of them. The drawing reads them, the library does not" },
+  "takes": {
+    "--button-move": "how the colours change under a hand and a press, as a transition of background, color and border-color: of the look. With none the time and the curve that the look has for all",
+    "--button-work": "how the point goes while it works, as an animation: of the look. With none it goes along the foot and back, --a-busy long"
+  },
+  "states": { "rest": "", "hover": ":hover", "focus": ":focus-visible", "pressed": ":active", "disabled": ":disabled, [aria-disabled=\"true\"]", "busy": "[aria-busy=\"true\"]", "on": "[aria-pressed=\"true\"]", "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more" },
+  "order": {"button": "as one reads: the main button first, above the others or at their left. The place of the group is the look's own"},
+  "events": { "click": "native", "partchange": "{on}, before the change; only with aria-pressed. preventDefault() leaves the state to the app" },
+  "types": { "partchange": ["{ on: boolean }"] },
+  "sets": ["aria-pressed"],
+  "controlled": "the app writes aria-pressed",
+  "front_draws": ["each state above in each mode", "a focus mark with 3:1 against the ground", "a hit area of 44 by 44 px or more", "text at 4.5:1", "no motion with prefers-reduced-motion other than opacity"],
+  "library_never": ["sets a style, a class or a size", "acts on pointerdown", "stops a native click"]
+}

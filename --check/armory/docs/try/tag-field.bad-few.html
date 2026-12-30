@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag field: three sizes behind a field</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/multiselect.css">
+<link rel="stylesheet" href="./lib/tag-field.css">
+
+<form>
+<div data-part="multiselect" data-el="multiselect">
+<label data-el="label" for="size">Size</label>
+<div data-part="tag-field" data-el="tag-field">
+<ul data-el="tags" aria-label="Sizes">
+<li data-part="tag" data-el="tag" data-value="s" hidden><span data-el="words">Small</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="m"><span data-el="words">Middle</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="l"><span data-el="words">Large</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+</ul>
+<input data-el="input" id="size" type="text" autocomplete="off">
+</div>
+<textarea data-el="value" name="size" autocomplete="off" hidden>m
+l</textarea>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="s">Small</li>
+<li data-el="option" data-value="m">Middle</li>
+<li data-el="option" data-value="l">Large</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>None</p></div>
+</div>
+</div>
+</form>
+
+<script type="module">
+import './lib/tag.js';
+import './lib/multiselect.js';
+import './lib/tag-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

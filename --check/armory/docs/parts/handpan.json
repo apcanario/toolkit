@@ -1,0 +1,197 @@
+{
+ "part": "handpan",
+ "group": "music",
+ "page": "parts/handpan.md",
+ "take": [
+  "handpan"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "draw/handpan-ink.js",
+  "draw/ink.js",
+  "instruments/frames.js",
+  "instruments/handpan.js",
+  "strokes.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/handpan.css"
+ ],
+ "import": "import { isStill, wear, play } from './lib/instruments/handpan.js';",
+ "contract": {
+  "part": "handpan",
+  "group": "music",
+  "source": "https://github.com/apcanario/esc at 93614ef, engine/main.js: buildPan(), flash(), and the listeners that set `down`",
+  "elements": {
+   "handpan": "any element with an aria-label; it is the part",
+   "field": "button, one for each note, low to high. value: what the app hears. data-centre: the one in the middle. data-turn: its own way round from the foot, in turns, when the app does not want the order of the instrument. aria-keyshortcuts: a key that hits it while the focus is in the part",
+   "tuning": "optional: the name of the scale",
+   "note, octave": "the words of a field: they are its name"
+  },
+  "layout": "handpan.css, the same in each look. data-room=\"none\" on the part: no room round the pan, it is as large as its box and in the middle of it; without that there are 52 px over and under it, for the name of the scale, and 20 px at the sides. The places, the sizes and the order of the fields belong to the part. A field never moves, grows or shrinks. A look draws beside the fields: data-pan on a child gives it the box of the pan, under them; data-pan=\"over\" over them, with no touch",
+  "states": {
+   "rest": "",
+   "hit": "data-hit=\"hand\" on the field, or \"app\" for a note that the app plays, with --strength, 0 to 1. It goes after data-ring seconds of the part (1.4)",
+   "down": "data-down on the field: a finger or a key is on it",
+   "focus": "field:focus-visible",
+   "off": "field:disabled, or aria-disabled=\"true\""
+  },
+  "events": {
+   "partchange": "{ value, strength, at: { x, y }, by, item } in the task of the input, before the hit is shown; preventDefault() keeps it from the screen. by: hand, slide, key or click (a screen reader). at: -1 to 1 from the centre of the field. strength: .8, a slide .75, a pen as hard as it presses"
+  },
+  "types": {
+   "names": {
+    "HandpanNote": "{ strength: number, at?: { x: number, y: number }, by: string, time: number }",
+    "HandpanField": "{ el: HTMLElement, note: HandpanNote | undefined, level: number, down: boolean }",
+    "HandpanLook": "{ hit?(field: HTMLElement, note: HandpanNote, still: boolean): void, frame?(part: Element, fields: HandpanField[], still: boolean, now: number): unknown }"
+   },
+   "partchange": [
+    "{ value: string, strength: number, at: { x: number, y: number }, by: 'hand' | 'slide' | 'key' | 'click', item: HTMLElement }"
+   ],
+   "calls": {
+    "play": "(part: Element, value: string | Element, strength?: number) => void",
+    "wear": "(part: Element, look: HandpanLook) => () => void",
+    "isStill": "(part: Element) => boolean"
+   }
+  },
+  "calls": {
+   "play(part, value, strength)": "a note of the app itself: drawn, and no event",
+   "wear(part, look)": "the drawing of a look: { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame",
+   "isStill(part)": "less motion: the system, or data-still on the part"
+  },
+  "keys": {
+   "Tab": "one stop",
+   "ArrowRight, ArrowUp": "the next note up",
+   "ArrowLeft, ArrowDown": "the next note down",
+   "Home, End": "the lowest, the highest",
+   "Enter, Space": "hits; held it does not repeat"
+  },
+  "sets": [
+   "role=\"group\", when the app has no other",
+   "tabindex of the fields",
+   "--turn and --rank on a field, --fields on the part"
+  ],
+  "controlled": "data-controlled: the library shows no hit; the app calls play() in its listener",
+  "front_draws": [
+   "the material of the fields and of the pan, with no place and no size of its own",
+   "a hit, quiet: at its field, thin, gone soon; with eight notes in a second and with five fingers each name can be read",
+   "a note of the app, where it is another thing than a hand",
+   "a finger that is down",
+   "a focus mark with 3:1",
+   "off",
+   "all of it with less motion: nothing goes from place to place"
+  ],
+  "library_never": [
+   "makes a sound or knows a note",
+   "makes a node",
+   "runs a frame when nothing sounds"
+  ]
+ },
+ "guide": {
+  "part": "handpan",
+  "is": "A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.",
+  "use_when": [
+   {
+    "say": "a person plays the notes of one scale by hand",
+    "seen": "esc engine/main.js: buildPan(), eight fields round the low note, and touch() for a hit, at 93614ef"
+   },
+   {
+    "say": "the app plays too, and shows its notes on the same fields",
+    "seen": "esc engine/main.js: flash(), which hit() calls for a note of the app and for a touch, at 93614ef"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a person sets a value",
+    "instead": "dial",
+    "why": "a hit has no value that stays"
+   },
+   {
+    "say": "a person drags for two values at once",
+    "instead": "touch-pad",
+    "why": "a field says where a hit landed; it holds no value that stays"
+   },
+   {
+    "say": "the fields are choices of a form",
+    "instead": "choice",
+    "why": "a hit is not a choice: nothing stays chosen"
+   },
+   {
+    "say": "a person types a number",
+    "instead": "field",
+    "why": "a form wants a value that one can read and correct"
+   },
+   {
+    "say": "there are more than twelve notes, at any size of the pan",
+    "instead": "none",
+    "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another component, and the library does not have it"
+   },
+   {
+    "say": "a person plays runs of notes with one finger that slides, and need not aim",
+    "instead": "bands",
+    "why": "the places of the round pan are for single hits; the strip has wide fields in the order of the notes"
+   }
+  ],
+  "app_gives": [
+   "the sound: the library makes none. In the listener of partchange, play the note of e.detail.value (what you wrote on the field) at e.detail.strength (0 to 1)",
+   "the notes, low to high, as buttons with a value and a name",
+   "a name for the instrument with its scale (aria-label)",
+   "a place with a height: the pan fills it, and with none it is not seen",
+   "a way to wake the sound: a hit comes when the finger goes down, and a phone lets a page sound when it goes up. The first example does it; engines/sound-start is the same for an app",
+   "for notes that the app plays itself: the call play() of the contract. It shows the note and sends no partchange, so nothing sounds two times"
+  ],
+  "words": [
+   "a field has the name of its note and its octave: they are what a screen reader says",
+   "no word in a field other than its name"
+  ],
+  "examples": [
+   {
+    "name": "nine notes with a tone for each",
+    "good": true,
+    "markup": "handpan.sound.html",
+    "why": "the bare markup and some lines that make a tone: it sounds when it is copied"
+   },
+   {
+    "name": "a number pad made of a handpan",
+    "good": false,
+    "markup": "handpan.bad-numbers.html",
+    "why": "round buttons with digits are not a handpan: a form wants a field"
+   }
+  ],
+  "access": [
+   "each field is a native button with its note as its name, so a switch or a screen reader can play it",
+   "the keyboard stops one time at the instrument, and each field can be reached and hit from there. A field can have a key of its own: the app names it in aria-keyshortcuts, the library hears it",
+   "in some themes a ring leaves the field that was hit; with less motion a hit is light only"
+  ],
+  "limits": [
+   "under 288 by 340 px a field is smaller than 48 px, and a finger hits the wrong one",
+   "a finger on the pan does not scroll the page: leave room beside it on a phone",
+   "the delay of the sound on a phone is the app's and is not measured here",
+   "no person has played it with a screen reader on a phone, where a tap is two taps"
+  ],
+  "related": [
+   "touch-pad",
+   "dial"
+  ],
+  "status": {
+   "state": "done",
+   "since": "b9ce488",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "nine notes with a tone for each",
+   "good": true,
+   "page": "try/handpan.sound.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/handpan.css\">\n\n<div style=\"height: 360px\">\n<div data-part=\"handpan\" data-el=\"handpan\" aria-label=\"Handpan, D Kurd\">\n<p data-el=\"tuning\">D Kurd</p>\n<button data-el=\"field\" data-centre type=\"button\" value=\"50\" aria-keyshortcuts=\"1\"><span data-el=\"note\">D</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"57\" aria-keyshortcuts=\"2\"><span data-el=\"note\">A</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"58\" aria-keyshortcuts=\"3\"><span data-el=\"note\">B♭</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"60\" aria-keyshortcuts=\"4\"><span data-el=\"note\">C</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"62\" aria-keyshortcuts=\"5\"><span data-el=\"note\">D</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"64\" aria-keyshortcuts=\"6\"><span data-el=\"note\">E</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"65\" aria-keyshortcuts=\"7\"><span data-el=\"note\">F</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"67\" aria-keyshortcuts=\"8\"><span data-el=\"note\">G</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"69\" aria-keyshortcuts=\"9\"><span data-el=\"note\">A</span><span data-el=\"octave\">4</span></button>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/instruments/handpan.js';\nimport { mount } from './lib/core.js';\n\nconst pan = document.querySelector('[data-part=\"handpan\"]'), sound = new AudioContext();\n// a phone lets a page sound when a finger goes up, not when it comes down\naddEventListener('pointerup', () => sound.resume());\npan.addEventListener('partchange', e => {\n  sound.resume();\n  const { value, strength } = e.detail, pitch = 440 * 2 ** ((value - 69) / 12), start = sound.currentTime;\n  // three tones over each other, each softer and shorter than the one before: steel that is struck\n  for (const [times, level, seconds] of [[1, 0.3, 3], [2, 0.12, 2], [3, 0.08, 1.2]]) {\n    const tone = new OscillatorNode(sound, { frequency: pitch * times }), fade = new GainNode(sound, { gain: 0 });\n    fade.gain.setValueAtTime(0, start);\n    fade.gain.linearRampToValueAtTime(level * strength, start + 0.005);\n    fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);\n    tone.connect(fade).connect(sound.destination);\n    tone.start(start);\n    tone.stop(start + seconds);\n  }\n});\nmount(document);\n</script>"
+  },
+  {
+   "name": "a number pad made of a handpan",
+   "good": false,
+   "page": "try/handpan.bad-numbers.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/handpan.css\">\n\n<div style=\"height: 360px\">\n<div data-part=\"handpan\" data-el=\"handpan\" aria-label=\"Phone number\">\n<button data-el=\"field\" data-centre type=\"button\" value=\"0\"><span data-el=\"note\">0</span><span data-el=\"octave\">+</span></button>\n<button data-el=\"field\" type=\"button\" value=\"1\"><span data-el=\"note\">1</span><span data-el=\"octave\"></span></button>\n<button data-el=\"field\" type=\"button\" value=\"2\"><span data-el=\"note\">2</span><span data-el=\"octave\">ABC</span></button>\n<button data-el=\"field\" type=\"button\" value=\"3\"><span data-el=\"note\">3</span><span data-el=\"octave\">DEF</span></button>\n<button data-el=\"field\" type=\"button\" value=\"4\"><span data-el=\"note\">4</span><span data-el=\"octave\">GHI</span></button>\n<button data-el=\"field\" type=\"button\" value=\"5\"><span data-el=\"note\">5</span><span data-el=\"octave\">JKL</span></button>\n<button data-el=\"field\" type=\"button\" value=\"6\"><span data-el=\"note\">6</span><span data-el=\"octave\">MNO</span></button>\n<button data-el=\"field\" type=\"button\" value=\"7\"><span data-el=\"note\">7</span><span data-el=\"octave\">PQRS</span></button>\n<button data-el=\"field\" type=\"button\" value=\"8\"><span data-el=\"note\">8</span><span data-el=\"octave\">TUV</span></button>\n<button data-el=\"field\" type=\"button\" value=\"9\"><span data-el=\"note\">9</span><span data-el=\"octave\">WXYZ</span></button>\n</div>\n</div>\n<p>Number: <output></output></p>\n\n<script type=\"module\">\nimport './lib/instruments/handpan.js';\nimport { mount } from './lib/core.js';\n\n// a slide types too, nothing takes a digit back, and no form sends the number\ndocument.querySelector('[data-part=\"handpan\"]').addEventListener('partchange', e => { document.querySelector('output').value += e.detail.value; });\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"handpan\" data-el=\"handpan\" aria-label=\"Handpan, D Kurd\">\n<p data-el=\"tuning\">D Kurd</p>\n<button data-el=\"field\" data-centre type=\"button\" value=\"50\" aria-keyshortcuts=\"1\"><span data-el=\"note\">D</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"57\" aria-keyshortcuts=\"2\"><span data-el=\"note\">A</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"58\" aria-keyshortcuts=\"3\"><span data-el=\"note\">B♭</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"60\" aria-keyshortcuts=\"4\"><span data-el=\"note\">C</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"62\" aria-keyshortcuts=\"5\"><span data-el=\"note\">D</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"64\" aria-keyshortcuts=\"6\"><span data-el=\"note\">E</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"65\" aria-keyshortcuts=\"7\"><span data-el=\"note\">F</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"67\" aria-keyshortcuts=\"8\"><span data-el=\"note\">G</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"69\" aria-keyshortcuts=\"9\"><span data-el=\"note\">A</span><span data-el=\"octave\">4</span></button>\n</div>"
+}

@@ -1,0 +1,7 @@
+/* scifi, the radar: one turn is one bar, one ring is one voice. A dot is white and draws a heavy arc behind it; when it sounds, a red ring closes on it. The hand of the clock is red. A mark is a small ring: open is off, heavy with a core and a white line to the middle is on.
+   From the parts of this look: ../components.css, "a lamp" (open and closed), "Tabs" (the ring of a day with its ticks). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid var(--rest); background: var(--air); mask: conic-gradient(from 12deg, #000 156deg, transparent 0 180deg, #000 0 336deg, transparent 0); }
+.mk[aria-pressed="true"]::before { inset: 3px; border: 4px solid var(--live); background: radial-gradient(circle, var(--hi) 3px, var(--air) 3.500px); mask: none; box-shadow: 0 0 9px 1px var(--halo); }
+.mk:focus-visible { outline: 2px solid var(--hi); outline-offset: -3px; border-radius: 50%; }
+.air[aria-disabled="true"] { opacity: .45; }

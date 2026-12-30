@@ -1,0 +1,11 @@
+/* The layout of several notes, one for all looks: the newest on top, the rest folded under one button, and with all of them open the list scrolls in its own box. No colour, no size: a look gives them and says where the box stands. :where() has no weight, so one class of a look wins. */
+:where([data-part="several-notes"] > [data-el="box"]) { position: fixed; margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; }
+/* it is a row of its own only while it is open, so a look cannot show it by mistake. It ends under the top of the window and over what the page keeps free at its foot */
+:where([data-part="several-notes"]) > [data-el="box"]:popover-open { display: flex; flex-direction: column; max-height: calc(100dvh - var(--foot, 0px) - 48px); }
+:where([data-part="several-notes"] [data-el="list"]) { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; list-style: none; }
+:where([data-part="several-notes"] [data-el="note"]) { display: flex; align-items: center; }
+:where([data-part="several-notes"] [data-el="note"] > [data-el="text"]) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="several-notes"] [data-el="note"] > button, [data-part="several-notes"] [data-el="rest"]) { flex: none; }
+[data-part="several-notes"] [data-el="note"][data-folded] { display: none; }
+/* heard and not seen */
+[data-part="several-notes"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

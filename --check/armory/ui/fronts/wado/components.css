@@ -1,0 +1,259 @@
+/* wado: the handbook of a karate student. Night-green ground, tiles with two faint colours that meet, a hairline that fades at both ends, waves behind.
+   What makes it karate: the belts of the grades, the terms in Japanese, a red sun, the feet of a stance. A hand gets a spring and a sheen.
+   From the app's index.html; the class names are the app's own where it has the part. The tokens: design/ (front_tokens.py).
+   The kanji are the app's or its terms: hajime (start), gedan, chudan, jodan (low, mid, high). They are drawing: nobody hears them. */
+@font-face { font-family: "wado/DM Sans"; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/DM Sans"; font-weight: 700; font-display: swap; src: url(fonts/dm-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/DM Sans"; font-weight: 800; font-display: swap; src: url(fonts/dm-sans-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Space Mono"; font-weight: 400; font-display: swap; src: url(fonts/space-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Space Mono"; font-weight: 700; font-display: swap; src: url(fonts/space-mono-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Noto Serif JP"; font-weight: 700; font-display: swap; src: url(fonts/noto-serif-jp-kanji-700-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+h2, h3, p, ul { margin: 0; padding: 0; }
+i { font-style: normal; }
+button { font: inherit; color: inherit; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; }
+
+/* A tile of the home: a faint colour at the top left, another at the foot */
+.tile, .drawer, .note { font: 400 16px/1.5 var(--sans); color: var(--text-primary); --c: var(--accent); --d: transparent; --gold-ink: color-mix(in srgb, var(--accent-gold) 72%, var(--text-primary)); --fade: linear-gradient(90deg, transparent, var(--border-active) 20% 80%, transparent); }
+.tile { --side: 12px; container-type: size; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow: hidden; border: 1px solid var(--border-active); border-radius: var(--tile-radius);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent) 0%, transparent 46%), linear-gradient(340deg, color-mix(in srgb, var(--d) 9%, transparent) 0%, transparent 50%), var(--surface-bg); }
+.red { --c: var(--accent-red); } .gold { --c: var(--accent-gold); } .blue { --c: color-mix(in srgb, var(--accent-blue) 72%, var(--text-primary)); } .aqua { --c: var(--accent-teal); }
+.gold.aqua { --c: var(--accent-gold); --d: var(--accent-teal); } .aqua2 { --d: var(--accent-aqua); } .red2 { --d: var(--accent-red); }
+.bare { padding: 0; border: 0; border-radius: 0; background: none; }
+.waves { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--text-primary); stroke-width: 1.6; opacity: .13; pointer-events: none; }
+/* a kanji as the app's ghost: large, set in Mincho, behind the words */
+.hajime::after, .levels::before, .page::after, .expand-head::after, .technique::before { font-family: var(--kanji); font-weight: 700; line-height: 1; letter-spacing: 0; pointer-events: none; }
+
+/* ---- Type ---- */
+.title, .huge, .count { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+.huge, .title { color: transparent; background: linear-gradient(135deg, var(--text-primary) 40%, color-mix(in srgb, var(--c) 55%, var(--text-primary))); background-clip: text; -webkit-background-clip: text; }
+.eyebrow, .rank, .time, .tab, .back, .pill, .small { font-family: var(--mono); font-weight: 700; }
+.eyebrow { font-size: 12px; line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+.body { font-size: clamp(14px, 8.6cqw, 17px); line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+.small { font-size: 12px; line-height: 1.5; font-weight: 400; color: var(--text-secondary); }
+
+/* ---- Button. Start is the word that begins a bout, with its kanji; the pills are the filters of the library; Play is the red sun over its line ---- */
+.hajime { position: relative; flex: none; height: clamp(56px, 34cqh, 88px); padding: 0 16px; overflow: hidden; border-radius: var(--tile-radius); font-size: clamp(20px, 13cqw, 30px); font-weight: 800; letter-spacing: -.01em; text-align: left; color: var(--on-accent); background: var(--accent); transition: scale var(--spring-time) var(--spring); }
+.hajime::after { content: "\59CB" / ""; position: absolute; right: 10px; top: 50%; translate: 0 -52%; font-size: min(30cqw, 22cqh, 76px); opacity: .42; }
+/* the sheen of the app's tiles */
+.hajime::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .3) 50%, transparent 60%); translate: -120% 0; }
+.two, .pills { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.pill { min-height: var(--hit); padding: 0 4px; font-size: 13px; white-space: nowrap; color: var(--text-secondary); background: color-mix(in srgb, var(--surface-bg) 60%, transparent); border: 1px solid var(--border-active); border-radius: 14px; transition: scale var(--spring-time) var(--spring); }
+.pill[aria-pressed="true"] { color: var(--text-primary); border: 2px solid var(--accent-ink); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.rise { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
+/* the horizon is a drawing, not a place to tap: the line that fades at both ends. It keeps clear of the ring, so nobody takes the two for a slider. It is red while it plays */
+.horizon { --hole: linear-gradient(90deg, #000 calc(50% - 28px), transparent 0 calc(50% + 28px), #000 0); position: relative; flex: 1; display: grid; place-items: center; }
+.horizon::before { content: ""; position: absolute; inset: 50% calc(-1 * var(--side)) auto; height: 1px; translate: 0 -50%; background: var(--fade); -webkit-mask: var(--hole); mask: var(--hole); pointer-events: none; }
+.horizon:has(> [aria-pressed="true"])::before { height: 2px; background: linear-gradient(90deg, transparent, var(--accent-ink) 20% 80%, transparent); }
+.disc { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent-ink); color: var(--accent-ink); background: var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
+.tri, .bars { grid-area: 1 / 1; width: 15px; height: 16px; background: currentColor; }
+.tri { margin-left: 3px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.bars { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.rise:not([aria-pressed="true"]) .bars, .rise[aria-pressed="true"] .tri { visibility: hidden; }
+.rise[aria-pressed="true"] .disc { color: var(--on-accent); background: var(--accent); }
+/* a press gives way and springs back */
+:is(.hajime, .pill, .level, .menu, .tie):active:not(:disabled) { scale: .94; transition-duration: 80ms; filter: brightness(1.25); }
+.pill:active:not(:disabled) { border-color: var(--text-primary); color: var(--text-primary); }
+.rise:active:not(:disabled) .disc { scale: .84; border-color: var(--text-primary); transition-duration: 80ms; }
+.rise:active:not(:disabled, [aria-pressed="true"]) .disc { color: var(--text-primary); }
+:is(.hajime, .pill, .level, .tab, .menu, .tie, .search):disabled { cursor: default; opacity: .6; }
+:is(.hajime, .pill, .menu, .tie)[aria-disabled="true"], .rise:disabled { cursor: default; opacity: .6; }
+:is(.hajime, .pill, .menu, .tie)[aria-busy="true"] { cursor: progress; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.rise[aria-busy="true"] .disc { border-style: dotted; }
+@media (hover: hover) {
+  .hajime:hover:not(:disabled)::before { translate: 120% 0; transition: translate .7s ease; }
+  :is(.hajime, .level, .menu, .tie):hover:not(:disabled) { filter: brightness(1.12); }
+  :is(.pill, .level, .search):hover:not(:disabled) { border-color: var(--text-secondary); }
+  .rise:hover:not(:disabled) .disc { scale: 1.12; }
+  .back:hover:not([aria-disabled="true"]) { background-size: 100% 2px; } .tab:hover:not(:disabled) { color: var(--text-primary); }
+  .back:hover:not([aria-disabled="true"]) .arrow { translate: 4px 0; } .back:hover:not([aria-disabled="true"]) .left { translate: -4px 0; }
+  .line:hover:not(:disabled) .sky { border-color: var(--text-primary); }
+  .expand-head:hover .chev { translate: 0 3px; }
+}
+:is(button, .search, .expand-head):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.rise:focus-visible { outline-offset: 0; border-radius: 50%; }
+.hajime:focus-visible { outline: 3px solid var(--on-accent); outline-offset: -5px; }
+:is(.tab, .expand-head, .back):focus-visible { outline-offset: -4px; border-radius: 8px; }
+.line:focus-visible { outline: 1px solid transparent; outline-offset: -1px; } .line:focus-visible::before { content: ""; position: absolute; inset: 3px -6px; border: 2px solid var(--accent-ink); border-radius: 8px; } /* beside the word, not through it */
+
+/* ---- Choice: the three heights of a technique, gedan, chudan and jodan. The chosen one ties on its belt, as the card of a grade, and
+   its kanji stands over it, as the kanji of a page does ---- */
+.levels { position: relative; flex: 1; display: grid; grid-template: minmax(0, 1fr) 48px / repeat(3, 1fr); gap: 6px; }
+.levels::before { grid-column: 1 / -1; place-self: center; font: 700 min(48cqw, 100cqh - 110px, 150px)/1 var(--kanji); color: var(--c); opacity: .5; pointer-events: none; }
+.levels:has(> :nth-child(1)[aria-checked="true"])::before { --c: var(--accent-gold); content: "\4E0B" / ""; justify-self: start; } .levels:has(> :nth-child(2)[aria-checked="true"])::before { --c: var(--accent-teal); content: "\4E2D" / ""; } .levels:has(> :nth-child(3)[aria-checked="true"])::before { --c: var(--accent-ink); content: "\4E0A" / ""; justify-self: end; }
+.level { --c: var(--accent-gold); position: relative; display: grid; place-items: center; min-height: 48px; padding: 7px 0 0; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text-secondary); border: 1px solid var(--border-active); border-radius: 10px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 60%), var(--surface-bg); transition: scale var(--spring-time) var(--spring); }
+.level:nth-child(2) { --c: var(--accent-teal); } .level:nth-child(3) { --c: var(--accent-ink); }
+.level::after { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: var(--c); scale: 0 1; transition: scale var(--spring-time) var(--spring); }
+.level[aria-checked="true"] { color: var(--text-primary); border-color: var(--c); background: linear-gradient(170deg, color-mix(in srgb, var(--c) 38%, transparent), transparent 90%), var(--surface-bg); }
+.level[aria-checked="true"]::after { scale: 1 1; }
+
+/* ---- Switch, drawn for the gallery: the sun and the moon of the theme button. A ring that is empty; it goes over and is the sun ---- */
+/* three rows of one height, with the lines at the thirds of the tile */
+.lines { gap: 0; padding-block: 0; justify-content: space-around; }
+.line { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 2px; font-size: clamp(16px, 9.5cqw, 21px); font-weight: 700; text-align: start; overflow-wrap: anywhere; }
+.line + .line::after { content: ""; position: absolute; inset: calc((100cqh - 144px) / -6) 0 auto; height: 1px; background: var(--fade); pointer-events: none; }
+.sky { flex: none; position: relative; width: 48px; height: 28px; border: 1px solid var(--text-dim); border-radius: 8px; background: var(--bg); overflow: hidden; transition: background-color .3s ease; }
+.moon { position: absolute; left: 5px; top: 5px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-secondary); transition: translate var(--spring-time) var(--spring), scale var(--spring-time) var(--spring); }
+.line[aria-checked="true"] .sky { border-color: var(--accent-ink); background-color: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.line[aria-checked="true"] .moon { translate: 20px 0; border-color: var(--accent-ink); background: var(--accent-ink); }
+.line:active:not(:disabled) .moon { scale: 1.4 .75; transition-duration: 80ms; }
+.line:disabled { color: var(--text-dim); cursor: default; } .line:disabled .sky { opacity: .5; }
+
+/* ---- Slider, drawn for the gallery: the way from the white belt to the black one, the bar over the grades. The thumb is the knot, and the light takes the colour of the belt ---- */
+.journey { --p: calc(var(--at) * (100% - 44px) + 22px); flex: 1; display: grid; grid-template-rows: auto 1fr 44px; }
+.journey > .eyebrow, .journey > .huge { position: relative; }
+.aura { position: absolute; inset: 0; opacity: .34; background: linear-gradient(90deg, var(--belt-white), var(--accent-gold), var(--accent-orange), var(--accent-teal), var(--belt-blue), var(--belt-red), var(--belt-brown), var(--text-dim)) calc(var(--at) * 100%) 0 / 800% 100%; -webkit-mask: radial-gradient(90% 120% at 100% 0%, #000, transparent 70%); mask: radial-gradient(90% 120% at 100% 0%, #000, transparent 70%); }
+.huge { align-self: center; justify-self: start; font-size: min(36cqw, 48cqh, 128px); line-height: 1; }
+.belts { grid-area: 3 / 1; position: relative; align-self: center; display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; height: 22px; }
+.belts i { border: 1px solid var(--border-active); background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(0, 0, 0, .2) 4px 5px), var(--b); }
+.belts i:nth-child(1) { --b: var(--belt-white); border-radius: 4px 0 0 4px; } .belts i:nth-child(2) { --b: var(--accent-gold); } .belts i:nth-child(3) { --b: var(--accent-orange); } .belts i:nth-child(4) { --b: var(--accent-teal); }
+.belts i:nth-child(5) { --b: var(--belt-blue); } .belts i:nth-child(6) { --b: var(--belt-red); } .belts i:nth-child(7) { --b: var(--belt-brown); } .belts i:nth-child(8) { --b: color-mix(in srgb, var(--belt-black) 82%, var(--text-dim)); border-radius: 0 4px 4px 0; border-color: var(--text-dim); }
+/* what is still to come is a thin line of belts: each keeps its colour, because the colour is the grade */
+.belts { clip-path: polygon(0 0, var(--p) 0, var(--p) 34%, 100% 34%, 100% 66%, var(--p) 66%, var(--p) 100%, 0 100%); }
+.knot { -webkit-appearance: none; appearance: none; grid-area: 3 / 1; position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.knot::-webkit-slider-runnable-track { height: 44px; }
+.knot::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border: 8px solid transparent; border-width: 3px 11px; border-radius: 17px; background: linear-gradient(118deg, transparent 47%, var(--bg) 47% 52%, transparent 52%) padding-box, linear-gradient(var(--logo-body), var(--logo-body)) padding-box; filter: drop-shadow(0 0 0 var(--bg)) drop-shadow(0 2px 5px rgba(0, 0, 0, .5)); transition: scale var(--spring-time) var(--spring); }
+.knot::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 8px solid transparent; border-width: 5px 8px; border-radius: 16px; background: linear-gradient(var(--logo-body), var(--logo-body)) padding-box; }
+.knot:active:not(:disabled)::-webkit-slider-thumb { scale: 1.2 .9; }
+.knot:disabled { cursor: default; opacity: .4; }
+.knot:focus-visible { outline: 1px solid transparent; outline-offset: -1px; border-radius: 12px; } .knot:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent-ink); outline-offset: -3px; } .knot:focus-visible::-moz-range-thumb { outline: 3px solid var(--accent-ink); }
+
+/* ---- Tabs, drawn for the gallery: each page with its kanji as the app's pages have (thursday, week, year), and the line of the app's links that grows under the chosen name ---- */
+.page { position: relative; flex: 1; min-height: 0; padding: 4px 2px; }
+.page::after { position: absolute; right: -4px; bottom: -8px; font-size: min(44cqw, 62cqh, 170px); color: var(--c); opacity: .5; }
+.day::after { content: "\6728" / ""; } .week::after { content: "\9031" / ""; } .year::after { content: "\5E74" / ""; }
+.day { --c: var(--accent-gold); } .week { --c: var(--accent-teal); } .year { --c: var(--accent-ink); }
+.page .title { font-size: min(16cqw, 27cqh, 56px); }
+.page > * { position: relative; z-index: 1; }
+.tabs { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 -12px -12px; background: var(--bg-glass); border-top: 1px solid var(--border-active); }
+.tab { min-height: var(--hit); font-size: 13px; color: var(--text-secondary); }
+.tab, .back { background: linear-gradient(var(--accent), var(--accent)) center bottom / 0 3px no-repeat; transition: background-size .3s ease; }
+.tab[aria-selected="true"] { color: var(--accent-ink); background-size: 100% 3px; }
+/* a press is grey, and the line comes when it is chosen */
+.tab:active:not(:disabled) { color: var(--text-primary); background-color: color-mix(in srgb, var(--text-primary) 13%, transparent); }
+
+/* ---- Sheet: the drawer of the app. It comes from the left, of glass, over a dark that blurs. In its cell, the first screen: a sun over water in a ring, the two lights ---- */
+.hero { align-items: center; background: radial-gradient(80% 70% at 30% 28%, color-mix(in srgb, var(--accent-red) 34%, transparent), transparent), radial-gradient(80% 60% at 86% 88%, color-mix(in srgb, var(--accent-teal) 34%, transparent), transparent), var(--bg-card); }
+.emblem { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 240px; }
+.dove { fill: var(--logo-body); } .sun { fill: var(--accent-red); transform-origin: 400px 260px; transition: scale var(--spring-time) var(--spring); }
+.hero:has(.menu:is(:hover, :active, :focus-visible)) .sun { scale: 1.12; }
+.menu, .tie { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; font-size: 16px; font-weight: 700; white-space: nowrap; color: var(--text-primary); background: var(--bg-glass); border: 1px solid var(--text-dim); border-radius: var(--tile-radius); transition: scale var(--spring-time) var(--spring); }
+.burger { order: -1; width: 18px; height: 12px; background: linear-gradient(currentColor 2px, transparent 0) 0 0 / 100% 5px; }
+.drawer[open] { display: flex; flex-direction: column; }
+.drawer { position: fixed; inset: 0 auto 0 0; width: min(86vw, 400px); height: 100%; max-width: none; max-height: none; margin: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); overflow-y: auto; overscroll-behavior: contain; border: 0; border-right: 1px solid var(--border-active); background: radial-gradient(90% 40% at 0% 0%, var(--accent-red-glow), transparent), var(--surface-bg); }
+.drawer[open] { transition: transform var(--drawer-time) ease-out; }
+@starting-style { .drawer[open] { transform: translateX(-100%); } }
+.drawer::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.brand { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 20px; background: var(--surface-bg); border-bottom: 1px solid var(--border-active); }
+.sun-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-red); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-red) 20%, transparent); }
+.brand-name { flex: 1; font: 700 20px/1.2 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--accent-ink); }
+.back { min-width: var(--hit); min-height: var(--hit); padding: 0 6px; font-size: 14px; color: var(--accent-ink); }
+.back:active:not([aria-disabled="true"]) { color: var(--text-primary); background-size: 100% 3px; }
+.nav::after { content: "\4E0A\4E2D\4E0B" / ""; justify-self: end; align-self: end; margin-top: 20px; font: 700 min(19vw, 84px)/1 var(--kanji); letter-spacing: .08em; color: var(--text-primary); opacity: .1; }
+.nav { flex: 1; grid-template-rows: repeat(4, auto) 1fr; display: grid; gap: 14px; padding: 24px 20px; }
+.nav .body { font-size: 17px; } .nav .eyebrow { margin-top: 8px; color: var(--accent-ink); } .nav .hajime { height: 76px; margin-top: 8px; font-size: 22px; }
+.go::after { content: "\6B69" / ""; font-size: 72px; }
+.search { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 50px; padding: 0 14px; font: 400 17px/1.2 var(--sans); color: var(--text-primary); background: linear-gradient(160deg, var(--accent-red-faint), transparent 40%), var(--bg-code); border: 1px solid var(--text-dim); border-radius: var(--tile-radius); caret-color: var(--accent); }
+.search:read-only:not(:disabled) { border-style: dashed; }
+
+/* ---- Disclosure: the card of a drill: its name, its term in red, and what is in it under a line that fades ---- */
+.expand { position: relative; flex: none; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-active); border-radius: var(--tile-radius); background: linear-gradient(160deg, color-mix(in srgb, var(--accent-red) 10%, transparent), transparent 50%), var(--surface-bg); }
+.expand[open] { flex: 1; border-color: color-mix(in srgb, var(--accent) 60%, var(--border-active)); background: linear-gradient(160deg, color-mix(in srgb, var(--accent-red) 20%, transparent), transparent 60%), var(--surface-bg); }
+.tile > .expand:not([open]):has(+ .expand:not([open])), .expand:not([open]) + .expand:not([open]) { flex: 1; }
+.expand-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 9px; min-height: 52px; height: 100%; padding: 0 14px; font-size: clamp(17px, 10cqw, 22px); font-weight: 700; list-style: none; cursor: pointer; user-select: none; }
+.expand[open] .expand-head { height: auto; flex: none; background: linear-gradient(90deg, transparent, var(--border-active), transparent) bottom / 100% 1px no-repeat; }
+.expand-head::-webkit-details-marker { display: none; }
+.expand-head::after { content: "\97F3" / ""; grid-area: 1 / 2; font-size: .86em; color: var(--accent-ink); }
+.on2 .expand-head::after { content: "\52D5" / ""; }
+.chev { grid-area: 1 / 3; justify-self: end; width: 10px; height: 10px; margin: -5px 3px 0 0; border: solid var(--text-secondary); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s ease, translate .2s ease; }
+.expand[open] .chev { rotate: 225deg; margin-top: 5px; }
+.expand-head:active { color: var(--accent-ink); background-color: var(--accent-red-faint); }
+.expand > .body { padding: 9px 14px; font-size: clamp(14px, min(9cqw, 10cqh), 21px); line-height: 1.36; }
+
+/* ---- Pager, drawn for the gallery: the feet of the chart of stances. One step for each page; the step that one is on is red ---- */
+.walk { flex: 1; display: grid; grid-template: 1fr 44px / 44px 1fr 44px; }
+.path { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; justify-items: center; }
+.foot { width: min(9.6cqw, 27px); height: auto; rotate: 82deg; translate: 0 -34%; overflow: visible; fill: var(--surface-bg); stroke: var(--text-dim); stroke-width: 1.4; transition: scale var(--spring-time) var(--spring); }
+.foot:nth-child(even) { scale: -1 1; rotate: 98deg; translate: 0 34%; }
+.walk[data-at="2"] .foot:nth-child(-n+1), .walk[data-at="3"] .foot:nth-child(-n+2), .walk[data-at="4"] .foot:nth-child(-n+3), .walk[data-at="5"] .foot:nth-child(-n+4) { fill: var(--logo-body); stroke: var(--logo-body); }
+.walk[data-at="1"] .foot:nth-child(1), .walk[data-at="2"] .foot:nth-child(2), .walk[data-at="3"] .foot:nth-child(3), .walk[data-at="4"] .foot:nth-child(4), .walk[data-at="5"] .foot:nth-child(5) { fill: var(--accent); stroke: var(--accent); }
+.count { align-self: center; text-align: center; font-size: clamp(22px, 13cqw, 34px); }
+.sq { display: grid; place-items: center; }
+.arrow { width: 20px; height: 14px; background: currentColor; clip-path: polygon(0 42%, 74% 42%, 48% 10%, 60% 0, 100% 50%, 60% 100%, 48% 90%, 74% 58%, 0 58%); transition: translate .2s ease; }
+.left { scale: -1 1; }
+.back:is([aria-disabled="true"], :disabled) { opacity: .35; cursor: default; }
+.back[aria-busy="true"] { cursor: progress; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px) 0 100% / 100% 3px no-repeat; }
+
+/* ---- Field: the search of the drawer, under the belt of a grade: the belt is as wide as cloth, and the box as high as a finger ---- */
+.belt { padding-top: 19px; } .belt::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .18) 2px 3px), var(--c); }
+.belt:has(> .grade) { padding-top: 12px; } .belt:has(> .grade)::before { position: static; flex: none; margin: -12px calc(-1 * var(--side)) 0; height: 24px; background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(0, 0, 0, .18) 7px 8px), var(--c); }
+.grade { margin-block: auto; display: grid; gap: 7px; }
+.grade > .eyebrow { font-size: 14px; color: var(--gold-ink); }
+.number { height: 48px; min-height: 0; padding: 0 14px; font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
+.small:has(+ .wrong:not([hidden])) { display: none; }
+.wrong { color: var(--accent-ink); font-weight: 700; }
+/* not valid is the full red; chosen is only a tint of it */
+.number[aria-invalid="true"] { color: var(--on-accent); border-color: var(--accent); background: var(--accent); caret-color: currentColor; }
+
+/* ---- Card: the card of a grade: a belt over it, the name, the rank in the colour of the belt; and the embusen, the way of a kata over the floor ---- */
+.exam { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+.exam .title { font-size: min(14.5cqw, 40px); }
+/* the chevron of the card of a grade */
+.exam::after { content: "\203A" / ""; position: absolute; right: 14px; top: 12px; font: 700 20px/1 var(--mono); color: var(--accent-gold); }
+.rank { order: -1; font-size: 13px; line-height: 1.3; color: var(--c); }
+.exam .body { position: relative; z-index: 1; }
+.embusen { flex: 1 1 0px; min-height: 0; width: 100%; margin-top: 4px; fill: none; stroke: var(--c); stroke-width: 2; }
+.embusen circle { fill: var(--surface-bg); } .embusen .from { fill: var(--accent); stroke: var(--accent); }
+
+
+/* ---- Row: a technique of a section: its number, its name, a card each. The one of now has the colour ---- */
+.techniques { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 6px; list-style: none; counter-reset: n; }
+.technique { counter-increment: n; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: var(--hit); padding: 0 12px; font-size: clamp(15px, 9cqw, 20px); font-weight: 700; border: 1px solid var(--border-active); border-radius: var(--tile-radius); background: linear-gradient(160deg, color-mix(in srgb, var(--accent-red) 9%, transparent), transparent 50%), var(--surface-bg); }
+.technique::before { content: counter(n, cjk-decimal) / ""; font-size: 1.1em; color: var(--accent-ink); }
+.tname { white-space: nowrap; }
+.time { font-size: 13px; color: var(--text-secondary); }
+.technique[aria-current="true"] { border: 2px solid var(--accent-ink); background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 34%, transparent), transparent 85%), var(--surface-bg); }
+.technique[aria-current="true"] .time { color: var(--text-primary); }
+
+/* ---- Toast, drawn for the gallery: a bar of glass under the top bar of the app, with the red line of its scroll. In its cell a belt; saved is a knot that is pulled tight ---- */
+.save { justify-content: flex-end; }
+.obi { position: absolute; inset: 0; width: 100%; height: calc(100% - 64px); overflow: visible; }
+.cloth { fill: var(--accent-teal); stroke: color-mix(in srgb, var(--accent-teal) 45%, #000); stroke-width: 1.2; stroke-linejoin: round; } .stitch { fill: none; stroke: color-mix(in srgb, var(--accent-teal) 60%, #000); stroke-width: .8; }
+.tail, .bow { transform-origin: 130px 46px; transition: rotate var(--spring-time) var(--spring), scale var(--spring-time) var(--spring); }
+.save:has(.tie:active) .bow, .save:has(+ [data-el="toast"] :popover-open) .bow, [data-el="toast"]:has(:popover-open) ~ .save .bow { scale: .84 .9; }
+.save:has(.tie:active) .l, .save:has(+ [data-el="toast"] :popover-open) .l, [data-el="toast"]:has(:popover-open) ~ .save .l { rotate: 16deg; } .save:has(.tie:active) .r, .save:has(+ [data-el="toast"] :popover-open) .r, [data-el="toast"]:has(:popover-open) ~ .save .r { rotate: -16deg; }
+.note { position: fixed; inset: calc(12px + env(safe-area-inset-top)) 12px auto; width: auto; max-width: 460px; margin: 0 auto; padding: 8px 8px 8px 20px; align-items: center; gap: 10px; overflow: hidden; background: var(--surface-bg); border: 1px solid var(--border-active); border-radius: var(--tile-radius); box-shadow: 0 12px 40px -8px rgba(0, 0, 0, .5); }
+.note:popover-open { display: flex; transition: transform var(--spring-time) var(--spring); }
+.note::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 0; }
+.note:popover-open::before { transition: scale .7s ease-out .1s; }
+@starting-style { .note:popover-open { transform: translateY(-140%); } .note:popover-open::before { scale: 0 1; } }
+.note .back { min-width: 48px; min-height: 48px; }
+.note-text { flex: 1; margin-left: 4px; font-size: 16px; font-weight: 700; }
+.cross { width: 16px; height: 16px; rotate: 45deg; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+
+/* ---- Wide and high tiles ---- */
+@container (min-width: 340px) {
+  .page { align-content: center; padding-left: 12px; } .page::after { right: 20px; bottom: auto; top: 50%; translate: 0 -50%; font-size: min(38cqw, 66cqh, 190px); }
+  .page .title { font-size: min(13cqw, 27cqh, 56px); }
+  .page .body, .exam .body { font-size: 20px; }
+  .tab { font-size: 15px; }
+  .expand-head { font-size: 26px; }
+  .journey .eyebrow { font-size: 14px; } .belts { height: 30px; }
+  .exam { padding: 10px 14px; } .exam .title { font-size: min(12cqw, 56px); } .exam .body, .exam .title { width: 60%; } .rank { font-size: 16px; } .embusen { position: absolute; right: 24px; top: 28px; width: 44%; height: calc(100% - 50px); }
+  .expand > .body { font-size: min(14.5cqh, 34px); line-height: 1.12; max-width: 15em; letter-spacing: -.01em; padding: 10px 16px; text-wrap: balance; }
+  .technique { padding: 0 20px; gap: 18px; font-size: 24px; } .time { font-size: 17px; }
+}
+@container (min-height: 340px) { .emblem { max-width: none; } .menu { min-height: 60px; font-size: 19px; } }
+@media (max-width: 379px) { .technique { padding: 0 8px; gap: 7px; } .time { font-size: 12px; } .tile:not(.bare) { --side: 8px; padding-inline: 8px; } .tabs { margin-inline: -8px; } .levels, .pills { gap: 3px; } .pill { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, .knot::-webkit-slider-thumb { transition: none !important; } :is(button, i, svg, g, circle, .chev):not(#x) { scale: none; } }
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; }
+.form-line .search::placeholder { color: var(--text-secondary); opacity: 1; font-style: italic; }
+.form-line .search[aria-invalid="true"] { padding: 0 11px; border: 4px solid var(--accent-ink); }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .hajime { flex: none; height: auto; padding: 0 12px; font-size: 19px; } .form-keys > .hajime::after { font-size: 34px; }
+@container (max-width: 260px) { .form-keys > .hajime { padding: 0 6px; font-size: 15px; } } /* room for a longer word */
+.form-quiet { text-decoration: underline 1px; text-underline-offset: 5px; }

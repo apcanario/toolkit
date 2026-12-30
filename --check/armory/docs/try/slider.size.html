@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider: the size of a text</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="slider" data-el="slider" data-text="{value} px">
+<label data-el="label" for="size">Size of the text</label>
+<output data-el="output" for="size">20 px</output>
+<input data-el="input" id="size" type="range" min="14" max="32" value="20" autocomplete="off">
+</div>
+<p style="font-size: 20px">Rain comes in from the west.</p>
+
+<script type="module">
+import './lib/slider.js';
+import { mount } from './lib/core.js';
+
+// `input` is the native event: it comes while the finger moves
+document.querySelector('[data-el="input"]').addEventListener('input', e => { document.querySelector('p').style.fontSize = `${e.target.value}px`; });
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo: a plan of a room</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/undo.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } main { display: grid; gap: 16px; max-width: 560px; } [data-part="undo"] { gap: 6px 4px; } [data-el="said"] { padding-inline-start: 8px; font-size: 14px; } button, input { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #161616; border-radius: 0; background: #fff; color: #161616; font: inherit; } button[aria-disabled="true"] { border-color: #767676; color: #767676; } :is(button, input):focus-visible { outline: 2px solid #161616; outline-offset: 2px; } .row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; } label { display: grid; gap: 4px; } #room { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; min-height: 120px; margin: 0; padding: 8px; border: 1px solid #161616; list-style: none; } #room li { display: grid; place-items: center; min-height: 64px; border: 1px solid #161616; background: #e4e4e4; }</style>
+
+<main>
+<div data-part="undo" data-el="undo" aria-label="Steps">
+<button type="button" data-part="button" data-el="back" data-sign="back" aria-disabled="true">Undo</button>
+<button type="button" data-part="button" data-el="forward" data-sign="forward" aria-disabled="true">Redo</button>
+<output data-el="said" data-undone="Undone: {step}" data-redone="Redone: {step}" data-first="Nothing more to undo" data-last="Nothing more to redo" data-failed="That did not work: {step}"></output>
+</div>
+<div class="row"><label>Name of the room <input id="name" value="Kitchen" autocomplete="off"></label><button type="button" data-add="Table">Add a table</button><button type="button" data-add="Chair">Add a chair</button></div>
+<ul id="room" aria-label="What stands in the room"></ul>
+</main>
+
+<script type="module">
+import { did } from './lib/undo.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const steps = document.querySelector('[data-part="undo"]'), room = document.getElementById('room'), name = document.getElementById('name');
+
+// one step for one act: what it was, how it goes back, and how it is done again
+for (const button of document.querySelectorAll('[data-add]')) button.addEventListener('click', () => {
+  const thing = document.createElement('li');
+  thing.textContent = button.dataset.add;
+  const put = () => room.append(thing);
+  put();
+  did(steps, { words: `Add a ${button.dataset.add.toLowerCase()}`, back: () => thing.remove(), forward: put });
+});
+
+let old = name.value;
+name.addEventListener('change', () => {
+  const from = old, to = name.value, put = value => { name.value = old = value; };
+  old = to;
+  did(steps, { words: `Call the room ${to}`, back: () => put(from), forward: () => put(to) });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two panes: no least size</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/two-panes.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-el="bar"] { width: 44px; background: linear-gradient(GrayText, GrayText) center / 1px 100% no-repeat, linear-gradient(CanvasText, CanvasText) center / 4px 32px no-repeat; }
+[data-folded] > [data-el="bar"] { background: linear-gradient(CanvasText, CanvasText) center / 12px 32px no-repeat; }
+[data-el="bar"]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+[data-under] { gap: 24px; }
+</style>
+
+<div data-part="two-panes" data-el="two-panes">
+<div data-el="first" role="region" aria-label="Stops"><p>Mill Bakery</p><p>Harbour café</p></div>
+<div data-el="bar" aria-valuenow="10"></div>
+<div data-el="second" role="region" aria-label="The stop"><p>40 loaves of rye, before seven</p></div>
+</div>
+
+<script type="module">
+import './lib/two-panes.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

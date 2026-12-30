@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/two-panes.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-el="bar"] { width: 44px; background: linear-gradient(GrayText, GrayText) center / 1px 100% no-repeat, linear-gradient(CanvasText, CanvasText) center / 4px 32px no-repeat; }
+[data-folded] > [data-el="bar"] { background: linear-gradient(CanvasText, CanvasText) center / 12px 32px no-repeat; }
+[data-el="bar"]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+[data-under] { gap: 24px; }
+</style>
+
+<main>
+<div data-part="two-panes" data-el="two-panes">
+<section data-el="first" id="s-stops" aria-labelledby="s-one" data-least="140"><h2 id="s-one">Stops</h2><ol><li>Mill Bakery</li><li>Harbour café</li><li>Quay kiosk</li></ol></section>
+<div data-el="bar" aria-valuenow="30" data-text="{value} percent" data-shut="Closed"></div>
+<section data-el="second" aria-labelledby="s-two" data-least="180"><h2 id="s-two">Mill Bakery</h2><p>40 loaves of rye, before seven. The door at the yard is open.</p></section>
+</div>
+</main>
+
+<script type="module">
+import { fold, place } from './lib/two-panes.js';
+import { mount } from './lib/core.js';
+
+const part = document.querySelector('[data-part="two-panes"]');
+let kept = null;
+try { kept = JSON.parse(localStorage.getItem('stops')); } catch { /* a private window */ }
+if (kept) { place(part, kept.value); fold(part, !kept.open); }
+mount(document);
+part.addEventListener('partchange', ({ detail: { value, open, ends } }) => {
+  if (ends) try { localStorage.setItem('stops', JSON.stringify({ value, open })); } catch { /* a private window */ }
+});
+</script>

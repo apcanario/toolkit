@@ -1,0 +1,15 @@
+/* The handpan of the starter. 12. The material of the instruments: a flat plate with a line, as a button in ../components.css. The places are of the part: here is no size, no left and no top of a field.
+   A hit is a ring in the accent, inside its field, and it is gone after 0.4 s. A note of the app is the same ring, half as thick.
+   Files: handpan.html, .css, .js. You read: data-centre (the low note), data-down (a finger is on it), data-hit="hand" or "app" (it sounds), :disabled; aria-disabled on the part.
+   data-pan gives a drawing the box of the pan. --pan is its width, --size that of a field, --strength (0 to 1) how hard the hit was. */
+.shell { border: var(--weight) solid var(--thin); }
+.tuning { font-size: var(--small); color: var(--soft); }
+.spot { border: var(--weight) solid var(--line); background: var(--ground); font-weight: var(--strong); }
+.spot[data-centre] { font-size: var(--large); }
+.octave { font-size: .75em; font-weight: 400; color: var(--soft); }
+.ring { position: absolute; inset: 0; border: 4px solid var(--accent); border-radius: 50%; opacity: 0; transition: opacity .4s ease-in; }
+.spot[data-hit="app"] > .ring { border-width: 2px; }
+.spot[data-down] > .ring { opacity: 1; transition: none; } /* it stays as long as the finger, and then it goes */
+@media (hover: hover) { .spot:hover { background: var(--wash); } }
+.spot:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.pan[aria-disabled="true"] .spot { opacity: .5; }

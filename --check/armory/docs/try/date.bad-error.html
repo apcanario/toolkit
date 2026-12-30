@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date: an error that says nothing</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/month.css">
+<link rel="stylesheet" href="./lib/date.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-el="top"] { display: flex; justify-content: space-between; align-items: center; }
+[data-el="top"] button, [data-el="opener"] { min-width: 44px; min-height: 44px; }
+[data-el="days"] { border-collapse: collapse; }
+[data-el="day"] { border: 1px solid transparent; background: none; color: inherit; font: inherit; }
+[data-el="day"][data-is="picked"] { border-color: currentColor; font-weight: bold; }
+[data-el="day"][aria-current] { text-decoration: underline; }
+[data-el="day"][aria-disabled="true"] { opacity: .5; }
+[data-el="day"][data-is="taken"] { text-decoration: line-through; }
+</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="begins">Date</label>
+<div data-part="date" data-el="date">
+<input data-el="input" id="begins" name="begins" type="date" min="2026-01-01" max="2027-12-31" value="2026-12-14">
+<button type="button" data-el="opener" aria-label="Show the calendar">▦</button>
+<div data-el="box" popover aria-label="Date" data-from="end">
+<div data-part="month" data-el="month" aria-label="Calendar" data-off="6 7">
+<div data-el="top">
+<button type="button" data-el="before" aria-label="Month before">‹</button>
+<p data-el="title" aria-live="polite">December 2026</p>
+<button type="button" data-el="after" aria-label="Next month">›</button>
+</div>
+<table data-el="days" aria-label="Days" data-months="January, February, March, April, May, June, July, August, September, October, November, December" data-title="{month} {year}" data-name="{weekday}, {day} {month} {year}" data-picked="{date}, picked" data-today="{date}, today">
+<thead><tr><th scope="col" data-el="weekday" data-day="1" abbr="Monday">Mo</th><th scope="col" data-el="weekday" data-day="2" abbr="Tuesday">Tu</th><th scope="col" data-el="weekday" data-day="3" abbr="Wednesday">We</th><th scope="col" data-el="weekday" data-day="4" abbr="Thursday">Th</th><th scope="col" data-el="weekday" data-day="5" abbr="Friday">Fr</th><th scope="col" data-el="weekday" data-day="6" abbr="Saturday">Sa</th><th scope="col" data-el="weekday" data-day="7" abbr="Sunday">Su</th></tr></thead>
+<tbody>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p data-el="hint">Choose a date</p>
+<p data-el="error" hidden>Not valid</p>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/date.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

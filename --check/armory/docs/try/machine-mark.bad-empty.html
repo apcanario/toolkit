@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine mark: a mark that says nothing more</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/machine-mark.css">
+<style>button { min-width: 44px; min-height: 44px; font: inherit; } [popover] { width: 260px; padding: 12px; }</style>
+
+<p data-el="words">Flour costs 12 percent more than last year.</p>
+<div data-part="machine-mark" data-el="machine-mark">
+<button type="button" data-el="opener" popovertarget="empty-mark">Clever</button>
+<div data-el="box" id="empty-mark" popover>
+<p data-el="text">Made with a clever machine.</p>
+</div>
+</div>
+
+<script type="module">
+import './lib/machine-mark.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

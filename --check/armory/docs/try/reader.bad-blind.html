@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader: steps with no list</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/reader.css">
+
+<article data-part="reader" data-el="reader">
+<section data-el="step"><h2 id="b-one">One</h2><a data-el="link" href="#b-two">Next</a></section>
+<section data-el="step"><h2 id="b-two">Two</h2><a data-el="link" href="#b-one">Back</a></section>
+</article>
+
+<script type="module">
+import './lib/reader.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

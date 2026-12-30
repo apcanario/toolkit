@@ -1,0 +1,31 @@
+{
+  "part": "nothing-here",
+  "group": "feedback",
+  "source": "The line \"Nothing here, and what to do\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+    "nothing-here": "any element; it is the part. A native section with aria-labelledby, or a div",
+    "title": "a native heading of the level that the place has: what is not here",
+    "text": "optional: why, or what comes here",
+    "offer": "optional: one native button or link, for the step that a person can do now"
+  },
+  "states": {
+    "rest": "",
+    "with no next step": "no offer in it: a person can do nothing here",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "order": {
+    "title, text, offer": "as one reads"
+  },
+  "events": {},
+  "roles": "none of its own. One that comes in answer to a person is heard from a line with role=\"status\" that was in the page before: `waiting` has one, and work-table ties the two",
+  "sets": [],
+  "front_draws": [
+    "the words in the place of the thing, as wide as it",
+    "text at 4.5:1",
+    "a focus mark with 3:1, for the time that it takes the focus of a thing that went"
+  ],
+  "library_never": [
+    "has code for it: the contract is this file",
+    "writes a word, or knows why there is nothing"
+  ]
+}

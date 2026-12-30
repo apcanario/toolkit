@@ -1,0 +1,6 @@
+<fieldset data-part="radio" data-el="set">
+<legend data-el="label">Remind me</legend>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="0"><span data-el="words">When it starts</span></label>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="10" checked><span data-el="words">10 minutes before</span></label>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="60"><span data-el="words">1 hour before</span></label>
+</fieldset>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet: a message that waits for OK</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<button type="button" data-part="button" data-el="opener" data-opens="saved">Save</button>
+<dialog id="saved" data-part="sheet" data-el="sheet">
+<h2 data-el="heading">Saved</h2>
+<div data-el="body"><p data-el="text">Your list is saved.</p></div>
+<button type="button" data-part="button" data-el="close">OK</button>
+</dialog>
+
+<script type="module">
+import './lib/button.js';
+import './lib/sheet.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

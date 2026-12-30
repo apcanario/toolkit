@@ -1,0 +1,16 @@
+/* academy, the handpan: the back of a tortoise, of which Hermes made the first lyre. A round shell with nine plates, each with its rings of growth: the site draws an object as contour lines round a core. A hit gives the
+   plate a tint of its tone, and the lines get bold one after the other, from the core to the edge: the core stays, and so does each line. A note of the app only runs through the lines, in teal.
+   From github.com/apcanario/learning at f81a4d8. The relief: kit/viz.py:3601 (relief) and :3530 (rel_lines). The way the lines go: design/theme.css, --topo-grow. The tones: ../design/tokens.css. */
+.lab { --rest: var(--gold); }
+.lab > .h { font-size: 22px; }
+.shell { overflow: visible; fill: none; stroke: var(--rest); }
+.shell path, .shell circle { vector-effect: non-scaling-stroke; } .limbs path { stroke-width: 2; fill: color-mix(in srgb, var(--rest) 24%, var(--card)); } .limbs path:nth-child(2n) { stroke-width: 1; }
+.shell .rim { stroke-width: 3.5; fill: color-mix(in srgb, var(--rest) 20%, var(--card)); } .seam { stroke-width: 1; opacity: .7; }
+.plate { display: grid; place-items: center; border: 0; background: var(--card); color: var(--fg); font: 700 calc(var(--size) * .29)/1 var(--mono); letter-spacing: -.04em; } .plate[data-centre] { font-size: calc(var(--size) * .25); }
+.rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .rings path { stroke: var(--rest); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.plate[data-centre] .rings path { stroke-width: 1.5; }
+.nm { position: relative; } .oct-of { font-weight: 400; font-size: .75em; }
+.plate[data-down] .rings path { stroke: var(--c); }
+.plate:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.plate:disabled { cursor: default; color: var(--off); } .plate:disabled .rings path { stroke-dasharray: 3 3; }
+@media (hover: hover) { .plate:hover:not(:disabled) .nm { text-decoration: underline; text-underline-offset: 3px; } }

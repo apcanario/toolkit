@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" popovertarget="record">Invoice 118: actions</button>
+<div data-part="menu" data-el="menu" id="record" popover>
+<button type="button" data-el="item" value="copy">Make a copy</button>
+<button type="button" data-el="item" value="print" aria-disabled="true">Print</button>
+<button type="button" data-el="item" popovertarget="send">Send to</button>
+<div data-part="menu" data-el="menu" id="send" popover>
+<button type="button" data-el="item" value="customer">The customer</button>
+<button type="button" data-el="item" value="books">The bookkeeper</button>
+</div>
+<hr data-el="line">
+<button type="button" data-el="item" value="star" aria-checked="false">On my list</button>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/menu.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('record').addEventListener('partchange', ({ detail }) => {
+  // a menu that opens or closes sends the same event, with no value
+  if (detail.value) document.querySelector('[role="status"]').textContent = `${detail.value}: ${detail.on ? 'done' : 'taken away'}`;
+});
+</script>

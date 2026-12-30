@@ -1,0 +1,56 @@
+/* The plain set of rstr: select, checkbox, radio, link, danger, search, alert, table. All of it is the quiet machine: plates with round corners and no hue, for the posters are loud and a form is read. What is chosen has ink. Its smallest sheet is
+   the mark of a checkbox (.mark in components.css), an alert is a ticket with a sign on its stub, and the head that sorts a table is a key that is on.
+   Danger: a frame of 3 px with square corners, and no plate. Each other control of the machine is a plate with round corners. */
+.p-ground > .plain { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; padding: 14px 16px; font: 500 15px/1.4 var(--sans); }
+.plain fieldset { display: grid; gap: 3px; border: 0; } .plain legend { padding: 0 4px 6px; }
+
+/* ---- Select and search: the field of the group "Form" with a sign in it ---- */
+.p-hold { isolation: isolate; display: grid; align-items: center; } .p-hold > * { grid-area: 1 / 1; } .p-hold > :not(.p-in) { z-index: 1; }
+.p-hold > .p-in { padding-inline: 14px 48px; text-align: start; text-overflow: ellipsis; } .p-hold > .p-find { padding-inline-start: 42px; } .p-lens { margin-inline-start: 13px; pointer-events: none; }
+/* for the browser a select is always read only: it is not drawn so */
+.p-pick { cursor: pointer; } .p-pick:disabled { cursor: default; } .p-pick:not(:disabled) { background: var(--well); } .p-pick:not(:disabled, [aria-invalid="true"]) { border-style: solid; }
+.p-pick option { background: var(--plate); color: var(--ink); } .p-pick:not(:disabled):has(option[value=""]:checked) { color: var(--ink-2); }
+.p-open { justify-self: end; width: 9px; height: 9px; margin-block-start: -5px; margin-inline-end: 19px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; pointer-events: none; } .p-pick:disabled + .p-open { color: var(--off); }
+.p-hold > .p-clear { justify-self: end; width: 44px; height: 44px; min-height: 44px; margin-inline-end: 2px; padding: 0; } .p-clear:not(:active, :hover) { background: none; } .p-clear:focus-visible { outline-offset: -4px; }
+
+/* ---- Checkbox: the first one leads, and those that it leads stand under its words. Radio ---- */
+.p-row:has([data-all]) ~ .p-row { width: auto; margin-inline-start: 36px; }
+
+/* ---- Link: a line under the word, as under the quiet button ---- */
+.p-links > p { margin-bottom: 4px; line-height: 1.75; }
+.p-link { color: var(--ink); text-decoration: underline 1.5px; text-underline-offset: 4px; border-radius: 4px; } .p-link:is(:visited, [data-visited]) { color: var(--ink-2); } .p-link[data-visited] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.p-alone { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-inline: -8px; padding-inline: 8px; }
+.p-link[rel~="external"]::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; clip-path: polygon(16% 0, 100% 0, 100% 84%, 82% 84%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 16% 18%); } .p-link[rel~="external"]:dir(rtl)::after { scale: -1 1; }
+.p-link:active { background: var(--main); color: var(--on-main); box-shadow: 0 0 0 4px var(--main); } .p-link:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; } .p-alone:is(:active, :focus-visible) { box-shadow: none; outline-offset: -2px; }
+@media (hover: hover) { .p-link:hover:not(:active) { text-decoration-thickness: 3px; } }
+
+/* ---- Danger: what goes away, the way back, and the act at the other end. With no room for that they stand one under the other ---- */
+.p-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; } .p-danger > p { flex: 1 0 100%; text-wrap: pretty; }
+.p-danger > button { flex: 1 1 auto; max-width: 264px; min-height: 48px; padding: 4px 14px; font: 500 15px/18px var(--sans); text-align: center; white-space: normal; overflow-wrap: anywhere; } .p-danger > .p-act { font-weight: 700; }
+.p-act { border: 3px solid var(--ink); } .p-act:active:not(:disabled) { background: var(--ink); color: var(--plate); } .p-act:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+.p-act:disabled { cursor: default; color: var(--off); border-color: var(--off); border-style: dotted; } .p-act[aria-busy="true"] { cursor: progress; border-style: dashed; }
+@media (hover: hover) { .p-act:hover:not(:active, :disabled) { background: var(--on); } }
+
+/* ---- Alert: a ticket. The sign stands on the stub, and each kind has a form of its own; the title says it too. What went wrong is printed ---- */
+.p-alert + .p-alert { margin-top: 5px; }
+.p-alert { --hole: 5px; --tear: 44px; --at-x: var(--tear); position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 20px; padding-block: 13px; padding-inline: 10px 12px; font-size: 14px; line-height: 19px; background: var(--inner); border-radius: var(--radius); --m: radial-gradient(circle at var(--at-x) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--at-x) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; -webkit-mask: var(--m); mask: var(--m); }
+.p-alert:dir(rtl) { --at-x: calc(100% - var(--tear)); } .p-alert::before { content: ""; position: absolute; inset-inline-start: calc(var(--tear) - 1px); top: 9px; bottom: 9px; width: 2px; background: repeating-linear-gradient(var(--edge) 0 3px, transparent 3px 6px); }
+.p-alert > p { grid-column: 2; } .p-title { font-size: 15px; font-weight: 700; } .p-sign { grid-area: 1 / 1 / 3 / 2; align-self: center; width: 24px; height: 24px; fill: currentColor; }
+.p-fault { background: var(--main); color: var(--on-main); --edge: var(--on-main); }
+
+/* ---- Table: the head is a row of keys, and the one that sorts has ink. The head and the names have a ground, for the rows go under them ---- */
+.p-ground > .p-table { position: absolute; inset: 0; font: 500 15px/1.4 var(--sans); background: var(--plate); }
+/* the head and the names lie over the edge of the box, so its focus mark is drawn over all of it */
+.p-table:focus-visible { outline: 0; } .p-ground:has(> .p-table:focus-visible)::after { content: ""; position: absolute; z-index: 5; inset: 3px; border: 2.5px solid var(--ink); border-radius: 15px; pointer-events: none; }
+.p-grid caption { padding: 14px 16px 8px; font-weight: 700; } .p-grid :is(th, td) { height: 44px; padding: 0 14px; font-weight: inherit; background: var(--plate); border-bottom: 1px solid var(--hair); } .p-grid tr > :first-child { padding-inline-start: 16px; } .p-grid tbody > :last-child > * { border-bottom: 0; }
+.p-grid tfoot :is(th, td) { font-weight: 700; border: 0; background: repeating-linear-gradient(90deg, var(--edge) 0 3px, transparent 3px 6px) 0 0 / 100% 2px no-repeat, var(--plate); }
+.p-grid thead :is(th, th:first-child) { padding: 0 0 4px; padding-inline-end: 3px; border: 0; } .p-grid thead th:first-child { padding-inline-start: 6px; } .p-grid thead th:last-child { padding-inline-end: 6px; }
+.p-grid button { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; padding: 0 11px; font-size: 14px; font-weight: 700; text-align: start; color: var(--ink-2); background: var(--inner); border-radius: var(--radius-seg); transition: border-radius var(--time), background-color var(--time); } .p-grid [data-number] button { flex-direction: row-reverse; }
+.p-grid [aria-sort] button { background: var(--main); color: var(--on-main); }
+/* two small signs: it can be sorted. One large sign: it is, and it points to where the numbers get larger */
+.p-grid button::after { content: ""; flex: none; width: 9px; height: 13px; background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); }
+.p-grid [aria-sort] button::after { width: 12px; height: 10px; clip-path: polygon(50% 0, 100% 100%, 0 100%); } .p-grid [aria-sort="descending"] button::after { rotate: 180deg; }
+.p-grid button:active { border-radius: 24px; background: var(--on); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); } .p-grid button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -4px; } .p-grid [aria-sort] button:focus-visible { outline-color: var(--on-main); outline-offset: -5px; }
+@media (hover: hover) { .p-grid button:hover:not(:active) { box-shadow: inset 0 0 0 var(--edge-width) var(--edge); } .p-grid [aria-sort] button:hover:not(:active) { box-shadow: inset 0 0 0 3px var(--main), inset 0 0 0 4.5px var(--on-main); } }
+/* on a small phone longer words of another language still have their place */
+@container (max-width: 340px) { .p-ground > .plain { padding-block: 10px; } } @container (max-width: 300px) { .p-ground > .plain { padding-inline: 12px; } .p-alert { padding-block: 7px; } }

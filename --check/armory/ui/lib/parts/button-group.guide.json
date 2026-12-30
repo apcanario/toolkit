@@ -1,0 +1,97 @@
+{
+  "part": "button-group",
+  "is": "Two or three actions for one thing, side by side as one, and only one of them at a time.",
+  "use_when": [
+    {
+      "say": "a person decides about one thing: approve it, send it back, or decline it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Group of buttons\": keeps buttons that belong together side by side"
+    },
+    {
+      "say": "a press takes a moment on the server, and a second press on its neighbour would do harm",
+      "seen": "docs/plans/ar-18/README.md, under AR-18.31: yes and no to the same order, both sent"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one of them stays chosen",
+      "instead": "choice",
+      "why": "a person must hear which one it is, and its value can go out with a form"
+    },
+    {
+      "say": "there are four tools or more for one thing",
+      "instead": "toolbar",
+      "why": "the keyboard passes them in one step, and what has no room goes into a menu"
+    },
+    {
+      "say": "one is what most people want, and the others are ways to do the same",
+      "instead": "split-button",
+      "why": "one button is seen, and the rare ways are in its menu"
+    },
+    {
+      "say": "it is one action that cannot be taken back",
+      "instead": "danger",
+      "why": "it has a form and a place of its own, so nobody presses it by habit"
+    },
+    {
+      "say": "the buttons end a dialog",
+      "instead": "dialog",
+      "why": "it has its own foot for them, and closes with them"
+    },
+    {
+      "say": "each button goes to another page",
+      "instead": "link",
+      "why": "a page can be opened in a new window, and a button cannot"
+    }
+  ],
+  "app_gives": [
+    "a name that says what it is about: \"Your answer to order 1042\"",
+    "the main one first. It then stands at the left, and on top on a phone",
+    "aria-busy=\"true\" on the button that was pressed, from the press until the answer is there. That one word is what makes the others wait",
+    "aria-busy=\"false\" when it is done or has failed, and words for a failure beside the thing",
+    "data-upright, when the group stands in a narrow column at the side and must not change its form",
+    "type=\"button\" on each that does not send the form"
+  ],
+  "words": [
+    "one to three words, and a verb first: \"Send back\"",
+    "words of about the same length: all buttons get the width of the longest one",
+    "no \"Yes\" and \"No\": \"Approve\" and \"Decline\" can be read alone"
+  ],
+  "examples": [
+    {
+      "name": "an answer to an order",
+      "good": true,
+      "markup": "button-group.answer.html",
+      "why": "a press takes a second, the others wait for it, and the words under it say what became of the order"
+    },
+    {
+      "name": "a choice made of buttons",
+      "good": false,
+      "markup": "button-group.bad-choice.html",
+      "why": "one of the three stays pressed, but nobody hears that it is one of three. That is a choice"
+    }
+  ],
+  "access": [
+    "a screen reader says the name of the group before the first button",
+    "while one is busy the others are heard as off and keep their place, so the focus is never lost",
+    "under each other the way of the keyboard is the same as side by side",
+    "in a large type the buttons go under each other sooner, and no word is cut"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "before the script runs the buttons stand in one line, also where there is no room",
+    "when only a neighbour in the same line gets smaller, the group does not hear of the new room: call sync(group) after it",
+    "it does not say aloud that something is on its way: put `waiting` or a line with role=\"status\" beside it",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "button",
+    "choice",
+    "toolbar",
+    "split-button"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "f38344f6",
+    "reviewed": null
+  }
+}

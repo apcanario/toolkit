@@ -1,0 +1,12 @@
+/* rstr, the handpan: the round housing of the machine with nine round windows, a poster of three strips in each. The name of a note is on a plate of the machine, so it is as clear with each seed. A hit is a print that slips:
+   the three strips go out of line, a thin ring stands round the window, and before the next beat they are in line again. Nothing leaves the window. The strips: ../front.js.
+   From github.com/apcanario/rstr at 652497f. A poster in the window of a quiet machine: src/app/app.css:20. The disc: src/engine/graphics/disc.ts:13. */
+.pan { background: var(--inner); box-shadow: inset 0 0 0 var(--edge-width) var(--hair); }
+.scale { font: 700 20px/1 var(--sans); }
+.disk { display: grid; place-items: center; background: var(--ground); box-shadow: 0 0 0 3px var(--plate), 0 0 0 4.5px var(--edge); font: 700 max(13px, var(--pan) * .042)/1 var(--sans); }
+.disk .sheet { position: absolute; inset: 0; border-radius: 50%; box-shadow: none; } .disk .sheet > svg { overflow: visible; }
+.nm { position: relative; padding: 3px 6px 4px; border-radius: 9px; background: var(--plate); color: var(--ink); white-space: nowrap; }
+.disk[data-centre] { font-size: max(15px, var(--pan) * .05); }
+.disk[data-hit] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 5.5px var(--ink); } .disk[data-hit="app"] { box-shadow: 0 0 0 3px var(--plate), 0 0 0 4.5px var(--ink); } .disk[data-down] .nm { background: var(--main); color: var(--on-main); }
+.disk:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 7px; }
+.disk:disabled { opacity: .5; cursor: default; } .bed[aria-disabled="true"] { opacity: .45; }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick rows: boxes with one name, and no number</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/act-on-many.css">
+<style>th, td { padding: 8px 12px; background: Canvas; } [data-tick] input { width: 24px; height: 24px; } [data-part="act-on-many"] { min-height: 44px; gap: 8px; }</style>
+
+<div data-part="pick-rows" data-el="pick-rows" data-total="4">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table" style="max-height: 260px">
+<table data-el="grid">
+<caption>Open invoices</caption>
+<thead><tr><td data-tick><input type="checkbox" aria-label="Tick"></td><th scope="col"><button type="button">Customer</button></th><th scope="col" data-number><button type="button">Price</button></th></tr></thead>
+<tbody>
+<tr><td data-tick><input type="checkbox" value="1042" aria-label="Tick"></td><th scope="row">Mill Bakery</th><td data-number>240</td></tr>
+<tr><td data-tick><input type="checkbox" value="1041" aria-label="Tick"></td><th scope="row">Harbour School</th><td data-number>75</td></tr>
+<tr><td data-tick><input type="checkbox" value="1039" aria-label="Tick"></td><th scope="row">North Garage</th><td data-number>1180</td></tr>
+<tr><td data-tick><input type="checkbox" value="1036" aria-label="Tick"></td><th scope="row">Old Mill Press</th><td data-number>310</td></tr>
+</tbody>
+</table>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h2 data-el="title">No open invoices</h2>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden>…</span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>The invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+</div>
+</div>
+<textarea data-el="value" autocomplete="off" hidden></textarea>
+<input type="checkbox" data-el="entire" autocomplete="off" hidden>
+<div data-part="act-on-many" data-el="acts" data-none="Tick rows to act on them" data-one="Ticked" data-text="Ticked">
+<p data-el="said" role="status">Tick rows to act on them</p>
+<button type="button" data-el="clear" hidden>Take all ticks away</button>
+<button type="button" data-el="every" hidden>All 4 invoices</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices" hidden>
+<button type="button" data-el="tool" value="remind">Send a reminder</button>
+<button type="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-el="more" popovertarget="bad-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="bad-rest" popover>
+<button type="button" data-el="item" value="remind">Send a reminder</button>
+<button type="button" data-el="item" value="paid">Mark as paid</button>
+</div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import './lib/pick-rows.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

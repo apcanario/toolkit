@@ -1,0 +1,11 @@
+/* academy, the data sphere: the globe on the desk of a reading room. Each group is a land of its own, with lines of height that go round its core and a tint for each step; the sea is paper with a net of degrees. The globe hangs in a brass half ring
+   on its foot, and the axis leans. A point with a name is a diamond in the colour of its land.
+   From github.com/apcanario/learning at f81a4d8. The lines round a core: kit/viz.py:3601 (relief), :3530 (rel_lines). The steps of a tint: kit/viz.py:3039. The tones: ../design/tokens.css. */
+.sp { --r1: var(--teal); --r2: var(--red); --r3: var(--gold); --r4: var(--purple); --r5: var(--blue); --r6: var(--orange); --sea: color-mix(in srgb, var(--card) 88%, var(--blue)); --brass: color-mix(in srgb, var(--gold) 78%, var(--card)); --brass-dark: color-mix(in srgb, var(--gold) 60%, var(--fg)); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 600 22px/28px var(--sans); letter-spacing: -.02em; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--fg) 80%, var(--card)); }
+.sp-names > * { padding: 0 5px; background: var(--card); color: var(--fg); font: 600 12.500px/18px var(--sans); box-shadow: 0 0 0 1px var(--line-2); } .sp-names > [data-chosen] { background: var(--fg); color: var(--card); box-shadow: none; font-size: 15px; line-height: 21px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--card); color: var(--fg); font: 400 12px/17px var(--mono); box-shadow: none; }
+.sp-mark::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 2.500px solid var(--fg); outline: 2px solid var(--card); }
+.sp-groups > button { font: 600 12.500px/18px var(--sans); color: var(--fg); } .sp-groups > button > i { flex: none; width: 8px; height: 8px; rotate: 45deg; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--muted); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1.500px var(--c); }
+.sp-groups > button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }

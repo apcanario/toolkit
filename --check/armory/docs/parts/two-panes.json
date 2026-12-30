@@ -1,0 +1,198 @@
+{
+ "part": "two-panes",
+ "group": "layout",
+ "page": "parts/two-panes.md",
+ "take": [
+  "two-panes"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "two-panes.js",
+  "lib.css",
+  "two-panes.css"
+ ],
+ "import": "import { place, fold } from './lib/two-panes.js';\nimport { sync } from './lib/core.js';",
+ "contract": {
+  "part": "two-panes",
+  "group": "layout",
+  "source": "The line \"Two panes with a bar to move\" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern window splitter. No app has it yet",
+  "elements": {
+   "two-panes": "a div round the two panes and their bar. It is the part. With a height that the app gives when each pane is to scroll by itself, and with data-way=\"down\" always",
+   "first": "a child of it: the pane whose size the bar says. With a name (aria-label or aria-labelledby): the bar takes it",
+   "bar": "an empty div between the two. aria-valuenow is where it stands at the start: the part of the whole that the first pane has, in hundredths. aria-disabled=\"true\" when it does not move",
+   "second": "a child of it: the other pane, which has the rest"
+  },
+  "takes": {
+   "data-way": "on the part: down, when the panes stand under each other and the bar goes up and down",
+   "data-least": "on each pane: its least size in px. With the bar the two say when there is no room for both",
+   "data-stays": "on the part: the first pane never closes",
+   "data-folded": "on the part: the first pane is closed. The library writes it too",
+   "data-text": "on the bar, optional: what a screen reader says of its place, with {value}: \"{value} percent\"",
+   "data-shut": "on the bar, optional: what it says when the first pane is closed"
+  },
+  "layout": "two-panes.css: the first pane, the bar with the width that the look gives it, and the rest for the second one. With no room for both least sizes beside each other they stand under each other and there is no bar; with no script too. With data-way=\"down\" and too little height the part scrolls",
+  "states": {
+   "rest": "",
+   "hover": "bar:hover",
+   "focus": "bar:focus-visible",
+   "pressed": "bar:active, and bar[data-held] as long as a finger or the mouse holds it",
+   "folded": "[data-folded] on the part, and hidden on the first pane",
+   "off": "bar[aria-disabled=\"true\"]: it does not move",
+   "under each other": "[data-under] on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: a bar of 24 px or more"
+  },
+  "events": {
+   "partchange": "at the part, before it changes: {value, open, by, ends}. value: the place, in hundredths; when the pane closes, the place that it comes back to. open: is the first pane there? by: key, drag, press. ends: false while a drag goes on, true when it is over, and then the app keeps the place. preventDefault() leaves the bar where it is. An app that draws the part again in its listener gives it an id, and writes value into aria-valuenow: the focus and a drag then go on"
+  },
+  "types": {
+   "partchange": [
+    "{ value: number, open: boolean, by: 'key' | 'drag' | 'press', ends: boolean }"
+   ],
+   "calls": {
+    "place": "(part: Element, value: number) => void",
+    "fold": "(part: Element, on?: boolean) => void"
+   }
+  },
+  "calls": {
+   "place(part, value)": "moves the bar in code, and opens a closed pane. It sends no event",
+   "fold(part, on)": "closes the first pane, or opens it at the size that it had. It sends no event",
+   "sync(part)": "of core.js, after the app wrote aria-valuenow, aria-disabled, data-least or data-folded itself"
+  },
+  "keys": {
+   "Tab": "one stop at the bar, between what is in the two panes",
+   "ArrowLeft, ArrowRight": "the bar goes 2 hundredths to that side; with data-way=\"down\" they do nothing. A closed pane opens at its least size",
+   "ArrowUp, ArrowDown": "the same, with data-way=\"down\" alone",
+   "Home, End": "the first pane as small as it can be, as large as it can be",
+   "Enter": "closes the first pane; the next time it is back, with the size that it had"
+  },
+  "gestures": {
+   "drag": "the bar goes with the finger. Under half of its least size the first pane closes, and the same drag opens it again",
+   "press": "with no move: as Enter"
+  },
+  "rule": "no pane is smaller than its least size, also when the window changes. The place that a person chose stays in mind: a window that gets smaller and then larger brings it back. What is in a closed pane cannot be reached, and a focus in it goes to the bar",
+  "sets": [
+   "role, tabindex, aria-orientation, aria-controls and the name of the bar",
+   "aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext",
+   "--at, --low and --high on the part",
+   "data-folded and data-under on the part, hidden on the first pane",
+   "data-held on the bar",
+   "an id on the first pane when it has none"
+  ],
+  "controlled": "the app writes all of these. The library sends partchange",
+  "front_draws": [
+   "a bar that says it can be moved, and its width: 44 px or more, 24 or more when dense",
+   "that it is held, and that it is off",
+   "another sign when the first pane is closed, for the bar is then the way back to it",
+   "a focus mark with 3:1 against the ground",
+   "the space between the panes when they stand under each other"
+  ],
+  "library_never": [
+   "makes a node",
+   "keeps the place after the page is gone: the app does, with the event",
+   "moves by itself: the bar is where the finger is",
+   "closes the second pane"
+  ]
+ },
+ "guide": {
+  "part": "two-panes",
+  "is": "Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.",
+  "use_when": [
+   {
+    "say": "a list or a tree stands beside what it chooses, and its names are short for one person and long for another",
+    "seen": "docs/plans/ar-17/README.md, the line \"Two panes with a bar to move\": two or more areas with a bar between them that a person drags to change the sizes"
+   },
+   {
+    "say": "a person wants all of the room for one pane for a while, and then the other one back",
+    "seen": "docs/plans/ar-17/README.md, the line \"Two panes with a bar to move\": smallest and largest size; fold one side"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the second pane comes for one thing and goes again",
+    "instead": "side-panel",
+    "why": "it has a way to close it, and gives the page its width back by itself"
+   },
+   {
+    "say": "one looks at one pane at a time",
+    "instead": "tabs",
+    "why": "each has all of the room, and nobody has to share it out"
+   },
+   {
+    "say": "the first pane is the menu of the app",
+    "instead": "side-nav",
+    "why": "it folds to a rail of pictures, and lies over the page on a phone"
+   },
+   {
+    "say": "one size is right for each person",
+    "instead": "none",
+    "why": "two columns of CSS do it. A bar that nobody needs is one more stop for the keyboard"
+   }
+  ],
+  "app_gives": [
+   "the two panes, each with a name, and the least size at which each can still be used",
+   "where the bar stands at the start, and where it is kept: write it when a move is over",
+   "a height, when each pane is to scroll by itself; with the bar lying down it is needed",
+   "buttons for two or three sizes, where many people cannot hold and pull and have no keyboard: they call place()"
+  ],
+  "words": [
+   "the bar has the name of the first pane: \"Papers\", and not \"Resize\""
+  ],
+  "examples": [
+   {
+    "name": "stops, and one of them",
+    "good": true,
+    "markup": "two-panes.stops.html",
+    "why": "each pane has a least size that fits its words, and the place of the bar is there again after the page was closed"
+   },
+   {
+    "name": "no least size",
+    "good": false,
+    "markup": "two-panes.bad-least.html",
+    "why": "the bar goes on until the words are one letter wide, and on a phone the two stay beside each other"
+   }
+  ],
+  "access": [
+   "the bar is one stop of the keyboard between the two panes, and a screen reader hears whose size it is and how large",
+   "all that a drag does is done by key too",
+   "what is in a closed pane cannot be reached, and a focus in it goes to the bar",
+   "with no room for both they stand under each other, also when a person makes the page four times as large"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "two panes: for three put one inside another",
+   "one pointer with no drag closes and opens, and gives no size between: that needs buttons of your own",
+   "only the first pane closes",
+   "with no script the two stand beside each other where there is room, and there is no bar",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "list-to-select",
+   "tree",
+   "side-panel",
+   "side-nav",
+   "tabs",
+   "doors"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "c57d7799",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "stops, and one of them",
+   "good": true,
+   "page": "try/two-panes.stops.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/two-panes.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-el=\"bar\"] { width: 44px; background: linear-gradient(GrayText, GrayText) center / 1px 100% no-repeat, linear-gradient(CanvasText, CanvasText) center / 4px 32px no-repeat; }\n[data-folded] > [data-el=\"bar\"] { background: linear-gradient(CanvasText, CanvasText) center / 12px 32px no-repeat; }\n[data-el=\"bar\"]:focus-visible { outline: 2px solid; outline-offset: -2px; }\n[data-under] { gap: 24px; }\n</style>\n\n<main>\n<div data-part=\"two-panes\" data-el=\"two-panes\">\n<section data-el=\"first\" id=\"s-stops\" aria-labelledby=\"s-one\" data-least=\"140\"><h2 id=\"s-one\">Stops</h2><ol><li>Mill Bakery</li><li>Harbour café</li><li>Quay kiosk</li></ol></section>\n<div data-el=\"bar\" aria-valuenow=\"30\" data-text=\"{value} percent\" data-shut=\"Closed\"></div>\n<section data-el=\"second\" aria-labelledby=\"s-two\" data-least=\"180\"><h2 id=\"s-two\">Mill Bakery</h2><p>40 loaves of rye, before seven. The door at the yard is open.</p></section>\n</div>\n</main>\n\n<script type=\"module\">\nimport { fold, place } from './lib/two-panes.js';\nimport { mount } from './lib/core.js';\n\nconst part = document.querySelector('[data-part=\"two-panes\"]');\nlet kept = null;\ntry { kept = JSON.parse(localStorage.getItem('stops')); } catch { /* a private window */ }\nif (kept) { place(part, kept.value); fold(part, !kept.open); }\nmount(document);\npart.addEventListener('partchange', ({ detail: { value, open, ends } }) => {\n  if (ends) try { localStorage.setItem('stops', JSON.stringify({ value, open })); } catch { /* a private window */ }\n});\n</script>"
+  },
+  {
+   "name": "no least size",
+   "good": false,
+   "page": "try/two-panes.bad-least.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/two-panes.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-el=\"bar\"] { width: 44px; background: linear-gradient(GrayText, GrayText) center / 1px 100% no-repeat, linear-gradient(CanvasText, CanvasText) center / 4px 32px no-repeat; }\n[data-folded] > [data-el=\"bar\"] { background: linear-gradient(CanvasText, CanvasText) center / 12px 32px no-repeat; }\n[data-el=\"bar\"]:focus-visible { outline: 2px solid; outline-offset: -2px; }\n[data-under] { gap: 24px; }\n</style>\n\n<div data-part=\"two-panes\" data-el=\"two-panes\">\n<div data-el=\"first\" role=\"region\" aria-label=\"Stops\"><p>Mill Bakery</p><p>Harbour café</p></div>\n<div data-el=\"bar\" aria-valuenow=\"10\"></div>\n<div data-el=\"second\" role=\"region\" aria-label=\"The stop\"><p>40 loaves of rye, before seven</p></div>\n</div>\n\n<script type=\"module\">\nimport './lib/two-panes.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"two-panes\" data-el=\"two-panes\">\n<div data-el=\"first\" id=\"stops\" role=\"region\" aria-label=\"Stops\" data-least=\"84\"><p data-own>Mill Bakery</p><p data-own>Harbour café</p></div>\n<div data-el=\"bar\" aria-valuenow=\"40\" data-text=\"{value} percent\" data-shut=\"Closed\"></div>\n<div data-el=\"second\" role=\"region\" aria-label=\"The stop\" data-least=\"100\"><p data-own>40 loaves of rye, before seven</p></div>\n</div>"
+}

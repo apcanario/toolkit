@@ -1,0 +1,20 @@
+<div data-cell="choice">
+  <div class="tile">
+    <div class="bench">
+      <i class="sheet" data-print="choice" data-drawn="206514713|choice|0||50||||"><svg viewBox="0 0 200 100" color="#0B4650" aria-hidden="true"><path d="M230 100L330 0H1100V100Z" fill="#3FB6C2"></path><g transform="translate(-15)"><path d="M0 100V60H40V100ZM40 100V22H80V100ZM120 100V40H160V100Z" fill="#F1EEE6"></path><path d="M80 100V0H120V100ZM160 100V70H200V100Z" fill="#FF6B1A"></path></g></svg><svg viewBox="0 0 200 100" color="#F2EFE8" aria-hidden="true"><path d="M-900 50H-70" stroke="#E4002B" stroke-width="100"></path><g transform="translate(20)"><path d="M0 0H200V15H0ZM0 28H200V43H0ZM0 57H200V72H0ZM0 85H200V100H0Z" fill="#161616"></path><path d="M84 0H116V100H84Z" fill="#1B3FAB"></path></g></svg><svg viewBox="0 0 200 100" color="#0B4650" aria-hidden="true"><path d="M230 100L330 0H1100V100Z" fill="#3FB6C2"></path><g transform="translate(-24)"><path d="M0 0H200C200 60 158 100 100 100V44H0Z" fill="#F1EEE6"></path><path d="M0 44H100V100C44 100 0 78 0 44Z" fill="#FF6B1A"></path></g></svg></i>
+      <i class="clamp c1"></i>
+      <i class="clamp c2"></i>
+      <i class="clamp c3"></i>
+    </div>
+    <div data-part="choice" data-el="choice" aria-label="Level" class="seg">
+      <button type="button" data-el="item" value="low" class="seg-key">Low</button>
+      <button type="button" data-el="item" value="mid" aria-checked="true" class="seg-key">Mid</button>
+      <button type="button" data-el="item" value="high" class="seg-key">High</button>
+    </div>
+    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="seg">
+      <button type="button" data-el="item" value="rain" aria-pressed="true" class="hold">Rain<svg class="ic" viewBox="0 0 34 16" aria-hidden="true"><path class="open" d="M3 7h10v7.500H3zM5 7V4.500a3 3 0 0 1 5.800-1"></path><path class="shut" fill="currentColor" d="M3 7h10v7.500H3z"></path><path class="shut" d="M5 7V4.500a3 3 0 0 1 6 0V7"></path><path fill="currentColor" d="M20 2h11v3H20z"></path><path d="M20 7h11v3H20z"></path><path d="M20 12h11v3H20z"></path></svg></button>
+      <button type="button" data-el="item" value="wind" class="hold">Wind<svg class="ic" viewBox="0 0 34 16" aria-hidden="true"><path class="open" d="M3 7h10v7.500H3zM5 7V4.500a3 3 0 0 1 5.800-1"></path><path class="shut" fill="currentColor" d="M3 7h10v7.500H3z"></path><path class="shut" d="M5 7V4.500a3 3 0 0 1 6 0V7"></path><path d="M20 2h11v3H20z"></path><path fill="currentColor" d="M20 7h11v3H20z"></path><path d="M20 12h11v3H20z"></path></svg></button>
+      <button type="button" data-el="item" value="sea" aria-pressed="true" class="hold">Sea<svg class="ic" viewBox="0 0 34 16" aria-hidden="true"><path class="open" d="M3 7h10v7.500H3zM5 7V4.500a3 3 0 0 1 5.800-1"></path><path class="shut" fill="currentColor" d="M3 7h10v7.500H3z"></path><path class="shut" d="M5 7V4.500a3 3 0 0 1 6 0V7"></path><path d="M20 2h11v3H20z"></path><path d="M20 7h11v3H20z"></path><path fill="currentColor" d="M20 12h11v3H20z"></path></svg></button>
+    </div>
+  </div>
+</div>

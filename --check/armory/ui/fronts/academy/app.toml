@@ -1,0 +1,14 @@
+name = "academy"
+case = "academy"
+line = "A course site where each unit is a hill, each object a relief and each idea a figure."
+live = "https://apcanario.github.io/learning/"
+source = "https://github.com/apcanario/learning"
+
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
+[new]
+modes = []
+parts = ["choice", "switch", "slider", "field", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the lines that swell all the time, 6 s each way: here they answer a hand", "the figures with their data", "Greek and Latin words in Gentium"]

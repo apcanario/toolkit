@@ -1,0 +1,9 @@
+/* The layout of a name in a text, one for all looks: the field takes the whole line, and the list hangs on it, as wide as it is, so it stands at one place while one writes. It is the list that scrolls, and the words under it stay in view. No colour, no gap: a look gives them, and the greatest height of the list with --pick-high. The place of the box: hang.css. :where() has no weight, so one class of a look wins. */
+:where([data-part="at-name"]) { display: block; min-width: 0; }
+:where([data-part="at-name"] > [data-el="input"]) { box-sizing: border-box; display: block; width: 100%; min-width: 0; }
+[data-part="at-name"] > [data-el="box"] { width: var(--hang-at, auto); }
+[data-part="at-name"] > [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+:where([data-part="at-name"] [data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
+:where([data-part="at-name"] [data-el="option"]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+/* heard and not seen: how many there are */
+[data-part="at-name"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

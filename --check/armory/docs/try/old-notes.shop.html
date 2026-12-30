@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old notes: what the shop has told</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/count.css">
+<link rel="stylesheet" href="./lib/old-notes.css">
+<style>button, a { min-width: 44px; min-height: 44px; box-sizing: border-box; font: inherit; } a { display: inline-flex; align-items: center; } #kept { width: 320px; padding: 12px; } [data-el="note"] { padding: 8px 0; border-top: 1px solid; } [data-el="fresh"] { margin-inline-end: 8px; font-weight: 700; } #said:popover-open { position: fixed; inset: auto auto 16px 16px; margin: 0; padding: 12px; }</style>
+
+<button type="button" data-toasts="told" data-text="Milk is off the list" id="milk">Take milk off</button>
+<button type="button" data-toasts="told" data-text="Copied">Copy the list</button>
+<div data-part="old-notes" data-el="old-notes" id="past" data-takes="told">
+<button type="button" data-el="opener" popovertarget="kept">Notes <span data-part="count" data-el="count" data-count="1" data-one="1 new" data-text="{count} new"><span data-el="number" aria-hidden="true">1</span><span data-el="words">1 new</span></span></button>
+<div data-el="box" id="kept" popover>
+<h2 data-el="heading">Notes</h2>
+<p data-el="none" hidden>No notes yet</p>
+<ol data-el="list" role="list" tabindex="0">
+<li data-el="note" data-value="1042" data-kind="fault" data-new><p data-el="text">The reminder for invoice 1042 did not go out</p><p data-el="about"><span data-el="fresh">New</span><time data-el="when" datetime="2026-12-28T14:05">28 Dec, 14:05</time></p><a data-el="go" href="#1042">Open the invoice</a></li>
+</ol>
+<template data-el="new"><li data-el="note"><p data-el="text"></p><p data-el="about"><span data-el="fresh">New</span><time data-el="when"></time></p></li></template>
+</div>
+</div>
+<div data-part="toast" data-el="toast" id="told" role="status"><div data-el="note" id="said" popover="manual"><span data-el="text">Done</span> <button type="button" data-el="action">Undo</button> <button type="button" data-el="close" aria-label="Close">×</button></div></div>
+
+<script type="module">
+import './lib/count.js';
+import './lib/old-notes.js';
+import './lib/toast.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const past = document.getElementById('past');
+past.addEventListener('partchange', e => {
+  if (e.detail.came && e.detail.text === 'Copied') e.preventDefault(); // nobody reads that again
+  if (e.detail.seen?.length) console.log('seen, to keep:', e.detail.seen);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit: a sentence</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<style>
+[data-el="words"] { display: block; width: 200px; font: 400 24px/1.3 sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+</style>
+
+<p data-part="fit" data-el="words">A sentence that a person must read to the end is not a name: it breaks into lines.</p>
+
+<script type="module">
+import './lib/fit.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

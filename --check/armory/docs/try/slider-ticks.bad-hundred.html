@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider: a tick for each of a hundred values</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="slider" data-el="slider" data-ticks="100" data-text="{value} %">
+<label data-el="label" for="fine">Background</label>
+<output data-el="output" for="fine">70 %</output>
+<input data-el="input" id="fine" type="range" min="0" max="100" value="70">
+</div>
+<p id="ticks" aria-hidden="true"></p>
+
+<script type="module">
+import './lib/slider.js';
+import { mount } from './lib/core.js';
+
+// a hundred steps: one drag is a hundred vibrations, a buzz and no mark
+document.querySelector('[data-part="slider"]').addEventListener('partchange', e => { if (!('tick' in e.detail)) return; navigator.vibrate?.(5); document.querySelector('#ticks').textContent = `tick ${e.detail.tick}`; });
+mount(document);
+</script>
+</body>
+</html>

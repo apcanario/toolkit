@@ -1,0 +1,10 @@
+/* academy, the radar: an object of the site from over it, as contour lines round its core. Behind a point its line is bold, and when the point sounds two lines of a small relief stand round it. The marks are the ticks of an axis, with the diamond of an estimate.
+   From github.com/apcanario/learning at d9a5085. The relief and its lines: kit/viz.py:3601 (relief), :3530 (rel_lines), :3432 (contours). The diamond: kit/viz.py:2930 (range_). Colours: ../design/tokens.css. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.sheet-of { font-family: var(--sans); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 7px; rotate: 45deg; border: 1.5px solid var(--muted); background: var(--card); }
+.mk[aria-pressed="true"]::before { inset: 5px; border-color: var(--fg); background: var(--fg); }
+.mk:focus-visible { outline: 2px solid var(--fg); outline-offset: 0; }
+.tile[aria-disabled="true"] { opacity: .5; }

@@ -1,0 +1,12 @@
+/* academy, the step grid: the heat matrix. A cell that is on has the full tone of its row, one that is off is empty, and the first of each beat has a line of that tone over it. The diamond of an estimate stands on the column of now.
+   From github.com/apcanario/learning at d9a5085. The heat matrix, its cells, its gaps and the names at its left: kit/viz.py:3039 (_heat). The diamond: kit/viz.py:2930 (range_). The tones: ../design/tokens.css (--viz-1 to --viz-6, --node). */
+.sg-row { --c: var(--teal); } .sg-row:nth-of-type(3n + 2) { --c: var(--orange); } .sg-row:nth-of-type(3n) { --c: var(--blue); }
+.sg-name { font: 600 14px/1 var(--sans); }
+.sg-step { background: none; color: var(--fg); font: 400 14px/1 var(--mono); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 1.500px; border-radius: 1px; background: color-mix(in srgb, var(--line-2) 62%, var(--card)); } .sg-step[data-first]::before { background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 3px no-repeat, color-mix(in srgb, var(--line-2) 62%, var(--card)); }
+.sg-step[aria-pressed="true"] { color: var(--on-accent); } .sg-step[aria-pressed="true"]::before { background: var(--c); }
+.sg-step[data-now]::before { box-shadow: 0 0 0 2px var(--fg); } .sg-step[data-now]::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: -4px; width: 12px; height: 12px; background: var(--fg); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); z-index: 1; }
+.sg-step[data-now] { z-index: 1; }
+.sg-step[data-down]::before { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--fg) 60%, transparent); }
+.sg-step:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; box-shadow: inset 0 0 0 3px var(--card); }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .45; cursor: default; }

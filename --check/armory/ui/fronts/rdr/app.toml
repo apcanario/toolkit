@@ -1,0 +1,14 @@
+name = "rdr"
+case = "rdr"
+line = "An instrument of turning rings and gliding chords that plays itself."
+live = "https://apcanario.github.io/rdr/"
+source = "https://github.com/apcanario/rdr"
+
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
+[new]
+modes = ["light"]
+parts = ["switch", "sheet", "disclosure", "field", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the sound", "the haptics", "the rings that turn all the time: here they turn when a part changes", "the touch pad with four fingers"]

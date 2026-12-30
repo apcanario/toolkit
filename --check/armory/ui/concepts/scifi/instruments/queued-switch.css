@@ -1,0 +1,13 @@
+/* scifi, the queued switch: a held word with a ring for its state. The right half of the ring is now, the left half is what comes at the bar. Off: two thin halves. On: both heavy, with a core. What waits: one half heavy, one half open. The edge of the switch is what it is now, and a dashed ring in it says that the other comes. So the four differ in grey.
+   From the parts of this look: ../components.css, "a held word" and "a lamp". */
+.qs-key { min-height: 0; border: 0; border-radius: 0; /* its corners take a finger too */ } .qs-key::before, .qs-key::after { inset: 4px; border-width: 1.5px; border-radius: 99px; } .qs-key[aria-checked="true"]::before, .qs-key[aria-checked="true"]::after { border: 3px solid var(--live) !important; }
+.qs-words { color: var(--hi); padding-left: 14px !important; } .qs-name { font: 450 17px/1.2 var(--face); text-transform: uppercase; letter-spacing: .05em; } .qs-state { font: 500 14px/1.2 var(--face); color: var(--words); }
+.qs-half { position: absolute; right: 2px; top: -2px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--rest); clip-path: polygon(56% 0, 100% 0, 100% 100%, 56% 100%); rotate: 24deg; } .qs-next { clip-path: polygon(44% 0, 0 0, 0 100%, 44% 100%); }
+.qs-core { position: absolute; right: 13px; top: 9px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--rest); }
+.qs-key[aria-checked="true"] .qs-half { border: 6px solid var(--live); rotate: 0deg; } .qs-key[aria-checked="true"] .qs-core { border: 0; background: var(--hi); }
+.qs-key > .echo { position: absolute; inset: 0; border: 1px solid transparent; border-inline-color: var(--faint); border-radius: 99px; } .qs-key[aria-checked="true"] > .echo { border-color: transparent; }
+[data-waiting] > .qs-key > .echo { inset: 9px; border: 1.6px dashed var(--hi); } [data-waiting] > .qs-key::before { background: none !important; }
+[data-waiting] > .qs-key .qs-half { rotate: 0deg; } [data-waiting="on"] > .qs-key .qs-next { border: 6px solid var(--live); } [data-waiting="off"] > .qs-key .qs-next, [data-waiting="on"] > .qs-key .qs-half:not(.qs-next) { border: 2px solid var(--hi); }
+.qs-half { transition: rotate var(--fold) var(--glide); }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .qs-half { transition: none; } }

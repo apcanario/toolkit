@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product menu: the pages of the app behind it</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/product-menu.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+header { display: flex; align-items: center; gap: 8px; }
+[data-el="opener"] { width: 44px; height: 44px; }
+[data-el="link"] { min-height: 44px; padding: 6px 12px; }
+[data-el="link"][aria-current] { font-weight: 700; }
+[data-el="more"] { width: 100%; min-height: 44px; }
+</style>
+
+<header>
+<div data-part="product-menu" data-el="product-menu">
+<button type="button" data-el="opener" aria-label="Menu">&#8759;</button>
+<nav data-el="box" popover>
+<ul data-el="list">
+<li data-el="entry"><a data-el="link" href="#today"><span data-el="name">Today</span></a></li>
+<li data-el="entry"><a data-el="link" href="#invoices"><span data-el="name">Invoices</span></a></li>
+<li data-el="entry"><a data-el="link" href="#people"><span data-el="name">People</span></a></li>
+</ul>
+</nav>
+</div>
+<strong>Tern</strong>
+</header>
+
+<script type="module">
+import './lib/product-menu.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>
+</body>
+</html>

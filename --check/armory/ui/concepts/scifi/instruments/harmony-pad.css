@@ -1,0 +1,16 @@
+/* scifi, the harmony pad. A note of the chord is a held word: two arcs at its ends, and its line between them. A note between them is only a line. Under the finger the arcs close to one heavy red ring, and the line swings, by 3 px at most: names and other lines are still.
+   From the parts of this look: ../components.css, "a held word" (the arcs and how they close), "Slider" (the grip). */
+.hp-chord { display: flex; align-items: baseline; justify-content: space-between; } .hp-now { font-size: 36px; line-height: 1; font-weight: 300; color: var(--hi); } .hp-next::before { content: "next "; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hp-lane { direction: ltr; display: flex; align-items: center; padding: 0 16px; font-size: 12.500px; line-height: 1; white-space: nowrap; }
+.hp-lane[data-wide] { padding: 0 20px; font-size: 15px; font-weight: 550; color: var(--hi); border-radius: 24px; background: linear-gradient(var(--veil), var(--veil)) 50% / calc(100% - 2px) calc(100% - 4px) no-repeat; }
+.hp-lane::before { content: none; position: absolute; inset: 2px 1px; border: 1.8px solid var(--rest); border-radius: 22px; mask: linear-gradient(90deg, #000 38px, transparent 0 calc(100% - 38px), #000 0); }
+.hp-lane:is([data-wide], [data-hit])::before { content: ""; } .hp-lane[data-hit] { color: var(--hi); } .hp-lane[data-hit]::before { border: 4px solid var(--live); mask: none; background: var(--ember); box-shadow: 0 0 12px 2px var(--halo), inset 0 0 9px var(--halo); }
+.hp-lane[data-chosen] { color: var(--hi); } .hp-lane[data-chosen] > .hp-name { box-shadow: 0 2px 0 var(--live); }
+.hp-bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; margin: 0 0 -30px -30px; border-radius: 50%; border: 3px solid var(--hi); mask: conic-gradient(from 14deg, #000 62deg, transparent 0 90deg, #000 0 152deg, transparent 0 180deg, #000 0 242deg, transparent 0 270deg, #000 0 332deg, transparent 0); scale: .5; opacity: 0; transition: scale var(--near) var(--glide), opacity var(--near); }
+.hp-bead[data-down] { scale: 1; opacity: 1; }
+[data-focus] .hp { outline: 2px solid var(--hi); outline-offset: 3px; }
+[data-focus] .hp::after { content: ""; position: absolute; background: var(--live); }
+[data-focus="x"] .hp::after { left: calc(var(--x) * 100%); bottom: 0; width: 3px; height: 22px; } [data-focus="y"] .hp::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 3px; }
+.air[aria-disabled="true"] { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .hp-bead { transition: none; } }

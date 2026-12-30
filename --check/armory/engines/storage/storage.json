@@ -1,0 +1,38 @@
+{
+  "name": "storage",
+  "what": "One database of the app in IndexedDB, with its versions, and work in whole transactions.",
+  "interface": 1,
+  "apps": {
+    "ram": "www/js/store.js:59",
+    "groovebox": "src/store/idb.ts:14",
+    "rstr": "src/photos.ts:12"
+  },
+  "exports": {
+    "openDb": {
+      "params": ["name", "version", "upgrade", "idb?"],
+      "does": "Opens the database, and makes it or brings it to `version`. For a new or an older one it calls upgrade(db, from, tx) one time: `from` is the old version (0: new), tx is the transaction of the upgrade, in which the app makes its stores and changes its rows. When upgrade throws, nothing of it stays. idb is the factory; a test gives its own. Gives a promise. It fails when the browser refuses, when the database is of a later version, and at once when an older tab does not let go; that upgrade still goes on when the tab closes, and its connection is closed. An open that stands behind such an upgrade of another tab hears nothing from the browser. So an open of a later version than the stored one fails with the same message when its upgrade has not begun after about 4 seconds, where the factory has databases(). That is also so when nothing is blocked: another tab has a long upgrade, or lets go only after a long write, or the browser is slow. The upgrade can still come later, and then its connection is closed. When the upgrade has begun, the open waits for it to the end. An open of the stored version waits as long as the browser does, also behind a blocked upgrade.",
+      "gives": {
+        "db": "the open IDBDatabase: for onversionchange (the app lets go there, or a later version of it is blocked), and for what is not here",
+        "run": "run(stores, mode, fn) calls fn(tx) in one transaction and gives what fn gives, when all is written. When fn throws, or a request fails, nothing is written and the promise fails, with the reason of the browser when it has one. In fn wait only for requests of this tx. With another wait (a timer, the network, another run) the browser ends the transaction there: what was written until then stays, also when fn throws after it",
+        "exportAll": "exportAll() gives { version, stores: { name: [[key, value], ...] } }, read in one transaction, from a database with one store or more. The values are as they are stored, also a Blob or a Date: it is no JSON, and through JSON a Blob is lost",
+        "importAll": "importAll(copy) puts such a copy in the place of everything, in one transaction. It refuses a copy of another version or with other stores, before it clears one. The counter of a store with autoIncrement does not come with it: it goes on after the highest key of the copy",
+        "close": "close() lets go, after the work that is under way"
+      }
+    },
+    "done": {
+      "params": ["req"],
+      "does": "Waits for one request of a transaction, inside fn of run.",
+      "gives": "a promise of its result; it fails with the error of the request"
+    }
+  },
+  "never": [
+    "It does not know what a row means: the app checks what goes in, and brings an old copy to the version of today.",
+    "It does not know what is secret: exportAll gives all, also a key. The app takes it out before a copy leaves the phone.",
+    "It has no name, no version and no store of its own.",
+    "It does not try again, and tells the person nothing: the app says it."
+  ],
+  "phone": [
+    "Is all still there after the phone was off, and after an update of the app?",
+    "What does the app say when the phone has no room left?"
+  ]
+}

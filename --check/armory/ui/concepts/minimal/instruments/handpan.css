@@ -1,0 +1,12 @@
+/* minimal, the handpan: nine black discs on white, and nothing else. Two sizes: the low note is large, the others are small. The hand is the one colour: it stands in the edge of the disc for a beat, as a ring of one unit,
+   and goes out at the right in steps, as it goes through each part of this look. The name is never touched. A note of the app is the same ring in white.
+   From the parts of this look: ../components.css, "What one presses" (the colour comes at the left and goes at the right), the unit --bar and the two sizes. */
+.plate-of > .title { left: 12px; font-size: 24px; letter-spacing: -.05em; }
+.spot-of { display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.spot-of > .name { font-size: calc(var(--pan) * .056); line-height: 1; letter-spacing: -.02em; transition: none; } .spot-of[data-centre] > .name { font-size: calc(var(--pan) * .15); letter-spacing: -.05em; }
+.oct-of { font-size: .55em; vertical-align: .5em; margin-left: .08em; letter-spacing: 0; }
+.ring-of { position: absolute; inset: 0; border-radius: 50%; border: max(2.5px, var(--size) * .055) solid var(--hand); clip-path: inset(0 0 0 100%); } .spot-of[data-hit="app"] > .ring-of { border-color: var(--paper); border-width: 2px; margin: 3px; }
+.spot-of[data-down] > .ring-of { clip-path: inset(0); }
+.spot-of:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.spot-of:disabled { background: none; box-shadow: inset 0 0 0 1px var(--thin); color: var(--thin); cursor: default; }
+@media (hover: hover) { .spot-of:hover:not(:disabled, [data-down]) { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--hand); } }

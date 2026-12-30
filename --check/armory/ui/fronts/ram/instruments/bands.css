@@ -1,0 +1,11 @@
+/* A pile of colour blocks held by the black line of components.css, low at the foot. The seven hues go round: two neighbours are never one colour. */
+.x-strip { --bands-pad: 0px; --bands-gap: 0px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-strip { border: var(--rule); } .x-band { padding: 0 16px; border: 0; border-radius: 0; background: var(--b); color: var(--press); font: 400 24px/1 var(--head); cursor: pointer; } .x-band + .x-band { border-top: 2px solid var(--press); } .x-band:last-child { font-size: 34px; }
+.x-band { --b: var(--work); } .x-band:nth-child(2) { --b: var(--personal); } .x-band:nth-child(3) { --b: var(--sports); } .x-band:nth-child(4) { --b: var(--coaching); } .x-band:nth-child(5) { --b: var(--family); } .x-band:nth-child(6) { --b: var(--apps); } .x-band:nth-child(7) { --b: var(--shomen); } .x-band:nth-child(9) { --b: var(--sports); }
+.x-oct { font: 400 14px/1 var(--body); margin-top: .6em; }
+.x-band::after { inset: 4px; border: 4px solid var(--press); } .x-band[data-hit="app"]::after { border: 2px dashed var(--press); }
+.x-band[data-down] { background: var(--text); color: var(--ground); } .x-band:focus-visible { outline: 3px solid var(--press); outline-offset: -7px; } .x-band:disabled { background: var(--ground); color: var(--text); opacity: var(--dim); }

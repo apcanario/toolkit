@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag: the filters over a list of invoices</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag" data-value="late"><span data-el="words">Late</span> <button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="year"><span data-el="words">This year</span> <button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="big"><span data-el="words">Over 1,000</span> <button type="button" data-el="remove" aria-label="Remove">×</button></li>
+</ul>
+<p role="status">3 filters are on</p>
+
+<script type="module">
+import './lib/tag.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const tags = document.querySelector('[data-el="tags"]');
+// it comes before the tag goes, so one less is left. The app takes the filter of this value off here
+tags.addEventListener('partchange', e => {
+  document.querySelector('[role="status"]').textContent = `${e.detail.value} is off, ${tags.children.length - 1} left`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* rstr: a quiet round machine that prints loud square sheets by chance. The machine has no hue: plates, keys and a window with a thin line round it. All colour is on the sheet in the window, and the sheet is
+   cut in three: each strip is of another poster (front.js draws them). A state is ink: on is a printed sheet, off is the same sheet before it has any ink, and the strips roll from one to the other.
+   The machine is the app's own (app.css, its values in design/, front_tokens.py), and so are the palettes and the faces of the posters. */
+@font-face { font-family: "rstr/DM Sans"; font-weight: 500; font-display: swap; src: url(fonts/dm-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "rstr/DM Sans"; font-weight: 700; font-display: swap; src: url(fonts/dm-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "rstr/DM Mono"; font-weight: 400; font-display: swap; src: url(fonts/dm-mono-latin-400-normal.woff2) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+i { display: block; font-style: normal; }
+svg { display: block; pointer-events: none; }
+button, summary { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ic { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tile, .drawer, .note { font: 500 14px/18px var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.tile { container-type: size; position: relative; display: flex; flex-direction: column; gap: var(--gap); padding: var(--gap); overflow: hidden; background: var(--plate); border-radius: var(--radius-sheet); }
+
+/* ---- The sheet in its window: three strips, square corners, a line of the machine between two of them ---- */
+.sheet { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--hair); --of: 3; }
+/* each strip has a place and a size of its own: in a row of a grid WebKit gives an svg the height of the whole sheet */
+.sheet > svg { position: absolute; left: 0; top: calc(var(--k, 0) * (100% + 1px) / var(--of)); width: 100%; height: calc((100% + 1px) / var(--of) - 1px); overflow: hidden; } .sheet > svg:nth-child(2) { --k: 1; } .sheet > svg:nth-child(3) { --k: 2; }
+.sheet:empty { background: var(--inner); }
+/* a strip with ink (wet) and before it has any (dry): .dry on the sheet, or on what holds it, rolls it out */
+.sheet > svg[color] { background: currentColor; } .two { background: var(--inner); } .dry { fill: none; stroke: var(--edge); stroke-width: 6; stroke-linejoin: round; }
+.wet, .dry { transition: transform var(--time-roll) var(--roll) calc(var(--k, 0) * 70ms); } .dry { transform: translateY(101px); }
+.blank .wet { transform: translateY(-101px); } .blank .dry { transform: none; }
+
+/* ---- The machine. A key; chosen, on or locked: the key itself has ink, as a sheet that is on. Pressed: its corners go round ---- */
+.key, .main, .seg-key, .hold, .layer, .lid, .tab, .knob { transition: border-radius var(--time), background-color var(--time); }
+.key { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--target); padding: 0 8px; border-radius: var(--radius-seg); background: var(--inner); white-space: nowrap; }
+.key .ic, .main .ic, .hold .ic, .layer .sheet { order: -1; }
+.main { flex: none; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; max-width: 328px; margin-inline: auto; min-height: var(--target-main); padding: 0 12px; border-radius: var(--radius-plate); background: var(--main); color: var(--on-main); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.pair { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .pair .key { gap: 3px; padding: 0 4px; font-size: 13px; line-height: 15px; white-space: normal; overflow-wrap: anywhere; } .pair .ic { width: 14px; height: 14px; }
+.key[aria-pressed="true"], .seg-key[aria-checked="true"], .hold[aria-pressed="true"], .tab[aria-selected="true"] { background: var(--main); color: var(--on-main); font-weight: 700; }
+button:is(.key, .main, .seg-key, .hold, .layer, .tab):active:not(:disabled, [aria-disabled="true"]), .lid:active { border-radius: 24px; background: var(--on); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+button:is(.key, .seg-key, .hold, .tab):is(:disabled, [aria-disabled="true"]) { color: var(--off); background: var(--inner); cursor: default; } button:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"]) { box-shadow: inset 0 0 0 3px var(--off); }
+.main:disabled { background: var(--off); }
+:is(.key, .main)[aria-busy="true"] { cursor: progress; background: var(--inner); color: var(--ink); outline: var(--edge-width) dashed var(--edge); outline-offset: -5px; }
+.knob[aria-busy="true"] { outline: var(--edge-width) dashed var(--ink); outline-offset: -6px; cursor: progress; }
+@media (hover: hover) {
+  button:is(.key, .seg-key, .hold, .layer, .tab):hover:not(:disabled, [aria-disabled="true"], :active), .lid:hover:not(:active) { box-shadow: inset 0 0 0 var(--edge-width) var(--hair); color: var(--ink); background: var(--on); }
+  :is(.key, .hold)[aria-pressed="true"]:hover:not(:active), .seg-key[aria-checked="true"]:hover:not(:active), .tab[aria-selected="true"]:hover:not(:active) { background: var(--main); color: var(--on-main); box-shadow: inset 0 0 0 3px var(--main), inset 0 0 0 4.5px var(--on-main); }
+  .main:hover:not(:disabled, :active) { box-shadow: inset 0 0 0 3px var(--main), inset 0 0 0 4.5px var(--on-main); } .knob:hover:not(:active) { box-shadow: inset 0 0 0 2.5px var(--ink); } .field:hover { border-color: var(--ink); } .range:hover { filter: contrast(1.6); }
+}
+:is(.key, .main, .seg-key, .hold, .layer, .lid, .knob, .tab, .field, .range):focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.main:focus-visible { outline-color: var(--on-main); outline-offset: -6px; }
+:is(.seg-key, .hold, .lid, .layer, .tab, .drawer .key):focus-visible { outline-offset: -4px; } .knob:focus-visible { outline-offset: -8px; } .range:focus-visible { outline-offset: -3px; border-radius: 12px; }
+:is(.key, .hold)[aria-pressed="true"]:focus-visible, .seg-key[aria-checked="true"]:focus-visible, .tab[aria-selected="true"]:focus-visible { outline-color: var(--on-main); outline-offset: -5px; }
+
+/* ---- Button. What Start and the round key print comes out under them ---- */
+.bay { flex: 1; min-height: 0; display: flex; align-items: center; gap: var(--gap); } .bay .sheet { align-self: stretch; }
+.knob { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--inner); box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
+.knob:active { border-radius: 14px; background: var(--ink); color: var(--ground); }
+.knob i { grid-area: 1 / 1; } .tri { margin-left: 4px; border-left: 15px solid currentColor; border-block: 9px solid transparent; } .bars { width: 15px; height: 17px; border-inline: 5px solid currentColor; }
+.knob:not([aria-pressed="true"]) .bars, .knob[aria-pressed="true"] .tri { visibility: hidden; } .knob:disabled { opacity: .4; }
+
+/* ---- Choice. One of many: how wild the poster is, from calm to cut again. Many: three locks, each keeps one strip through the next seed, and two clamps hold it ---- */
+.seg { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.seg-key, .hold { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 2px; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); font-size: 14px; }
+.hold { flex-direction: column; gap: 1px; font-size: 13px; line-height: 15px; } .hold .ic { width: 41px; height: 19px; stroke-width: 1.6; } .hold[aria-pressed="false"] .shut, .hold[aria-pressed="true"] .open { display: none; }
+.clamp { position: absolute; z-index: 1; left: -4px; right: -4px; height: 33.4%; opacity: 0; transition: opacity var(--time); }
+.clamp::before, .clamp::after { content: ""; position: absolute; top: 18%; bottom: 18%; left: 0; width: 9px; border-radius: 3px; background: var(--main); box-shadow: 0 0 0 2px var(--plate); } .clamp::after { left: auto; right: 0; }
+.bench { position: relative; flex: 1; min-height: 0; display: grid; } .c1 { top: 0; } .c2 { top: 33.3%; } .c3 { top: 66.6%; }
+.tile:has(.hold:nth-child(1)[aria-pressed="true"]) .c1, .tile:has(.hold:nth-child(2)[aria-pressed="true"]) .c2, .tile:has(.hold:nth-child(3)[aria-pressed="true"]) .c3 { opacity: 1; }
+
+/* ---- Switch: on, the sheet has ink ---- */
+.layer { flex: 1; min-height: var(--target); display: flex; align-items: center; gap: 7px; padding: 0; padding-inline-end: 8px; overflow: hidden; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); font-size: 14px; }
+.layer .sheet { flex: none; align-self: stretch; width: clamp(42px, 27cqw, 120px); margin-block: 4px; margin-inline-start: 4px; }
+.track { position: relative; flex: none; width: 40px; height: 24px; margin-inline-start: auto; border-radius: 12px; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
+.track::after { content: ""; position: absolute; top: 4px; inset-inline-start: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); transition: inset-inline-start var(--time), width var(--time); }
+.layer[aria-checked="true"] { color: var(--ink); font-weight: 700; } .layer[aria-checked="true"] .track { background: var(--main); box-shadow: none; } .layer[aria-checked="true"] .track::after { inset-inline-start: 20px; background: var(--on-main); }
+.layer:not([aria-checked="true"]) .wet { transform: translateY(-101px); } .layer:not([aria-checked="true"]) .dry { transform: none; }
+.layer:active:not(:disabled) .track::after { width: 22px; } .layer[aria-checked="true"]:active:not(:disabled) .track::after { inset-inline-start: 14px; }
+.layer:disabled { color: var(--off); cursor: default; } .layer:disabled .sheet { opacity: .55; } .layer:disabled .track { box-shadow: none; border: 2px dotted var(--off); } .layer:disabled .track::after { top: 2px; inset-inline-start: 2px; background: var(--off); }
+
+/* ---- Slider: the one halftone. The ink is closed up to the value, and each strip runs out in its own way ---- */
+.press { flex: 1; display: flex; flex-direction: column; min-height: 0; gap: var(--gap); }
+.tone { --wide: calc(100cqw - 2 * var(--gap)); background: var(--paper); } .tone > svg { overflow: visible; translate: calc(var(--at) * (var(--wide) - 22px) + 11px - 60px * max(0, 1 - var(--at) * 20) + 60px * max(0, var(--at) * 20 - 19)) 0; }
+.tone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--ground), var(--ground)) 0 33.4% / 100% 1px no-repeat, linear-gradient(var(--ground), var(--ground)) 0 66.8% / 100% 1px no-repeat; }
+.say { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 3px; white-space: nowrap; } .say > :first-child { white-space: normal; overflow-wrap: anywhere; } .say output { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.range {
+  --p: calc(var(--at) * (100% - 22px) + 11px);
+  -webkit-appearance: none; appearance: none; flex: none; display: block; width: 100%; height: 44px; margin: -4px 0; background: none; border-radius: 8px; cursor: pointer;
+}
+.press:dir(rtl) { --way: -90deg; } .press:dir(rtl) .tone { scale: -1 1; }
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--way, 90deg), var(--main) var(--p), var(--ink-3) var(--p)); }
+.range::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--way, 90deg), var(--main) var(--p), var(--ink-3) var(--p)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--plate); transition: border-radius var(--time); }
+.range::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--plate); transition: border-radius var(--time); }
+.range:active:not(:disabled)::-webkit-slider-thumb { border-radius: 5px; box-shadow: 0 0 0 3px var(--plate), 0 0 0 5px var(--main); }
+.range:active:not(:disabled)::-moz-range-thumb { border-radius: 5px; box-shadow: 0 0 0 3px var(--plate), 0 0 0 5px var(--main); }
+.range:disabled { opacity: .35; cursor: default; }
+
+/* ---- Tabs: each view has its word in three voices, and the plain words under it ---- */
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; } .view .sheet { margin-bottom: 5px; }
+.head { flex: none; padding: 0 3px; font: 700 16px/20px var(--sans); } .small { flex: none; padding: 0 3px; font-size: 13px; line-height: 16px; color: var(--ink-2); }
+.nav { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; } .tab { min-height: 46px; overflow-wrap: anywhere; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); font-size: 14px; } .tab:disabled { color: var(--off); }
+
+/* ---- Sheet: a drawer. Closed, one sees the first strip of what lies in it. The strip is higher than half its width, so the figure is as wide as it needs and the window cuts its sides ---- */
+.under { padding: 0; justify-content: flex-end; }
+.shaft { position: absolute; inset: 6px 6px 60px; overflow: hidden; } .shaft .sheet { --high: calc(100cqh - 90px); position: absolute; inset: 0 0 auto; height: calc(3 * var(--high)); } .shaft .sheet > svg { left: calc(50% - max(50%, var(--high))); width: max(100%, 2 * var(--high)); }
+.front { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; height: 84px; padding: 9px 8px 8px; background: var(--plate); border-radius: var(--radius-sheet); box-shadow: 0 -1px 0 var(--hair), 0 -6px 18px #0005; }
+.grip { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--ink-3); } .front .key { min-height: 52px; font-weight: 700; } .front .key:not(:active, :hover) { box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
+.drawer {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 90vh; max-height: 90dvh; margin: 0 auto; padding: 8px 12px max(14px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--ink); background: var(--plate); border: 0; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; opacity: 0; transform: translateY(40px);
+  transition: opacity var(--time), transform var(--time-roll) var(--roll), display var(--time) allow-discrete, overlay var(--time) allow-discrete;
+}
+.drawer[open] { opacity: 1; transform: none; }
+.drawer::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete, overlay var(--time) allow-discrete; }
+.drawer[open]::backdrop { opacity: 1; }
+@starting-style { .drawer[open] { opacity: 0; transform: translateY(40px); } .drawer[open]::backdrop { opacity: 0; } }
+@media (min-width: 720px) { .drawer { inset: 0; margin: auto; height: fit-content; border-radius: var(--radius-sheet); padding: 12px 16px 16px; } }
+.top { display: flex; align-items: center; justify-content: space-between; } .title { padding-left: 4px; font: 700 18px/1.3 var(--sans); } .done { padding: 0 18px; font-weight: 700; }
+.body { display: grid; gap: 8px; } .blurb { padding: 0 4px 6px; color: var(--ink-2); font-size: 14px; line-height: 1.45; } .capt { padding-left: 4px; font-size: 13px; line-height: 17px; color: var(--ink-2); }
+.body .sheet { height: 150px; margin-bottom: 4px; } .body .main { margin-top: 8px; max-width: none; }
+.field { display: block; width: 100%; min-height: var(--target); padding: 0 12px; font: 500 16px/1.2 var(--sans); color: var(--ink); background: var(--well); border: var(--edge-width) solid var(--edge); border-radius: var(--radius-seg); -webkit-appearance: none; appearance: none; }
+
+/* ---- Disclosure: closed, the lid has the outline of the first strip. Open, it has ink, and the whole poster stands beside the words ---- */
+.fold { flex: none; }
+.lid { display: flex; align-items: center; gap: 10px; min-height: var(--target); padding: 0 12px 0 9px; font-size: 15px; border-radius: var(--radius-seg); background: var(--inner); color: var(--ink-2); list-style: none; }
+.lid::-webkit-details-marker { display: none; } .lid .sheet { flex: none; order: -1; width: 44px; height: 22px; --of: 1; }
+.words { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; min-height: 64px; padding: 0 6px 0 9px; font-size: 14px; line-height: 17px; color: var(--ink); } .words .sheet { flex: none; width: 44px; height: 60px; }
+.lid::after { content: ""; width: 8px; height: 8px; margin: -4px 3px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.fold[open] .lid { background: var(--on); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); } .fold[open] .lid::after { rotate: 225deg; margin-top: 4px; }
+.fold:not([open]) .wet { transform: translateY(-101px); } .fold:not([open]) .dry { transform: none; }
+@container (min-height: 220px) { .lid .sheet { width: 54px; height: 27px; } .lid { min-height: 54px; } .words { min-height: 90px; } .words .sheet { width: 54px; height: 80px; } }
+
+/* ---- Pager: a page is a poster. The edges of the two beside it look in; where there is none the drum is empty ---- */
+.pager { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) var(--target) / var(--target) 1fr var(--target); gap: var(--gap); align-items: center; }
+.film { grid-column: 1 / -1; align-self: stretch; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 15px minmax(0, 1fr) 15px; gap: 5px; } .side { position: relative; overflow: hidden; background: var(--inner); box-shadow: inset 0 0 0 1px var(--hair); }
+.side .sheet { position: absolute; inset: 0; opacity: .75; } .side .sheet > svg { width: 180px; } .side:first-child:not(:dir(rtl)) .sheet > svg, .side:last-child:dir(rtl) .sheet > svg { left: auto; right: 0; } .side .sheet:empty { display: none; }
+.step { padding: 0; } .step[aria-disabled="true"] { background: none; } .step .ic { width: 24px; height: 24px; stroke-width: 2.4; } .step .ic:dir(rtl) { scale: -1 1; } .pager .hint { text-align: center; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* ---- Field: the number that is typed is printed. A wrong one has no colour, and its middle strip is out of line ---- */
+.entry { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 17px var(--target) 16px; gap: 4px; }
+.lvl { padding-left: 3px; font-size: 14px; line-height: 17px; } .hint { font-size: 13px; line-height: 16px; color: var(--ink-2); } .entry .hint { padding-left: 3px; }
+.entry .field { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hint:has(+ .warn:not([hidden])) { display: none; } .warn { color: var(--ink); font-weight: 700; } .warn::before { content: "!"; display: inline-block; width: 15px; height: 15px; margin-inline-end: 6px; border-radius: 50%; background: var(--main); color: var(--on-main); font-size: 11px; line-height: 15px; text-align: center; }
+.entry .sheet > svg { overflow: visible; clip-path: inset(0 -30%); transition: translate var(--time-roll) var(--roll); } .entry:has([aria-invalid="true"]) .sheet > svg { filter: grayscale(1); } .entry:has([aria-invalid="true"]) .sheet > svg:nth-child(2) { translate: 5% 0; }
+.field[aria-invalid="true"] { border: 3px solid var(--ink); padding: 0 10.5px; border-style: dashed solid; } .field:disabled { color: var(--off); border-style: dashed; } .field:read-only { background: var(--plate); border-style: dotted; } .field::placeholder { color: var(--ink-3); opacity: 1; font-weight: 500; }
+
+/* ---- Card: the sheet lies between the marks of the printer, the plain words under it, the time is a ticket ---- */
+.card { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; } .trim { position: relative; flex: 1; min-height: 0; display: grid; margin-bottom: 4px; padding: 7px; border-radius: 8px; background: var(--inner); }
+.trim::before { content: ""; position: absolute; inset: 1px; --l: linear-gradient(var(--ink), var(--ink)); background: var(--l) 6px 0 / 1px 4px, var(--l) 0 6px / 4px 1px, var(--l) calc(100% - 6px) 0 / 1px 4px, var(--l) 100% 6px / 4px 1px, var(--l) 6px 100% / 1px 4px, var(--l) 0 calc(100% - 6px) / 4px 1px, var(--l) calc(100% - 6px) 100% / 1px 4px, var(--l) 100% calc(100% - 6px) / 4px 1px; background-repeat: no-repeat; }
+.ticket { --cut: radial-gradient(circle at 0 50%, #0000 4px, #000 4.5px); flex: none; width: fit-content; padding: 0 12px; font: 400 13px/22px var(--caption); background: var(--main); color: var(--on-main); -webkit-mask: radial-gradient(circle at 0 50%, #0000 4px, #000 4.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 4px, #000 4.5px) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, #0000 4px, #000 4.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 4px, #000 4.5px) 100% 0 / 51% 100% no-repeat; }
+.card .ticket { margin: 3px 0 0 3px; } .card .small { text-wrap: pretty; }
+
+/* ---- Row: a day of tickets. What is done and what is now is printed, what comes is not: three rows are one poster ---- */
+.layers { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 5px; list-style: none; }
+.layers li { --hole: 5px; --tear: 86px; --hole-x: var(--tear); position: relative; display: grid; grid-template: auto auto / 74px minmax(0, 1fr); column-gap: 14px; align-content: center; align-items: center; min-height: var(--target); padding: 2px 3px 2px 5px; background: var(--inner); border-radius: var(--radius); -webkit-mask: radial-gradient(circle at var(--hole-x) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--hole-x) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle at var(--hole-x) 0, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 100% 51% no-repeat, radial-gradient(circle at var(--hole-x) 100%, #0000 var(--hole), #000 calc(var(--hole) + .5px)) 0 100% / 100% 51% no-repeat; }
+.layers li:dir(rtl) { --hole-x: calc(100% - var(--tear)); padding: 2px 5px 2px 3px; } .layers li::before { content: ""; position: absolute; inset-inline-start: calc(var(--tear) - 1px); top: 9px; bottom: 9px; width: 2px; background: repeating-linear-gradient(var(--edge) 0 3px, transparent 3px 6px); }
+.layers .sheet { grid-row: 1 / 3; height: 37px; --of: 1; } .layers span { overflow-wrap: anywhere; line-height: 15px; } .layers span ~ span { white-space: nowrap; font: 400 13px/16px var(--caption); color: var(--ink-2); }
+.layers li[aria-current="true"] { background: var(--main); color: var(--on-main); --edge: var(--on-main); } .layers li[aria-current="true"] span { font-weight: 700; } .layers li[aria-current="true"] span ~ span { color: inherit; font-weight: 400; }
+.layers li[aria-current="true"] ~ li .wet { transform: translateY(-101px); } .layers li[aria-current="true"] ~ li .dry { transform: none; }
+
+/* ---- Toast: a poster that is kept. Before, its middle strip is loose; kept, it stands in line, the clamps hold it, and the mark on the key is filled ---- */
+.loose .sheet > svg { overflow: visible; clip-path: inset(0 -30%); transition: translate var(--time-roll) var(--roll); } .loose .sheet > svg:nth-child(2) { translate: -4% 0; }
+[data-el="toast"]:has(:popover-open) ~ .tile { .loose .sheet > svg { translate: none; } .clamp { opacity: 1; } .main .ic { fill: currentColor; } }
+.note {
+  position: fixed; inset: auto 0 calc(var(--foot, 0px) + 12px); width: fit-content; min-width: min(360px, 100% - 24px); max-width: calc(100% - 24px); margin: 0 auto; padding: 6px; align-items: center; gap: var(--gap); color: var(--ink); background: var(--plate); border: 0; border-radius: var(--radius-sheet); box-shadow: 0 0 0 1px var(--hair), var(--lift);
+  opacity: 0; transition: opacity var(--time), display var(--time) allow-discrete, overlay var(--time) allow-discrete;
+}
+.note:popover-open { display: flex; opacity: 1; } @starting-style { .note:popover-open { opacity: 0; } }
+.said { flex: 1; padding: 0 10px; font-size: 15px; font-weight: 700; } .note .key { padding: 0 16px; } .note .shut { width: 48px; padding: 0; }
+
+/* ---- A wide tile: the sheet at the left, the machine at the right. A control keeps its size ---- */
+@container (min-width: 300px) {
+  .press { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 240px); gap: 6px 18px; } .press .sheet { grid-row: 1 / -1; } .press .say { grid-area: 2 / 2; } .press .range { grid-area: 3 / 2; }
+  .tone { --wide: calc(100cqw - 2 * var(--gap) - 258px); }
+  .view:not([hidden]) { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 18px; } .view .sheet { grid-row: 1 / -1; margin: 0; } .view .head { grid-area: 2 / 2; font-size: 22px; line-height: 28px; } .view .small { grid-area: 3 / 2; font-size: 15px; line-height: 20px; } .nav { max-width: 328px; }
+  .entry { grid-template: 1fr 17px var(--target) 16px 1fr / minmax(0, 1.2fr) minmax(0, 220px); column-gap: 18px; } .entry .sheet { grid-row: 1 / -1; } .entry > :not(.sheet) { grid-column: 2; } .entry .lvl { grid-row: 2; } .entry .field { grid-row: 3; } .entry .hint { grid-row: 4; }
+  .card { display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 18px; } .trim { grid-row: 1 / -1; margin: 0; } .card > :not(.trim) { grid-column: 2; } .card .head { grid-row: 2; font-size: 22px; line-height: 28px; } .card .small { grid-row: 3; font-size: 15px; line-height: 20px; } .card .ticket { grid-row: 4; }
+  .layers li { max-width: 420px; }
+}
+@media (max-width: 379px) { .lid, .words { padding-left: 6px; gap: 7px; } .words { padding-right: 0; font-size: 13px; line-height: 16px; } .lid .sheet, .words .sheet { width: 38px; } .main { letter-spacing: .08em; } .layer { gap: 5px; padding-inline-end: 5px; } .layer .sheet { width: 36px; } .track { width: 36px; } .layer[aria-checked="true"] .track::after { inset-inline-start: 16px; } .layers li { grid-template-columns: 62px minmax(0, 1fr); --tear: 74px; } .layers .sheet { height: 31px; } .pair .ic { display: none; } .tab { font-size: 13px; letter-spacing: -.02em; } }
+@media (prefers-reduced-motion: reduce) {
+  *:not(.drawer, .note), *::before, *::after { transition: none !important; }
+  .drawer, .note { transform: none; transition: opacity var(--time), display var(--time) allow-discrete, overlay var(--time) allow-discrete; }
+  .range::-webkit-slider-thumb { transition: none; } .range::-moz-range-thumb { transition: none; }
+  @starting-style { .drawer[open] { transform: none; } }
+}
+
+/* ---- Form: the input of the sheet at its normal size, in each state, and the other buttons. The quiet one has no box: its line under the word says that one can press it ---- */
+.form { gap: 13px; padding: 16px; }
+.form-line { display: grid; gap: 5px; } .form-line > .hint { padding-left: 4px; }
+.form-area { height: 96px; padding-block: 11px; line-height: 1.4; resize: none; }
+.form-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-block: auto; } .form-keys > button { min-height: 48px; } .form-keys > .main { padding: 0 6px; letter-spacing: .08em; } .form-line .field:disabled { border-style: solid; border-color: var(--off); }
+.form-quiet { text-decoration: underline 1.5px; text-underline-offset: 4px; } .form-quiet:not(:active, :hover, [aria-busy="true"]) { background: none; }
+
+/* ---- A slip: a line with a mark that one taps, on a plate of its own. The mark is the smallest sheet, cut in three: with no ink it is off, with ink it is on, and with ink on its middle strip alone some are on ---- */
+.slip { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 12px 4px 10px; font-size: 15px; line-height: 19px; text-align: start; color: var(--ink-2); background: var(--inner); border-radius: var(--radius-seg); cursor: pointer; transition: border-radius var(--time), background-color var(--time); }
+.slip > span { overflow-wrap: anywhere; } .slip:where([aria-pressed="true"], :has(:checked, :indeterminate:not([type="radio"]))) { color: var(--ink); font-weight: 700; }
+.mark { --cuts: linear-gradient(var(--line) 0 0) 0 8px / 100% 1px, linear-gradient(var(--line) 0 0) 0 17px / 100% 1px; --line: var(--hair); -webkit-appearance: none; appearance: none; flex: none; display: grid; width: 26px; height: 26px; margin: 0; cursor: inherit; color: var(--on-main); background: var(--cuts), var(--well); background-repeat: no-repeat; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); }
+.mark::before { content: ""; background: currentColor; clip-path: polygon(15% 51%, 25% 41%, 41% 57%, 75% 23%, 85% 33%, 41% 77%); opacity: 0; }
+.mark:is(:checked, [aria-pressed="true"] > *) { --line: color-mix(in srgb, var(--on-main) 45%, var(--main)); background: var(--cuts), var(--main); background-repeat: no-repeat; box-shadow: none; } .mark:is(:checked, [aria-pressed="true"] > *)::before { opacity: 1; }
+.mark:indeterminate:not([type="radio"]) { background: linear-gradient(var(--main) 0 0) 0 8px / 100% 10px no-repeat, var(--well); } .mark:indeterminate::before { opacity: 0; }
+.mark[type="radio"] { --cuts: linear-gradient(#0000 0 0); border-radius: 50%; } .mark[type="radio"]::before { margin: 8px; border-radius: 50%; clip-path: none; }
+.slip:active:not(:disabled, :has(:disabled)) { border-radius: 24px; background: var(--on); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+.slip:is(:disabled, :has(:disabled)) { color: var(--off); cursor: default; } .slip:is(:disabled, :has(:disabled)) .mark { background: none; box-shadow: none; color: var(--off); border: 2px dotted var(--off); } .mark:is(:disabled, :disabled > *)::before { margin: -2px; } .mark[type="radio"]:disabled::before { margin: 6px; }
+.slip:focus-visible, .slip:has(.mark:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: -4px; } .mark:focus-visible { outline: 0; }
+@media (hover: hover) { .slip:hover:not(:active, :disabled, :has(:disabled)) { background: var(--on); color: var(--ink); box-shadow: inset 0 0 0 var(--edge-width) var(--hair); } }

@@ -1,0 +1,52 @@
+{
+  "part": "progress",
+  "is": "How far a longer job is, and what became of it.",
+  "use_when": [
+    { "say": "files go to a server one after the other, and a person wants to know how many are left", "seen": "docs/plans/ar-17/README.md, the line \"Progress bar\": shows how much of a longer job is done" },
+    { "say": "a report is made while the person goes on with other work, and at first nobody knows how long it takes", "seen": "docs/plans/ar-17/README.md, the line \"Progress bar\": known or unknown amount" }
+  ],
+  "not_when": [
+    { "say": "a list or a page loads, and nobody ever knows how much of it is there", "instead": "waiting", "why": "a bar that never fills promises an amount that nobody has" },
+    { "say": "a button does its work in a moment", "instead": "button", "why": "the button itself can say that it is busy" },
+    { "say": "it shows how loud a thing is", "instead": "meter", "why": "a job goes one way, to its end; a level goes up and falls" },
+    { "say": "it shows how full a place is", "instead": "used-space", "why": "a full bar here says that all is done; there it says that nothing more goes in" },
+    { "say": "a person sees where they stand on a way of stages", "instead": "ladder", "why": "there the person does the work, and each stage has its words" },
+    { "say": "an answer is made in steps that have words", "instead": "work-steps", "why": "it tells which step it is, and not how many are left" }
+  ],
+  "app_gives": [
+    "a name for the job: what is sent, what is made",
+    "the words for its start, its good end and its bad end; the component is in the page before the job begins",
+    "how far it is, each time that something is done, in the bar and in words",
+    "that it is done or failed: a full bar alone says nothing",
+    "what a person can do after a bad end, as a button beside it",
+    "one bar for all steps of one job, so that it does not go back",
+    "to get the most out of it: a drawing of your own from the share, a number from 0 to 1 that stands on the component. A ring, or a line at the edge of a card, needs no code"
+  ],
+  "words": [
+    "the start says what happens and how much: \"Sending 12 files\"",
+    "the end says what there is now: \"12 files are sent\", and not \"Done\"",
+    "a bad end says what is so now: \"Stopped after 3 files. The others are still here\"",
+    "the count is short, and is not in the words for the start: \"3 of 12\""
+  ],
+  "examples": [
+    { "name": "12 files that are sent", "good": true, "markup": "progress.files.html", "why": "the start and the end are said, and the count beside the bar is there for a person who asks" },
+    { "name": "a ring that is drawn from the share", "good": true, "markup": "progress.ring.html", "why": "the bar is still there for a screen reader, and the drawing takes one number from the component" },
+    { "name": "the count in the line that is said", "good": false, "markup": "progress.bad-steps.html", "why": "each file is said aloud, so a person hears twelve numbers and cannot work, and the end is \"Done\" with no word of what" }
+  ],
+  "access": [
+    "a screen reader says the start and the end, and no step between",
+    "a person who goes to the bar hears its name and \"3 of 12\"",
+    "a job that is under way when the page opens is not said by itself: its words are there to read",
+    "with less motion a bar with no known end stands still, and looks like none of the others"
+  ],
+  "limits": [
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+    "some screen readers make a sound of their own for a bar that fills: that is the person's setting, and the component does not stop it",
+    "it says a good and a bad end with the same calm: for one that stops the person take the component alert",
+    "a framework that makes the element anew at each step says the start each time: it must keep it, and change the value in it",
+    "it does not know how long the rest takes",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["upload", "waiting", "work-steps", "alert", "state", "used-space"],
+  "status": { "state": "progress", "since": "d51db8a0", "reviewed": null }
+}

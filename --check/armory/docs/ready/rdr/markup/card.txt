@@ -1,0 +1,5 @@
+<article data-part="card" data-el="card">
+<h3 data-el="title">Slow water</h3>
+<p data-el="text">Rain and a handpan, for a long evening.</p>
+<p data-el="meta">40 min</p>
+</article>

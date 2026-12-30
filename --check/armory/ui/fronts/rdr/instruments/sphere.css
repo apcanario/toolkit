@@ -1,0 +1,11 @@
+/* rdr, the data sphere: the ball in the scope. A cage of fine lines turns behind a rim with its ticks, and one sees through it. A point with a name draws its tail round the ball, in the colour of its group; a small one is a square dot. The chosen
+   one has the ring of the hit, and hairlines in the colour of what they reach.
+   From github.com/apcanario/rdr at 95e9adf, screen.js. The rim, the spokes and the range rings: :131-139. The dot and its tail: :163-168. The line where a note is read: :123. The ruler: :134. */
+.sp { --r1: var(--green); --r2: var(--red); --r3: var(--yellow); --r4: var(--purple); --r5: var(--blue); --r6: var(--orange); }
+[data-role="1"] { --c: var(--r1); } [data-role="2"] { --c: var(--r2); } [data-role="3"] { --c: var(--r3); } [data-role="4"] { --c: var(--r4); } [data-role="5"] { --c: var(--r5); } [data-role="6"] { --c: var(--r6); }
+.sp-title { font: 700 19px/28px var(--mono); letter-spacing: .02em; text-transform: uppercase; } .sp-note { font: 400 12.500px/18px var(--mono); color: color-mix(in srgb, var(--tx) 78%, var(--bg)); }
+.sp-names > * { padding: 0 3px; background: color-mix(in srgb, var(--bg) 94%, transparent); color: var(--c); font: 700 13px/18px var(--mono); } .sp-names > [data-chosen] { background: var(--tx); color: var(--bg); font-size: 13.500px; line-height: 20px; padding: 0 6px; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--bg); color: var(--tx); font: 400 12px/17px var(--mono); box-shadow: 0 0 0 1px var(--rule); }
+.sp-mark { border: 1.500px solid var(--tx); outline: 1.500px solid var(--bg); }
+.sp-groups { box-shadow: 0 -1px 0 var(--rule); } .sp-groups > button { font: 400 12px/18px var(--mono); color: var(--tx); gap: 4px; padding: 0 1px; } .sp-groups > button > i { flex: none; width: 7px; height: 7px; background: var(--c); } .sp-groups > button[aria-pressed="false"] { color: var(--mut); } .sp-groups > button[aria-pressed="false"] > i { background: none; box-shadow: inset 0 0 0 1px var(--mut); }
+.sp-groups > button:focus-visible { outline: 1.500px solid var(--tx); outline-offset: -4px; }

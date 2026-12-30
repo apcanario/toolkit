@@ -1,0 +1,71 @@
+/* wado, the parts beside the switchboard: the cards and the mono words of components.css. Done has a round red stamp with its tick, as a paper in Japan has. */
+.x-g { position: relative; display: block; padding: 12px; }
+.x { position: relative; width: 100%; height: 100%; display: grid; align-content: center; gap: 6px; }
+/* the slider with ticks: ten steps, and those that the value has passed are full */
+.x-slide { display: grid; grid-template: auto 44px / minmax(0, 1fr) auto; align-items: baseline; }
+.x-way { --t: 16px; --way: 90deg; --from: 0%; grid-column: 1 / -1; position: relative; height: 44px; }
+.x-range { -webkit-appearance: none; appearance: none; position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.x-range::-webkit-slider-runnable-track { height: 44px; }
+.x-range:disabled { opacity: .4; cursor: default; }
+.x-ticks { --step: calc((100% - 2px) / 10); position: absolute; left: calc(var(--t) / 2 - 1px); right: calc(var(--t) / 2 - 1px); }
+.x-ticks, .x-ticks::before { background: repeating-linear-gradient(90deg, var(--mark) 0 2px, transparent 2px var(--step)); }
+.x-ticks::before { --mark: var(--past); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--at)) * 100% - 1px) 0 0); }
+/* from right to left: the finger drags from the right, so the fill and the steps that are passed begin there */
+.x-way:dir(rtl) { --way: -90deg; --from: 100%; } .x-way:dir(rtl) .x-ticks::before { clip-path: inset(0 0 0 calc((1 - var(--at)) * 100% - 1px)); }
+/* the rows */
+.x-tick, .x-hold { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: start; }
+.x-box { flex: none; position: relative; }
+.x-fill { align-content: stretch; } .x-groups { align-content: start; gap: 10px; } .x-rows { list-style: none; margin: 0; padding: 0; } .x-head { margin: 0; }
+.x-more::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-start: 9px; vertical-align: -1px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); rotate: 180deg; }
+.x-row > button, .x-more { display: block; width: 100%; min-height: 44px; text-align: start; }
+.x-line { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 6px; } .x-new { grid-template-columns: minmax(0, 1fr) auto; }
+.x-field { width: 100%; height: 48px; margin: 0; }
+.x-sq { display: grid; place-items: center; min-height: 44px; padding: 0; }
+.x-sq::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(50% 18%, 100% 68%, 88% 80%, 50% 42%, 12% 80%, 0 68%); } .x-down::before { rotate: 180deg; } .x-gone::before { clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+/* held: the line at the foot is as long as the hold has lasted, half a second or what data-hold says */
+.x-hold { background-repeat: no-repeat; background-position: 0 100%; } .x-hold:active { transition: background-size .5s linear !important; } .x-hold[data-hold="700"]:active { transition-duration: .7s !important; }
+.x-hold { -webkit-touch-callout: none; }
+/* tiles: equal squares in one row that stays whole, and one place under all of them that folds. The sign in the corner is a cross, and a line when the panel is open. gallery: one large picture, whole, and equal squares */
+.x-g:has(.x-tiles) { container-type: inline-size; height: auto; min-height: 100%; } .x-g:has(.x-gallery) { container-type: inline-size; height: auto; min-height: 100%; }
+.x-tiles { --tiles: 3; grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); align-content: start; gap: 8px; } .x-tiles:has(> .x-tile:nth-of-type(4):nth-last-of-type(1)) { --tiles: 2; } .x-tile { --sign-bar: 2px; --sign-arm: 12px; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 6px; border: 0; text-align: start; }
+.x-tile > img, .x-thumb > img, .x-whole > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } .x-called { display: block; padding: 6px 2px 2px; white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+.x-tile::after { content: ""; position: absolute; inset-block-start: 10px; inset-inline-end: 10px; width: 24px; height: 24px; color: var(--sign-ink); background: linear-gradient(currentColor, currentColor) 50% / var(--sign-arm) var(--sign-bar) no-repeat, linear-gradient(currentColor, currentColor) 50% / var(--sign-bar) var(--sign-arm) no-repeat, var(--sign); }
+.x-tile[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) 50% / var(--sign-arm) var(--sign-bar) no-repeat, var(--sign); }
+.x-place { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; } .x-place[data-open] { grid-template-rows: 1fr; } .x-panel { min-height: 0; overflow: hidden; }
+.x-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; padding: 12px; } .x-title { margin: 0; overflow-wrap: anywhere; } .x-say { grid-column: 1; margin: 0; } .x-shut { grid-area: 1 / 2 / span 2; }
+.x-gallery { align-content: start; gap: 8px; } .x-full, .x-whole { display: block; } .x-full { max-width: 400px; } .x-large { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .2s; } .x-gallery[data-changing] .x-large { opacity: 0; }
+.x-thumbs { display: flex; flex-wrap: wrap; gap: 6px; } .x-thumb { display: block; width: 56px; padding: 5px; border: 0; } .x-open { justify-self: start; }
+.x-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 0; padding: 4px; list-style: none; }
+.x-tile { --sign: var(--surface-bg); --sign-ink: var(--text-primary); font: 700 15px/1.25 var(--sans); color: var(--text-primary); background: color-mix(in srgb, var(--surface-bg) 70%, transparent); border: 1px solid var(--border-active); border-radius: 12px; transition: scale .3s var(--spring), border-color .2s; } .x-tile > img, .x-large { border-radius: 7px; } .x-tile::after { border-radius: 50%; }
+.x-tile:hover { border-color: var(--text-secondary); } .x-tile:active { scale: .96; border-color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 16%, var(--surface-bg)); } .x-tile:disabled { opacity: .55; cursor: default; scale: 1; } .x-tile:focus-visible, .x-thumb:focus-visible, .x-full:focus-visible, .x-whole:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.x-tile[aria-expanded="true"] { --sign: var(--accent); --sign-ink: var(--on-accent); border-color: var(--accent-ink); box-shadow: inset 0 -4px var(--accent-ink); }
+.x-inner { border: 1px solid var(--border-active); border-radius: 12px; background: color-mix(in srgb, var(--surface-bg) 70%, transparent); } .x-title { font: 800 21px/1.25 var(--sans); letter-spacing: -.02em; } .x-say { font: 500 15px/1.45 var(--sans); color: var(--text-secondary); } .x-shut, .x-open { padding: 0 16px; }
+.x-full, .x-whole { border-radius: 9px; } .x-large { background: color-mix(in srgb, var(--surface-bg) 70%, transparent); } .x-thumb { padding: 4px; border: 1px solid transparent; border-radius: 10px; background: none; transition: scale .3s var(--spring); } .x-thumb > img, .x-whole > img { border-radius: 6px; }
+.x-thumb:hover { border-color: var(--text-secondary); } .x-thumb:active { scale: .94; border-color: var(--accent-ink); } .x-thumb:disabled { opacity: .55; cursor: default; } .x-thumb[aria-checked="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent-ink); }
+/* fitted words: the size here is the largest one */
+.x-fits { grid-template-columns: 1.5fr 1fr; } .x-fit { min-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+/* hidden controls: a fade, and then no touch and no focus */
+.x-see { align-content: stretch; } .x-hide { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .x-hide > [data-keep] { grid-row: 1; } .x-hide > button { grid-row: 2; justify-self: end; min-height: 44px; }
+.x-hide > button { transition: opacity .3s, visibility 0s; } .x-hide[data-hidden] > button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+/* the drawing */
+.x-name { font-size: 16px; font-weight: 700; } .x-value { font: 700 15px/1.2 var(--mono); }
+.x-range { background: linear-gradient(var(--accent-ink), var(--accent-ink)) var(--from) 13px / calc(8px + var(--at) * (100% - 16px)) 6px no-repeat, linear-gradient(var(--text-dim), var(--text-dim)) 0 15px / 100% 2px no-repeat; }
+.x-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 30px; margin-top: 1px; border: 2px solid var(--bg); border-radius: 6px; background: var(--text-primary); } .x-range::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 30px; border: 2px solid var(--bg); border-radius: 6px; background: var(--text-primary); }
+.x-ticks { --mark: var(--text-ghost); --past: var(--accent-ink); top: 34px; height: 7px; }
+.x-slide[data-held] .x-range::-webkit-slider-thumb { background: var(--accent-ink); } .x-slide[data-held] .x-range::-moz-range-thumb { background: var(--accent-ink); } .x-slide[data-held] .x-value { color: var(--accent-ink); }
+.x-range:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; border-radius: 8px; }
+:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button) { padding: 0 14px; font: 700 15px/1.25 var(--sans); color: var(--text-primary); background-color: color-mix(in srgb, var(--surface-bg) 70%, transparent); border: 1px solid var(--border-active); border-radius: 12px; transition: scale .3s var(--spring), border-color .2s; }
+:is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):hover { border-color: var(--text-secondary); } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):active { scale: .96; border-color: var(--accent-ink); background-color: color-mix(in srgb, var(--accent) 16%, var(--surface-bg)); } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):is(:disabled, [aria-disabled="true"]) { opacity: .55; cursor: default; scale: 1; } :is(.x-tick, .x-more, .x-sq, .x-add, .x-hold, .x-fit, :where(.x-row, .x-hide) > button):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.x-tick { font-size: 16px; } .x-box { width: 26px; height: 26px; border: 1px solid var(--text-dim); border-radius: 7px; }
+.x-box::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--accent); opacity: 0; scale: 1.5; transition: opacity .15s, scale .35s var(--spring); } .x-box::after { content: ""; position: absolute; left: 8.5px; top: 4px; width: 7px; height: 12px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; rotate: 42deg; opacity: 0; } .x-tick[aria-pressed="true"] .x-box { border-color: transparent; } .x-tick[aria-pressed="true"] .x-box::before { opacity: 1; scale: 1; } .x-tick[aria-pressed="true"] .x-box::after { opacity: 1; } .x-tick[aria-pressed="true"] { border-color: var(--accent-ink); color: var(--text-secondary); font-weight: 500; }
+.x-head { font: 700 12px/1.7 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+.x-row > button { padding: 0 4px; border: 0; border-radius: 0; background: var(--fade) 0 0 / 100% 1px no-repeat; font-weight: 500; } .x-row > button:hover { color: var(--accent-ink); } .x-row > button:active { scale: 1; background-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+.x-more { width: auto; font: 700 13px/1 var(--mono); }
+.x-field { padding: 0 12px; font: 500 16px/1.35 var(--sans); color: var(--text-primary); background: var(--bg); border: 1px solid var(--text-dim); border-radius: 12px; } .x-field:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.x-sq { padding: 0; } .x-gone { color: var(--accent-ink); } .x-add { padding: 0 20px; font-family: var(--mono); font-size: 13px; }
+.x-hold { background-image: linear-gradient(var(--accent-ink), var(--accent-ink)); background-size: 0 4px; } .x-hold:active { background-size: 100% 4px; }
+.x-fit { font-size: 25px; font-weight: 800; letter-spacing: -.02em; }
+.x-hide > [data-keep] { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; } .x-hide > button { padding: 0 28px; }
+/* a finger is on the slider: the marks grow */
+.x-slide[data-held] .x-ticks { height: 14px; }
+@media (prefers-reduced-motion: reduce) { .x-g *, .x-g *::before, .x-g *::after { transition-property: opacity, visibility, background-color, color !important; } .x-hold:active { transition: none !important; } }

@@ -1,0 +1,97 @@
+{
+  "part": "table-bar",
+  "is": "What stands over a table: the search, the tools, how many rows there are, and which filters are on.",
+  "use_when": [
+    {
+      "say": "a person looks for some of many records, by letters and by filters, and must see why the others are not there",
+      "seen": "docs/plans/ar-17/README.md, the line \"Bar over the table\": holds the search, the filters, the settings and the main action that apply to the whole table"
+    },
+    {
+      "say": "the table has a main action and some tools of its own, as other columns and a file of it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Bar over the table\": up to five actions and then a menu"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there is a search and nothing else",
+      "instead": "search",
+      "why": "it says by itself how many there are"
+    },
+    {
+      "say": "the tools are for a drawing or a text",
+      "instead": "toolbar",
+      "why": "there are no rows to count and no filters"
+    },
+    {
+      "say": "a person picks the filters",
+      "instead": "facets",
+      "why": "take both: the bar shows what is on, and facets has all the choices with their numbers"
+    },
+    {
+      "say": "the tools are for the whole app",
+      "instead": "top-bar",
+      "why": "it stays on each page; this one goes with its table"
+    },
+    {
+      "say": "the filter needs an \"or\", or a person saves it",
+      "instead": "filter-rules",
+      "why": "it is built from rules, and it is read as one sentence"
+    }
+  ],
+  "app_gives": [
+    "the search and the filters themselves: the bar only tells",
+    "a tag for each filter that is on, with its value, and the way to more of them behind a tool",
+    "how many rows there are in words, after each change",
+    "where the bar stands over a work table whose wait says the number too: the number in one of the two, or it is heard two times",
+    "a name for the bar that says of what: \"Search and filters of the invoices\"",
+    "when rows can be ticked: the actions for them in the place that the bar has, no higher than the search and the tools"
+  ],
+  "words": [
+    "how many of how many: \"12 of 500 invoices\", and \"500 invoices\" with no filter",
+    "a filter in the words of its choice: \"Late\", \"Harbourtown\"",
+    "\"Take all away\" and not \"Reset\"",
+    "one word for a tool; the main action says what comes: \"New invoice\""
+  ],
+  "examples": [
+    {
+      "name": "filters over a list of invoices",
+      "good": true,
+      "markup": "table-bar.invoices.html",
+      "why": "each filter that is on has its words and a cross, and the number is right after each change"
+    },
+    {
+      "name": "a number on a button",
+      "good": false,
+      "markup": "table-bar.bad-number.html",
+      "why": "\"Filters 2\" does not say which two: a person thinks that the other invoices are lost. And nothing says how many are left"
+    }
+  ],
+  "access": [
+    "how many rows there are is heard after each change, with all of its words",
+    "the search is a place that a screen reader can go to, and the bar is a group with a name",
+    "after the last filter is gone the focus is on the number of rows, and a person goes on from there",
+    "all tools are one stop"
+  ],
+  "limits": [
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+    "it filters nothing",
+    "filters with no room take more lines, and the table goes down: on a phone from the second one. There is no \"+3\"",
+    "the actions for ticked rows are not in it, only their place",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "own-columns",
+    "work-table",
+    "search",
+    "toolbar",
+    "tag",
+    "facets",
+    "table",
+    "filter-rules"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "13ff370b",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,18 @@
+/* The layout of the bar at the top of an app, one for all looks: one row that stays at the top of the page. Its width comes from the page and never from what is in it, so it can see that there is no room.
+   Before the script runs it has as many rows as it needs. No colour, no gap: a look gives them, and a ground, for the page goes by under it. :where() has no weight, so one class of a look wins. */
+:where([data-part="top-bar"]) { position: sticky; z-index: 2; top: var(--app-message, 0px); display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
+:where([data-part="top-bar"][data-row]) { flex-wrap: nowrap; }
+:where([data-part="top-bar"][data-row] > *) { flex: none; }
+:where([data-part="top-bar"]:not([data-row])) :where([data-el="fold"]) { flex-wrap: wrap; }
+:where([data-part="top-bar"]) :where([data-el="end"]) { display: flex; align-items: center; }
+/* with its weight: a look that takes all margins away would put the tools beside the pages */
+[data-part="top-bar"] > [data-el="end"] { margin-inline-start: auto; }
+[data-part="top-bar"] [data-away], [data-part="top-bar"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }
+/* with all of it folded and still no room, the name of the current page is cut and nothing stands out */
+:where([data-part="top-bar"][data-row] > [data-el="open"]) { flex: 0 1 auto; }
+:where([data-part="top-bar"]) :where([data-el="now"]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the way to the content: seen by who comes with the keyboard, over the start of the bar */
+:where([data-part="top-bar"]) :where([data-el="skip"]) { position: absolute; z-index: 1; inset-inline-start: 0; top: 0; }
+[data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { opacity: 0; clip-path: inset(50%); }
+/* what has the focus is not under the bar. A page in a shadow root writes this rule itself */
+:where(html:has(> body > [data-part="top-bar"])) { scroll-padding-top: calc(var(--top-bar-high, 4.5em) + var(--app-message, 0px)); }

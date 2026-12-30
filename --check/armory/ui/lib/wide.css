@@ -1,0 +1,4 @@
+/* The layout of the wide frame, one for all looks: it scrolls to the side, and the page does not. :where() has no weight, so one class of a look wins. */
+:where([data-part="wide"]) { overflow-x: auto; max-width: 100%; }
+/* paper does not scroll */
+@media print { [data-part="wide"] { overflow: visible; } [data-part="wide"] + [data-el="cue"] { display: none; } }

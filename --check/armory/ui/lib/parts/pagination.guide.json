@@ -1,0 +1,101 @@
+{
+  "part": "pagination",
+  "is": "The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.",
+  "use_when": [
+    {
+      "say": "a list has more rows than one reads at a time, and a person comes back to the same place",
+      "seen": "docs/plans/ar-17/README.md, the line \"Pages of a list\": lets a person move through a long list in pages and choose how many rows a page has"
+    },
+    {
+      "say": "the server gives the rows page by page, and does not always know how many there are",
+      "seen": "docs/plans/ar-17/plan.md, slice 9: 1 page, 7, 400, and nobody knows how many"
+    }
+  ],
+  "not_when": [
+    { "say": "a person wants to go from one end of the list to the other with no stop", "instead": "huge-table", "why": "it is one list that one scrolls through, with the rows drawn as they come into view" },
+    {
+      "say": "the parts of the list have names, as the letters or the months",
+      "instead": "many-tabs",
+      "why": "a person goes to a name; a number says nothing of what is there"
+    },
+    {
+      "say": "one goes through a few things in their order: days, steps, chapters",
+      "instead": "pager",
+      "why": "one on and one back is all that it needs, with the name of the place between"
+    },
+    {
+      "say": "all rows fit on two screens",
+      "instead": "none",
+      "why": "show them all: to scroll is less work than to press"
+    },
+    {
+      "say": "a person looks for one thing whose name they know",
+      "instead": "search",
+      "why": "nobody knows on which page it is"
+    },
+    {
+      "say": "each page must work with no script, and have its own address",
+      "instead": "native:a",
+      "why": "links do it, and the server writes the numbers"
+    },
+    {
+      "say": "it shows how far a person is in a row of steps",
+      "instead": "ladder",
+      "why": "those are done one after the other; any page of a list is right"
+    }
+  ],
+  "app_gives": [
+    "a name: what the pages are of, as \"Pages of invoices\"",
+    "data-at and data-count. With no known end: no data-count, and data-count when the last page is found",
+    "the rows, in the listener of partchange, and the output when they are there",
+    "a box round it whose width comes from the page: in one that is as wide as what is in it five places stay five",
+    "data-count again when a person takes another number of rows, in the same listener or later",
+    "the page in the address, if a person shall come back to it"
+  ],
+  "words": [
+    "the steps say what comes: \"Page before\", \"Page after\"",
+    "the output says which rows one sees and of how many: \"121 to 140 of 7,990\"; with no known end only which: \"121 to 140\""
+  ],
+  "examples": [
+    {
+      "name": "a list of invoices",
+      "good": true,
+      "markup": "pagination.invoices.html",
+      "why": "the app writes the rows, how many pages there are, and the place in words, all in one listener"
+    },
+    {
+      "name": "a last page that is a guess",
+      "good": false,
+      "markup": "pagination.bad-guess.html",
+      "why": "the server does not know how many there are, and the app writes 99: a person who goes to the last page finds nothing. And each number is heard with no word"
+    }
+  ],
+  "access": [
+    "a screen reader finds it as a region with a name, and hears which page is the current one",
+    "each number has its word: \"Page 7\"",
+    "the pages that are left out are not read",
+    "the output is said when the app writes it, so a person hears that other rows are there",
+    "a step at an end keeps the focus and is heard as off"
+  ],
+  "limits": [
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+    "with no known end a person sees the way back and one step on, and no more",
+    "a number with more digits than a place has room for makes its place wider: the row gets longer, and the steps do not move",
+    "numbers have no sign for the thousands",
+    "with no script the buttons are empty and do nothing",
+    "what a wrong number in the field is, the browser says, in its own words and its own style",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "huge-table",
+    "pager",
+    "table",
+    "work-table",
+    "select"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "082cd343",
+    "reviewed": null
+  }
+}

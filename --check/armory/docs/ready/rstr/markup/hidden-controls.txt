@@ -1,0 +1,10 @@
+<div data-cell="hidden-controls">
+  <div class="tile x-g">
+    <div class="x x-see">
+      <div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5" class="x-hide">
+        <button type="button">Next</button>
+        <div data-keep>A place that is read or played</div>
+      </div>
+    </div>
+  </div>
+</div>

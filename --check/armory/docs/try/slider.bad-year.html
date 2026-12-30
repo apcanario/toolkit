@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider: a year on a line</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="slider" data-el="slider" data-text="{value}">
+<label data-el="label" for="year">Year of birth</label>
+<output data-el="output" for="year">1980</output>
+<input data-el="input" id="year" type="range" min="1920" max="2020" value="1980">
+</div>
+
+<script type="module">
+import './lib/slider.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

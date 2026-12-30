@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox: some of four days</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<fieldset data-part="checkbox" data-el="set">
+<legend data-el="label">Water the plants on</legend>
+<label data-el="item"><input data-el="box" type="checkbox" data-all><span data-el="words">All four days</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="day" value="mon" checked><span data-el="words">Monday</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="day" value="wed"><span data-el="words">Wednesday</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="day" value="fri" checked><span data-el="words">Friday</span></label>
+<label data-el="item"><input data-el="box" type="checkbox" name="day" value="sun"><span data-el="words">Sunday</span></label>
+</fieldset>
+
+<script type="module">
+import './lib/checkbox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

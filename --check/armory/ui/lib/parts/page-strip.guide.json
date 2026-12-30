@@ -1,0 +1,96 @@
+{
+  "part": "page-strip",
+  "is": "The pages of a document, small and beside each other, to put in order, to turn and to delete.",
+  "use_when": [
+    {
+      "say": "a scan or a document has pages in the wrong order, upside down, or too many",
+      "seen": "docs/plans/ar-23/README.md, the line \"Page strip\": small pages in a grid, to tick, move, turn, delete"
+    },
+    {
+      "say": "a person knows a page by how it looks, and does one thing with some of them",
+      "seen": "docs/plans/ar-23/README.md, the line \"Page strip\": what is ticked goes together"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the rows are words, and each goes up or down",
+      "instead": "move-by-hand",
+      "why": "a list says more of each, and it needs no picture"
+    },
+    {
+      "say": "records are ticked, and compared by their values",
+      "instead": "pick-rows",
+      "why": "a table has their columns, and it can sort"
+    },
+    {
+      "say": "one page is to be read",
+      "instead": "stage",
+      "why": "a small page says which one it is, and not what is in it"
+    },
+    {
+      "say": "pictures that one only looks at",
+      "instead": "gallery",
+      "why": "nothing is moved or deleted there"
+    },
+    {
+      "say": "the files are still to come",
+      "instead": "upload",
+      "why": "the strip has pages that are there already"
+    }
+  ],
+  "app_gives": [
+    "a picture for each page, with its size; for a PDF the app draws it",
+    "a value for each page that is its own, and stays the same when the page moves",
+    "the words for each step, with a form for one page and for many",
+    "the new document: it writes the pages in the order and with the turns that the event says",
+    "a place for the strip where the window scrolls, or a box that does",
+    "with many pages, pictures that come when they are near"
+  ],
+  "words": [
+    "the word for taking pages out says that they go from the document",
+    "the line names the page and its new place: \"Page 5 is page 2 now\"",
+    "no sentence on how to drag: the buttons say what can be done"
+  ],
+  "examples": [
+    {
+      "name": "the pages of a scan",
+      "good": true,
+      "markup": "page-strip.scan.html",
+      "why": "two pages lie on their side and one is empty. Each is told by its picture, and each step can be taken back"
+    },
+    {
+      "name": "a list of chapters",
+      "good": false,
+      "markup": "page-strip.bad-words.html",
+      "why": "all the pages look the same: they are chapters with a name, and nobody sees which is which. move-by-hand shows the names"
+    }
+  ],
+  "access": [
+    "nobody must drag: buttons move, turn and delete what is ticked, and a number sends it to a place",
+    "with the keyboard all pages are one stop, and one goes on in the grid from there",
+    "each step is said aloud and stands in the bar to read",
+    "the focus stays with the page that moves",
+    "a finger on a page scrolls, and only its grip takes the page",
+    "with less motion a page is turned at once"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "it is made for up to 200 pages",
+    "it does not read or write a document: the app does",
+    "it does not bring pages from another document, and does not cut one in two",
+    "the pages that go together stand beside each other then, also when others stood between them",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "move-by-hand",
+    "pick-rows",
+    "stage",
+    "file-preview",
+    "gallery"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "cfafccf2",
+    "reviewed": null
+  }
+}

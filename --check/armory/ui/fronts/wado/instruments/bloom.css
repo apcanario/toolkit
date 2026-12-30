@@ -1,0 +1,6 @@
+/* wado, the bloom: ways in the colours of the grades. What was played has its colour, what is to come is the thin line of its way; a place stands on the red line of now, with a red ring on the voice that is picked. The stage that is picked stands in red light, between two lines.
+   From github.com/apcanario/wado-ryu at 9ac063a. The grades and their colours: index.html:1584-1742. The thin line: index.html:300. Colours: ../design/tokens.css. */
+.dojo-of > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dojo-of:focus-within { outline: 2.5px solid var(--accent-ink); outline-offset: -5px; }
+.tile[aria-disabled="true"] { opacity: .5; }

@@ -1,0 +1,207 @@
+{
+ "part": "table-bar",
+ "group": "lists",
+ "page": "parts/table-bar.md",
+ "take": [
+  "table-bar",
+  "button"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "button.js",
+  "hang.js",
+  "menu.js",
+  "search.js",
+  "table-bar.js",
+  "tag.js",
+  "toolbar.js",
+  "lib.css",
+  "hang.css",
+  "table-bar.css",
+  "toolbar.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "table-bar",
+  "group": "lists",
+  "source": "The line \"Bar over the table\" of docs/plans/ar-17/README.md; the actions that take the place of the tools are of Carbon (data table, batch actions). No app has it yet",
+  "elements": {
+   "table-bar": "any element; it is the part, with a name (aria-label) that says of what",
+   "upper": "the first line: the search, the tools, instead. It can lack each of them",
+   "search": "optional: the part `search`. Its input can have its name in aria-label",
+   "toolbar": "optional: the part `toolbar`: the filters, the columns, the main action. Five at most in the row, the rest in its menu",
+   "instead": "optional: any element with a name (aria-label) and with hidden in the markup: what can be done with the ticked rows, no higher than the search and the tools, or the table moves. With no hidden it stands in the place of the search and the tools",
+   "lower": "the second line, always there: count, tags, all-off",
+   "count": "how many rows there are, in words: the app writes it",
+   "tags": "optional: a ul with a name (aria-label), for one part `tag` for each filter that is on, with a data-value",
+   "all-off": "optional: a native button that takes away each filter that can go. It shows from two of them on"
+  },
+  "layout": "table-bar.css, and toolbar.css and hang.css with it. 600 px or wider: the search and the tools beside each other; less: one under the other",
+  "states": {
+   "rest": "",
+   "hover": "clear, all-off, a tool, the button of a tag: :hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "no filter or one": "all-off[hidden]",
+   "rows are ticked": "instead:not([hidden])",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more. As dense as the table under it"
+  },
+  "order": {
+   "upper, lower": "as one reads: one under the other"
+  },
+  "events": {
+   "partchange": "{clear: true, values, item} on the part, before all filters go; preventDefault() leaves them. One filter that goes is told by its tag ({value, on: false, item}), an emptied search by `search` ({value: \"\"}): look at e.target",
+   "input, submit": "native, of the search",
+   "click": "native, of a tool"
+  },
+  "types": {
+   "partchange": [
+    "{ clear: true, values: string[], item: HTMLElement }"
+   ],
+   "of": [
+    "tag",
+    "search"
+   ]
+  },
+  "keys": {
+   "Tab": "the search, its button, the tools as one stop, each filter that can go, all-off",
+   "Escape": "in the search: empties it, as `search` says",
+   "ArrowRight, ArrowLeft": "from tool to tool, as `toolbar` says",
+   "Enter, Space": "a button (native)",
+   "Delete, Backspace": "on the button of a filter: takes it away, as `tag` says"
+  },
+  "rule": "a filter that goes gives the focus to the one in its place, also when the app takes it out later or draws all of them again. What else goes with the focus on it gives it to count, which says what is there now: the last filter, all-off, and instead when it goes. When instead comes while the focus is in the search or on a tool, instead takes it. The app that moved the focus itself keeps it",
+  "sets": [
+   "role group on the part, role status on count",
+   "hidden on all-off",
+   "tabindex -1 on count and on instead, when they take the focus"
+  ],
+  "controlled": "the app writes hidden on all-off, takes the filters out and moves the focus. The parts in the bar have their own data-controlled",
+  "front_draws": [
+   "the search, the tools, the count and the filters so that each is told from the others",
+   "the room between them; the lower line as high with no filter as with one",
+   "a ground of its own for instead when it needs one: what it stands over is not seen",
+   "a focus mark with 3:1 on count too",
+   "text at 4.5:1; 44 by 44 px or more for each control, 24 or more when dense",
+   "what `search`, `toolbar`, `menu` and `tag` ask for"
+  ],
+  "library_never": [
+   "searches, filters or counts",
+   "makes a tag or writes a word",
+   "shows or hides instead: the app does, or the part for the ticked rows"
+  ]
+ },
+ "guide": {
+  "part": "table-bar",
+  "is": "What stands over a table: the search, the tools, how many rows there are, and which filters are on.",
+  "use_when": [
+   {
+    "say": "a person looks for some of many records, by letters and by filters, and must see why the others are not there",
+    "seen": "docs/plans/ar-17/README.md, the line \"Bar over the table\": holds the search, the filters, the settings and the main action that apply to the whole table"
+   },
+   {
+    "say": "the table has a main action and some tools of its own, as other columns and a file of it",
+    "seen": "docs/plans/ar-17/README.md, the line \"Bar over the table\": up to five actions and then a menu"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "there is a search and nothing else",
+    "instead": "search",
+    "why": "it says by itself how many there are"
+   },
+   {
+    "say": "the tools are for a drawing or a text",
+    "instead": "toolbar",
+    "why": "there are no rows to count and no filters"
+   },
+   {
+    "say": "a person picks the filters",
+    "instead": "facets",
+    "why": "take both: the bar shows what is on, and facets has all the choices with their numbers"
+   },
+   {
+    "say": "the tools are for the whole app",
+    "instead": "top-bar",
+    "why": "it stays on each page; this one goes with its table"
+   },
+   {
+    "say": "the filter needs an \"or\", or a person saves it",
+    "instead": "filter-rules",
+    "why": "it is built from rules, and it is read as one sentence"
+   }
+  ],
+  "app_gives": [
+   "the search and the filters themselves: the bar only tells",
+   "a tag for each filter that is on, with its value, and the way to more of them behind a tool",
+   "how many rows there are in words, after each change",
+   "where the bar stands over a work table whose wait says the number too: the number in one of the two, or it is heard two times",
+   "a name for the bar that says of what: \"Search and filters of the invoices\"",
+   "when rows can be ticked: the actions for them in the place that the bar has, no higher than the search and the tools"
+  ],
+  "words": [
+   "how many of how many: \"12 of 500 invoices\", and \"500 invoices\" with no filter",
+   "a filter in the words of its choice: \"Late\", \"Harbourtown\"",
+   "\"Take all away\" and not \"Reset\"",
+   "one word for a tool; the main action says what comes: \"New invoice\""
+  ],
+  "examples": [
+   {
+    "name": "filters over a list of invoices",
+    "good": true,
+    "markup": "table-bar.invoices.html",
+    "why": "each filter that is on has its words and a cross, and the number is right after each change"
+   },
+   {
+    "name": "a number on a button",
+    "good": false,
+    "markup": "table-bar.bad-number.html",
+    "why": "\"Filters 2\" does not say which two: a person thinks that the other invoices are lost. And nothing says how many are left"
+   }
+  ],
+  "access": [
+   "how many rows there are is heard after each change, with all of its words",
+   "the search is a place that a screen reader can go to, and the bar is a group with a name",
+   "after the last filter is gone the focus is on the number of rows, and a person goes on from there",
+   "all tools are one stop"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "it filters nothing",
+   "filters with no room take more lines, and the table goes down: on a phone from the second one. There is no \"+3\"",
+   "the actions for ticked rows are not in it, only their place",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "own-columns",
+   "work-table",
+   "search",
+   "toolbar",
+   "tag",
+   "facets",
+   "table",
+   "filter-rules"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "13ff370b",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "filters over a list of invoices",
+   "good": true,
+   "page": "try/table-bar.invoices.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/toolbar.css\">\n<link rel=\"stylesheet\" href=\"./lib/table-bar.css\">\n<style>[data-el=\"upper\"] { gap: 8px 16px; } [data-el=\"lower\"] { gap: 0 12px; min-height: 44px; } [data-el=\"tags\"] { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } [data-part=\"search\"] { display: flex; }</style>\n\n<div data-part=\"table-bar\" data-el=\"table-bar\" aria-label=\"Search and filters of the invoices\">\n<div data-el=\"upper\">\n<form data-part=\"search\" data-el=\"search\" role=\"search\">\n<input data-el=\"input\" type=\"search\" aria-label=\"Find an invoice\" placeholder=\"Name of the customer\" autocomplete=\"off\">\n<button type=\"button\" data-el=\"clear\" aria-label=\"Clear the search\" hidden>×</button>\n</form>\n<div data-part=\"toolbar\" data-el=\"toolbar\" aria-label=\"Tools for the invoices\">\n<button type=\"button\" data-el=\"tool\" value=\"late\" aria-pressed=\"false\">Late</button>\n<button type=\"button\" data-el=\"tool\" value=\"porto\" aria-pressed=\"false\">Porto</button>\n<button type=\"button\" data-el=\"tool\" value=\"export\">Export</button>\n<button type=\"button\" data-el=\"more\" popovertarget=\"bar-rest\" data-away>More</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"bar-rest\" popover>\n<button type=\"button\" data-el=\"item\" value=\"export\">Export</button>\n</div>\n</div>\n</div>\n<div data-el=\"lower\">\n<p data-el=\"count\">4 invoices</p>\n<ul data-el=\"tags\" aria-label=\"Filters that are on\"></ul>\n<button type=\"button\" data-el=\"all-off\" hidden>Take all away</button>\n</div>\n</div>\n<ul id=\"rows\"></ul>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/table-bar.js';\nimport { mount } from './lib/core.js';\n\nconst all = [['Mill Bakery', 'late', 'porto'], ['Harbour School', 'late'], ['North Garage', 'porto'], ['West Clinic']];\nconst bar = document.querySelector('[data-part=\"table-bar\"]'), tags = bar.querySelector('[data-el=\"tags\"]'), input = bar.querySelector('input'), tools = [...bar.querySelectorAll('[data-el=\"tool\"][aria-pressed]')];\nconst on = () => [...tags.children].map(tag => tag.dataset.value);\nfunction draw() {\n  const left = all.filter(([name, ...facts]) => name.toLowerCase().includes(input.value.toLowerCase()) && on().every(value => facts.includes(value)));\n  document.getElementById('rows').replaceChildren(...left.map(([name]) => Object.assign(document.createElement('li'), { textContent: name })));\n  bar.querySelector('[data-el=\"count\"]').textContent = left.length === all.length ? `${all.length} invoices` : `${left.length} of ${all.length} invoices`;\n  for (const tool of tools) tool.setAttribute('aria-pressed', on().includes(tool.value));\n}\nfunction put({ value, textContent }) {\n  const tag = document.createElement('li');\n  Object.assign(tag.dataset, { part: 'tag', el: 'tag', value });\n  tag.innerHTML = '<span data-el=\"words\"></span> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">×</button>';\n  tag.firstChild.textContent = textContent;\n  tags.append(tag);\n}\nbar.addEventListener('click', ({ target }) => {\n  if (!tools.includes(target)) return;\n  if (on().includes(target.value)) tags.querySelector(`[data-value=\"${target.value}\"]`).remove(); else put(target);\n  draw();\n});\n// a filter goes after the app has heard it, so the rows are drawn in the next task\nbar.addEventListener('partchange', () => setTimeout(draw));\nbar.addEventListener('submit', e => e.preventDefault());\ninput.addEventListener('input', draw);\nput(tools[0]);\ndraw();\nmount(document);\n</script>"
+  },
+  {
+   "name": "a number on a button",
+   "good": false,
+   "page": "try/table-bar.bad-number.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/toolbar.css\">\n<link rel=\"stylesheet\" href=\"./lib/table-bar.css\">\n\n<div data-part=\"table-bar\" data-el=\"table-bar\" aria-label=\"Table\">\n<div data-el=\"upper\">\n<div data-part=\"toolbar\" data-el=\"toolbar\" aria-label=\"Tools\">\n<button type=\"button\" data-el=\"tool\" value=\"filter\">Filters 2</button>\n<button type=\"button\" data-el=\"tool\" value=\"reset\">Reset</button>\n</div>\n</div>\n<div data-el=\"lower\"><p data-el=\"count\">Filters are on</p></div>\n</div>\n\n<script type=\"module\">\nimport './lib/table-bar.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"table-bar\" data-el=\"table-bar\" aria-label=\"Search and filters of the invoices\">\n<div data-el=\"upper\">\n<form data-part=\"search\" data-el=\"search\" role=\"search\">\n<input data-el=\"input\" type=\"search\" name=\"q\" aria-label=\"Find an invoice\" placeholder=\"Name or number\" value=\"mill\" autocomplete=\"off\" enterkeyhint=\"search\">\n<button type=\"button\" data-el=\"clear\" aria-label=\"Clear the search\"></button>\n</form>\n<div data-part=\"toolbar\" data-el=\"toolbar\" aria-label=\"Tools for the invoices\">\n<button type=\"button\" data-part=\"button\" data-el=\"tool\" value=\"filter\">Filters</button>\n<button type=\"button\" data-part=\"button\" data-el=\"tool\" value=\"columns\">Columns</button>\n<button type=\"button\" data-part=\"button\" data-el=\"tool\" value=\"export\">Export</button>\n<button type=\"button\" data-part=\"button\" data-el=\"more\" popovertarget=\"bar-rest\" data-away>More</button>\n<div data-part=\"menu\" data-el=\"menu\" id=\"bar-rest\" popover>\n<button type=\"button\" data-el=\"item\" value=\"columns\">Columns</button>\n<button type=\"button\" data-el=\"item\" value=\"export\">Export</button>\n</div>\n</div>\n</div>\n<div data-el=\"lower\">\n<p data-el=\"count\">12 of 500 invoices</p>\n<ul data-el=\"tags\" aria-label=\"Filters that are on\">\n<li data-part=\"tag\" data-el=\"tag\" data-value=\"late\"><span data-el=\"words\">Late</span><button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button></li>\n<li data-part=\"tag\" data-el=\"tag\" data-value=\"porto\"><span data-el=\"words\">Porto</span><button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button></li>\n</ul>\n<button type=\"button\" data-el=\"all-off\">Take all away</button>\n</div>\n</div>"
+}

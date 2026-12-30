@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used space: a percent alone</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/used-space.css">
+<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part="used-space"] { gap: 6px 16px; } meter { height: 20px; }</style>
+<main>
+<div data-part="used-space" data-el="used-space">
+<label data-el="label" for="disk-bar">Storage</label><span data-el="value">94 %</span>
+<meter data-el="bar" id="disk-bar" min="0" max="100" high="90" value="94"></meter>
+<p data-el="said" role="status"><span data-el="near" hidden>Warning</span><span data-el="full" hidden>Error</span><span data-el="over" hidden>Error</span></p>
+</div>
+</main>
+<script type="module">
+import './lib/used-space.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

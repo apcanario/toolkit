@@ -1,0 +1,85 @@
+{
+  "part": "cut-words",
+  "is": "A text that is cut after some lines, with a button that shows all of it.",
+  "use_when": [
+    {
+      "say": "a note or a description of unknown length stands in a list or a record, and one reads most of them only in part",
+      "seen": "docs/plans/ar-17/README.md, the line \"Long words that are cut\": show more and show less"
+    },
+    {
+      "say": "a long name of a file must fit in one line, and its end says which one it is",
+      "seen": "docs/plans/ar-17/README.md, the line \"Long words that are cut\": cut at the start, middle or end"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is a title, a label or an error",
+      "instead": "none",
+      "why": "let it break into more lines: one must read all of it before one does anything"
+    },
+    {
+      "say": "many cells of a table are long",
+      "instead": "work-table",
+      "why": "it has one button that shows all of them, and not one in each cell"
+    },
+    {
+      "say": "it is a name on a button or a tile",
+      "instead": "fit",
+      "why": "there is no room for a second button, and a smaller size often is enough"
+    },
+    {
+      "say": "what is away is a piece of its own, with a title",
+      "instead": "disclosure",
+      "why": "the title says what is in it before one opens it"
+    }
+  ],
+  "app_gives": [
+    "all of the words, and how many lines stand",
+    "the words of the button for both ways",
+    "for a name that is cut in the middle: its two pieces",
+    "in a list: which thing the button belongs to"
+  ],
+  "words": [
+    "what the button does, in two words: \"Show all\", \"Show less\"",
+    "the first line says what matters: most people read no more",
+    "no three dots of your own"
+  ],
+  "examples": [
+    {
+      "name": "a note, and the name of a file",
+      "good": true,
+      "markup": "cut-words.note.html",
+      "why": "two lines are enough to see what the note is about, and of the file one sees the number at its end"
+    },
+    {
+      "name": "an error",
+      "good": false,
+      "markup": "cut-words.bad-error.html",
+      "why": "what one must do stands in the piece that is cut"
+    }
+  ],
+  "access": [
+    "a screen reader reads all the words also while they are cut",
+    "the button says if all of it is there, and the focus stays on it",
+    "a link in what is cut is shown when the focus comes to it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "before the script runs the words are cut, and the button does nothing",
+    "each text is measured when its place changes: for some hundred rows take a table",
+    "a name that is cut in the middle can have a space at the cut when one copies it",
+    "it goes line by line: a picture or a table in the words can be cut in the middle",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "fit",
+    "disclosure",
+    "work-table",
+    "tooltip"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "3b02da72",
+    "reviewed": null
+  }
+}

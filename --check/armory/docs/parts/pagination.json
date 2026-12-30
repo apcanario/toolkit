@@ -1,0 +1,211 @@
+{
+ "part": "pagination",
+ "group": "navigation",
+ "page": "parts/pagination.md",
+ "take": [
+  "pagination"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "pagination.js",
+  "lib.css",
+  "pagination.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "pagination",
+  "group": "navigation",
+  "source": "The line \"Pages of a list\" of docs/plans/ar-17/README.md, and aria-current=\"page\" of WAI-ARIA 1.2. No app has it yet",
+  "elements": {
+   "pagination": "a native nav with a name (aria-label). It is the part: data-at, from 1, and data-count, how many pages there are. With no data-count nobody knows how many",
+   "step": "a native button with data-step=\"-1\" or \"1\" and a name, 2, side by side before the numbers",
+   "pages": "optional: the row of the numbers. data-text=\"Page {at}\" is the name of each",
+   "page": "a native button in it, 7, with no words: the library writes the number. Another odd number from 5 on works too",
+   "gap": "a span in it with aria-hidden=\"true\", 2: after the first page and before the last one. It stands for the pages that are left out",
+   "go": "optional: a group for a page that is far, with a label, the input and the take button",
+   "label": "in the go group: a native label of the input",
+   "input": "in the go group: a native input[type=number]",
+   "take": "in the go group: a native button. A phone has no Enter for numbers",
+   "rows": "optional: a label with words and the size",
+   "size": "in the rows: a native select. Each value is a number of rows on a page",
+   "output": "optional: a native output with the place in words, as \"121 to 140 of 7,990\". The app writes it, or data-text=\"{at} of {count}\" on the part"
+  },
+  "layout": "pagination.css: one line, and more lines where there is no room; the numbers never break",
+  "states": {
+   "rest": "",
+   "hover": "page:hover, step:hover, take:hover",
+   "focus": ":focus-visible",
+   "pressed": "page:active, step:active, take:active",
+   "current": "page[aria-current=\"page\"]",
+   "at an end": "step[aria-disabled=\"true\"]",
+   "seven places": "numbers and gaps, always seven together when there are more than seven pages and their number is known",
+   "five places": "the same with five, where seven have no room in the line of the steps",
+   "one page": "[data-one]: also with none. No steps, no numbers, no field; the rows and the output stay",
+   "no known end": "no data-count: a gap at the end, no last number, no field",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "step, page": "left to right: back is left of on"
+  },
+  "events": {
+   "partchange": "{at}, or {at, size} when a person changed the rows, before the change. preventDefault() leaves the state to the app"
+  },
+  "types": {
+   "partchange": [
+    "{ at: number, size?: number }"
+   ]
+  },
+  "keys": {
+   "Tab": "native: each button, the field and the select",
+   "Enter, Space": "native: a number or a step",
+   "Enter": "in the field: goes to that page, and sends no form"
+  },
+  "rule": "the first page, the last one and the current one are in the row, and with seven places also the ones beside it; with no known end the ones before it and none after; a gap never stands for one page alone. The focus goes with its number to another button, and a step at an end keeps it. The field takes a number from 1 to the last page; for another one the browser says what is wrong. It is there when pages are left out and their number is known. With other rows on a page the row that was first stays in view: the app writes data-count in its listener, or later",
+  "sets": [
+   "data-at",
+   "the number, the name, hidden and aria-current on a page",
+   "hidden on a gap and on the go group",
+   "aria-disabled on a step",
+   "min and max on the input",
+   "data-one on the part, and tabindex=\"-1\" when it takes the focus because one page is left and there is no select",
+   "the text of the output, only when the part has data-text: empty when that asks for {count} and nobody knows it"
+  ],
+  "controlled": "the app writes all of these. The library says which page a person wants, and writes nothing",
+  "front_draws": [
+   "a sign on each step, which turns from right to left",
+   "the current page, in more than its colour",
+   "places of one width, as long as the digits have room in it",
+   "a hit area of 44 by 44 px or more, 24 or more when dense",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "makes a node",
+   "loads the rows, or says how many there are",
+   "changes the address",
+   "uses `disabled` for an end: the focus would be lost"
+  ]
+ },
+ "guide": {
+  "part": "pagination",
+  "is": "The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.",
+  "use_when": [
+   {
+    "say": "a list has more rows than one reads at a time, and a person comes back to the same place",
+    "seen": "docs/plans/ar-17/README.md, the line \"Pages of a list\": lets a person move through a long list in pages and choose how many rows a page has"
+   },
+   {
+    "say": "the server gives the rows page by page, and does not always know how many there are",
+    "seen": "docs/plans/ar-17/plan.md, slice 9: 1 page, 7, 400, and nobody knows how many"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a person wants to go from one end of the list to the other with no stop",
+    "instead": "huge-table",
+    "why": "it is one list that one scrolls through, with the rows drawn as they come into view"
+   },
+   {
+    "say": "the parts of the list have names, as the letters or the months",
+    "instead": "many-tabs",
+    "why": "a person goes to a name; a number says nothing of what is there"
+   },
+   {
+    "say": "one goes through a few things in their order: days, steps, chapters",
+    "instead": "pager",
+    "why": "one on and one back is all that it needs, with the name of the place between"
+   },
+   {
+    "say": "all rows fit on two screens",
+    "instead": "none",
+    "why": "show them all: to scroll is less work than to press"
+   },
+   {
+    "say": "a person looks for one thing whose name they know",
+    "instead": "search",
+    "why": "nobody knows on which page it is"
+   },
+   {
+    "say": "each page must work with no script, and have its own address",
+    "instead": "native:a",
+    "why": "links do it, and the server writes the numbers"
+   },
+   {
+    "say": "it shows how far a person is in a row of steps",
+    "instead": "ladder",
+    "why": "those are done one after the other; any page of a list is right"
+   }
+  ],
+  "app_gives": [
+   "a name: what the pages are of, as \"Pages of invoices\"",
+   "data-at and data-count. With no known end: no data-count, and data-count when the last page is found",
+   "the rows, in the listener of partchange, and the output when they are there",
+   "a box round it whose width comes from the page: in one that is as wide as what is in it five places stay five",
+   "data-count again when a person takes another number of rows, in the same listener or later",
+   "the page in the address, if a person shall come back to it"
+  ],
+  "words": [
+   "the steps say what comes: \"Page before\", \"Page after\"",
+   "the output says which rows one sees and of how many: \"121 to 140 of 7,990\"; with no known end only which: \"121 to 140\""
+  ],
+  "examples": [
+   {
+    "name": "a list of invoices",
+    "good": true,
+    "markup": "pagination.invoices.html",
+    "why": "the app writes the rows, how many pages there are, and the place in words, all in one listener"
+   },
+   {
+    "name": "a last page that is a guess",
+    "good": false,
+    "markup": "pagination.bad-guess.html",
+    "why": "the server does not know how many there are, and the app writes 99: a person who goes to the last page finds nothing. And each number is heard with no word"
+   }
+  ],
+  "access": [
+   "a screen reader finds it as a region with a name, and hears which page is the current one",
+   "each number has its word: \"Page 7\"",
+   "the pages that are left out are not read",
+   "the output is said when the app writes it, so a person hears that other rows are there",
+   "a step at an end keeps the focus and is heard as off"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "with no known end a person sees the way back and one step on, and no more",
+   "a number with more digits than a place has room for makes its place wider: the row gets longer, and the steps do not move",
+   "numbers have no sign for the thousands",
+   "with no script the buttons are empty and do nothing",
+   "what a wrong number in the field is, the browser says, in its own words and its own style",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "huge-table",
+   "pager",
+   "table",
+   "work-table",
+   "select"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "082cd343",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a list of invoices",
+   "good": true,
+   "page": "try/pagination.invoices.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/pagination.css\">\n<style>\n[data-part=\"pagination\"] { gap: 8px; }\n[data-part=\"pagination\"] button { min-width: 44px; min-height: 44px; }\n[data-el=\"gap\"] { width: 44px; text-align: center; }\n[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; }\n</style>\n\n<h1>Invoices</h1>\n<ul id=\"rows\"></ul>\n<nav data-part=\"pagination\" data-el=\"pagination\" data-at=\"1\" data-count=\"400\" aria-label=\"Pages of invoices\">\n<button type=\"button\" data-el=\"step\" data-step=\"-1\" aria-label=\"Page before\">‹</button>\n<button type=\"button\" data-el=\"step\" data-step=\"1\" aria-label=\"Page after\">›</button>\n<div data-el=\"pages\" data-text=\"Page {at}\">\n<button type=\"button\" data-el=\"page\"></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\"></button>\n</div>\n<div data-el=\"go\"><label data-el=\"label\" for=\"to-page\">Go to page</label> <input data-el=\"input\" id=\"to-page\" type=\"number\" inputmode=\"numeric\"> <button type=\"button\" data-el=\"take\">Go</button></div>\n<label data-el=\"rows\">Rows <select data-el=\"size\"><option>20</option><option>50</option><option>100</option></select></label>\n<output data-el=\"output\">1 to 20 of 7,990</output>\n</nav>\n\n<script type=\"module\">\nimport './lib/pagination.js';\nimport { mount } from './lib/core.js';\n\nconst ALL = 7990, pages = document.querySelector('[data-part=\"pagination\"]'), rows = document.getElementById('rows');\nlet size = 20;\nfunction show(at) {\n  const first = (at - 1) * size + 1, last = Math.min(at * size, ALL);\n  rows.replaceChildren(...Array.from({ length: last - first + 1 }, (_, i) => Object.assign(document.createElement('li'), { textContent: `Invoice ${first + i}` })));\n  pages.querySelector('output').textContent = `${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${ALL.toLocaleString('en')}`;\n}\npages.addEventListener('partchange', e => {\n  if (e.detail.size) { size = e.detail.size; pages.dataset.count = Math.ceil(ALL / size); }\n  show(e.detail.at);\n});\nshow(1);\nmount(document);\n</script>"
+  },
+  {
+   "name": "a last page that is a guess",
+   "good": false,
+   "page": "try/pagination.bad-guess.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/pagination.css\">\n<style>\n[data-part=\"pagination\"] { gap: 8px; }\n[data-part=\"pagination\"] button { min-width: 44px; min-height: 44px; }\n[data-el=\"gap\"] { width: 44px; text-align: center; }\n[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; }\n</style>\n\n<h1>Letters</h1>\n<nav data-part=\"pagination\" data-el=\"pagination\" data-at=\"1\" data-count=\"99\" aria-label=\"Pages\">\n<button type=\"button\" data-el=\"step\" data-step=\"-1\" aria-label=\"Page before\">‹</button>\n<button type=\"button\" data-el=\"step\" data-step=\"1\" aria-label=\"Page after\">›</button>\n<div data-el=\"pages\">\n<button type=\"button\" data-el=\"page\"></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<button type=\"button\" data-el=\"page\"></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\"></button>\n</div>\n<div data-el=\"go\"><label data-el=\"label\" for=\"to-page\">Go to page</label> <input data-el=\"input\" id=\"to-page\" type=\"number\" inputmode=\"numeric\"> <button type=\"button\" data-el=\"take\">Go</button></div>\n<label data-el=\"rows\">Rows <select data-el=\"size\"><option>20</option><option>50</option><option>100</option></select></label>\n<output data-el=\"output\">1 to 20 of about 2,000</output>\n</nav>\n\n<script type=\"module\">\nimport './lib/pagination.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<nav data-part=\"pagination\" data-el=\"pagination\" data-at=\"2\" data-count=\"400\" aria-label=\"Pages of invoices\">\n<button type=\"button\" data-el=\"step\" data-step=\"-1\" aria-label=\"Page before\"></button>\n<button type=\"button\" data-el=\"step\" data-step=\"1\" aria-label=\"Page after\"></button>\n<div data-el=\"pages\" data-text=\"Page {at}\">\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 1\">1</button>\n<span data-el=\"gap\" aria-hidden=\"true\" hidden>…</span>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 2\" aria-current=\"page\">2</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 3\">3</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 4\">4</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 5\">5</button>\n<button type=\"button\" data-el=\"page\" hidden></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 400\">400</button>\n</div>\n<div data-el=\"go\"><label data-el=\"label\" for=\"to-page\">Go to page</label><input data-el=\"input\" id=\"to-page\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"400\"><button type=\"button\" data-el=\"take\">Go</button></div>\n<label data-el=\"rows\">Rows <select data-el=\"size\"><option>20</option><option>50</option><option>100</option></select></label>\n<output data-el=\"output\">21 to 40 of 7,990</output>\n</nav>"
+}

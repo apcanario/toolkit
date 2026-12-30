@@ -1,0 +1,5 @@
+/* scifi, the strip: a ruler with the steps of the chord as heavy ticks, and over it a small ring for each voice. The bass is a heavy pointer.
+   From the parts of this look: ../components.css, "Slider" (the ruler, the grip). */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.st { box-shadow: 0 -1px 0 var(--soft), 0 1px 0 var(--soft), 0 5px 0 -4px var(--faint); background: var(--veil); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

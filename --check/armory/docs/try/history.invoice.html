@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History: the history of one invoice</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/history.css">
+<style>[data-el="event"] { padding-bottom: 12px; }</style>
+
+<section data-part="history" data-el="history" aria-labelledby="past">
+<h2 data-el="title" id="past">History of invoice 1042</h2>
+<h3 data-el="day">Monday, 28 December</h3>
+<ol data-el="events">
+<li data-el="event"><time data-el="when" datetime="2026-12-28T09:12">09:12</time><div data-el="what"><p data-el="line"><b data-el="who">Mill Bakery</b> paid 240.00</p></div></li>
+</ol>
+<h3 data-el="day">Monday, 21 December</h3>
+<ol data-el="events">
+<li data-el="event" data-kind="fault"><time data-el="when" datetime="2026-12-21T08:30">08:30</time><div data-el="what"><p data-el="line">The reminder did not reach <b data-el="who">Mill Bakery</b></p><p data-el="note">The address of the office is wrong</p></div></li>
+</ol>
+<button type="button" data-part="button" data-el="more">Show earlier</button>
+<p data-el="said"><span data-el="start" hidden>The earlier ones are on their way</span><span data-el="failed" hidden>The earlier ones did not come. Try it again.</span></p>
+</section>
+<template id="earlier"><h3 data-el="day">Friday, 4 December</h3>
+<ol data-el="events">
+<li data-el="event"><time data-el="when" datetime="2026-12-04T10:00">10:00</time><div data-el="what"><p data-el="line"><b data-el="who">The office</b> sent the invoice</p></div></li>
+</ol></template>
+
+<script type="module">
+import './lib/button.js';
+import './lib/history.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// your server: here it takes a second
+const load = () => new Promise(done => setTimeout(() => done(document.getElementById('earlier').content), 1000));
+document.querySelector('[data-part="history"]').addEventListener('partchange', e => {
+  const more = e.currentTarget.querySelector('[data-el="more"]');
+  e.detail.until = load().then(days => { more.before(days); more.hidden = true; });
+});
+</script>
+</body>
+</html>

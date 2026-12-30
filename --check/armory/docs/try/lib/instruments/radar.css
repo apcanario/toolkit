@@ -1,0 +1,10 @@
+/* Where all of a radar is, the same in each look: a square in the middle of the part, the outer ring at .4 of its side, the marks outside it. A look draws on it: the ground, the rings, the dots, the marks and a hit. */
+:where([data-part="radar"]) { position: relative; box-sizing: border-box; container-type: size; height: 100%; margin: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* the surface has each touch, over what a look draws: the nearest mark is taken, so a mark can be small and the target is not. It does not scroll */
+[data-part="radar"] > [data-el="surface"] { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; touch-action: none; }
+/* in a page that scrolls the browser has each swipe and two fingers. Not pan-y: then a quick stroke to the side is a throw, and the next tap is lost (noThrow() in strokes.js).
+   The hand says that it can be tapped, and Safari on a phone sends a click only where there is one */
+[data-part="radar"][data-swipe="page"] > [data-el="surface"] { touch-action: manipulation; cursor: pointer; }
+/* a mark is there for the keys and for a screen reader. It never moves, and takes no touch */
+[data-part="radar"] [data-el="mark"] { --side: min(100cqw, 100cqh); position: absolute; box-sizing: border-box; width: 24px; height: 24px; min-width: 0; min-height: 0; margin: -12px 0 0 -12px; padding: 0; pointer-events: none;
+  left: calc(50% + var(--side) * .465 * sin(var(--turn, 0) * 1turn)); top: calc(50% - var(--side) * .465 * cos(var(--turn, 0) * 1turn)); }

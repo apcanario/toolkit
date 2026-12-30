@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several notes: an error in a note that goes</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/several-notes.css">
+<style>
+/* a theme draws the notes and says where they stand. With no theme these lines do */
+[data-el="box"] { inset: auto 16px 16px; border: 1px solid; background: #fff; } [data-el="note"] { padding: 0 0 0 16px; } button { min-width: 44px; min-height: 44px; } #list li { display: flex; align-items: center; gap: 16px; }
+</style>
+<button type="button" data-part="button" data-el="opener" data-notes="notes" data-plain data-text="The invoice was not sent">Send the invoice</button>
+<section data-part="several-notes" data-el="several-notes" id="notes" aria-label="Notes">
+<p data-el="told" role="status"></p>
+<div data-el="box" popover="manual">
+<ol data-el="list" role="list">
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+<li data-el="note" hidden><span data-el="text"></span><button type="button" data-el="action">Undo</button><button type="button" data-el="close" aria-label="Close">×</button></li>
+</ol>
+<button type="button" data-el="rest" aria-expanded="false" hidden><span data-el="more" data-text="{count} more"></span><span data-el="less" hidden>Show fewer</span></button>
+</div>
+</section>
+
+<script type="module">
+import './lib/button.js';
+import './lib/several-notes.js';
+import { mount } from './lib/core.js';
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine mark: a summary, and one value</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/machine-mark.css">
+<style>[data-el="made"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: 4px dashed; } [data-el="line"] { gap: 8px; margin-top: 16px; } [data-el="opener"], input { min-width: 44px; min-height: 44px; box-sizing: border-box; font: inherit; } [data-small] [data-el="opener"]::before { content: "M"; } [popover] { width: 300px; padding: 12px; }</style>
+
+<section data-el="made" aria-labelledby="week">
+<h2 data-el="title" id="week">The week in two lines</h2>
+<p data-el="words">Flour costs 12 percent more than last year. Rye bread sold best on Friday.</p>
+<div data-part="machine-mark" data-el="machine-mark">
+<button type="button" data-el="opener" popovertarget="week-mark">Written by a machine</button>
+<div data-el="box" id="week-mark" popover>
+<p data-el="text">A machine read 14 invoices and the sales of 6 days, and wrote these lines. It can be wrong: look at the numbers before you use them.</p>
+</div>
+</div>
+</section>
+<div data-el="line">
+<label for="sales">Sales in January</label> <input id="sales" value="48,200" autocomplete="off">
+<div data-part="machine-mark" data-el="machine-mark" data-small id="mark">
+<button type="button" data-el="opener" popovertarget="sales-mark" aria-label="Machine: how it came to 48,200"></button>
+<div data-el="box" id="sales-mark" popover>
+<p data-el="text">Worked out by a machine from the last three Januaries. Most years it is wrong by up to 4,000.</p>
+</div>
+</div>
+</div>
+
+<script type="module">
+import './lib/machine-mark.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// what a person writes is theirs: the mark goes
+document.getElementById('sales').addEventListener('input', () => { document.getElementById('mark').hidden = true; });
+</script>
+</body>
+</html>

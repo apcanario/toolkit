@@ -1,0 +1,6 @@
+<div data-part="edit-list" data-el="edit-list" role="group" aria-label="Habits">
+<div data-el="row" data-value="a"><input data-el="name" type="text" aria-label="Habit 1" value="Stretch"><button type="button" data-el="up" aria-label="Move Stretch up"></button><button type="button" data-el="down" aria-label="Move Stretch down"></button><button type="button" data-el="remove" aria-label="Remove Stretch"></button></div>
+<div data-el="row" data-value="b"><input data-el="name" type="text" aria-label="Habit 2" value="Write"><button type="button" data-el="up" aria-label="Move Write up"></button><button type="button" data-el="down" aria-label="Move Write down"></button><button type="button" data-el="remove" aria-label="Remove Write"></button></div>
+<div data-el="row" data-value="c"><input data-el="name" type="text" aria-label="Habit 3" value="Long run"><button type="button" data-el="up" aria-label="Move Long run up"></button><button type="button" data-el="down" aria-label="Move Long run down"></button><button type="button" data-el="remove" aria-label="Remove Long run"></button></div>
+<div data-el="new"><input data-el="field" type="text" aria-label="Add a habit"><button type="button" data-el="add">Add</button></div>
+</div>

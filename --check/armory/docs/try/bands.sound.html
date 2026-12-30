@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bands: nine notes, low at the foot</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/bands.css">
+
+<style>[data-part="bands"] [data-el="field"] { border: 1px solid; background: none; } [data-part="bands"] [data-el="field"][data-hit] { background: Highlight; }</style>
+<div style="height: 480px; display: grid">
+<div data-part="bands" data-el="bands" aria-label="Handpan, D Kurd, as a strip">
+<button data-el="field" type="button" value="69" aria-keyshortcuts="9"><span data-el="note">A</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="67" aria-keyshortcuts="8"><span data-el="note">G</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="65" aria-keyshortcuts="7"><span data-el="note">F</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="64" aria-keyshortcuts="6"><span data-el="note">E</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="62" aria-keyshortcuts="5"><span data-el="note">D</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="60" aria-keyshortcuts="4"><span data-el="note">C</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="58" aria-keyshortcuts="3"><span data-el="note">B♭</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="57" aria-keyshortcuts="2"><span data-el="note">A</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="50" aria-keyshortcuts="1"><span data-el="note">D</span><span data-el="octave">3</span></button>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/bands.js';
+import { mount } from './lib/core.js';
+
+const strip = document.querySelector('[data-part="bands"]'), sound = new AudioContext();
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener('pointerup', () => sound.resume());
+strip.addEventListener('partchange', e => {
+  sound.resume();
+  const { value, strength } = e.detail, pitch = 440 * 2 ** ((value - 69) / 12), start = sound.currentTime;
+  for (const [times, level, seconds] of [[1, 0.3, 3], [2, 0.12, 2], [3, 0.08, 1.2]]) {
+    const tone = new OscillatorNode(sound, { frequency: pitch * times }), fade = new GainNode(sound, { gain: 0 });
+    fade.gain.setValueAtTime(0, start);
+    fade.gain.linearRampToValueAtTime(level * strength, start + 0.005);
+    fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+    tone.connect(fade).connect(sound.destination);
+    tone.start(start);
+    tone.stop(start + seconds);
+  }
+});
+mount(document);
+</script>
+</body>
+</html>

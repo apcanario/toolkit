@@ -1,0 +1,36 @@
+/* The layout of a chart, one for all looks: its name and what it says, over the plot what stands at one place, then the unit, the plot, and the table with the numbers.
+   --chart-high: how high the plot is, from the app (lying bars are as high as their rows); with none 220 px, and 300 from 560 px of its own width on. The library gives each word and each line in the plot its place. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="chart"]) { container-type: inline-size; min-width: 0; margin: 0; }
+:where([data-part="chart"]) :where([data-el="heading"], [data-el="text"], [data-el="at"], [data-el="unit"], [data-el="none"], [data-el="said"]) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="chart"] [data-el="key"]) { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+:where([data-part="chart"] :is([data-el="one"], [data-el="place"])) { display: grid; grid-template-columns: auto minmax(0, auto) auto; align-items: center; justify-content: start; min-width: 0; }
+:where([data-part="chart"] [data-el="place"]) { grid-template-columns: minmax(0, auto) auto; }
+:where([data-part="chart"] [data-el="of"]) { min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="chart"] [data-el="one"] > svg) { display: block; overflow: visible; }
+/* a minus stands before its number, also on a page from right to left */
+:where([data-part="chart"]) :where([data-el="tick"], [data-el="value"]) { unicode-bidi: plaintext; } :where([data-part="chart"] [data-el="value"]:dir(rtl)) { text-align: right; }
+/* as wide as the longest number of the table: so nothing moves while one goes along */
+:where([data-part="chart"] [data-el="value"]) { min-width: calc(var(--wide, 0) * 1ch); }
+/* what is in the plot moves nothing outside it, and its size is written here: so for a new picture the browser lays out the plot alone, and not the page round it */
+:where([data-part="chart"] [data-el="plot"]) { position: relative; height: var(--chart-high, 220px); contain: layout size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+@container (min-width: 560px) { :where([data-part="chart"] [data-el="plot"]) { height: var(--chart-high, 300px); } }
+:where([data-part="chart"] [data-el="frame"]) { position: absolute; inset: 0; }
+:where([data-part="chart"] [data-el="frame"] > svg) { position: absolute; inset: 0; display: block; overflow: visible; }
+:where([data-part="chart"] [data-el="frame"] > span) { position: absolute; white-space: nowrap; }
+:where([data-part="chart"] [data-el="cross"]:not([data-shown])) { visibility: hidden; }
+/* lying bars: the script says how high all rows are, and a long name takes some lines */
+:where([data-part="chart"][data-kind="bars"][data-lying] [data-el="plot"]) { height: var(--chart-rows, 220px); }
+:where([data-part="chart"] [data-el="frame"] > [data-wraps]) { white-space: normal; overflow-wrap: anywhere; }
+/* what the scale along the foot counts: whole, on as many lines as it needs */
+:where([data-part="chart"] [data-el="frame"] > [data-el="along"]) { width: max-content; overflow-wrap: anywhere; white-space: normal; text-align: end; }
+/* a name longer than the whole plot */
+:where([data-part="chart"] [data-el="day"][style*="max-width"]) { overflow: hidden; text-overflow: ellipsis; }
+/* the hand is a native range over the plot: it has the keys and the focus, and the mouse goes to the plot */
+:where([data-part="chart"] [data-el="hand"]) { position: absolute; box-sizing: border-box; appearance: none; -webkit-appearance: none; margin: 0; padding: 0; min-width: 0; pointer-events: none; }
+:where([data-part="chart"] [data-el="hand"])::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; opacity: 0; }
+:where([data-part="chart"] [data-el="hand"])::-moz-range-thumb { width: 1px; height: 1px; opacity: 0; }
+/* 24 rows or so, and then it scrolls */
+:where([data-part="chart"] [data-el="scroll"]) { max-height: 560px; overflow: auto; }
+:where([data-part="chart"] [data-el="table"]) { width: 100%; }
+/* on paper the plot counts for the page again: Chromium makes a page smaller until a picture that is too wide fits, and can cut a high one between two pages */
+@media print { :where([data-part="chart"] [data-el="plot"]) { contain: none; } :where([data-part="chart"] [data-el="scroll"]) { max-height: none; overflow: visible; } :where([data-part="chart"] [data-el="numbers"])::details-content { display: block; content-visibility: visible; height: auto; } }

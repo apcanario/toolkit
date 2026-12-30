@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<label for="mail">Your address</label>
+<input id="mail" type="email" value="kim@">
+<button type="button" data-part="button" data-el="opener" data-toasts="failed" data-text="The address is not complete">Send</button>
+<div data-part="toast" data-el="toast" id="failed">
+<div data-el="note" popover="manual">
+<span data-el="text">The address is not complete</span>
+<button type="button" data-part="button" data-el="close" aria-label="Close">×</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import './lib/toast.js';
+import { mount } from './lib/core.js';
+
+// a field has a place for this error, and it stays there until the address is right
+mount(document);
+</script>

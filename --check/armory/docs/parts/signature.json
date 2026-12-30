@@ -1,0 +1,208 @@
+{
+ "part": "signature",
+ "group": "inputs",
+ "page": "parts/signature.md",
+ "take": [
+  "signature"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "signature.js",
+  "strokes.js",
+  "lib.css",
+  "signature.css"
+ ],
+ "import": "import { signatureOf, put, picture } from './lib/signature.js';",
+ "contract": {
+  "part": "signature",
+  "group": "inputs",
+  "source": "docs/plans/ar-23/README.md, the line \"Signature\", and WCAG 2.2, 2.1.1: what is drawn by hand has another way with the keyboard. No app has it yet",
+  "elements": {
+   "signature": "a fieldset; it is the part. disabled when nobody may sign now",
+   "label": "its legend",
+   "ways": "round the two ways, each in a label with its word in a span",
+   "way": "two native radios of one name, with the values draw and type, and form=\"\", so that they do not go out with a form. The library adds a number to the name, so that two signatures in one page do not share a choice. The one that is checked is the way it begins",
+   "paper": "an svg with viewBox=\"0 0 600 300\" and role=\"img\". What it is called when it is empty, drawn and typed: data-empty, data-drawn, data-typed with {words}",
+   "line": "a path in it: what is drawn",
+   "words": "a text in it, in the middle: what is typed",
+   "foot": "round the hint, the name and the button",
+   "hint": "a p: what one does, while one draws",
+   "name": "a label round the input",
+   "input": "a native text input: the name as it is to stand there. With a name it goes out with a form",
+   "clear": "a native button: takes away what one sees, and not that of the other way",
+   "told": "an empty p with role=\"status\": a screen reader hears in it that a drawing is there, and that it is gone. Nobody sees it"
+  },
+  "takes": {
+   "--signature-face": "the letters of a typed one, as a font: of the look or of the app. With none a script face of the device, and else the slanted one",
+   "--signature-line": "how thick the line of the hand is, on a paper of 600: 4 with none",
+   "--signature-wide": "how wide it gets at the most, 560px with none"
+  },
+  "layout": "signature.css: the ways, the paper, two to one, and one row under it. The hint and the field share one place, so to change the way moves nothing",
+  "states": {
+   "rest": "",
+   "hover": "way:hover, paper:hover, input:hover, clear:hover",
+   "focus": "way:focus-visible, input:focus-visible, clear:focus-visible",
+   "pressed": "way:active, clear:active",
+   "chosen": "way:checked, and data-way on the part",
+   "held": "data-held on the part: a stroke is on its way",
+   "empty": "data-is=\"empty\"",
+   "drawn": "data-is=\"drawn\"",
+   "typed": "data-is=\"typed\"",
+   "off": "clear[aria-disabled=\"true\"]: it is empty",
+   "disabled": "the fieldset is disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{is, words}, at the end of each stroke, at each letter, after clear and when the way changes. is: empty, drawn or typed. It stops nothing"
+  },
+  "types": {
+   "partchange": [
+    "{ is: 'empty' | 'drawn' | 'typed', words: string }"
+   ],
+   "names": {
+    "Signature": "{ is: 'empty' | 'drawn' | 'typed', words: string, path: string }"
+   },
+   "calls": {
+    "picture": "(el: Element, how?: { wide?: number, ink?: string, ground?: string, type?: string, air?: number }) => Promise<Blob | null>",
+    "signatureOf": "(el: Element) => Signature",
+    "put": "(el: Element, that?: Partial<Signature> | null) => void"
+   }
+  },
+  "calls": {
+   "picture(el, {wide, ink, ground, type, air})": "a promise of a Blob, or of null when it is empty: a PNG cut to its ink, black, with nothing behind it. wide: px for the whole paper, 1200 with none; ink and ground: colours; type: \"image/jpeg\" with a ground; air: what is free round it",
+   "signatureOf(el)": "{is, words, path}: for an app that lets a person come back to a page that is not sent. The app keeps it, or does not",
+   "put(el, that)": "puts one there with no event. With nothing it is empty"
+  },
+  "keys": {
+   "Tab": "native: the ways are one stop, the field and the button one each",
+   "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "native: the other way",
+   "Enter, Space": "native, on the button"
+  },
+  "gestures": {
+   "stroke": "with a finger, a pen or the mouse, on the paper: it draws. A point is a stroke too"
+  },
+  "rule": "nobody must draw: a typed name gives the same picture. The two ways are kept apart, so to change the way loses neither. What is drawn is kept in units of the paper and not of the screen, so it is the same on each. The picture is black on nothing, whatever the page looks like",
+  "sets": [
+   "d on the path, the words and their size in the text",
+   "data-is, data-way and data-held on the part, aria-label on the paper",
+   "aria-disabled on the button, a number at the end of the name of the radios, and the words that are heard"
+  ],
+  "controlled": "nothing changes in what one draws and types: that is no state of the app. The app does not write in the part while a stroke is on its way",
+  "front_draws": [
+   "a paper on which the ink has 4.5:1, and the line that one writes on",
+   "which of the two ways is chosen, in more than its colour",
+   "a focus mark with 3:1",
+   "a hit area of 44 by 44 px or more; 24 or more when dense",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "stores a signature or sends it",
+   "says that it is valid: what a signature is worth is a question of the law and of the app",
+   "takes the scroll of the page while one types"
+  ]
+ },
+ "guide": {
+  "part": "signature",
+  "is": "A person writes their name by hand, or types it, and the app gets a picture of it.",
+  "use_when": [
+   {
+    "say": "a name by hand is to stand on a paper: a contract, a delivery, a permission",
+    "seen": "docs/plans/ar-23/README.md, the line \"Signature\": draw it or type it, clear it, and the app gets it as a picture"
+   },
+   {
+    "say": "somebody signs on the phone of another person, at a door or a desk",
+    "seen": "docs/plans/ar-23/README.md, the line \"Signature\": the part keeps and sends nothing itself"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a yes is enough: \"I have read this\"",
+    "instead": "checkbox",
+    "why": "one press, and nobody has to draw"
+   },
+   {
+    "say": "only the name is needed, as text",
+    "instead": "field",
+    "why": "a picture of a name cannot be searched or read aloud"
+   },
+   {
+    "say": "the signature is there already, as a file",
+    "instead": "upload",
+    "why": "it takes the picture as it is"
+   },
+   {
+    "say": "a person draws a sketch or marks a picture",
+    "instead": "none",
+    "why": "the paper has one shape, one line and no colours"
+   }
+  ],
+  "app_gives": [
+   "what is signed, in words beside it, and the button that sends it",
+   "the picture to where it belongs: the component stores nothing and sends nothing",
+   "a word beside it when it is empty and must not be",
+   "a face for a typed name, if it is to look the same on each device",
+   "what the signature is worth: a drawn or typed name is no proof of who wrote it"
+  ],
+  "words": [
+   "\"Your signature\", or whose it is: \"Signature of the driver\"",
+   "\"Draw\" and \"Type\" say the two ways in one word",
+   "\"Clear\" and not \"Reset\": it takes away what one sees"
+  ],
+  "examples": [
+   {
+    "name": "a delivery",
+    "good": true,
+    "markup": "signature.delivery.html",
+    "why": "what is signed stands over it, one button sends it, and the app shows the picture that it got"
+   },
+   {
+    "name": "with drawing alone",
+    "good": false,
+    "markup": "signature.bad-draw.html",
+    "why": "who cannot hold a mouse or a pen cannot sign. The way to type is hidden, and nothing on the page says so"
+   }
+  ],
+  "access": [
+   "nobody must draw: with the keyboard alone one takes the other way and types",
+   "a screen reader hears if the paper is empty, that a drawing is there, or which name is typed",
+   "to change the way loses nothing",
+   "a finger draws only on the paper, and while one types it scrolls there too",
+   "the picture is dark on light, also when the page is dark"
+  ],
+  "limits": [
+   "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+   "it has no error of its own: the app says that a signature is missing",
+   "one cannot take back a single stroke, only all of it",
+   "the letters of a typed name are those of the device, unless the app brings a face",
+   "it says nothing on who signed",
+   "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+   "field",
+   "checkbox",
+   "upload",
+   "form"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "cfafccf2",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a delivery",
+   "good": true,
+   "page": "try/signature.delivery.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/signature.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\nbody { margin: 16px; font: 16px/1.35 system-ui, sans-serif; color: #161616; background: #fff; } main { max-width: 560px; }\n[data-part=\"signature\"] { gap: 10px; } [data-el=\"ways\"] { border: 1px solid #161616; } [data-el=\"ways\"] > label { min-height: 44px; } [data-el=\"ways\"] > label:has(:checked) { background: #161616; color: #fff; }\n[data-el=\"paper\"] { border: 1px solid #161616; background: linear-gradient(#757575 0 0) 50% 70% / 88% 1px no-repeat; } [data-el=\"line\"] { stroke-width: 4; } [data-el=\"words\"] { font: italic 400 92px \"Snell Roundhand\", \"Segoe Script\", cursive; }\n[data-el=\"foot\"] { gap: 12px; } [data-el=\"input\"], button { box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-disabled=\"true\"] { border-color: #bbb; color: #757575; }\n:focus-visible { outline: 2px solid #161616; outline-offset: 2px; } #got { max-width: 100%; max-height: 90px; }\n</style>\n\n<main>\n<p>Two boxes of bread, for the house at the corner.</p>\n<fieldset data-part=\"signature\" data-el=\"signature\">\n<legend data-el=\"label\">Signature of the person who took it</legend>\n<div data-el=\"ways\"><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"draw\" checked><span>Draw</span></label><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"type\"><span>Type</span></label></div>\n<svg data-el=\"paper\" viewBox=\"0 0 600 300\" role=\"img\" aria-label=\"No signature yet\" data-empty=\"No signature yet\" data-drawn=\"A signature is drawn\" data-typed=\"Signature: {words}\"><path data-el=\"line\" d=\"\"/><text data-el=\"words\" x=\"300\" y=\"196\" text-anchor=\"middle\"></text></svg>\n<div data-el=\"foot\"><p data-el=\"hint\">Write on the line, with a finger, a pen or the mouse. Or type your name.</p><label data-el=\"name\"><span>Your name</span><input type=\"text\" data-el=\"input\" maxlength=\"60\" autocomplete=\"name\" spellcheck=\"false\"></label><button type=\"button\" data-part=\"button\" data-el=\"clear\" aria-disabled=\"true\">Clear</button></div>\n<p data-el=\"told\" role=\"status\"></p>\n</fieldset>\n<p><button type=\"button\" id=\"send\">I have them</button></p>\n<p id=\"sent\" role=\"status\"></p>\n<img id=\"got\" alt=\"Your signature\" hidden>\n</main>\n\n<script type=\"module\">\nimport { picture } from './lib/signature.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"signature\"]'), said = document.querySelector('#sent'), got = document.querySelector('#got');\n// the app asks for the picture and does with it what it must. Here it shows it\ndocument.querySelector('#send').addEventListener('click', async () => {\n  const file = await picture(part);\n  if (got.src) URL.revokeObjectURL(got.src);\n  said.textContent = file ? 'The app has it' : 'Draw or type your name first';\n  got.hidden = !file;\n  if (file) got.src = URL.createObjectURL(file);\n});\n</script>"
+  },
+  {
+   "name": "with drawing alone",
+   "good": false,
+   "page": "try/signature.bad-draw.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/signature.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\nbody { margin: 16px; font: 16px/1.35 system-ui, sans-serif; color: #161616; background: #fff; } main { max-width: 560px; }\n[data-part=\"signature\"] { gap: 10px; } [data-el=\"ways\"] { border: 1px solid #161616; } [data-el=\"ways\"] > label { min-height: 44px; } [data-el=\"ways\"] > label:has(:checked) { background: #161616; color: #fff; }\n[data-el=\"paper\"] { border: 1px solid #161616; background: linear-gradient(#757575 0 0) 50% 70% / 88% 1px no-repeat; } [data-el=\"line\"] { stroke-width: 4; } [data-el=\"words\"] { font: italic 400 92px \"Snell Roundhand\", \"Segoe Script\", cursive; }\n[data-el=\"foot\"] { gap: 12px; } [data-el=\"input\"], button { box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-disabled=\"true\"] { border-color: #bbb; color: #757575; }\n:focus-visible { outline: 2px solid #161616; outline-offset: 2px; } #got { max-width: 100%; max-height: 90px; }\n[data-el=\"ways\"] { display: none; }\n</style>\n\n<main>\n<fieldset data-part=\"signature\" data-el=\"signature\">\n<legend data-el=\"label\">Signature of the person who took it</legend>\n<div data-el=\"ways\"><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"draw\" checked><span>Draw</span></label><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"type\"><span>Type</span></label></div>\n<svg data-el=\"paper\" viewBox=\"0 0 600 300\" role=\"img\" aria-label=\"No signature yet\" data-empty=\"No signature yet\" data-drawn=\"A signature is drawn\" data-typed=\"Signature: {words}\"><path data-el=\"line\" d=\"\"/><text data-el=\"words\" x=\"300\" y=\"196\" text-anchor=\"middle\"></text></svg>\n<div data-el=\"foot\"><p data-el=\"hint\">Write on the line, with a finger, a pen or the mouse.</p><label data-el=\"name\"><span>Your name</span><input type=\"text\" data-el=\"input\" maxlength=\"60\" autocomplete=\"name\" spellcheck=\"false\"></label><button type=\"button\" data-part=\"button\" data-el=\"clear\" aria-disabled=\"true\">Clear</button></div>\n<p data-el=\"told\" role=\"status\"></p>\n</fieldset>\n</main>\n\n<script type=\"module\">\nimport './lib/signature.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<fieldset data-part=\"signature\" data-el=\"signature\">\n<legend data-el=\"label\">Your signature</legend>\n<div data-el=\"ways\"><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"draw\" checked><span>Draw</span></label><label><input type=\"radio\" data-el=\"way\" form=\"\" name=\"signature-way\" value=\"type\"><span>Type</span></label></div>\n<svg data-el=\"paper\" viewBox=\"0 0 600 300\" role=\"img\" aria-label=\"No signature yet\" data-empty=\"No signature yet\" data-drawn=\"A signature is drawn\" data-typed=\"Signature: {words}\"><path data-el=\"line\" d=\"\"/><text data-el=\"words\" x=\"300\" y=\"196\" text-anchor=\"middle\"></text></svg>\n<div data-el=\"foot\"><p data-el=\"hint\">Write on the line, with a finger, a pen or the mouse. Or type your name.</p><label data-el=\"name\"><span>Your name</span><input type=\"text\" data-el=\"input\" maxlength=\"60\" autocomplete=\"name\" spellcheck=\"false\"></label><button type=\"button\" data-part=\"button\" data-el=\"clear\" aria-disabled=\"true\">Clear</button></div>\n<p data-el=\"told\" role=\"status\"></p>\n</fieldset>"
+}

@@ -1,0 +1,3 @@
+/* The scene fills its tile, for it is a sheet and not a machine; its colours are tokens, named in scenes.js. */
+.x-scene { padding: 0; }
+.x-canvas { display: block; width: 100%; height: 100%; }

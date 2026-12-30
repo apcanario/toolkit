@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/picked-card.css">
+
+<div style="height: 320px">
+<div data-part="picked-card" data-el="picked-card">
+<p data-el="empty">Tap a plant</p>
+<div data-el="card" hidden>
+<p data-el="kind">Kind</p>
+<h3 data-el="name">Name</h3>
+<p data-el="line">Line</p>
+<div data-el="near" role="group" aria-label="Near">
+<button data-el="tag" type="button" hidden>1</button>
+<button data-el="tag" type="button" hidden>2</button>
+<button data-el="tag" type="button" hidden>3</button>
+<button data-el="tag" type="button" hidden>4</button>
+<button data-el="tag" type="button" hidden>5</button>
+<button data-el="tag" type="button" hidden>6</button>
+</div>
+<div data-el="actions">
+<button data-el="action" type="button" hidden>1</button>
+<button data-el="action" type="button" hidden>2</button>
+<button data-el="action" type="button" hidden>3</button>
+</div>
+<button data-el="back" type="button" aria-label="Close">×</button>
+</div>
+<p data-el="said" role="status">&nbsp;</p>
+</div>
+</div>
+
+<script type="module">
+import { show } from './lib/instruments/picked-card.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+show(document.querySelector('[data-part="picked-card"]'), { id: 'delete', kind: 'Question', name: 'Delete the rose?', line: 'It does not come back.', actions: [{ id: 'yes', name: 'Yes' }, { id: 'no', name: 'No' }] }, { focus: false });
+</script>

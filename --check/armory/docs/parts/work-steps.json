@@ -1,0 +1,215 @@
+{
+ "part": "work-steps",
+ "group": "feedback",
+ "page": "parts/work-steps.md",
+ "take": [
+  "work-steps"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "disclosure.js",
+  "instruments/frames.js",
+  "instruments/make.js",
+  "instruments/work-steps.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/work-steps.css"
+ ],
+ "import": "import { fill, start, step, failed, done, stopped } from './lib/instruments/work-steps.js';",
+ "contract": {
+  "part": "work-steps",
+  "group": "feedback",
+  "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: a screen reader hears a step in five seconds at most and then the answer, a step that failed has a word, a line of 44 px in which nothing moves",
+  "drawn_in": "reading",
+  "elements": {
+   "work-steps": "any element with an aria-label; it is the part",
+   "fold": "a details, the part disclosure, hidden at the start",
+   "head": "its summary; the library writes the count in it",
+   "steps": "empty: the library writes the steps in it",
+   "now": "the step of now, for the eye; hidden at the start",
+   "stop": "optional: the button that stops the work, hidden at the start",
+   "told": "role=status: what a screen reader hears of the steps",
+   "answer": "optional: the answer of the app, under the line",
+   "data": "optional: script type=application/json with what fill() takes"
+  },
+  "data": {
+   "steps": "[\"looks for: river maps\", { text, failed: true or \"why\" }]: of a talk that is loaded again",
+   "stopped": "true: a person stopped it",
+   "words": "steps, failed, begins, stopped, bad, lang. WORDS has the English ones"
+  },
+  "layout": "work-steps.css, the same in each look: a line of 44 px, and the answer under it. The step of now and the fold stand in the same place",
+  "states": {
+   "at work": "data-is=\"work\"; aria-busy=\"true\" on answer",
+   "done": "data-is=\"done\"",
+   "a step failed": "data-is=\"failed\", data-failed on the step",
+   "stopped by a person": "data-is=\"stopped\"",
+   "open": "details[open]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
+  },
+  "events": {
+   "partchange": "{ phase: \"stop\", by }: before a tap on stop does it; preventDefault() lets the work go on. The fold sends the event of the disclosure, { open }: look at e.target"
+  },
+  "types": {
+   "names": {
+    "WorkWords": "{ lang: string, steps: Plural, failed: Plural, begins: string, stopped: Plural, bad: string }"
+   },
+   "partchange": [
+    "{ phase: 'stop', by: 'hand' | 'key' }"
+   ],
+   "of": [
+    "disclosure"
+   ],
+   "calls": {
+    "WORDS": "WorkWords",
+    "step": "(part: Element, words: string) => void",
+    "failed": "(part: Element, why?: string) => void",
+    "done": "(part: Element) => void",
+    "stopped": "(part: Element) => void",
+    "start": "(part: Element) => void",
+    "fill": "(part: Element, data?: { steps?: (string | { text: string, failed?: true | string })[], stopped?: boolean, words?: Partial<WorkWords> }) => void"
+   }
+  },
+  "calls": {
+   "step(part, words)": "the step of now; the first one begins the work, and one after done() begins new work: so none may come late",
+   "failed(part, why)": "the step of now failed; the work goes on",
+   "done(part)": "the answer is there; the steps fold away",
+   "stopped(part)": "the app stopped the work for a person",
+   "start(part)": "new work; needed only after a stop, for a late step does not begin it again",
+   "fill(part, data)": "steps that were done before, and the words"
+  },
+  "gestures": {
+   "tap": "on the line: the steps, and away again"
+  },
+  "keys": {
+   "Enter, Space": "open and close (native)",
+   "Tab": "to stop while it works, then to the fold"
+  },
+  "sets": [
+   "data-is on the part",
+   "hidden on fold, now and stop",
+   "all that is in head, steps, now and told",
+   "aria-busy on answer, and aria-live=\"polite\" while it works and three seconds more"
+  ],
+  "controlled": "no: the calls are the state",
+  "front_draws": [
+   "a mark that moves while it works, and stands with less motion",
+   "the line of now",
+   "the count with the mark that turns",
+   "the steps with their numbers",
+   "the word of a step that failed",
+   "the button that stops",
+   "a focus mark with 3:1",
+   "words with 4.5:1"
+  ],
+  "library_never": [
+   "knows how long it takes: that is a bar",
+   "says each step aloud",
+   "opens the steps itself"
+  ]
+ },
+ "guide": {
+  "part": "work-steps",
+  "is": "One line that says what a machine does now for an answer, and after it a fold with the steps that it took.",
+  "use_when": [
+   {
+    "say": "an answer takes more than two seconds, and is made of steps that a person understands",
+    "seen": "docs/plans/i11/cases.md, work steps 1: what is done now"
+   },
+   {
+    "say": "a person may want to see how an answer was made, and what did not work",
+    "seen": "docs/plans/i11/cases.md, work steps 2: how it was made"
+   },
+   {
+    "say": "a screen reader must not hear each step",
+    "seen": "docs/plans/i11/cases.md, work steps 3: the whole talk again at each step"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is known how long it takes, or how many there are",
+    "instead": "progress",
+    "why": "a bar says how far it is; a line of words does not"
+   },
+   {
+    "say": "it is a text that a person opens, and nothing works",
+    "instead": "disclosure",
+    "why": "the line of now and the count would never be used"
+   },
+   {
+    "say": "something is done, and there is no answer",
+    "instead": "toast",
+    "why": "it says so one time and goes away"
+   },
+   {
+    "say": "it is a list of errors for the people who repair the machine",
+    "instead": "none",
+    "why": "a step is one short line for the person who asked"
+   }
+  ],
+  "app_gives": [
+   "the words of each step, when it begins: no more than the person may see on this screen",
+   "a word when a step failed, and the end of the work",
+   "the answer, under the line",
+   "what stops the work, when a person can stop it"
+  ],
+  "words": [
+   "a step begins with what is done: looks for, reads, compares",
+   "one line of up to 40 letters on a phone; a longer one is whole only in the list",
+   "why a step failed is a fact: it is being repaired"
+  ],
+  "examples": [
+   {
+    "name": "a map of the river",
+    "good": true,
+    "markup": "work-steps.maps.html",
+    "why": "a clock gives the steps, one fails and the answer comes all the same; it can be stopped"
+   },
+   {
+    "name": "a copy of forty photos",
+    "good": false,
+    "markup": "work-steps.bad-copy.html",
+    "why": "the number is known: a bar says it, and forty steps say nothing to read"
+   }
+  ],
+  "access": [
+   "the first step is said, then no more than one in five seconds, and at the end the answer and not the steps",
+   "the answer says that it is not ready until the work is done",
+   "a step that failed has a word and not only a colour",
+   "with less motion the mark stands still",
+   "not tested: a person who uses it with a screen reader"
+  ],
+  "limits": [
+   "one work at a time in one component",
+   "2 to 20 steps are best; the list has no end",
+   "the steps are gone when the page is loaded again, until the app gives them again",
+   "the answer is read whole at the end: a long one takes long",
+   "a step that comes after the end of the work begins new work"
+  ],
+  "related": [
+   "disclosure",
+   "toast",
+   "cited-answer"
+  ],
+  "status": {
+   "state": "done",
+   "since": "68a2c9f",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a map of the river",
+   "good": true,
+   "page": "try/work-steps.maps.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/work-steps.css\">\n<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-turn]::before { content: \"+\"; } details[open] > summary > [data-turn]::before { content: \"\\2212\"; } [data-run] { border: 3px dotted; border-radius: 50%; animation: turn 2s linear infinite; } @keyframes turn { to { rotate: 1turn; } } @media (prefers-reduced-motion: reduce) { [data-run] { animation: none; } } #ask { min-height: 44px; margin: 12px 18px; padding: 0 16px; }</style>\n\n<button type=\"button\" id=\"ask\">Ask for a map of the river</button>\n<div data-part=\"work-steps\" data-el=\"work-steps\" role=\"group\" aria-label=\"Answer of the helper\">\n<details data-part=\"disclosure\" data-el=\"fold\" hidden><summary data-el=\"head\"></summary><ol data-el=\"steps\"></ol></details>\n<p data-el=\"now\" hidden></p>\n<button data-el=\"stop\" type=\"button\" hidden>Stop</button>\n<p data-el=\"told\" role=\"status\"></p>\n<div data-el=\"answer\"></div>\n</div>\n\n<script type=\"module\">\nimport { done, failed, start, step } from './lib/instruments/work-steps.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"work-steps\"]'), answer = document.querySelector('[data-el=\"answer\"]');\nlet late = 0;\n// in your app the steps come from the machine that works; here a clock gives them\nconst WORK = [() => step(part, 'looks for: river maps, 1780 to 1820'), () => step(part, 'reads: map 9'), () => failed(part, 'it is being repaired'), () => step(part, 'reads: map 14'), () => { answer.textContent = 'Map 14 is the one: it has the old bridge.'; done(part); }];\ndocument.querySelector('#ask').addEventListener('click', () => {\n  clearTimeout(late);\n  answer.textContent = '';\n  start(part);\n  const next = i => { WORK[i]?.(); if (i < WORK.length) late = setTimeout(next, 900, i + 1); };\n  next(0);\n});\npart.addEventListener('partchange', e => { if (e.detail.phase === 'stop') { clearTimeout(late); answer.textContent = 'You stopped it.'; } });\n</script>"
+  },
+  {
+   "name": "a copy of forty photos",
+   "good": false,
+   "page": "try/work-steps.bad-copy.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/work-steps.css\">\n<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-turn]::before { content: \"+\"; } details[open] > summary > [data-turn]::before { content: \"\\2212\"; } [data-run] { border: 3px dotted; border-radius: 50%; animation: turn 2s linear infinite; } @keyframes turn { to { rotate: 1turn; } } @media (prefers-reduced-motion: reduce) { [data-run] { animation: none; } }</style>\n\n<div data-part=\"work-steps\" data-el=\"work-steps\" role=\"group\" aria-label=\"Copy of the photos\">\n<details data-part=\"disclosure\" data-el=\"fold\" hidden><summary data-el=\"head\"></summary><ol data-el=\"steps\"></ol></details>\n<p data-el=\"now\" hidden></p>\n<button data-el=\"stop\" type=\"button\" hidden>Stop</button>\n<p data-el=\"told\" role=\"status\"></p>\n<div data-el=\"answer\"></div>\n</div>\n\n<script type=\"module\">\nimport { done, step } from './lib/instruments/work-steps.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"work-steps\"]');\nfor (let i = 1; i <= 40; i++) step(part, `copies photo ${i} of 40`);\ndone(part);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"work-steps\" data-el=\"work-steps\" role=\"group\" aria-label=\"Answer of the helper\">\n<details data-part=\"disclosure\" data-el=\"fold\" hidden><summary data-el=\"head\"></summary><ol data-el=\"steps\"></ol></details>\n<p data-el=\"now\" hidden></p>\n<button data-el=\"stop\" type=\"button\" hidden>Stop</button>\n<p data-el=\"told\" role=\"status\"></p>\n<div data-el=\"answer\"></div>\n</div>"
+}

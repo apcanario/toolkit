@@ -1,0 +1,95 @@
+{
+  "part": "range-slider",
+  "is": "A least and a most on one line, each with a thumb of its own.",
+  "use_when": [
+    {
+      "say": "a person makes a list shorter by a price, a size or an age, from this to that",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Two-end slider\": price from 10 to 50"
+    },
+    {
+      "say": "about right is enough, and one sees the list change with it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Slider with two thumbs\": picks a lowest and a highest value with two handles on one track"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there is one amount",
+      "instead": "slider",
+      "why": "a second thumb asks a question that nobody has"
+    },
+    {
+      "say": "a person knows the two numbers",
+      "instead": "number-field",
+      "why": "to hit 1250 on a line of 300 px takes luck. Two fields, \"From\" and \"To\""
+    },
+    {
+      "say": "the two are days",
+      "instead": "date-range",
+      "why": "a day has a name and a place in a week, and a line shows neither"
+    },
+    {
+      "say": "there are five spans or less, and each has a name",
+      "instead": "choice",
+      "why": "\"under 20 €\" is one press"
+    },
+    {
+      "say": "one finger sets two amounts that have nothing to do with each other",
+      "instead": "touch-pad",
+      "why": "here the one is always the end of the other"
+    }
+  ],
+  "app_gives": [
+    "two native ranges with the same least, most and step, and a name each for the form",
+    "a name for both, and a short one for each thumb",
+    "the words of a value when they are more than the number and a unit: \"1.250 €\"",
+    "sync(part) after it writes a value in code",
+    "to get the most out of it: begin with the whole span, so that nothing is hidden before a person moves it"
+  ],
+  "words": [
+    "the name is the thing: \"Price\"",
+    "the names of the thumbs are \"from\" and \"to\"; read after the name they make sense alone: \"Price from\"",
+    "a value has its unit: \"50 €\"",
+    "when the top end is open, the words say so: \"200 € and more\""
+  ],
+  "examples": [
+    {
+      "name": "lamps from 20 to 80 euros",
+      "good": true,
+      "markup": "range-slider.lamps.html",
+      "why": "the list changes while the thumb moves, and the number that is left is said"
+    },
+    {
+      "name": "two thumbs with one name",
+      "good": false,
+      "markup": "range-slider.bad-names.html",
+      "why": "both are read as \"Price\": who does not see the line cannot tell the least from the most"
+    }
+  ],
+  "access": [
+    "each thumb is a native range: a screen reader says its name and the words of its value, and can change it",
+    "the names have the thing in them, so a list of controls says \"Price from\" and not \"from\"",
+    "the keyboard comes to the lower one first and then to the higher one, also when both are on one place",
+    "the words of the values are not said a second time"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "a screen reader says the ends of the whole line and not that the other thumb stops this one: HTML asks to write no other end on a native range",
+    "an exact number is slow to hit: put two fields beside it where it matters",
+    "two thumbs on one place look like one; the words say it",
+    "on a phone with a screen reader on it was not tried",
+    "it lies flat",
+    "before the script runs a finger moves nothing, and the keys can put one thumb past the other",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "slider",
+    "facets",
+    "number-field",
+    "date-range"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "68c541a9",
+    "reviewed": null
+  }
+}

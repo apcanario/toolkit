@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danger: three recordings</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="danger" data-el="danger">
+<p data-el="text">3 recordings go away, and nobody can bring them back.</p>
+<button type="button" data-part="button" data-el="keep">Keep them</button>
+<button type="button" data-part="button" data-el="act">Delete 3 recordings</button>
+</div>
+<p role="status" id="said"></p>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+const said = document.getElementById('said');
+document.querySelector('[data-el="keep"]').addEventListener('click', () => { said.textContent = 'All 3 are still here.'; });
+document.querySelector('[data-el="act"]').addEventListener('click', () => { said.textContent = '3 recordings are gone.'; });
+mount(document);
+</script>
+</body>
+</html>

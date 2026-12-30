@@ -1,0 +1,9 @@
+/* minimal, the data sphere: one black ball, and its points are holes in it. A hole near the edge is narrow, as a thing on a ball is, and one hard step of shade lies on its side away from the light. Each group has its sign. The hand is the one colour: what it has chosen is red,
+   and white lines go to its links.
+   From the parts of this look: ../components.css, "What one presses" (the colour of the hand), "Slider" (black and the line), the unit --bar and the two sizes. */
+.sp-title { font: 500 28px/28px var(--face); letter-spacing: -.045em; } .sp-note { font: 500 14px/18px var(--face); }
+.sp-names > * { padding: 0 4px 1px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px var(--paper); font: 500 13.500px/16px var(--face); } .sp-names > [data-chosen] { background: var(--hand); color: var(--on-hand); font-size: 20px; line-height: 23px; letter-spacing: -.03em; }
+.sp-names > [data-word] { padding: 0 4px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font: 500 13px/16px var(--face); }
+.sp-mark { border: 3px solid var(--hand); outline: 3px solid var(--paper); }
+.sp-groups { box-shadow: 0 -1px 0 var(--ink); } .sp-groups > button { font: 500 14px/18px var(--face); color: var(--ink); } .sp-groups > button > i { flex: none; width: 10px; height: 10px; clip-path: var(--sign); background: var(--ink); } .sp-groups > button[aria-pressed="false"] > i { background: var(--thin); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.500px; }
+.sp-groups > button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }

@@ -1,0 +1,10 @@
+/* The default drawing of cut words: the text, and under it words with a line, as a link that stays on the page. */
+[data-part="cut-words"] { column-gap: calc(16 * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); --high: calc(var(--a-hit) - 2px * var(--a-dense)); }
+[data-part="cut-words"] > [data-el="words"] { margin: 0; color: inherit; }
+[data-part="cut-words"] > [data-el="all"] { border-radius: 0; box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; min-width: var(--a-hit); min-height: var(--high); margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 400 var(--a-size-small)/1.4 var(--a-font-data); text-align: start; text-decoration: underline 1px; text-underline-offset: 5px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+[data-part="cut-words"]:not([data-lines="1"]) > [data-el="all"] { margin-top: calc(4px * var(--a-dense)); }
+[data-part="cut-words"][data-lines="1"] > [data-el="words"] { padding-block: calc((var(--high) - 1lh) / 2) 0; }
+[data-part="cut-words"]:is([data-measure], :has(> [data-el="all"][hidden])) { column-gap: 0; }
+@media (hover: hover) { [data-part="cut-words"] > [data-el="all"]:hover { text-decoration-thickness: 3px; } }
+[data-part="cut-words"] > [data-el="all"]:active { background: var(--a-full); color: var(--a-on-full); text-decoration-color: transparent; }
+[data-part="cut-words"] > [data-el="all"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 0; }

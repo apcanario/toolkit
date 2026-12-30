@@ -1,0 +1,153 @@
+{
+ "part": "wide",
+ "group": "layout",
+ "page": "parts/wide.md",
+ "take": [
+  "wide"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "wide.js",
+  "lib.css",
+  "wide.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "wide",
+  "group": "layout",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:75 to :106 (vizFrames, vizEdge). Of the library: the stop for the keyboard",
+  "elements": {
+   "wide": "any element; it is the part. Give it a name (aria-label): then it is a stop for the keyboard when there is more",
+   "cue": "optional: the element right after it, with words that say that it scrolls",
+   "drawing": "optional: what is wider, when it has an empty margin"
+  },
+  "takes": {
+   "data-from": "optional: where the drawing begins, a share of the width of the element drawing, 0 to 1. The frame opens there",
+   "data-to": "optional: what must be in view when it opens, a share too"
+  },
+  "states": {
+   "more at the right": "[data-more=\"r\"]",
+   "more at the left": "[data-more=\"l\"]",
+   "more on both sides": "[data-more=\"lr\"]",
+   "all in view": ":not([data-more]), and the cue is hidden",
+   "focus": ":focus-visible"
+  },
+  "events": {},
+  "keys": {
+   "the arrows": "scroll the frame when it has the focus (native)"
+  },
+  "layout": "wide.css, one for all looks: the frame scrolls to the side and the page does not; on paper it does not scroll and the cue is not there",
+  "sets": [
+   "data-more",
+   "hidden on the cue",
+   "data-begin: the px at which it opened",
+   "tabindex 0 and role region, when it has a name and there is more; the tabindex goes when all is in view"
+  ],
+  "controlled": "the app writes data-more and hidden",
+  "front_draws": [
+   "the edge with more: a line at that side, or a fade that no word stands in",
+   "the cue",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "makes the content smaller",
+   "adds buttons",
+   "makes the cue: the app writes its words"
+  ]
+ },
+ "guide": {
+  "part": "wide",
+  "is": "A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.",
+  "use_when": [
+   {
+    "say": "a figure loses its words when it is made as small as a phone",
+    "seen": "learning kit/shell.js: vizFrames() and vizEdge(), .viz-scroll, at 9daef92"
+   },
+   {
+    "say": "the start of a drawing is an empty margin, and a person must see the first box at once",
+    "seen": "learning kit/shell.js: vizFrames(), data-x0 and data-xr, at 9daef92"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is a table",
+    "instead": "table",
+    "why": "there the head and the names stay in view while the rows go under them; a frame moves all of it away"
+   },
+   {
+    "say": "the picture can be made smaller and is still read",
+    "instead": "none",
+    "why": "max-width: 100% does that, with no component"
+   },
+   {
+    "say": "it holds many equal things that one turns through",
+    "instead": "pager",
+    "why": "a frame does not say how many there are"
+   },
+   {
+    "say": "the text itself is wider than the screen",
+    "instead": "none",
+    "why": "text must break into lines; a frame would hide the fault"
+   }
+  ],
+  "app_gives": [
+   "a name for the frame (aria-label): without it the keyboard cannot scroll it in each browser",
+   "the words of the cue",
+   "where the drawing begins, when it has an empty margin"
+  ],
+  "words": [
+   "the cue says what to do and what one gets: \"Scroll sideways for the whole river\""
+  ],
+  "examples": [
+   {
+    "name": "the way of a river",
+    "good": true,
+    "markup": "wide.river.html",
+    "why": "a line stands only at the side with more, and the words go when all is in view"
+   },
+   {
+    "name": "a sentence that does not break",
+    "good": false,
+    "markup": "wide.bad-text.html",
+    "why": "a person must scroll for each line: let the text break"
+   }
+  ],
+  "access": [
+   "the words of the cue are read, for a person who does not see the edge",
+   "with a name it is a stop for the keyboard and a region with that name, only when there is more to see"
+  ],
+  "limits": [
+   "one app has it",
+   "a frame that is taken out of the page and put back begins at its left end again",
+   "a content that grows in a frame of the same size is measured at the next change of size, or when the app calls sync(part)",
+   "where the drawing begins is not counted from right to left",
+   "stop() does not end the listener of a frame that was there"
+  ],
+  "related": [
+   "table",
+   "pager"
+  ],
+  "status": {
+   "state": "done",
+   "since": "12b62dc",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the way of a river",
+   "good": true,
+   "page": "try/wide.river.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/wide.css\">\n<style>\n[data-part=\"wide\"] { max-width: 320px; border: solid transparent; border-width: 0 4px; }\n[data-more*=\"l\"] { border-left-color: currentColor; } [data-more*=\"r\"] { border-right-color: currentColor; }\nol { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; } li { width: 120px; padding: 12px 0; border-top: 2px solid; }\n</style>\n\n<div data-part=\"wide\" data-el=\"wide\" aria-label=\"The way of the river\">\n<ol data-el=\"drawing\"><li><b>Spring</b> 0 km</li><li><b>Gorge</b> 14 km</li><li><b>Mill</b> 31 km</li><li><b>Town</b> 52 km</li><li><b>Marsh</b> 70 km</li><li><b>Sea</b> 88 km</li></ol>\n</div>\n<p data-el=\"cue\" hidden>Scroll sideways for the whole river</p>\n\n<script type=\"module\">\nimport './lib/wide.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "a sentence that does not break",
+   "good": false,
+   "page": "try/wide.bad-text.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/wide.css\">\n<style>\n[data-part=\"wide\"] { max-width: 260px; white-space: nowrap; }\n</style>\n\n<div data-part=\"wide\" data-el=\"wide\" aria-label=\"A sentence\"><p>This is one long sentence that a person must read, and for each few words of it they must scroll the frame to the side.</p></div>\n\n<script type=\"module\">\nimport './lib/wide.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"wide\" data-el=\"wide\" aria-label=\"The way of the river\">\n<ol data-el=\"drawing\"><li><b>Spring</b> 0 km</li><li><b>Gorge</b> 14 km</li><li><b>Mill</b> 31 km</li><li><b>Town</b> 52 km</li><li><b>Marsh</b> 70 km</li><li><b>Sea</b> 88 km</li></ol>\n</div>\n<p data-el=\"cue\" hidden>Scroll sideways for the whole river</p>"
+}

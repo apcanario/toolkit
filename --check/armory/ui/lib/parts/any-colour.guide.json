@@ -1,0 +1,44 @@
+{
+  "part": "any-colour",
+  "is": "A field for any colour: one types its code or its name, or picks it by hand in a box beside it.",
+  "use_when": [
+    { "say": "a person knows the code of the colour, and it must be that one", "seen": "docs/plans/ar-17/README.md, the line \"Pick any colour\": type the code: the sure way" },
+    { "say": "a drawing, a label or a shop needs a colour that nobody can foresee", "seen": "docs/plans/ar-17/short-list.md, the line \"Any colour\": for drawing tools" }
+  ],
+  "not_when": [
+    { "say": "there are a few colours, and no other one is right", "instead": "choice", "why": "all of them are in sight, and one press is enough" },
+    { "say": "the colour stands for a thing, such as a kind of work", "instead": "select", "why": "one looks for the name of the thing, and the app has the colour" },
+    { "say": "a person sets how strong one thing is", "instead": "slider", "why": "it is one number and no colour" }
+  ],
+  "app_gives": [
+    "the first colour, or none",
+    "the ready colours with their names, when there are some",
+    "the words of the label, the hint and the error",
+    "the same check on the server: what comes is a text"
+  ],
+  "words": [
+    "the label says what gets the colour: \"Colour of the shop\"",
+    "the hint shows a code: \"A code as #2f6f8f, or a name as teal\"",
+    "a ready colour has the name that people use for it: \"Brick\", and not \"Red 3\""
+  ],
+  "examples": [
+    { "name": "the colour of a shop", "good": true, "markup": "any-colour.shop.html", "why": "the code can be typed and copied, the box is there for the eye, and the page shows the colour at each step" },
+    { "name": "words that say nothing", "good": false, "markup": "any-colour.bad-names.html", "why": "\"Colour 3\" helps nobody who does not see it, no hint says how a code is written, and \"Not valid\" does not say what to do" }
+  ],
+  "access": [
+    "all of it can be done by typing: nobody needs the box",
+    "the area is heard as one slider with both numbers in words",
+    "each ready colour has a name that one sees and hears",
+    "a code that is no colour is told by the field, when one leaves it"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no colour that is seen through, no gradient, and no way to take a colour from the screen",
+    "a newer way to write a colour, such as oklch(), is not read",
+    "with no script the code goes out as it was typed, and nobody checks it",
+    "the area is one slider for two values: a screen reader that swipes changes the strength alone; the light goes with the arrows up and down, or by typing",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": ["field", "choice", "slider", "time-field"],
+  "status": { "state": "progress", "since": "def5ec2a", "reviewed": null }
+}

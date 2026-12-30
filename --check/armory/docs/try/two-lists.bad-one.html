@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lists: one country of all</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/two-lists.css">
+<style>button, input { box-sizing: border-box; min-width: 44px; min-height: 44px; font: inherit; } [data-el="lists"] { gap: 16px; } [data-el="from"], [data-el="to"] { border: 1px solid; } [data-el="head"], [data-el="none"] { padding: 8px; } [data-el="item"] { min-height: 44px; padding: 0 8px; } [data-el="item"][aria-selected="true"] { font-weight: 700; } [data-el="item"][aria-selected="true"]::before { content: "\2713\00a0"; } [aria-disabled="true"] { opacity: .6; }</style>
+
+<div data-part="two-lists" data-el="two-lists" role="group" aria-label="Your country">
+<div data-el="lists">
+<div data-el="from">
+<div data-el="head"><h2 data-el="name">All countries</h2><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">4 in all</span></div>
+<ul data-el="list">
+<li data-el="item" data-value="at"><span data-el="words">Austria</span></li>
+<li data-el="item" data-value="it"><span data-el="words">Italy</span></li>
+<li data-el="item" data-value="pt"><span data-el="words">Portugal</span></li>
+<li data-el="item" data-value="es"><span data-el="words">Spain</span></li>
+</ul>
+<p data-el="none" hidden>None is left</p>
+</div>
+<div data-el="ways"><button type="button" data-el="add" data-text="{count} added">Add</button><button type="button" data-el="take" data-text="{count} taken out">Take out</button></div>
+<div data-el="to">
+<div data-el="head"><h2 data-el="name">Your country</h2><span data-el="count" data-none="{all} in all" data-text="{count} of {all} ticked">0 in all</span></div>
+<ul data-el="list">
+
+</ul>
+<p data-el="none" hidden>Choose one</p>
+</div>
+</div>
+<p data-el="said" role="status"></p>
+</div>
+
+<script type="module">
+import './lib/two-lists.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

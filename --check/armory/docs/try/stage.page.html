@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage: a page of a report</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/stage.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } [data-part="stage"] { gap: 8px 0; max-width: 720px; } [data-el="seen"] { border: 1px solid #161616; background: #fff; } [data-el="seen"]::before, [data-el="seen"]::after { background: #d9480f; } [data-el="view"] { background: #e4e4e4; } [data-el="view"]:focus-visible, button:focus-visible { outline: 2px solid #161616; outline-offset: 0; } button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-disabled="true"] { border-color: #767676; color: #767676; } button[data-sign]::before { content: attr(data-char); } [data-el="foot"] { gap: 8px; } [data-el="foot"] > * { gap: 4px; } .sheet { width: 794px; min-height: 1123px; padding: 72px 80px; background: #fff; color: #161616; font: 15px/1.5 Georgia, serif; } .sheet h2 { margin: 0 0 24px; font-size: 32px; line-height: 1.15; } .sheet h3 { margin: 28px 0 6px; font-size: 18px; } .sheet p { margin: 0 0 12px; } .sheet small { font-size: 11px; }</style>
+
+<main>
+<div data-part="stage" data-el="stage">
+<div data-el="seen" aria-hidden="true"></div><div data-el="view" role="group" tabindex="0" aria-label="The report on the roof, page 1 of 6"><div data-el="work"><article class="sheet"><h2>The house at the corner, a report on its roof</h2><p>The roof was looked at on four days in March, from the yard and from the floor under it. It is of 1904, and two of its nine beams are not. What follows says what is sound, what is not, and what it costs to wait.</p><h3>What is sound</h3><p>Seven beams, all of the ridge, and the tiles on the side of the street. They were laid again in 1961 and have moved by less than a finger since then.</p><h3>What is not</h3><p>The two beams over the yard stand in water when it rains from the west. One has lost a third of its strength. The tiles over them hold, so nobody has seen it from the street.</p><h3>What it costs to wait</h3><p>One winter more, and the floor of the two back rooms has to come out too. That is three weeks of work and not one.</p><p><small>Measured by hand, with a line and a water level. The numbers of the nine beams stand on the drawing on page 4.</small></p></article></div></div>
+<div data-el="foot"><div><button type="button" data-part="button" data-el="less" data-sign="minus" data-char="−" aria-label="Smaller"></button><output data-el="size" data-text="{n} %">100 %</output><button type="button" data-part="button" data-el="more" data-sign="plus" data-char="+" aria-label="Larger"></button></div><div><button type="button" data-part="button" data-el="whole">Whole</button><button type="button" data-part="button" data-el="wide">Width</button></div><div data-el="moves" role="group" aria-label="Move the work"><button type="button" data-part="button" data-el="left" data-sign="left" data-char="←" aria-label="To the left"></button><button type="button" data-part="button" data-el="up" data-sign="up" data-char="↑" aria-label="Up"></button><button type="button" data-part="button" data-el="down" data-sign="down" data-char="↓" aria-label="Down"></button><button type="button" data-part="button" data-el="right" data-sign="right" data-char="→" aria-label="To the right"></button></div></div>
+</div>
+</main>
+
+<script type="module">
+import './lib/stage.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

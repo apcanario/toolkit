@@ -1,0 +1,219 @@
+{
+ "part": "form",
+ "group": "inputs",
+ "page": "parts/form.md",
+ "take": [
+  "form",
+  "field",
+  "select"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "entry.js",
+  "field.js",
+  "form.js",
+  "select.js",
+  "lib.css",
+  "form.css"
+ ],
+ "import": "import { look } from './lib/form.js';",
+ "contract": {
+  "part": "form",
+  "group": "inputs",
+  "source": "The line \"Form: groups, columns, list of errors\" of docs/plans/ar-17/README.md, the forms tutorial of the W3C and the techniques G139 and H90 of WCAG 2.2. No app has it yet",
+  "elements": {
+   "form": "a native form; it is the part",
+   "errors": "optional: the box for what is missing or wrong, at the top, with hidden in the markup",
+   "heading": "its name: the app's words",
+   "list": "optional: a ul in it",
+   "line": "one for each field with a rule, with hidden in the markup",
+   "to": "a link in the line, href=\"#<id>\": to the field, or to what holds a set of boxes. Its words are the app's: the name of the field, and what to write",
+   "note": "optional: the words that say how a field that must be filled in, or one that need not, is marked",
+   "group": "optional: a native fieldset",
+   "name": "its legend",
+   "fields": "optional: what holds the fields of a group. data-columns=\"2\": two columns where there is room",
+   "mark": "optional: words in the label of a field, for the smaller group: \"(optional)\", or \"(required)\"",
+   "send": "the button that sends it. With formnovalidate it sends the form as it is"
+  },
+  "takes": {
+   "data-columns": "optional, on fields: \"2\". One column until there is room for two, each 17 times as wide as the letters are high",
+   "data-wide": "optional, on a field: over both columns"
+  },
+  "calls": [
+   "look(form): look at all answers now, show the list and bring the focus to it, in code: after a server said no, and the app wrote setCustomValidity() at the field. True: each one is right"
+  ],
+  "layout": "form.css: one column or two, and the order of the page is the order of the eye",
+  "states": {
+   "rest": "errors[hidden]",
+   "sent wrong": "errors:not([hidden])",
+   "repaired": "line[data-mended]: its field is right now, and the line stays until the form is sent again",
+   "hover": "to:hover",
+   "focus": "to:focus-visible, errors:focus-visible",
+   "pressed": "to:active",
+   "one column": "",
+   "two columns": "fields[data-columns=\"2\"], with room",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "submit": "native, and only when each answer is right: a wrong form sends none, as in a browser with no script",
+   "partchange": "{valid, wrong}, each time a person sends the form, before the list shows or goes. wrong: the fields, in the order of the page. preventDefault() leaves the list to the app; a wrong form stays here all the same"
+  },
+  "types": {
+   "element": "HTMLFormElement",
+   "partchange": [
+    "{ valid: boolean, wrong: HTMLElement[] }"
+   ],
+   "of": [
+    "field"
+   ],
+   "calls": {
+    "look": "(form: HTMLFormElement) => boolean"
+   }
+  },
+  "keys": {
+   "Enter": "native: in a field it sends the form. On a line of the list: the focus goes to its field",
+   "Tab": "native: from field to field as one reads; from the box of the errors to its first line"
+  },
+  "rule": "the browser's own (required, pattern, type), or the app's with setCustomValidity(). After a wrong form is sent the focus is on the box of the errors; with no line for what is wrong it is on the first wrong field. The list does not get shorter while a person types",
+  "sets": [
+   "novalidate on the form: the list says it, and not the bubble of the browser",
+   "role group, tabindex -1 and aria-labelledby on the box of the errors",
+   "hidden on the box and on its lines",
+   "data-mended on a line"
+  ],
+  "controlled": "the app writes all of these. The library stops a wrong form, sends partchange, and brings the focus to the box or to a field",
+  "front_draws": [
+   "the room between the fields, the groups and the columns",
+   "the name of a group, so that one sees where it begins",
+   "the box of the errors, in more than its colour",
+   "a line that is repaired, in more than its colour",
+   "a hit area of 44 px for a line, 24 px or more when dense",
+   "a focus mark with 3:1 against the ground, on the box and on a line",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "makes a node",
+   "writes a word",
+   "sends the form, or stores what a person wrote",
+   "tells of an error while the person still types"
+  ]
+ },
+ "guide": {
+  "part": "form",
+  "is": "Many fields that go out together, in groups, with a list at the top of what is missing or wrong.",
+  "use_when": [
+   {
+    "say": "a record has more fields than one sees at once, and a wrong one can stand out of view",
+    "seen": "docs/plans/ar-17/README.md, the line \"Form: groups, columns, list of errors\": arranges fields, groups, help and errors so that a form is quick to fill in"
+   },
+   {
+    "say": "some fields must be filled in and some need not",
+    "seen": "docs/plans/ar-17/README.md, the line \"Form: groups, columns, list of errors\": required or optional marks"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "there is one value",
+    "instead": "field",
+    "why": "its error stands beside it, and a list of one line says the same again"
+   },
+   {
+    "say": "each setting acts at once",
+    "instead": "switch",
+    "why": "there is nothing to send, so nothing can be wrong when it is sent"
+   },
+   {
+    "say": "a few names in a list are written, moved and taken out",
+    "instead": "edit-list",
+    "why": "it knows rows and their order; a form has fields that are known before"
+   },
+   {
+    "say": "two or three fields that a person fills in without leaving the page",
+    "instead": "sheet",
+    "why": "the box holds them, and all are in view: their own errors are enough"
+   },
+   {
+    "say": "it is long because it has steps that come in an order",
+    "instead": "form-steps",
+    "why": "it stands round this component, shows one step at a time and asks for its answers before the next one"
+   }
+  ],
+  "app_gives": [
+   "the rule at each field: required, pattern, type, or setCustomValidity() for one of your own",
+   "a line in the list for each field that has a rule, with a link to its id, and hidden on it: a wrong field with no line is only told beside the field",
+   "a listener for submit: it comes only when each answer is right",
+   "what a server says: write it with setCustomValidity(), take it away when the person types, and call look()",
+   "a name for the form, and a legend for each group"
+  ],
+  "words": [
+   "the heading of the list says that nothing was sent: \"Not saved: some answers are missing or wrong\"",
+   "a line begins with the name of its field and says what to write: \"Email: write the whole address, with its @\"",
+   "mark the smaller group: with most fields to be filled in write \"(optional)\" at the others, and say it once at the top",
+   "a sign alone, as a star, needs a line before the first field that explains it",
+   "the button says what is done: \"Save the customer\""
+  ],
+  "examples": [
+   {
+    "name": "a new customer",
+    "good": true,
+    "markup": "form.customer.html",
+    "why": "one sees before the first field what must be filled in, and each line of the list says what to write and leads there"
+   },
+   {
+    "name": "a star and no word",
+    "good": false,
+    "markup": "form.bad-star.html",
+    "why": "nobody says what the star means, and a list with two equal lines helps nobody to find the field"
+   }
+  ],
+  "access": [
+   "after a wrong form is sent the focus is on the list, and a screen reader hears its heading; the next stop is the first line",
+   "each line is a link with the name of its field, and leads into it",
+   "the field is heard as not valid, with its own error",
+   "the groups are heard with their names, and the way of the keyboard is the way of the eye, also in two columns",
+   "a field that must be filled in is heard so: that is of the browser"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "the words of a line do not follow the rule that is broken: an app with two errors for one field writes the line itself",
+   "a set of radios or boxes has no error beside it: the list has the only words",
+   "a line that is repaired is struck out for the eye alone; a screen reader hears it as before until the form is sent again",
+   "it keeps no draft and asks nothing when a person leaves the page",
+   "no field that comes when another one is filled in",
+   "with no script the browser stops a wrong form and shows its own bubble at the first field",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "form-steps",
+   "field",
+   "number-field",
+   "select",
+   "checkbox",
+   "switch-field",
+   "radio",
+   "alert",
+   "record-facts"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "5c58c9dd",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a new customer",
+   "good": true,
+   "page": "try/form.customer.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/form.css\">\n\n<form data-part=\"form\" data-el=\"form\" aria-label=\"New customer\">\n<div data-el=\"errors\" hidden>\n<h2 data-el=\"heading\">Not saved: some answers are missing or wrong</h2>\n<ul data-el=\"list\">\n<li data-el=\"line\" hidden><a data-el=\"to\" href=\"#c-firm\">Name: write the name of the firm</a></li>\n<li data-el=\"line\" hidden><a data-el=\"to\" href=\"#c-mail\">Email: write the whole address, with its @</a></li>\n<li data-el=\"line\" hidden><a data-el=\"to\" href=\"#c-days\">Days to pay: choose a number</a></li>\n</ul>\n</div>\n<p data-el=\"note\">Fill in each field that does not say “optional”.</p>\n<fieldset data-el=\"group\">\n<legend data-el=\"name\">The firm</legend>\n<div data-el=\"fields\" data-columns=\"2\">\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"c-firm\">Name</label><input data-el=\"input\" id=\"c-firm\" name=\"firm\" type=\"text\" required autocomplete=\"organization\"><p data-el=\"error\" hidden>Write the name of the firm</p></div>\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"c-tax\">Tax number <span data-el=\"mark\">(optional)</span></label><input data-el=\"input\" id=\"c-tax\" name=\"tax\" type=\"text\" autocomplete=\"off\"></div>\n</div>\n</fieldset>\n<fieldset data-el=\"group\">\n<legend data-el=\"name\">Its invoices</legend>\n<div data-el=\"fields\" data-columns=\"2\">\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"c-mail\">Email</label><input data-el=\"input\" id=\"c-mail\" name=\"mail\" type=\"email\" required autocomplete=\"email\"><p data-el=\"hint\">Each invoice goes there</p><p data-el=\"error\" hidden>Write the whole address, with its @</p></div>\n<div data-part=\"select\" data-el=\"select\"><label data-el=\"label\" for=\"c-days\">Days to pay</label><select data-el=\"input\" id=\"c-days\" name=\"days\" required><option value=\"\">Choose</option><option>14</option><option>30</option><option>60</option></select><p data-el=\"error\" hidden>Choose a number of days</p></div>\n</div>\n</fieldset>\n<button data-part=\"button\" data-el=\"send\">Save the customer</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/select.js';\nimport './lib/form.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// it comes only when each answer is right. An app sends the answers to its server here; when that says no:\n// input.setCustomValidity('…'), and then look(form) from ./lib/form.js\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  document.querySelector('[role=\"status\"]').textContent = `Saved: ${new FormData(e.target).get('firm')}`;\n});\n</script>"
+  },
+  {
+   "name": "a star and no word",
+   "good": false,
+   "page": "try/form.bad-star.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/form.css\">\n\n<form data-part=\"form\" data-el=\"form\" aria-label=\"New customer\">\n<div data-el=\"errors\" hidden>\n<h2 data-el=\"heading\">Error</h2>\n<ul data-el=\"list\"><li data-el=\"line\" hidden><a data-el=\"to\" href=\"#s-firm\">Invalid value</a></li><li data-el=\"line\" hidden><a data-el=\"to\" href=\"#s-mail\">Invalid value</a></li></ul>\n</div>\n<fieldset data-el=\"group\">\n<legend data-el=\"name\">Customer</legend>\n<div data-el=\"fields\" data-columns=\"2\">\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"s-firm\">Name *</label><input data-el=\"input\" id=\"s-firm\" name=\"firm\" type=\"text\" required autocomplete=\"off\"><p data-el=\"error\" hidden>Invalid value</p></div>\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"s-mail\">Email *</label><input data-el=\"input\" id=\"s-mail\" name=\"mail\" type=\"email\" required autocomplete=\"off\"><p data-el=\"error\" hidden>Invalid value</p></div>\n</div>\n</fieldset>\n<button data-part=\"button\" data-el=\"send\">OK</button>\n</form>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/form.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => e.preventDefault());\n</script>"
+  }
+ ],
+ "markup": "<form data-part=\"form\" data-el=\"form\" aria-label=\"New customer\">\n<div data-el=\"errors\" hidden>\n<h3 data-el=\"heading\">Not sent: this is missing or wrong</h3>\n<ul data-el=\"list\">\n<li data-el=\"line\" hidden><a data-el=\"to\" href=\"#firm\">Name: write the name of the firm</a></li>\n<li data-el=\"line\" hidden><a data-el=\"to\" href=\"#mail\">Email: write the whole address, with its @</a></li>\n</ul>\n</div>\n<p data-el=\"note\">Fill in each field that does not say “optional”.</p>\n<fieldset data-el=\"group\">\n<legend data-el=\"name\">Customer</legend>\n<div data-el=\"fields\" data-columns=\"2\">\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"firm\">Name</label><input data-el=\"input\" id=\"firm\" name=\"firm\" type=\"text\" required autocomplete=\"off\"><p data-el=\"error\" hidden>Write the name</p></div>\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"ref\">Number <span data-el=\"mark\">(optional)</span></label><input data-el=\"input\" id=\"ref\" name=\"ref\" type=\"text\" autocomplete=\"off\"></div>\n</div>\n</fieldset>\n<fieldset data-el=\"group\">\n<legend data-el=\"name\">Invoices</legend>\n<div data-el=\"fields\">\n<div data-part=\"field\" data-el=\"field\"><label data-el=\"label\" for=\"mail\">Email</label><input data-el=\"input\" id=\"mail\" name=\"mail\" type=\"email\" required autocomplete=\"off\"><p data-el=\"error\" hidden>Write the whole address, with its @</p></div>\n</div>\n</fieldset>\n<button data-part=\"button\" data-el=\"send\" data-kind=\"main\">Save</button>\n</form>"
+}

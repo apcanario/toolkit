@@ -1,0 +1,8 @@
+<nav data-part="foot-bar" data-el="foot-bar" aria-label="Main">
+<ul data-el="list" role="list">
+<li data-el="entry"><a data-el="link" href="#today" aria-current="page"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 2.500V5M13 2.500V5"/></svg></span><span data-el="words">Today</span></a></li>
+<li data-el="entry"><a data-el="link" href="#orders"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.500h10v15H5zM8 7h4M8 10h4"/></svg><span data-part="count" data-el="count" data-count="3" data-one="1 new" data-text="{count} new"><span data-el="number" aria-hidden="true">3</span><span data-el="words">3 new</span></span></span><span data-el="words">Orders</span></a></li>
+<li data-el="entry"><a data-el="link" href="#stock"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.500 10 3l7 3.500v7L10 17l-7-3.500zM3 6.500l7 3.500 7-3.500M10 10v7"/></svg></span><span data-el="words">Stock</span></a></li>
+<li data-el="entry"><a data-el="link" href="#shop"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.500 4.500 3h11L17 8.500zM4.500 8.500V17h11V8.500M8.500 17v-5h3v5"/></svg></span><span data-el="words">Shop</span></a></li>
+</ul>
+</nav>

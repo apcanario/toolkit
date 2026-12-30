@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form: a star and no word</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/form.css">
+
+<form data-part="form" data-el="form" aria-label="New customer">
+<div data-el="errors" hidden>
+<h2 data-el="heading">Error</h2>
+<ul data-el="list"><li data-el="line" hidden><a data-el="to" href="#s-firm">Invalid value</a></li><li data-el="line" hidden><a data-el="to" href="#s-mail">Invalid value</a></li></ul>
+</div>
+<fieldset data-el="group">
+<legend data-el="name">Customer</legend>
+<div data-el="fields" data-columns="2">
+<div data-part="field" data-el="field"><label data-el="label" for="s-firm">Name *</label><input data-el="input" id="s-firm" name="firm" type="text" required autocomplete="off"><p data-el="error" hidden>Invalid value</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="s-mail">Email *</label><input data-el="input" id="s-mail" name="mail" type="email" required autocomplete="off"><p data-el="error" hidden>Invalid value</p></div>
+</div>
+</fieldset>
+<button data-part="button" data-el="send">OK</button>
+</form>
+
+<script type="module">
+import './lib/field.js';
+import './lib/form.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => e.preventDefault());
+</script>
+</body>
+</html>

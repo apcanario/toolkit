@@ -1,0 +1,11 @@
+/* The step grid of the starter: a step is the target, 44 px or more, and its plate is a little smaller. On is full, off is an outline, as what is chosen in ../components.css. The step that plays now has a line of 4 px at its foot.
+   Files: step-grid.html, .css. You read: aria-pressed (on), data-now (it plays), data-first (the first of a beat), data-down (a finger), :focus-visible, :disabled. --step-wide and --step-high are the size of a step. */
+.word { font-size: var(--small); color: var(--soft); }
+.step { z-index: 0; font-size: var(--small); color: var(--soft); }
+.step::before { content: ""; position: absolute; z-index: -1; inset: 3px; border: var(--weight) solid var(--line); border-radius: var(--corner); }
+/* the number says the first step of a beat. A look can say it with a line too: .step[data-first]::before */
+.step[aria-pressed="true"] { color: var(--ground); font-weight: var(--strong); } .step[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent); }
+.step[data-now]::after { content: ""; position: absolute; inset: auto 7px 7px; height: 4px; background: var(--text); } .step[aria-pressed="true"][data-now]::after { background: var(--ground); }
+.step[data-down]::before { box-shadow: 0 0 0 2px var(--accent); }
+.step:focus-visible { z-index: 1; } .step:focus-visible::before { outline: 2px solid var(--text); outline-offset: 1px; }
+.step:disabled, [aria-disabled="true"] .step { opacity: .5; cursor: default; }

@@ -1,0 +1,93 @@
+{
+  "part": "doors",
+  "is": "A few panels side by side: one is open, and the others stay in view as strips with their names.",
+  "use_when": [
+    {
+      "say": "two to seven things of the same weight, and a person looks into one after the other",
+      "seen": "docs/plans/ar-23/README.md, the line \"Doors\": one open, the others stay in view as strips"
+    },
+    {
+      "say": "the panels stand in a row that means something, as rooms, floors or steps of a work, and one should see what is before and after",
+      "seen": "docs/plans/ar-23/README.md, the line \"Doors\": the row stays in view"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "all names have room in one line over the panel, and the place of each says nothing",
+      "instead": "tabs",
+      "why": "names that lie are read faster than names that stand, and a tab takes no width from the panel"
+    },
+    {
+      "say": "a person wants two of them open at once, or none",
+      "instead": "disclosure",
+      "why": "here one is always open, and only one"
+    },
+    {
+      "say": "one compares what is in two of them",
+      "instead": "two-panes",
+      "why": "both are in view, and a bar says how large each is"
+    },
+    {
+      "say": "the steps must be done in an order",
+      "instead": "form-steps",
+      "why": "each strip here can be opened at any time"
+    },
+    {
+      "say": "there are more than about seven",
+      "instead": "list-to-select",
+      "why": "the strips take the room of the open one, and names on their side are slow to read"
+    }
+  ],
+  "app_gives": [
+    "the doors with their names, and which one is open at the start",
+    "a place with a width: it does not take that of its words",
+    "the least width that the open door needs, when 220 px are not enough or too much",
+    "what one reads when a door is closed: only its name. What each person must know stands outside",
+    "where it is kept which one was open, when that matters"
+  ],
+  "words": [
+    "one to three words for a name: \"First floor\". It stands on its side when the door is closed",
+    "the names are of one kind: all rooms, or all steps",
+    "a name does not change when its door opens"
+  ],
+  "examples": [
+    {
+      "name": "the floors of a house",
+      "good": true,
+      "markup": "doors.floors.html",
+      "why": "five of them in the order in which they stand, and each name is short enough to be read on its side"
+    },
+    {
+      "name": "names that are sentences",
+      "good": false,
+      "markup": "doors.bad-sentences.html",
+      "why": "a sentence on its side is hard to read, and the strip is as high as it is long. Give the door one word, and write the sentence in it"
+    }
+  ],
+  "access": [
+    "each name is a button in a heading: a screen reader says it, and if it is open",
+    "the open one says that it cannot be closed, for one is always open",
+    "what is in a closed door cannot be reached, by key or by a screen reader",
+    "no name goes away when its door closes",
+    "with less motion a door is open at once, with no slide"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "the browser does not find words of a closed door with its search",
+    "names in letters that do not stand on their side, as in some scripts, are turned by the browser",
+    "beside each other all doors are as high as the one with the most in it",
+    "with no script all of them are open, under each other",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "tabs",
+    "disclosure",
+    "two-panes",
+    "compare"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "0d19a11a",
+    "reviewed": null
+  }
+}

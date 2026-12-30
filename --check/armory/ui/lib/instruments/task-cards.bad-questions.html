@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/role-rows.css">
+<link rel="stylesheet" href="./lib/instruments/task-cards.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="task-cards" data-el="task-cards" data-address="task" aria-label="Questions">
+<ul data-el="cards"></ul>
+<script type="application/json" data-el="data">
+{
+ "tasks": [
+  {
+   "id": "when",
+   "name": "When are you open?",
+   "text": "Each day from nine to six."
+  },
+  {
+   "id": "where",
+   "name": "Where can I park?",
+   "text": "Behind the house."
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/task-cards.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

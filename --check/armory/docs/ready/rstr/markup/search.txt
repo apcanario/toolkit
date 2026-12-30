@@ -1,0 +1,10 @@
+<div data-cell="search">
+  <div class="p-ground tile form">
+    <form data-part="search" data-el="search" role="search" class="form-line">
+
+
+
+
+<label data-el="label" for="find" class="capt">Find a recording</label><div class="p-hold"><input data-el="input" id="find" type="search" name="q" value="rain" autocomplete="off" enterkeyhint="search" class="field p-in p-find"><svg class="ic p-lens" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.500a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M15.300 15.300 21 21"></path></svg><button type="button" data-el="clear" aria-label="Clear the search" class="key p-clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><p data-el="found" class="hint">2 of 14 recordings</p></form>
+  </div>
+</div>

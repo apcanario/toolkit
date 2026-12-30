@@ -1,0 +1,184 @@
+{
+ "part": "used-space",
+ "group": "feedback",
+ "page": "parts/used-space.md",
+ "take": [
+  "used-space"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "said.js",
+  "used-space.js",
+  "lib.css",
+  "used-space.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "used-space",
+  "group": "feedback",
+  "source": "The line \"How much is used\" of docs/plans/ar-17/README.md, the pattern meter of WAI-ARIA, and Meter of React Spectrum. No app has it yet",
+  "elements": {
+   "used-space": "any element; it is the part",
+   "label": "what is full or empty: a label, or any other element",
+   "value": "always: how much, in the app's words: \"8 of 10 GB\". With no number: \"Not counted yet\"",
+   "bar": "a native meter with min=\"0\", max and value, and with high: from there on it is nearly full. With no value nobody knows yet how much it is",
+   "said": "optional: a p that holds the three lines below. A screen reader hears when one of them comes",
+   "near": "in said: words for nearly full, with hidden in the markup",
+   "full": "in said: words for full, and what does not work now, with hidden",
+   "over": "in said: words for more than there is room for, with hidden",
+   "offer": "optional: a native a or button that leads to what makes room"
+  },
+  "takes": {
+   "data-small": "on the part: one line for a cell of a table, the number and the bar. The label and the line are heard and not seen, and nothing speaks by itself"
+  },
+  "layout": "used-space.css: the label and the number at the ends of one line, the bar under them, then the line and what makes room",
+  "order": {
+   "label, value": "left to right",
+   "bar, said, offer": "as one reads"
+  },
+  "states": {
+   "good": "[data-is=\"good\"]: no line shows",
+   "nearly full": "[data-is=\"near\"]: value is at high or more",
+   "full": "[data-is=\"full\"]: value is max",
+   "over the limit": "[data-is=\"over\"]: value is more than max",
+   "not known": "[data-is=\"none\"]: the bar has no value",
+   "small": "[data-small]",
+   "hover": "offer:hover",
+   "focus": "offer:focus-visible",
+   "pressed": "offer:active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "keys": {
+   "Enter": "native, on offer. The bar takes no focus"
+  },
+  "rule": "the app writes the number on the bar and the words of value in one go. Each new number is seen, also when its words are the same. A screen reader hears when it gets nearly full, full or over, and no step between. A line that is in the page from the start is not said",
+  "sets": [
+   "data-is on the part",
+   "hidden on near, full and over",
+   "role status on said, but not on a small one",
+   "for on the label, or aria-labelledby on the bar",
+   "aria-valuetext on the bar: the words of value, and on a small one those of its line too"
+  ],
+  "controlled": "the app writes all of these",
+  "front_draws": [
+   "the bar, from the side where one begins to read, at 3:1, and the room that is left",
+   "nearly full, full and over told from each other and from good with no colour, on a small one too",
+   "that nobody knows yet, told from empty",
+   "a focus mark with 3:1 on offer, and a hit area of 44 by 44 px or more, 24 or more when dense",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "writes a word, or counts",
+   "says when it is nearly full with no high: the app knows how fast it fills",
+   "stops what comes in: the app does"
+  ]
+ },
+ "guide": {
+  "part": "used-space",
+  "is": "How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.",
+  "use_when": [
+   {
+    "say": "files, mails or photos have only so much room, and a person must see it before it is full",
+    "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": shows how full a thing is"
+   },
+   {
+    "say": "a plan has a limit: 9 of 10 people, 480 of 500 invoices in this month",
+    "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": near the limit, over the limit"
+   },
+   {
+    "say": "a table shows it for many of them, one in each row",
+    "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": small size in a table cell"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a job goes on to its end, as files that are sent",
+    "instead": "progress",
+    "why": "its bar gets full and that is good. Here full is a problem"
+   },
+   {
+    "say": "it shows how loud it is now",
+    "instead": "meter",
+    "why": "that one moves many times in a second and keeps the peak"
+   },
+   {
+    "say": "there is no limit",
+    "instead": "large-number",
+    "why": "a bar needs an end"
+   },
+   {
+    "say": "a person sets the amount",
+    "instead": "slider",
+    "why": "nobody can pull this bar"
+   }
+  ],
+  "app_gives": [
+   "the number and the limit in words, always: the bar alone says no number",
+   "from where on it is nearly full: early enough to make room. With a place that fills fast that is sooner than 90 %",
+   "what does not work when it is full, in the words for it",
+   "a link to what makes room: the largest files first, or a larger plan",
+   "words that fit the bar: 9.96 of 10 is \"9.9 of 10 GB\", and not \"10 of 10\", as long as something still goes in"
+  ],
+  "words": [
+   "one unit for both numbers: \"0.8 of 10 GB\", and not \"800 MB of 10 GB\"",
+   "one digit after the point is enough. Intl.NumberFormat writes it as a person of that country reads it",
+   "say what happens, and not only how full it is: \"Full. No mail comes in\"",
+   "when nobody counted it yet: \"Not counted yet\", and no 0"
+  ],
+  "examples": [
+   {
+    "name": "the files of a shop",
+    "good": true,
+    "markup": "used-space.files.html",
+    "why": "add a file and see it get tight: the line comes when it is nearly full, it says what happens next, and the link leads to what makes room"
+   },
+   {
+    "name": "a percent alone",
+    "good": false,
+    "markup": "used-space.bad-percent.html",
+    "why": "94 % of what? Nobody knows if one more photo goes in, what happens at 100, or what to do"
+   }
+  ],
+  "access": [
+   "a person who goes to the bar hears its name and \"8 of 10 GB\"",
+   "when it gets nearly full, full or over, the line is heard one time",
+   "in a table nothing speaks by itself: the words come with the bar",
+   "with no colour a sign and the form of the bar say how it stands"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "it does not show what takes the room: make a table for that, with a small one in each row",
+   "no middle point: it goes from empty to full",
+   "a value that goes up and down at the limit makes the line come and go: count again only when a file is there",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "progress",
+   "meter",
+   "large-number",
+   "upload"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "2571ef23",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the files of a shop",
+   "good": true,
+   "page": "try/used-space.files.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/used-space.css\">\n<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part=\"used-space\"] { gap: 6px 16px; } meter { height: 20px; } button { min-height: 44px; padding: 0 12px; }</style>\n<main>\n<h1>Files of the shop</h1>\n<div data-part=\"used-space\" data-el=\"used-space\" id=\"space\">\n<label data-el=\"label\" for=\"files-bar\">Files</label><span data-el=\"value\">8 of 10 GB</span>\n<meter data-el=\"bar\" id=\"files-bar\" min=\"0\" max=\"10\" high=\"9\" value=\"8\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full. Soon no film goes in</span><span data-el=\"full\" hidden>Full. New files do not come in</span><span data-el=\"over\" hidden>Over the limit. New files do not come in</span></p>\n<a data-el=\"offer\" href=\"#largest\">Show the largest files</a>\n</div>\n<p><button type=\"button\" id=\"more\">Add a film</button> <button type=\"button\" id=\"less\">Take one away</button></p>\n</main>\n<script type=\"module\">\nimport './lib/used-space.js';\nimport { mount } from './lib/core.js';\n\nconst space = document.getElementById('space'), bar = document.getElementById('files-bar'), value = space.querySelector('[data-el=\"value\"]'), digits = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });\n// the number for the bar and the words, both in one go. By half a gigabyte\nconst put = by => {\n  const now = Math.max(0, Math.min(10, Number(bar.getAttribute('value')) + by));\n  bar.setAttribute('value', now);\n  value.textContent = `${digits.format(now)} of 10 GB`;\n};\ndocument.getElementById('more').addEventListener('click', () => put(.5));\ndocument.getElementById('less').addEventListener('click', () => put(-.5));\nmount(document);\n</script>"
+  },
+  {
+   "name": "a percent alone",
+   "good": false,
+   "page": "try/used-space.bad-percent.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/used-space.css\">\n<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part=\"used-space\"] { gap: 6px 16px; } meter { height: 20px; }</style>\n<main>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"disk-bar\">Storage</label><span data-el=\"value\">94 %</span>\n<meter data-el=\"bar\" id=\"disk-bar\" min=\"0\" max=\"100\" high=\"90\" value=\"94\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Warning</span><span data-el=\"full\" hidden>Error</span><span data-el=\"over\" hidden>Error</span></p>\n</div>\n</main>\n<script type=\"module\">\nimport './lib/used-space.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"files-space\">Files</label><span data-el=\"value\">6.2 of 10 GB</span>\n<meter data-el=\"bar\" id=\"files-space\" min=\"0\" max=\"10\" high=\"9\" value=\"6.2\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full</span><span data-el=\"full\" hidden>Full. New files do not come in</span><span data-el=\"over\" hidden>Over the limit. New files do not come in</span></p>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"mail-space\">Mail</label><span data-el=\"value\">9.4 of 10 GB</span>\n<meter data-el=\"bar\" id=\"mail-space\" min=\"0\" max=\"10\" high=\"9\" value=\"9.4\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\">Nearly full. Soon no mail comes in</span><span data-el=\"full\" hidden>Full. No mail comes in</span><span data-el=\"over\" hidden>Over the limit. No mail comes in</span></p>\n<a data-el=\"offer\" href=\"#large-mails\">Show the largest mails</a>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"photo-space\">Photos</label><span data-el=\"value\">5 of 5 GB</span>\n<meter data-el=\"bar\" id=\"photo-space\" min=\"0\" max=\"5\" high=\"4.5\" value=\"5\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full</span><span data-el=\"full\">Full. New photos do not come in</span><span data-el=\"over\" hidden>Over the limit. New photos do not come in</span></p>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"old-space\">Old orders</label><span data-el=\"value\">Not counted yet</span>\n<meter data-el=\"bar\" id=\"old-space\" min=\"0\" max=\"10\"></meter>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\" data-small>\n<label data-el=\"label\" for=\"till-space\">Till</label><span data-el=\"value\">1.9 of 2 GB</span>\n<meter data-el=\"bar\" id=\"till-space\" min=\"0\" max=\"2\" high=\"1.8\" value=\"1.9\"></meter>\n<p data-el=\"said\"><span data-el=\"near\">Nearly full</span><span data-el=\"full\" hidden>Full</span><span data-el=\"over\" hidden>Over the limit</span></p>\n</div>"
+}

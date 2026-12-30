@@ -1,0 +1,6 @@
+<ul data-part="list-to-select" data-el="list-to-select" aria-label="Messages">
+<li data-el="item" data-value="mill" aria-selected="true"><span data-el="name">Mill Bakery</span> <span data-el="end">9:40</span> <span data-el="about">The oven is here</span></li>
+<li data-el="item" data-value="harbour"><span data-el="name">Harbour School</span> <span data-el="end">8:15</span> <span data-el="about">Twelve chairs, or fourteen?</span></li>
+<li data-el="item" data-value="garage"><span data-el="name">North Garage</span> <span data-el="end">Sunday</span> <span data-el="about">Paint for the gate</span></li>
+<li data-el="item" data-value="clinic"><span data-el="name">West Clinic</span> <span data-el="end">Friday</span> <span data-el="about">Lamps for the hall</span></li>
+</ul>

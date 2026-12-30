@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy: a button that says nothing</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="copy" data-el="copy">
+<span data-el="text" hidden>https://example.org/a-long-address</span>
+<button type="button" data-el="button">&#x29C9;</button>
+</div>
+
+<script type="module">
+import './lib/copy.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

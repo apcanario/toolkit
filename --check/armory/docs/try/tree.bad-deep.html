@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree: one thing in each folder</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/tree.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-el="group"] { margin-inline-start: 22px; border-inline-start: 1px solid GrayText; }
+[data-el="line"] { min-height: 44px; }
+[data-el="turn"] { width: 44px; text-align: center; line-height: 44px; }
+[data-el="line"][aria-expanded="true"] > [data-el="turn"]::before { content: "\2212"; }
+[data-el="line"][aria-expanded="false"] > [data-el="turn"]::before { content: "+"; }
+[data-el="line"][aria-selected="true"] { font-weight: 700; }
+[data-el="line"][data-holds] { text-decoration: underline; }
+[data-el="line"]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+</style>
+
+<ul data-part="tree" data-el="tree" aria-label="Papers">
+<li data-el="node"><div data-el="line" data-value="customers" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Customers</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="bakery" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Mill Bakery</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="y2026" aria-expanded="false"><span data-el="turn"></span><span data-el="name">2026</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="signed" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Signed</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="paper"><span data-el="turn"></span><span data-el="name">Contract.pdf</span></div></li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul>
+
+<script type="module">
+import './lib/tree.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

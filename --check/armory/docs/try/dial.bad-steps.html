@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial: a knob for three names</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/dial.css">
+<style>
+[data-el="surface"] { border: 2px solid; }
+[data-turn] { background: linear-gradient(currentColor, currentColor) 50% 8px / 4px 28px no-repeat; }
+</style>
+
+<div style="height: 240px">
+<div data-part="dial" data-el="dial">
+<span data-el="label">Heat</span>
+<output data-el="value">Low</output>
+<div data-el="surface"><i data-turn></i><input data-el="input" type="range" min="0" max="2" value="0"></div>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/dial.js';
+import { mount } from './lib/core.js';
+
+// a choice shows Low, Medium and High at the same time, and one tap is enough
+document.querySelector('[data-part="dial"]').addEventListener('partchange', e => { document.querySelector('[data-el="value"]').textContent = ['Low', 'Medium', 'High'][e.detail.value]; });
+mount(document);
+</script>
+</body>
+</html>

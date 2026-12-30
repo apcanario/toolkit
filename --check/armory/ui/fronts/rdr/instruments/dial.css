@@ -1,0 +1,23 @@
+/* rdr, the dial, the number and the fader: one ring of the radar, with a dot that draws its tail from the start to where it is; and the ruler of the strip, with a square on it.
+   From github.com/apcanario/rdr at e6e7b6a. The rim, the range rings and the spokes: screen.js:100-106. The rings: :117. The comet tails and the dots: :123-131. The ruler with its marks and squares: :134. The slider, a line of one
+   pixel with a square: index.html:51-55. */
+/* a hue for each voice, as the rings have */
+.v[data-hue="1"] { --c: var(--red); } .v[data-hue="2"] { --c: var(--orange); } .v[data-hue="3"] { --c: var(--yellow); } .v[data-hue="4"] { --c: var(--green); } .v[data-hue="5"] { --c: var(--blue); } .v[data-hue="6"] { --c: var(--purple); }
+.v-name { font: 400 11px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--mut) 60%, var(--tx)); } .v-val { font: 400 16px/24px var(--mono); color: var(--tx); }
+.v-radar { position: absolute; inset: 0; width: 100%; height: 100%; } .v-radar * { vector-effect: non-scaling-stroke; } .v-spokes { stroke: var(--lattice); } .v-far { stroke: var(--range); stroke-dasharray: 2 5; } .v-orbit { stroke: var(--c); opacity: .35; } .v-rim { stroke: var(--tick); }
+.v-tail { position: absolute; inset: 8.8cqw; border-radius: 50%; background: conic-gradient(from 225deg, color-mix(in srgb, var(--c) 18%, transparent), var(--c) calc(var(--at) * 270deg), transparent 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
+.v-hand::before { content: ""; position: absolute; left: calc(50% - .5px); top: 0; width: 1px; height: 50%; background: var(--sweep); }
+.v-point { position: absolute; left: calc(50% - 5px); top: calc(10.4cqh - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--c) var(--halo), transparent); }
+.v-ruler { position: absolute; inset: 14px 0; background: linear-gradient(var(--trigger) 1px, transparent 1px) 0 0 / 14px calc((100% - 1px) / 2) repeat-y, linear-gradient(var(--tick) 1px, transparent 1px) 0 0 / 7px calc((100% - 1px) / 20) repeat-y; }
+.v-fader::before { content: ""; position: absolute; inset: 14px auto 14px 50%; width: 1px; background: var(--mut); }
+.v-run { position: absolute; inset: 14px 23px; background: repeating-linear-gradient(0deg, var(--c) 0 2px, transparent 2px 5px); clip-path: inset(calc(100cqh - 14px - var(--mid)) 0 0 0); }
+.v-thumb::before { content: ""; position: absolute; inset: 13.5px 0; background: var(--c); height: 1px; } .v-thumb::after { content: ""; position: absolute; left: 20px; top: 6px; width: 17px; height: 17px; background: var(--c); }
+.v-meter { background: repeating-linear-gradient(0deg, var(--range) 0 1px, transparent 1px 5px); } .v-level { background: repeating-linear-gradient(0deg, var(--c) 0 3px, transparent 3px 5px); } .v-peak { height: 2px !important; background: var(--tx); }
+.v-number { border: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 70%, transparent); } .v-digits { color: var(--c); font: 700 38px/1 var(--mono); letter-spacing: -.04em; caret-color: var(--tx); }
+.v-scale .v-ruler { inset: 0; scale: -1 1; } .v-scale .v-run { display: none; } .v-mark::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--c); } .v-mark::after { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; background: var(--c); }
+/* held: the outline of the voice that is picked */
+.v-point, .v-thumb::after, .v-mark::after { outline: 1px solid transparent; outline-offset: 4px; } [data-down] .v-point, [data-down] :is(.v-thumb, .v-mark)::after { outline-color: var(--tx); } [data-down] .v-orbit { opacity: .8; } [data-down] .v-thumb::before { height: 3px; translate: 0 -1px; } [data-down] > .v-number { border-color: var(--c); }
+[data-focus] > :is(.v-dial, .v-fader), [data-typing] > .v-number { outline: 1px solid var(--tx); outline-offset: 3px; }
+.v:is([aria-disabled="true"], :has(:disabled)) > * { opacity: var(--dim); }
+/* the value beside a finger that covers it */
+.v::after { font: 400 16px/1 var(--mono); color: var(--c); background: var(--bg); border-radius: 0; box-shadow: 0 0 0 1px currentColor; }

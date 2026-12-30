@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List to select: names that begin the same</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/list-to-select.css">
+<style>[data-el="item"] { min-height: 44px; padding: 4px 12px; } [aria-selected="true"] { box-shadow: inset 4px 0; font-weight: 600; }</style>
+
+<ul data-part="list-to-select" data-el="list-to-select" aria-label="Orders">
+<li data-el="item" data-value="1042" aria-selected="true"><span data-el="name">Order number 1042 from Mill Bakery</span></li>
+<li data-el="item" data-value="1041"><span data-el="name">Order number 1041 from Harbour School</span></li>
+<li data-el="item" data-value="1040"><span data-el="name">Order number 1040 from North Garage</span></li>
+</ul>
+<script type="module">
+import './lib/list-to-select.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

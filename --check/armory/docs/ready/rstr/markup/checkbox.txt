@@ -1,0 +1,13 @@
+<div data-cell="checkbox">
+  <div class="tile p-ground">
+    <div class="plain">
+      <fieldset data-part="checkbox" data-el="set" class="p-set">
+
+
+
+
+
+<legend data-el="label" class="capt">Remind me of</legend><label data-el="item" class="slip p-row"><input data-el="box" type="checkbox" data-all class="mark p-mark"><span data-el="words" class="p-words">All three</span></label><label data-el="item" class="slip p-row"><input data-el="box" type="checkbox" name="remind" value="stretch" checked class="mark p-mark"><span data-el="words" class="p-words">Stretch</span></label><label data-el="item" class="slip p-row"><input data-el="box" type="checkbox" name="remind" value="write" class="mark p-mark"><span data-el="words" class="p-words">Write</span></label><label data-el="item" class="slip p-row"><input data-el="box" type="checkbox" name="remind" value="run" checked class="mark p-mark"><span data-el="words" class="p-words">Long run</span></label></fieldset>
+    </div>
+  </div>
+</div>

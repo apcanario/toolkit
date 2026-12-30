@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side panel: a question at the side</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/side-panel.css">
+
+<div data-el="frame">
+<div data-el="page"><button type="button" data-part="button" data-el="opener" data-opens="sure">Delete Mill Bakery</button></div>
+<dialog data-part="side-panel" data-el="side-panel" id="sure" data-side="(min-width: 700px)">
+<div data-el="head"><h2 data-el="heading">Delete Mill Bakery?</h2><button type="button" data-el="close" aria-label="Close">✕</button></div>
+<div data-el="body"><p data-el="text">Its 41 invoices go away too.</p></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="act">Delete it</button></div>
+</dialog>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import './lib/side-panel.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

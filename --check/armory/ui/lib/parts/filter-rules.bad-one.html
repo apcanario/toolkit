@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/filter-rules.css">
+<style>[data-el="group"] { border-top: 2px solid; padding: 8px 0; } [data-el="rule"] { gap: 8px; padding: 4px 0; } select, input, button { min-height: 44px; min-width: 44px; box-sizing: border-box; font: inherit; } [data-el="remove"]::before { content: "×"; }</style>
+
+<div data-part="filter-rules" data-el="filter-rules" id="rules" role="group" aria-label="Filter the invoices">
+<p data-el="sentence" role="status" data-text="Invoices where {rules}" data-none="All invoices">Invoices where paid is yes</p>
+<div data-el="groups">
+<div data-el="group">
+<p data-el="or" hidden>or</p>
+<div data-el="rule"><span data-el="where">Where</span><span data-el="and" hidden>and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="paid" data-say="paid" selected>Paid</option></select>
+<span data-el="rest"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option></select><select data-el="value" autocomplete="off" aria-label="Paid"><option>yes</option><option>no</option></select></span>
+<button type="button" data-el="remove" aria-label="Take away"></button></div>
+<button type="button" data-el="more">And one more</button>
+</div>
+</div>
+<div data-el="foot"><button type="button" data-el="other">Or something else</button><button type="button" data-el="first" hidden>Add a rule</button></div>
+<template data-el="new"><div data-el="group">
+<p data-el="or">or</p>
+<div data-el="rule"><span data-el="where">Where</span><span data-el="and" hidden>and</span>
+<select data-el="what" autocomplete="off" aria-label="What"><option value="paid" data-say="paid">Paid</option></select>
+<span data-el="rest"></span>
+<button type="button" data-el="remove" aria-label="Take away"></button></div>
+<button type="button" data-el="more">And one more</button>
+</div></template>
+<template data-el="kind" data-value="paid"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option></select><select data-el="value" autocomplete="off" aria-label="Paid"><option>yes</option><option>no</option></select></template>
+</div>
+<script type="module">
+import './lib/filter-rules.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

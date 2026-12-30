@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/filter-rail.css">
+
+<div data-part="filter-rail" data-el="filter-rail">
+<button data-el="rail" type="button" aria-label="Filter"><span data-el="marks"></span><span data-el="count">All</span></button>
+<div data-el="list" popover="auto" aria-label="Filter"></div>
+<script type="application/json" data-el="data">
+{
+ "sections": [
+  {
+   "id": "weeds",
+   "name": "Weeds",
+   "items": [
+    {
+     "id": "weeds",
+     "name": "Show weeds"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/filter-rail.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

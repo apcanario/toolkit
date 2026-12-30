@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button group: a choice made of buttons</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/button-group.css">
+<style>button { min-height: 44px; padding: 0 16px; } button[aria-pressed="true"] { font-weight: bold; }</style>
+<div data-part="button-group" data-el="button-group" aria-label="Show"><button type="button" data-part="button" data-el="button" aria-pressed="true">Day</button><button type="button" data-part="button" data-el="button" aria-pressed="false">Week</button><button type="button" data-part="button" data-el="button" aria-pressed="false">Month</button></div>
+<script type="module">
+  import "./lib/button.js";
+  import "./lib/button-group.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+  // the page puts the others off by hand: `choice` does it, says "one of three", and keeps the value for a form
+  const all = [...document.querySelectorAll("button")];
+  for (const one of all) one.addEventListener("click", () => all.forEach(o => o.setAttribute("aria-pressed", o === one)));
+</script>
+</body>
+</html>

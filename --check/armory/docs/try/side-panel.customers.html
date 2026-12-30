@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side panel: customers, one after the other</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/side-panel.css">
+
+<div data-el="frame">
+<div data-el="page">
+<ul>
+<li><button type="button" data-part="button" data-el="opener" id="row-mill" data-opens="customer">Mill Bakery</button></li>
+<li><button type="button" data-part="button" data-el="opener" id="row-north" data-opens="customer">North Garage</button></li>
+<li><button type="button" data-part="button" data-el="opener" id="row-lake" data-opens="customer">Lake School</button></li>
+</ul>
+</div>
+<dialog data-part="side-panel" data-el="side-panel" id="customer" data-side="(min-width: 700px)">
+<div data-el="head"><h2 data-el="heading">Mill Bakery</h2><button type="button" data-el="close" aria-label="Close">✕</button></div>
+<div data-el="body"><p data-el="text">A customer since 2019. 41 invoices, 2 not paid.</p></div>
+</dialog>
+</div>
+
+<script type="module">
+import './lib/button.js';
+import './lib/side-panel.js';
+import { mount } from './lib/core.js';
+
+const panel = document.querySelector('#customer');
+const about = { 'row-mill': 'A customer since 2019. 41 invoices, 2 not paid.', 'row-north': 'A customer since March. 3 invoices, all paid.', 'row-lake': 'A customer since 2022. One invoice each month.' };
+// each row that is pressed: what is in the panel is the app's
+panel.addEventListener('partchange', e => {
+  if (!e.detail.open) return;
+  panel.querySelector('[data-el="heading"]').textContent = e.detail.item.textContent;
+  panel.querySelector('[data-el="text"]').textContent = about[e.detail.item.id];
+});
+mount(document);
+</script>
+</body>
+</html>

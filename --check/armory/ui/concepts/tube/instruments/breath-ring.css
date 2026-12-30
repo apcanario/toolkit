@@ -1,0 +1,11 @@
+/* tube, the breath ring: a mouth of a shaft that comes nearer with the breath. The thin line is where it goes to, and a line in the middle is how far away it was.
+   From the parts of this look: ../components.css, "Sheet" (what is far comes near), "the beam" (its light). */
+.x-stage { position: absolute; inset: 16px; container-type: size; } .x-breath { width: 100%; height: 100%; }
+/* where the breath goes to, and where it comes from */
+.x-breath::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; border: 1px solid var(--far); background: radial-gradient(circle closest-side, transparent calc(50% - 1px), var(--far) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + 1px)); }
+.x-ring { padding: 0; border: 3px solid var(--beam); background: var(--lit); box-shadow: 0 0 14px var(--glow), inset 0 0 14px var(--glow); cursor: pointer; } .x-ring:active { background: var(--alert); border-color: var(--signal); } .x-ring:focus-visible { outline: 3px solid var(--hot); outline-offset: 5px; }
+.x-word { font: 300 42px/1 var(--face); } .x-left { font-size: 14px; }
+/* the small form, round a thing of the app: a mouth of the shaft at each end, and the ring goes from the far one to the near one */
+.x-around { position: absolute; inset: 0; margin: auto; width: 156px; height: 156px; display: flex; align-items: center; justify-content: center; } .x-core { width: 96px; height: 96px; border-radius: 50%; border: 1.250px solid var(--far); } .x-around::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.250px solid var(--far); }
+.x-halo { position: absolute; inset: 24px; border: 3px solid var(--beam); box-shadow: 0 0 12px var(--glow); opacity: .4; transition: transform 6s ease-in-out, opacity 6s; } .x-halo:is([data-phase="in"], [data-phase="hold"]) { opacity: 1; transform: scale(1.35); transition: transform 4s ease-in-out, opacity 4s; }
+@media (prefers-reduced-motion: reduce) { .x-halo, .x-halo[data-phase] { transform: none; transition: opacity 4s; } }

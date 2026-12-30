@@ -1,0 +1,173 @@
+{
+ "part": "tooltip",
+ "group": "layout",
+ "page": "parts/tooltip.md",
+ "take": [
+  "tooltip"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "hang.js",
+  "tooltip.js",
+  "lib.css",
+  "hang.css"
+ ],
+ "import": "import { show, close } from './lib/tooltip.js';",
+ "contract": {
+  "part": "tooltip",
+  "group": "layout",
+  "source": "The line \"Tooltip\" of docs/plans/ar-17/README.md, the pattern tooltip of WAI-ARIA and WCAG 1.4.13. No app has it yet",
+  "elements": {
+   "tooltip": "an element with an id and popover=\"manual\"; it is the part, and holds words alone: no link, no button, no field",
+   "opener": "the control that names it: aria-labelledby=\"<id>\" when the words are its name (a button with a picture only), aria-describedby=\"<id>\" when they say more about it"
+  },
+  "takes": {
+   "data-side": "optional: \"over\" or \"beside\". With none it is under the control"
+  },
+  "calls": [
+   "show(el, at): show the words at a control, in code",
+   "close(): take away the words that are there"
+  ],
+  "layout": "hang.css: the box is fixed, and never outside the window",
+  "states": {
+   "closed": ":not(:popover-open)",
+   "open": ":popover-open",
+   "opening": "@starting-style",
+   "closing": "transition-behavior: allow-discrete",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{open}, before the words come and before they go. preventDefault() stops the first one"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ],
+   "calls": {
+    "show": "(el: HTMLElement, at: HTMLElement) => void",
+    "close": "() => void"
+   }
+  },
+  "keys": {
+   "Tab": "to the control: the words come at once; away from it: they go",
+   "Escape": "takes the words away, and nothing that is under them; the focus stays where it is"
+  },
+  "rule": "the mouse rests half a second on the control, then the words come; for the next control at once. They stay while the mouse is on the control or on the words, and while the control has the focus of the keyboard. A press on the control takes them away. One at a time",
+  "sets": [
+   "role tooltip",
+   "left, top, --hang-wide and --hang-high on the box",
+   "data-hangs: the side that it took"
+  ],
+  "controlled": "the app writes the role. The library still opens, places and closes the words",
+  "front_draws": [
+   "the box: a ground, an edge that tells it from the page, a padding and a greatest width",
+   "no place and no greatest height: these are the library's",
+   "`display` on :popover-open only, or the words always show",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "gives it the focus",
+   "shows it to a finger, which has no hover: what a person needs stands on the page",
+   "writes the words"
+  ]
+ },
+ "guide": {
+  "part": "tooltip",
+  "is": "A few words about a control, while the mouse or the focus of the keyboard is on it.",
+  "use_when": [
+   {
+    "say": "a button has a picture and no word: these words are its name",
+    "seen": "docs/plans/ar-17/README.md, the line \"Button with a picture only\": always with a tooltip"
+   },
+   {
+    "say": "a control has its word, and one short line more helps some people",
+    "seen": "docs/plans/ar-17/README.md, the line \"Tooltip\": a few words about a control when the pointer or the focus is on it"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "there is a link or a button in it",
+    "instead": "popover",
+    "why": "nobody can get to it: the words go when the focus leaves the control"
+   },
+   {
+    "say": "each person needs it: a format, a price, a reason",
+    "instead": "none",
+    "why": "a finger has no hover and sees no tooltip. Write it on the page, as the hint of a field"
+   },
+   {
+    "say": "it says what is wrong with a value",
+    "instead": "field",
+    "why": "an error stays until it is repaired"
+   },
+   {
+    "say": "it tells that something was done",
+    "instead": "toast",
+    "why": "that comes by itself, and not when a mouse passes"
+   }
+  ],
+  "app_gives": [
+   "an element with an id, popover=\"manual\" and words alone, beside the control",
+   "aria-labelledby on the control when the words are its name, aria-describedby when they say more",
+   "for a control in a dialog: its place in that dialog"
+  ],
+  "words": [
+   "the name of a button is what it does: \"Undo\"",
+   "one line of ten words or less, and no full stop",
+   "not the word that stands on the control already"
+  ],
+  "examples": [
+   {
+    "name": "a picture that has a name, and a button with a warning",
+    "good": true,
+    "markup": "tooltip.picture.html",
+    "why": "the first words are the name of the button, the second ones say more; both are there with no mouse too"
+   },
+   {
+    "name": "a link in a tooltip",
+    "good": false,
+    "markup": "tooltip.bad-link.html",
+    "why": "the keyboard cannot reach the link, for the words go with the focus: that is a popover"
+   }
+  ],
+  "access": [
+   "the words are the name or the description of the control also while nobody sees them",
+   "they stay while the mouse is on them, so a person who makes the page larger can read them",
+   "one key takes them away, and the focus stays where it is"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "a finger sees none",
+   "a control that is off with the native disabled takes no focus and tells no mouse: write aria-disabled when its words count",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "button",
+   "popover",
+   "help-button",
+   "tour"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "b8bdc7be",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a picture that has a name, and a button with a warning",
+   "good": true,
+   "page": "try/tooltip.picture.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n\n<button type=\"button\" data-el=\"opener\" aria-labelledby=\"undo\">&#8630;</button>\n<button type=\"button\" data-el=\"opener\" aria-describedby=\"lock\">Close the month</button>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"undo\" popover=\"manual\">Undo</div>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"lock\" popover=\"manual\">Nobody can change December after this</div>\n\n<script type=\"module\">\nimport './lib/tooltip.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "a link in a tooltip",
+   "good": false,
+   "page": "try/tooltip.bad-link.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n\n<button type=\"button\" data-el=\"opener\" aria-describedby=\"rate\">Rate</button>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"rate\" popover=\"manual\">The rate of today. <a href=\"#rates\">All rates</a></div>\n\n<script type=\"module\">\nimport './lib/tooltip.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-kind=\"quiet\" aria-labelledby=\"put-away\"><svg data-own viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M1.500 1.500h13v3h-13zM2.500 4.500v10h11v-10M6 7.500h4\"/></svg></button>\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" aria-describedby=\"when\">Publish</button>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"put-away\" popover=\"manual\">Put away</div>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"when\" popover=\"manual\">It goes out at six in the evening</div>"
+}

@@ -1,0 +1,87 @@
+{
+  "part": "table-in-levels",
+  "is": "Rows that hold other rows, with the same columns for all: a person opens one and still compares across.",
+  "use_when": [
+    {
+      "say": "a sum is made of others, and a person asks where it comes from: a cost, its kinds, each item",
+      "seen": "docs/plans/ar-17/README.md, the line \"Rows in levels\": shows records inside other records and keeps the columns aligned"
+    },
+    {
+      "say": "the rows of a branch come from a server, when somebody opens it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Rows in levels\": closed, open, no children, loading at one level"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "there are no columns, only names in names",
+      "instead": "tree",
+      "why": "it chooses one thing, and it needs less room"
+    },
+    {
+      "say": "what opens is a text or a list, and has not the same columns",
+      "instead": "open-rows",
+      "why": "what is below a row there is as wide as the box"
+    },
+    {
+      "say": "no row is in another one",
+      "instead": "work-table",
+      "why": "it sorts, and it has ticks and a menu for each row"
+    },
+    {
+      "say": "a person compares rows of two branches with each other",
+      "instead": "work-table",
+      "why": "one flat list with a column for the branch can be sorted"
+    }
+  ],
+  "app_gives": [
+    "the rows in their order: what is in a row stands right after it",
+    "how deep each row is",
+    "the sums: a closed row shows the sum of what is in it",
+    "a value for each row that no other one has",
+    "the rows of a branch when they come later, and the promise of them, so the component can say that they did not come"
+  ],
+  "words": [
+    "the caption says what the numbers are: \"Costs of this year\"",
+    "the name of a row does not say its branch again: \"Rye\" under \"Flour\"",
+    "the words of a wait are short, for they stand in the row: \"On its way\""
+  ],
+  "examples": [
+    {
+      "name": "costs of a year",
+      "good": true,
+      "markup": "table-in-levels.costs.html",
+      "why": "the sum is there at once, and what it is made of is one press away"
+    },
+    {
+      "name": "one row in each row",
+      "good": false,
+      "markup": "table-in-levels.bad-one.html",
+      "why": "each row opens to the same row again. One flat table says it with no press"
+    }
+  ],
+  "access": [
+    "a screen reader hears a table with levels: how deep a row is, whether it is open, and which one of how many",
+    "all rows are one stop of the keyboard, and one goes into the cells and back",
+    "a row that closes round the focus has it",
+    "rows that come later are told when they are asked for, when they are there, and when they did not come"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no sort and no ticks in it",
+    "from the sixth level on a name stands no further in",
+    "all rows are in the page, and each change looks at all of them. With 1,000 rows and more let the branches come when they are opened",
+    "with no script all rows are there, and nothing closes",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "tree",
+    "open-rows",
+    "work-table",
+    "table"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "2811390c",
+    "reviewed": null
+  }
+}

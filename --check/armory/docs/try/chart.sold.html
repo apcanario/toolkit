@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart: what a bakery sold</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/chart.css">
+<style>body { margin: 16px; font: 16px/1.4 system-ui, sans-serif; } h3 { font-size: 21px; } [data-el="stage"] { margin-top: 20px; } [data-el="key"] { gap: 4px 24px; } [data-el="one"] { gap: 8px; } [data-el="unit"] { margin-block: 20px 6px; } [data-el="tick"], [data-el="day"], [data-el="name"] { font-size: 14px; line-height: 1.2; } svg [data-el] { fill: none; stroke: #ccc; } svg [data-el="base"], svg [data-el="notch"], svg [data-el="cross"] > path:not([data-el]) { stroke: #161616; } svg [data-broken] { stroke-width: 2px; stroke-dasharray: 2 6; } svg [data-line] { stroke: #161616; stroke-width: 1.5px; } svg [data-main] { stroke: #c4321f; } svg [data-el="line"][data-main] { stroke-width: 3px; } svg [data-el="line"][data-line="2"] { stroke-dasharray: 7 4; } svg [data-el="point"] { fill: #fff; } svg [data-el="point"][data-main] { fill: #c4321f; } svg [data-el="bar"][data-main] { fill: #c4321f; } svg [data-el="zero"] { stroke-width: 3px; } [data-el="hand"] { background: none; } summary { padding: 12px 0; cursor: pointer; } th, td { padding: 8px 0; border-bottom: 1px solid #ccc; font-weight: 400; text-align: end; } th:first-child { text-align: start; } :focus-visible { outline: 2px solid; outline-offset: 5px; }</style>
+
+<main>
+<figure data-part="chart" data-el="chart" data-kind="bars" data-lying aria-labelledby="sold-name">
+<figcaption data-el="head"><h3 data-el="heading" id="sold-name">Sold in June</h3><p data-el="text">Sourdough and rye go best. Nobody asked for a birthday cake.</p></figcaption>
+<div data-el="stage" hidden><p data-el="at"></p><ul data-el="key" role="list" data-none="no number"></ul><p data-el="unit">Pieces<span data-el="from" data-text=". The scale starts at {n}, not at 0" hidden></span></p>
+<div data-el="plot"><input data-el="hand" type="range" aria-label="Bread or cake"></div></div>
+<p data-el="none" hidden>Nothing sold yet</p>
+<p data-el="said"><span data-el="start" hidden>The new numbers are on their way</span><span data-el="failed" hidden>The new numbers did not come. These are the ones from before.</span></p>
+<details data-el="numbers" open><summary data-el="summary">The numbers as a table</summary><div data-el="scroll" role="group" aria-label="The numbers"><table data-el="table" aria-labelledby="sold-name">
+<thead><tr><th scope="col">Bread or cake</th><th scope="col">Sold</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sourdough with three kinds of seeds</th><td>412</td></tr>
+<tr><th scope="row">Rye</th><td>388</td></tr>
+<tr><th scope="row">White bread</th><td>341</td></tr>
+<tr><th scope="row">Rolls with poppy seeds, a bag of six</th><td>296</td></tr>
+<tr><th scope="row">Cinnamon buns</th><td>154</td></tr>
+<tr><th scope="row">Apple cake, whole</th><td>38</td></tr>
+<tr><th scope="row">Cake for a birthday, by order</th><td>0</td></tr>
+</tbody></table></div></details>
+</figure>
+</main>
+
+<script type="module">
+import './lib/chart.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

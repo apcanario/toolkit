@@ -1,0 +1,13 @@
+/* The default drawing of a foot bar: flat, on the opaque ground, with one full line over it. The words are quiet but for the place that is open: that one has strong words, a stronger sign and a line in the colour of the theme at its upper edge. */
+[data-part="foot-bar"] { margin: 0; border-block-start: var(--a-hair) solid var(--a-edge-box); background: var(--a-over); color: var(--a-ink); font: var(--a-weight) var(--a-size-small)/1.2 var(--a-font); }
+[data-part="foot-bar"] [data-el="link"] { position: relative; gap: calc((4 - 1 * var(--a-dense)) * var(--a-unit)); min-height: calc((64 - 20 * var(--a-dense)) * var(--a-unit)); padding: calc((13 - 5 * var(--a-dense)) * var(--a-unit)) calc(4 * var(--a-unit)) calc((8 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-quiet); font: inherit; letter-spacing: normal; text-decoration: none; text-transform: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+[data-part="foot-bar"] [data-el="mark"] { display: inline-grid; flex: none; margin: 0; }
+[data-part="foot-bar"] [data-el="mark"] > svg { width: calc(24px - 4px * var(--a-dense)); height: calc(24px - 4px * var(--a-dense)); fill: none; stroke: currentColor; stroke-width: 1.2; }
+[data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]) { color: var(--a-ink); font-weight: max(600, var(--a-weight-control)); }
+[data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"]) > [data-el="mark"] > svg { stroke-width: 2; }
+[data-part="foot-bar"] [data-el="link"][aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block-start: calc(-1 * var(--a-hair)); inset-inline: 0; height: 4px; background: var(--a-mark); }
+@media (hover: hover) { [data-part="foot-bar"] [data-el="link"]:hover { background: var(--a-soft); color: var(--a-ink); } }
+[data-part="foot-bar"] [data-el="link"]:active { background: var(--a-full); color: var(--a-on-full); } [data-part="foot-bar"] [data-el="link"]:active [data-part="count"] { background: var(--a-on-full); color: var(--a-full); }
+[data-part="foot-bar"] [data-el="link"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: calc(-6px + 4px * var(--a-dense)); }
+@container (min-width: 600px) { [data-part="foot-bar"] [data-el="link"] { gap: calc(12 * var(--a-unit)); font-size: var(--a-size); } [data-part="foot-bar"] [data-el="mark"]:has(> [data-part="count"]) { margin-inline-end: 16px; } }
+@media (forced-colors: active) { [data-part="foot-bar"] [data-el="link"]::before { forced-color-adjust: none; background: Highlight; } }

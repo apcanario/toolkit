@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count: a button with a label over it</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/count.css">
+<style>button { min-height: 44px; } [data-part="count"] { min-width: 20px; height: 20px; background: #101014; color: #fff; }</style>
+<button type="button" data-el="thing" aria-label="Messages">Messages <span data-part="count" data-el="count" data-count="3" data-one="1 new" data-text="{count} new"><span data-el="number" aria-hidden="true">3</span><span data-el="words">3 new</span></span></button>
+<script type="module">
+  import "./lib/count.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open rows: a price that is folded away</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<link rel="stylesheet" href="./lib/open-rows.css">
+<style>th, td { padding: 8px 12px; background: Canvas; } [data-tick] { padding: 0; } [data-tick] button { width: 44px; height: 44px; } [data-tick] button::before { content: "+"; } [data-tick] button[aria-expanded="true"]::before { content: "−"; } [data-more] > td { padding: 0; } [data-inner] { padding: 0 12px 12px 44px; }</style>
+
+<div data-part="open-rows" data-el="open-rows" id="orders">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
+<caption>Bread</caption>
+<thead><tr><td data-tick><button type="button" aria-label="The price of all"></button></td><th scope="col">Bread</th></tr></thead>
+<tbody>
+<tr><td data-tick><button type="button" value="1" aria-expanded="false" aria-label="The price of Rye"></button></td><th scope="row">Rye</th></tr>
+<tr data-more><td colspan="2"><div data-inner><div data-body><p>5.40</p></div></div></td></tr>
+<tr><td data-tick><button type="button" value="2" aria-expanded="false" aria-label="The price of Spelt"></button></td><th scope="row">Spelt</th></tr>
+<tr data-more><td colspan="2"><div data-inner><div data-body><p>6.20</p></div></div></td></tr>
+</tbody>
+</table>
+</div>
+<div data-el="foot"></div>
+</div>
+</div>
+<script type="module">
+import './lib/open-rows.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

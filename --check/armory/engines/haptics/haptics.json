@@ -1,0 +1,23 @@
+{
+  "name": "haptics",
+  "what": "One short vibration, where the phone can.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/haptics.js:10",
+    "rdr": "index.html:270",
+    "4rk4d3": "shared/haptics.js:39"
+  },
+  "exports": {
+    "buzz": {
+      "params": ["pattern", "gap?", "plugin?"],
+      "does": "Vibrates for a time in ms, or in a pattern [on, off, on]. A call sooner than `gap` ms after the last one that was not left out does nothing. gap is 0 when it is not given; haptics-native.js makes it 40 at least. plugin is the Capacitor plugin of the app, or its name in Capacitor.Plugins; only haptics-native.js uses it. It gets vibrate({ ms }), with the pattern as it is: a plugin that knows no pattern gets a number from the app, and one that wants another name gets a small object round it, { vibrate: ({ ms }) => Haptics.vibrate({ duration: ms }) }. Without a bridge or a plugin that file does what the web file does. A plugin that the app gives itself is taken as it is: on the web give none, for what registerPlugin gives there refuses each call.",
+      "gives": "true when the browser or the plugin took it, false when it was left out, refused, or there is no vibration. A plugin that refuses later was true"
+    }
+  },
+  "never": [
+    "It has no patterns, no strengths and no setting: the app gives the length and does not call when the person turned it off.",
+    "It does not throw where there is no vibration.",
+    "It does not look for the plugin in another frame: an app whose page is in a frame gives the plugin itself."
+  ],
+  "phone": ["Is each vibration felt, and as long as before?", "In the phone app: does the plugin vibrate, also before the first touch?"]
+}

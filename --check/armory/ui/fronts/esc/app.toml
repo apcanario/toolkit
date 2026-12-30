@@ -1,0 +1,14 @@
+name = "esc"
+line = "A generative handpan that plays slow music for a break."
+live = "https://apcanario.github.io/esc/"
+source = "https://github.com/apcanario/esc"
+case = "esc"
+
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
+[new]
+modes = ["light"]
+parts = ["switch", "pager", "field", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["11 haptic patterns", "the canvas scenes of See", "the nine palettes: the two modes stand for them", "the sweep of light over a chip"]

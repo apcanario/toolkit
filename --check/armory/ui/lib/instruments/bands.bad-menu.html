@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/bands.css">
+
+<style>[data-part="bands"] [data-el="field"] { border: 1px solid; background: none; } [data-part="bands"] [data-el="field"][data-hit] { background: Highlight; }</style>
+<div style="height: 240px; display: grid">
+<div data-part="bands" data-el="bands" aria-label="Menu">
+<button data-el="field" type="button" value="new">New</button>
+<button data-el="field" type="button" value="open">Open</button>
+<button data-el="field" type="button" value="save">Save</button>
+</div>
+</div>
+<p>Started: <output></output></p>
+
+<script type="module">
+import './lib/instruments/bands.js';
+import { mount } from './lib/core.js';
+
+// a finger that slides over the menu starts each entry on its way
+document.querySelector('[data-part="bands"]').addEventListener('partchange', e => { document.querySelector('output').value += ` ${e.detail.value}`; });
+mount(document);
+</script>

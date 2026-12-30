@@ -1,0 +1,186 @@
+{
+ "part": "switch",
+ "group": "inputs",
+ "page": "parts/switch.md",
+ "take": [
+  "switch"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "switch.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "switch",
+  "group": "inputs",
+  "elements": {
+   "switch": "a button; it is the part, named by its words or aria-label"
+  },
+  "takes": {
+   "--switch-slide": "how the knob goes and the way gets its colour, as a transition of translate and background-color: of the look"
+  },
+  "states": {
+   "off": "[aria-checked=\"false\"]",
+   "on": "[aria-checked=\"true\"]",
+   "hover": ":hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "disabled": ":disabled, [aria-disabled=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "click": "native",
+   "partchange": "{on}, before the change. preventDefault() leaves the state to the app"
+  },
+  "types": {
+   "element": "HTMLButtonElement",
+   "partchange": [
+    "{ on: boolean }"
+   ]
+  },
+  "keys": {
+   "Enter, Space": "turn it (native)"
+  },
+  "sets": [
+   "role switch",
+   "aria-checked"
+  ],
+  "controlled": "the app writes the role and aria-checked",
+  "front_draws": [
+   "on and off, so that one sees which is which without colour",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "handles a drag of the thumb",
+   "waits for a Save button: a switch acts at once; for a value that a form sends, use `switch-field` or a checkbox"
+  ]
+ },
+ "guide": {
+  "part": "switch",
+  "is": "One setting with a name that is on or off, and that acts at once.",
+  "use_when": [
+   {
+    "say": "a setting of the page is on or off, and one sees at once what it does",
+    "seen": "rstr src/app/App.tsx: anyRow, the switch \"Any style\", which changes the palettes that the control over it offers, at 652497f"
+   },
+   {
+    "say": "a thing in a list stays there and counts or does not count",
+    "seen": "rstr src/app/App.tsx: textRow(), the switch of a line of text, which leaves the poster and keeps its words, at 652497f"
+   },
+   {
+    "say": "an effect is in the sound or not, and it stands beside the dials of the other effects",
+    "seen": "groovebox src/ui/tabs/MixTab.tsx: SpaceDials(), the switch \"Lo-fi\" beside two dials, at 762b969"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the two values have names of their own",
+    "instead": "choice",
+    "why": "\"Light\" and \"Dark\": nobody can say which of them is \"on\""
+   },
+   {
+    "say": "it changes at the next bar of the music and not now",
+    "instead": "queued-switch",
+    "why": "a switch that is on and does not sound yet is a lie; that component shows \"it waits\""
+   },
+   {
+    "say": "it is a tool in a row of tools, and a person puts it away after the work",
+    "instead": "button",
+    "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow"
+   },
+   {
+    "say": "it is a setting that counts only after a tap on Save, or a form sends it",
+    "instead": "switch-field",
+    "why": "a switch acts at once and sends nothing with a form; that one is saved with the rest"
+   },
+   {
+    "say": "a person agrees to something in a form, or ticks what is true",
+    "instead": "checkbox",
+    "why": "\"I have read it\" is ticked, and not turned on"
+   },
+   {
+    "say": "it only opens more settings under it",
+    "instead": "disclosure",
+    "why": "to open a place is not to turn a thing on. When it does both, take a switch and a disclosure"
+   },
+   {
+    "say": "it is a thing to do, and then it is over",
+    "instead": "tick-row",
+    "why": "\"on\" says that something works from now; a tick says that it is done"
+   },
+   {
+    "say": "it is one button in a top bar that turns the page from dark to light",
+    "instead": "theme",
+    "why": "there is no room for a name and a state there, and it begins at what the system asks for"
+   }
+  ],
+  "app_gives": [
+   "a button with the name of the setting in it, or in aria-label",
+   "aria-checked=\"true\" when it is on at the start",
+   "what it does, in the listener of partchange, and that it is still so at the next visit"
+  ],
+  "words": [
+   "the name of the thing, one to three words: \"Weekends too\"",
+   "the name is the same in both states: no \"on\" or \"off\" in it",
+   "say what is there when it is on: \"Sound\", and not \"Mute\""
+  ],
+  "examples": [
+   {
+    "name": "three settings",
+    "good": true,
+    "markup": "switch.settings.html",
+    "why": "each has a name, each acts at once, and the line under them says what one gets"
+   },
+   {
+    "name": "a name that says the state too",
+    "good": false,
+    "markup": "switch.bad-name.html",
+    "why": "a screen reader says \"Reminders off, switch, off\", and after a tap a person hears two changes"
+   }
+  ],
+  "access": [
+   "it is heard as a switch with its name, on or off",
+   "each one is a stop of the keyboard",
+   "the theme shows on and off with no colour: the front check asks for it"
+  ],
+  "limits": [
+   "little use yet: two public apps have the case, and none of them runs on this component",
+   "it sends nothing with a form: `switch-field` does",
+   "a drag of the thumb does nothing: it is a tap",
+   "before the script runs it is a plain button, and nobody hears that it is a switch",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "switch-field",
+   "choice",
+   "button",
+   "queued-switch"
+  ],
+  "status": {
+   "state": "done",
+   "since": "361cd11",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "three settings",
+   "good": true,
+   "page": "try/switch.settings.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"remind\" aria-checked=\"true\">Reminders</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"buzz\">Vibration</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"weekend\">Weekends too</button>\n<p></p>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\nconst on = { remind: true, buzz: false, weekend: false };\nconst say = () => { document.querySelector('p').textContent = on.remind ? `A reminder at nine${on.weekend ? '' : ', Monday to Friday'}${on.buzz ? ', and the phone shakes' : ''}.` : 'No reminder.'; };\n// it comes before the change: `on` is what the switch will be\nfor (const one of document.querySelectorAll('[data-part=\"switch\"]')) one.addEventListener('partchange', e => { on[one.value] = e.detail.on; say(); });\nsay();\nmount(document);\n</script>"
+  },
+  {
+   "name": "a name that says the state too",
+   "good": false,
+   "page": "try/switch.bad-name.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\">Reminders off</button>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\n// the state is in aria-checked already: leave the name alone\nconst one = document.querySelector('[data-part=\"switch\"]');\none.addEventListener('partchange', e => { one.textContent = `Reminders ${e.detail.on ? 'on' : 'off'}`; });\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"true\">Haptics</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\">Motion</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\" disabled>Timer</button>"
+}

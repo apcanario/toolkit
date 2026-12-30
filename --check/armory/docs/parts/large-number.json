@@ -1,0 +1,180 @@
+{
+ "part": "large-number",
+ "group": "lists",
+ "page": "parts/large-number.md",
+ "take": [
+  "large-number"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "lib.css",
+  "large-number.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "large-number",
+  "group": "lists",
+  "source": "The line \"Large number with its trend\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+   "group": "optional: a ul with role=\"list\" and a name (aria-label), for some of them beside each other. In it one place for each",
+   "place": "optional, in group: a li with one part in it and nothing else",
+   "large-number": "any element, as a div; it is the part. One that leads to its list is a native a, all of it",
+   "name": "what the number is of, in words. It stands before the number, for it is heard first",
+   "value": "the number, or words when there is none. data-none: there is no number, and it says so",
+   "unit": "optional, in value: what stands before or after the digits: €, days, kg",
+   "trend": "optional: words that say how much it changed, and against what. data-way: the sign beside them. data-bad: the way it goes is not good"
+  },
+  "takes": {
+   "data-way": "on trend: \"up\", \"down\" or \"same\". The app writes it, for the library reads no number",
+   "data-bad": "on trend: optional. More is not always better: three more late invoices are up, and bad",
+   "data-is": "on the part, optional: \"work\", while the number is on its way. Its words stand in value: \"On its way\", and the app takes the old trend out",
+   "data-wide": "on group, optional: numbers of eight digits and more. Fewer stand beside each other"
+  },
+  "layout": "large-number.css: as many beside each other as have room, all of one width; the names, the numbers and the trends of a line stand at one height each",
+  "states": {
+   "rest": "",
+   "hover": ":hover, when it is a link",
+   "focus": ":focus-visible, when it is a link",
+   "pressed": ":active, when it is a link",
+   "up": "trend[data-way=\"up\"]",
+   "down": "trend[data-way=\"down\"]",
+   "the same": "trend[data-way=\"same\"]",
+   "up and bad": "trend[data-way=\"up\"][data-bad]",
+   "down and bad": "trend[data-way=\"down\"][data-bad]",
+   "on its way": "[data-is=\"work\"]",
+   "no value": "value[data-none]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "keys": {
+   "Enter": "on one that is a link: native. One that is no link takes no focus"
+  },
+  "roles": "none of its own: its words are read in their place, the name first. One that changes while a person looks says nothing by itself: a clock that is heard each second is noise. When a new number matters, a line with role=\"status\" that was in the page before says it one time",
+  "sets": [],
+  "front_draws": [
+   "the digits larger than all that is round them",
+   "a sign for each way, with a form of its own, also for the two that are bad, so that the five are told with no colour",
+   "the sign at 3:1 against the ground, the words at 4.5:1",
+   "no number, and a number on its way: words in the size of a text, in a place as high as a number",
+   "one that is a link: told from one that is none, a focus mark with 3:1, a hit area of 44 by 44 px or more"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file and its layout",
+   "counts, rounds or writes a number",
+   "says if more is good or bad: the app does, with data-bad and in words"
+  ]
+ },
+ "guide": {
+  "part": "large-number",
+  "is": "One number that matters, large, with its name and how it changed.",
+  "use_when": [
+   {
+    "say": "a person opens a page to see how things stand, before they look at a list",
+    "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": shows one important number large, with its name and how it changed"
+   },
+   {
+    "say": "the number leads to its list: seven late invoices, and a press shows them",
+    "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": in a card that opens a detail"
+   },
+   {
+    "say": "some numbers come later than the page, or there is none yet",
+    "seen": "docs/plans/ar-17/README.md, the line \"Large number with its trend\": loading, no data"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "there are many numbers, and a person compares them",
+    "instead": "table",
+    "why": "there the digits stand under each other, and seven large numbers are none"
+   },
+   {
+    "say": "the number is one of the facts of a record",
+    "instead": "record-facts",
+    "why": "a price is read beside the day and the customer, and none of them is louder"
+   },
+   {
+    "say": "it says how much of a job is done",
+    "instead": "progress",
+    "why": "a job has an end, and a bar shows how far it is"
+   },
+   {
+    "say": "how it went over a year is the point",
+    "instead": "chart",
+    "why": "one trend has two points in time, and a line shows all of them"
+   }
+  ],
+  "app_gives": [
+   "the number as a person of that country reads it: Intl.NumberFormat",
+   "the words of the trend, with what it is compared to, and its sign",
+   "the mark for bad, for more is not always better",
+   "words when there is no number, or when it did not come",
+   "a line that a screen reader hears, when one changes while a person looks and it matters"
+  ],
+  "words": [
+   "a name of one to three words: \"Late invoices\"",
+   "a trend that stands alone: \"3 more than in November\", and not \"+3\"",
+   "a number with as few digits as one needs: \"12,480 €\", and not \"12,480.37 €\"",
+   "why there is none: \"The shop opens in January\", and no 0 and no dash"
+  ],
+  "examples": [
+   {
+    "name": "how December went",
+    "good": true,
+    "markup": "large-number.month.html",
+    "why": "each trend says against what, more late invoices are bad and say so, and the late ones lead to their list"
+   },
+   {
+    "name": "signs with no words",
+    "good": false,
+    "markup": "large-number.bad-signs.html",
+    "why": "\"+8 %\" does not say since when, and that three more late invoices are bad hangs on the red alone"
+   }
+  ],
+  "access": [
+   "the name, the number, its unit and its trend are heard in this order",
+   "the sign is drawn and is not heard: the words say it",
+   "with no colour one still sees which way is bad: that sign is a full one",
+   "one that is a link is one stop of the keyboard, and all of it is its name",
+   "a number that changes says nothing aloud by itself: the line of the app does"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "the words where there is no number have two or three lines: longer ones push the trends of that line down",
+   "a number that is longer than its place breaks: give the group its wide form, or write \"1.2 million\"",
+   "three to six in one band: with more of them none is important",
+   "printed with no grounds the signs are gone, and the words stay",
+   "no drawing of the way it went, and no digits that count up",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "chart",
+   "used-space",
+   "record-facts",
+   "table",
+   "progress",
+   "state",
+   "count"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "ec672f65",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "how December went",
+   "good": true,
+   "page": "try/large-number.month.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/large-number.css\">\n<style>[data-el=\"group\"] { column-gap: 20px; } [data-el=\"value\"] { font-size: 34px; } [data-el=\"unit\"] { font-size: 16px; }</style>\n\n<ul data-el=\"group\" role=\"list\" aria-label=\"December in numbers\">\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Sales</p><p data-el=\"value\">12,480 <span data-el=\"unit\">€</span></p><p data-el=\"trend\" data-way=\"up\">8 % more than in November</p></div></li>\n<li data-el=\"place\"><a data-part=\"large-number\" data-el=\"large-number\" href=\"#late\"><p data-el=\"name\">Late invoices</p><p data-el=\"value\">7</p><p data-el=\"trend\" data-way=\"up\" data-bad>3 more than in November, and that is too many</p></a></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Orders from the shop</p><p data-el=\"value\" data-none>The shop opens in January</p></div></li>\n</ul>\n\n<script type=\"module\">\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "signs with no words",
+   "good": false,
+   "page": "try/large-number.bad-signs.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/large-number.css\">\n\n<ul data-el=\"group\" role=\"list\" aria-label=\"Numbers\">\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Sales</p><p data-el=\"value\">12,480.37</p><p data-el=\"trend\" data-way=\"up\">+8 %</p></div></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Late invoices</p><p data-el=\"value\">7</p><p data-el=\"trend\" data-way=\"up\" data-bad>+3</p></div></li>\n</ul>\n\n<script type=\"module\">\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<ul data-el=\"group\" role=\"list\" aria-label=\"December in numbers\">\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Sales</p><p data-el=\"value\">12,480 <span data-el=\"unit\">€</span></p><p data-el=\"trend\" data-way=\"up\">8 % more than in November</p></div></li>\n<li data-el=\"place\"><a data-part=\"large-number\" data-el=\"large-number\" href=\"#late\"><p data-el=\"name\">Late invoices</p><p data-el=\"value\">7</p><p data-el=\"trend\" data-way=\"up\" data-bad>3 more than in November</p></a></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Orders sent back</p><p data-el=\"value\">4</p><p data-el=\"trend\" data-way=\"down\">2 fewer than in November</p></div></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Time until paid</p><p data-el=\"value\">19 <span data-el=\"unit\">days</span></p><p data-el=\"trend\" data-way=\"same\">The same as in November</p></div></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\" data-is=\"work\"><p data-el=\"name\">New customers</p><p data-el=\"value\">On its way</p></div></li>\n<li data-el=\"place\"><div data-part=\"large-number\" data-el=\"large-number\"><p data-el=\"name\">Orders from the shop</p><p data-el=\"value\" data-none>The shop opens in January</p></div></li>\n</ul>"
+}

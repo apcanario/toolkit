@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field extras: a parcel, and the way in</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/field-extras.css">
+
+<form>
+<div data-part="field" data-el="field">
+<label data-el="label" for="weight">Weight in kilograms</label>
+<div data-part="field-extras" data-el="field-extras">
+<input data-el="input" id="weight" name="weight" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required autocomplete="off">
+<span data-el="after" aria-hidden="true">kg</span>
+</div>
+<p data-el="error" hidden>Write a weight, as 2.5</p>
+</div>
+<div data-part="field" data-el="field">
+<label data-el="label" for="worth">Worth in euros</label>
+<div data-part="field-extras" data-el="field-extras">
+<span data-el="before" aria-hidden="true">€</span>
+<input data-el="input" id="worth" name="worth" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" required autocomplete="off">
+</div>
+<p data-el="error" hidden>Write a price, as 12.50</p>
+</div>
+<div data-part="field" data-el="field">
+<label data-el="label" for="word">Password</label>
+<div data-part="field-extras" data-el="field-extras">
+<input data-el="input" id="word" type="password" required autocomplete="current-password">
+<button type="button" data-el="show" aria-pressed="false" aria-label="Show the password">Show</button>
+</div>
+<p data-el="error" hidden>Write your password</p>
+</div>
+<button>Send the parcel</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/field-extras.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const sent = new FormData(e.target);
+  document.querySelector('[role="status"]').textContent = `On its way: ${sent.get('weight')} kilograms, ${sent.get('worth')} euros`;
+});
+</script>
+</body>
+</html>

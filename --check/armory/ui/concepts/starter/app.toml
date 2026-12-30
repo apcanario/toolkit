@@ -1,0 +1,9 @@
+name = "starter"
+line = "A plain look to leave: copy it, then make your own decisions."
+
+[new]
+modes = []
+parts = []
+
+# A state that you draw as at rest, with your reason. A focus mark cannot be here.
+[same_on_purpose]

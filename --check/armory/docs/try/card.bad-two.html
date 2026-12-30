@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card: a tap on all of it, and buttons in it</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<article data-part="card" data-el="card">
+<h3 data-el="title">Slow water</h3>
+<p data-el="text">Rain on a lake, for a long evening.</p>
+<p data-el="meta">40 min</p>
+<button type="button" data-part="button" data-el="button" aria-label="I like it">♥</button>
+</article>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+const card = document.querySelector('[data-part="card"]');
+// the heart is in it, so a tap on the heart opens the page too; and no keyboard reaches the card
+card.addEventListener('click', () => { document.querySelector('[data-el="meta"]').textContent = 'The page opens'; });
+mount(document);
+</script>
+</body>
+</html>

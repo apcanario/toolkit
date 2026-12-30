@@ -1,0 +1,50 @@
+{
+  "part": "toolbar",
+  "is": "The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.",
+  "use_when": [
+    { "say": "a plan or a text has five or more tools that a person takes again and again, and they stand over it", "seen": "docs/plans/ar-17/README.md, the line \"Toolbar\": puts often used tools in one row, so the keyboard passes the row in one step" },
+    { "say": "some tools do a thing and some stay on, and all are of the same page", "seen": "WAI-ARIA pattern toolbar" }
+  ],
+  "not_when": [
+    { "say": "there are one or two buttons", "instead": "button", "why": "a row of its own needs three or more; two buttons have their two stops and need no name for the group" },
+    { "say": "there is room for one button and not for a row", "instead": "menu", "why": "a menu shows its words when one asks for them; a row shows them always" },
+    { "say": "one of some values stays chosen", "instead": "choice", "why": "a person must hear how many there are and which one it is, and there an arrow chooses" },
+    { "say": "each button shows another panel", "instead": "tabs", "why": "the panel has the name of its tab; a tool changes the thing and not what one sees of it" },
+    { "say": "the entries are pages", "instead": "drawer", "why": "a page is a link, and a tool is no way through a site" },
+    { "say": "a person types in it, as in a search over a list", "instead": "search", "why": "the arrows go from tool to tool, and in a field they go from letter to letter: let the field stand beside the row" }
+  ],
+  "app_gives": [
+    "a name for the row, when the page has more than one: \"Tools for the plan\"",
+    "each tool that may leave the row a second time, as an item of the menu, with the same value: the library shows one of the two",
+    "a listener for click at the tools, or one at the row. An item of the menu clicks its tool, so nothing is heard twice",
+    "a width that comes from the page: a row in a box that is as wide as what is in it, as a small dialog, has no width",
+    "a tooltip, or an aria-label, for a tool with a picture only; its item in the menu has words"
+  ],
+  "words": [
+    "one or two words for a tool, a verb or the name of what stays on: \"Undo\", \"Weeks\"",
+    "the item in the menu has the same words as its tool, or the words of its picture",
+    "the button at the end says that there is more: \"More\""
+  ],
+  "examples": [
+    { "name": "the tools over a plan", "good": true, "markup": "toolbar.plan.html", "why": "the tools stand in the order of their use, so the rare ones go into the menu first, and the page listens one time" },
+    { "name": "tools that have no way into the menu", "good": false, "markup": "toolbar.bad-lost.html", "why": "no tool has an item in the menu, so on a phone the last ones stand out of the page, and nobody hears what the row is for: it has no name" }
+  ],
+  "access": [
+    "a screen reader hears a toolbar and its name, and each tool as a button, pressed or not",
+    "the keyboard passes the row with one step, and comes back to the tool of the last time",
+    "a tool that is off is reached and heard as off, so a person knows that it exists",
+    "a tool that went into the menu is not in the row for anyone, and is heard in the menu with the same state",
+    "when the row gets narrower under a person, the focus stays in it"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "one row, from side to side: no row that stands upright",
+    "no field and no set of radios in it: the arrows are of the row",
+    "the last tools go first; the app says what is important by the order alone",
+    "a tool that opens a menu needs a level below in the menu at the end, so its items are written twice, and the app keeps their ticks equal",
+    "before the script runs the tools take as many rows as they need, and there is no menu",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["button", "button-group", "menu", "tooltip", "choice", "act-on-many", "table-bar", "split-button", "text-editor", "undo", "menu-bar"],
+  "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
+}

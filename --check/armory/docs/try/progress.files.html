@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress: 12 files that are sent</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="progress" data-el="progress">
+<label data-el="label" for="bar">Files for July</label> <span data-el="value">0 of 12</span>
+<progress data-el="bar" id="bar" max="12" value="0"></progress>
+<p data-el="said" role="status"><span data-el="start" hidden>Sending 12 files</span><span data-el="done" hidden>12 files are sent</span><span data-el="failed" hidden>Stopped. The other files are still here</span></p>
+</div>
+<button type="button" id="send">Send 12 files</button>
+
+<script type="module">
+import './lib/progress.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="progress"]'), bar = document.getElementById('bar'), words = part.querySelector('[data-el="value"]');
+const at = n => { bar.value = n; words.textContent = `${n} of 12`; };
+document.getElementById('send').addEventListener('click', () => {
+  if (part.dataset.is === 'work') return;
+  at(0);
+  part.dataset.is = 'work';
+  // an app writes how far it is each time a file is sent, and "failed" when one is not
+  const time = setInterval(() => { at(bar.value + 1); if (bar.value === 12) { clearInterval(time); part.dataset.is = 'done'; } }, 400);
+});
+</script>
+</body>
+</html>

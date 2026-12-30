@@ -1,0 +1,16 @@
+/* rstr, the harmony pad: one figure stands from the foot to the top. A note that fits the chord is a strip of it, printed; a note between is a blank strip of the machine. The names are on plates of the machine.
+   Under a finger the plate of the name turns over and the strip has a line round it. The strips: ../front.js.
+   From github.com/apcanario/rstr at 652497f. The poster on its stage: src/app/app.css:20. What is chosen is a lighter plate: src/app/app.css:39. */
+.bed { background: var(--plate); } .glass { background: var(--ground); box-shadow: 0 0 0 1px var(--hair); }
+.words-of { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; white-space: nowrap; } .word-is { font: 700 32px/40px var(--sans); } .word-next { font: 500 14px/1 var(--sans); color: var(--ink-2); } .word-next::before { content: "Next "; }
+.bar-of { display: flex; align-items: center; padding: 0 8px; border-top: 1px solid var(--ground); background: var(--inner); font: 500 12px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+/* a layer of its own: what a finger draws over the strips does not paint them again, so they are the same to the pixel after it */
+.bar-of .sheet { position: absolute; inset: 0; --of: 1; box-shadow: none; will-change: transform; } .bar-of:not([data-wide]) .sheet { display: none; }
+.bar-of[data-wide] .nm { padding: 6px 10px; border-radius: 9px; background: var(--plate); font: 700 15px/18px var(--sans); }
+.bar-of[data-hit] { background: var(--on); } .bar-of[data-hit] .nm { background: var(--main); color: var(--on-main); } .bar-of:not([data-wide])[data-hit] .nm { padding: 1px 6px; margin-left: -6px; border-radius: 6px; }
+.bar-of[data-wide][data-hit]::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--main); box-shadow: inset 0 0 0 1.5px var(--on-main); }
+.spot { position: absolute; z-index: 1; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 62px; height: 62px; translate: -50% 50%; border-radius: 50%; border: 5px solid var(--main); box-shadow: 0 0 0 1.5px var(--on-main), inset 0 0 0 1.5px var(--on-main); display: none; } .spot[data-down] { display: block; }
+[data-focus] .glass { outline: 2.5px solid var(--ink); outline-offset: 3px; } .bar-of[data-chosen] > .nm { text-decoration: underline 2.5px; text-underline-offset: 4px; }
+[data-focus] .glass::after { content: ""; position: absolute; z-index: 1; background: var(--main); outline: 1.5px solid var(--on-main); }
+[data-focus="x"] .glass::after { left: calc(var(--x) * 100%); bottom: 0; width: 5px; height: 24px; margin-left: -2.5px; } [data-focus="y"] .glass::after { right: 0; bottom: calc(var(--y) * 100%); width: 24px; height: 5px; margin-bottom: -2.5px; }
+.bed[aria-disabled="true"] .glass { opacity: .5; }

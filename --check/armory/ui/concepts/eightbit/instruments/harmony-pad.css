@@ -1,0 +1,24 @@
+/* eightbit, the harmony pad: the house cut open, a floor for each note that fits the chord, with its name on a plate and a row of windows; a note between is the beam between two floors. Under a finger the light of the floor goes on,
+   and four corners of lamp are round the finger.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px; the floors stand on whole dots (harmony-pad.js gives --up and --high). The windows: "Slider" there (--frames, --panes). Chosen is lit:
+   its first comment. */
+.lilac.yard-of { background: var(--lilac); }
+.top-of { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; color: var(--ink); } .top-of > .big-of { padding: 0 14px; background: var(--bone); box-shadow: inset 0 0 0 4px var(--ink); font: var(--t-1)/36px var(--block); } .top-of > .then-of { padding: 2px 8px; background: var(--bone); font: var(--t-1)/16px var(--block); } .then-of::before { content: "then "; }
+.house-of { background: var(--ink); }
+.floor-in { display: flex; align-items: center; padding: 0 8px; font: var(--t-1)/16px var(--slim); color: var(--bone); white-space: nowrap; }
+.floor-in::before { content: ""; position: absolute; left: 0; right: 0; top: var(--up, 0px); height: var(--high, 100%); }
+.floor-in[data-wide]::before { background: var(--lilac); border: solid var(--ink); border-width: 0 4px; } .floor-in[data-wide] { padding-left: 12px; font-family: var(--block); color: var(--ink); }
+.floor-in > .nm { padding: 0 6px; } .floor-in[data-wide] > .nm { padding: 4px 8px; background: var(--bone); box-shadow: 0 0 0 4px var(--ink); }
+/* the windows stand on the floor, in the room that the name leaves */
+.sash-of { display: none; } .floor-in[data-wide] > .sash-of { display: block; position: absolute; right: 8px; width: round(down, 100% - 136px, 32px); height: 52px; top: calc(var(--up, 0px) + var(--high, 56px) - 54px); overflow: hidden; } .sash-of::before, .sash-of::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--frames) 0 100% / 32px 56px; mask: var(--frames) 0 100% / 32px 56px; background: var(--bone); } .sash-of::after { background: var(--ink); -webkit-mask-image: var(--panes); mask-image: var(--panes); }
+.floor-in[data-hit] > .sash-of::after { background: var(--lamp); } .floor-in[data-wide][data-hit] > .nm { background: var(--lamp); }
+.floor-in:not([data-wide])[data-hit]::before { background: var(--lamp); } .floor-in:not([data-wide])[data-hit] { color: var(--ink); }
+.pin { position: absolute; left: round(calc(var(--x) * 100% - var(--wide) / 2), 2px); bottom: round(calc(var(--y) * 100% - var(--wide) / 2), 2px); width: var(--wide); height: var(--wide); --wide: 64px; --arm: 16px; display: none; }
+.pin::after { content: ""; position: absolute; inset: 0; --l: linear-gradient(var(--lamp), var(--lamp)); background: var(--l) 0 0 / var(--arm) 4px, var(--l) 0 0 / 4px var(--arm), var(--l) 100% 0 / var(--arm) 4px, var(--l) 100% 0 / 4px var(--arm), var(--l) 0 100% / var(--arm) 4px, var(--l) 0 100% / 4px var(--arm), var(--l) 100% 100% / var(--arm) 4px, var(--l) 100% 100% / 4px var(--arm); background-repeat: no-repeat; }
+.pin[data-down] { display: block; isolation: isolate; }
+.pin::before { content: ""; position: absolute; inset: -2px; --l: linear-gradient(var(--ink), var(--ink)); --arm: 20px;
+  background: var(--l) 0 0 / var(--arm) 8px, var(--l) 0 0 / 8px var(--arm), var(--l) 100% 0 / var(--arm) 8px, var(--l) 100% 0 / 8px var(--arm), var(--l) 0 100% / var(--arm) 8px, var(--l) 0 100% / 8px var(--arm), var(--l) 100% 100% / var(--arm) 8px, var(--l) 100% 100% / 8px var(--arm); background-repeat: no-repeat; }
+[data-focus] .house-of { outline: 4px solid var(--lamp); outline-offset: 2px; } .floor-in[data-chosen] > .nm { box-shadow: 0 0 0 4px var(--lamp); }
+[data-focus] .house-of::after { content: ""; position: absolute; background: var(--lamp); outline: 2px solid var(--ink); }
+[data-focus="x"] .house-of::after { left: round(calc(var(--x) * 100%), 2px); bottom: 0; width: 6px; height: 20px; margin-left: -4px; } [data-focus="y"] .house-of::after { right: 0; bottom: round(calc(var(--y) * 100%), 2px); width: 20px; height: 6px; margin-bottom: -4px; }
+.yard-of[aria-disabled="true"] .house-of { opacity: .4; }

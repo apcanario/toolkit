@@ -1,0 +1,58 @@
+:host {
+  --air: #f6f9fd;
+  --haze: #dce6f2;
+  --glow: #ffffff;
+  --hi: #061026;
+  --words: #16386f;
+  --rest: #0a50c8;
+  --val: #0a50c8;
+  --live: #c20e27;
+  --warn: #7a5200;
+  --flag: #ffc814;
+  --on-flag: #100c00;
+  --lens: #07122b;
+  --on-lens: #ffffff;
+  --lens-live: #ff9aa4;
+  --solid: #eef4fb;
+  --shade: rgba(10, 28, 60, 0.5);
+  --soft: rgba(10, 80, 200, 0.68);
+  --faint: rgba(10, 80, 200, 0.34);
+  --veil: rgba(10, 80, 200, 0.09);
+  --ember: rgba(194, 14, 39, 0.1);
+  --lit: rgba(10, 80, 200, 0.16);
+  --halo: rgba(194, 14, 39, 0);
+  --face: "scifi/Saira", "DIN Alternate", sans-serif;
+  --t-s: 12px;
+  --t-m: 15px;
+  --t-l: 19px;
+  --brink: 14px;
+  --near: 0.14s;
+  --fold: 0.32s;
+  --turn: 0.56s;
+  --glide: cubic-bezier(.3, 0, .1, 1);
+  --seat: cubic-bezier(.2, 1.3, .4, 1);
+}
+:host([data-mode="dark"]) {
+  --air: #02050d;
+  --haze: #040b1c;
+  --glow: #07183a;
+  --hi: #f4f8ff;
+  --words: #b9d6ff;
+  --rest: #3d8fff;
+  --val: #3d8fff;
+  --live: #ff4655;
+  --warn: #ffd23f;
+  --flag: #ffd23f;
+  --on-flag: #100c00;
+  --lens: #050d20;
+  --on-lens: #f4f8ff;
+  --lens-live: #ff4655;
+  --solid: #071129;
+  --shade: rgba(1, 3, 10, 0.76);
+  --soft: rgba(61, 143, 255, 0.68);
+  --faint: rgba(61, 143, 255, 0.24);
+  --veil: rgba(61, 143, 255, 0.1);
+  --ember: rgba(255, 70, 85, 0.16);
+  --lit: rgba(61, 143, 255, 0.2);
+  --halo: rgba(255, 70, 85, 0.6);
+}

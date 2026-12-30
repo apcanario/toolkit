@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button: a button that is a link</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<button type="button" data-part="button" data-el="button">Opening hours</button>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+// <a href="/hours/">Opening hours</a> does this with no script
+document.querySelector('[data-part="button"]').addEventListener('click', () => { location.href = '/hours/'; });
+mount(document);
+</script>
+</body>
+</html>

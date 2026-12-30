@@ -1,0 +1,7 @@
+/* The layout of a progress, one for all looks: what it is and how far at the ends of one line, the bar under them, then the words. No colour, no gap: a look gives them. :where() has no weight, so one class of a look wins. */
+:where([data-part="progress"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-width: 0; }
+:where([data-part="progress"]) > :where([data-el="bar"], [data-el="said"]) { grid-column: 1 / -1; }
+:where([data-part="progress"]) > :where([data-el="bar"]) { display: block; width: 100%; }
+:where([data-part="progress"]) > :where([data-el="label"], [data-el="said"]) { overflow-wrap: anywhere; }
+/* in a box that opens, too, it is as wide as there is room */
+:where([data-part="progress"]) { justify-self: stretch; }

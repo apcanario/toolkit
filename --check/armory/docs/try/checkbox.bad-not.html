@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox: a box that says no</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="checkbox" data-el="set">
+<label data-el="item"><input data-el="box" type="checkbox" name="no-news"><span data-el="words">Do not send me no news</span></label>
+</div>
+
+<script type="module">
+import './lib/checkbox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

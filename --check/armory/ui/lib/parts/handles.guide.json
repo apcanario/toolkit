@@ -1,0 +1,97 @@
+{
+  "part": "handles",
+  "is": "A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.",
+  "use_when": [
+    {
+      "say": "a person puts something on a page or a picture: a logo, a stamp, a line of text",
+      "seen": "docs/plans/ar-23/README.md, the line \"Box with handles\": a thing on the stage that one places, moves, sizes and turns"
+    },
+    {
+      "say": "a person chooses what stays of a picture",
+      "seen": "docs/plans/ar-23/README.md, the line \"Box with handles\": a crop frame is the same component in another use"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "nothing on the work is moved, one only looks at it",
+      "instead": "stage",
+      "why": "it comes nearer and moves the work, and has no box to press by mistake"
+    },
+    {
+      "say": "the thing has a few good places, as the four corners",
+      "instead": "choice",
+      "why": "one press on a name is quicker than a drag, and each result is a good one"
+    },
+    {
+      "say": "rows go into another order",
+      "instead": "move-by-hand",
+      "why": "a row has a number in the list, and no place in px"
+    },
+    {
+      "say": "a period of time gets longer or goes to other days",
+      "instead": "plan",
+      "why": "it has one way to go, along the days"
+    }
+  ],
+  "app_gives": [
+    "the work, with a width and a height of its own in px. The numbers of the box are in these",
+    "a name for each box, that says what it is: \"The logo\", and not \"Box 1\"",
+    "the names of the numbers in words, with the px or the degrees said one time",
+    "the sum from px of the work to what it saves: points of a page, or px of the file",
+    "with more than one box: a name for the group of numbers, or a line over it, that says whose they are when another one is on",
+    "an undo, if one is needed: each change says where the box was before",
+    "for a crop: the cut itself, on a canvas or on the server"
+  ],
+  "words": [
+    "\"From the left\" and \"From the top\", and not \"X\" and \"Y\"",
+    "\"Turn in degrees\": the unit stands in the name, once",
+    "no sentence on how to drag: the handles say it, and the numbers are there for all others"
+  ],
+  "examples": [
+    {
+      "name": "a note on a poster",
+      "good": true,
+      "markup": "handles.place.html",
+      "why": "it has a name, five numbers with words, and a sentence for a screen reader"
+    },
+    {
+      "name": "a crop frame",
+      "good": true,
+      "markup": "handles.crop.html",
+      "why": "the same markup with data-kind=\"crop\": no thing in the box and no turn. What goes away lies under a veil"
+    },
+    {
+      "name": "numbers with letters for names",
+      "good": false,
+      "markup": "handles.bad-letters.html",
+      "why": "who does not draw all day does not know what W and A are, and a screen reader says a letter"
+    }
+  ],
+  "access": [
+    "nobody must drag: each of the five numbers has a field, with a minus and a plus, and a box with the focus goes by key",
+    "a handle is as large to a finger when the work is far away as when it is near",
+    "a screen reader hears the name and the numbers when a change has come to rest",
+    "who goes by key passes a box in one step: the handles are no stops of their own",
+    "one finger beside the box moves the work or the page, and two fingers always come nearer"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "where two boxes lie on each other a hand gets the upper one; the lower one is reached by key",
+    "a box that may go over the edge of the work can have handles that no hand reaches: there one takes the numbers",
+    "one box at a time: no group, no lines to which a box jumps",
+    "a text in a box is shown and not written there",
+    "a turned box shows its handles turned too, and near an edge of the place one side can be out of view until the work is moved",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "stage",
+    "number-field",
+    "move-by-hand",
+    "large-picture"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "cbce6fec",
+    "reviewed": null
+  }
+}

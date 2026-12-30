@@ -1,0 +1,15 @@
+/* eightbit, the step grid: the house in the evening, a floor for each row and a window for each step. Off, the window is dark; on, the lamp is lit. The number of the beat is beside the window, and a sill of light
+   is under the one that plays now. One dot is 2 px, and there are four colours in the tile.
+   From the parts of this look: ../components.css, "The slot" (a window, its arch and the light in it), "Slider" (the front of the house: dark windows and lit ones), :68-78 ("Switch": the floors). */
+.sg { --arch: polygon(0 100%, 0 8px, 2px 8px, 2px 4px, 4px 4px, 4px 2px, 8px 2px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 8px, 100% 8px, 100% 100%); }
+.sg-row::before { content: ""; position: absolute; inset: 0 -12px; background: var(--bg); } .sg-name { font: var(--t-1)/16px var(--slim); color: var(--fg); }
+.sg-step { background: linear-gradient(var(--fg), var(--fg)) 0 100% / 100% 4px no-repeat; color: var(--fg); font: var(--t-1)/16px var(--slim); align-items: end !important; justify-items: start !important; padding: 0 0 14px max(0px, var(--step-wide) / 2 - 23px) !important; }
+/* a wall of the house stands before each beat */
+.sg-step[data-first] { background: linear-gradient(var(--fg), var(--fg)) 0 100% / 100% 4px no-repeat, linear-gradient(var(--fg), var(--fg)) 0 0 / 2px 100% no-repeat; }
+.sg-step::before { content: ""; position: absolute; left: round(down, 50% - 7px, 2px); width: 28px; top: 8px; bottom: 4px; clip-path: var(--arch); background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--bg), var(--bg)) 4px 4px / 20px 100% no-repeat, var(--ink); }
+.sg-step[aria-pressed="true"]::before { background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--lamp), var(--lamp)) 4px 4px / 20px 100% no-repeat, var(--ink); }
+:host([data-mode="dark"]) .sg-step::before { background: linear-gradient(var(--bone), var(--bone)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 4px 4px / 20px 100% no-repeat, var(--bone); } :host([data-mode="dark"]) .sg-step[aria-pressed="true"]::before { background: linear-gradient(var(--ink), var(--ink)) 12px 0 / 4px 100% no-repeat, linear-gradient(var(--lamp), var(--lamp)) 4px 4px / 20px 100% no-repeat, var(--bone); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; height: 12px; border: 4px solid var(--fg); background: var(--lamp); } .sg-step[data-now]::before { bottom: 10px; }
+.sg-step[data-down]::before { translate: 0 2px; }
+.sg-step:focus-visible { outline: 4px solid var(--fg); outline-offset: -4px; background-color: color-mix(in srgb, var(--hue) 40%, var(--bg)); }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }

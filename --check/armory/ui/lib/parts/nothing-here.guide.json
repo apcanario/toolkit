@@ -1,0 +1,89 @@
+{
+  "part": "nothing-here",
+  "is": "Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.",
+  "use_when": [
+    {
+      "say": "a list is new and nothing was put into it yet",
+      "seen": "docs/plans/ar-17/README.md, the line \"Nothing here, and what to do\": first use"
+    },
+    {
+      "say": "a search or a filter leaves nothing",
+      "seen": "docs/plans/ar-17/README.md, the line \"Nothing here, and what to do\": no result"
+    },
+    {
+      "say": "all is done, or a person has no right to see it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Nothing here, and what to do\": all done, no right to see"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is not known yet if there is something",
+      "instead": "waiting",
+      "why": "\"nothing here\" for a second and then a list is a wrong word"
+    },
+    {
+      "say": "it could not be loaded",
+      "instead": "alert",
+      "why": "there may be a lot, and a person would believe that it is lost"
+    },
+    {
+      "say": "the whole page does not open: not found, or no right to see it",
+      "instead": "error-page",
+      "why": "here the page is there, and one place in it is empty"
+    },
+    {
+      "say": "one field finds no answer",
+      "instead": "combobox",
+      "why": "its list has a line for it"
+    }
+  ],
+  "app_gives": [
+    "a title of a few words, as a heading of the right level",
+    "one step at the most, as a button or a link",
+    "that it goes when the first thing comes",
+    "for one that comes after a search: a line that a screen reader hears, in the page before"
+  ],
+  "words": [
+    "the title says what is not here: \"No invoices yet\", and not \"No data\"",
+    "after a search it says for what: \"No invoice for Mill\"",
+    "the button says the step: \"Write the first one\", \"Show all years\"",
+    "no joke and no regret: a person wants to go on"
+  ],
+  "examples": [
+    {
+      "name": "the first invoice",
+      "good": true,
+      "markup": "nothing-here.first.html",
+      "why": "it says what is not here and what comes, and one button begins it"
+    },
+    {
+      "name": "no data",
+      "good": false,
+      "markup": "nothing-here.bad-no-data.html",
+      "why": "nobody knows if it is broken, if it is still on its way, or what to do"
+    }
+  ],
+  "access": [
+    "the title is a heading, so a person finds it",
+    "it stands in the place of the empty thing, so nobody goes through an empty table",
+    "it says nothing aloud by itself"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "no place for a picture",
+    "in a very small place write the title alone",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "error-page",
+    "grey-forms",
+    "waiting",
+    "alert",
+    "work-table"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "ea78adb2",
+    "reviewed": null
+  }
+}

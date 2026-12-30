@@ -1,0 +1,4 @@
+/* minimal, the strip: a scale and black discs. The steps of the chord are longer, and the bass is a block.
+   From the parts of this look: ../components.css, "Slider" (the index and the block), the unit --bar; ./handpan.css (the black discs). */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 12px; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help button: the format of a date in the help</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<label for="day">Day</label>
+<input id="day" name="day" type="text" pattern="\d{4}-\d{2}-\d{2}" required>
+<div data-part="help-button" data-el="help-button" style="display: inline-block">
+<button type="button" data-el="opener" popovertarget="day-help" aria-label="Help: day">?</button>
+<div data-el="box" id="day-help" popover>
+<p data-el="text">Write the year, the month and the day: 2026-12-28.</p>
+</div>
+</div>
+
+<script type="module">
+import './lib/help-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

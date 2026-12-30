@@ -1,0 +1,17 @@
+<div data-cell="reader">
+  <div class="tile r-g r-page">
+    <article data-part="reader" data-el="reader" data-at="1" class="r-reader">
+
+
+
+
+
+<div data-el="bar" class="r-bar">
+
+
+<details data-el="menu" class="r-menu">
+
+
+<summary data-el="summary" class="r-sum"><span class="r-where"><span class="r-count"><span data-el="unit">Step </span><b data-el="number">1</b><span data-el="count"> of 3 </span></span><span data-el="title" class="r-now">The land</span></span><i class="r-chev"></i></summary><nav data-part="contents" data-el="contents" data-current="step" aria-label="Steps" class="r-jumps"><a data-el="link" href="#r-land">The land</a><a data-el="link" href="#r-river">The river</a><a data-el="link" href="#r-city">The city</a></nav><button type="button" data-part="button" data-el="whole" aria-pressed="false" class="r-key key r-whole">Whole text</button></details><div data-el="track" aria-hidden="true" class="r-track"><i data-el="progress" class="r-fill"></i></div></div><section data-el="step" class="r-step"><h3 data-el="head" id="r-land" tabindex="-1" class="r-title">The land</h3><p data-el="text" class="r-text">Two hills and a plain between them.</p><div class="r-ways"><a data-el="link" href="#r-river" class="r-main main">Next: the river</a></div></section><section data-el="step" class="r-step"><h3 data-el="head" id="r-river" tabindex="-1" class="r-title">The river</h3><p data-el="text" class="r-text">It floods in the third month of each year.</p><div class="r-ways"><a data-el="link" href="#r-land" class="r-key key">Back: the land</a><a data-el="link" href="#r-city" class="r-main main">Next: the city</a></div></section><section data-el="step" class="r-step"><h3 data-el="head" id="r-city" tabindex="-1" class="r-title">The city</h3><p data-el="text" class="r-text">Its walls are older than its name.</p><div class="r-ways"><a data-el="link" href="#r-river" class="r-key key">Back: the river</a></div></section><footer data-el="end" class="r-end">Sources: none. This land is not real.</footer></article>
+  </div>
+</div>

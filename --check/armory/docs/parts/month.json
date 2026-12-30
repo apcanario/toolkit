@@ -1,0 +1,207 @@
+{
+ "part": "month",
+ "group": "inputs",
+ "page": "parts/month.md",
+ "take": [
+  "month"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "calendar.js",
+  "entry.js",
+  "month.js",
+  "lib.css",
+  "month.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "month",
+  "group": "inputs",
+  "source": "The line \"Month to pick from\" of docs/plans/ar-17/README.md, and the date picker dialog and the grid of WAI-ARIA. No app has it yet",
+  "elements": {
+   "month": "any element round all of it; it is the part, and it is heard as a group. aria-label says what the day is for; with none it has the name of the month",
+   "input": "in it: a native input type=\"date\" with a name, hidden and an aria-label. It has the value, min and max, and goes with the form. An id on it, or on the part, gives the focus back when the app draws the part again as it hears a day. No required on it: the browser cannot show a field that nobody sees. In a `date` there is none here, for the one of the date has the value",
+   "top": "round the next three",
+   "before": "a native button with type=\"button\" and a name, for the month before",
+   "title": "the library writes the month and the year in it. aria-live=\"polite\" makes a change heard",
+   "after": "a native button with type=\"button\" and a name, for the next month",
+   "days": "a table with a name. Its attributes have the words, see `takes`",
+   "weekday": "7 th in the head of the table, in the order of the week of the app: the first one is the first day of the week. data-day: 1 is Monday, 7 is Sunday. The short word stands in it, the whole one in abbr",
+   "day": "6 rows of 7 cells, each a td with a native button in it. The button can be empty; with its number, or hidden, the first month is seen before the script runs"
+  },
+  "takes": {
+   "data-off": "on the part: the days that are not free, with a space between them. A day as \"2026-12-25\", or a number of the week, and 7 is each Sunday: \"6 7 2026-12-25\"",
+   "data-months": "on days: the 12 names, from January on, with a comma between them",
+   "data-title": "on days: the words over a month. \"{month} {year}\" when it is missing",
+   "data-name": "on days: how a day is read aloud. \"{weekday} {day} {month} {year}\" when it is missing",
+   "data-picked, data-today": "on days: what is read for the picked day and for today, as \"{date}, picked\"",
+   "--day": "a CSS property on the part: how wide and high a day is. 44px when no look says it"
+  },
+  "layout": "month.css: seven days in a row, as wide as there is room and never wider than seven of --day. A month always has the height of six weeks, so the buttons stay in their place",
+  "states": {
+   "rest": "",
+   "hover": ":hover, of each control",
+   "focus": ":focus-visible, of each control",
+   "pressed": ":active, of a button",
+   "picked": "day[data-is=\"picked\"]: the value",
+   "today": "day[aria-current=\"date\"]",
+   "not free": "day[data-is=\"taken\"], with aria-disabled: one of data-off",
+   "off": "[aria-disabled=\"true\"]: a day out of min and max; each day when the input is off or read only; before and after when there is no such month, or the input is off",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "before, after": "as one reads"
+  },
+  "events": {
+   "partchange": "{value}, the day as \"2026-12-28\", before it is written. preventDefault() leaves the value as it is. {month}, as \"2027-01\", before another month comes into view: the app can write data-off for it. preventDefault() keeps the month that is there",
+   "input, change": "the same two on the input, after a day was picked",
+   "sync(part)": "the app calls it after it writes the value, min, max, readOnly or data-off in code. A new value brings its month into view"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string }",
+    "{ month: string }"
+   ]
+  },
+  "keys": {
+   "Tab": "native: the two buttons of the month, and one stop in the days: the picked day, or today",
+   "Enter, Space": "on a day: picks it",
+   "ArrowLeft, ArrowRight": "in the days: a day back or on",
+   "ArrowUp, ArrowDown": "in the days: a week back or on",
+   "Home, End": "in the days: the first or the last day of the week",
+   "PageUp, PageDown": "in the days: a month back or on. The same number, or the last day of a shorter month",
+   "Shift+PageUp, Shift+PageDown": "in the days: a year back or on"
+  },
+  "rule": "one day is picked, or none, and a press on it does not take it back. The arrows reach a day that is not free, so that a person hears it, and nothing picks it. No key and no press goes out of min and max. From right to left the two side arrows change places. Today is that of the clock of the person",
+  "sets": [
+   "value on the input, after a day was picked",
+   "the number, value, aria-label, aria-disabled, aria-current, tabindex, hidden and data-is on each day; aria-selected on its cell",
+   "the text of title",
+   "role group and aria-labelledby on the part, role grid on days",
+   "aria-disabled on before and after"
+  ],
+  "controlled": "with data-controlled on the part the app writes the value and calls sync(part). The library sends partchange, goes from month to month and draws the days",
+  "front_draws": [
+   "a sign on before and on after",
+   "the picked day in more than its colour",
+   "today in another way than the picked day",
+   "a day that is not free, and one out of min and max, quieter than the others; the two are told apart",
+   "a focus mark with 3:1 against the ground, also on the picked day",
+   "days of 44 by 44 px, 24 px or more when dense; in a place of less than 308 px each has a seventh of it",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "makes a node, or a word: the names of months and days are those of the app",
+   "knows which days are free, but for those in data-off",
+   "picks more than one day: `date-range` does two"
+  ]
+ },
+ "guide": {
+  "part": "month",
+  "is": "The days of one month in the page, to pick one from.",
+  "use_when": [
+   {
+    "say": "a person looks for a day that suits, and sees which ones are free: a visit, a delivery",
+    "seen": "docs/plans/ar-17/README.md, the line \"Month to pick from\": shows the days of a month in a grid, to pick a day"
+   },
+   {
+    "say": "the day is the main thing on the page, and there is room for it",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"Month\": to pick a day from"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a person knows the day already, such as a date of birth",
+    "instead": "date",
+    "why": "typing is the shortest way, and the month waits behind a button"
+   },
+   {
+    "say": "it is one field of many in a form",
+    "instead": "date",
+    "why": "a month takes the room of eight fields"
+   },
+   {
+    "say": "there is a first and a last day",
+    "instead": "date-range",
+    "why": "two presses pick both, and the days between them are marked"
+   },
+   {
+    "say": "one of the next three days is right",
+    "instead": "choice",
+    "why": "all of them are in sight, with their names"
+   }
+  ],
+  "app_gives": [
+   "the words in the language of the page: twelve months, seven days, how a day is read aloud",
+   "the first day of the week: it is the first head of the table",
+   "six rows of seven buttons, empty or with the numbers of the first month; a loop writes them",
+   "which days are not free. It can write those of the next month when that one is asked for",
+   "sync(part) after it writes a value or the days that are not free in code",
+   "a check on the server: two people can pick the same day in the same minute"
+  ],
+  "words": [
+   "the name says what the day is for: \"Day of the visit\", and not \"Calendar\"",
+   "a line over it says why some days are off: \"We are closed on Sundays\"",
+   "the short names of the days have two or three letters, and all have the same number",
+   "the word for the picked day is one that is said after the date: \"Friday, 18 December 2026, picked\""
+  ],
+  "examples": [
+   {
+    "name": "a day for a visit",
+    "good": true,
+    "markup": "month.visit.html",
+    "why": "a line says which days are off and why, the days that are not free are struck out, and the page says the day in words"
+   },
+   {
+    "name": "days that are off with no reason",
+    "good": false,
+    "markup": "month.bad-why.html",
+    "why": "half of the days cannot be picked, and nobody reads why: a person tries one after the other"
+   }
+  ],
+  "access": [
+   "it is heard as a group with its name, and the days as a table",
+   "each day is read in full, with its weekday, its month and its year, and says if it is picked or today",
+   "a day that is not free can be reached by key, and is heard as off",
+   "another month is said when it comes",
+   "the days are one stop of the keyboard, for the arrows go through them"
+  ],
+  "limits": [
+   "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+   "one month is in view. A year that is far takes many presses, or a key",
+   "in a place of less than 308 px a day is narrower than 44 px: 41 px on a phone of 320 px with a margin of 16",
+   "the numbers of the days are 1 to 31 in Latin digits, and the calendar is the Gregorian one",
+   "a language that writes the name of a month in another form in a date has one form for both here",
+   "no numbers of the weeks, and nothing in a day but its number",
+   "before the script runs a press on a day does nothing, and the days are empty when the app wrote no numbers",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "date",
+   "date-range",
+   "time-field",
+   "choice"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "c9fd47be",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a day for a visit",
+   "good": true,
+   "page": "try/month.visit.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/month.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-el=\"top\"] { display: flex; justify-content: space-between; align-items: center; }\n[data-el=\"top\"] button, [data-el=\"opener\"] { min-width: 44px; min-height: 44px; }\n[data-el=\"days\"] { border-collapse: collapse; }\n[data-el=\"day\"] { border: 1px solid transparent; background: none; color: inherit; font: inherit; }\n[data-el=\"day\"][data-is=\"picked\"] { border-color: currentColor; font-weight: bold; }\n[data-el=\"day\"][aria-current] { text-decoration: underline; }\n[data-el=\"day\"][aria-disabled=\"true\"] { opacity: .5; }\n[data-el=\"day\"][data-is=\"taken\"] { text-decoration: line-through; }\n</style>\n\n<h2>When can we come?</h2>\n<p>We are closed on Sundays, on 24 and on 25 December.</p>\n<form>\n<div data-part=\"month\" data-el=\"month\" aria-label=\"Day of the visit\" data-off=\"7 2026-12-24 2026-12-25\">\n<input data-el=\"input\" name=\"visit\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" value=\"2026-12-16\" aria-label=\"Day of the visit\" hidden>\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\">‹</button>\n<p data-el=\"title\" aria-live=\"polite\">December 2026</p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\">›</button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-picked=\"{date}, picked\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n</tbody>\n</table>\n</div>\n<button>Ask for this day</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/month.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst form = document.querySelector('form'), says = document.querySelector('form + [role=\"status\"]');\nform.addEventListener('submit', e => { e.preventDefault(); says.textContent = `We come on ${new FormData(form).get('visit')}`; });\n</script>"
+  },
+  {
+   "name": "days that are off with no reason",
+   "good": false,
+   "page": "try/month.bad-why.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/month.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-el=\"top\"] { display: flex; justify-content: space-between; align-items: center; }\n[data-el=\"top\"] button, [data-el=\"opener\"] { min-width: 44px; min-height: 44px; }\n[data-el=\"days\"] { border-collapse: collapse; }\n[data-el=\"day\"] { border: 1px solid transparent; background: none; color: inherit; font: inherit; }\n[data-el=\"day\"][data-is=\"picked\"] { border-color: currentColor; font-weight: bold; }\n[data-el=\"day\"][aria-current] { text-decoration: underline; }\n[data-el=\"day\"][aria-disabled=\"true\"] { opacity: .5; }\n[data-el=\"day\"][data-is=\"taken\"] { text-decoration: line-through; }\n</style>\n\n<div data-part=\"month\" data-el=\"month\" aria-label=\"Calendar\" data-off=\"1 3 6 7\">\n<input data-el=\"input\" name=\"visit\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" value=\"2026-12-16\" aria-label=\"Calendar\" hidden>\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\">‹</button>\n<p data-el=\"title\" aria-live=\"polite\">December 2026</p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\">›</button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-picked=\"{date}, picked\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td><td><button type=\"button\" data-el=\"day\"></button></td></tr>\n</tbody>\n</table>\n</div>\n\n<script type=\"module\">\nimport './lib/month.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"month\" data-el=\"month\" aria-label=\"Day of the visit\" data-off=\"7 2026-12-24 2026-12-25\">\n<input data-el=\"input\" name=\"visit\" type=\"date\" min=\"2026-01-01\" max=\"2027-12-31\" value=\"2026-12-16\" aria-label=\"Day of the visit\" hidden>\n<div data-el=\"top\">\n<button type=\"button\" data-el=\"before\" aria-label=\"Month before\"></button>\n<p data-el=\"title\" aria-live=\"polite\">December 2026</p>\n<button type=\"button\" data-el=\"after\" aria-label=\"Next month\"></button>\n</div>\n<table data-el=\"days\" aria-label=\"Days\" data-months=\"January, February, March, April, May, June, July, August, September, October, November, December\" data-title=\"{month} {year}\" data-name=\"{weekday}, {day} {month} {year}\" data-picked=\"{date}, picked\" data-today=\"{date}, today\">\n<thead><tr><th scope=\"col\" data-el=\"weekday\" data-day=\"1\" abbr=\"Monday\">Mo</th><th scope=\"col\" data-el=\"weekday\" data-day=\"2\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" data-el=\"weekday\" data-day=\"3\" abbr=\"Wednesday\">We</th><th scope=\"col\" data-el=\"weekday\" data-day=\"4\" abbr=\"Thursday\">Th</th><th scope=\"col\" data-el=\"weekday\" data-day=\"5\" abbr=\"Friday\">Fr</th><th scope=\"col\" data-el=\"weekday\" data-day=\"6\" abbr=\"Saturday\">Sa</th><th scope=\"col\" data-el=\"weekday\" data-day=\"7\" abbr=\"Sunday\">Su</th></tr></thead>\n<tbody>\n<tr><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\">1</button></td><td><button type=\"button\" data-el=\"day\">2</button></td><td><button type=\"button\" data-el=\"day\">3</button></td><td><button type=\"button\" data-el=\"day\">4</button></td><td><button type=\"button\" data-el=\"day\">5</button></td><td><button type=\"button\" data-el=\"day\">6</button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\">7</button></td><td><button type=\"button\" data-el=\"day\">8</button></td><td><button type=\"button\" data-el=\"day\">9</button></td><td><button type=\"button\" data-el=\"day\">10</button></td><td><button type=\"button\" data-el=\"day\">11</button></td><td><button type=\"button\" data-el=\"day\">12</button></td><td><button type=\"button\" data-el=\"day\">13</button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\">14</button></td><td><button type=\"button\" data-el=\"day\">15</button></td><td><button type=\"button\" data-el=\"day\">16</button></td><td><button type=\"button\" data-el=\"day\">17</button></td><td><button type=\"button\" data-el=\"day\">18</button></td><td><button type=\"button\" data-el=\"day\">19</button></td><td><button type=\"button\" data-el=\"day\">20</button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\">21</button></td><td><button type=\"button\" data-el=\"day\">22</button></td><td><button type=\"button\" data-el=\"day\">23</button></td><td><button type=\"button\" data-el=\"day\">24</button></td><td><button type=\"button\" data-el=\"day\">25</button></td><td><button type=\"button\" data-el=\"day\">26</button></td><td><button type=\"button\" data-el=\"day\">27</button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\">28</button></td><td><button type=\"button\" data-el=\"day\">29</button></td><td><button type=\"button\" data-el=\"day\">30</button></td><td><button type=\"button\" data-el=\"day\">31</button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td></tr>\n<tr><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td><td><button type=\"button\" data-el=\"day\" hidden></button></td></tr>\n</tbody>\n</table>\n</div>"
+}

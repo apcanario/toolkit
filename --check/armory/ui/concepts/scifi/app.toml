@@ -1,0 +1,7 @@
+name = "scifi"
+line = "One centre and rings round it: thin and blue at rest, heavy where the value is, and red for what is on."
+
+# An invented look: no app has it, so nothing in it is new beside an app.
+[new]
+modes = []
+parts = []

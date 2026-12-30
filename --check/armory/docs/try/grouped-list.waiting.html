@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped list: two groups that wait</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="grouped-list" data-el="grouped-list" data-show="2">
+<section data-el="group" data-value="house"><h3 data-el="heading">House</h3><ul data-el="rows"><li data-el="row"><button type="button">Fix the tap</button></li><li data-el="row"><button type="button">Paint the door</button></li><li data-el="row"><button type="button">Oil the hinge</button></li><li data-el="row"><button type="button">Clean the lamp</button></li></ul><button type="button" data-el="more" data-text="+{n} older">+2 older</button></section>
+<section data-el="group" data-value="post"><h3 data-el="heading">Post</h3><ul data-el="rows"><li data-el="row"><button type="button">Answer the letter</button></li></ul><button type="button" data-el="more" data-text="+{n} older" hidden>+0 older</button></section>
+</div>
+
+<script type="module">
+import './lib/grouped-list.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

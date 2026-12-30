@@ -1,0 +1,33 @@
+<div data-part="date-range" data-el="date-range">
+<p data-el="name">Report</p>
+<div data-part="field" data-el="from">
+<label data-el="label" for="report-from">From</label>
+<input data-el="input" id="report-from" name="from" type="date" min="2026-01-01" max="2027-12-31" value="2026-12-07">
+<p data-el="error" hidden>Write a day in 2026 or 2027</p>
+</div>
+<div data-part="field" data-el="to">
+<label data-el="label" for="report-to">To</label>
+<input data-el="input" id="report-to" name="to" type="date" min="2026-01-01" max="2027-12-31" value="2026-12-18">
+<p data-el="error" hidden>Write the first day or a later one</p>
+</div>
+<button type="button" data-el="opener" aria-label="Show the calendar"></button>
+<div data-el="box" popover aria-label="Days of the report" data-from="end">
+<div data-el="top">
+<button type="button" data-el="before" aria-label="Month before"></button>
+<p data-el="month" aria-live="polite">December 2026</p>
+<button type="button" data-el="after" aria-label="Next month"></button>
+</div>
+<table data-el="days" aria-label="Days" data-months="January, February, March, April, May, June, July, August, September, October, November, December" data-title="{month} {year}" data-name="{weekday}, {day} {month} {year}" data-from="{date}, first day" data-to="{date}, last day" data-both="{date}, first and last day" data-today="{date}, today">
+<thead><tr><th scope="col" data-el="weekday" data-day="1" abbr="Monday">Mo</th><th scope="col" data-el="weekday" data-day="2" abbr="Tuesday">Tu</th><th scope="col" data-el="weekday" data-day="3" abbr="Wednesday">We</th><th scope="col" data-el="weekday" data-day="4" abbr="Thursday">Th</th><th scope="col" data-el="weekday" data-day="5" abbr="Friday">Fr</th><th scope="col" data-el="weekday" data-day="6" abbr="Saturday">Sa</th><th scope="col" data-el="weekday" data-day="7" abbr="Sunday">Su</th></tr></thead>
+<tbody>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+<tr><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td><td><button type="button" data-el="day"></button></td></tr>
+</tbody>
+</table>
+<div data-el="said" role="status"><p data-el="pick-from">Pick the first day</p><p data-el="pick-to" hidden>Pick the last day</p></div>
+</div>
+</div>

@@ -1,0 +1,11 @@
+<div data-part="glossary" data-finder data-el="glossary" aria-label="Glossary">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="order"></div>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+</div>

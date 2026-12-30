@@ -1,0 +1,12 @@
+/* fantasy, the bands: nine strings over the sheet, high to low. The lower the note, the heavier its string, and the four lowest are wound. A string that sounds is a cut with light in it, and it is shut half a second after the hand.
+   From the parts of this look: ../components.css, "The cut", "Row" (the lines between), "What one writes in lies deep" (the field under a finger). */
+.x-g:has(> .x-strip) { padding: 0; } .x-strip { --bands-pad: 0px; --bands-gap: 0px; width: 100%; height: 100%; }
+.x-band { --w: 1px; display: flex; align-items: center; gap: 1px; width: 100%; padding: 0 var(--pad); text-align: start; font: 500 22px/1 var(--face); } .x-band:nth-last-child(-n+7) { --w: 2px; } .x-band:nth-last-child(-n+4) { --w: 4px; } .x-band:nth-last-child(-n+2) { --w: 5px; } .x-band:last-child { --w: 7px; font-size: 32px; } .x-oct { font-size: 15px; margin-top: .7em; color: var(--quiet); }
+.x-band + .x-band { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--line) 50%, transparent), inset 0 2px 0 var(--shine); }
+.x-band::before, .x-band::after { content: ""; position: absolute; inset-inline: 76px 0; top: calc(50% - var(--w) / 2); height: var(--w); pointer-events: none; } .x-band::before { background: var(--line); box-shadow: 0 1px 0 var(--shine); } .x-band:nth-last-child(-n+4)::before { background: repeating-linear-gradient(112deg, var(--line) 0 2px, transparent 2px 3.500px); box-shadow: 0 -1px 0 var(--line), 0 1px 0 var(--line), 1px 3px 2px var(--shade); }
+.x-band::after { top: calc(50% - var(--w) / 2 - 2px); height: calc(var(--w) + 4px); background: linear-gradient(90deg, var(--lit-high), var(--lit) 55%, var(--lit-low)); box-shadow: 0 0 0 1.500px var(--slot); opacity: 0; transition: opacity .5s; }
+.x-band:is([data-hit], [data-down])::after { opacity: 1; transition: none; } /* what the app plays: a short cut in the middle of the string */ .x-band[data-hit="app"]:not([data-down])::after { inset-inline: 40% 24%; }
+.x-band[data-down] { background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 3px 4px var(--shade); } .x-band:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; }
+.x-band:disabled { cursor: default; color: var(--faint); } .x-band:disabled > .x-oct { color: inherit; } .x-band.x-band:disabled::before { background: repeating-linear-gradient(90deg, var(--faint) 0 5px, transparent 5px 10px); box-shadow: none; }
+/* a note is read from left to right in each language */
+.x-band:dir(rtl) { flex-direction: row-reverse; justify-content: flex-end; } .x-note { unicode-bidi: plaintext; }

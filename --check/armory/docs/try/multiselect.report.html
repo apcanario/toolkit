@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiselect: the customers of a report</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/multiselect.css">
+
+<form>
+<div data-part="multiselect" data-el="multiselect" data-text="{count} picked">
+<label data-el="label" for="customers">Customers</label>
+<input data-el="input" id="customers" type="text" autocomplete="off" required>
+<span data-el="count" hidden>0 picked</span>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<textarea data-el="value" name="customers" autocomplete="off" hidden>c2</textarea>
+<p data-el="names" hidden></p>
+<p data-el="error" hidden>Pick one or more customers from the list</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="c1">Harbour School</li>
+<li data-el="option" data-value="c2">Mill Bakery</li>
+<li data-el="option" data-value="c3">Mill Press</li>
+<li data-el="option" data-value="c4">North Clinic</li>
+<li data-el="option" data-value="c5">North Library</li>
+<li data-el="option" data-value="c6">River Workshop</li>
+<li data-el="option" data-value="c7">Station Theatre</li>
+<li data-el="option" data-value="c8">Garden Museum</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>No customer has these letters</p></div>
+<div data-el="acts"><button type="button" data-el="all">Pick all of these</button> <button type="button" data-el="clear">Pick none</button></div>
+</div>
+</div>
+<button data-part="button">Make the report</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/multiselect.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // one entry for each value
+  document.querySelector('[role="status"]').textContent = `Sent: ${new FormData(e.target).getAll('customers').join(' and ')}`;
+});
+</script>
+</body>
+</html>

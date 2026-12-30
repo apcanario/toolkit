@@ -1,0 +1,50 @@
+{
+  "part": "side-nav",
+  "is": "The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.",
+  "use_when": [
+    { "say": "an app has more than seven main pages, or groups of them, and a person changes page all day", "seen": "docs/plans/ar-17/README.md, the line \"Main menu at the side\": main menu at the side of the app, with groups, that can fold to save space" },
+    { "say": "a wide table needs the room of the menu, and the way to the other pages stays in sight", "seen": "docs/plans/ar-17/README.md, the line \"Main menu at the side\": folded to a rail of icons" }
+  ],
+  "not_when": [
+    { "say": "there are seven main pages or less, and no groups", "instead": "top-bar", "why": "a row takes no width from the page" },
+    { "say": "it is a site or a course to read, with hundreds of pages", "instead": "drawer", "why": "nobody knows a picture for each of them, so a rail says nothing; a list of words does" },
+    { "say": "the entries do something and lead nowhere", "instead": "menu", "why": "an action has no page that one could be on" },
+    { "say": "the links lead to the headings of one page", "instead": "contents", "why": "it follows the reading, and this menu does not" },
+    { "say": "it holds the folders and papers of a person, in more than two levels", "instead": "tree", "why": "that one has as many levels as there are, and chooses a thing where this one goes to a page" }
+  ],
+  "app_gives": [
+    "a name for the menu and an id",
+    "a column of its own for it in the page, and --side-nav-top when a bar stands over it",
+    "a picture for each row outside a group",
+    "aria-current=\"page\" on the link of the page that is open, or \"true\" when the page stands under it",
+    "where the rail is kept: it writes data-rail before mount() and listens for the change",
+    "a button that opens it on a phone, in the bar at the top or in the page"
+  ],
+  "words": [
+    "one word for a page, a noun: \"Invoices\"",
+    "a group has the name of what is in it: \"Reports\", then \"By month\"",
+    "the button that folds it says \"Menu\", in full and as a rail"
+  ],
+  "examples": [
+    { "name": "the menu of an app for invoices", "good": true, "markup": "side-nav.app.html", "why": "it folds to its pictures and keeps that for the next visit; on a phone a button opens it over the page" },
+    { "name": "a rail with no pictures", "good": false, "markup": "side-nav.bad-blind.html", "why": "the rows are empty when it is a rail, no button brings the words back, and the current page is told by a colour alone" }
+  ],
+  "access": [
+    "a screen reader finds it as a region with a name, with lists in it",
+    "the current page is said, and a closed group says that it holds the page",
+    "a head says if its group is open",
+    "in the rail each picture has its words as its name, and they are seen with the mouse and with the keyboard",
+    "over the page the focus goes into it, and back to its button"
+  ],
+  "limits": [
+    "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+    "one level of groups: no group in a group",
+    "a finger sees no words in the rail: on a tablet it needs pictures that people know, or it begins in full",
+    "before the script runs it stands in the page in full, on a phone over the content",
+    "over the page it is no dialog: the page behind it can scroll",
+    "its width is of the theme; no person can drag it",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["tree", "top-bar", "drawer", "breadcrumbs", "tooltip", "foot-bar", "skip-link"],
+  "status": { "state": "progress", "since": "ab3b47f0", "reviewed": null }
+}

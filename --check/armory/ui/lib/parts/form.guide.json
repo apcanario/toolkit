@@ -1,0 +1,52 @@
+{
+  "part": "form",
+  "is": "Many fields that go out together, in groups, with a list at the top of what is missing or wrong.",
+  "use_when": [
+    { "say": "a record has more fields than one sees at once, and a wrong one can stand out of view", "seen": "docs/plans/ar-17/README.md, the line \"Form: groups, columns, list of errors\": arranges fields, groups, help and errors so that a form is quick to fill in" },
+    { "say": "some fields must be filled in and some need not", "seen": "docs/plans/ar-17/README.md, the line \"Form: groups, columns, list of errors\": required or optional marks" }
+  ],
+  "not_when": [
+    { "say": "there is one value", "instead": "field", "why": "its error stands beside it, and a list of one line says the same again" },
+    { "say": "each setting acts at once", "instead": "switch", "why": "there is nothing to send, so nothing can be wrong when it is sent" },
+    { "say": "a few names in a list are written, moved and taken out", "instead": "edit-list", "why": "it knows rows and their order; a form has fields that are known before" },
+    { "say": "two or three fields that a person fills in without leaving the page", "instead": "sheet", "why": "the box holds them, and all are in view: their own errors are enough" },
+    { "say": "it is long because it has steps that come in an order", "instead": "form-steps", "why": "it stands round this component, shows one step at a time and asks for its answers before the next one" }
+  ],
+  "app_gives": [
+    "the rule at each field: required, pattern, type, or setCustomValidity() for one of your own",
+    "a line in the list for each field that has a rule, with a link to its id, and hidden on it: a wrong field with no line is only told beside the field",
+    "a listener for submit: it comes only when each answer is right",
+    "what a server says: write it with setCustomValidity(), take it away when the person types, and call look()",
+    "a name for the form, and a legend for each group"
+  ],
+  "words": [
+    "the heading of the list says that nothing was sent: \"Not saved: some answers are missing or wrong\"",
+    "a line begins with the name of its field and says what to write: \"Email: write the whole address, with its @\"",
+    "mark the smaller group: with most fields to be filled in write \"(optional)\" at the others, and say it once at the top",
+    "a sign alone, as a star, needs a line before the first field that explains it",
+    "the button says what is done: \"Save the customer\""
+  ],
+  "examples": [
+    { "name": "a new customer", "good": true, "markup": "form.customer.html", "why": "one sees before the first field what must be filled in, and each line of the list says what to write and leads there" },
+    { "name": "a star and no word", "good": false, "markup": "form.bad-star.html", "why": "nobody says what the star means, and a list with two equal lines helps nobody to find the field" }
+  ],
+  "access": [
+    "after a wrong form is sent the focus is on the list, and a screen reader hears its heading; the next stop is the first line",
+    "each line is a link with the name of its field, and leads into it",
+    "the field is heard as not valid, with its own error",
+    "the groups are heard with their names, and the way of the keyboard is the way of the eye, also in two columns",
+    "a field that must be filled in is heard so: that is of the browser"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "the words of a line do not follow the rule that is broken: an app with two errors for one field writes the line itself",
+    "a set of radios or boxes has no error beside it: the list has the only words",
+    "a line that is repaired is struck out for the eye alone; a screen reader hears it as before until the form is sent again",
+    "it keeps no draft and asks nothing when a person leaves the page",
+    "no field that comes when another one is filled in",
+    "with no script the browser stops a wrong form and shows its own bubble at the first field",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["form-steps", "field", "number-field", "select", "checkbox", "switch-field", "radio", "alert", "record-facts"],
+  "status": { "state": "progress", "since": "5c58c9dd", "reviewed": null }
+}

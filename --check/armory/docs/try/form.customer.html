@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form: a new customer</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/form.css">
+
+<form data-part="form" data-el="form" aria-label="New customer">
+<div data-el="errors" hidden>
+<h2 data-el="heading">Not saved: some answers are missing or wrong</h2>
+<ul data-el="list">
+<li data-el="line" hidden><a data-el="to" href="#c-firm">Name: write the name of the firm</a></li>
+<li data-el="line" hidden><a data-el="to" href="#c-mail">Email: write the whole address, with its @</a></li>
+<li data-el="line" hidden><a data-el="to" href="#c-days">Days to pay: choose a number</a></li>
+</ul>
+</div>
+<p data-el="note">Fill in each field that does not say “optional”.</p>
+<fieldset data-el="group">
+<legend data-el="name">The firm</legend>
+<div data-el="fields" data-columns="2">
+<div data-part="field" data-el="field"><label data-el="label" for="c-firm">Name</label><input data-el="input" id="c-firm" name="firm" type="text" required autocomplete="organization"><p data-el="error" hidden>Write the name of the firm</p></div>
+<div data-part="field" data-el="field"><label data-el="label" for="c-tax">Tax number <span data-el="mark">(optional)</span></label><input data-el="input" id="c-tax" name="tax" type="text" autocomplete="off"></div>
+</div>
+</fieldset>
+<fieldset data-el="group">
+<legend data-el="name">Its invoices</legend>
+<div data-el="fields" data-columns="2">
+<div data-part="field" data-el="field"><label data-el="label" for="c-mail">Email</label><input data-el="input" id="c-mail" name="mail" type="email" required autocomplete="email"><p data-el="hint">Each invoice goes there</p><p data-el="error" hidden>Write the whole address, with its @</p></div>
+<div data-part="select" data-el="select"><label data-el="label" for="c-days">Days to pay</label><select data-el="input" id="c-days" name="days" required><option value="">Choose</option><option>14</option><option>30</option><option>60</option></select><p data-el="error" hidden>Choose a number of days</p></div>
+</div>
+</fieldset>
+<button data-part="button" data-el="send">Save the customer</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/field.js';
+import './lib/select.js';
+import './lib/form.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// it comes only when each answer is right. An app sends the answers to its server here; when that says no:
+// input.setCustomValidity('…'), and then look(form) from ./lib/form.js
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelector('[role="status"]').textContent = `Saved: ${new FormData(e.target).get('firm')}`;
+});
+</script>
+</body>
+</html>

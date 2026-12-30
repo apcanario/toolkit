@@ -137,7 +137,7 @@ class Take(Clone):
 
     def test_an_instrument_comes_in_its_folder_with_its_style_and_what_it_imports_is_there(self):
         self.take("tabs", "handpan")
-        names = ["core.js", "strokes.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "draw/ink.js", "draw/handpan-ink.js", "instruments/instruments.css", "draw/ink.js", "draw/handpan-ink.js"]
+        names = ["core.js", "strokes.js", "tabs.js", "lib.css", "instruments/handpan.js", "instruments/handpan.css", "instruments/frames.js", "instruments/instruments.css", "draw/ink.js", "draw/handpan-ink.js"]
         self.assertEqual(list(json.loads((self.into / "lock.json").read_text("utf-8"))["files"]), names)
         for n in names:
             self.assertEqual((self.into / n).read_bytes(), (LIB / n).read_bytes())

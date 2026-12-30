@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbar: the tools over a plan</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the plan">
+<button type="button" data-part="button" data-el="tool" value="task">New task</button>
+<button type="button" data-part="button" data-el="tool" value="weeks" aria-pressed="true">Weeks</button>
+<button type="button" data-part="button" data-el="tool" value="done" aria-pressed="false">Done tasks</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="undo" aria-disabled="true">Undo</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="print">Print</button>
+<button type="button" data-part="button" data-el="more" popovertarget="more-tools" data-away>More</button>
+<div data-part="menu" data-el="menu" id="more-tools" popover>
+<button type="button" data-el="item" value="task">New task</button>
+<button type="button" data-el="item" value="weeks" aria-checked="true">Weeks</button>
+<button type="button" data-el="item" value="done" aria-checked="false">Done tasks</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="undo" aria-disabled="true">Undo</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="print">Print</button>
+</div>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/toolbar.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// one listener, at the row: a tool in the menu is clicked too
+document.querySelector('[data-part="toolbar"]').addEventListener('click', ({ target }) => {
+  const tool = target.closest('[data-el="tool"]');
+  if (!tool || tool.getAttribute('aria-disabled') === 'true') return;
+  document.querySelector('[role="status"]').textContent = `You took: ${tool.textContent}`;
+});
+</script>
+</body>
+</html>

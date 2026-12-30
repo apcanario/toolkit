@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/step-grid.css">
+<style>
+[data-el="step"] { box-shadow: inset 0 0 0 1px #999; background: none; color: inherit; }
+[data-el="step"][aria-pressed="true"] { background: #555; color: #fff; }
+</style>
+
+<div style="height: 120px">
+<div data-part="step-grid" data-el="step-grid" data-names="over" data-text="{step}" aria-label="On the pizza">
+<div data-el="row"><span data-el="name">On the pizza</span><button data-el="step" type="button" data-name="Olives" aria-pressed="true">Ol</button><button data-el="step" type="button" data-name="Onions">On</button><button data-el="step" type="button" data-name="Basil">Ba</button><button data-el="step" type="button" data-name="Capers">Ca</button></div>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/step-grid.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

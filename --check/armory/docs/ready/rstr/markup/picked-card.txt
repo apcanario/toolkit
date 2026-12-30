@@ -1,0 +1,26 @@
+<div data-cell="picked-card" data-played>
+  <div data-part="picked-card" data-el="picked-card" class="tile pk">
+    <i class="inks" data-print="picked" hidden data-drawn="206514713|picked|0||0||||"><style>.pk-card { --p0: #0B4650; --q0: #F1EEE6; --p1: #FFD23F; --q1: #141414; --p2: #D9C7A3; --q2: #1A1714; }</style></i>
+    <p data-el="empty" class="pk-empty">Tap a plant</p>
+    <div data-el="card" hidden class="pk-card">
+      <p data-el="kind" class="pk-kind">Kind</p>
+      <h3 data-el="name" class="pk-name">Name</h3>
+      <p data-el="line" class="pk-line">Line</p>
+      <div data-el="near" role="group" aria-label="Near" class="pk-near">
+        <button data-el="tag" type="button" hidden class="pk-tag">1<i class="pk-ink"></i></button>
+        <button data-el="tag" type="button" hidden class="pk-tag">2<i class="pk-ink"></i></button>
+        <button data-el="tag" type="button" hidden class="pk-tag">3<i class="pk-ink"></i></button>
+        <button data-el="tag" type="button" hidden class="pk-tag">4<i class="pk-ink"></i></button>
+        <button data-el="tag" type="button" hidden class="pk-tag">5<i class="pk-ink"></i></button>
+        <button data-el="tag" type="button" hidden class="pk-tag">6<i class="pk-ink"></i></button>
+      </div>
+      <div data-el="actions" class="pk-acts">
+        <button data-el="action" type="button" hidden class="pk-act">1</button>
+        <button data-el="action" type="button" hidden class="pk-act">2</button>
+        <button data-el="action" type="button" hidden class="pk-act">3</button>
+      </div>
+      <button data-el="back" type="button" aria-label="Close" class="pk-back">×</button>
+    </div>
+    <p data-el="said" role="status"> </p>
+  </div>
+</div>

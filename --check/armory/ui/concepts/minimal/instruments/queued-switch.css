@@ -1,0 +1,9 @@
+/* minimal, the queued switch: two sizes. What is on is large, what is off is small. The square at the right is full or empty. While it waits, one reads it from left to right: the large one is now, a line, and the small one is next.
+   From the parts of this look: ../components.css:66-71 ("Switch": a block comes in from the edge, the row of what is on is large), "Choice" (the two sizes). */
+.qs-words { color: var(--ink);} .qs-name { font: var(--weight) 15px/1 var(--face); } .qs-key[aria-checked="true"] + .qs-words > .qs-name { font-size: 34px; letter-spacing: -.05em; } .qs-state { font: var(--weight) 14px/1 var(--face); }
+.qs-lamp::before { content: ""; position: absolute; box-sizing: border-box; right: 0; top: 8px; width: 16px; height: 16px; border: 2px solid var(--ink); } .qs-key[aria-checked="true"] > .qs-lamp::before { background: var(--ink); }
+[data-waiting] > .qs-key > .qs-lamp { background: linear-gradient(var(--ink), var(--ink)) 20px 50% / 20px 2px no-repeat; } [data-waiting] > .qs-key > .qs-lamp::before { right: 40px; } [data-waiting] > .qs-key > .qs-lamp::after { content: ""; position: absolute; box-sizing: border-box; right: 0; top: 10px; width: 12px; height: 12px; border: 2px solid var(--ink); } [data-waiting="on"] > .qs-key > .qs-lamp::after { background: var(--ink); }
+.qs-key { box-shadow: 0 1px 0 var(--thin); }
+.qs-key:active:not(:disabled) > .qs-lamp::before { border-color: var(--hand); background: var(--hand); }
+.qs-key:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .35; }

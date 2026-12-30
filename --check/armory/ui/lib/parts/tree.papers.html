@@ -1,0 +1,55 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/tree.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-el="group"] { margin-inline-start: 22px; border-inline-start: 1px solid GrayText; }
+[data-el="line"] { min-height: 44px; }
+[data-el="turn"] { width: 44px; text-align: center; line-height: 44px; }
+[data-el="line"][aria-expanded="true"] > [data-el="turn"]::before { content: "\2212"; }
+[data-el="line"][aria-expanded="false"] > [data-el="turn"]::before { content: "+"; }
+[data-el="line"][aria-selected="true"] { font-weight: 700; }
+[data-el="line"][data-holds] { text-decoration: underline; }
+[data-el="line"]:focus-visible { outline: 2px solid; outline-offset: -2px; }
+</style>
+
+<main>
+<h2 id="papers">Papers</h2>
+<ul data-part="tree" data-el="tree" id="p-tree" aria-labelledby="papers">
+<li data-el="node"><div data-el="line" data-value="contracts" aria-expanded="true"><span data-el="turn"></span><span data-el="name">Contracts</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="mill" aria-selected="true"><span data-el="turn"></span><span data-el="name">Mill Bakery</span></div></li>
+<li data-el="node"><div data-el="line" data-value="harbour"><span data-el="turn"></span><span data-el="name">Harbour café</span></div></li>
+<li data-el="node"><div data-el="line" data-value="old" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Old ones</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="quay"><span data-el="turn"></span><span data-el="name">Quay kiosk</span></div></li>
+</ul></li>
+</ul></li>
+<li data-el="node"><div data-el="line" data-value="invoices" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Invoices</span><span data-el="waits" hidden>On its way</span></div>
+<ul data-el="group">
+</ul></li>
+<li data-el="node"><div data-el="line" data-value="notes"><span data-el="turn"></span><span data-el="name">Notes</span></div></li>
+</ul>
+<p role="status">Mill Bakery</p>
+</main>
+
+<script type="module">
+import './lib/tree.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const tree = document.getElementById('p-tree');
+const months = { november: 'November', december: 'December' };
+tree.addEventListener('partchange', e => {
+  const { value, open, item } = e.detail;
+  // chosen: the page shows it
+  if (open === undefined) document.querySelector('[role="status"]').textContent = item.querySelector('[data-el="name"]').textContent;
+  // a branch opens for the first time: bring what is in it. Your server takes the place of the timer
+  const group = item.parentElement.querySelector('[data-el="group"]');
+  if (value !== 'invoices' || !open || group.children.length || item.ariaBusy === 'true') return;
+  item.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    group.innerHTML = Object.entries(months).map(([value, name]) => `<li data-el="node"><div data-el="line" data-value="${value}"><span data-el="turn"></span><span data-el="name">${name}</span></div></li>`).join('');
+    item.removeAttribute('aria-busy');
+  }, 600);
+});
+</script>

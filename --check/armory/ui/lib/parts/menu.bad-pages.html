@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" popovertarget="pages">Pages</button>
+<div data-part="menu" data-el="menu" id="pages" popover>
+<button type="button" data-el="item" value="/invoices">Invoices</button>
+<button type="button" data-el="item" value="/customers">Customers</button>
+</div>
+
+<script type="module">
+import './lib/menu.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('pages').addEventListener('partchange', ({ detail }) => { if (detail.value) location.hash = detail.value; });
+</script>

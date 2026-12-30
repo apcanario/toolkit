@@ -1,0 +1,10 @@
+/* wado, the radar: the floor of a kata, with a round way for each ring. What goes there is a white place, and the piece of the way that it has done is a belt, in the order of the grades. A mark is an open place, or the red sun with the thin way to it.
+   From github.com/apcanario/wado-ryu at 9ac063a. The thin ways and their places: index.html:2094 (KATA_IMAGES, the embusen), :3785. The belts: index.html:4196, :272 (.beltbar). The sun: index.html:2700. Colours: ../design/tokens.css. */
+/* no padding: the places of the marks are shares of the box inside it */
+:host .tile { padding: 0; }
+.dojo-of > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 2px solid var(--text-dim); background: var(--surface-bg); }
+.mk[aria-pressed="true"]::before { border: 0; background: var(--accent); }
+.mk:focus-visible { outline: 2.5px solid var(--text-primary); outline-offset: 0; border-radius: 50%; }
+.tile[aria-disabled="true"] { opacity: .5; }

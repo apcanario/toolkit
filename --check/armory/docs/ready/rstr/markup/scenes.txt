@@ -1,0 +1,5 @@
+<div data-cell="scenes" data-played>
+  <div class="tile x-g x-scene">
+    <canvas data-part="scenes" data-el="scenes" aria-hidden="true" class="x-canvas"></canvas>
+  </div>
+</div>

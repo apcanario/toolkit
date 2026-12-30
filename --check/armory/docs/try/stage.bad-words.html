@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage: two sentences on a stage</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/stage.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } [data-part="stage"] { gap: 8px 0; max-width: 720px; } [data-el="seen"] { border: 1px solid #161616; background: #fff; } [data-el="seen"]::before, [data-el="seen"]::after { background: #d9480f; } [data-el="view"] { background: #e4e4e4; } [data-el="view"]:focus-visible, button:focus-visible { outline: 2px solid #161616; outline-offset: 0; } button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid #161616; background: #fff; color: #161616; font: inherit; } button[aria-disabled="true"] { border-color: #767676; color: #767676; } button[data-sign]::before { content: attr(data-char); } [data-el="foot"] { gap: 8px; } [data-el="foot"] > * { gap: 4px; } .sheet { width: 900px; height: 500px; padding: 40px; background: #fff; color: #161616; font: 16px/1.4 system-ui, sans-serif; }</style>
+
+<main>
+<div data-part="stage" data-el="stage">
+<div data-el="seen" aria-hidden="true"></div><div data-el="view" role="group" tabindex="0" aria-label="Opening hours"><div data-el="work"><article class="sheet"><p>The shop is open from seven until noon, and on Saturday until two. On Sunday it is closed.</p><p>Bread that is ordered by six in the evening is ready at seven.</p></article></div></div>
+<div data-el="foot"><div><button type="button" data-part="button" data-el="less" data-sign="minus" data-char="−" aria-label="Smaller"></button><output data-el="size" data-text="{n} %">100 %</output><button type="button" data-part="button" data-el="more" data-sign="plus" data-char="+" aria-label="Larger"></button></div><div><button type="button" data-part="button" data-el="whole">Whole</button><button type="button" data-part="button" data-el="wide">Width</button></div><div data-el="moves" role="group" aria-label="Move the work"><button type="button" data-part="button" data-el="left" data-sign="left" data-char="←" aria-label="To the left"></button><button type="button" data-part="button" data-el="up" data-sign="up" data-char="↑" aria-label="Up"></button><button type="button" data-part="button" data-el="down" data-sign="down" data-char="↓" aria-label="Down"></button><button type="button" data-part="button" data-el="right" data-sign="right" data-char="→" aria-label="To the right"></button></div></div>
+</div>
+</main>
+
+<script type="module">
+import './lib/stage.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

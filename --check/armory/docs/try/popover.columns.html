@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover: which columns a list shows</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<button type="button" data-el="opener" popovertarget="columns">Columns</button>
+<p>Shown: <output>date, customer</output></p>
+<div data-part="popover" data-el="popover" id="columns" popover>
+<h3 data-el="heading">Columns</h3>
+<label><input type="checkbox" value="date" checked> Date</label>
+<label><input type="checkbox" value="customer" checked> Customer</label>
+<label><input type="checkbox" value="amount"> Amount</label>
+</div>
+
+<script type="module">
+import './lib/popover.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const box = document.getElementById('columns');
+box.addEventListener('change', () => {
+  document.querySelector('output').textContent = [...box.querySelectorAll(':checked')].map(c => c.value).join(', ') || 'none';
+});
+</script>
+</body>
+</html>

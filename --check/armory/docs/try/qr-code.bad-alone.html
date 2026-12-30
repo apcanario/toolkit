@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qr code: a code alone</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/qr-code.css">
+<style>body { margin: 16px; font: 16px/1.35 system-ui, sans-serif; } figure { gap: 16px 24px; } [data-el="place"]:not(:has(> [hidden][data-el="code"])) { background: #fff; fill: #101014; } [data-el="place"] { border: 1px solid #ccc; } [data-el="link"] { display: inline-flex; align-items: center; min-height: 44px; color: inherit; } button { min-height: 44px; font: inherit; }</style>
+
+<main>
+<figure data-part="qr-code" data-el="qr-code" data-text="https://example.org/menu" aria-label="Code">
+<div data-el="place" hidden>
+<svg data-el="code" role="img" aria-label="Code"><path data-el="dots"></path></svg>
+<div data-el="said" role="status"><p data-el="waits" hidden>The code is on its way</p><p data-el="old" hidden>This code is too old</p><p data-el="read" hidden>A phone has read it. Go on there</p><p data-el="long" hidden>Too long for a code. Use the link</p></div>
+<button type="button" data-part="button" data-kind="main" data-el="again" hidden>New code</button>
+</div>
+<figcaption data-el="words"><strong data-el="name">Scan me</strong></figcaption>
+</figure>
+</main>
+
+<script type="module">
+import './lib/qr-code.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

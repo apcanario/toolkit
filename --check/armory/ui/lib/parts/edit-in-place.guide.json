@@ -1,0 +1,103 @@
+{
+  "part": "edit-in-place",
+  "is": "A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.",
+  "use_when": [
+    {
+      "say": "a person reads a record most of the time, and changes one value of it now and then",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Edit in place\": click a value, change it"
+    },
+    {
+      "say": "each value is saved alone, and nobody waits for a Save at the end of the page",
+      "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": lets a person change a value in its place"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a person fills in all of it, one after the other",
+      "instead": "form",
+      "why": "each value would need one press more, and each would be saved alone"
+    },
+    {
+      "say": "the values go out together",
+      "instead": "field",
+      "why": "a field is open at once, and its value waits for the button of the form"
+    },
+    {
+      "say": "it is a list of names, and each can be moved and taken out too",
+      "instead": "edit-list",
+      "why": "it has the rows, their order, and the way back for a row that went"
+    },
+    {
+      "say": "it is one of a few named values",
+      "instead": "select",
+      "why": "one press shows the values and the next one picks: words in between would only cost a press"
+    },
+    {
+      "say": "the value is on or off",
+      "instead": "switch",
+      "why": "one press does it, and there is nothing to type"
+    },
+    {
+      "say": "the change cannot be taken back, as a price that all customers see",
+      "instead": "danger",
+      "why": "here to leave the field is to save it"
+    }
+  ],
+  "app_gives": [
+    "the value two times: in the words and in the input",
+    "a word for the sign: \"Change\"",
+    "a listener of partchange that writes the value, and sets e.detail.until to the promise of it",
+    "an error for a wrong value, and with setCustomValidity() one for a value that the server does not take",
+    "sync(part) after it writes the value in code",
+    "to get the most out of it: put the values where one reads them, with no second page to change them"
+  ],
+  "words": [
+    "the label is that of a field: \"Company\"",
+    "with no value it says so, and not only a line: \"No address yet\"",
+    "the lines are short: \"Saving\", \"Saved\". The bad end says that nothing is lost: \"Not saved. Your words are still here\""
+  ],
+  "examples": [
+    {
+      "name": "a phone number that is written to a server",
+      "good": true,
+      "markup": "edit-in-place.phone.html",
+      "why": "the field stays open until the write is done, and a number that is too short says why"
+    },
+    {
+      "name": "a value with no sign",
+      "good": false,
+      "markup": "edit-in-place.bad-hidden.html",
+      "why": "it looks as any other words: nobody finds out that one can press it, and a screen reader says a button with no word for what it does"
+    }
+  ],
+  "access": [
+    "the words are a native button, read with the label, the value and what a press does",
+    "the focus goes into the field, and back to the words after it: also when the old value comes back",
+    "on its way and saved are said by a live region. The field is read only for that time and not off, so the focus stays",
+    "an error is that of `field`: said as it comes, and tied to the input"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "to leave the field is to save it. A person who does not know that finds it out one time: the lines say it",
+    "for words, numbers and a textarea. A date or a select in it was not tried",
+    "not for a form that is sent: a wrong value that is closed cannot get the focus",
+    "a write that never ends leaves the field read only: the app needs a time after which it fails",
+    "in a cell of a table it was not tried",
+    "a textarea opens as high as its words only where the browser knows field-sizing; else it has its rows",
+    "before the script runs the words are a button that does nothing",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "comments",
+    "cells-to-edit",
+    "field",
+    "edit-list",
+    "form",
+    "waiting"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "b9924ba7",
+    "reviewed": null
+  }
+}

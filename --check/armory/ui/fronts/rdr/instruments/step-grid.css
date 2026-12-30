@@ -1,0 +1,13 @@
+/* rdr, the step grid: the lanes of the screen with a small square at each place. On, the square is full and glows in the colour of its voice; the line of the trigger stands where the time is.
+   From github.com/apcanario/rdr at e6e7b6a. The lanes, the squares of the notes and the trigger line: screen.js:48-72 (bloom). The ruler with its marks and squares: screen.js:134. The line with a square: index.html:51-55.
+   Here: ../components.css, "Button" (the picture beside Play: hollow and full squares on a line). */
+.sg-row { --c: var(--red); } .sg-row:nth-of-type(3n + 2) { --c: var(--yellow); } .sg-row:nth-of-type(3n) { --c: var(--blue); }
+.sg-name { font: 400 12px/1 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--tx); }
+.sg-step { background: linear-gradient(var(--range), var(--range)) 0 calc(50% + 7px) / 100% 1px no-repeat; color: var(--tx); font: 400 12px/1 var(--mono); align-items: start !important; padding-top: 2px !important; }
+.sg-step[data-first] { background: linear-gradient(var(--tick), var(--tick)) 0 100% / 1px 100% no-repeat, linear-gradient(var(--range), var(--range)) 0 calc(50% + 7px) / 100% 1px no-repeat; }
+.sg-step::before { content: ""; position: absolute; left: calc(50% - 5px); top: calc(50% + 2.500px); width: 10px; height: 10px; box-sizing: border-box; border: 1px solid var(--mut); background: var(--bg); }
+.sg-step[aria-pressed="true"]::before { left: calc(50% - 9px); top: calc(50% - 1.500px); width: 18px; height: 18px; border: 0; background: var(--c); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--c) var(--halo), transparent); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: calc(50% - 13px); top: calc(50% - 5.500px); width: 26px; height: 26px; box-sizing: border-box; border: 1.500px solid var(--tx); }
+.sg-step[data-down]::before { border-color: var(--c); outline: 1px solid var(--c); outline-offset: 2px; }
+.sg-step:focus-visible { outline: 1.500px solid var(--tx); outline-offset: -2px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: var(--dim); cursor: default; }

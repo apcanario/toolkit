@@ -1,0 +1,44 @@
+{
+  "part": "count",
+  "group": "feedback",
+  "source": "The line \"Count on a thing\" of docs/plans/ar-17/README.md: the cut at 99 is of Ant Design, the words for a point of Material 3. No app has it yet",
+  "elements": {
+    "count": "a span in its thing; it is the part. The app writes the number in data-count. With no `number` in it, it is a point",
+    "number": "optional: a span with aria-hidden=\"true\": the short number that one sees, up to 99, then 99+. data-most on the part is another limit",
+    "words": "a span: what is heard, with the whole number. Its words are of the app, on the part: data-one, data-few and so on for the forms of the language, data-text for the rest, with {count}",
+    "thing": "what it is about: a button, a link, a tab, a heading. The count stands in it, after its words",
+    "mark": "optional: round a picture and its count: the count stands at the upper corner",
+    "name": "optional: in the mark: the name of a thing that shows a picture alone. It is heard and not seen",
+    "entry": "optional: what holds one thing in a group, as an li",
+    "group": "optional: what holds some things, as a ul, with a name (aria-label)"
+  },
+  "layout": "count.css",
+  "states": {
+    "new": "so many that a person has not seen",
+    "quiet": "[data-quiet]: only how many there are, and nothing to do",
+    "cut": "more than 99, or than data-most: 99+",
+    "point": "with no number: something is new, and how much does not matter",
+    "none": "data-count=\"0\": it is hidden, and nothing is heard",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "roles": "none of its own, and it takes no focus: it is a piece of the name of its thing, which is heard as \"Messages 3 new\". So the name of the thing is text in it and no aria-label, for that would hide the count. When a change must be heard, a line of the app with role=\"status\" says it: \"3 new messages\"",
+  "sets": [
+    "hidden on the part when the number is 0",
+    "the text of number and words"
+  ],
+  "controlled": "the app writes the number, the words and hidden",
+  "front_draws": [
+    "a number at 4.5:1 on its ground, and a point at 3:1 against the ground of the page",
+    "one that is new and one that is quiet, told with no colour",
+    "digits of one width, and a place that is as high for one digit as for three",
+    "the count at a corner next to the picture and not over what one must see of it",
+    "a paint that is not that of a button: one presses the thing and not its count"
+  ],
+  "library_never": [
+    "counts: the app has the number",
+    "says a change aloud",
+    "takes a press or the focus",
+    "makes a node, or picks a word"
+  ]
+}

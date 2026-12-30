@@ -1,0 +1,15 @@
+/* The default drawing of a person: the letters on the full tone, or the picture, in the same place. Nobody is an empty place with the point in it. */
+[data-part="person"] { gap: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.3 var(--a-font); --face: calc(var(--a-hit) + 4px * var(--a-dense)); }
+[data-part="person"] > [data-el="face"] { box-sizing: border-box; width: var(--face); height: var(--face); border-radius: var(--a-corner); background: var(--a-full); color: var(--a-on-full); }
+[data-part="person"] [data-el="letters"] { font: 400 var(--a-size-small)/1 var(--a-font-data); letter-spacing: .04em; }
+[data-part="person"] [data-el="more"] { color: var(--a-quiet); }
+[data-part="person"][data-large] { gap: calc((16 - 8 * var(--a-dense)) * var(--a-unit)); --face: calc(88px - 24px * var(--a-dense)); } [data-part="person"][data-large] [data-el="letters"] { font-size: var(--a-size-letters); }
+[data-part="person"][data-large] [data-el="name"] { font: var(--a-weight-head) var(--a-size-head)/var(--a-leading-head) var(--a-font-head); font-stretch: var(--a-stretch-head); text-transform: var(--a-case-head); }
+[data-part="person"][data-nobody] > [data-el="face"] { background: none; border: var(--a-hair) solid var(--a-edge); }
+[data-part="person"][data-nobody] > [data-el="face"]::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--a-mark); }
+[data-el="group"]:has([data-part="person"]) { gap: 2px; }
+[data-el="group"]:has([data-part="person"]) [data-el="rest"] { box-shadow: none; letter-spacing: normal; text-transform: none; box-sizing: border-box; display: grid; place-items: center; min-width: calc(var(--a-hit) + 4px * var(--a-dense)); height: calc(var(--a-hit) + 4px * var(--a-dense)); margin: 0; padding: 0 calc((8 - 2 * var(--a-dense)) * var(--a-unit)); border: var(--a-hair) solid var(--a-edge); border-radius: var(--a-corner); background: none; color: var(--a-ink); font: 400 var(--a-size-small)/1 var(--a-font-data); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { [data-el="group"]:has([data-part="person"]) [data-el="rest"]:hover { background: var(--a-soft); box-shadow: inset 0 -3px var(--a-ink); } }
+[data-el="group"]:has([data-part="person"]) [data-el="rest"]:is(:active, [aria-expanded="true"]) { background: var(--a-full); box-shadow: none; color: var(--a-on-full); }
+[data-el="group"]:has([data-part="person"]) [data-el="rest"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+@media (forced-colors: active) { [data-part="person"]:not([data-nobody]) > [data-el="face"] { border: 1px solid; } [data-part="person"][data-nobody] > [data-el="face"]::before { forced-color-adjust: none; background: CanvasText; } }

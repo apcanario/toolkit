@@ -1,0 +1,10 @@
+<div data-cell="cited-answer" data-played>
+  <article data-part="cited-answer" data-el="cited-answer" aria-label="Answer" class="tile rd">
+
+<dialog data-part="sheet" data-el="source">
+
+
+
+<div data-el="top"><h2 data-el="heading">Source</h2><button data-el="close" type="button" aria-label="Close"><i></i></button></div><p data-el="told" role="status"></p><div data-el="page" tabindex="0"></div></dialog>
+<div data-el="text" tabindex="0"></div></article>
+</div>

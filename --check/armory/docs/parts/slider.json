@@ -1,0 +1,244 @@
+{
+ "part": "slider",
+ "group": "inputs",
+ "page": "parts/slider.md",
+ "take": [
+  "slider"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "slider.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "slider",
+  "group": "inputs",
+  "also": "ticks: the same part with data-ticks. slider-ticks.html is its bare markup",
+  "source": "ticks and held: https://github.com/apcanario/esc at 070c8f4, engine/main.js: bind() (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)",
+  "elements": {
+   "slider": "any element; it is the part. data-ticks: into how many equal steps its values are cut, as \"10\"; with none it sends no tick and is never held",
+   "input": "input type=range, named by a label or by aria-label",
+   "label": "optional when the input has aria-label",
+   "output": "optional: the value in words. In the part, or anywhere in the page as <output for=\"the id of the input\">, with no other id in `for`. The one in the part comes first"
+  },
+  "states": {
+   "rest": "",
+   "focus": "input:focus-visible",
+   "dragging": "input:active",
+   "disabled": "input:disabled",
+   "minimum": "--at: 0",
+   "maximum": "--at: 1",
+   "held": "data-held on the part, only with data-ticks: a finger or a mouse is down on the range. It goes when any finger leaves the page, or the system takes the touch",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "input": "low at the left, high at the right"
+  },
+  "events": {
+   "input": "native",
+   "change": "native",
+   "partchange": "only with data-ticks: { tick, from, value } after the value came into another step, in the task of the native input event and after the listeners on the range itself. tick and from: 0 to data-ticks; value: of the range. No tick for a value that the app writes. preventDefault() changes nothing: the value is native"
+  },
+  "types": {
+   "partchange": [
+    "{ tick: number, from: number, value: string }"
+   ]
+  },
+  "sets": [
+   "--at on the part, 0 to 1: the one custom property of the library",
+   "aria-valuetext from the words of the output, also when the app writes them later. With no output the app writes aria-valuetext itself, and it stays",
+   "the text of the output, only when the part has data-text=\"{value} %\"",
+   "aria-live=\"off\" on the output",
+   "data-held, only with data-ticks"
+  ],
+  "controlled": "the app writes --at, the words and aria-valuetext. The library still writes data-held",
+  "front_draws": [
+   "track, fill and thumb, with a hit area of 44 px",
+   "label and value",
+   "a focus mark with 3:1 against the ground",
+   "disabled",
+   "with data-ticks: a mark for each step, and held"
+  ],
+  "library_never": [
+   "replaces the native range",
+   "moves the value",
+   "vibrates or makes a sound",
+   "sends a tick for a move inside one step, however many events the drag has",
+   "makes a node"
+  ]
+ },
+ "guide": {
+  "part": "slider",
+  "is": "One amount between a least and a most, which a person sets on a line, in a list of settings.",
+  "forms": [
+   {
+    "name": "plain",
+    "is": "A line with a thumb, a name and the value in words."
+   },
+   {
+    "name": "ticks",
+    "is": "The same, and it tells the app each time the value comes into another of some equal steps, so that a thumb can feel how far it went."
+   }
+  ],
+  "use_when": [
+   {
+    "say": "more or less of one thing, and the exact number does not matter",
+    "seen": "esc index.html: #bgSlider, \"Background level\", with data-part=\"slider\", which says a word and no number, at 070c8f4"
+   },
+   {
+    "say": "a long list of amounts, one to a line, each with its name and its value",
+    "seen": "rdr main.js: DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output, at db0bd61"
+   },
+   {
+    "say": "one sees or hears the change while the finger moves",
+    "seen": "rstr src/app/App.tsx: the range in ctlRow(), which draws the poster again at each step, at 652497f"
+   },
+   {
+    "say": "a person drags over a long range and should feel how far the value went, without a look at it (ticks)",
+    "seen": "esc engine/main.js: bind(), at 070c8f4"
+   },
+   {
+    "say": "the theme shows that a finger is on the slider (ticks)",
+    "seen": "esc front/parts.css: .slider.held, at 070c8f4"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "some of them stand side by side and are turned while it sounds",
+    "instead": "dial",
+    "why": "a dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps"
+   },
+   {
+    "say": "it stands up, with the level of a sound beside it",
+    "instead": "dial:fader",
+    "why": "the fader has a place for the meter, and its track is as long as the drag"
+   },
+   {
+    "say": "a person knows the number",
+    "instead": "field",
+    "why": "to hit 1987 on a line of 300 px takes luck"
+   },
+   {
+    "say": "there are two to five steps, and each has a name",
+    "instead": "choice",
+    "why": "then all names are in sight, and one tap is enough"
+   },
+   {
+    "say": "one finger sets two amounts at the same time",
+    "instead": "touch-pad",
+    "why": "two lines need two drags"
+   },
+   {
+    "say": "it shows how loud something is, and nobody sets it",
+    "instead": "meter",
+    "why": "a line with a thumb asks for a finger"
+   },
+   {
+    "say": "a person goes one on or one back, and looks at each",
+    "instead": "pager",
+    "why": "a drag passes over ten of them before one sees the first"
+   },
+   {
+    "say": "a person picks a least and a most on one line",
+    "instead": "range-slider",
+    "why": "there is one thumb here, and two sliders with a name each can cross"
+   }
+  ],
+  "app_gives": [
+   "a native range with min, max, step and value",
+   "its name: a label, or aria-label",
+   "the words of the value: data-text=\"{value} %\", or the app writes the output",
+   "after a value that the app sets itself: sync(part) of core.js, for the browser says nothing then. On the way back the browser puts old values in, and the library brings the words and the thumb in line with them. An app that keeps the value too reads it from the input in pageshow, or writes autocomplete=\"off\"",
+   "ticks: how many steps, in data-ticks, and what a tick is: a vibration, a click, a mark. The library makes none"
+  ],
+  "words": [
+   "the name is a noun: \"Background\", and not \"Set the background\"",
+   "the value has its unit, \"40 min\", or it is one word, \"soft\"",
+   "a word and a number are not mixed on one line: \"off\" at the lowest place is the one that may be"
+  ],
+  "examples": [
+   {
+    "name": "the size of a text",
+    "good": true,
+    "markup": "slider.size.html",
+    "why": "one sees what it does while the finger is still down, and the number is only a help"
+   },
+   {
+    "name": "a level with ten ticks",
+    "good": true,
+    "markup": "slider-ticks.ten.html",
+    "why": "a long range, ten marks that a thumb can feel"
+   },
+   {
+    "name": "a tick for each of a hundred values",
+    "good": false,
+    "markup": "slider-ticks.bad-hundred.html",
+    "why": "a hundred vibrations in one drag is a buzz and no mark: listen to the native input, or take fewer steps"
+   },
+   {
+    "name": "a year on a line",
+    "good": false,
+    "markup": "slider.bad-year.html",
+    "why": "a hundred years on 300 px are three pixels for a year: a person who knows the year writes it in a field"
+   }
+  ],
+  "access": [
+   "it is a native range: a screen reader says its name and the words of its value, and can change it",
+   "the words of the output are not said a second time",
+   "a value that is a word (\"soft\") is heard as that word, and not as 45",
+   "a value that a key gives ticks as one that a finger gives. A tick is never the only sign: the words say the value"
+  ],
+  "limits": [
+   "one thumb: for a range from this to that take range-slider",
+   "it lies flat. For one that stands up take dial:fader",
+   "a finger that comes down on the track sets a value at once, also when it wanted to scroll the page",
+   "data-text knows no plural and no number format: in such a language the app writes the output",
+   "the keys and the fill turn from right to left with the native range; the drawing of the themes is not tested so",
+   "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "range-slider",
+   "dial",
+   "choice",
+   "meter",
+   "pager",
+   "any-colour",
+   "compare"
+  ],
+  "status": {
+   "state": "done",
+   "since": "034ebda",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the size of a text",
+   "good": true,
+   "page": "try/slider.size.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"slider\" data-el=\"slider\" data-text=\"{value} px\">\n<label data-el=\"label\" for=\"size\">Size of the text</label>\n<output data-el=\"output\" for=\"size\">20 px</output>\n<input data-el=\"input\" id=\"size\" type=\"range\" min=\"14\" max=\"32\" value=\"20\" autocomplete=\"off\">\n</div>\n<p style=\"font-size: 20px\">Rain comes in from the west.</p>\n\n<script type=\"module\">\nimport './lib/slider.js';\nimport { mount } from './lib/core.js';\n\n// `input` is the native event: it comes while the finger moves\ndocument.querySelector('[data-el=\"input\"]').addEventListener('input', e => { document.querySelector('p').style.fontSize = `${e.target.value}px`; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "a level with ten ticks",
+   "good": true,
+   "page": "try/slider-ticks.ten.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"slider\" data-el=\"slider\" data-ticks=\"10\" data-text=\"{value} %\">\n<label data-el=\"label\" for=\"level\">Background</label>\n<output data-el=\"output\" for=\"level\">70 %</output>\n<input data-el=\"input\" id=\"level\" type=\"range\" min=\"0\" max=\"100\" value=\"70\">\n</div>\n<p id=\"ticks\" aria-hidden=\"true\"></p>\n\n<script type=\"module\">\nimport './lib/slider.js';\nimport { mount } from './lib/core.js';\n\n// the app says what a tick is: here a short vibration where the phone can, and a mark that one sees\ndocument.querySelector('[data-part=\"slider\"]').addEventListener('partchange', e => { if (!('tick' in e.detail)) return; navigator.vibrate?.(5); document.querySelector('#ticks').textContent = `tick ${e.detail.tick}`; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "a tick for each of a hundred values",
+   "good": false,
+   "page": "try/slider-ticks.bad-hundred.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"slider\" data-el=\"slider\" data-ticks=\"100\" data-text=\"{value} %\">\n<label data-el=\"label\" for=\"fine\">Background</label>\n<output data-el=\"output\" for=\"fine\">70 %</output>\n<input data-el=\"input\" id=\"fine\" type=\"range\" min=\"0\" max=\"100\" value=\"70\">\n</div>\n<p id=\"ticks\" aria-hidden=\"true\"></p>\n\n<script type=\"module\">\nimport './lib/slider.js';\nimport { mount } from './lib/core.js';\n\n// a hundred steps: one drag is a hundred vibrations, a buzz and no mark\ndocument.querySelector('[data-part=\"slider\"]').addEventListener('partchange', e => { if (!('tick' in e.detail)) return; navigator.vibrate?.(5); document.querySelector('#ticks').textContent = `tick ${e.detail.tick}`; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "a year on a line",
+   "good": false,
+   "page": "try/slider.bad-year.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"slider\" data-el=\"slider\" data-text=\"{value}\">\n<label data-el=\"label\" for=\"year\">Year of birth</label>\n<output data-el=\"output\" for=\"year\">1980</output>\n<input data-el=\"input\" id=\"year\" type=\"range\" min=\"1920\" max=\"2020\" value=\"1980\">\n</div>\n\n<script type=\"module\">\nimport './lib/slider.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"slider\" data-el=\"slider\" data-text=\"{value} %\">\n<label data-el=\"label\" for=\"level\">Background</label>\n<output data-el=\"output\" for=\"level\">70 %</output>\n<input data-el=\"input\" id=\"level\" type=\"range\" min=\"0\" max=\"100\" value=\"70\">\n</div>"
+}

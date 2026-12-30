@@ -1,0 +1,6 @@
+/* The default drawing of a select: the field, with the sign that a list opens over its end. For a browser a select is always read only, and it is not drawn so. The open list is that of the browser. */
+[data-part="select"] > [data-el="input"] { padding-inline-end: calc((40 - 10 * var(--a-dense)) * var(--a-unit)); cursor: pointer; } [data-part="select"] > [data-el="input"]:disabled { cursor: default; }
+[data-part="select"] > [data-el="input"] > option { background: var(--a-over); color: var(--a-ink); } [data-part="select"] > [data-el="input"]:has(option[value=""]:checked) { font-style: italic; }
+[data-part="select"]::after { content: ""; grid-area: 2 / 1; place-self: center end; width: calc(14px - 4px * var(--a-dense)); height: calc(14px - 4px * var(--a-dense)); margin-inline-end: calc((var(--a-hit) - calc(14px - 4px * var(--a-dense))) / 2); background: currentColor; clip-path: var(--a-sign-open); pointer-events: none; }
+[data-part="select"]:has(> [data-el="input"][aria-invalid="true"])::after { background: var(--a-on-field-wrong); } [data-part="select"]:has(> [data-el="input"]:disabled)::after { opacity: var(--a-off-field); }
+@media (forced-colors: active) { [data-part="select"]::after { forced-color-adjust: none; background: ButtonText; } }

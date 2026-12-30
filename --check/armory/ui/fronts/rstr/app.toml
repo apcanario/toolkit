@@ -1,0 +1,16 @@
+name = "rstr"
+case = "rstr"
+line = "A phone app that makes posters inside the rules of design movements."
+live = "https://apcanario.github.io/rstr/"
+source = "https://github.com/apcanario/rstr"
+
+# Drawn for the gallery: the app does not have it. For us and the checks; the page does not show it.
+[new]
+modes = ["light"]
+parts = ["disclosure", "row", "toast"]
+
+# What the gallery does not show of this look.
+[not_shown]
+traits = ["the posters that the engine of the app draws: here a poster is three strips of 33, in 16 of its palettes and six of its faces", "the pinch and the swipe of the full-size preview"]
+
+# This look throws by chance: front.js draws the posters from a seed. "How": ui/lib/README.md, "A look that throws by chance".

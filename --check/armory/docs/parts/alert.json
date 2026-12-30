@@ -1,0 +1,151 @@
+{
+ "part": "alert",
+ "group": "feedback",
+ "page": "parts/alert.md",
+ "take": [],
+ "files": [
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "alert",
+  "group": "feedback",
+  "tile": "form",
+  "elements": {
+   "alert": "any element; it is the part, with data-kind",
+   "title": "what happened, in two to four words: it says the kind with no colour and no sign",
+   "text": "optional: what a person can do now",
+   "group": "optional: what holds them"
+  },
+  "states": {
+   "information": "[data-kind=\"info\"]",
+   "success": "[data-kind=\"success\"]",
+   "warning": "[data-kind=\"warning\"]",
+   "fault": "[data-kind=\"fault\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {},
+  "roles": "one that is in the page from the start has none. For one that comes later the app has an element with role=\"status\" (or role=\"alert\" for a fault that stops the person) in the page first, and puts the alert into it: then it is heard",
+  "sets": [],
+  "front_draws": [
+   "a sign for each kind with a form of its own, so that one knows it with no colour",
+   "text at 4.5:1, the sign at 3:1"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file",
+   "takes it away after a time: toast does that"
+  ]
+ },
+ "guide": {
+  "part": "alert",
+  "is": "A short message that stays in the page: good to know, done, be careful, or it failed.",
+  "use_when": [
+   {
+    "say": "a note stands beside a text, and a person can miss it with no harm",
+    "seen": "docs/plans/2026-12-23-components.md, callout: learning and wado set a note beside the text"
+   },
+   {
+    "say": "a form was not sent, and the reason stays until it is repaired",
+    "seen": "WAI-ARIA pattern alert"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it can go away by itself after some seconds",
+    "instead": "toast",
+    "why": "an alert keeps its place, and the page is longer for it"
+   },
+   {
+    "say": "one value is wrong",
+    "instead": "field",
+    "why": "the words belong to the input: there they are read with it"
+   },
+   {
+    "say": "the person must answer before anything goes on",
+    "instead": "sheet",
+    "why": "an alert can be passed by"
+   },
+   {
+    "say": "a person may close it, or can try again right there",
+    "instead": "message-to-close",
+    "why": "it has a cross and a button, and gives the focus on when it goes"
+   },
+   {
+    "say": "it is true for the whole app",
+    "instead": "app-message",
+    "why": "one strip stands over all pages, and nobody asks which thing is meant"
+   },
+   {
+    "say": "it is a thing in a list with a title and some words",
+    "instead": "card",
+    "why": "a sign says \"look here\", and after three of them nobody does"
+   }
+  ],
+  "app_gives": [
+   "data-kind: info, success, warning or fault",
+   "a title that says it with no colour and no sign",
+   "for one that comes later: an element that is in the page before, with role=\"status\", or role=\"alert\" when a fault stops the person",
+   "what takes it away again"
+  ],
+  "words": [
+   "the title in two to four words: \"Not saved\"",
+   "the text says what to do now: \"No network. Try again.\"",
+   "not \"Error\" or \"Attention\": say what it is"
+  ],
+  "examples": [
+   {
+    "name": "not saved",
+    "good": true,
+    "markup": "alert.not-saved.html",
+    "why": "the title says what happened, the text what to do, and it is heard when it comes"
+   },
+   {
+    "name": "only a colour",
+    "good": false,
+    "markup": "alert.bad-colour.html",
+    "why": "\"Attention\" says nothing, and without its colour nobody knows how bad it is"
+   }
+  ],
+  "access": [
+   "the title carries the kind: the sign is drawn and is not heard",
+   "one that is in the page from the start is read in its place",
+   "one that comes later is heard only when the element that takes it was there before"
+  ],
+  "limits": [
+   "no button that closes it: `message-to-close` has one",
+   "no public app runs on this component yet",
+   "four kinds and no more",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "message-to-close",
+   "app-message",
+   "toast",
+   "field",
+   "card",
+   "nothing-here",
+   "state"
+  ],
+  "status": {
+   "state": "done",
+   "since": "ffec0da",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "not saved",
+   "good": true,
+   "page": "try/alert.not-saved.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<button type=\"button\" id=\"save\">Save</button>\n<div role=\"alert\" id=\"place\"></div>\n<template id=\"failed\"><div data-part=\"alert\" data-el=\"alert\" data-kind=\"fault\"><p data-el=\"title\">Not saved</p><p data-el=\"text\">No network. Try again.</p></div></template>\n\n<div data-el=\"group\">\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"info\">\n<p data-el=\"title\">Good to know</p>\n<p data-el=\"text\">Rain plays offline.</p>\n</div>\n</div>\n\n<script type=\"module\">\ndocument.getElementById('save').addEventListener('click', () => {\n  document.getElementById('place').replaceChildren(document.getElementById('failed').content.cloneNode(true));\n});\n</script>"
+  },
+  {
+   "name": "only a colour",
+   "good": false,
+   "page": "try/alert.bad-colour.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"fault\" style=\"background: #fdd\">\n<p data-el=\"title\">Attention</p>\n</div>"
+  }
+ ],
+ "markup": "<div data-el=\"group\">\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"info\"><p data-el=\"title\">Good to know</p><p data-el=\"text\">Rain plays offline.</p></div>\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"success\"><p data-el=\"title\">Saved</p><p data-el=\"text\">It is in your list.</p></div>\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"warning\"><p data-el=\"title\">Be careful</p><p data-el=\"text\">5 minutes are left.</p></div>\n<div data-part=\"alert\" data-el=\"alert\" data-kind=\"fault\"><p data-el=\"title\">Not saved</p><p data-el=\"text\">No network. Try again.</p></div>\n</div>"
+}

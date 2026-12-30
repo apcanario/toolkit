@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter: a file that loads</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/meter.css">
+<style>
+[data-part="meter"] { width: 24px; height: 160px; border: 1px solid; }
+[data-el="level"] { background: #555; }
+[data-el="peak"] { background: #e07000; }
+</style>
+
+<div data-part="meter" data-el="meter" aria-label="Loading"><i data-el="level"></i><i data-el="peak"></i></div>
+
+<script type="module">
+import { level } from './lib/instruments/meter.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// <progress max="100" value="40"> says how far it is, and that it goes to an end
+let done = 0;
+const load = setInterval(() => { level(document.querySelector('[data-part="meter"]'), done += 0.05); if (done >= 1) clearInterval(load); }, 200);
+</script>
+</body>
+</html>

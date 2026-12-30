@@ -1,0 +1,34 @@
+/* wado, the four parts of a book: the source of all four. A term stands in its own writing, large, as a sign on a wall of a dojo, and its reading under it in red. Where one reads, the strip has the belt.
+   From the parts of this look: ../components.css, "Field", "Choice", "Row", "Sheet"; the writing is its --kanji. */
+.bk { font: 400 15px/1.5 var(--sans); color: var(--text-primary); --finder-ground: transparent; --lit: color-mix(in srgb, var(--accent) 78%, black); }
+/* The search and the strip */
+.bk [data-el="search"] { border: 1px solid var(--text-dim); border-radius: 12px; background: var(--bg-card); color: inherit; font: 400 16px/1 var(--sans); } .bk ::placeholder { color: var(--text-secondary); opacity: 1; } .bk :is([data-lens], [data-el="empty"]) { color: var(--accent-ink); }
+.bk [data-el="left"] { font: 400 13px/18px var(--mono); color: var(--text-secondary); }
+.bk [data-by] { border: 1px solid var(--border-active); font: 400 13px/1 var(--mono); } .bk [data-by="group"] { border-radius: 18px 0 0 18px; border-inline-end: 0; } .bk [data-by="letter"] { border-radius: 0 18px 18px 0; }
+.bk [data-to] { border: 1px solid var(--border-active); border-radius: 18px; background: color-mix(in srgb, var(--text-primary) 5%, transparent); font: 400 13.5px/18px var(--mono); } .bk [data-n] { font-size: 13px; }
+.bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { border-color: var(--lit); background: var(--lit); color: var(--on-accent); font-weight: 700; }
+/* by night the red is nearly as dark as a plate: a light line in it says "on" also with no colour */
+:host([data-mode="dark"]) .bk :is([data-by][aria-checked="true"], [data-to][aria-current="true"], [data-to][aria-checked="true"]) { box-shadow: inset 0 0 0 2px var(--lit), inset 0 0 0 3px var(--on-accent); }
+.bk [data-to][aria-disabled="true"] { border-style: dashed; border-color: var(--text-dim); background: none; color: var(--text-secondary); text-decoration: line-through; }
+/* what goes under the head goes under a line */
+.bk :is([data-el="head"], [data-el="bar"]) { box-shadow: 0 1px 0 color-mix(in srgb, currentColor 26%, transparent); } @container (min-width: 680px) { .bk [data-el="head"] { box-shadow: none; } }
+/* The terms */
+.bk [data-heading] { font: 700 16px/22px var(--sans); gap: 12px; } .bk [data-heading]::after { content: ""; flex: 1; height: 1px; background: var(--border-active); }
+.bk [data-term] + [data-term] { border-top: 1px solid var(--border); } .bk dt { font: 400 23px/32px var(--kanji); } .bk [data-reading] { font-weight: 700; color: var(--accent-ink); } .bk [data-meaning] { color: var(--text-secondary); }
+.bk mark { background: #e9c46a; color: #111114; border-radius: 2px; }
+.bk :is([data-all], [data-el="after"], [data-play] > [data-sign], [data-play] > [data-word]) { background: var(--lit); color: var(--on-accent); font: 700 14px/1 var(--mono); } .bk :is([data-all], [data-el="after"]) { border-radius: 14px; }
+/* The signs */
+.bk [data-plate] { border-radius: 10px; background: #f4f2ee; box-shadow: 0 0 0 1px var(--border-active); } .bk [data-steps] > i { border-radius: 50%; background: #b0102f; } .bk [data-sign] > [data-name] { font: 400 13px/17px var(--mono); }
+.bk > [data-el="large"] { border: 0; background: var(--bg); color: var(--text-primary); } .bk > [data-el="large"]::backdrop { background: var(--scrim); } @media (min-width: 700px) and (min-height: 560px) { .bk > [data-el="large"] { border: 1px solid var(--border-active); border-radius: 18px; } }
+.bk [data-el="close"] { color: var(--accent-ink); } .bk [data-number] { top: 8px; left: 8px; border-radius: 50%; background: #111114; color: #f0eeeb; font: 700 14px/1 var(--mono); }
+.bk [data-el="about"] > [data-name] { font: 700 24px/30px var(--sans); } .bk [data-el="about"] > [data-meaning] { font-size: 16px; line-height: 24px; color: var(--text-secondary); } .bk [data-place] { font: 400 13px/18px var(--mono); color: var(--text-secondary); } .bk [data-group] { color: var(--accent-ink); }
+.bk [data-el="before"] { border: 1px solid var(--border-active); border-radius: 14px; background: color-mix(in srgb, var(--text-primary) 5%, transparent); font: 700 14px/1 var(--mono); } .bk [data-el="foot"] > [aria-disabled="true"] { background: none; border: 1px dashed var(--text-dim); color: var(--text-dim); }
+/* The film */
+.bk [data-el="frame"] { background: radial-gradient(circle at 72% 40%, var(--lit) 0 17%, transparent 17.4%), var(--bg-card); } .bk [data-play] > [data-sign] { border-radius: 14px 0 0 14px; } .bk [data-play] > [data-word] { border-radius: 0 14px 14px 0; } .bk [data-play] > [data-length] { min-height: 0; padding: 4px 9px; border-radius: 8px; background: #111114; color: #f0eeeb; font: 400 13px/18px var(--mono); }
+.bk [data-el="beside"] > [data-el="name"] { font: 700 20px/26px var(--sans); } .bk [data-el="said"] { font-size: 14px; color: var(--text-secondary); } .bk [data-page] { color: var(--accent-ink); text-underline-offset: 4px; } .bk [data-stop] { border: 1px solid var(--border-active); border-radius: 14px; font: 700 13.5px/1 var(--mono); } .bk [data-el="text"] { color: var(--text-secondary); } .bk [data-steps] > li::marker { color: var(--accent-ink); font-weight: 700; }
+/* The language */
+.bk [data-el="choices"] { gap: 6px; } .bk [data-el="page"] h2 { padding: 4px 0 6px; font: 700 25px/31px var(--sans); } .bk [data-el="page"] h3 { padding: 16px 0 2px; font: 700 13.5px/20px var(--mono); color: var(--accent-ink); } .bk [data-el="page"] p { font-size: 15.5px; line-height: 24px; color: var(--text-secondary); } .bk [data-el="page"] a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent-ink); text-underline-offset: 4px; }
+/* A hand */
+.bk :is(button, a):active { filter: brightness(1.18); } .bk :is(button, a, input, [data-heading]):focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: -4px; } .bk :is([data-to][aria-current="true"], [data-to][aria-checked="true"], [data-by][aria-checked="true"], [data-all], [data-el="after"]):not([aria-disabled="true"]):focus-visible { outline-color: var(--on-accent); } .bk [data-play]:focus-visible { outline: 4px solid #f0eeeb; box-shadow: inset 0 0 0 7px #111114; }
+.bk [data-heading]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; } }

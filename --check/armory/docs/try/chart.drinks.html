@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart: drinks of a bakery and the weather</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/chart.css">
+<style>body { margin: 16px; font: 16px/1.4 system-ui, sans-serif; } h3 { font-size: 21px; } [data-el="stage"] { margin-top: 20px; } [data-el="key"] { gap: 4px 24px; } [data-el="one"], [data-el="place"] { gap: 8px; } [data-el="unit"] { margin-block: 20px 6px; } [data-el="tick"], [data-el="day"], [data-el="along"] { font-size: 14px; line-height: 1.2; } svg [data-el] { fill: none; stroke: #ccc; } svg [data-el="base"], svg [data-el="notch"], svg [data-el="cross"] > path:not([data-el]) { stroke: #161616; } svg [data-broken] { stroke-width: 2px; stroke-dasharray: 2 6; } svg [data-line] { stroke: #161616; stroke-width: 1.5px; } svg [data-main] { stroke: #c4321f; } svg [data-el="point"] { fill: none; } svg [data-el="point"][data-main] { fill: #c4321f; } [data-el="hand"] { background: none; } summary { padding: 12px 0; cursor: pointer; } th, td { padding: 8px 0; border-bottom: 1px solid #ccc; font-weight: 400; text-align: end; } th:first-child { text-align: start; } :focus-visible { outline: 2px solid; outline-offset: 5px; }</style>
+
+<main>
+<figure data-part="chart" data-el="chart" data-kind="points" aria-labelledby="drinks-name">
+<figcaption data-el="head"><h3 data-el="heading" id="drinks-name">Drinks and the weather</h3><p data-el="text">The warmer the day, the more cold drinks and the fewer hot ones. On 12 June the fridge was broken.</p></figcaption>
+<div data-el="stage" hidden><p data-el="at"></p><ul data-el="key" role="list" data-none="no number"></ul><p data-el="unit">Drinks sold<span data-el="from" data-text=". The scale starts at {n}, not at 0" hidden></span><span data-el="lost" data-text=". Not drawn, for nobody wrote down the degrees: {n}" hidden></span></p>
+<div data-el="plot"><input data-el="hand" type="range" aria-label="Day"></div></div>
+<p data-el="none" hidden>Nothing sold yet</p>
+<p data-el="said"><span data-el="start" hidden>The new numbers are on their way</span><span data-el="failed" hidden>The new numbers did not come. These are the ones from before.</span></p>
+<details data-el="numbers" open><summary data-el="summary">The numbers as a table</summary><div data-el="scroll" role="group" aria-label="The numbers"><table data-el="table" aria-labelledby="drinks-name">
+<thead><tr><th scope="col">Day</th><th scope="col" data-kind="along">Degrees at noon</th><th scope="col" data-kind="main">Cold</th><th scope="col">Hot</th></tr></thead>
+<tbody>
+<tr><th scope="row">Monday 1 June</th><td>19</td><td>34</td><td>71</td></tr>
+<tr><th scope="row">Tuesday 2 June</th><td>21</td><td>41</td><td>66</td></tr>
+<tr><th scope="row">Wednesday 3 June</th><td>24</td><td>58</td><td>49</td></tr>
+<tr><th scope="row">Thursday 4 June</th><td>22</td><td>47</td><td>58</td></tr>
+<tr><th scope="row">Friday 5 June</th><td>18</td><td>28</td><td>78</td></tr>
+<tr><th scope="row">Monday 8 June</th><td>26</td><td>74</td><td>41</td></tr>
+<tr><th scope="row">Tuesday 9 June</th><td>28</td><td>83</td><td>37</td></tr>
+<tr><th scope="row">Wednesday 10 June</th><td>31</td><td>104</td><td>22</td></tr>
+<tr><th scope="row">Thursday 11 June</th><td>33</td><td>118</td><td>19</td></tr>
+<tr><th scope="row">Friday 12 June</th><td>30</td><td>41</td><td>20</td></tr>
+<tr><th scope="row">Monday 15 June</th><td>16</td><td>19</td><td>92</td></tr>
+<tr><th scope="row">Tuesday 16 June</th><td></td><td>61</td><td>47</td></tr>
+</tbody></table></div></details>
+</figure>
+</main>
+
+<script type="module">
+import './lib/chart.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

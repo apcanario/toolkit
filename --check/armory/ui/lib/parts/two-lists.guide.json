@@ -1,0 +1,94 @@
+{
+  "part": "two-lists",
+  "is": "What is there on one side, what a person chose from it on the other, and the way between them.",
+  "use_when": [
+    {
+      "say": "a person takes some of many things, and must see all that is chosen while they choose",
+      "seen": "docs/plans/ar-17/README.md, the line \"Two lists, move between them\": from what is there to what is chosen"
+    },
+    {
+      "say": "the order of what is chosen counts, as with the columns of a report",
+      "seen": "docs/plans/ar-17/README.md, the line \"Two lists, move between them\": order in the target"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the order does not count, and a few are chosen",
+      "instead": "multiselect",
+      "why": "a field with a list is a tenth as high, and says the same"
+    },
+    {
+      "say": "there are seven things or fewer",
+      "instead": "checkbox",
+      "why": "all of them are in view, and a tick is the whole work"
+    },
+    {
+      "say": "it is about the columns of the table on this page",
+      "instead": "own-columns",
+      "why": "there the table changes at once, and one sees what one did"
+    },
+    {
+      "say": "all of them stay, and the order alone changes",
+      "instead": "move-by-hand",
+      "why": "it has one list, and one can drag"
+    },
+    {
+      "say": "one must compare facts of each before one picks",
+      "instead": "pick-rows",
+      "why": "it is a table with ticks: a list has one name for each"
+    }
+  ],
+  "app_gives": [
+    "both lists as markup, in the order that a person should find them",
+    "a name for each list, and words for each when it is empty",
+    "the words that are said after each move, in the language of the page",
+    "aria-disabled on what cannot leave its list",
+    "what happens with the value: a form that is sent, or the listener"
+  ],
+  "words": [
+    "the names of the lists say in and out of one thing: \"Not in the report\", \"In the report\"",
+    "a name that does not begin as the one before it, for one goes there by letter",
+    "the buttons are verbs: \"Add\", \"Take out\""
+  ],
+  "examples": [
+    {
+      "name": "the columns of a report",
+      "good": true,
+      "markup": "two-lists.report.html",
+      "why": "the order of the right list is the order in the report, and both go out with the form"
+    },
+    {
+      "name": "one country of all",
+      "good": false,
+      "markup": "two-lists.bad-one.html",
+      "why": "only one can be right, so the second list and its buttons are work for nothing: a field with a search does it"
+    }
+  ],
+  "access": [
+    "each list is one stop of the keyboard, and says its name and that one can pick many",
+    "after each move one hears what was done, and the count is in words",
+    "all of it goes by key, also the order, and the focus is never lost",
+    "a button with nothing to do keeps the focus, and says that it is off"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "no drag from one list to the other",
+    "no button that takes all: Ctrl+A does it, and with a finger one ticks each",
+    "on a phone the two lists stand under each other, and one scrolls to see the second one",
+    "one level: no groups in a list",
+    "a reset knows the things that were there when the page began, and not those that came later",
+    "with no script they are two lists that nobody can change",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "multiselect",
+    "own-columns",
+    "move-by-hand",
+    "list-to-select"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "def5ec2a",
+    "reviewed": null
+  }
+}

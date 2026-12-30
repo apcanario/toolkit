@@ -1,0 +1,25 @@
+{
+  "name": "sound-start",
+  "what": "Opens the audio of the page, wakes it and lets it sleep.",
+  "interface": 1,
+  "apps": {
+    "esc": "engines/sound-start.js:12",
+    "rdr": "sound.js:11"
+  },
+  "exports": {
+    "openSound": {
+      "params": ["hint"],
+      "does": "Makes one AudioContext with this latencyHint. Call it one time, in the event of a touch. Gives null where the browser has no audio.",
+      "gives": {
+        "ctx": "the AudioContext: the app builds its own chain on it",
+        "wake": "wake() starts or resumes the sound; a promise of true when the browser did it, false when it refused; it does not end while the browser waits for a touch",
+        "sleep": "sleep() stops the audio clock and the work of the phone; a promise of true when the browser did it"
+      }
+    }
+  },
+  "never": [
+    "It does not build a chain, set a level or fade: a sleep in the middle of a sound cuts it.",
+    "It does not decide when to sleep: the app says it."
+  ],
+  "phone": ["Does the sound start at the first touch?", "Does it go on after a phone call?"]
+}

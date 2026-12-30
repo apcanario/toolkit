@@ -1,0 +1,12 @@
+/* fantasy, the step grid: a wall of small arches; on a phone a step is wider than it is high, and an arch would be a loaf, so there it is a plain window. A step that is off is one line; a step that is on is cut out, and the lamp stands in it. Now is a bar of the ink under the arch, as the first line of a page has it.
+   From the parts of this look: ../components.css, "Choice" (the arch), "The cut". */
+.sg-name { font-size: 16px; }
+.sg-step { background: none; color: var(--quiet); font: 500 16px/1 var(--face); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 4px 4px 7px; border-radius: 99px 99px 0 0; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 2px 2px 3px var(--shade), 0 1px 0 var(--shine); transition: background-color 90ms; } .sg-step[data-first]::before { box-shadow: inset 0 0 0 2px var(--line), inset 2px 2px 3px var(--shade); }
+@container (max-width: 431px) { .sg-step.sg-step::before { border-radius: 0; } }
+.sg-step[aria-pressed="true"] { color: var(--on-lit); } .sg-step[aria-pressed="true"]::before { background: linear-gradient(20deg, var(--lit-high), var(--lit) 90%); box-shadow: inset 0 0 0 1.500px var(--slot), inset 0 0 0 3px var(--lit); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; height: 4px; background: var(--text); }
+.sg-step[data-down]::before { box-shadow: inset 0 0 0 3px var(--line); } .sg-step[aria-pressed="true"][data-down]::before { box-shadow: inset 0 0 0 3px var(--slot); }
+.sg-step:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }
+@media (hover: hover) { .sg-step:hover:not(:disabled, [aria-pressed="true"], [data-down])::before { background: var(--raised); } }

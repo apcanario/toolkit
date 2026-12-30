@@ -1,0 +1,5 @@
+/* scifi, the bloom: the line of now is a scale that stands still, and the voices go through it. What was is a heavy blue line, what comes is thin, and a small ring is where each voice is now. The stage that is picked has red bars at its foot, and a picked voice is red.
+   From the parts of this look: ../components.css, "Tabs" (two lines, and the bars between them), "Slider" (the grip and the ruler). */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.air:focus-within { outline: 2px solid var(--hi); outline-offset: -5px; }
+.air[aria-disabled="true"] { opacity: .45; }

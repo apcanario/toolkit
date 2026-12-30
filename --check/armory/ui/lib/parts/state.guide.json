@@ -1,0 +1,48 @@
+{
+  "part": "state",
+  "is": "How a thing stands, in one or two words with a sign: open, late, done.",
+  "use_when": [
+    { "say": "each row of a table says how its record stands", "seen": "docs/plans/ar-17/README.md, the line \"State in one word\": no word in a row of a table" },
+    { "say": "the head of a record says how it stands", "seen": "docs/plans/ar-17/README.md, the line \"State in one word\": shows the state of a thing with a word plus a colour and a shape" }
+  ],
+  "not_when": [
+    { "say": "the word sorts the thing, or a person can take it away", "instead": "tag", "why": "\"Porto\" is not good or bad, and a sign would say that it is" },
+    { "say": "a person must read what happened and what to do", "instead": "alert", "why": "a sentence has no room in one word" },
+    { "say": "it is known how far the work is", "instead": "progress", "why": "\"3 of 12\" says more than \"on its way\"" },
+    { "say": "a person waits for it now", "instead": "waiting", "why": "it says the start and the end of a wait aloud, and a state says nothing by itself" },
+    { "say": "a person turns it on and off", "instead": "switch", "why": "nobody can press a state" }
+  ],
+  "app_gives": [
+    "the words, and the kind with them: info, work, success, warning, fault, or none",
+    "one kind for one word in the whole app: \"Late\" is always a fault",
+    "both at the same time when it changes",
+    "a line that a screen reader hears when one changes while a person looks",
+    "in a column that sorts: the order of the states, for the letters give \"Draft, Late, Paid\""
+  ],
+  "words": [
+    "one or two words: \"Late\", \"Due soon\"",
+    "the word alone says it: \"Late\", and not \"Attention\"",
+    "how it is, and no order: \"Not paid\", and not \"Pay\"",
+    "with no comma and no point"
+  ],
+  "examples": [
+    { "name": "three invoices, and one is paid", "good": true, "markup": "state.invoices.html", "why": "the word and the sign change together, and the line under the table says which invoice it was" },
+    { "name": "a sign with no word that says it", "good": false, "markup": "state.bad-word.html", "why": "\"Attention\" and \"OK\" do not say what is the matter, so all of it hangs on the sign, and nobody hears that" }
+  ],
+  "access": [
+    "the words say it: the sign is drawn and is not heard",
+    "each kind has a sign with a form of its own, so it is told with no colour",
+    "it is read in its place, and the keyboard does not stop there",
+    "it says nothing aloud by itself: the line of the app does"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "six kinds and no more: two states of one kind differ in their word alone",
+    "with no theme the word stands alone",
+    "the red sign of a fault is for the ground of the page: on another ground look at it, it needs 3:1",
+    "printed with no grounds the signs are gone, and the words stay",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["tag", "alert", "progress", "work-table", "history", "large-number", "count", "person"],
+  "status": { "state": "progress", "since": "e634a479", "reviewed": null }
+}

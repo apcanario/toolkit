@@ -1,0 +1,95 @@
+{
+  "part": "plan",
+  "is": "Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.",
+  "use_when": [
+    {
+      "say": "a person asks what is done when, what lies side by side and what comes after what",
+      "seen": "docs/plans/ar-17/README.md, the line \"Plan with bars over time\": shows tasks as bars over time, with their start and end"
+    },
+    {
+      "say": "some people share the work of some weeks, and the days are still moved about",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Plan with bars\": who works when"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "only the order counts, and no day is known",
+      "instead": "move-by-hand",
+      "why": "it moves a row up or down, and asks for no date"
+    },
+    {
+      "say": "one date is picked, or a first and a last one",
+      "instead": "date-range",
+      "why": "a calendar shows the days of the week and which ones are not free"
+    },
+    {
+      "say": "numbers went up and down over the time",
+      "instead": "chart",
+      "why": "a bar here says from when to when, and not how much"
+    },
+    {
+      "say": "it is work of hours in one day",
+      "instead": "none",
+      "why": "a bar moves by whole days. Nothing here has hours yet"
+    },
+    {
+      "say": "there are hundreds of pieces of work, to sort and to search",
+      "instead": "work-table",
+      "why": "a plan has no search, and each piece of work takes a row"
+    }
+  ],
+  "app_gives": [
+    "a list with a name, a first and a last day for each piece of work",
+    "how each one stands, late or done or fixed, as a word too",
+    "the day of today, when the server knows it better than the clock of the person",
+    "the five sentences that are heard, in the language of the page",
+    "the write, as a promise in e.detail.until, when it can fail"
+  ],
+  "words": [
+    "the name of a piece of work begins with what one does, in one to four words: \"Fire the bowls\"",
+    "how it stands is one word: \"Late\"",
+    "one sentence says that a bar can be moved, for nobody sees it: \"Press a piece of work, or drag its bar, to move it\"",
+    "the sentence of a step is short, for it comes with each key: the days and how many"
+  ],
+  "examples": [
+    {
+      "name": "the work of a pottery",
+      "good": true,
+      "markup": "plan.pottery.html",
+      "why": "the kiln is late and says so in a word, today has its line, and the line under the plan says what the app has heard"
+    },
+    {
+      "name": "late in red alone",
+      "good": false,
+      "markup": "plan.bad-colour.html",
+      "why": "a red bar is the only sign that the kiln is late: who sees no red, and who hears the page, does not learn it. Write the word"
+    }
+  ],
+  "access": [
+    "the list says all of it with no picture: name, days, person and how it stands",
+    "all that a drag does goes with the arrows, and with a press on six buttons too",
+    "each bar is a button, and a screen reader hears its name, its days, how many they are, how it stands and who does it",
+    "each step is said, and at the end the new days and the old ones",
+    "a bar that waits is empty, one that is done is full, one that is late has strokes: so nobody needs the colours"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "whole days alone: no hours",
+    "no lines from one piece of work to the next, and nothing moves by itself when the one before it does",
+    "a person cannot make the days wider: the whole plan always fits its box. On a phone a day of a year is about 1 px, so there the buttons are better than a drag",
+    "the start alone cannot be dragged: make the bar shorter and move it",
+    "a week begins with Monday",
+    "it was made for up to some fifty rows: a longer plan is long to scroll",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "move-by-hand",
+    "chart",
+    "date-range"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "b08a21ea",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath ring: a quiet ring round another thing</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/breath-ring.css">
+
+<style>[data-form="halo"] { width: 200px; height: 200px; border: 1px solid; opacity: .2; transform: scale(.96); } [data-form="halo"][data-phase="in"] { opacity: .6; transform: scale(1.07); transition: transform 4s ease-in-out, opacity 4s; } [data-form="halo"][data-phase="out"] { opacity: .2; transform: scale(.96); transition: transform 6s ease-in-out, opacity 6s; }</style>
+<div style="height: 260px; display: grid; place-items: center">
+<div data-part="breath-ring" data-el="breath-ring" data-form="halo" aria-hidden="true"></div>
+</div>
+
+<script type="module">
+import { phase } from './lib/instruments/breath-ring.js';
+import { mount } from './lib/core.js';
+
+// the app says each phase at its time: four seconds in, six out
+const part = document.querySelector('[data-part="breath-ring"]');
+const breathe = () => { phase(part, 'in'); setTimeout(() => phase(part, 'out'), 4000); };
+breathe(); setInterval(breathe, 10000);
+mount(document);
+</script>
+</body>
+</html>

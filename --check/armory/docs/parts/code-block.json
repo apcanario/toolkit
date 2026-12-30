@@ -1,0 +1,152 @@
+{
+ "part": "code-block",
+ "group": "reading",
+ "page": "parts/code-block.md",
+ "take": [
+  "code-block"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "code-block.js",
+  "code-words.js",
+  "lib.css",
+  "code-block.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "code-block",
+  "group": "reading",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): Web Awesome and shadcn/ui have it. The CSS Custom Highlight API Module Level 1",
+  "elements": {
+   "code-block": "any element round the box, as a figure; it is the part. data-language: what the code is. data-numbers: with a number for each line",
+   "name": "optional: the name of the file or of what is shown",
+   "box": "a native pre with tabindex=\"0\", a role and an aria-label: it scrolls, so it takes the focus",
+   "numbers": "optional: an empty span with aria-hidden=\"true\", first in the box. It is for data-numbers",
+   "text": "a native code in the box: the app writes the code into it as text. It is what a person copies"
+  },
+  "takes": {
+   "data-language": "optional: html, css, js, ts, json or sh (also xml, svg, jsx, tsx, javascript, typescript, jsonc, bash, shell, zsh). Another one, or none, stays plain",
+   "data-numbers": "optional: a number before each line. It needs the element numbers"
+  },
+  "layout": "code-block.css: the box scrolls in both ways and never makes the page wider; the code is not wrapped and runs from left to right in each language",
+  "states": {
+   "rest": "",
+   "focus": "box:focus-visible",
+   "dense": "optional: inside [data-size=\"dense\"]: less room; the letters of the code keep their 14 px"
+  },
+  "events": {},
+  "types": {},
+  "keys": {
+   "Tab": "to the box, and past it",
+   "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "scroll the box that has the focus (native)"
+  },
+  "rule": "the text is never changed: no element is made in it, and a word is marked with a range of the CSS Custom Highlight API, by one of five kinds: comment, string, number, keyword, name. The numbers are drawn from an attribute, so no one copies, finds or hears them. A code of more than 200,000 letters stays plain. With no script, or in a browser with no such API, it is plain and reads as before",
+  "sets": [
+   "data-lines on the element numbers",
+   "ranges in CSS.highlights, under the names a-source-<kind>"
+  ],
+  "controlled": "nothing to draw",
+  "front_draws": [
+   "a ground for the box, and each kind of word at 4.5:1 or more on it",
+   "all words plain and readable with forced colours",
+   "a focus mark with 3:1 against the ground"
+  ],
+  "library_never": [
+   "changes the text",
+   "wraps a line",
+   "copies: the part copy does"
+  ]
+ },
+ "guide": {
+  "part": "code-block",
+  "is": "A piece of code with colours, which a person reads and copies.",
+  "use_when": [
+   {
+    "say": "a page shows the markup or the script that a person takes into their own",
+    "seen": "docs/plans/ar-31/README.md, The cases: the documentation of a library"
+   },
+   {
+    "say": "a person is told to run a command",
+    "seen": "docs/plans/ar-31/README.md, The cases: the steps of an install"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the text to copy is words and no code, as a prompt or a coupon",
+    "instead": "copy",
+    "why": "words wrap, and code does not"
+   },
+   {
+    "say": "the code is one word in a sentence",
+    "instead": "none",
+    "why": "a box for one word cuts the sentence in two"
+   },
+   {
+    "say": "a person changes the code",
+    "instead": "native:textarea",
+    "why": "this box only shows: it is no editor"
+   }
+  ],
+  "app_gives": [
+   "the code as text inside the element code, with the signs of HTML escaped as for any text",
+   "data-language, when the code is of a language that it knows",
+   "a label of the box that says what is in it: a screen reader reads it when the box gets the focus",
+   "the part copy round it, when a person takes the code with them",
+   "after it writes data-language or data-numbers anew: sync(part)"
+  ],
+  "words": [
+   "the name is the file or the thing: \"greet.js\", \"Command\"",
+   "the button says what it copies: \"Copy code\""
+  ],
+  "examples": [
+   {
+    "name": "a command",
+    "good": true,
+    "markup": "code-block.shell.html",
+    "why": "the text is there to read and to select, with no script too"
+   },
+   {
+    "name": "a picture of code",
+    "good": false,
+    "markup": "code-block.bad-picture.html",
+    "why": "nobody can copy it, search it or hear it, and it does not grow with the letters"
+   }
+  ],
+  "access": [
+   "a screen reader reads the code as it is written, with no numbers between",
+   "a person with a keyboard comes to the box and scrolls it without a mouse",
+   "a colour says nothing that the words do not say"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "it is no parser: it knows enough to colour an example, and where it is not sure the word stays plain. In shell a variable has no colour; in JavaScript there is no JSX",
+   "Firefox before 140 and Safari before 17.2 show the code plain",
+   "only tried in Chromium",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "copy"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "8a1fa89a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a command",
+   "good": true,
+   "page": "try/code-block.shell.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/code-block.css\">\n\n<figure data-part=\"code-block\" data-el=\"code-block\" data-language=\"sh\">\n<pre data-el=\"box\" dir=\"ltr\" tabindex=\"0\" role=\"group\" aria-label=\"Command\"><code data-el=\"text\">npm install   # once, after a copy of the project\nnpm test</code></pre>\n</figure>\n\n<script type=\"module\">\nimport './lib/code-block.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "a picture of code",
+   "good": false,
+   "page": "try/code-block.bad-picture.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/code-block.css\">\n\n<figure data-part=\"code-block\" data-el=\"code-block\">\n<pre data-el=\"box\"><img data-el=\"text\" src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" alt=\"Code\"></pre>\n</figure>\n\n<script type=\"module\">\nimport './lib/code-block.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"copy\" data-el=\"copy\">\n<figure data-part=\"code-block\" data-el=\"code-block\" data-language=\"js\" data-numbers>\n<figcaption data-el=\"name\">hi.js</figcaption>\n<pre data-el=\"box\" dir=\"ltr\" tabindex=\"0\" role=\"group\" aria-label=\"Code, hi.js\"><span data-el=\"numbers\" aria-hidden=\"true\"></span><code data-el=\"text\">// greet by name\nfunction hi(n) {\n  return `Hi, ${n}`;\n}\nhi('Pedro'); // 1\n</code></pre>\n</figure>\n<button type=\"button\" data-el=\"button\">Copy code</button>\n<span data-el=\"said\" role=\"status\"></span>\n</div>"
+}

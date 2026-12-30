@@ -1,0 +1,16 @@
+/* scifi, the step grid: a step at rest is four thin corners. On, it is a tint with bars under a bright edge. The step that plays now is red, full when it is on and open when it is off, and a hand of white stands over it.
+   From the parts of this look: ../components.css, "Tabs" (two lines, and the bars between them), "Pager" (the hand). */
+.sg-name { font-size: 13px; font-weight: 550; text-transform: uppercase; letter-spacing: .05em; color: var(--hi); }
+.sg-step { background: none; color: var(--hi); font: 550 14px/1 var(--face); isolation: isolate; }
+.sg-step::before { content: ""; position: absolute; z-index: -1; inset: 4px 2.500px; border: 1px solid var(--rest); mask: conic-gradient(at 9px 9px, transparent 75%, #000 0) 0 0 / calc(100% - 9px) calc(100% - 9px); }
+.sg-step[data-first]::before { border-width: 2px; }
+.sg-step[data-now]::before { border: solid var(--live); border-width: 4px 0; background: var(--ember); mask: none; }
+/* on: a bright edge, and bars on a tint. A number stands on clear ground */
+.sg-step[aria-pressed="true"]::before { --free: linear-gradient(transparent, transparent); border: 0; mask: none; background: var(--free) 50% calc(50% + 4px) / 24px 20px no-repeat, linear-gradient(var(--val), var(--val)) 0 0 / 100% 5px no-repeat, repeating-linear-gradient(90deg, var(--soft) 0 4px, transparent 4px 8px) 0 100% / 100% calc(100% - 9px) no-repeat, linear-gradient(var(--lit), var(--lit)) 0 100% / 100% calc(100% - 9px) no-repeat; }
+.sg-step[aria-pressed="true"]:not(:empty) { padding-top: 8px; } .sg-step[aria-pressed="true"]:not(:empty)::before { --free: linear-gradient(var(--air), var(--air)); }
+/* on and now: full */
+.sg-step[aria-pressed="true"][data-now] { color: var(--air); } .sg-step[aria-pressed="true"][data-now]::before { background: var(--live); box-shadow: 0 0 10px 1px var(--halo); }
+.sg-step[data-now]::after { content: ""; position: absolute; left: calc(50% - 6px); top: 0; border: 6px solid transparent; border-top: 9px solid var(--hi); border-bottom: 0; }
+.sg-step[data-down]::before { inset: 8px 5px; border-color: var(--live); }
+.sg-step:focus-visible { outline: 2px solid var(--hi); outline-offset: -1px; }
+.sg-step:disabled, .sg[aria-disabled="true"] .sg-step { opacity: .4; cursor: default; }

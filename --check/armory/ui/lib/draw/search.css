@@ -1,0 +1,9 @@
+/* The default drawing of a search: the field, with a lens at its beginning and the cross that empties it at its end. */
+/* the lens stands at the edge, so the mark of the focus is further out in a look with no box, and the name clear of it */
+[data-part="search"] > [data-el="label"] { margin-bottom: 5px; }
+[data-part="search"] > [data-el="input"] { padding-inline: calc(var(--a-field-pad) + calc((26 - 5 * var(--a-dense)) * var(--a-unit))) var(--a-hit); }
+[data-part="search"]::before { content: ""; grid-area: 2 / 1; place-self: center start; z-index: 1; width: 16px; height: 16px; margin-inline-start: var(--a-field-pad); background: currentColor; clip-path: var(--a-sign-lens); transform: scale(calc(1 - .1875 * var(--a-dense))); transform-origin: 0 50%; pointer-events: none; }
+[data-part="search"]:dir(rtl)::before { transform-origin: 100% 50%; } [data-part="search"]:has(> [data-el="input"]:disabled)::before, [data-part="search"] > [data-el="input"]:disabled ~ [data-el="clear"] { opacity: var(--a-off-field); }
+[data-part="search"] > [data-el="clear"] { grid-area: 2 / 1; place-self: center end; z-index: 1; --sign: var(--a-sign-cross); --sign-size: calc(12px - 2px * var(--a-dense)); }
+[data-part="search"]:has(> [data-el="input"][aria-invalid="true"])::before { background: var(--a-on-field-wrong); }
+@media (forced-colors: active) { [data-part="search"]::before { forced-color-adjust: none; background: CanvasText; } }

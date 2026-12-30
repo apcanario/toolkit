@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme: a button that remembers</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+:root { color-scheme: light dark; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+</style>
+
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* a browser that keeps nothing */ }</script>
+<button type="button" id="mode" data-part="theme" data-el="theme">Switch theme</button>
+
+<script type="module">
+import './lib/theme.js';
+import { mount } from './lib/core.js';
+
+document.getElementById('mode').addEventListener('partchange', e => { try { localStorage.setItem('theme', e.detail.value); } catch { /* the same */ } });
+mount(document);
+</script>
+</body>
+</html>

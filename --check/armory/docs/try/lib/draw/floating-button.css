@@ -1,0 +1,13 @@
+/* The default drawing of a floating button: the loud button of the theme, one size larger, with its sign. It is flat. A line in the colour of the page goes round it, so what lies under it ends before it, and no shade says that it floats. */
+[data-part="floating-button"] { --floating-high: calc((56 - 12 * var(--a-dense)) * var(--a-unit)); --floating-gap: calc((10 - 2 * var(--a-dense)) * var(--a-unit)); border-radius: var(--a-corner-control); box-shadow: 0 0 0 3px var(--a-ground); }
+[data-part="floating-button"] > [data-part="button"] { gap: 0; max-width: 100%; min-width: var(--floating-high); min-height: var(--floating-high); padding: 0 calc((20 - 6 * var(--a-dense)) * var(--a-unit)); box-shadow: none; white-space: nowrap; }
+[data-part="floating-button"] > [data-sign="plus"] { --sign: var(--a-sign-plus); }
+[data-part="floating-button"] > [data-part="button"]::before { background: var(--a-mark-main); transition: rotate var(--a-fast) var(--a-ease); }
+[data-part="floating-button"] [data-el="words"] { margin-inline-start: var(--floating-gap); }
+/* the words went: the sign stands in the middle */
+[data-part="floating-button"][data-small] > [data-part="button"] { width: var(--floating-high); padding: 0; } [data-part="floating-button"][data-small] [data-el="words"] { margin: 0; }
+/* on the tone of a press the sign has the ink of the words. While the menu is open the plus is a cross: the same button closes it */
+[data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"]) { --tint: none; --fill: var(--a-full); --on-fill: var(--a-on-full); } [data-part="floating-button"] > [data-part="button"]:is(:active, [aria-expanded="true"])::before { background: currentColor; }
+[data-part="floating-button"] > [data-sign="plus"][aria-expanded="true"]::before { rotate: 45deg; }
+@media (prefers-reduced-motion: reduce) { [data-part="floating-button"] > [data-part="button"]::before { transition: none; } }
+@media (forced-colors: active) { [data-part="floating-button"] > [data-part="button"]::before { background: ButtonText; } }

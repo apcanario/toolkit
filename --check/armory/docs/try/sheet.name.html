@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet: one word to change</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<button type="button" data-part="button" data-el="opener" data-opens="list">Name the list</button>
+<dialog id="list" data-part="sheet" data-el="sheet">
+<h2 data-el="heading">Name of the list</h2>
+<button type="button" data-part="button" data-el="close">Done</button>
+<div data-el="body">
+<p data-el="text">It stands over the list, on each phone that has it.</p>
+<label data-el="label" for="name">Name</label>
+<input data-el="field" id="name" type="text" value="Saturday market" autocomplete="off">
+</div>
+</dialog>
+<p id="said">The list is “Saturday market”.</p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/sheet.js';
+import { mount } from './lib/core.js';
+
+const sheet = document.querySelector('[data-part="sheet"]'), said = document.querySelector('#said');
+// Done, a tap beside it and the way back: each of them ends in `close`, so what was typed is kept
+sheet.addEventListener('close', () => { said.textContent = `The list is “${document.querySelector('[data-el="field"]').value.trim() || 'No name'}”.`; });
+mount(document);
+</script>
+</body>
+</html>

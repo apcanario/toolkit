@@ -1,0 +1,9 @@
+/* rstr, the bands: one pole of strips from the head at the top to the foot, the lowest note. At rest it is a sheet with no ink. What sounds is printed, and when the hit is over its ink rolls out again. The name of a note is on a plate of the
+   machine, so it is as clear with each seed. The strips: ../front.js. */
+.x-strip { --bands-pad: 0px; --bands-gap: 2px; width: 100%; height: 100%; box-shadow: 0 0 0 1px var(--hair); }
+.x-band { display: flex; align-items: center; width: 100%; padding: 0 8px; overflow: hidden; background: var(--inner); }
+.x-band .sheet { position: absolute; inset: 0; --of: 1; box-shadow: none; } .x-band:not([data-hit]) .wet { transform: translateY(-101px); } .x-band:not([data-hit]) .dry { transform: none; } .x-band[data-hit] :is(.wet, .dry) { transition: none; }
+.x-chip { position: relative; display: flex; align-items: baseline; gap: 2px; padding: 5px 10px 6px; border-radius: 9px; background: var(--plate); font: 700 17px/18px var(--sans); } .x-band:last-child .x-chip { font-size: 24px; line-height: 26px; } .x-oct { font: 400 13px/1 var(--caption); }
+.x-band[data-hit]::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--main); box-shadow: inset 0 0 0 1.5px var(--on-main); } .x-band[data-hit="app"]::after { border: 0; box-shadow: none; }
+.x-band[data-down] .x-chip { background: var(--main); color: var(--on-main); } .x-band:focus-visible { outline: 0; } .x-band:focus-visible .x-chip { outline: 2.5px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 7px var(--plate); }
+.x-band:disabled { cursor: default; } .x-band:disabled .sheet { opacity: .4; } .x-band:disabled .x-chip { color: var(--off); }

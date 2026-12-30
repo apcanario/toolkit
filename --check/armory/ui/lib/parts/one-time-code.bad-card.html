@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/one-time-code.css">
+<style>[data-el="cells"] { gap: 2px } [data-el="cell"] { display: grid; place-items: center; min-height: 40px; border: 1px solid } [data-el="cell"][data-now] { outline: 2px solid }</style>
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="card">Number of your card</label>
+<div data-part="one-time-code" data-el="one-time-code">
+<input data-el="input" id="card" name="card" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="16" pattern="[0-9]{16}" required>
+<span data-el="cells" aria-hidden="true"><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span><span data-el="cell"></span></span>
+</div>
+<p data-el="error" hidden>Write all 16 digits</p>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/one-time-code.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

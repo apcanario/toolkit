@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail reader: three pages of a cookbook</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/trail-reader.css">
+<style>body { margin: 0; font: 16px/1.5 system-ui, sans-serif; } button { border: 1px solid; border-radius: 6px; background: none; color: inherit; font: inherit; } :focus-visible { outline: 3px solid; outline-offset: 2px; } [data-el="beside"] { padding: 8px 12px; } [data-el="beside"] button { display: block; width: 100%; min-height: 44px; margin-bottom: 6px; } aside { border: 1px solid; background: Canvas; } [data-el="back"]::before { content: "\2190"; } [data-el="back"][aria-disabled="true"]::before { content: "\00B7"; } [data-el="close"]::before { content: "\00D7"; } h1 { font-size: 24px; line-height: 1.2; } [data-el="stage"] { box-sizing: border-box; }</style>
+
+<div style="height: 480px">
+<div data-el="stage">
+<div data-el="beside">
+<button type="button" value="bread">White bread</button>
+<button type="button" value="leaven">Leaven</button>
+<button type="button" value="oven">The oven</button>
+</div>
+<aside data-part="trail-reader" data-el="trail-reader" aria-label="Page" hidden>
+<header data-el="top"><button data-el="back" type="button" aria-label="Back" aria-disabled="true"></button><span data-el="kind"></span><button data-el="close" type="button" aria-label="Close"></button></header>
+<p data-el="told" role="status"></p>
+<div data-el="body" tabindex="0"></div>
+</aside>
+</div>
+</div>
+
+<template id="bread"><h1>White bread</h1><p>Begin with the <a href="#leaven" data-el="link">leaven</a>, a day before.</p><p>Mix flour, water and the leaven, and leave it alone for an hour.</p><p>Bake it in the hot <a href="#oven" data-el="link">oven</a>, with a lid.</p></template>
+<template id="leaven"><h1>Leaven</h1><p>Equal parts of water and flour, in a jar. Feed it each day.</p><p>After a week it is strong enough for a <a href="#bread" data-el="link">white bread</a>.</p></template>
+<template id="oven"><h1>The oven</h1><p>Heat it for 45 minutes with the pot in it.</p></template>
+
+<script type="module">
+import { fill, open } from './lib/instruments/trail-reader.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const reader = document.querySelector('[data-part="trail-reader"]');
+// a page is a <template> with the id that its links have. With no name given, its first heading is the name
+fill(reader, { draw(id, page) { page.append(document.getElementById(id).content.cloneNode(true)); } });
+// a page that is open from the start takes no focus
+open(reader, 'bread', { quiet: true });
+document.querySelector('[data-el="beside"]').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (button) open(reader, button.value, { opener: button });
+});
+</script>
+</body>
+</html>

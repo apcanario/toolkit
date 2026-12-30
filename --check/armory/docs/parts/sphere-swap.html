@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Sphere swap · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="sphere-swap.md">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../looks/minimal/page.css">
+<script src="../js/play.js" defer></script>
+</head>
+<body>
+<header class="top" data-part="top-bar" data-el="top-bar"><a class="skip" data-el="skip" href="#main">To the text</a><button type="button" class="opener" data-el="opener" popovertarget="menu-of-site" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 4.5h16M2 10h16M2 15.5h16" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><a class="home" data-el="name" href="../index.html">armory</a><form class="find" id="find" role="search" action="../which.html" data-from="../"><div data-part="field" data-el="field"><label data-el="label" for="query"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 13l5 5M2.5 8.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></label><input data-el="input" id="query" type="search" placeholder="A name, a need or a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-keyshortcuts="/"></div><div class="answers"><p id="found-now" role="status"></p><ul id="results" class="results"></ul></div></form></header>
+<div class="page">
+<nav class="side" id="menu-of-site" data-part="side-nav" data-el="side-nav" data-side="(min-width: 1000px)" popover aria-label="Menu"><button type="button" data-el="close">Close</button><ul data-el="list"><li data-el="group"><button type="button" data-el="head" aria-expanded="false" aria-controls="of-get-started">Get started</button><div data-el="body" id="of-get-started"><ul data-el="list"><li data-el="entry"><a data-el="link" href="../install.html">Install</a></li><li data-el="entry"><a data-el="link" href="../first-component.html">First component</a></li><li data-el="entry"><a data-el="link" href="../frameworks.html">Use in a framework</a></li></ul></div></li><li data-el="group"><button type="button" data-el="head" aria-expanded="true" aria-controls="of-components">Components</button><div data-el="body" id="of-components"><ul data-el="list"><li data-el="entry"><a data-el="link" href="../components.html">All components</a></li><li data-el="entry"><a data-el="link" href="../which.html">Choose a component</a></li></ul><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-actions">Actions <small>12</small></button></h2><ul data-el="body" id="of-actions"><li data-el="entry"><a data-el="link" href="../parts/button.html">Button</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/button-group.html">Button group</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/copy.html">Copy</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/danger.html">Danger</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/floating-button.html">Floating button</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/long-press.html">Long press</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/menu.html">Menu</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/menu-bar.html">Menu bar</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/right-click.html">Right click</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/split-button.html">Split button</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/toolbar.html">Toolbar</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/undo.html">Undo</a><span class="sign progress">In progress</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-inputs">Inputs and selection <small>38</small></button></h2><ul data-el="body" id="of-inputs"><li data-el="entry"><a data-el="link" href="../parts/any-colour.html">Any colour</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/at-name.html">At name</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/checkbox.html">Checkbox</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/choice.html">Choice</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/combobox.html">Combobox</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/date.html">Date</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/date-range.html">Date range</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/dial.html">Dial</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/edit-in-place.html">Edit in place</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/facets.html">Facets</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/field.html">Field</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/field-extras.html">Field extras</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/filter-rail.html">Filter rail</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/find-all.html">Find all</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/form.html">Form</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/form-steps.html">Form steps</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/language.html">Language</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/month.html">Month</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/multiselect.html">Multiselect</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/number-field.html">Number field</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/one-time-code.html">One time code</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/pick-in-levels.html">Pick in levels</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/queued-switch.html">Queued switch</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/radio.html">Radio</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/range-slider.html">Range slider</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/search.html">Search</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/select.html">Select</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/signature.html">Signature</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/slider.html">Slider</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/stars.html">Stars</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/switch.html">Switch</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/switch-field.html">Switch field</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/tag-field.html">Tag field</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/text-editor.html">Text editor</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/theme.html">Theme</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/time-field.html">Time field</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/two-lists.html">Two lists</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/upload.html">Upload</a><span class="sign progress">In progress</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-navigation">Navigation <small>17</small></button></h2><ul data-el="body" id="of-navigation"><li data-el="entry"><a data-el="link" href="../parts/breadcrumbs.html">Breadcrumbs</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/commands.html">Commands</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/contents.html">Contents</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/continue.html">Continue</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/doors.html">Doors</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/drawer.html">Drawer</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/foot-bar.html">Foot bar</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/link.html">Link</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/many-tabs.html">Many tabs</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/pager.html">Pager</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/pagination.html">Pagination</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/product-menu.html">Product menu</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/side-nav.html">Side nav</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/skip-link.html">Skip link</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/tabs.html">Tabs</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/top-bar.html">Top bar</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/trail-reader.html">Trail reader</a><span class="sign update">Needs an update</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-layout">Layout and overlays <small>17</small></button></h2><ul data-el="body" id="of-layout"><li data-el="entry"><a data-el="link" href="../parts/card.html">Card</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/dialog.html">Dialog</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/disclosure.html">Disclosure</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/fit.html">Fit</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/help-button.html">Help button</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/hidden-controls.html">Hidden controls</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/page-head.html">Page head</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/picked-card.html">Picked card</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/popover.html">Popover</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/sheet.html">Sheet</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/side-panel.html">Side panel</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/small-question.html">Small question</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/tiles.html">Tiles</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/tooltip.html">Tooltip</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/tour.html">Tour</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/two-panes.html">Two panes</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/wide.html">Wide</a><span class="sign done">Done</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-lists">Lists and data <small>35</small></button></h2><ul data-el="body" id="of-lists"><li data-el="entry"><a data-el="link" href="../parts/act-on-many.html">Act on many</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/cells-to-edit.html">Cells to edit</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/chart.html">Chart</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/comments.html">Comments</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/cut-words.html">Cut words</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/edit-list.html">Edit list</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/file-preview.html">File preview</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/filter-rules.html">Filter rules</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/grouped-list.html">Grouped list</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/history.html">History</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/huge-table.html">Huge table</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/large-number.html">Large number</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/line-in-place.html">Line in place</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/list-to-select.html">List to select</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/move-by-hand.html">Move by hand</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/open-rows.html">Open rows</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/own-columns.html">Own columns</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/page-strip.html">Page strip</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/person.html">Person</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/pick-rows.html">Pick rows</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/plan.html">Plan</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/record-facts.html">Record facts</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/role-rows.html">Role rows</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/row.html">Row</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/sphere.html">Sphere</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/sphere-swap.html" aria-current="page" aria-expanded="true" aria-controls="places-sphere-swap">Sphere swap</a><span class="sign done">Done</span><ul id="places-sphere-swap"><li><a href="#the-part">The component</a></li><li><a href="#build-with-ai">Build with AI</a></li><li><a href="#install">Install</a></li><li><a href="#why-use-it">Why use it</a></li><li><a href="#how-to-use-it">How to use it</a></li><li><a href="#get-the-most-out-of-it">Get the most out of it</a></li><li><a href="#keys-and-access">Keys and access</a></li><li><a href="#contract">What it is made of</a></li><li><a href="#looks">Themes</a></li></ul></li><li data-el="entry"><a data-el="link" href="../parts/table.html">Table</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/table-bar.html">Table bar</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/table-in-levels.html">Table in levels</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/tag.html">Tag</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/task-cards.html">Task cards</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/thread.html">Thread</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/tick-row.html">Tick row</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/tree.html">Tree</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/work-table.html">Work table</a><span class="sign progress">In progress</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-feedback">Feedback and status <small>18</small></button></h2><ul data-el="body" id="of-feedback"><li data-el="entry"><a data-el="link" href="../parts/alert.html">Alert</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/app-message.html">App message</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/breath-ring.html">Breath ring</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/count.html">Count</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/error-page.html">Error page</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/grey-forms.html">Grey forms</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/ladder.html">Ladder</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/message-to-close.html">Message to close</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/meter.html">Meter</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/nothing-here.html">Nothing here</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/old-notes.html">Old notes</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/progress.html">Progress</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/several-notes.html">Several notes</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/state.html">State</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/toast.html">Toast</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/used-space.html">Used space</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/waiting.html">Waiting</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/work-steps.html">Work steps</a><span class="sign done">Done</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-reading">Reading and media <small>16</small></button></h2><ul data-el="body" id="of-reading"><li data-el="entry"><a data-el="link" href="../parts/cited-answer.html">Cited answer</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/code-block.html">Code block</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/compare.html">Compare</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/film.html">Film</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/gallery.html">Gallery</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/glossary.html">Glossary</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/handles.html">Handles</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/large-picture.html">Large picture</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/machine-mark.html">Machine mark</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/picture-dictionary.html">Picture dictionary</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/picture-row.html">Picture row</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/qr-code.html">Qr code</a><span class="sign progress">In progress</span></li><li data-el="entry"><a data-el="link" href="../parts/questions.html">Questions</a><span class="sign update">Needs an update</span></li><li data-el="entry"><a data-el="link" href="../parts/reader.html">Reader</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/scenes.html">Scenes</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/stage.html">Stage</a><span class="sign progress">In progress</span></li></ul></section><section data-el="group"><h2><button type="button" data-el="head" aria-expanded="true" aria-controls="of-music">Music <small>7</small></button></h2><ul data-el="body" id="of-music"><li data-el="entry"><a data-el="link" href="../parts/bands.html">Bands</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/bloom.html">Bloom</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/handpan.html">Handpan</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/radar.html">Radar</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/step-grid.html">Step grid</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/strip.html">Strip</a><span class="sign done">Done</span></li><li data-el="entry"><a data-el="link" href="../parts/touch-pad.html">Touch pad</a><span class="sign done">Done</span></li></ul></section></div></li><li data-el="group"><button type="button" data-el="head" aria-expanded="false" aria-controls="of-themes">Themes</button><div data-el="body" id="of-themes"><ul data-el="list"><li data-el="entry"><a data-el="link" href="../themes.html">Take a theme</a></li><li data-el="entry"><a data-el="link" href="../make-a-look.html">Make a theme</a></li><li data-el="entry"><a data-el="link" href="../make-your-kit.html">Make your kit</a></li><li data-el="entry"><a data-el="link" href="../foundations.html">Foundations</a></li></ul></div></li><li data-el="entry"><a data-el="link" href="../build-with-ai.html">Build with AI</a></li><li data-el="entry"><a data-el="link" href="../changes.html">Changelog</a></li><li data-el="entry"><a data-el="link" href="https://github.com/apcanario/armory">GitHub</a></li></ul></nav><script>try { for (const [id, open] of Object.entries(JSON.parse(sessionStorage.getItem('library menu')) ?? {})) document.querySelector(`.side [aria-controls="${id}"]`)?.setAttribute('aria-expanded', open); } catch { /* private: all is as it comes */ }</script>
+<main id="main" tabindex="-1">
+<p class="in"><a href="../components.html#lists-and-data">Lists and data</a></p>
+<div class="title"><h1 id="sphere-swap">Sphere swap</h1>
+<p><span class="sign done">Done</span></p></div>
+<p class="is">Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.</p>
+<p class="means">It works, each theme draws it, and no change is planned.</p>
+<h2 id="the-part">The component</h2>
+<section class="example"><h3 id="a-garden-and-a-kitchen">A garden and a kitchen</h3>
+<p class="mark"><strong>Good. </strong>Two worlds that have to do with each other: what grows, and what is cooked from it. The data stands in the markup, so it works when it is copied.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><button type="button" data-part="button" class="copy first" data-of="sphere-swap.worlds.html">Copy a whole page</button><a href="../try/sphere-swap.worlds.html">Open it alone</a></figcaption><iframe src="../try/sphere-swap.worlds.html" title="Live: a garden and a kitchen" height="380"></iframe><p class="left" role="status"></p></figure>
+<figure class="code long"><figcaption><span>sphere-swap.worlds.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: sphere-swap.worlds.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="sphere-swap.worlds.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/instruments.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/sphere.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/sphere-swap.css"&gt;
+
+&lt;div style="height: 480px"&gt;
+&lt;div data-part="sphere-swap" data-el="sphere-swap"&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="garden" aria-label="Garden"&gt;
+&lt;p data-el="title"&gt;Garden&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a plant&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;script type="application/json" data-el="data"&gt;
+{
+ "points": [
+  {"id": "oak", "name": "Oak", "group": "trees", "named": true},
+  {"id": "apple", "name": "Apple", "group": "trees", "named": true},
+  {"id": "cherry", "name": "Cherry", "group": "trees", "named": true},
+  {"id": "hazel", "name": "Hazel", "group": "trees", "named": true},
+  {"id": "plum", "name": "Plum", "group": "trees", "named": true},
+  {"id": "linden", "name": "Linden", "group": "trees", "named": true},
+  {"id": "thyme", "name": "Thyme", "group": "herbs", "named": true},
+  {"id": "sage", "name": "Sage", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "mint", "name": "Mint", "group": "herbs", "named": true},
+  {"id": "dill", "name": "Dill", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "fennel", "name": "Fennel", "group": "herbs", "named": true},
+  {"id": "chive", "name": "Chive", "group": "herbs", "named": true},
+  {"id": "beet", "name": "Beet", "group": "roots", "named": true},
+  {"id": "carrot", "name": "Carrot", "group": "roots", "named": true},
+  {"id": "leek", "name": "Leek", "group": "roots", "named": true},
+  {"id": "garlic", "name": "Garlic", "group": "roots", "named": true},
+  {"id": "radish", "name": "Radish", "group": "roots", "named": true},
+  {"id": "onion", "name": "Onion", "group": "roots", "named": true}
+ ],
+ "links": [
+  ["oak", "thyme", 3, "shades"],
+  ["apple", "mint", 4, "shades"],
+  ["garlic", "apple", 5, "guards"],
+  ["chive", "carrot", 4, "guards"],
+  ["dill", "plum", 2, "feeds"],
+  ["hazel", "leek", 2, "shades"],
+  ["fennel", "cherry", 3, "feeds"],
+  ["onion", "beet", 3, "helps"],
+  ["sage", "carrot", 4, "guards"],
+  ["linden", "radish", 2, "shades"]
+ ],
+ "groups": [{"id": "trees", "name": "Trees", "role": 1}, {"id": "herbs", "name": "Herbs", "role": 2}, {"id": "roots", "name": "Roots", "role": 3}],
+ "words": {"states": {"full": "grown", "ring": "planned"}}
+}
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="kitchen" aria-label="Kitchen"&gt;
+&lt;p data-el="title"&gt;Kitchen&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a dish&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;script type="application/json" data-el="data"&gt;
+{
+ "points": [
+  {"id": "leek-soup", "name": "Leek soup", "group": "soups", "named": true},
+  {"id": "beet-soup", "name": "Beet soup", "group": "soups", "named": true},
+  {"id": "onion-soup", "name": "Onion soup", "group": "soups", "named": true},
+  {"id": "broth", "name": "Broth", "group": "soups", "named": true},
+  {"id": "apple-pie", "name": "Apple pie", "group": "pies", "named": true},
+  {"id": "plum-tart", "name": "Plum tart", "group": "pies", "named": true},
+  {"id": "onion-pie", "name": "Onion pie", "group": "pies", "named": true},
+  {"id": "cherry-tart", "name": "Cherry tart", "group": "pies", "named": true},
+  {"id": "mint-tea", "name": "Mint tea", "group": "drinks", "named": true},
+  {"id": "linden-tea", "name": "Linden tea", "group": "drinks", "named": true},
+  {"id": "apple-juice", "name": "Apple juice", "group": "drinks", "named": true},
+  {"id": "sage-tea", "name": "Sage tea", "group": "drinks", "named": true}
+ ],
+ "links": [
+  ["leek-soup", "broth", 5, "made from"],
+  ["beet-soup", "broth", 4, "made from"],
+  ["onion-soup", "broth", 4, "made from"],
+  ["apple-pie", "mint-tea", 3, "goes with"],
+  ["plum-tart", "linden-tea", 2, "goes with"],
+  ["onion-pie", "onion-soup", 2, "after"],
+  ["apple-pie", "apple-juice", 2, "goes with"],
+  ["cherry-tart", "sage-tea", 1, "goes with"]
+ ],
+ "groups": [{"id": "soups", "name": "Soups", "role": 1}, {"id": "pies", "name": "Pies", "role": 2}, {"id": "drinks", "name": "Drinks", "role": 3}]
+}
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;button data-el="swap" type="button"&gt;&lt;span data-el="to"&gt;Kitchen&lt;/span&gt;&lt;/button&gt;
+&lt;p data-el="said" role="status"&gt;Garden&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import './lib/instruments/sphere.js';
+import './lib/instruments/sphere-swap.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+&lt;/script&gt;</code></pre><button type="button" class="more" aria-expanded="false">Show all, 110 lines</button></figure></div></section>
+<h2 id="build-with-ai">Build with AI</h2>
+<p>Give your AI this address and tell it what you want.</p>
+<div class="ask-ai"><figure class="code"><figcaption><span></span><button type="button" data-part="button" class="copy" aria-label="Copy: The code">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="The code"><code>Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Sphere swap from armory to build: [what you want]</code></pre></figure></div>
+<h2 id="install">Install</h2>
+<p>In the folder of your app, with Git and Python 3.9 or newer. The files come into <code>lib/</code> with a lock that names their commit. Sphere comes too: the examples have it. Name all components of your app in one call. With <code>--look minimal</code>, or another theme to take, its drawing comes too, into <code>lib/look/</code>.</p>
+<figure class="code"><figcaption><span>Install</span><button type="button" data-part="button" class="copy" aria-label="Copy: Install">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Install"><code>git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py sphere-swap sphere --into lib</code></pre></figure>
+<p>Or copy these files by hand into <code>lib/</code>, those of instruments/ into <code>lib/instruments/</code>. Then you have no lock.</p>
+<ul class="files"><li><a href="../try/lib/core.js"><code>core.js</code></a></li><li><a href="../try/lib/art.js"><code>art.js</code></a></li><li><a href="../try/lib/draw/ink.js"><code>draw/ink.js</code></a></li><li><a href="../try/lib/draw/sphere-ink.js"><code>draw/sphere-ink.js</code></a></li><li><a href="../try/lib/instruments/frames.js"><code>instruments/frames.js</code></a></li><li><a href="../try/lib/instruments/sphere-swap.js"><code>instruments/sphere-swap.js</code></a></li><li><a href="../try/lib/instruments/sphere.js"><code>instruments/sphere.js</code></a></li><li><a href="../try/lib/strokes.js"><code>strokes.js</code></a></li><li><a href="../try/lib/lib.css"><code>lib.css</code></a></li><li><a href="../try/lib/instruments/instruments.css"><code>instruments/instruments.css</code></a></li><li><a href="../try/lib/instruments/sphere-swap.css"><code>instruments/sphere-swap.css</code></a></li><li><a href="../try/lib/instruments/sphere.css"><code>instruments/sphere.css</code></a></li></ul>
+<p>Then put an example into an empty page beside <code>lib/</code>, and serve the folder: <code>python3 -m http.server</code>. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: index.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;A page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- the example --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<h2 id="why-use-it">Why use it</h2>
+<div class="two"><div class="use"><h3 id="use-it-when">Use it when</h3>
+<ul><li>There are two worlds of one kind, and a person goes to and fro between them <small>Seen in <a href="https://github.com/apcanario/toolkit/blob/main/docs/plans/i8/cases.md">cases.md</a>, swap 1: two worlds, each found as it was left</small></li></ul></div>
+<div class="not"><h3 id="not-when">Not when</h3>
+<ul><li><p>There are three worlds or more</p>
+<p class="then"><strong>Then: <a href="../parts/tabs.html">Tabs</a></strong>. One corner holds one ball. Tabs name all of them.</p></li><li><p>The two are to be compared point for point</p>
+<p class="then"><strong>Then: Nothing here</strong>. One of them is always small. Two balls beside each other do it, on a wide page.</p></li><li><p>One of the two has no links and no groups</p>
+<p class="then"><strong>Then: <a href="../parts/tabs.html">Tabs</a></strong>. Only a ball can wait as a small ball.</p></li></ul></div></div>
+<h2 id="how-to-use-it">How to use it</h2>
+<h3 id="your-app-gives">Your app gives</h3>
+<ul><li>Two sets of data, and a call that fills each of the two spheres</li><li>A name for each world (<code>aria-label</code>), and a <code>data-value</code></li><li>The words of the button, when they are not English</li><li>A listener, when something beside the ball belongs to one world only</li></ul>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">The markup alone, with no script</summary><div data-el="body"><figure class="code long"><figcaption><span>sphere-swap.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: sphere-swap.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="sphere-swap.html"><code>&lt;div data-part="sphere-swap" data-el="sphere-swap"&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="garden" aria-label="Garden"&gt;
+&lt;p data-el="title"&gt;Garden&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a plant&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="kitchen" aria-label="Kitchen"&gt;
+&lt;p data-el="title"&gt;Kitchen&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a dish&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;button data-el="swap" type="button"&gt;&lt;span data-el="to"&gt;Kitchen&lt;/span&gt;&lt;/button&gt;
+&lt;p data-el="said" role="status"&gt;Garden&lt;/p&gt;
+&lt;/div&gt;</code></pre><button type="button" class="more" aria-expanded="false">Show all, 28 lines</button></figure></div></details>
+<h2 id="get-the-most-out-of-it">Get the most out of it</h2>
+<div class="two"><div><h3 id="words">Words</h3>
+<ul><li>The name of a world has up to 12 letters: it stands under a ball of 52 px</li></ul></div>
+<div><h3 id="limits">Limits</h3>
+<ul><li>Two worlds and no more</li><li>Both worlds are in the page all the time: together 3,000 points are the most</li><li>While the two pass each other nothing in them can be tapped</li><li>Not measured on a real phone</li></ul></div></div>
+<section class="example bad"><h3 id="a-garden-and-its-help">A garden and its help</h3>
+<p class="mark"><strong>Not so. </strong>The second ball holds three texts of help: nobody looks for help in a ball, and a link says it better.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/sphere-swap.bad-help.html">Open it alone</a></figcaption><iframe src="../try/sphere-swap.bad-help.html" title="Live: a garden and its help" loading="lazy" height="380"></iframe><p class="left" role="status"></p></figure>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Show the code</summary><div data-el="body"><figure class="code long"><figcaption><span>sphere-swap.bad-help.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: sphere-swap.bad-help.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="sphere-swap.bad-help.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/instruments.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/sphere.css"&gt;
+&lt;link rel="stylesheet" href="./lib/instruments/sphere-swap.css"&gt;
+
+&lt;div style="height: 480px"&gt;
+&lt;div data-part="sphere-swap" data-el="sphere-swap"&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="garden" aria-label="Garden"&gt;
+&lt;p data-el="title"&gt;Garden&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a plant&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;script type="application/json" data-el="data"&gt;
+{
+ "points": [
+  {"id": "oak", "name": "Oak", "group": "trees", "named": true},
+  {"id": "apple", "name": "Apple", "group": "trees", "named": true},
+  {"id": "cherry", "name": "Cherry", "group": "trees", "named": true},
+  {"id": "hazel", "name": "Hazel", "group": "trees", "named": true},
+  {"id": "plum", "name": "Plum", "group": "trees", "named": true},
+  {"id": "linden", "name": "Linden", "group": "trees", "named": true},
+  {"id": "thyme", "name": "Thyme", "group": "herbs", "named": true},
+  {"id": "sage", "name": "Sage", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "mint", "name": "Mint", "group": "herbs", "named": true},
+  {"id": "dill", "name": "Dill", "group": "herbs", "named": true, "state": "ring"},
+  {"id": "fennel", "name": "Fennel", "group": "herbs", "named": true},
+  {"id": "chive", "name": "Chive", "group": "herbs", "named": true},
+  {"id": "beet", "name": "Beet", "group": "roots", "named": true},
+  {"id": "carrot", "name": "Carrot", "group": "roots", "named": true},
+  {"id": "leek", "name": "Leek", "group": "roots", "named": true},
+  {"id": "garlic", "name": "Garlic", "group": "roots", "named": true},
+  {"id": "radish", "name": "Radish", "group": "roots", "named": true},
+  {"id": "onion", "name": "Onion", "group": "roots", "named": true}
+ ],
+ "links": [
+  ["oak", "thyme", 3, "shades"],
+  ["apple", "mint", 4, "shades"],
+  ["garlic", "apple", 5, "guards"],
+  ["chive", "carrot", 4, "guards"],
+  ["dill", "plum", 2, "feeds"],
+  ["hazel", "leek", 2, "shades"],
+  ["fennel", "cherry", 3, "feeds"],
+  ["onion", "beet", 3, "helps"],
+  ["sage", "carrot", 4, "guards"],
+  ["linden", "radish", 2, "shades"]
+ ],
+ "groups": [{"id": "trees", "name": "Trees", "role": 1}, {"id": "herbs", "name": "Herbs", "role": 2}, {"id": "roots", "name": "Roots", "role": 3}],
+ "words": {"states": {"full": "grown", "ring": "planned"}}
+}
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;div data-part="sphere" data-arcs data-el="sphere" data-value="help" aria-label="Help"&gt;
+&lt;p data-el="title"&gt;Help&lt;/p&gt;
+&lt;p data-el="note"&gt;Tap a text&lt;/p&gt;
+&lt;div data-el="stage"&gt;
+&lt;canvas data-el="ball" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;div data-el="grip"&gt;&lt;/div&gt;
+&lt;div data-el="names" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;i data-el="mark"&gt;&lt;/i&gt;
+&lt;ul data-el="list"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div data-el="groups" hidden&gt;&lt;/div&gt;
+&lt;script type="application/json" data-el="data"&gt;
+{
+ "points": [
+  {"id": 0, "name": "How to plant", "group": "help", "named": true},
+  {"id": 1, "name": "How to water", "group": "help", "named": true},
+  {"id": 2, "name": "Who we are", "group": "help", "named": true}
+ ],
+ "links": [
+
+ ],
+ "groups": [{"id": "help", "name": "Help", "role": 1}]
+}
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;button data-el="swap" type="button"&gt;&lt;span data-el="to"&gt;Help&lt;/span&gt;&lt;/button&gt;
+&lt;p data-el="said" role="status"&gt;Garden&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import './lib/instruments/sphere.js';
+import './lib/instruments/sphere-swap.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+&lt;/script&gt;</code></pre><button type="button" class="more" aria-expanded="false">Show all, 94 lines</button></figure></div></details></div></section>
+<h3 id="beside-it">Beside it</h3>
+<p><a href="../parts/sphere.html">Sphere</a>, <a href="../parts/tabs.html">Tabs</a>, <a href="../parts/picked-card.html">Picked card</a>, <a href="../parts/filter-rail.html">Filter rail</a></p>
+<h2 id="keys-and-access">Keys and access</h2>
+<div class="table pairs" tabindex="0" role="region" aria-label="Key, What it does"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>the large ball, its groups, the button</td></tr><tr><td><code>Enter, Space</code></td><td>on the button: the two change</td></tr></tbody></table></div>
+<div class="table pairs" tabindex="0" role="region" aria-label="Gesture, What it does"><table><thead><tr><th>Gesture</th><th>What it does</th></tr></thead><tbody><tr><td>tap</td><td>on the small ball: the two change. On the way: they turn back. <code>aria-disabled="true"</code> on the button: nothing</td></tr></tbody></table></div>
+<ul><li>The small ball is one button that says where it goes</li><li>Nothing in the small ball is read or reached</li><li>The new world is said one time, when it is there</li><li>With less motion the two change at once</li><li>Not tested: a person who uses it with a screen reader</li></ul>
+<h2 id="contract">What it is made of</h2>
+<div class="views"><div data-part="tabs" data-el="tabs" aria-label="Contract"><button type="button" data-el="tab" value="contract-elements" aria-controls="contract-elements" aria-selected="true">Elements</button><button type="button" data-el="tab" value="contract-states" aria-controls="contract-states" aria-selected="false">States</button><button type="button" data-el="tab" value="contract-events" aria-controls="contract-events" aria-selected="false">Events</button><button type="button" data-el="tab" value="contract-rules" aria-controls="contract-rules" aria-selected="false">Rules</button></div><div data-el="panel" id="contract-elements"><h3 class="view-name">Elements</h3><dl><div><dt>sphere-swap</dt><dd>any element; it is the component, and holds two spheres. <code>data-at</code>: the <code>data-value</code> of the one that is large at the start. <code>data-text="Go to {name}"</code>: what the button says</dd></div><div><dt>sphere</dt><dd>two of them, each with an <code>aria-label</code>, and <code>data-value</code> for the events. Each has all that the component sphere has</dd></div><div><dt>swap</dt><dd>the button over the small ball</dd></div><div><dt>to</dt><dd>in the button: the name of the other world, seen under the small ball</dd></div><div><dt>said</dt><dd>an element with <code>role="status"</code>: it says which one is large, when it is there</dd></div></dl>
+<h4 id="layout">Layout</h4>
+<p><code>sphere-swap.css</code>, the same in each theme. Both spheres lie over the whole component. The small ball is at the foot on the right: a radius of 26 px, and 46 px in a part of 600 px or wider; its target is 60 and 100 px. Its name is under it, 24 px high. No name of the large ball goes there. On their way the balls take two sides, and in the middle they stand beside each other; the last names of the one that goes fade out in the first 40 % of the way, and the other ball can pass over them. A theme draws the ground of the component, the name, and the focus of the button; the balls are those of its sphere</p></div><div data-el="panel" id="contract-states" hidden><h3 class="view-name">States</h3><dl><div><dt>rest</dt><dd><code>data-at</code>: the one that is large</dd></div><div><dt>on the way</dt><dd><code>data-moving</code> on the component; both spheres are inert; <code>--sphere-in</code> on each</dd></div><div><dt>small</dt><dd>inert on that sphere</dd></div><div><dt>in front</dt><dd><code>data-front</code> on that sphere</dd></div></dl></div><div data-el="panel" id="contract-events" hidden><h3 class="view-name">Events</h3><dl><div><dt><code>partchange</code></dt><dd>before the change; <code>preventDefault()</code> keeps it from the screen. { phase: "swap", to, by }: to is the <code>data-value</code> of the one that gets large. by: hand, key. The events of the two spheres go through the component: look at phase</dd></div></dl>
+<h4 id="calls">Calls</h4>
+<dl><div><dt>to(part, value)</dt><dd>this one gets large, with no event. In the middle of a way the two turn round where they are</dd></div><div><dt><code>large(part)</code></dt><dd>the <code>data-value</code> of the one that is large, or on its way to be</dd></div></dl>
+<figure class="code"><figcaption><span></span><button type="button" data-part="button" class="copy" aria-label="Copy: The code, 2">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="The code, 2"><code>import { to, large } from './lib/instruments/sphere-swap.js';</code></pre></figure></div><div data-el="panel" id="contract-rules" hidden><h3 class="view-name">Rules</h3><h4 id="the-library-never">The library never</h4>
+<ul><li>takes the data of a sphere: the app fills each of the two</li><li>changes the turn, the nearness or the choice of a sphere</li><li>draws the small ball in each frame when it stands</li></ul>
+<h4 id="the-library-writes">The library writes</h4>
+<ul><li><code>aria-label</code> on the button</li><li>the words of to and said</li><li>inert and <code>data-front</code> on the spheres</li><li><code>--swap-x</code>, <code>--swap-y</code>, <code>--swap-size</code> on the component</li><li>the event sphereplace to each sphere</li></ul>
+<h4 id="when-your-app-draws-the-state-data-controlled">When your app draws the state (data-controlled)</h4>
+<p><code>data-controlled</code>: a tap and a key only send <code>partchange</code>; the app calls <code>to()</code></p>
+<h4 id="a-look-draws">A theme draws</h4>
+<ul><li>the ground of the component</li><li>the name of the other world, with 4.5:1</li><li>the focus of the button</li></ul></div></div>
+<h3 id="status">Status</h3>
+<dl><div><dt>State</dt><dd><span class="sign done">Done</span></dd></div><div><dt>Since</dt><dd><a href="https://github.com/apcanario/toolkit/commit/0b616dc"><code>0b616dc</code></a>, 2026-12-25</dd></div><div><dt>Tested by a person with a screen reader</dt><dd>Not yet</dd></div></dl>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">In the changelog</summary><div data-el="body"><ul><li>Version 0.3.0 <small>2026-12-26</small></li><li>Version 0.1.0 <small>2026-12-25</small></li></ul></div></details>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Where it comes from</summary><div data-el="body"><p>An app of the same person that is not public: two worlds in one place, the small ball in the corner, the 1.8 s in which they pass each other, the names at the end. New here: the way back from the middle, the two ways that do not touch, the name of the other world, the button for keys and a screen reader</p></div></details>
+<h2 id="looks">Themes</h2>
+<section id="live" class="alone" data-page="sphere-swap" data-css="look" aria-label="Sphere swap, live"><div id="grid" hidden data-mode="light"><template shadowrootmode="open"><link rel="stylesheet" href="../looks/stage.css"><link rel="stylesheet" href="../looks/minimal/look.css" data-look="minimal"><style data-begin>:host, *, *::before, *::after { transition: none !important; }</style><div data-grid></div></template></div><section id="instruments" aria-labelledby="instruments-name"><header><h2 id="instruments-name">Live</h2><button id="sound" type="button" aria-pressed="false">Sound</button></header><div id="played"><h3 class="played-cap" slot="sphere-swap">Sphere swap</h3></div></section><p class="note no-script">This component plays with JavaScript only. All words of this page are here without it.</p><div id="bar"><div id="themes" data-part="choice" aria-label="Theme"><div class="looks" role="group" aria-label="Apps"><button class="switch" type="button" data-el="item" value="esc"><kbd aria-hidden="true">2</kbd><span class="word">esc</span><span class="dots" data-of="esc" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="ram"><kbd aria-hidden="true">3</kbd><span class="word">ram</span><span class="dots" data-of="ram" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="wado"><kbd aria-hidden="true">4</kbd><span class="word">wado</span><span class="dots" data-of="wado" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="rdr"><kbd aria-hidden="true">5</kbd><span class="word">rdr</span><span class="dots" data-of="rdr" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="academy"><kbd aria-hidden="true">6</kbd><span class="word">academy</span><span class="dots" data-of="academy" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="rstr"><kbd aria-hidden="true">7</kbd><span class="word">rstr</span><span class="dots" data-of="rstr" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="rlx"><kbd aria-hidden="true">8</kbd><span class="word">rlx</span><span class="dots" data-of="rlx" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="grv"><kbd aria-hidden="true">9</kbd><span class="word">grv</span><span class="dots" data-of="grv" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="portfolio"><span class="word">portfolio</span><span class="dots" data-of="portfolio" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="rcl"><span class="word">rcl</span><span class="dots" data-of="rcl" aria-hidden="true"><i></i><i></i><i></i></span></button></div><div class="looks" role="group" aria-label="Playground systems"><span id="playground">Playground<span> systems</span></span><button class="switch" type="button" data-el="item" value="minimal"><kbd aria-hidden="true">1</kbd><span class="word">minimal</span><span class="dots" data-of="minimal" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="fantasy"><span class="word">fantasy</span><span class="dots" data-of="fantasy" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="scifi"><span class="word">scifi</span><span class="dots" data-of="scifi" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="eightbit"><span class="word">eightbit</span><span class="dots" data-of="eightbit" aria-hidden="true"><i></i><i></i><i></i></span></button><button class="switch" type="button" data-el="item" value="tube"><span class="word">tube</span><span class="dots" data-of="tube" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div><button id="mode" type="button" data-part="button" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><p id="said" role="status"></p></div><div class="look-foot"><p id="look-line"></p><button type="button" id="all-looks" aria-expanded="false" aria-controls="themes">All 15 themes</button></div></section>
+</main>
+<footer><nav aria-label="Foot"><a href="../index.html">Home</a><a href="../install.html">Get started</a><a href="../components.html">Components</a><a href="../themes.html">Themes</a><a href="../build-with-ai.html">Build with AI</a><a href="../changes.html">Changelog</a></nav><p>Version 0.6.0. Commit <a href="https://github.com/apcanario/toolkit/commit/0d7f63e21c8a8ad865131e0a32ac479729070bd0">0d7f63e</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="sphere-swap.md">This page as Markdown</a>.</p></footer>
+</div>
+</body>
+</html>

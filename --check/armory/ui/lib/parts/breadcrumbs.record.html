@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/breadcrumbs.css">
+<style>
+[data-el="step"] + [data-el="step"]::before { content: "/" / ""; padding: 0 8px; }
+[data-el="link"], [data-el="here"] { line-height: 44px; }
+[data-el="open"] { min-width: 44px; min-height: 44px; }
+</style>
+
+<nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb">
+<ol data-el="path">
+<li data-el="step"><a data-el="link" href="#tern">Tern</a></li>
+<li data-el="step"><button type="button" data-el="open" popovertarget="between" aria-label="2 steps between" aria-expanded="false" data-away>…</button>
+<ol data-el="fold" id="between">
+<li data-el="step"><a data-el="link" href="#customers">Customers</a></li>
+<li data-el="step"><a data-el="link" href="#mill">Mill Bakery</a></li>
+</ol></li>
+<li data-el="step"><a data-el="link" href="#invoices">Invoices</a></li>
+<li data-el="step"><span data-el="here" aria-current="page">Invoice 1042</span></li>
+</ol>
+</nav>
+<h1>Invoice 1042</h1>
+<p>Make the window narrow, and the steps in the middle fold.</p>
+
+<script type="module">
+import './lib/breadcrumbs.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread: the plan of one day</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/thread.css">
+
+<div style="height: 480px">
+<div data-part="thread" data-el="thread" aria-label="Plan of the day">
+<div data-el="head"><p data-el="title">Today</p><button data-el="turn" type="button">Oldest first</button></div>
+<ol data-el="years"></ol>
+<script type="application/json" data-el="data">
+{
+ "items": [
+  {"id": 0, "date": "2026-05-12", "name": "Water at 8", "group": "work"},
+  {"id": 1, "date": "2026-05-12", "name": "Weed at 10", "group": "work"},
+  {"id": 2, "date": "2026-05-12", "name": "Plant at 14", "group": "work"}
+ ],
+ "groups": [
+  {"id": "work", "name": "Work", "role": 1}
+ ]
+}
+</script>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/thread.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

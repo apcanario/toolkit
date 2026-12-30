@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table bar: a number on a button</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/toolbar.css">
+<link rel="stylesheet" href="./lib/table-bar.css">
+
+<div data-part="table-bar" data-el="table-bar" aria-label="Table">
+<div data-el="upper">
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools">
+<button type="button" data-el="tool" value="filter">Filters 2</button>
+<button type="button" data-el="tool" value="reset">Reset</button>
+</div>
+</div>
+<div data-el="lower"><p data-el="count">Filters are on</p></div>
+</div>
+
+<script type="module">
+import './lib/table-bar.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

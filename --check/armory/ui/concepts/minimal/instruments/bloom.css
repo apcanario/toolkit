@@ -1,0 +1,5 @@
+/* minimal, the bloom: black bars for what was, from one unit to four, and a thin line for what comes. Now is the place where the one ends. The bar that says "here" in this look stands under the part that is picked, between two thin lines, and the line that is picked has the one red.
+   From the parts of this look: ../components.css, "Slider" (the block behind the index), "Tabs" (the bar at the chosen one), the unit --bar and the two sizes. */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.page:focus-within { outline: 3px solid var(--ink); outline-offset: -5px; }
+.page[aria-disabled="true"] { opacity: .4; }

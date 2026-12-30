@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands: the commands of a bakery</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/commands.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="commands"]::backdrop { background: rgb(0 0 0 / .4); }
+[data-el="head"], [data-el="said"] { padding: 8px 16px; }
+[data-el="input"], [data-el="close"], [data-el="option"], [data-el="opener"] { box-sizing: border-box; min-height: 44px; font: inherit; }
+[data-el="input"] { width: calc(100% - 56px); font-size: 18px; } [data-el="close"] { width: 44px; } [data-el="label"] { display: block; }
+[data-el="name"] { margin: 0; padding: 8px 16px 4px; font-size: 14px; }
+[data-el="option"] { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 16px; border: 0; background: none; color: inherit; text-decoration: none; }
+[data-el="option"][data-now] { background: CanvasText; color: Canvas; outline: 3px solid Highlight; outline-offset: -3px; } [data-el="option"][aria-disabled="true"] { opacity: .6; font-style: italic; }
+[data-el="said"] > p { margin: 0; }
+</style>
+
+<p><label for="note">A note for the baker</label> <input id="note" value="Forty loaves, not sliced"></p>
+<button type="button" data-part="button" data-el="opener" data-opens="commands">Commands <kbd data-el="keys">Ctrl K</kbd></button>
+<dialog data-part="commands" data-el="commands" id="commands" data-key="k">
+<div data-el="head"><label data-el="label" for="command">Find a command or a page</label><input data-el="input" id="command" type="text"><button type="button" data-el="close" aria-label="Close">&#10005;</button></div>
+<div data-el="list">
+<div data-el="group" data-recent><p data-el="name">Used last</p><button type="button" data-el="option" value="invoice"><span data-el="word">New invoice</span> <kbd data-el="keys">Ctrl I</kbd></button></div>
+<div data-el="group"><p data-el="name">Do</p><button type="button" data-el="option" value="order" data-words="add create"><span data-el="word">New order</span> <kbd data-el="keys">Ctrl O</kbd></button><button type="button" data-el="option" value="invoice" data-words="add create bill"><span data-el="word">New invoice</span> <kbd data-el="keys">Ctrl I</kbd></button><button type="button" data-el="option" value="send" aria-disabled="true"><span data-el="word">Send the invoice</span> <span data-el="why">No invoice is open</span></button></div>
+<div data-el="group"><p data-el="name">Go to</p><a data-el="option" href="#orders"><span data-el="word">Orders</span></a><a data-el="option" href="#customers"><span data-el="word">Customers</span></a></div>
+</div>
+<div data-el="said"><p data-el="wait" hidden>Looking for customers</p><p data-el="none" hidden>Nothing has these words. Try fewer letters</p><p data-el="found" data-one="{count} found" data-text="{count} found"></p></div>
+</dialog>
+<p id="did" role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/commands.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const did = document.getElementById('did');
+const DOES = { order: () => 'A new order is open', invoice: () => 'A new invoice is open' };
+document.getElementById('commands').addEventListener('partchange', e => {
+  const { value, open } = e.detail;
+  // with "open" it opens or closes. Without it a command was chosen: the list is closed now, and the focus is back
+  if (open !== undefined || !DOES[value]) return;
+  did.textContent = DOES[value]();
+});
+</script>
+</body>
+</html>

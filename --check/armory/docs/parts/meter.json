@@ -1,0 +1,179 @@
+{
+ "part": "meter",
+ "group": "feedback",
+ "page": "parts/meter.md",
+ "take": [
+  "meter",
+  "button",
+  "dial"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "button.js",
+  "instruments/dial.js",
+  "instruments/frames.js",
+  "instruments/meter.js",
+  "strokes.js",
+  "lib.css",
+  "instruments/instruments.css",
+  "instruments/dial.css",
+  "instruments/meter.css"
+ ],
+ "import": "import { level } from './lib/instruments/meter.js';",
+ "contract": {
+  "part": "meter",
+  "group": "feedback",
+  "source": "https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts. The held peak that falls is of the library",
+  "elements": {
+   "meter": "any element with an aria-label; it is the part. data-still: less motion",
+   "level": "the whole column: one sees what is under the level",
+   "peak": "a line at the highest level of the last second"
+  },
+  "layout": "meter.css: both are cut or moved, never sized. The size of the part is of the app, or of dial.css beside a fader",
+  "states": {
+   "rest": "--level: 0, --peak: 0",
+   "level": "--level, 0 to 1",
+   "peak": "--peak, 0 to 1: it stays for 1 s, then it falls nine tenths of the whole in a second"
+  },
+  "calls": {
+   "level(part, value, words)": "what sounds now, 0 to 1, as often as the app likes. It is drawn in the next frame; of more numbers in one frame the highest counts. words: what a screen reader finds, as \"-6 dB\""
+  },
+  "events": {},
+  "types": {
+   "calls": {
+    "level": "(part: Element, value: number, words?: string) => void"
+   }
+  },
+  "sets": [
+   "role=\"meter\" with its limits",
+   "--level and --peak",
+   "aria-valuenow and aria-valuetext, one time in a second at the most, and at rest. It is no live region: nobody is told"
+  ],
+  "controlled": "data-controlled: the app draws it",
+  "front_draws": [
+   "the ground of the column, the level and the peak, with nothing that needs a new size"
+  ],
+  "library_never": [
+   "listens to a sound",
+   "costs a layout",
+   "runs a frame when all is quiet"
+  ]
+ },
+ "guide": {
+  "part": "meter",
+  "is": "How loud it is now, and how loud it was a moment ago: a column that only the app moves.",
+  "use_when": [
+   {
+    "say": "a person sets a level and must see what comes through",
+    "seen": "groovebox src/ui/components.tsx: Fader(), with .fmeter beside the fill of the track, at 762b969"
+   },
+   {
+    "say": "all voices together must stay under the most",
+    "seen": "groovebox src/ui/components.tsx: Meter(), \"Master level\", with a line at the peak, at 762b969"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a person sets it and sees it sound",
+    "instead": "dial:fader",
+    "why": "the fader has a place for this meter beside its track"
+   },
+   {
+    "say": "a person sets the value",
+    "instead": "slider",
+    "why": "a meter takes no finger and no key"
+   },
+   {
+    "say": "it shows how far the work is",
+    "instead": "progress",
+    "why": "work goes one way, to its end; a meter goes up and falls many times in a second"
+   },
+   {
+    "say": "it is a fact that seldom changes: how full a disk is",
+    "instead": "used-space",
+    "why": "it has the number in words and says when it gets tight; a meter is never said aloud"
+   },
+   {
+    "say": "a person reads the exact number",
+    "instead": "none",
+    "why": "write the number in words: nobody reads a number from a column that moves"
+   },
+   {
+    "say": "it is some notes on one scale",
+    "instead": "strip",
+    "why": "a meter has one level, and a strip has a place for each note"
+   },
+   {
+    "say": "a person follows a pace: in, hold, out",
+    "instead": "breath-ring",
+    "why": "a meter shows how loud it is and is never said aloud; a ring shows where a breath is, with its word"
+   }
+  ],
+  "app_gives": [
+   "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The component listens to no sound",
+   "a value that the ear agrees with: decibels put on 0 to 1, and not the sample itself. From -48 dB to 0 dB is a good start",
+   "the words of each number, as it is then: a screen reader gets those of the loudest number of the last second, so a beat is not told as silence",
+   "a last level(part, 0) when the sound stops, or the column stays up",
+   "a name (aria-label), and the words of the value: \"-6 dB\"",
+   "a size: alone it has none. Beside a fader the layout gives it one"
+  ],
+  "words": [
+   "the name says what sounds: \"Level of the bass\"",
+   "the words of the value have the unit"
+  ],
+  "examples": [
+   {
+    "name": "a voice, its fader and its meter",
+    "good": true,
+    "markup": "meter.channel.html",
+    "why": "the fader changes what sounds, and the meter shows what is left of it: one sees both ends of the same thing"
+   },
+   {
+    "name": "a file that loads",
+    "good": false,
+    "markup": "meter.bad-load.html",
+    "why": "the peak falls behind the column and nobody hears that the file is there: progress is made for it"
+   }
+  ],
+  "access": [
+   "a screen reader finds the level and its words when a person goes there. It is never told of a change: it would never stop",
+   "with less motion the column moves five times in a second, and the peak does not fall slowly",
+   "too loud must be said in words too: the component has no state for it"
+  ],
+  "limits": [
+   "it stands up: there is no layout for one that lies flat",
+   "little use yet: one public app has it, with code of its own",
+   "no scale with numbers, and no mark for \"too loud\"",
+   "one column: for left and right take two",
+   "the themes draw it beside a fader. Alone it has the drawing, and the app gives the size",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "dial",
+   "slider",
+   "used-space"
+  ],
+  "status": {
+   "state": "update",
+   "plan": "docs/plans/ar-17/README.md",
+   "since": "f35c960",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a voice, its fader and its meter",
+   "good": true,
+   "page": "try/meter.channel.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/meter.css\">\n<style>\n/* a theme draws both. With no theme these lines do */\n[data-el=\"surface\"], [data-part=\"meter\"] { border: 1px solid; }\n[data-thumb], [data-el=\"level\"] { background: #555; }\n[data-el=\"peak\"] { background: #e07000; }\n[data-focus] [data-el=\"surface\"] { outline: 3px solid; }\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<div style=\"height: 300px\">\n<div data-part=\"dial\" data-el=\"dial\" data-form=\"fader\" data-text=\"{value} %\">\n<span data-el=\"label\">Pulse</span>\n<output data-el=\"value\">60 %</output>\n<div data-el=\"surface\"><i data-thumb></i><input data-el=\"input\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" autocomplete=\"off\"></div>\n<div data-part=\"meter\" data-el=\"meter\" aria-label=\"Level of the pulse\"><i data-el=\"level\"></i><i data-el=\"peak\"></i></div>\n</div>\n</div>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" id=\"play\" aria-pressed=\"false\">Play</button>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/instruments/dial.js';\nimport { level } from './lib/instruments/meter.js';\nimport { mount } from './lib/core.js';\n\nconst fader = document.querySelector('[data-part=\"dial\"]'), meter = document.querySelector('[data-part=\"meter\"]');\nlet sound, out, ear, clock, frame, at = 0.6, held = -48;\nfunction build() {\n  sound = new AudioContext();\n  out = new GainNode(sound, { gain: at ** 2 });\n  ear = new AnalyserNode(sound, { fftSize: 1024 });\n  out.connect(ear).connect(sound.destination);\n}\nfunction pulse() {\n  const start = sound.currentTime, tone = new OscillatorNode(sound, { type: 'triangle', frequency: 110 }), fade = new GainNode(sound, { gain: 0.9 });\n  fade.gain.exponentialRampToValueAtTime(0.001, start + 0.5);\n  tone.connect(fade).connect(out);\n  tone.start(start);\n  tone.stop(start + 0.5);\n}\n// the loudest sample of the last 20 ms, in decibels: -48 dB is the foot of the column, 0 dB is its top\nfunction look() {\n  const wave = new Float32Array(ear.fftSize);\n  ear.getFloatTimeDomainData(wave);\n  const loud = 20 * Math.log10(Math.max(1e-5, ...wave.map(Math.abs)));\n  // the words fall slowly: between two pulses a screen reader must not hear \"quiet\"\n  held = clock ? Math.max(loud, held - 0.2) : loud;\n  level(meter, 1 + loud / 48, held > -48 ? `${Math.round(held)} dB` : 'quiet');\n  if (clock || loud > -48) frame = requestAnimationFrame(look); // it goes on until the last pulse is gone\n}\n// the square of the place: half way up sounds half as loud, about\nfader.addEventListener('partchange', e => { at = e.detail.at; if (sound) out.gain.setTargetAtTime(at ** 2, sound.currentTime, 0.02); });\ndocument.querySelector('#play').addEventListener('partchange', e => {\n  if (!sound) build();\n  sound.resume();\n  clearInterval(clock);\n  cancelAnimationFrame(frame);\n  clock = e.detail.on ? setInterval(pulse, 600) : 0;\n  if (clock) pulse();\n  look();\n});\nmount(document);\n</script>"
+  },
+  {
+   "name": "a file that loads",
+   "good": false,
+   "page": "try/meter.bad-load.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/meter.css\">\n<style>\n[data-part=\"meter\"] { width: 24px; height: 160px; border: 1px solid; }\n[data-el=\"level\"] { background: #555; }\n[data-el=\"peak\"] { background: #e07000; }\n</style>\n\n<div data-part=\"meter\" data-el=\"meter\" aria-label=\"Loading\"><i data-el=\"level\"></i><i data-el=\"peak\"></i></div>\n\n<script type=\"module\">\nimport { level } from './lib/instruments/meter.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// <progress max=\"100\" value=\"40\"> says how far it is, and that it goes to an end\nlet done = 0;\nconst load = setInterval(() => { level(document.querySelector('[data-part=\"meter\"]'), done += 0.05); if (done >= 1) clearInterval(load); }, 200);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"meter\" data-el=\"meter\" aria-label=\"Level\"><i data-el=\"level\"></i><i data-el=\"peak\"></i></div>"
+}

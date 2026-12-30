@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating button: a long list of orders</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/floating-button.css">
+<style>button { min-width: 44px; min-height: 44px; font: inherit; } #new { padding: 0 20px; border: 0; background: #161616; color: #fff; } [data-part="menu"] { padding: 4px; } [data-part="menu"]:popover-open { display: grid; } main { padding-bottom: 92px; } li { padding: 14px 0; border-bottom: 1px solid #ccc; }</style>
+
+<div data-part="floating-button" data-el="floating-button" data-shrinks>
+<button type="button" data-el="button" id="new" popovertarget="begin"><span data-el="words">New</span></button>
+<div data-part="menu" data-el="menu" id="begin" popover data-side="over" data-from="end">
+<button type="button" data-el="item" value="order">Order</button>
+<button type="button" data-el="item" value="invoice">Invoice</button>
+</div>
+</div>
+<main>
+<h1>Orders</h1>
+<ul>
+<li><a href="#1042">Mill Bakery, twelve rye loaves</a></li>
+<li><a href="#1041">Harbour School, forty rolls</a></li>
+<li><a href="#1040">North Garage, two butter cakes</a></li>
+<li><a href="#1039">West Clinic, twenty oat loaves</a></li>
+</ul>
+</main>
+
+<script type="module">
+import './lib/floating-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('begin').addEventListener('partchange', e => { if (e.detail.value) location.hash = `new-${e.detail.value}`; });
+</script>
+</body>
+</html>

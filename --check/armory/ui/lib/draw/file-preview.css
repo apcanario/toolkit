@@ -1,0 +1,22 @@
+/* The default drawing of a file preview: a flat ground, equal air round the picture, and a thin edge on it, so a white page is seen on a white page. With no picture a sheet of the ink with the end of the name. When it cannot be shown the sheet is torn in two: a form, and no colour alone. */
+[data-part="file-preview"] { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.35 var(--a-font); }
+[data-part="file-preview"] [data-el="view"] { gap: calc((8 - 3 * var(--a-dense)) * var(--a-unit)); border-radius: min(var(--a-corner), 14px); background: var(--a-soft); --preview-air: calc((12 - 4 * var(--a-dense)) * var(--a-unit)); padding: var(--preview-air); }
+[data-part="file-preview"] [data-el="picture"] { outline: var(--a-hair) solid var(--a-line); }
+[data-part="file-preview"] [data-el="kind"] { box-sizing: border-box; display: grid; place-items: end start; min-width: clamp(48px, 24cqi, 104px); aspect-ratio: 4 / 5; padding: clamp(5px, 2cqi, 9px); background: var(--a-ink); color: var(--a-over); clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); font: var(--a-weight-control) clamp(16px, 6cqi, 26px)/1 var(--a-font-head); }
+[data-part="file-preview"][data-is="waits"] [data-el="kind"] { background: var(--a-soft-more); color: var(--a-ink); }
+[data-part="file-preview"][data-is="broken"] [data-el="kind"] { clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 34%, 66% 50%, 34% 34%, 0 50%, 0 100%, 100% 100%, 100% 44%, 66% 60%, 34% 44%, 0 60%, 0 0); }
+[data-part="file-preview"] :is([data-el="none"], [data-el="broken"]) { color: var(--a-quiet-soft); font: 400 var(--a-size-small)/1.3 var(--a-font-hint); } [data-part="file-preview"] [data-el="broken"] { color: var(--a-ink); }
+[data-part="file-preview"] [data-el="broken"]::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-inline-end: 6px; vertical-align: -2px; background: var(--a-bad); clip-path: var(--a-sign-bad); }
+[data-part="file-preview"] [data-el="name"] { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: var(--a-weight-control) var(--a-size)/1.35 var(--a-font); letter-spacing: normal; text-transform: none; text-decoration: none; }
+[data-part="file-preview"] [data-el="size"] { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+/* it opens: all of the tile is the target, so the ground of it answers */
+[data-part="file-preview"] :is(a, button)[data-el="name"] { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-decoration: underline var(--a-hair); text-underline-offset: .2em; }
+@media (hover: hover) { [data-part="file-preview"]:has(:is(a, button)[data-el="name"]:hover) [data-el="view"] { background: var(--a-soft-more); } [data-part="file-preview"] :is(a, button)[data-el="name"]:hover { text-decoration-thickness: calc(var(--a-hair) + 2px); } }
+[data-part="file-preview"]:has(:is(a, button)[data-el="name"]:active) [data-el="view"] { box-shadow: inset 0 0 0 3px var(--a-ink); }
+[data-part="file-preview"] :is(a, button)[data-el="name"]:active { background: var(--a-full); color: var(--a-on-full); }
+[data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible { outline: none; } [data-part="file-preview"] :is(a, button)[data-el="name"]:focus-visible::after { outline: 2px solid var(--a-focus); outline-offset: 3px; border-radius: min(var(--a-corner), 14px); }
+/* how the picture comes: at once. A theme can set the kind, the time and the curve of it in one name, and from how much of its ink and of its size it comes. It goes at once, for nobody sees it then: a picture that comes soon after would else have a part of the time */
+[data-part="file-preview"][data-is="picture"] [data-el="picture"] { transition: var(--preview-come, none); }
+[data-part="file-preview"][data-is]:not([data-is="picture"]) [data-el="picture"] { opacity: var(--preview-from-ink, 1); scale: var(--preview-from-size, none); }
+@media (prefers-reduced-motion: reduce) { [data-part="file-preview"][data-is="picture"] [data-el="picture"] { transition: none; } }
+@media (forced-colors: active) { [data-part="file-preview"] [data-el="view"] { border: 1px solid; } [data-part="file-preview"] [data-el="broken"]::before { forced-color-adjust: none; } [data-part="file-preview"] [data-el="kind"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } [data-part="file-preview"] [data-el="broken"]::before { background: CanvasText; } }

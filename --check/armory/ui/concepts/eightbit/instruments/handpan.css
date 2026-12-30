@@ -1,0 +1,24 @@
+/* eightbit, the handpan: a house with nine round windows, the large one is the porter's. The blind is down, and the name is on the sill. A hit lets the blind go up for a moment: the light is on, and one sees who lives there.
+   A note of the app lights the blind from behind, and nobody sees who it is.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px, twelve pictures a second. The blind and the light: "Switch" and "The slot" there. Who lives there: docs/plans/s16/eightbit_sprites.py. */
+.round-house > .plaque { left: 12px; top: 6px; font: var(--t-2)/32px var(--tall); color: var(--bone); }
+.wall-of { background: var(--ink); clip-path: var(--round); } .wall-of::after { content: ""; position: absolute; inset: 4px; background: var(--rust); clip-path: var(--round-in); }
+.port { --slat: var(--bone); --gap: var(--ink); border: 0; background: none; color: var(--fg); overflow: visible; } :host([data-mode="dark"]) .port { --slat: var(--ink); --gap: var(--bone); }
+/* the frame is a disc of whole dots (handpan.js gives --round), and the window is one line smaller */
+.frame-of, .hole { position: absolute; left: var(--left); top: var(--up); width: var(--n); height: var(--n); clip-path: var(--round); } .frame-of { background: var(--ink); } :host([data-mode="dark"]) .frame-of { background: var(--bone); }
+.hole { clip-path: var(--round-hole); background: var(--ink); overflow: hidden; }
+.roll { position: absolute; inset: 0; background: repeating-linear-gradient(var(--slat) 0 6px, var(--gap) 6px 8px); }
+.port[data-hit] .hole { background: var(--lamp); } .port[data-hit="app"] .roll { background: repeating-linear-gradient(var(--lamp) 0 6px, var(--ink) 6px 8px); }
+/* the name is on a sill over the foot of the window */
+.sill { position: absolute; left: calc(var(--left) + 4px); width: calc(var(--n) - 8px); bottom: calc(var(--up) + 8px); height: 20px; display: flex; align-items: center; justify-content: center; font: var(--t-1)/16px var(--slim); background: var(--bg); box-shadow: 0 -2px 0 var(--fg), 0 2px 0 var(--fg); }
+.port[data-centre] .sill { bottom: calc(var(--up) + 14px); height: 24px; font-family: var(--block); }
+.port[data-down] .sill { background: var(--lamp); color: var(--ink); }
+/* who is seen: head and arms over the sill */
+.tenant { position: absolute; left: 0; right: 0; top: 0; bottom: 26px; display: none; } .tenant .dots { position: absolute; left: round(down, 50% - 8px, 2px); bottom: -14px; } .tenant .cat { bottom: 0; } .tenant .cat .k { fill: var(--ink); }
+.port[data-centre] .tenant { display: block; bottom: 34px; } .port[data-centre] .tenant .dots { bottom: 0; left: round(down, 50% - 22px, 2px); } .port[data-centre] .tenant .cat { left: round(down, 50% + 4px, 2px); }
+.port:nth-of-type(2) .w1, .port:nth-of-type(3) .w3, .port:nth-of-type(4) .w2, .port:nth-of-type(5) .w5, .port:nth-of-type(6) .w4, .port:nth-of-type(7) .w1, .port:nth-of-type(8) .w3, .port:nth-of-type(9) .w5 { display: block; }
+/* a small tile: the sill is where the window is wide, and there is no room for a person, only for the light */
+@container (max-width: 279px) { .round-house .port:not([data-centre]) .sill { height: 16px; bottom: calc(var(--up) + 10px); letter-spacing: 0; left: calc(var(--left) + 2px); width: calc(var(--n) - 4px); } .round-house .port .tenant { display: none; } }
+.port:focus-visible { outline: 4px solid var(--lamp); outline-offset: 2px; }
+.port:disabled .roll { background: var(--rust); } .port:disabled { cursor: default; }
+@media (hover: hover) { .port:hover:not(:disabled, [data-hit]) .sill { box-shadow: 0 -2px 0 var(--lamp), 0 2px 0 var(--lamp); } }

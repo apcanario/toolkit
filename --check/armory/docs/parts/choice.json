@@ -1,0 +1,262 @@
+{
+ "part": "choice",
+ "group": "inputs",
+ "page": "parts/choice.md",
+ "take": [
+  "choice"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "choice.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "choice",
+  "group": "inputs",
+  "elements": {
+   "choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items",
+   "item": "a button, 2 or more; its value is `value`, data-value, id or its words"
+  },
+  "takes": {
+   "--choice-move": "how the colours of an item change, as a transition of background-color, color and border-color: of the look",
+   "data-el=\"value\"": "optional: a textarea in the part, with a name and with hidden: what is chosen then goes out with the form. One value on each line, the same as the state at the start; when it is empty the library writes the state into it. A value has no line break. With no name, or with none of it, the part sends nothing"
+  },
+  "states": {
+   "rest": "",
+   "hover": "item:hover",
+   "focus": "item:focus-visible",
+   "pressed": "item:active",
+   "chosen": "item[aria-checked=\"true\"], with data-many item[aria-pressed=\"true\"]",
+   "disabled": "item:disabled, item[aria-disabled=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "item": "left to right: low before high. What does not fit goes on in the next line"
+  },
+  "events": {
+   "partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app",
+   "change": "native, at the textarea, when the value is there: after a tap or a key",
+   "formdata": "native, at the form: the library puts one entry for each value in the place of the lines, so get(name) gives the one of many, and getAll(name) all of them. With nothing chosen there is no entry, as with native radios and checkboxes"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string, on: boolean, item: HTMLElement }"
+   ]
+  },
+  "rule": "the value and the state say the same. After a reset, or when the app wrote the value and called sync(el), the items follow the value; when the app wrote the state, the value follows the items. A value that no item has is taken away; while there are no items at all it waits for them, and is sent. An item that is off and chosen is sent, for one sees it chosen; a part that sends nothing has `disabled` on the textarea, or on the fieldset round it",
+  "keys": {
+   "arrows": "the next item, round the end; they pass over an item that is off. One of many: the item is chosen too",
+   "Home, End": "the first and the last item",
+   "Tab": "one stop for one of many; each item for many"
+  },
+  "sets": [
+   "role radiogroup or group",
+   "role radio on the items",
+   "aria-checked or aria-pressed",
+   "tabindex on the items, one of many only",
+   "the value, and autocomplete=\"off\" on the textarea"
+  ],
+  "controlled": "the app writes the roles, aria-checked or aria-pressed, tabindex and the value; the library sends partchange, moves the focus, and puts one entry for each value into the form",
+  "front_draws": [
+   "each state above in each mode; chosen differs in more than its colour",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "moves or makes a thumb: a front end draws it from aria-checked",
+   "tells a segmented drawing from chips: that is the front end's class"
+  ]
+ },
+ "guide": {
+  "part": "choice",
+  "is": "A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.",
+  "use_when": [
+   {
+    "say": "one of two to seven short values is on, and the others stay in sight",
+    "seen": "esc index.html: #mode, Listen, Play or Breathe, with data-part=\"choice\", at 070c8f4"
+   },
+   {
+    "say": "some of them can be on at the same time",
+    "seen": "esc index.html: #amb, \"Ambient sounds\", with data-part=\"choice\" and data-many, at 070c8f4"
+   },
+   {
+    "say": "a list is made shorter by group, level or form",
+    "seen": "wado-ryu site/index.html: the FilterPill rows of KumiteDrillsLibrary(), where the first pill of a row is \"All\", at 5b5b03a"
+   },
+   {
+    "say": "a setting has two values, and each has a name of its own",
+    "seen": "rstr src/app/App.tsx: modeRow, Light or Dark, at 652497f"
+   },
+   {
+    "say": "a form asks for one of a few short values, or for some of them, and sends them",
+    "seen": "docs/plans/ar-17/README.md, the line \"Choice in a row (segmented control)\": its value does not go out with a form"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "they stand in a column beside what they are about, and each has a second line",
+    "instead": "list-to-select",
+    "why": "a button of a choice has room for one or two words, and an arrow chooses at once"
+   },
+   {
+    "say": "it is only on or off",
+    "instead": "switch",
+    "why": "\"On\" and \"Off\" as two buttons take two places to say one thing"
+   },
+   {
+    "say": "a panel under it changes with it",
+    "instead": "tabs",
+    "why": "with tabs a screen reader hears that there is a panel, and its name"
+   },
+   {
+    "say": "the values are steps of one amount, from less to more, and there are more than five",
+    "instead": "slider",
+    "why": "a person drags to a place and does not read ten words"
+   },
+   {
+    "say": "the things come in the order of time, in rows of the same steps",
+    "instead": "step-grid",
+    "why": "there one stroke draws over many, and a mark shows what plays now"
+   },
+   {
+    "say": "it is on or off, and it waits for the next bar of the music",
+    "instead": "queued-switch",
+    "why": "a choice counts at once"
+   },
+   {
+    "say": "the items are small pictures, and the chosen one shows large",
+    "instead": "gallery",
+    "why": "it is this choice with the large place, its words and its link"
+   },
+   {
+    "say": "a tap opens the thing or starts it",
+    "instead": "card",
+    "why": "nothing stays chosen then: it is a link or a button on a card"
+   },
+   {
+    "say": "a person picks a place on a plan or in a picture: a seat, a point of a map",
+    "instead": "none",
+    "why": "the items stand in a row and have no place of their own"
+   },
+   {
+    "say": "one of some named values waits for the next bar of the music",
+    "instead": "none",
+    "why": "the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there"
+   },
+   {
+    "say": "there are more than about seven, or the list grows",
+    "instead": "select",
+    "why": "the component shows all of them and has no way to fold or scroll"
+   },
+   {
+    "say": "some of them can be on, and each needs a line of words",
+    "instead": "checkbox",
+    "why": "a button in a row has room for one or two words"
+   },
+   {
+    "say": "a form must have an answer, and none is chosen at the start",
+    "instead": "radio",
+    "why": "radios have required, and the browser stops the form; a choice has no error of its own"
+   },
+   {
+    "say": "a long list gets short with some groups of choices at the same time",
+    "instead": "facets",
+    "why": "it says at each choice how many are left, before the tap"
+   },
+   {
+    "say": "five or more groups are on or off over one picture, and the row must stay one line of a phone",
+    "instead": "filter-rail",
+    "why": "it shows a small mark for each, and the names and counts in a list that opens"
+   }
+  ],
+  "app_gives": [
+   "a name for the group (aria-label, or aria-labelledby with the heading over it)",
+   "two or more buttons with a value and a word",
+   "which one is chosen at the start: aria-checked=\"true\", or with data-many aria-pressed=\"true\" on each",
+   "data-many on the component, when more than one can be on",
+   "what the value does, in the listener of partchange. A tap on the one that is chosen already sends nothing",
+   "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()"
+  ],
+  "words": [
+   "one or two words for a value, of the same kind: \"Low, Mid, High\", and not \"Low, Loud, On\"",
+   "the name of the group is a noun, and it is not said again in each item",
+   "the item that takes a filter away is the first one, and its word is \"All\""
+  ],
+  "examples": [
+   {
+    "name": "one of three, and some of three",
+    "good": true,
+    "markup": "choice.walk.html",
+    "why": "both kinds on one page: with the first a tap takes the place of the one before, with the second each tap stands for itself"
+   },
+   {
+    "name": "on and off as two values",
+    "good": false,
+    "markup": "choice.bad-on-off.html",
+    "why": "one thing that is on or off is a switch: here a person reads three words to learn one"
+   },
+   {
+    "name": "a parcel, in a form",
+    "good": true,
+    "markup": "choice.parcel.html",
+    "why": "what is on goes out with the form under its name, and the reset brings the first ones back"
+   }
+  ],
+  "access": [
+   "one of many is heard as radio buttons with the name of the group and \"2 of 3\"",
+   "for one of many the keyboard stops one time at the group, and a move to an item chooses it too: do not start slow or loud work with it",
+   "with data-many each item is a stop and is heard as pressed or not",
+   "a nav cannot be the component: its own role stays, and nobody hears a group of radio buttons. Take a div"
+  ],
+  "limits": [
+   "it sends nothing with a form when it has no textarea with a name",
+   "it knows no `required` and shows no error: begin with one that is chosen, or take `radio`",
+   "before the script runs, or with none, a form sends the values of the start, and those of many in one entry",
+   "with one of many a person cannot take the choice back to none: write an item for it, such as \"All\" or \"None\". A row of filters where a second tap lets go needs data-many",
+   "the items stand in one row or break into rows as the theme says: nothing scrolls",
+   "before the script runs the items are plain buttons with no state that one hears",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "list-to-select",
+   "radio",
+   "tag",
+   "switch",
+   "tabs",
+   "slider",
+   "step-grid",
+   "any-colour"
+  ],
+  "status": {
+   "state": "done",
+   "since": "361cd11",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "one of three, and some of three",
+   "good": true,
+   "page": "try/choice.walk.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n:is([aria-checked=\"true\"], [aria-pressed=\"true\"]) { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<div data-part=\"choice\" data-el=\"choice\" aria-label=\"Length\">\n<button type=\"button\" data-el=\"item\" value=\"short\">Short</button>\n<button type=\"button\" data-el=\"item\" value=\"middle\" aria-checked=\"true\">Middle</button>\n<button type=\"button\" data-el=\"item\" value=\"long\">Long</button>\n</div>\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-label=\"On the way\">\n<button type=\"button\" data-el=\"item\" value=\"hills\">Hills</button>\n<button type=\"button\" data-el=\"item\" value=\"water\" aria-pressed=\"true\">Water</button>\n<button type=\"button\" data-el=\"item\" value=\"shade\">Shade</button>\n</div>\n<p>A middle walk with water.</p>\n\n<script type=\"module\">\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\nconst [length, way] = document.querySelectorAll('[data-part=\"choice\"]');\nlet long = 'middle';\nconst has = new Set(['water']), say = () => { document.querySelector('p').textContent = `A ${long} walk${has.size ? ` with ${[...has].join(' and ')}` : ''}.`; };\nlength.addEventListener('partchange', e => { long = e.detail.value; say(); });\n// with data-many each item says on or off\nway.addEventListener('partchange', e => { if (e.detail.on) has.add(e.detail.value); else has.delete(e.detail.value); say(); });\nmount(document);\n</script>"
+  },
+  {
+   "name": "on and off as two values",
+   "good": false,
+   "page": "try/choice.bad-on-off.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<p id=\"wind\">Sound of the wind</p>\n<div data-part=\"choice\" data-el=\"choice\" aria-labelledby=\"wind\">\n<button type=\"button\" data-el=\"item\" value=\"on\">On</button>\n<button type=\"button\" data-el=\"item\" value=\"off\" aria-checked=\"true\">Off</button>\n</div>\n\n<script type=\"module\">\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\n// one switch with the name \"Sound of the wind\" says the same\nmount(document);\n</script>"
+  },
+  {
+   "name": "a parcel, in a form",
+   "good": true,
+   "page": "try/choice.parcel.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n:is([aria-checked=\"true\"], [aria-pressed=\"true\"]) { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<form>\n<p id=\"when\">Bring it</p>\n<div data-part=\"choice\" data-el=\"choice\" aria-labelledby=\"when\">\n<button type=\"button\" data-el=\"item\" value=\"morning\">Morning</button>\n<button type=\"button\" data-el=\"item\" value=\"noon\" aria-checked=\"true\">Noon</button>\n<button type=\"button\" data-el=\"item\" value=\"evening\">Evening</button>\n<textarea data-el=\"value\" name=\"when\" autocomplete=\"off\" hidden>noon</textarea>\n</div>\n<p id=\"with\">With it</p>\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-labelledby=\"with\">\n<button type=\"button\" data-el=\"item\" value=\"card\">A card</button>\n<button type=\"button\" data-el=\"item\" value=\"ribbon\">A ribbon</button>\n<textarea data-el=\"value\" name=\"with\" autocomplete=\"off\" hidden></textarea>\n</div>\n<button>Send</button> <button type=\"reset\">As it was</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  // one entry for each value that is on; get() for one of many\n  const sent = new FormData(e.target);\n  document.querySelector('[role=\"status\"]').textContent = `Sent: ${[sent.get('when'), ...sent.getAll('with')].join(', ')}`;\n});\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"choice\" data-el=\"choice\" aria-label=\"Level\">\n<button type=\"button\" data-el=\"item\" value=\"low\">Low</button>\n<button type=\"button\" data-el=\"item\" value=\"mid\" aria-checked=\"true\">Mid</button>\n<button type=\"button\" data-el=\"item\" value=\"high\">High</button>\n</div>\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-label=\"Sounds\">\n<button type=\"button\" data-el=\"item\" value=\"rain\" aria-pressed=\"true\">Rain</button>\n<button type=\"button\" data-el=\"item\" value=\"wind\">Wind</button>\n<button type=\"button\" data-el=\"item\" value=\"sea\" aria-pressed=\"true\">Sea</button>\n</div>"
+}

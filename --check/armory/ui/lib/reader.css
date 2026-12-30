@@ -1,0 +1,9 @@
+/* The layout of the reader, one for all looks: one step at a time, a bar that stays, the line of the progress. Before the script runs (the reader has no data-count then), and on paper, each step is there.
+   No :has() on what stands deeper: in a shadow root WebKit does not see it change.
+   No colour: a look gives the bar a ground, or the text shows through. :where() has no weight, so one class of a look wins; what is not shown stays away, so that rule has its weight. */
+[data-part="reader"][data-count] [data-el="step"]:not([data-on], [data-part="reader"] [data-part] *), [data-part="reader"][data-count]:not([data-end]) [data-el="end"] { display: none; }
+:where([data-part="reader"] [data-el="bar"]) { position: sticky; z-index: 1; top: 0; }
+/* what a link goes to is not under the bar */
+:where([data-part="reader"] [data-el="step"], [data-part="reader"] [data-el="step"] [id], [data-part="reader"] [data-el="end"]) { scroll-margin-top: var(--reader-bar, 72px); }
+:where([data-part="reader"] [data-el="progress"]) { display: block; height: 100%; width: calc(100% * var(--at, 0)); }
+@media print { [data-part="reader"][data-count] [data-el="step"]:not([data-on], [data-part="reader"] [data-part] *), [data-part="reader"][data-count]:not([data-end]) [data-el="end"] { display: block; } [data-part="reader"] [data-el="bar"] { display: none; } }

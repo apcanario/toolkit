@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task cards: a recipe, a machine and a lesson</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/role-rows.css">
+<link rel="stylesheet" href="./lib/instruments/task-cards.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-card], [data-warning] { border: 1px solid; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="task-cards" data-el="task-cards" data-address="task" aria-label="This week">
+<ul data-el="cards"></ul>
+<script type="application/json" data-el="data">
+{
+ "groups": [
+  {
+   "id": "cook",
+   "name": "Recipe"
+  },
+  {
+   "id": "machine",
+   "name": "Machine"
+  },
+  {
+   "id": "lesson",
+   "name": "Lesson"
+  }
+ ],
+ "levels": [
+  "Easy",
+  "Medium",
+  "Demanding"
+ ],
+ "scale": [
+  {
+   "name": "Light",
+   "about": "You can talk and sing."
+  },
+  {
+   "name": "Easy",
+   "about": "You can talk."
+  },
+  {
+   "name": "Steady",
+   "about": "You talk in short sentences."
+  },
+  {
+   "name": "Hard",
+   "about": "One word at a time."
+  },
+  {
+   "name": "All out",
+   "about": "No word, and only for some seconds."
+  }
+ ],
+ "open": [
+  "drill"
+ ],
+ "tasks": [
+  {
+   "id": "soup",
+   "name": "Tomato soup for four",
+   "length": "35 min",
+   "level": 1,
+   "group": "cook",
+   "tags": [
+    "Quick"
+   ],
+   "steps": [
+    "Cut the onion and the garlic.",
+    {
+     "text": "Cook them slowly in oil.",
+     "who": "Cook",
+     "length": "10 min"
+    },
+    {
+     "text": "Add the tomatoes and wait.",
+     "length": "20 min"
+    }
+   ],
+   "roles": [
+    {
+     "name": "Cook",
+     "does": "Stirs, and tastes.",
+     "at": 2
+    },
+    {
+     "name": "Helper",
+     "does": "Cuts, and lays the table.",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "id": "drill",
+   "name": "Change the belt of a pillar drill",
+   "length": "25 min",
+   "level": 2,
+   "group": "machine",
+   "tags": [
+    "Workshop"
+   ],
+   "text": "When the drill slips under load.",
+   "warnings": [
+    "The motor can start. Pull the plug first."
+   ],
+   "steps": [
+    "Pull the plug.",
+    "Open the cover.",
+    {
+     "text": "Loosen the motor and take the belt off.",
+     "who": "Fitter"
+    },
+    {
+     "text": "Put the new belt on and pull the motor back.",
+     "who": "Both",
+     "length": "5 min"
+    }
+   ],
+   "roles": [
+    {
+     "name": "Fitter",
+     "does": "Works at the belt.",
+     "at": 3
+    },
+    {
+     "name": "Second",
+     "does": "Holds the motor, which is heavy.",
+     "at": 4
+    }
+   ],
+   "links": [
+    {
+     "name": "Which belt fits",
+     "href": "#belts"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "First lesson: the weather",
+   "length": "45 min",
+   "level": 1,
+   "group": "lesson",
+   "steps": [
+    "Ask what they saw on the way.",
+    "Write ten words on the board.",
+    "Each pair says what tomorrow brings."
+   ]
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/task-cards.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

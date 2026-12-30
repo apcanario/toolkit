@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strip: three voices that move</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/strip.css">
+
+<div data-part="strip" data-el="strip" aria-label="The notes that sound">
+<canvas aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
+<ul data-el="notes" role="list">
+<li>Voice 1 <span data-el="note"></span></li>
+<li>Voice 2 <span data-el="note"></span></li>
+<li>Voice 3 <span data-el="note"></span></li>
+</ul>
+</div>
+<button type="button">Play</button>
+
+<script type="module">
+import { feed, wear, draw } from './lib/instruments/strip.js';
+import { mount } from './lib/core.js';
+
+// the canvas has the size of its box
+const canvas = document.querySelector('canvas'), g = canvas.getContext('2d');
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight, k = devicePixelRatio; if (canvas.width !== Math.round(w * k) || canvas.height !== Math.round(h * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); } g.setTransform(k, 0, 0, k, 0, 0); return { w, h }; };
+const sound = new AudioContext(), part = document.querySelector('[data-part="strip"]'), CHORD = [0, 4, 7];
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], name = step => NAMES[step % 12] + (Math.floor(step / 12) - 1);
+// three voices that go slowly round the notes of C major
+const notes = () => [48, 60, 67].map((note, voice) => note + 2 * Math.sin(sound.currentTime / 3 + voice)), hz = note => 440 * 2 ** ((note - 69) / 12);
+const loud = new GainNode(sound, { gain: 0.08 }), voices = notes().map(note => new OscillatorNode(sound, { type: 'triangle', frequency: hz(note) }));
+loud.connect(sound.destination);
+for (const voice of voices) voice.connect(loud);
+let begun = false;
+document.querySelector('button').addEventListener('click', () => { sound.resume(); if (!begun) voices.forEach(voice => voice.start()); begun = true; });
+feed(part, () => ({ ...size(), low: 45, high: 72, notes: notes(), on: step => CHORD.includes(step % 12), name }));
+wear(part, { frame(_, view) {
+  g.clearRect(0, 0, view.w, view.h);
+  g.fillStyle = '#888'; for (const tick of view.ticks) g.fillRect(tick.x, tick.on ? 4 : 10, 1, tick.on ? 20 : 8);
+  g.fillStyle = '#000'; for (const note of view.notes) g.fillRect(note.x - 4, 10, 8, 8);
+} });
+const frame = () => { notes().forEach((note, i) => { voices[i].frequency.value = hz(note); }); draw(part); requestAnimationFrame(frame); };
+frame();
+mount(document);
+</script>
+</body>
+</html>

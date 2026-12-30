@@ -1,0 +1,87 @@
+{
+  "part": "comments",
+  "is": "What people said about one thing, with the answers under it, and a field to say something.",
+  "use_when": [
+    {
+      "say": "people talk about one record, and the talk must stay beside it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Comment and answers\": shows what a person said about a thing, when, and the answers under it"
+    },
+    {
+      "say": "some words are for the own team alone, and the customer reads the others",
+      "seen": "docs/plans/ar-17/README.md, the line \"Comment and answers\": limited to a group"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "it is what happened, and nobody answers",
+      "instead": "history",
+      "why": "a line for each thing that happened, with no field"
+    },
+    {
+      "say": "one person writes one note about a record, and changes it later",
+      "instead": "edit-in-place",
+      "why": "one text needs no names and no thread"
+    },
+    {
+      "say": "the app itself says something",
+      "instead": "message-to-close",
+      "why": "it goes away when it was read"
+    }
+  ],
+  "app_gives": [
+    "the comments of now, as markup, and the right buttons on each: change and take away only on a person's own",
+    "two templates: a new comment of this person, and a field",
+    "the promise of each write, and the id of a new comment",
+    "the question before one goes, when it cannot come back",
+    "the same checks on the server: who may read, change and take away",
+    "the comments that others write while the page is open"
+  ],
+  "words": [
+    "the button says \"Answer\"; whom comes from the component",
+    "the day as people say it: \"24 December, 10:12\"",
+    "when it did not go out, say that the words are still there",
+    "who can read it, and not a word as \"internal\": \"Only the shop sees this\""
+  ],
+  "examples": [
+    {
+      "name": "two people about one order",
+      "good": true,
+      "markup": "comments.order.html",
+      "why": "the answer stands under its question, and a write that fails keeps the words in the field"
+    },
+    {
+      "name": "one list for all orders",
+      "good": false,
+      "markup": "comments.bad-far.html",
+      "why": "nobody knows which order \"it\" is. The talk belongs on the page of the thing"
+    }
+  ],
+  "access": [
+    "each comment has a heading with who says it, so one can go from one to the next",
+    "\"Answer\" is heard with the name of the person",
+    "after it went out the focus is on the new comment, and it is read",
+    "that it did not go out is heard at once",
+    "the focus is never lost when one goes"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "one level of answers. An answer to an answer stands at the end of the same thread",
+    "words alone: no picture in a comment, no bold letters, no names that one can press",
+    "a draft is gone when the page is closed",
+    "what others write meanwhile comes only when the app puts it there, and nobody hears it",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "person",
+    "history",
+    "edit-in-place",
+    "small-question",
+    "at-name",
+    "text-editor"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "c74ee47b",
+    "reviewed": null
+  }
+}

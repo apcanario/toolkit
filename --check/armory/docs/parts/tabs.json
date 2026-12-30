@@ -1,0 +1,192 @@
+{
+ "part": "tabs",
+ "group": "navigation",
+ "page": "parts/tabs.md",
+ "take": [
+  "tabs"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "tabs.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "tabs",
+  "group": "navigation",
+  "elements": {
+   "tabs": "any element; it is the part, named by aria-label",
+   "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"",
+   "panel": "any element with that id, in the same root, not in the part. Tabs can share one. The drawing reaches those that stand after the part, in the same parent"
+  },
+  "takes": {
+   "--tabs-move": "how the line under the open tab grows and the colours change, as a transition of scale, background-color and color: of the look"
+  },
+  "states": {
+   "rest": "",
+   "hover": "tab:hover",
+   "focus": "tab:focus-visible",
+   "pressed": "tab:active",
+   "chosen": "tab[aria-selected=\"true\"]",
+   "disabled": "tab:disabled",
+   "panel off": "panel[hidden]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "tab": "left to right. Over the panel or under it: that is the look's own"
+  },
+  "events": {
+   "partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string, on: true, item: HTMLElement }"
+   ]
+  },
+  "keys": {
+   "Left, Right": "the next tab, round the end, and its panel",
+   "Home, End": "the first and the last tab",
+   "Tab": "one stop for all tabs"
+  },
+  "sets": [
+   "role tablist, tab, tabpanel",
+   "aria-selected",
+   "tabindex on the tabs",
+   "aria-labelledby and hidden on the panels"
+  ],
+  "controlled": "the app writes the roles, aria-selected, tabindex, and which panel is hidden",
+  "front_draws": [
+   "each state above in each mode; chosen differs in more than its colour",
+   "the panel",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "draws or moves a line under a tab",
+   "loads the content of a panel",
+   "changes the address"
+  ]
+ },
+ "guide": {
+  "part": "tabs",
+  "is": "Two or more views of the same thing, one at a time, in one place of the page.",
+  "use_when": [
+   {
+    "say": "groups of settings change one thing, and that thing stays in sight while a person goes from group to group",
+    "seen": "rstr src/app/App.tsx: ADV_TABS, and the tablist under the panel and the poster, at 652497f"
+   },
+   {
+    "say": "one panel shows the settings of one voice at a time",
+    "seen": "rdr index.html: #tabsL, five tabs with one #panel, at db0bd61"
+   },
+   {
+    "say": "a small app has two or three main views of equal weight, with no address of their own",
+    "seen": "ram www/index.html: the tablist \"ram\" and its three tabpanels, at 88dd6d4"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "all panels can be closed, and a person sees the things first and then opens one",
+    "instead": "tiles",
+    "why": "one tab is always chosen, and its panel always shows"
+   },
+   {
+    "say": "each view is a page with its own address",
+    "instead": "link",
+    "why": "the library never changes the address; a row of links in a nav does"
+   },
+   {
+    "say": "it sets a value and shows no panel",
+    "instead": "choice",
+    "why": "one of many with no panel is a radio group"
+   },
+   {
+    "say": "the views are steps that come in an order",
+    "instead": "pager",
+    "why": "tabs say that any order is right"
+   },
+   {
+    "say": "one block opens and closes",
+    "instead": "disclosure",
+    "why": "tabs always show one panel"
+   },
+   {
+    "say": "the names do not fit in one row at 320 px",
+    "instead": "many-tabs",
+    "why": "this component has no way to scroll or fold a row, so words are cut; that one puts the rest into a menu"
+   },
+   {
+    "say": "the names are headings of one long page",
+    "instead": "contents",
+    "why": "all of the text stays there, and the list goes along with the scroll"
+   },
+   {
+    "say": "the row of them says something, as rooms or floors, and one should see what stands before and after the open one",
+    "instead": "doors",
+    "why": "each panel opens beside its own name, and the others stay in view as strips"
+   }
+  ],
+  "app_gives": [
+   "a name for the group (aria-label)",
+   "for each tab the id of its panel (aria-controls); tabs can share one panel",
+   "which tab is chosen at the start (aria-selected), and hidden on each panel that is not its own",
+   "what is in a panel: the library never loads it. An app that fills it late does so in its listener of partchange"
+  ],
+  "words": [
+   "one or two words for a tab, a noun and no verb",
+   "no number in the name: write the count in the panel"
+  ],
+  "examples": [
+   {
+    "name": "three views",
+    "good": true,
+    "markup": "tabs.views.html",
+    "why": "equal views of one plan, short names"
+   },
+   {
+    "name": "tabs as a menu",
+    "good": false,
+    "markup": "tabs.bad-menu.html",
+    "why": "each tab opens another page: these are links"
+   }
+  ],
+  "access": [
+   "the keyboard stops one time at the group, and a move to a tab shows its panel at once",
+   "the panel has the name of its tab",
+   "an app that draws the state itself (data-controlled) also writes the roles; the library still moves the focus"
+  ],
+  "limits": [
+   "before the script runs the tabs are buttons with no role",
+   "the themes are not tested from right to left",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "choice",
+   "pager",
+   "disclosure"
+  ],
+  "status": {
+   "state": "done",
+   "since": "361cd11",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "three views",
+   "good": true,
+   "page": "try/tabs.views.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"tabs\" data-el=\"tabs\" aria-label=\"Plan\">\n<button type=\"button\" data-el=\"tab\" value=\"day\" aria-controls=\"plan-day\" aria-selected=\"true\">Day</button>\n<button type=\"button\" data-el=\"tab\" value=\"week\" aria-controls=\"plan-week\">Week</button>\n<button type=\"button\" data-el=\"tab\" value=\"year\" aria-controls=\"plan-year\">Year</button>\n</div>\n<div data-el=\"panel\" id=\"plan-day\"><h3 data-el=\"title\">Thu 24 Dec</h3><p data-el=\"text\">Stretch, write, run.</p></div>\n<div data-el=\"panel\" id=\"plan-week\" hidden><h3 data-el=\"title\">Week 52</h3><p data-el=\"text\">Three days are free.</p></div>\n<div data-el=\"panel\" id=\"plan-year\" hidden><h3 data-el=\"title\">2027</h3><p data-el=\"text\">Two trips and one race.</p></div>\n\n<script type=\"module\">\nimport './lib/tabs.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "tabs as a menu",
+   "good": false,
+   "page": "try/tabs.bad-menu.html",
+   "code": "<div data-part=\"tabs\" data-el=\"tabs\" aria-label=\"Site\">\n<button type=\"button\" data-el=\"tab\" value=\"/work/\" aria-controls=\"page\" aria-selected=\"true\">Work</button>\n<button type=\"button\" data-el=\"tab\" value=\"/about/\" aria-controls=\"page\">About</button>\n<button type=\"button\" data-el=\"tab\" value=\"/contact/\" aria-controls=\"page\">Contact</button>\n</div>\n<div data-el=\"panel\" id=\"page\"><h3 data-el=\"title\">Loading</h3><p data-el=\"text\">The next page comes.</p></div>\n\n<script type=\"module\">\nimport './lib/tabs.js';\nimport { mount } from './lib/core.js';\n\n// the tab leaves the page. A link does that with no script, and opens in a new window too\ndocument.querySelector('[data-part=\"tabs\"]').addEventListener('partchange', e => location.assign(e.detail.value));\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"tabs\" data-el=\"tabs\" aria-label=\"Views\">\n<button type=\"button\" data-el=\"tab\" value=\"day\" aria-controls=\"view-day\" aria-selected=\"true\">Day</button>\n<button type=\"button\" data-el=\"tab\" value=\"week\" aria-controls=\"view-week\">Week</button>\n<button type=\"button\" data-el=\"tab\" value=\"year\" aria-controls=\"view-year\">Year</button>\n</div>\n<div data-el=\"panel\" id=\"view-day\"><h3 data-el=\"title\">Thu 24 Dec</h3><p data-el=\"text\">Stretch, write, run.</p></div>\n<div data-el=\"panel\" id=\"view-week\" hidden><h3 data-el=\"title\">Week 52</h3><p data-el=\"text\">Three days are free.</p></div>\n<div data-el=\"panel\" id=\"view-year\" hidden><h3 data-el=\"title\">2027</h3><p data-el=\"text\">Two trips and one race.</p></div>"
+}

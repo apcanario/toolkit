@@ -1,0 +1,136 @@
+{
+  "part": "chart",
+  "is": "Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.",
+  "forms": [
+    { "name": "lines", "is": "How some numbers went over a time: each column is a line." },
+    { "name": "bars", "is": "How much of each: bars that stand, that lie when the names are long, or that stand on each other as parts of a whole." },
+    { "name": "points", "is": "Two numbers of each thing: if one goes with the other, and which thing stands apart." }
+  ],
+  "use_when": [
+    {
+      "say": "a person asks how some numbers went over a time, and where one passed another",
+      "seen": "docs/plans/ar-17/README.md, the line \"Charts: line, bar, points\": a person sees the shape and the exceptions"
+    },
+    {
+      "say": "the page says something about numbers, and a person wants to see if it is so",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Charts\": lines, bars"
+    },
+    {
+      "say": "things with no order are compared, as five shops: take bars, and let them lie when the names are long",
+      "seen": "docs/plans/ar-18/README.md, AR-18.44: bars for things, lines for a time"
+    },
+    {
+      "say": "a person asks if two numbers go together, as the degrees of a day and the drinks sold on it, or looks for the one that stands apart: take points",
+      "seen": "docs/plans/ar-18/README.md, AR-18.45: points for two numbers of one thing"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "one number says it, and how it stands now is the point",
+      "instead": "large-number",
+      "why": "a number is read faster than an axis"
+    },
+    {
+      "say": "a person looks for one number, or compares two of them exactly",
+      "instead": "table",
+      "why": "on a line one sees about how much, and in a table how much"
+    },
+    {
+      "say": "parts of a whole that change by a little, as shares of 24 and 26 in a hundred",
+      "instead": "table",
+      "why": "in a pile only the one on the ground begins at 0, so a person cannot compare the others by eye"
+    },
+    {
+      "say": "the lines follow what happens now, many times a second",
+      "instead": "bloom",
+      "why": "a chart reads its table again each time"
+    },
+    {
+      "say": "two things have different units, as orders and degrees",
+      "instead": "none",
+      "why": "two scales in one chart can be made to say anything: take two charts, one under the other"
+    }
+  ],
+  "app_gives": [
+    "the numbers in a native table, as plain numbers or with their value beside the words",
+    "an empty cell where there is no number, or a word that says why, and never a 0",
+    "the unit, in words",
+    "one or two sentences that say what one sees",
+    "the time of each row, when the rows of a line are not equally far apart; for bars a row for each month, also for one with no number",
+    "for points a column that says where each row stands, with data-kind=\"along\" on its head, and a name for each row",
+    "the words of the scale, of a gap, of no numbers, and of a try that failed"
+  ],
+  "words": [
+    "the name says what is counted and when: \"Orders each month, 2026\"",
+    "the sentence says what one sees: \"From May on the shop has more orders than the market\", and not \"The chart shows orders\"",
+    "the unit is written out: \"Euros for a kilogram\", and not \"Price\"",
+    "the name of a line is short, one or two words",
+    "the names of things that bars compare are whole: let the bars lie, and nothing is cut",
+    "the sentence under points says what one sees and not why: \"The warmer the day, the more cold drinks\". Points show that two numbers go together, and not that one makes the other"
+  ],
+  "examples": [
+    {
+      "name": "orders of a bakery",
+      "good": true,
+      "markup": "chart.orders.html",
+      "why": "two lines that one tells apart with no colour, a gap in the month when the market was closed, a sentence that says what one sees, and the numbers below"
+    },
+    {
+      "name": "what a bakery sold",
+      "good": true,
+      "markup": "chart.sold.html",
+      "why": "things with long names, so the bars lie and each name is whole; the largest first; one that nobody bought has 0, and a line on the ground"
+    },
+    {
+      "name": "drinks of a bakery and the weather",
+      "good": true,
+      "markup": "chart.drinks.html",
+      "why": "each day has two numbers and a name: one sees that they go together, and the one day that stands apart is named in the sentence and found by key. A day with no degrees is counted, and stands in the table"
+    },
+    {
+      "name": "a gap that is a zero",
+      "good": false,
+      "markup": "chart.bad-zero.html",
+      "why": "nobody counted in March, and the table says 0: the line falls to the ground and comes back, and a person sees a bad month that never was. Leave the cell empty"
+    }
+  ],
+  "access": [
+    "the sentence and the table say all of it with no picture",
+    "the plot is one stop of the keyboard, a slider with the name of what a row is: with each step a screen reader hears the row and the number of each line",
+    "a line has a stroke, a point and a name of its own, a bar a filling, and a point a form, so nobody needs the colours",
+    "what a mouse finds, the keyboard and a finger find too, and it stands over the plot, so it covers nothing",
+    "with forced colours the lines have the colours of the system"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "of rows at one place one sees by the size of the point that there are more, up to four. By key one reads each of them, by mouse the first",
+    "a year as a number is written as 2,020 along the foot: write years as time in the head of the row",
+    "a row that has a place and no other number is not seen, and the scale along the foot reaches it: by key one hears that there is no number",
+    "it draws no line through the points and counts no measure of how well two numbers go together",
+    "only the scale at the side says in words that it does not start at 0. The one along the foot begins near the first point, as its words show",
+    "with three bars for each row there is room for some 12 rows on a phone and 30 on a wide page. For more take lines, or let the bars lie",
+    "standing bars show as many names of rows as have room, as each second month. Things with no order need all of their names: let the bars lie",
+    "a piece of a pile that is under 4 px high shows no filling, so only the words over the plot say which one it is",
+    "a number that is far under one pixel looks as 0: the words over the plot have it",
+    "a pile of more than four columns shows four of them, with a broken line over it: add up the small ones in one column",
+    "a pile does not write its sum. When the sum is the point, give it a column of its own",
+    "four lines at most, and four bars for a row. A fifth column stands in the table and is not drawn; the main one always is",
+    "it was made for up to some hundred rows, for it reads the whole table each time",
+    "numbers that differ only after the twelfth digit stand on one line",
+    "a line cannot be hidden by a press: with four at most each can be seen",
+    "there is no line for a goal and no good or bad range",
+    "a name that is long on a phone stands over the plot alone, and not at the end of its line",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "plan",
+    "large-number",
+    "table",
+    "bloom"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "1ba7adeb",
+    "reviewed": null
+  }
+}

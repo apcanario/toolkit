@@ -1,0 +1,47 @@
+{
+  "part": "tag",
+  "is": "A short word about a thing, or a set of them; some can be taken away.",
+  "use_when": [
+    { "say": "the filters that are on stand over a list, and a person takes one off", "seen": "docs/plans/ar-17/README.md, the line \"Tag and chip\": shows a short word about a thing; some can be removed, picked or opened" },
+    { "say": "a record has some words that sort it, as \"Wholesale\" or \"Porto\"", "seen": "docs/plans/ar-17/README.md, the line \"Tag and chip\": read-only tags" }
+  ],
+  "not_when": [
+    { "say": "a person turns filters on and off in one row", "instead": "choice", "why": "all of them stay in view there; a tag that is taken away is gone" },
+    { "say": "a tap on it opens a page", "instead": "link", "why": "a tag goes nowhere" },
+    { "say": "it does something else than go", "instead": "button", "why": "a tag with a cross has one act, and its words have none" },
+    { "say": "a whole sentence says that something worked or failed", "instead": "alert", "why": "a tag has one to three words and is not said aloud by itself" },
+    { "say": "the word says how the thing stands: \"Late\", \"Paid\"", "instead": "state", "why": "a sign with a form of its own goes with the word there" },
+    { "say": "a person writes names, changes them and moves them", "instead": "edit-list", "why": "there the words can be changed, and each row has its place" },
+    { "say": "one picks many things in a field and sees them in it", "instead": "tag-field", "why": "there the tags stand in the field, and a list under it has the next ones" }
+  ],
+  "app_gives": [
+    "a value for each tag that can go, and a name for the set: \"Filters that are on\"",
+    "a cross with the name \"Remove\": the library adds the words of the tag to it",
+    "what the tag stood for: take the filter off when it goes",
+    "a way back when it was hard to find: the app keeps the value"
+  ],
+  "words": [
+    "one to three words: \"Late\", \"Over 1,000\"",
+    "the same words as the thing that put it there",
+    "a word that says it with no colour: \"Late\" and not a red box"
+  ],
+  "examples": [
+    { "name": "the filters over a list of invoices", "good": true, "markup": "tag.filters.html", "why": "each cross takes one filter off, and the line under them says what is left" },
+    { "name": "crosses with one name, and a set with none", "good": false, "markup": "tag.bad-names.html", "why": "each cross is the letter x, so nobody hears what goes, and the last one leaves the focus on a set with no name" }
+  ],
+  "access": [
+    "a tag with words only is read as text, and the keyboard does not stop there",
+    "each cross is a button with the name of its tag: \"Remove Late\"",
+    "after one is gone the focus is on the next cross, so three can go one after the other",
+    "with none left the name of the set is heard"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "it cannot be picked: for that take the component choice with many",
+    "long words go on in the next line: nothing is cut, and there is no \"+3\" for the rest",
+    "no way back of its own",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["tag-field", "choice", "edit-list", "combobox", "table-bar", "state", "count", "person"],
+  "status": { "state": "progress", "since": "10cf5060", "reviewed": null }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wide: a sentence that does not break</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/wide.css">
+<style>
+[data-part="wide"] { max-width: 260px; white-space: nowrap; }
+</style>
+
+<div data-part="wide" data-el="wide" aria-label="A sentence"><p>This is one long sentence that a person must read, and for each few words of it they must scroll the frame to the side.</p></div>
+
+<script type="module">
+import './lib/wide.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

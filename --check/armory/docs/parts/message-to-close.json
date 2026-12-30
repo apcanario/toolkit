@@ -1,0 +1,195 @@
+{
+ "part": "message-to-close",
+ "group": "feedback",
+ "page": "parts/message-to-close.md",
+ "take": [
+  "message-to-close"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "message-to-close.js",
+  "message.js",
+  "said.js",
+  "lib.css",
+  "message-to-close.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "message-to-close",
+  "group": "feedback",
+  "source": "The line \"Message in the page\" of docs/plans/ar-17/README.md, the pattern alert of WAI-ARIA, and the inline notification of Carbon. No app has it yet",
+  "elements": {
+   "message-to-close": "a div; it is the part and the place. It is in the page from the start, also when there is nothing to say: what comes into it is heard. For a fault that stops the person the app writes role=\"alert\" on it",
+   "message": "in it, one: a div with data-kind. The app writes hidden on it, and takes it away when it is so",
+   "body": "in a message: a div round the words and the button",
+   "words": "in body: a div round the texts",
+   "title": "what is so, in two to six words: it says the kind with no colour and no sign",
+   "text": "optional: what it means for the person, or what to do now",
+   "again": "optional, hidden: other words, that stand in the place of text after a try that did not work",
+   "action": "optional, in body: one button that tries again, or a link",
+   "shut": "a button with aria-label=\"Close\". Its name is not `close`: in a dialog that name closes the dialog",
+   "group": "optional: what holds some of them, the worst one first"
+  },
+  "layout": "message-to-close.css: the button stands at the end of the words, and under them where there is no room",
+  "order": {
+   "body, shut": "left to right"
+  },
+  "states": {
+   "information": "[data-kind=\"info\"]",
+   "success": "[data-kind=\"success\"]",
+   "warning": "[data-kind=\"warning\"]",
+   "fault": "[data-kind=\"fault\"]",
+   "closed": "message[hidden]: the place is there and takes no room",
+   "hover": ":hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "busy": "action[aria-busy=\"true\"]: it tries again",
+   "tried in vain": "again:not([hidden]), and text[hidden]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{open: false, message} when the cross is pressed, {action: true, message} when the button is, each before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it is good the message goes, when it fails or gives false the message says so. An app that draws the page again after the listener sets the focus itself"
+  },
+  "types": {
+   "partchange": [
+    "{ open: false, message: HTMLElement }",
+    "{ action: true, message: HTMLElement }"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }"
+  },
+  "keys": {
+   "Tab": "to the button and to the cross",
+   "Enter, Space": "on the cross: closes the message, and the focus goes on to the next thing, as Tab does. On the button: tries again"
+  },
+  "rule": "it goes when a person closes it or when it is no longer so, and never after a time. It does not take the focus when it comes",
+  "sets": [
+   "hidden on the message, when it is closed",
+   "role status, when the app wrote no other",
+   "aria-labelledby on the cross: its own name and the title",
+   "aria-busy on the button while the app tries",
+   "hidden on text and on again"
+  ],
+  "controlled": "the app writes hidden and aria-busy. The library sends partchange, and moves the focus only when the app takes the message out of the page in its listener",
+  "front_draws": [
+   "a sign for each kind with a form of its own, so that one knows it with no colour, at 3:1",
+   "a hit area of 44 by 44 px or more for the button and the cross, 24 or more when dense",
+   "a focus mark with 3:1 against the ground",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "takes it away after a time: toast does that",
+   "remembers that it was closed: the app does",
+   "takes the focus when it comes",
+   "makes a node"
+  ]
+ },
+ "guide": {
+  "part": "message-to-close",
+  "is": "A message in the page, near the thing it is about, that a person reads, acts on and closes.",
+  "use_when": [
+   {
+    "say": "something went wrong in one part of the page, and the person can try again right there",
+    "seen": "docs/plans/ar-17/README.md, the line \"Message in the page\": a message near the thing it is about, that stays until it is solved or closed"
+   },
+   {
+    "say": "a person must know something before going on with this one record, and after reading it once wants it out of the way",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"Message to close\": in the page"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is true for the whole app, such as \"No network\"",
+    "instead": "app-message",
+    "why": "beside one order it looks as if only that order had the trouble"
+   },
+   {
+    "say": "something is done, and there is nothing to read twice",
+    "instead": "toast",
+    "why": "it goes away by itself. This one must be closed by hand, each time"
+   },
+   {
+    "say": "nobody may close it, for it is still so",
+    "instead": "alert",
+    "why": "it has no cross, and it stands there as long as the app says so"
+   },
+   {
+    "say": "one value in a field is wrong",
+    "instead": "field",
+    "why": "the words belong to the input, and they are read with it"
+   },
+   {
+    "say": "the person must decide before anything goes on",
+    "instead": "dialog",
+    "why": "a message can be passed by"
+   }
+  ],
+  "app_gives": [
+   "the place, in the page from the start, with the message in it and hidden",
+   "the words and the kind, written before the message is shown",
+   "what the button does, as a promise in e.detail.until",
+   "a memory: a message that was closed and comes back on the next visit is a nuisance. Listen for the event and keep it",
+   "hidden on it when it is no longer so, also when nobody closed it"
+  ],
+  "words": [
+   "the title says what is so, with the name of the thing: \"Order 1042 is not saved\"",
+   "the text says what became of the person's work, or what to do: \"Your changes are still here.\"",
+   "the button is a verb: \"Try again\"",
+   "not \"Error\", \"Attention\" or \"Oops\""
+  ],
+  "examples": [
+   {
+    "name": "an order that is not saved",
+    "good": true,
+    "markup": "message-to-close.order.html",
+    "why": "it stands over the order, says that nothing is lost, and tries again on the spot. The first try fails, and the message says so; the second one works, and it goes"
+   },
+   {
+    "name": "a place that comes with its words",
+    "good": false,
+    "markup": "message-to-close.bad-late.html",
+    "why": "the place is made in the same moment as the words, so a screen reader says nothing. And the title says only that something is wrong"
+   }
+  ],
+  "access": [
+   "it is heard when it comes, and the person stays where they are",
+   "the cross has the title in its name: with three messages one knows which one goes",
+   "after it is closed by key the focus is on the next thing in the page, so the way goes on from there",
+   "a try that did not work is said again, also the second time"
+  ],
+  "limits": [
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
+   "one that is in the page from the start is read in its place, and not said",
+   "more than three in one place, and nobody reads them: join them, or show the worst",
+   "a person who closed it cannot get it back, unless the app has a place for that",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "error-page",
+   "alert",
+   "app-message",
+   "toast",
+   "nothing-here"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "b3782183",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "an order that is not saved",
+   "good": true,
+   "page": "try/message-to-close.order.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/message-to-close.css\">\n<style>[data-el=\"message\"] { border: 1px solid; max-width: 560px; } [data-el=\"words\"] { padding: 10px 12px; } [data-el=\"message\"] button { min-width: 44px; min-height: 44px; }</style>\n<div data-part=\"message-to-close\" data-el=\"message-to-close\" id=\"not-saved\"><div data-el=\"message\" data-kind=\"fault\" hidden><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">Order 1042 is not saved</p><p data-el=\"text\">Your changes are still here.</p><p data-el=\"again\" hidden>That did not work either. Your changes are still here.</p></div><button type=\"button\" data-el=\"action\">Try again</button></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\">×</button></div></div>\n<p><label>Bags of flour <input type=\"text\" inputmode=\"numeric\" value=\"12\"></label> <button type=\"button\" id=\"save\">Save</button></p>\n<p id=\"how\">Not saved yet</p>\n<script type=\"module\">\n  import \"./lib/message-to-close.js\";\n  import { mount } from \"./lib/core.js\";\n  const place = document.getElementById(\"not-saved\"), message = place.querySelector('[data-el=\"message\"]'), how = document.getElementById(\"how\");\n  let tries = 0;\n  // your own code: it writes the order, and gives true when it is there. Here the first two do not work\n  const write = () => new Promise(done => setTimeout(() => { const good = ++tries > 2; if (good) how.textContent = \"Saved\"; done(good); }, 600));\n  document.getElementById(\"save\").addEventListener(\"click\", async () => {\n    // away with the old one first: then the next one is heard, also when it says the same\n    message.hidden = true;\n    message.hidden = await write();\n  });\n  place.addEventListener(\"partchange\", e => {\n    if (e.detail.action) e.detail.until = write();\n    // the cross: keep it, if the message must not come back on the next visit\n    else console.log(\"closed\");\n  });\n  mount(document);\n</script>"
+  },
+  {
+   "name": "a place that comes with its words",
+   "good": false,
+   "page": "try/message-to-close.bad-late.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/message-to-close.css\">\n<style>[data-el=\"message\"] { border: 1px solid; max-width: 560px; } [data-el=\"words\"] { padding: 10px 12px; } button { min-width: 44px; min-height: 44px; }</style>\n<main id=\"page\"><p><button type=\"button\" id=\"save\">Save</button></p>\n<div data-part=\"message-to-close\" data-el=\"message-to-close\"><div data-el=\"message\" data-kind=\"fault\"><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">Attention!</p></div></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\">×</button></div></div></main>\n<script type=\"module\">\n  import \"./lib/message-to-close.js\";\n  import { mount } from \"./lib/core.js\";\n  mount(document);\n  const page = document.getElementById(\"page\"), whole = page.querySelector('[data-part]').cloneNode(true);\n  // the place and its words come in one go: nobody was listening there\n  document.getElementById(\"save\").addEventListener(\"click\", () => page.append(whole.cloneNode(true)));\n</script>"
+  }
+ ],
+ "markup": "<div data-el=\"group\">\n<div data-part=\"message-to-close\" data-el=\"message-to-close\" id=\"not-saved\"><div data-el=\"message\" data-kind=\"fault\"><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">Order 1042 is not saved</p><p data-el=\"text\">Your changes are still here.</p><p data-el=\"again\" hidden>That did not work either. Your changes are still here.</p></div><button type=\"button\" data-el=\"action\">Try again</button></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\"></button></div></div>\n<div data-part=\"message-to-close\" data-el=\"message-to-close\" id=\"price\"><div data-el=\"message\" data-kind=\"warning\"><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">The price of flour has changed</p><p data-el=\"text\">This order still has the old one.</p></div></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\"></button></div></div>\n<div data-part=\"message-to-close\" data-el=\"message-to-close\" id=\"closed\"><div data-el=\"message\" data-kind=\"info\"><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">Mill Bakery is closed on Monday</p></div></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\"></button></div></div>\n<div data-part=\"message-to-close\" data-el=\"message-to-close\" id=\"sent\"><div data-el=\"message\" data-kind=\"success\"><div data-el=\"body\"><div data-el=\"words\"><p data-el=\"title\">The invoice is on its way</p><p data-el=\"text\">A copy is in your mail.</p></div></div><button type=\"button\" data-el=\"shut\" aria-label=\"Close\"></button></div></div>\n</div>"
+}

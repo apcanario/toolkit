@@ -1,0 +1,6 @@
+/* academy, the bloom: a line chart of the site. What was is a full line in its tone over a pale ground, what is planned is dashed, and a point is on the line of now, with the diamond of an estimate round the one that is picked. The span that is picked has a tint and its two edges.
+   From github.com/apcanario/learning at d9a5085. The lines and the grid: kit/viz.py:2632, design/theme.css:645-650 (grid, axis, point). Dashed is what is planned: kit/viz.py:1353. The span and its tint: kit/viz.py:741, design/theme.css:607, :634. The diamond: kit/viz.py:2930. Colours: ../design/tokens.css. */
+.sheet-of { font-family: var(--sans); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet-of:focus-within { outline: 2px solid var(--fg); outline-offset: -6px; }
+.tile[aria-disabled="true"] { opacity: .5; }

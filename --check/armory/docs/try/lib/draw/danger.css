@@ -1,0 +1,5 @@
+/* The default drawing of an act that costs something: what goes away, then the way back, and the act last and apart. The act has the thick line of data-kind="danger", so one knows it with no colour. */
+[data-part="danger"] { display: flex; flex-wrap: wrap; align-items: stretch; gap: calc((12 - 2 * var(--a-dense)) * var(--a-unit)) calc((24 - 8 * var(--a-dense)) * var(--a-unit)); min-width: 0; margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-part="danger"] > [data-el="text"] { flex: 1 0 100%; margin: 0; color: inherit; font: inherit; overflow-wrap: anywhere; text-wrap: pretty; }
+[data-part="danger"] > :is([data-el="keep"], [data-el="act"]) { flex: 1 1 auto; max-width: min(100%, 280px); min-height: calc(var(--a-hit) + (4 - 4 * var(--a-dense)) * var(--a-unit)); padding-block: calc(4 * var(--a-unit)); line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+[data-part="danger"] > [data-el="act"]:is(:only-child, :first-child:has(+ [data-art])) { flex: none; }

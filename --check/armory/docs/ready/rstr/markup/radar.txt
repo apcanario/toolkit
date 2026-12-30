@@ -1,0 +1,15 @@
+<div data-cell="radar" data-played>
+  <div data-part="radar" data-el="radar" aria-label="Radar: five rings and eight marks" class="tile bed">
+    <i data-print="radar" hidden data-drawn="206514713|radar|0||0||||"><svg viewBox="0 0 200 100" color="#F4EEEA" aria-hidden="true"><path d="" fill="#1A1416"></path><path d="" fill="#D6006F"></path><path d="" fill="#F6C700"></path></svg><svg viewBox="0 0 200 100" color="#F6C700" aria-hidden="true"><path d="" fill="#141414"></path><path d="" fill="#E4002B"></path><path d="" fill="#F7F4EE"></path></svg><svg viewBox="0 0 200 100" color="#F2EFE8" aria-hidden="true"><path d="" fill="#161616"></path><path d="" fill="#1B3FAB"></path><path d="" fill="#E4002B"></path></svg></i>
+    <canvas class="ink" aria-hidden="true"></canvas>
+    <div data-el="surface"></div>
+    <button data-el="mark" type="button" aria-pressed="true" aria-label="Mark 1" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 2" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 3" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 4" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 5" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 6" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 7" class="mk"></button>
+    <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 8" class="mk"></button>
+  </div>
+</div>

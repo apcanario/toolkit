@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choice: a parcel, in a form</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the state. With no theme this line does */
+:is([aria-checked="true"], [aria-pressed="true"]) { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<form>
+<p id="when">Bring it</p>
+<div data-part="choice" data-el="choice" aria-labelledby="when">
+<button type="button" data-el="item" value="morning">Morning</button>
+<button type="button" data-el="item" value="noon" aria-checked="true">Noon</button>
+<button type="button" data-el="item" value="evening">Evening</button>
+<textarea data-el="value" name="when" autocomplete="off" hidden>noon</textarea>
+</div>
+<p id="with">With it</p>
+<div data-part="choice" data-el="choice" data-many aria-labelledby="with">
+<button type="button" data-el="item" value="card">A card</button>
+<button type="button" data-el="item" value="ribbon">A ribbon</button>
+<textarea data-el="value" name="with" autocomplete="off" hidden></textarea>
+</div>
+<button>Send</button> <button type="reset">As it was</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // one entry for each value that is on; get() for one of many
+  const sent = new FormData(e.target);
+  document.querySelector('[role="status"]').textContent = `Sent: ${[sent.get('when'), ...sent.getAll('with')].join(', ')}`;
+});
+</script>
+</body>
+</html>

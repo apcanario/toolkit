@@ -1,0 +1,5 @@
+/* eightbit, the bloom: wires over the street, and a gull that sits on each one at the pole. Where it was, the wire is a full line, where it will go it is dots. The houses at the foot are the chords, and the lamp is on in the one that is picked.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px, and all on whole dots. From the parts there: "The slot" (a window and the light in it; what is lit is chosen), "Slider" (the front of the house), the gull of its first comment. */
+.lot > .ink { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.lot:focus-within { outline: 4px solid var(--bone); outline-offset: -8px; }
+.lot[aria-disabled="true"] { opacity: .4; }

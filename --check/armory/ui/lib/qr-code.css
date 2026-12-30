@@ -1,0 +1,14 @@
+/* The layout of a QR code, one for all looks: the code, and its name, words and link beside it; under it where there is no room for both.
+   The place is as wide as the app says, so codes beside each other are equally wide. In it each square is a whole number of pixels, so all are equally large and sharp, and 3 px or more: a long text makes the place wider. --qr-size: how wide the place is, from the app; with none 240 px, and 180 px dense. --qr-count: how many squares it is wide, from the library. No colour: a look gives it. :where() has no weight, so one class of a look wins. */
+:where([data-part="qr-code"]) { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0; min-width: 0; }
+:where([data-part="qr-code"] > [data-el="place"]) { --count: var(--qr-count, 37); --wide: var(--qr-size, calc(240px - 60px * var(--a-dense, 0))); --code: max(round(down, var(--wide), var(--count) * 1px), var(--count) * 3px); flex: none; display: grid; place-content: center; justify-items: center; width: max(var(--wide), var(--code)); max-width: calc(100% - 2px); aspect-ratio: 1; }
+:where([data-part="qr-code"] > [data-el="place"]:has(> [data-el="code"]:not([hidden]))) { grid-template-columns: 100%; place-content: start; justify-items: start; }
+:where([data-part="qr-code"] [data-el="code"]) { display: block; width: min(100%, var(--code)); aspect-ratio: 1; shape-rendering: crispEdges; }
+/* with weight: a page with rules for all elements would push the code into a corner, and count the edge into its squares */
+[data-part="qr-code"] > [data-el="place"] { box-sizing: content-box; }
+[data-part="qr-code"] > [data-el="place"] > [data-el="code"] { margin: max(0px, round(down, (100% - var(--code)) / 2, 1px)); }
+:where([data-part="qr-code"] > [data-el="words"]) { flex: 1 1 12em; min-width: 0; display: grid; justify-items: start; overflow-wrap: anywhere; }
+:where([data-part="qr-code"] [data-el="said"] > p) { margin: 0; text-align: center; text-wrap: balance; }
+[data-part="qr-code"] [data-el][hidden] { display: none; }
+/* on paper the code and its words stay together, and nothing is there that one can only press */
+@media print { :where([data-part="qr-code"]) { break-inside: avoid; } [data-part="qr-code"] [data-el="again"] { display: none; } }

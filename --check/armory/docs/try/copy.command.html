@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy: a command</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/copy.css">
+
+<div data-part="copy" data-el="copy" data-words="Copied|Selected: copy it by hand">
+<pre data-el="text">python3 armory/ui/take.py copy --into lib</pre>
+<button type="button" data-el="button">Copy command</button>
+<span data-el="said" role="status"></span>
+</div>
+
+<script type="module">
+import './lib/copy.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

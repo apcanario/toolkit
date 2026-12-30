@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nothing here: the first invoice</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+
+<section data-part="nothing-here" data-el="nothing-here" aria-labelledby="none">
+<h2 data-el="title" id="none">No invoices yet</h2>
+<p data-el="text">Each invoice that you write stands here.</p>
+<button type="button" data-part="button" data-el="offer">Write the first one</button>
+</section>
+<ul id="invoices" aria-label="Invoices" tabindex="-1" hidden></ul>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const none = document.querySelector('[data-part="nothing-here"]'), list = document.getElementById('invoices');
+none.querySelector('[data-el="offer"]').addEventListener('click', () => {
+  list.append(Object.assign(document.createElement('li'), { textContent: 'Invoice 1001' }));
+  list.hidden = false;
+  none.hidden = true;
+  list.focus();
+  document.querySelector('[role="status"]').textContent = 'Invoice 1001 is there';
+});
+</script>
+</body>
+</html>

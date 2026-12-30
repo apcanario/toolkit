@@ -1,0 +1,15 @@
+<div data-part="tabs" data-el="tabs" aria-label="Site">
+<button type="button" data-el="tab" value="/work/" aria-controls="page" aria-selected="true">Work</button>
+<button type="button" data-el="tab" value="/about/" aria-controls="page">About</button>
+<button type="button" data-el="tab" value="/contact/" aria-controls="page">Contact</button>
+</div>
+<div data-el="panel" id="page"><h3 data-el="title">Loading</h3><p data-el="text">The next page comes.</p></div>
+
+<script type="module">
+import './lib/tabs.js';
+import { mount } from './lib/core.js';
+
+// the tab leaves the page. A link does that with no script, and opens in a new window too
+document.querySelector('[data-part="tabs"]').addEventListener('partchange', e => location.assign(e.detail.value));
+mount(document);
+</script>

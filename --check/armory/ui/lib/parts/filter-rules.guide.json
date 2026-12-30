@@ -1,0 +1,84 @@
+{
+  "part": "filter-rules",
+  "is": "A filter that a person builds from rules with \"and\" and \"or\", and reads as one sentence.",
+  "use_when": [
+    {
+      "say": "the question needs an \"or\": all that is open and large, and each one of this customer",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Filter rules\": with \"and\" and \"or\""
+    },
+    {
+      "say": "a filter is saved, and another person must understand what it does",
+      "seen": "docs/plans/ar-18/README.md, under AR-18.34: a saved filter is read as a sentence"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "a few filters are enough, and all of them are true together",
+      "instead": "table-bar",
+      "why": "one press for each, and what is on stands there as a tag"
+    },
+    {
+      "say": "a person looks for one record by its name",
+      "instead": "search",
+      "why": "a word is quicker than a rule"
+    },
+    {
+      "say": "there is one thing to filter by",
+      "instead": "select",
+      "why": "a list with \"all\" on top needs no rule"
+    }
+  ],
+  "app_gives": [
+    "for each thing one can ask about: its tests, and a field for the value",
+    "how each of them stands in the sentence: \"the price\", and not \"Price\"",
+    "the filter itself: the rules come as data, and the records are yours",
+    "the same check on the server",
+    "a place where a filter is saved, if it is"
+  ],
+  "words": [
+    "read the sentence aloud, for each test once: \"the price is more than 100\"",
+    "a test is a verb with its word: \"is more than\", and no sign as \">\"",
+    "with no rule it says what is there: \"All invoices\"",
+    "the button that takes a rule away says so: \"Take away\". Which rule it is comes from the component"
+  ],
+  "examples": [
+    {
+      "name": "customers of a town",
+      "good": true,
+      "markup": "filter-rules.customers.html",
+      "why": "the list follows each change, and the sentence says why these are there"
+    },
+    {
+      "name": "one thing with two answers",
+      "good": false,
+      "markup": "filter-rules.bad-one.html",
+      "why": "paid or not paid is one press. Here it takes three fields"
+    }
+  ],
+  "access": [
+    "the filter is heard as one sentence after each change, and not letter by letter",
+    "each rule is a group that has its own words as its name",
+    "the button that takes a rule away says which one",
+    "the focus is never lost: after a rule went it is on the next one"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "\"and\" stands in a group and \"or\" between groups. \"A or B, and C\" has to be written as two groups, with C in both",
+    "the sentence has the order thing, test, value. A language that says it in another order needs its own sentence",
+    "one value for each rule: \"between 10 and 20\" is two rules",
+    "no way back for a rule that was taken away",
+    "with no script the rules that are there can be read, and nothing changes",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "table-bar",
+    "tag",
+    "form",
+    "select"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "2811390c",
+    "reviewed": null
+  }
+}

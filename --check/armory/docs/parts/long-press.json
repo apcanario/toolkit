@@ -1,0 +1,149 @@
+{
+ "part": "long-press",
+ "group": "actions",
+ "page": "parts/long-press.md",
+ "take": [
+  "long-press"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "long-press.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "long-press",
+  "group": "actions",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:97 (longPress). Of the library: the key, and one press at a time",
+  "elements": {
+   "held": "any element that can take the focus, with data-part=\"long-press\", or with data-hold when it is another part already, as a tick row. The number in data-hold is the time in ms; with none it is 500"
+  },
+  "states": {
+   "rest": "",
+   "pressed": ":active",
+   "focus": ":focus-visible",
+   "disabled": ":disabled, [aria-disabled=\"true\"]: no hold",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{ hold }: \"press\" when it was held, \"key\" when a key asked. It changes nothing: the app opens its menu or sheet. preventDefault() on a press: it was no hold, and the click at its end is a tap again"
+  },
+  "types": {
+   "partchange": [
+    "{ hold: 'press' | 'key' }"
+   ]
+  },
+  "keys": {
+   "ContextMenu, Shift+F10": "the same as a hold: the keys that open the menu of a thing"
+  },
+  "sets": [
+   "nothing. It holds back the click at the end of a hold, and the menu of the browser on this element"
+  ],
+  "controlled": "no difference: there is no state",
+  "front_draws": [
+   "-webkit-touch-callout: none and user-select: none on what is held, or the phone marks the words",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more"
+  ],
+  "library_never": [
+   "draws that a hold is near",
+   "vibrates: engines/haptics does, in the listener",
+   "opens anything",
+   "stops a scroll: a finger that moves 10 px is no hold"
+  ]
+ },
+ "guide": {
+  "part": "long-press",
+  "is": "Hold a thing for half a second to get what else can be done with it; a key does the same.",
+  "use_when": [
+   {
+    "say": "a tap has its meaning already, and a second, rarer one is needed on the same thing",
+    "seen": "ram www/js/app.js: longPress(), for Edit and Delete of an item that a tap ticks, at 95a79eb"
+   },
+   {
+    "say": "small screens with no room for a button in each row",
+    "seen": "docs/plans/2026-12-23-components.md, section 1, the behaviour that has no drawing of its own: grv, ram and rstr have it"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is the only way to something that a person needs",
+    "instead": "button",
+    "why": "nobody sees that a thing can be held"
+   },
+   {
+    "say": "the hold opens a menu that a button opens too",
+    "instead": "right-click",
+    "why": "it opens that menu at the finger, at the mouse and by key, with no code of the app"
+   },
+   {
+    "say": "there is room for a button in the row",
+    "instead": "disclosure",
+    "why": "a row that opens shows what can be done"
+   },
+   {
+    "say": "a sound or a move goes on while the finger is down",
+    "instead": "none",
+    "why": "a hold here is one moment, at its end nothing is sent"
+   }
+  ],
+  "app_gives": [
+   "what opens: a sheet or a menu with its own way out",
+   "a second way to the same, that a person can see",
+   "a vibration, if it has one"
+  ],
+  "words": [
+   "say in a help text or a first use that a thing can be held",
+   "the sheet that opens names the thing"
+  ],
+  "examples": [
+   {
+    "name": "two rows that can be held",
+    "good": true,
+    "markup": "long-press.rows.html",
+    "why": "a tap does the first thing, a hold the rare one"
+   },
+   {
+    "name": "the only way to delete",
+    "good": false,
+    "markup": "long-press.bad-only-way.html",
+    "why": "no focus, no button and no other way: a person with keys cannot reach it"
+   }
+  ],
+  "access": [
+   "what is held must be able to take the focus, or no key reaches it",
+   "a person who cannot hold still for half a second needs the second way"
+  ],
+  "limits": [
+   "one finger at a time: a second finger is not heard",
+   "the menu of the browser does not open on this element, so on a text field paste needs another way",
+   "with a screen reader on a phone a hold is a gesture of the reader: not tested"
+  ],
+  "related": [
+   "button",
+   "sheet",
+   "tick-row"
+  ],
+  "status": {
+   "state": "done",
+   "since": "014954e",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "two rows that can be held",
+   "good": true,
+   "page": "try/long-press.rows.html",
+   "code": "<style>\n[data-el=\"held\"] { -webkit-touch-callout: none; user-select: none; display: block }\n</style>\n\n<button type=\"button\" data-part=\"long-press\" data-el=\"held\">Letter to the bank</button>\n<button type=\"button\" data-part=\"long-press\" data-el=\"held\">Order paper</button>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/long-press.js';\nimport { mount } from './lib/core.js';\n\nconst said = document.querySelector('[role=\"status\"]');\ndocument.addEventListener('click', e => { if (e.target.matches('button')) said.textContent = `Open: ${e.target.textContent}`; });\ndocument.addEventListener('partchange', e => { if (e.detail.hold) said.textContent = `What to do with: ${e.target.textContent}`; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "the only way to delete",
+   "good": false,
+   "page": "try/long-press.bad-only-way.html",
+   "code": "<div data-part=\"long-press\" data-el=\"held\">Throw all away</div>\n\n<script type=\"module\">\nimport './lib/long-press.js';\nimport { mount } from './lib/core.js';\n\n// no focus and no button: a person with keys never gets here\ndocument.addEventListener('partchange', e => { e.target.textContent = 'All is gone'; });\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<button type=\"button\" data-part=\"long-press\" data-el=\"held\">Letter to the bank</button>\n<button type=\"button\" data-part=\"tick-row\" data-hold=\"700\" data-el=\"held\" aria-pressed=\"false\">Order paper</button>"
+}

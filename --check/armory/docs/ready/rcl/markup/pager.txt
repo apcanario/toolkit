@@ -1,0 +1,5 @@
+<div data-part="pager" data-el="pager" data-at="2" data-count="5" data-text="{at} of {count}" aria-label="Page">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before"></button>
+<output data-el="output">2 of 5</output>
+<button type="button" data-el="step" data-step="1" aria-label="Page after"></button>
+</div>

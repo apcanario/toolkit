@@ -1,0 +1,163 @@
+{
+ "part": "grouped-list",
+ "group": "lists",
+ "page": "parts/grouped-list.md",
+ "take": [
+  "grouped-list"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "grouped-list.js",
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "grouped-list",
+  "group": "lists",
+  "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes",
+  "elements": {
+   "grouped-list": "any element; it is the part. data-show: how many rows of a group are in view, 5 when it says nothing",
+   "group": "optional, 0 or more: any element with data-value for the app. With none, the part is the one group",
+   "heading": "optional: the name of the group",
+   "rows": "ul or ol",
+   "row": "li, in the order of the app",
+   "more": "a button in the group. data-text=\"+{n} older\": its words"
+  },
+  "states": {
+   "short": "more[hidden]",
+   "closed": ":not([data-open]) on the group",
+   "open": "[data-open] on the group: all rows, no button",
+   "row out of view": "row[hidden]",
+   "focus": "more:focus-visible",
+   "pressed": "more:active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{ open: true, value, item (the group), until } before the rows come; preventDefault() keeps them away. until: only with data-controlled, the promise that ends when the app has drawn the rows"
+  },
+  "types": {
+   "partchange": [
+    "{ open: true, value: string, item: HTMLElement }"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }"
+  },
+  "keys": {
+   "Enter, Space": "on more: the rows come, and the focus is on the first one that can take it (native)"
+  },
+  "sets": [
+   "hidden on the rows and on more",
+   "data-open on the group",
+   "the words of more"
+  ],
+  "controlled": "the app draws the rows that are in view, more and its words: a long list is not in the page before a person asks for it. The library sends partchange, and gives the focus to the first new row when `until` ends",
+  "front_draws": [
+   "the heading of a group",
+   "the line between rows, or the space",
+   "more",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "sorts or groups",
+   "loads rows",
+   "closes a group again: an app that wants that takes data-open away and calls sync()",
+   "counts what is in view"
+  ]
+ },
+ "guide": {
+  "part": "grouped-list",
+  "is": "Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.",
+  "use_when": [
+   {
+    "say": "things wait in some groups, and the newest are what a person looks for",
+    "seen": "ram www/js/app.js: parkedGroup(), five rows and \"+N older\", at 95a79eb"
+   },
+   {
+    "say": "one list in a sheet must stay short",
+    "seen": "ram www/js/app.js: lookInParked(), at 95a79eb"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "each group must open and close",
+    "instead": "disclosure",
+    "why": "here a heading is no button, and the first rows are always in view"
+   },
+   {
+    "say": "a person looks for one row by its words",
+    "instead": "native:input",
+    "why": "a search finds it; a button that shows more does not"
+   },
+   {
+    "say": "all rows have the same weight",
+    "instead": "row",
+    "why": "steps or an index must not hide their end"
+   },
+   {
+    "say": "the rows come from a server, page after page",
+    "instead": "pager",
+    "why": "the button shows all that is left, one time"
+   }
+  ],
+  "app_gives": [
+   "the groups and the rows in their order",
+   "the words of the button, with {n} for the number",
+   "with data-controlled: the rows, after partchange, and a promise in e.detail.until"
+  ],
+  "words": [
+   "the button says how many and what they are: \"+2 older\"",
+   "a heading is a noun"
+  ],
+  "examples": [
+   {
+    "name": "two groups that wait",
+    "good": true,
+    "markup": "grouped-list.waiting.html",
+    "why": "the newest two of each are enough on most days"
+   },
+   {
+    "name": "the steps of a recipe",
+    "good": false,
+    "markup": "grouped-list.bad-steps.html",
+    "why": "a person needs each step: nothing may be hidden"
+   }
+  ],
+  "access": [
+   "the button goes away when it is used, and the focus goes to the first row that came",
+   "a hidden row is hidden for a screen reader too",
+   "headings are real headings, so a person can jump from group to group"
+  ],
+  "limits": [
+   "there is no way back to the short list in the component",
+   "rows that nobody can focus take no focus: then it is lost with the button"
+  ],
+  "related": [
+   "tree",
+   "row",
+   "disclosure",
+   "tick-row"
+  ],
+  "status": {
+   "state": "done",
+   "since": "014954e",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "two groups that wait",
+   "good": true,
+   "page": "try/grouped-list.waiting.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"grouped-list\" data-el=\"grouped-list\" data-show=\"2\">\n<section data-el=\"group\" data-value=\"house\"><h3 data-el=\"heading\">House</h3><ul data-el=\"rows\"><li data-el=\"row\"><button type=\"button\">Fix the tap</button></li><li data-el=\"row\"><button type=\"button\">Paint the door</button></li><li data-el=\"row\"><button type=\"button\">Oil the hinge</button></li><li data-el=\"row\"><button type=\"button\">Clean the lamp</button></li></ul><button type=\"button\" data-el=\"more\" data-text=\"+{n} older\">+2 older</button></section>\n<section data-el=\"group\" data-value=\"post\"><h3 data-el=\"heading\">Post</h3><ul data-el=\"rows\"><li data-el=\"row\"><button type=\"button\">Answer the letter</button></li></ul><button type=\"button\" data-el=\"more\" data-text=\"+{n} older\" hidden>+0 older</button></section>\n</div>\n\n<script type=\"module\">\nimport './lib/grouped-list.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  },
+  {
+   "name": "the steps of a recipe",
+   "good": false,
+   "page": "try/grouped-list.bad-steps.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"grouped-list\" data-el=\"grouped-list\" data-show=\"2\">\n<ol data-el=\"rows\"><li data-el=\"row\">Heat the oven</li><li data-el=\"row\">Mix the flour</li><li data-el=\"row\">Bake for an hour</li></ol><button type=\"button\" data-el=\"more\" data-text=\"{n} more steps\">1 more steps</button>\n</div>\n\n<script type=\"module\">\nimport './lib/grouped-list.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"grouped-list\" data-el=\"grouped-list\" data-show=\"2\">\n<section data-el=\"group\" data-value=\"house\"><h3 data-el=\"heading\">House</h3><ul data-el=\"rows\"><li data-el=\"row\"><button type=\"button\">Fix the tap</button></li><li data-el=\"row\"><button type=\"button\">Paint the door</button></li><li data-el=\"row\"><button type=\"button\">Oil the hinge</button></li><li data-el=\"row\"><button type=\"button\">Clean the lamp</button></li></ul><button type=\"button\" data-el=\"more\" data-text=\"+{n} older\">+2 older</button></section>\n<section data-el=\"group\" data-value=\"post\"><h3 data-el=\"heading\">Post</h3><ul data-el=\"rows\"><li data-el=\"row\"><button type=\"button\">Answer the letter</button></li></ul><button type=\"button\" data-el=\"more\" data-text=\"+{n} older\" hidden>+0 older</button></section>\n</div>"
+}

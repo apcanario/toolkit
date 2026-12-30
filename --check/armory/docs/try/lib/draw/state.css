@@ -1,0 +1,10 @@
+/* The default drawing of a state: a word, and before it a sign whose form says the kind with no colour. */
+[data-el="group"]:has(> [data-part="state"]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: calc(14 * var(--a-unit)) calc(16 * var(--a-unit)); margin: 0; padding: 0; list-style: none; color: var(--a-ink); }
+[data-part="state"] { position: relative; display: inline-block; box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; padding: 0; padding-inline-start: 24px; color: inherit; font: var(--a-weight) var(--a-size)/1.3 var(--a-font); letter-spacing: normal; overflow-wrap: break-word; --sign: var(--a-sign-none); --sign-ink: currentColor; }
+[data-part="state"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(.65em - 8px); width: 16px; height: 16px; background: var(--sign-ink); clip-path: var(--sign); }
+[data-part="state"][data-kind="info"] { --sign: var(--a-sign-info); }
+[data-part="state"][data-kind="work"] { --sign: var(--a-sign-work); }
+[data-part="state"][data-kind="success"] { --sign: var(--a-sign-good); --sign-ink: var(--a-good); }
+[data-part="state"][data-kind="warning"] { --sign: var(--a-sign-warn); --sign-ink: var(--a-warn); }
+[data-part="state"][data-kind="fault"] { --sign: var(--a-sign-bad); --sign-ink: var(--a-bad); }
+@media (forced-colors: active) { [data-part="state"]::before { forced-color-adjust: none; background: CanvasText; } }

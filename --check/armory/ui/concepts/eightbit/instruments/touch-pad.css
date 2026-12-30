@@ -1,0 +1,24 @@
+/* eightbit, the touch pad: the front of a house at night, all windows dark. Where the value is a window is lit and the dancer is in it, and two dots of lamp on the edges say the value itself. A finger lights the window under it, and
+   four corners of lamp stand round that window.
+   The machine is the one of ../components.css: six colours, four in the tile, one dot of 2 px. The front: "Slider" there (.front, --frames, --panes), and who lives there: docs/plans/s16/eightbit_sprites.py. */
+.front-of { container-type: size; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 40px no-repeat, var(--rust); --cw: round(down, 100cqw, 32px); --ch: round(down, 100cqh - 40px, 56px); --cl: round(down, (100cqw - var(--cw)) / 2, 2px); --ct: round(down, (100cqh - 40px - var(--ch)) / 2, 2px); }
+.rust.yard-of { background: var(--ink); } :host([data-mode="dark"]) .rust.yard-of { background: var(--bone); }
+/* a window that is dark is a hole in the wall, so the lit one is what one sees. The name of the axis has the first three of the top row for itself */
+.panes-of { position: absolute; left: var(--cl); top: var(--ct); width: var(--cw); height: var(--ch); background: var(--ink); -webkit-mask: var(--frames) 0 0 / 32px 56px; mask: var(--frames) 0 0 / 32px 56px; clip-path: polygon(96px 0, 100% 0, 100% 100%, 0 100%, 0 56px, 96px 56px); }
+/* the two values: a dot of lamp on the edge of the house, and one on the road, where the names and the numbers are */
+.at-y, .at-x { position: absolute; z-index: 2; width: 12px; height: 12px; background: var(--lamp); box-shadow: inset 0 0 0 2px var(--ink); } .at-y { left: 0; bottom: round(calc(clamp(6px, var(--y) * 100cqh, 100cqh - 6px) - 6px), 2px); } .at-x { bottom: 32px; left: round(calc(clamp(6px, var(--x) * 100cqw, 100cqw - 6px) - 6px), 2px); }
+/* the window that holds --x and --y: the cell of 32 by 56 px, or the last one of the wall */
+.room-of { position: absolute; left: calc(var(--cl) + clamp(0px, round(down, var(--x) * 100cqw - var(--cl), 32px), var(--cw) - 32px)); --row: calc(var(--ct) + clamp(0px, round(down, (1 - var(--y)) * 100cqh - var(--ct), 56px), var(--ch) - 56px)); top: var(--row); width: 32px; height: 56px; } .room-of::after, .room-of::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--lamp); -webkit-mask: var(--panes) 0 0 / 32px 56px; mask: var(--panes) 0 0 / 32px 56px; } .room-of::before { background: var(--bone); -webkit-mask-image: var(--frames); mask-image: var(--frames); } .room-of { isolation: isolate; } .front-of > .room-of { z-index: 1; }
+.room-of > .dots { position: absolute; left: 8px; top: 8px; --skin: var(--bone); --coat: var(--ink); }
+/* under the last row there is no window: the corners go down to the finger */
+.pin { position: absolute; z-index: 1; inset: -8px -16px calc(-8px - round(up, max(0px, 100cqh - var(--row) - 80px - var(--y) * 100cqh + 32px), 2px)); --arm: 16px; }
+.pin::after { content: ""; position: absolute; inset: 0; --l: linear-gradient(var(--lamp), var(--lamp)); background: var(--l) 0 0 / var(--arm) 4px, var(--l) 0 0 / 4px var(--arm), var(--l) 100% 0 / var(--arm) 4px, var(--l) 100% 0 / 4px var(--arm), var(--l) 0 100% / var(--arm) 4px, var(--l) 0 100% / 4px var(--arm), var(--l) 100% 100% / var(--arm) 4px, var(--l) 100% 100% / 4px var(--arm); background-repeat: no-repeat; }
+/* the dark line round them, so that they are read on each window */
+.pin::before { content: ""; position: absolute; inset: -2px; --l: linear-gradient(var(--ink), var(--ink)); --arm: 20px;
+  background: var(--l) 0 0 / var(--arm) 8px, var(--l) 0 0 / 8px var(--arm), var(--l) 100% 0 / var(--arm) 8px, var(--l) 100% 0 / 8px var(--arm), var(--l) 0 100% / var(--arm) 8px, var(--l) 0 100% / 8px var(--arm), var(--l) 100% 100% / var(--arm) 8px, var(--l) 100% 100% / 8px var(--arm); background-repeat: no-repeat; }
+.guest { position: absolute; inset: 0; display: none; } .guest[data-down] { display: block; }
+.plate-of { padding: 0 6px; background: var(--bone); color: var(--ink); font: var(--t-1)/20px var(--block); box-shadow: 0 0 0 2px var(--ink); } .numbers > output + output { margin-left: 8px; }
+.front-of > [data-el="x-label"], .front-of > .numbers { background: var(--ink); color: var(--bone); box-shadow: none; z-index: 1; }
+[data-focus] .front-of { outline: 4px solid var(--lamp); outline-offset: 2px; }
+[data-focus="x"] .front-of > [data-el="x-label"], [data-focus="y"] .front-of > [data-el="y-label"] { background: var(--lamp); color: var(--ink); }
+.yard-of[aria-disabled="true"] .panes-of { opacity: .4; }

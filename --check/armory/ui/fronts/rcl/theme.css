@@ -1,0 +1,148 @@
+/* rcl over the base: values, and what no name can say. Hairlines on one ground, thin letters, the counted ones in mono, and one red point.
+   Red is the point that is picked and not a fault: a fault has its form, and its sign is red as the point is. */
+:root {
+  --a-band: 0px;
+  --a-ground: var(--bg); --a-ink: var(--fg); --a-quiet: var(--mut); --a-line: var(--line); --a-soft: var(--soft); --a-soft-more: var(--line); --a-hair: var(--hair); --a-control: transparent;
+  --a-accent: var(--fg); --a-on-accent: var(--bg); --a-edge-main: var(--fg); --a-mark: var(--dot); --a-mark-main: var(--dot); --a-focus: var(--red); --a-bad: var(--red);
+  --a-font: var(--sans); --a-font-control: var(--mono); --a-font-data: var(--mono); --a-size-small: var(--t-mono); --a-size-control: var(--t-mono);
+  --a-weight: var(--w-text); --a-weight-control: 400; --a-weight-head: 300; --a-weight-number: 300; --a-case-control: uppercase; --a-track-control: .08em; --a-leading-control: 1; --a-wrap-control: nowrap; --a-off: .32; --a-field: transparent; --a-field-line: 0 0 1px; --a-field-pad: 0px; --a-field-air: 0px; --a-weight-field: calc(300 + 100 * var(--a-dense)); --a-case-label: uppercase; --a-track-label: .12em; --a-fast: var(--ease); --a-ease: var(--e);
+}
+/* the button fills when a hand comes, and the full one gets empty: the two change places. A tool stays as the base has it */
+@media (hover: hover) { [data-part="button"]:hover:not(:disabled, [aria-disabled="true"], [data-part="toolbar"] > *) { --tint: none; --fill: var(--fg); --on-fill: var(--bg); } [data-part="button"][data-kind="main"]:hover:not(:disabled, [aria-disabled="true"]) { --fill: transparent; --on-fill: var(--fg); } }
+[data-part="button"]:active:not(:disabled, [aria-disabled="true"]) { transition-duration: var(--touch); } [data-part="button"][data-kind="main"]:is(:active:not([aria-disabled="true"]), :disabled) { --fill: transparent; --on-fill: var(--fg); }
+/* the arrow of a loud pair gets empty while its menu is open */
+[data-part="split-button"] > [data-kind="main"][data-el="more"][aria-expanded="true"] { --fill: transparent; --on-fill: var(--fg); }
+/* a quiet one stays as it is and gets the soft ground */
+[data-part="button"][data-kind="quiet"] { border-color: var(--line); transition: none; } [data-part="button"][data-kind="quiet"]:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { [data-part="button"][data-kind="quiet"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
+/* the cross of a tag under a hand */
+@media (hover: hover) { [data-part="tag"] > [data-el="remove"]:hover:not(:disabled, [aria-disabled="true"], :active) { background-color: color-mix(in srgb, var(--fg) 34%, var(--bg)); } }
+[data-part="record-facts"] [data-el="title"] { font-weight: var(--w-text); }
+/* the first level is not thin but one size larger, as the lines of a list are here */
+[data-part="table-in-levels"] [data-el="row"][aria-level="1"] > th { font-weight: var(--w-text); font-size: var(--t-row); }
+/* a field is a line at its foot, and it gets the red with the focus */
+[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]) { border-color: transparent transparent var(--fg); }
+@media (hover: hover) { [data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):hover { box-shadow: 0 1px 0 var(--fg); } }
+[data-part="filter-rules"] :is([data-el="what"], [data-el="test"], [data-el="value"]):focus-visible { border-color: transparent transparent var(--red); }
+/* AR-18.36: a button that a hand fills has its number the other way round. */
+@media (hover: hover) { [data-part="old-notes"] > [data-el="opener"]:hover [data-part="count"] { background: var(--bg); color: var(--fg); } }
+[data-part="cut-words"] > [data-el="all"]:focus-visible { outline-offset: 2px; }
+[data-place], [data-part] { -webkit-font-smoothing: antialiased; }
+/* AR-18.37. The sign of the floating button is the red point, a little towards the letters beside it: by night the button is light, and the red alone has 2.4:1 there. Under a hand the button gets the ground of the page and not none, for the page goes on under it */
+[data-part="floating-button"] > [data-part="button"] { --a-mark-main: color-mix(in srgb, var(--dot) 85%, var(--bg)); }
+@media (hover: hover) { [data-part="floating-button"] > [data-part="button"]:hover { --fill: var(--bg); --on-fill: var(--fg); } } [data-part="floating-button"] > [data-part="button"]:active { --fill: var(--bg); --on-fill: var(--fg); }
+/* AR-18.35. Comments: a field is a line at its foot, as in the rules of a filter */
+[data-part="comments"] [data-el="field"] { border-color: transparent transparent var(--fg); background: transparent; }
+@media (hover: hover) { [data-part="comments"] [data-el="field"]:hover { box-shadow: 0 1px 0 var(--fg); } }
+[data-part="comments"] [data-el="field"]:focus-visible { border-color: transparent transparent var(--red); }
+/* its buttons are words here: a hand makes the line under them thick, and only a press fills them */
+@media (hover: hover) { [data-part="comments"] [data-el="acts"] > [data-part="button"]:hover:not([aria-disabled="true"], :active) { --fill: transparent; --on-fill: var(--fg); } }
+/* and the large picture: thin words over one line, and the frame of what one sees is the red of the point */
+[data-part="large-picture"] [data-el="seen"] { background: transparent; }
+/* what one reads in a dialog and in a panel stays as large in the dense size, and what one writes there */
+[data-part="dialog"], [data-part="side-panel"] { --a-size: 16px; } [data-part="dialog"] [data-part="field"] { --a-field-air: 4px; --a-size-field: 18px; --a-weight-field: 300; --a-hit: calc(44px - 12px * var(--a-dense)); }
+:is([data-part="dialog"], [data-part="side-panel"]) > [data-el="head"] > [data-el="heading"] { line-height: 1.1; letter-spacing: -.02em; }
+[data-part="dialog"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible { outline-color: var(--red); }
+/* it was not done: the red point, as each fault has it here */
+[data-part="small-question"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+/* the cross of a note is a thin line of 1 px */
+[data-part="several-notes"] [data-el="close"]::before { clip-path: polygon(11.280% 5.387%, 50.000% 44.107%, 88.720% 5.387%, 94.613% 11.280%, 55.893% 50.000%, 94.613% 88.720%, 88.720% 94.613%, 50.000% 55.893%, 11.280% 94.613%, 5.387% 88.720%, 44.107% 50.000%, 5.387% 11.280%); }
+[data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible { outline-color: var(--red); }
+/* AR-21.4: what one fills in */
+:root { --a-track-hint: .04em; --a-off-field: .36; --a-mark-chosen: var(--dot); --a-weight-month: calc(300 + 100 * var(--a-dense)); --a-thumb: radial-gradient(circle, var(--dot) 5px, var(--bg) 5.6px); }
+/* a field is one line, and a hand makes it stronger downwards. So is a box with a button or a unit in it, and the row of a switch */
+:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) > [data-el="input"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } :is(:is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):has(> [data-el="input"][aria-invalid="true"]), [data-part="switch-field"] > [data-el="item"]:has([aria-invalid="true"])) { box-shadow: 0 1px 0 var(--red); }
+@media (hover: hover) { :is(:is([data-part="field"], [data-part="select"], [data-part="search"], [data-part="combobox"], [data-part="multiselect"], [data-part="at-name"]) > [data-el="input"]:hover:not(:focus-visible, :disabled, [aria-invalid="true"]), :is([data-part="number-field"], [data-part="field-extras"], [data-part="time-field"], [data-part="date"], [data-part="tag-field"], [data-part="edit-in-place"] [data-el="edit"]):hover:not(:has(> [data-el="input"]:is(:disabled, [aria-invalid="true"]))), [data-part="switch-field"] > [data-el="item"]:hover:not(:has(:is(:disabled, [aria-invalid="true"])))) { box-shadow: 0 1px 0 var(--fg); } }
+@media (hover: hover) { :is([data-part="switch-field"] > [data-el="item"]:hover:not(:has(:disabled)), [data-part="date-range"] > [data-el="opener"]:hover:not(:active, [aria-expanded="true"], :disabled, [aria-disabled="true"])) { background: var(--soft); } }
+/* the red point says what is wrong, as each fault has it here */
+[data-el="error"]::before, [data-part="edit-in-place"] [data-el="failed"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+[data-part="form"] > [data-el="errors"] > [data-el="heading"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+/* the half-filled circle rolls along its thread and is full when it is on */
+[data-part="switch-field"] [data-el="input"] { border-radius: 0; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; box-shadow: none; } [data-part="switch-field"] [data-el="input"]::before { border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%) 100% 0 / 200% 100%; transition: translate 900ms var(--e), rotate 900ms var(--e), background-position 900ms var(--e); } [data-part="switch-field"] [data-el="input"]:checked::before { rotate: 180deg; background-position: 0 0; }
+[data-part="switch-field"] [data-el="input"][aria-invalid="true"] { background: linear-gradient(var(--red) 0 0) 50% / 100% 3px no-repeat; }
+@media (prefers-reduced-motion: reduce) { [data-part="switch-field"] [data-el="input"]::before { transition: none; } }
+@media (forced-colors: active) { [data-part="switch-field"] [data-el="input"] { background: linear-gradient(ButtonText 0 0) 50% / 100% 1px no-repeat; } [data-part="switch-field"] [data-el="input"]::before { background-image: linear-gradient(90deg, ButtonText 50%, Canvas 50%); } }
+/* the time is counted, so it has the stronger letters. Save gets empty under a hand and red under a press */
+[data-part="time-field"] > [data-el="input"] { font-weight: 400; } [data-part="search"] > [data-el="input"]:focus-visible { outline-offset: 4px; }
+@media (hover: hover) { [data-part="edit-in-place"] [data-el="save"]:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } } [data-part="edit-in-place"] [data-el="save"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--red); color: var(--bg); box-shadow: none; }
+:is([data-part="checkbox"], [data-part="radio"]) > [data-el="item"]:active:not(:has(:disabled)) > [data-el="box"] { background: color-mix(in srgb, var(--fg) 34%, var(--bg)); }
+/* AR-21.5, tables. The name of a table is one size larger than its words and no more, and a name in a history is not stronger */
+[data-part="work-table"] caption { font: var(--w-text) calc(var(--t-text) + 1px - 1px * var(--a-dense))/1.3 var(--sans); letter-spacing: normal; }
+[data-part="history"] > [data-el="title"] { font-weight: var(--w-text); }
+/* the loud line has the point of the look, and its red is lighter, for it stands on the ink */
+[data-part="act-on-many"]:not([data-bare]) > * { --a-mark: var(--dot); --a-focus: color-mix(in srgb, var(--dot) 72%, var(--bg)); }
+[data-part="act-on-many"] > [data-el="clear"]::before { clip-path: polygon(0 7%, 7% 0, 50% 43%, 93% 0, 100% 7%, 57% 50%, 100% 93%, 93% 100%, 50% 57%, 7% 100%, 0 93%, 43% 50%); }
+/* it was not saved: the red point, as each fault has it here */
+[data-part="cells-to-edit"] > [data-el="outcome"] [data-el="failed"]::before, [data-part="cells-to-edit"] > [data-el="error"]::before, [data-part="cells-to-edit"] tbody [aria-invalid="true"]::before { width: 8px; height: 8px; translate: none; vertical-align: baseline; border-radius: 50%; clip-path: none; }
+@media (hover: hover) { [data-part="pagination"] :is([data-el="input"], [data-el="size"]):hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } }
+/* AR-21.6: the frame */
+:root { --a-quiet-soft: color-mix(in srgb, var(--fg) 70%, var(--bg)); } [data-part="list-to-select"] { --a-quiet-soft: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
+/* the large name of a page and the line that one writes a command in have the thin letters, set close */
+[data-part="page-head"] [data-el="title"] { line-height: 1.1; letter-spacing: -.02em; } [data-part="commands"] > [data-el="head"] > [data-el="input"] { font-size: calc(24px - 6px * var(--a-dense)); font-weight: 300; }
+/* what one reads in a tour stays as large in the dense size, as in a dialog */
+[data-part="tour"] { --a-size: 16px; } [data-part="tour"] > [data-el="foot"] > [data-kind="main"]:is(:hover, :active):focus-visible { outline-color: var(--red); }
+/* a row behind the button "More" is that of a menu: a hand gives it the soft ground and does not fill it */
+@media (hover: hover) { [data-part="page-head"] [data-el="fold"][popover] > [data-part="button"]:hover:not(:active, :disabled, [aria-disabled="true"]) { --fill: var(--soft); --on-fill: var(--fg); } }
+/* a field is one line, also in the bar and for levels */
+@media (hover: hover) { [data-part="top-bar"] > form > [data-el="input"]:hover:not(:focus-visible) { box-shadow: 0 1px 0 var(--fg); } } [data-part="top-bar"] > form > [data-el="input"]:focus-visible { outline-offset: calc(4px - 3px * var(--a-dense)); }
+@media (hover: hover) { [data-part="pick-in-levels"] > [data-el="opener"]:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--soft); } }
+[data-part="pick-in-levels"] > [data-el="opener"][aria-invalid="true"] { box-shadow: inset 0 -1px var(--red); } [data-part="pick-in-levels"] { --a-off-field: .5; }
+/* AR-23.1: the open door has the red point */
+[data-part="doors"] > [data-el="door"] > [data-el="head"] > [aria-expanded="true"]::before { border-radius: 50%; }
+/* AR-23.1: the frame of the focus stands in a quiet button, so on the full tone it has the ink of the words */
+[data-part="compare"] > [data-el="names"] > [aria-pressed="true"] { --a-focus: var(--bg); }
+/* AR-21.7: how it goes. A fault has the red, and its sign the ground of the page; a bad end has the red point, as each fault has it here */
+:root { --a-fault: var(--red); --a-on-fault: var(--bg); }
+[data-part="progress"] > [data-el="said"] > [data-el="failed"]::before, [data-part="waiting"] > [data-el="said"] > [data-el="failed"]::before, [data-part="grey-forms"] > [data-el="said"] > [data-el="failed"]::before { width: 10px; height: 10px; translate: none; border-radius: 50%; clip-path: none; }
+/* AR-22.1: what each theme drew by hand before. The letters are thin where one reads, the point is the red one, and what is done has a full ring */
+:is([data-part="tick-row"], [data-part="long-press"]) { --a-row-high: calc(54px - 22px * var(--a-dense)); }
+:root { --a-weight-lead: calc(300 + 100 * var(--a-dense)); --a-size-tick: 18px; --a-weight-here: 400; --a-weight-caption: var(--w-text); --a-font-row: var(--sans); --a-slide: .5s; --a-group-pad: 26px; --a-steps: radial-gradient(circle at 1.500px 50%, var(--fg) 1.500px, transparent 2px) 0 0 / calc((100% - 3px) / 10) 100%; }
+[data-part="drawer"], [data-part="reader"] > [data-el="step"] { --a-size-read: calc(17px - 3px * var(--a-dense)); } [data-part="hidden-controls"] { --a-size-large: calc(31px - 9px * var(--a-dense)); }
+/* layout: two short lines, clear of the smallest ring and its frame */
+[data-part="breath-ring"] > [data-el="text"] { max-width: 12ch; }
+/* a small square of its voice before each row of a group */
+[data-part="grouped-list"] [data-el="row"] > *::before { content: ""; position: absolute; inset-inline-start: 6px; top: calc(50% - 3px); width: 7px; height: 7px; background: var(--a-mark); }
+/* a loud one gets empty under a hand, as a main button does, and a quiet one keeps the soft ground */
+@media (hover: hover) { :is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:not(:nth-last-of-type(1)) > [data-el="link"]:last-child):hover:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--fg); } } :is([data-part="continue"] > a, [data-part="edit-list"] [data-el="add"], [data-part="reader"] > [data-el="step"]:not(:nth-last-of-type(1)) > [data-el="link"]:last-child):active:not(:disabled, [aria-disabled="true"]) { --tint: none; --fill: transparent; --on-fill: var(--fg); box-shadow: inset 0 0 0 3px var(--fg); }
+[data-part="tick-row"] > [data-el="box"] { border-width: 1px; border-radius: 50%; } [data-part="tick-row"] > [data-el="box"]::before { content: none; } [data-part="tick-row"]:active > [data-el="box"] { border-color: var(--red); background: var(--red); }
+[data-part="grouped-list"] > [data-el="group"] { --a-mark: var(--a3); } [data-part="grouped-list"] > [data-el="group"] + [data-el="group"] { --a-mark: var(--a6); }
+/* AR-22.2: what each theme drew by hand before. What is picked is the red point, a switch is a body on its thread, and a sheet is the reader: at the right on a wide page, at the foot on a phone */
+:root { --a-sheet: 1100ms var(--e); --a-size-sheet: calc(40px - 14px * var(--a-dense)); --a-sheet-wide: 100%; --a-choice-gap: 0px; --a-choice-join: calc(-1 * var(--hair)); --a-choice-mark: var(--red); --a-corner-tab: 0px; --a-switch-on: var(--fg); --a-switch-off: var(--bg); --a-tile-panel: transparent; --a-size-list: calc(20px - 5px * var(--a-dense)); --a-note: 700ms var(--e); --a-veil: color-mix(in srgb, var(--bg) 78%, transparent); }
+[data-part="button"][data-sign="play"]:empty { border-radius: 50%; } [data-part="button"][data-sign="play"][aria-pressed="true"]:not(:disabled) { box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--fg); }
+[data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"] { --a-size-control: 14px; } [data-part="tabs"]:not([data-part="many-tabs"] > *) > [data-el="tab"]::after { inset: auto auto calc(3px - 4px * var(--a-dense)) calc(50% - 3px); width: calc(6px - 1px * var(--a-dense)); height: calc(6px - 1px * var(--a-dense)); border-radius: 50%; }
+[data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"][aria-checked="true"]::after { inset: auto auto calc(4px - 3px * var(--a-dense)) calc(50% - 3px); width: calc(6px - 1px * var(--a-dense)); height: calc(6px - 1px * var(--a-dense)); border-radius: 50%; }
+[data-part="switch"]::before { border-radius: 50%; } @media (forced-colors: none) { [data-part="switch"]::after, [data-part="switch"][aria-checked="true"]::after { border-color: transparent; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } }
+[data-part="disclosure"]:not([data-el="answer"]):not([data-part="work-steps"] > *):not([data-part="facets"] [data-group]):not([data-part="find-all"] [data-group]):not([data-part="find-all"] > [data-filters]) > :is([data-el="summary"], [data-el="head"]) { font: 400 var(--t-mono)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+[data-part="tiles"] > [data-el="tile"][aria-expanded="true"]:not(:active) { --a-picked: var(--soft); --fill: var(--soft); --on-fill: var(--fg); box-shadow: inset 0 -4px var(--fg); } [data-part="tiles"] > [data-el="tile"]::after { border-radius: 50%; } [data-part="tiles"] > [data-el="tile"][aria-expanded="true"]::after { background: linear-gradient(currentColor 0 0) 50% / 12px 2px no-repeat, var(--red); color: var(--bg); } :is([data-part="tiles"], [data-part="tiles"] > [data-el="place"]) > [data-el="panel"] { border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { /* layout: the reader stands at the right, as high as the window */ [data-part="sheet"]:not([data-el="view"]):not([data-el="source"]):not([data-part="facets"] > *) { --a-sheet-from: 102% 0; inset: 0 0 0 auto; width: min(520px, 44vw); height: 100%; max-height: none; margin: 0; border-width: 0; border-inline-start: 1px solid var(--fg); } /* layout: and at the left where one reads from the right */ [data-part="sheet"]:not([data-el="view"]):not([data-el="source"]):not([data-part="facets"] > *):dir(rtl) { --a-sheet-from: -102% 0; inset: 0 auto 0 0; } }
+/* AR-22.3: what each theme drew by hand before. A group has a colour and a square, and in the diary a point; one red point says where one is, and what the hand holds */
+:root { --a-role-1: var(--a3); --a-role-2: var(--a1); --a-role-3: var(--a2); --a-role-4: var(--a6); --a-role-5: var(--a8); --a-role-6: var(--a4); --a-role-form: inset(0); --a-track-lead: -.02em; --a-corner-pip: 50%; --a-corner-word: 0px; --a-corner-rung: 50%; --a-here: var(--red); --a-on-here: var(--bg); --a-mark-loud: var(--red); --a-mark-picked: var(--dot); --a-found: transparent; --a-body: radial-gradient(circle at 36% 34%, transparent 62%, color-mix(in srgb, var(--fg) 62%, var(--bg)) 63%), var(--fg);
+  --a-found-bar: radial-gradient(circle, var(--red) 6px, transparent 6.6px) 50% 10px / 14px 14px no-repeat, linear-gradient(var(--fg) 0 0) 50% 0 / 1.5px 100% no-repeat; --a-corner-step: 50%; --a-mark-line: 1px;
+  /* the ring of points round the globe, one picture; the hand is the red body on it */
+  --a-dial-form: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='3' d='M17.1 82.9h0M11.9 76.7h0M7.9 69.7h0M5.1 62.0h0M3.7 54.1h0M3.7 45.9h0M5.1 38.0h0M7.9 30.3h0M11.9 23.3h0M17.1 17.1h0M23.3 11.9h0M30.3 7.9h0M38.0 5.1h0M45.9 3.7h0M54.1 3.7h0M62.0 5.1h0M69.7 7.9h0M76.7 11.9h0M82.9 17.1h0M88.1 23.3h0M92.1 30.3h0M94.9 38.0h0M96.3 45.9h0M96.3 54.1h0M94.9 62.0h0M92.1 69.7h0M88.1 76.7h0M82.9 82.9h0'/%3E%3Cpath stroke-width='1.8' d='M52.7 42.5h0M63.5 46.4h0M65.3 62.9h0M48.1 60.8h0M33.1 56.2h0M33.1 35.9h0M45.9 34.5h0M67.0 33.0h0M74.6 54.3h0M58.6 73.5h0M36.2 69.7h0M40.2 48.3h0'/%3E%3Ccircle cx='50' cy='50' r='29' stroke-width='.5'/%3E%3Cellipse cx='50' cy='50' rx='10' ry='33' transform='rotate(-28 50 50)' stroke-width='.5'/%3E%3C/g%3E%3C/svg%3E") 50% / 100% 100%; --a-dial-middle: radial-gradient(circle closest-side, var(--fg) 70%, transparent 70.5%); --a-dial-more: 5deg; --a-dial-rest: color-mix(in srgb, var(--fg) 34%, var(--bg)); --a-dial-hand: radial-gradient(circle closest-side, var(--red) 96%, transparent) 50% 1.5% / 13% 13% no-repeat;
+  --a-fader-wide: 10px; --a-fader: radial-gradient(circle, var(--fg) 1.2px, transparent 1.7px) 50% 100% / 10px 10px repeat-y; --a-fader-full: radial-gradient(circle, var(--fg) 3.2px, transparent 3.7px) 50% 100% / 10px 10px repeat-y; --a-fader-thumb: 28px; --a-corner-knob: 50%; --a-meter: repeating-linear-gradient(0deg, var(--mut) 0 1px, transparent 1px 6px); --a-number-line: 0 0 1px; }
+[data-part="dial"][data-form="fader"] > [data-el="surface"]::before { border: 0; }
+[data-part="thread"] { --a-role-form: circle(50%); } [data-part="task-cards"] { --a-role-1: var(--a4); --a-role-2: var(--a8); --a-role-3: var(--a3); --a-role-4: var(--a6); --a-role-5: var(--a1); --a-role-6: var(--a2); }
+[data-part="queued-switch"] [data-lamp] { border: 0; border-radius: 0; background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } [data-part="queued-switch"] [aria-checked="true"] > [data-lamp] { background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } [data-part="queued-switch"] [aria-checked="true"] > [data-lamp]::before { background: var(--fg); } [data-part="queued-switch"] [data-waiting] [data-lamp]::after { border: 2px dotted var(--fg); background: radial-gradient(circle, var(--red) 5.5px, transparent 6px); }
+[data-part="step-grid"] [data-el="step"]::before { inset: calc(50% - min(50%, 20px)) calc(50% - min(50%, 20px)); aspect-ratio: 1; margin: auto; max-width: 40px; max-height: 40px; } [data-part="step-grid"] [data-el="step"]::after { aspect-ratio: 1; margin: auto; max-width: 48px; max-height: 48px; }
+[data-part="ladder"] { --a-rung-high: 20px; --a-size-asking: calc(19px - 4px * var(--a-dense)); } [data-part="ladder"] [data-way] > i { border: 0; background: radial-gradient(circle, var(--fg) 4.4px, transparent 5px), linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } [data-part="ladder"] [data-way] > [data-is="now"] { background: radial-gradient(circle, var(--red) 9.4px, transparent 10px), linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } [data-part="ladder"] [data-way] > :is([data-is="next"], [data-is="later"]) { background: radial-gradient(circle, var(--bg) 2.4px, var(--fg) 2.8px 3.4px, transparent 4.0px), linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; } [data-part="ladder"] [data-way] > [data-is="next"] { background: radial-gradient(circle, var(--bg) 6px, var(--fg) 6.4px 7.0px, transparent 7.6px), linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; }
+/* the size of the title letters and the main key of each, as they were by hand before AR-22.3 */
+:root { --a-size-digits: 72px; --a-weight-digits: 200; --a-size-dial: 24px; --a-weight-dial: 200; --a-size-cross: 28px; }
+[data-part="dial"] { --a-case-label: none; --a-track-label: normal; }
+:is([data-part="task-cards"], [data-part="ladder"]) { --a-size-thing: calc(20px - 5px * var(--a-dense)); }
+[data-part="queued-switch"] { --a-size-thing: calc(21px - 5px * var(--a-dense)); }
+[data-part="find-all"] { --a-size-row: calc(18px - 4px * var(--a-dense)); --a-weight-row: calc(300 + 100 * var(--a-dense)); }
+[data-part="film"] { --a-size-place: calc(25px - 6px * var(--a-dense)); }
+[data-part="ladder"] { --a-size-large: calc(40px - 14px * var(--a-dense)); --a-weight-head: 200; }
+[data-part="language"] { --a-size-large: calc(31px - 9px * var(--a-dense)); }
+[data-part="picked-card"] { --a-size-head: calc(30px - 8px * var(--a-dense)); --a-weight-head: 200; }
+[data-part="thread"] { --a-size-place: calc(26px - 7px * var(--a-dense)); --a-weight-head: 200; }
+:is([data-part="trail-reader"], [data-el="stage"]:has(> [data-part="trail-reader"])) { --a-size-large: calc(36px - 12px * var(--a-dense)); --a-weight-head: 200; --a-size-row: calc(18px - 4px * var(--a-dense)); --a-weight-row: calc(300 + 100 * var(--a-dense)); }
+/* layout: the number has no box, so its digits begin at the edge */ [data-part="dial"][data-form="number"] [data-el="input"] { padding-inline-start: 0; }
+/* red ink cannot be read, so where one is has its red under the word, as before */ [data-part="ladder"] [data-is="now"] > details > summary > [data-state] { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
+[data-part="work-steps"] [data-step] > [data-word] { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
+/* the mark of a near thing grows under the hand */ [data-part="picked-card"] [data-el="tag"]:active::before { scale: 1.5; }
+/* keys of a book, a list and a diary say their words as they are written; the loud ones alone are in capitals */ :is([data-part="language"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="filter-rail"], [data-part="line-in-place"], [data-part="thread"], [data-part="film"], [data-part="work-steps"], [data-part="find-all"], [data-part="ladder"], [data-part="picked-card"] > [data-el="card"] > [data-el="near"]) { --a-case-control: none; --a-track-control: normal; }
+/* the step that sounds now is the red body */ [data-part="step-grid"] [data-el="step"][data-now]::after { border-color: var(--red); }
+/* AR-31, coloured code: the soft ground of the look, a hairline round nothing but the edge in ink, and the one red for the words that lead */
+:root { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }

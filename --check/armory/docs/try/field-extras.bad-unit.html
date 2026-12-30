@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field extras: a unit that only the eye gets</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/field-extras.css">
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="weight">Weight</label>
+<div data-part="field-extras" data-el="field-extras">
+<input data-el="input" id="weight" type="text" inputmode="decimal" autocomplete="off">
+<span data-el="after" aria-hidden="true">lb</span>
+</div>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/field-extras.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

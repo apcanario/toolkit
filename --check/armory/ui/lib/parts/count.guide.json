@@ -1,0 +1,91 @@
+{
+  "part": "count",
+  "is": "A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.",
+  "use_when": [
+    {
+      "say": "something came that a person has not seen, and it waits behind a link",
+      "seen": "docs/plans/ar-17/README.md, the line \"Count on a thing\": puts a small count or dot on a thing to show that something is new"
+    },
+    {
+      "say": "a person sees from outside how much is in there: 12 customers",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Count\": \"3 new\""
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the number is what one came for",
+      "instead": "large-number",
+      "why": "it is large, has a name, and says which way it goes"
+    },
+    {
+      "say": "it says how a thing stands: late, paid",
+      "instead": "state",
+      "why": "a word says it, and a number does not"
+    },
+    {
+      "say": "it says how many rows are ticked",
+      "instead": "act-on-many",
+      "why": "there it is heard at each change, and beside it stands what one can do"
+    },
+    {
+      "say": "the page must tell a person something now",
+      "instead": "toast",
+      "why": "nobody hears a count, and few see one that changes"
+    },
+    {
+      "say": "it says how far something is: 3 of 12",
+      "instead": "progress",
+      "why": "it has an end"
+    }
+  ],
+  "app_gives": [
+    "the number, in data-count, each time it changes",
+    "the words that are heard, in the forms of its language",
+    "the moment when it is 0 again: when a person has seen what is new",
+    "a line with role=\"status\" when a change must be heard"
+  ],
+  "words": [
+    "what the number is, in one or two words: \"3 new\", \"12 in all\"",
+    "the words of a point say it with no number: \"something new\"",
+    "not the name of the thing again: \"Messages 3 new\", and not \"Messages 3 new messages\""
+  ],
+  "examples": [
+    {
+      "name": "messages that one opens",
+      "good": true,
+      "markup": "count.messages.html",
+      "why": "it goes away when they are seen, and the name of the button says the number"
+    },
+    {
+      "name": "a button with a label over it",
+      "good": false,
+      "markup": "count.bad-label.html",
+      "why": "aria-label takes the place of all that is in the button: \"Messages\" is heard, and the 3 is not"
+    }
+  ],
+  "access": [
+    "the thing is heard with its count: \"Messages 3 new\"",
+    "one hears the whole number also where 99+ stands",
+    "at 0 nothing is seen and nothing is heard",
+    "a change is not heard by itself: the app says it where it matters"
+  ],
+  "limits": [
+    "no app has it yet, and only the look rcl draws it (ui/lib/undrawn.json)",
+    "whole numbers from 0 on: no sum and no part of one",
+    "before the script runs one sees what the app wrote in the markup",
+    "in a thing with an aria-label nobody hears it",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "state",
+    "tag",
+    "large-number",
+    "side-nav",
+    "tabs"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "87e78f85",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,17 @@
+/* wado, the handpan: white places on thin lines, and one red: the sun in the middle, where each step begins. The lines are those of the diagram of a kata, from the middle to each place. A hit is a step: the line to the place
+   is red, and a foot stands in it for a moment, pale behind the name. A note of the app lights the line alone.
+   From github.com/apcanario/wado-ryu at b305f05. The diagram of a kata: index.html:2094 (KATA_IMAGES, the embusen). The feet of a stance: index.html:2080. The lines behind: :317 (.bgfx-topo). The red: tokens.css. The same
+   places, lines and foot in this look: ../markup/card.html, ../markup/pager.html. */
+.dojo > .title { font-size: 23px; }
+.dojo > .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the lines go under the places */
+.dojo > .yard { z-index: 0; fill: none; overflow: visible; } .yard > * { stroke: var(--text-dim); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.place { display: grid; place-items: center; border: 1.5px solid var(--text-dim); background: var(--surface-bg); color: var(--text-primary); overflow: hidden; }
+.place[data-centre] { border: 0; background: var(--accent); color: var(--on-accent); } /* by night the red is a little deeper: the small number on it is read */ :host([data-mode="dark"]) .place[data-centre] { background: color-mix(in srgb, var(--accent) 74%, var(--belt-black)); }
+.call { position: relative; font: 800 calc(var(--size) * .33)/1 var(--sans); letter-spacing: -.02em; } .place[data-centre] .call { font-size: calc(var(--size) * .3); } .oct-of { font: 700 .66em/1 var(--mono); }
+.tread { position: absolute; left: 28%; top: 8%; width: 44%; height: 84%; rotate: 12deg; opacity: 0; color: var(--accent); --step-of: .36; } :host([data-mode="dark"]) .tread { --step-of: .5; } .place[data-centre] .tread { --step-of: .36 !important; } .place:nth-of-type(2n) .tread { scale: -1 1; rotate: -12deg; } .place[data-centre] .tread { color: var(--on-accent); }
+.sole { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.place[data-down] { box-shadow: 0 0 0 3px var(--accent-ink); } .place[data-centre][data-down] { box-shadow: inset 0 0 0 3px var(--on-accent); }
+.place:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 4px; } .place[data-centre]:focus-visible { outline-color: var(--text-primary); }
+.place:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) { .place:hover:not(:disabled) { border-color: var(--text-primary); } }

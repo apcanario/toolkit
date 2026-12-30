@@ -1,0 +1,56 @@
+:host {
+  --orange: #FF5A1F;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --on-orange: #161614;
+  --ground: #EFECE3;
+  --ink: #161614;
+  --quiet: #5E5B53;
+  --hi-fg: #161614;
+  --hi-bg: #FF5A1F;
+  --x-edge: #161614;
+  --topo-a: .5;
+  --topo-ai: .9;
+  --sans: "portfolio/Archivo", Arial Narrow, Arial, sans-serif;
+  --mono: "portfolio/Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --band-rule: 3px;
+  --row-rule: 1.5px;
+  --pad: 14px;
+  --wrap: 1440px;
+  --gut: max(0px, (100vw - var(--wrap)) / 2);
+  --edge: calc(var(--pad) + var(--gut));
+  --bar-h: clamp(44px, 40px + .6vw, 56px);
+  --lh-label: 1.6;
+  --measure: 30em;
+  --t-body: clamp(17px, 15.6px + .22vw, 20px);
+  --t-small: clamp(15px, 14px + .2vw, 18px);
+  --t-lead: clamp(19px, 16.6px + .5vw, 27px);
+  --t-label: clamp(11px, 10.2px + .11vw, 13px);
+  --t-h3: clamp(28px, 22px + 1.1vw, 48px);
+  --shot: min(68vw, 260px);
+  --topo-grow: .06;
+  --topo-breath: 8s;
+  --press: 120ms;
+  --unroll: 320ms;
+  --swell: 900ms;
+  --hit: 44px;
+  --rh-gap: var(--s4);
+  --rh-row: var(--s4);
+  --rh-head: var(--s5);
+  --rh-cell: var(--s4);
+}
+:host([data-mode="dark"]) {
+  --ground: #131311;
+  --ink: #ECE8DE;
+  --quiet: #9A968B;
+  --hi-fg: #FF5A1F;
+  --hi-bg: transparent;
+  --x-edge: #131311;
+  --topo-a: .45;
+  --topo-ai: .85;
+}

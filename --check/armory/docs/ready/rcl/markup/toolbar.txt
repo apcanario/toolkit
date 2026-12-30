@@ -1,0 +1,19 @@
+<div data-part="toolbar" data-el="toolbar" aria-label="Tools for the plan">
+<button type="button" data-part="button" data-el="tool" value="new">New</button>
+<button type="button" data-part="button" data-el="tool" value="grid" aria-pressed="true">Grid</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="undo">Undo</button>
+<button type="button" data-part="button" data-el="tool" value="redo" aria-disabled="true">Redo</button>
+<hr data-el="line">
+<button type="button" data-part="button" data-el="tool" value="print">Print</button>
+<button type="button" data-part="button" data-el="more" popovertarget="rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="rest" popover>
+<button type="button" data-el="item" value="new">New</button>
+<button type="button" data-el="item" value="grid" aria-checked="true">Grid</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="undo">Undo</button>
+<button type="button" data-el="item" value="redo" aria-disabled="true">Redo</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="print">Print</button>
+</div>
+</div>

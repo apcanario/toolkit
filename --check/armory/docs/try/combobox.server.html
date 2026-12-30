@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combobox: a customer from a slow server</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/combobox.css">
+
+<form>
+<div data-part="combobox" data-el="combobox" data-asks>
+<label data-el="label" for="customer">Customer</label>
+<input data-el="input" id="customer" type="text" autocomplete="off" required>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<input data-el="value" name="customer" autocomplete="off" hidden>
+<p data-el="error" hidden>Choose a customer from the list</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+</ul>
+<div data-el="said"><p data-el="wait" hidden>Looking for customers…</p><p data-el="none" hidden>No customer has these letters</p></div>
+</div>
+</div>
+<button data-part="button">Save</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/combobox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+// a server that needs a second. In an app: await fetch(`/customers?q=${encodeURIComponent(text)}`, { signal })
+const NAMES = ['Harbour School', 'Mill Bakery', 'Mill Press', 'North Clinic'];
+const find = (text, signal) => new Promise((done, stop) => {
+  setTimeout(() => done(NAMES.filter(name => name.toLowerCase().includes(text.toLowerCase()))), 1000);
+  signal.addEventListener('abort', () => stop(signal.reason));
+});
+document.querySelector('[data-part="combobox"]').addEventListener('partchange', async ({ target, detail: { text, signal } }) => {
+  if (text === undefined) return;
+  const list = target.querySelector('[data-el="list"]');
+  let names = [], none = 'No customer has these letters';
+  try { names = await find(text, signal); } catch { none = 'The list did not come. Type again'; }
+  // a newer question came: this answer is old
+  if (signal.aborted) return;
+  list.replaceChildren(...names.map(name => Object.assign(document.createElement('li'), { textContent: name })));
+  for (const one of list.children) one.dataset.el = 'option';
+  target.querySelector('[data-el="none"]').textContent = none;
+  list.removeAttribute('aria-busy');
+});
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelector('[role="status"]').textContent = `Sent: ${new FormData(e.target).get('customer')}`;
+});
+</script>
+</body>
+</html>

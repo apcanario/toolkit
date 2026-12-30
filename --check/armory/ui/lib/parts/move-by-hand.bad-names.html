@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css"><link rel="stylesheet" href="./lib/move-by-hand.css">
+<style>[data-el="handle"], [data-el="up"], [data-el="down"] { width: 44px; height: 44px; } [data-el="handle"]::before { content: "="; } [data-el="up"]::before { content: "\2191"; } [data-el="down"]::before { content: "\2193"; } [data-held] { background: Highlight; color: HighlightText; } [data-part="move-by-hand"] { max-width: 420px; }</style>
+<div data-part="move-by-hand" data-el="move-by-hand">
+<ol data-el="list" role="list" aria-label="Work of today">
+<li data-el="row" data-value="glaze"><button type="button" data-el="handle" aria-label="Move"></button><span data-el="name">Glaze the bowls</span><span data-el="end">2 h</span><button type="button" data-el="up" aria-label="Up"></button><button type="button" data-el="down" aria-label="Down"></button></li>
+<li data-el="row" data-value="oven"><button type="button" data-el="handle" aria-label="Move"></button><span data-el="name">Heat the oven</span><span data-el="end">40 min</span><button type="button" data-el="up" aria-label="Up"></button><button type="button" data-el="down" aria-label="Down"></button></li>
+<li data-el="row" data-value="boxes"><button type="button" data-el="handle" aria-label="Move"></button><span data-el="name">Fold the boxes</span><span data-el="end">1 h</span><button type="button" data-el="up" aria-label="Up"></button><button type="button" data-el="down" aria-label="Down"></button></li>
+</ol>
+<p data-el="told" data-taken="{name} is in your hand, place {at} of {total}" data-text="Place {at} of {total}" data-put="{name} is at place {at} of {total} now, it was at {from}" data-back="{name} is back at place {at}"></p>
+</div>
+<script type="module">
+  import "./lib/move-by-hand.js";
+  import { mount } from "./lib/core.js";
+  mount(document);
+</script>

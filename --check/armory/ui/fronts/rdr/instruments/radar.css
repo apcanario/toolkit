@@ -1,0 +1,9 @@
+/* rdr, the radar: as it is in the app. Rings that breathe with their notes, dots with a tail as a comet, a rim with its scale, a slow sweep, and a hollow or a full square at each mark.
+   From github.com/apcanario/rdr at e4bb2af: screen.js:100-135 (the drawing; the marks: :116-119), :30-41 (the chord as weather, the lattice), tokens.css. The chord is data of the app, so the two clouds stand still here, and no ring bends on the way to the next chord. */
+.instrument { background: var(--bg); font: 400 12px/1.4 var(--mono); color: var(--tx); }
+.scope-of { --net: rgba(236, 236, 241, .035); --rim: rgba(255, 255, 255, .10); --cross: rgba(255, 255, 255, .05); --round: rgba(236, 236, 241, .07); --spoke: rgba(236, 236, 241, .035); --beam: rgba(236, 236, 241, .12); --glow-of: rgba(236, 236, 241, .022); --on-line: rgba(236, 236, 241, .22); --on: rgba(236, 236, 241, .38); --off: rgba(255, 255, 255, .28);
+  background: radial-gradient(70% 60% at 22% 78%, color-mix(in srgb, var(--green) var(--cloud), transparent), transparent), radial-gradient(60% 60% at 82% 18%, color-mix(in srgb, var(--blue) var(--cloud), transparent), transparent), var(--bg); box-shadow: inset 0 0 0 1px var(--rule); }
+:host([data-mode="light"]) .scope-of { --net: var(--lattice); --rim: var(--range); --cross: var(--lattice); --round: var(--range); --spoke: var(--lattice); --beam: var(--range); --glow-of: rgba(23, 23, 28, .05); --on-line: var(--note-line); --on: var(--trigger); --off: var(--sweep); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk { border: 0; background: none; } .mk:focus-visible { outline: 1px solid var(--tx); outline-offset: 0; }
+.instrument[aria-disabled="true"] { opacity: var(--dim); }

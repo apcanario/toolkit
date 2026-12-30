@@ -309,8 +309,10 @@ def faults(out: Path, ui: Path = HERE.parent, found: bool = False, taken: dict |
         ready = json.loads((out / "ready" / "files.json").read_text("utf-8"))
         if set(ready["components"]) != set(parts):
             say("ready/files.json", "has not the components of the library")
+        # what the base draws in a look has no script there: ui/lib/draw/ comes with the component
+        by_hand = lambda look, one: any("data-cell=" in f.read_text("utf-8") for m in one["markup"] if (f := out / "ready" / look / "markup" / f"{m}.txt").is_file())
         for look, of in ready["themes"].items():
-            wanted = [*(f"ready/{look}/{f}" for f in of["files"]), *(f"ready/{look}/{f}" for part, one in ready["components"].items() if part not in of["not_drawn"] for f in [*one["look"], *(f"markup/{m}.txt" for m in one["markup"])])]
+            wanted = [*(f"ready/{look}/{f}" for f in of["files"]), *(f"ready/{look}/{f}" for part, one in ready["components"].items() if part not in of["not_drawn"] for f in [*(one["look"] if by_hand(look, one) else []), *(f"markup/{m}.txt" for m in one["markup"])])]
             for file in [*wanted, *(f"try/lib/{f}" for one in ready["components"].values() for f in one["lib"])]:
                 if not (out / file).is_file():
                     say(file, "is not there, and ready/files.json names it")

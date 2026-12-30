@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help button: a number that not all people know</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+
+<div data-part="field" data-el="field">
+<label data-el="label" for="vat">VAT number</label>
+<input data-el="input" id="vat" name="vat" type="text" autocomplete="off">
+<div data-part="help-button" data-el="help-button" style="display: inline-block">
+<button type="button" data-el="opener" popovertarget="vat-help" aria-label="Help: VAT number">?</button>
+<div data-el="box" id="vat-help" popover data-from="end">
+<p data-el="text">The tax office gave it to the firm. It stands on each invoice, at the foot.</p>
+<a data-el="link" href="#vat">Where to find it</a>
+</div>
+</div>
+</div>
+
+<script type="module">
+import './lib/field.js';
+import './lib/help-button.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

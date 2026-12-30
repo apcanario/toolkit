@@ -1,0 +1,6 @@
+@font-face { font-family: "wado/DM Sans"; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/DM Sans"; font-weight: 700; font-display: swap; src: url(fonts/dm-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/DM Sans"; font-weight: 800; font-display: swap; src: url(fonts/dm-sans-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Space Mono"; font-weight: 400; font-display: swap; src: url(fonts/space-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Space Mono"; font-weight: 700; font-display: swap; src: url(fonts/space-mono-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "wado/Noto Serif JP"; font-weight: 700; font-display: swap; src: url(fonts/noto-serif-jp-kanji-700-normal.woff2) format("woff2"); }

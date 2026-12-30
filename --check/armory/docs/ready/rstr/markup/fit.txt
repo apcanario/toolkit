@@ -1,0 +1,8 @@
+<div data-cell="fit">
+  <div class="tile x-g">
+    <div class="x x-fits">
+      <button type="button" data-part="fit" data-el="words" class="key x-fit">Garden and balcony</button>
+      <button type="button" data-part="button" data-fit="14" data-el="words" class="key x-fit">Coaching</button>
+    </div>
+  </div>
+</div>

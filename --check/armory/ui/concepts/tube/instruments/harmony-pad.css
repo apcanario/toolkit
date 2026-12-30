@@ -1,0 +1,17 @@
+/* tube, the harmony pad: each note is a trace of the beam from the left to the right. One that fits the chord is near: a plate with its name, and a thick trace; one between is far and thin. Under the finger the trace swings as the note does, and its plate has a thick edge.
+   From the parts of this look: ../components.css, "a plate" (near and far), "Slider" (the hand). */
+.chord-of { display: flex; align-items: baseline; justify-content: space-between; } .figure-of { font-size: 36px; line-height: 1; font-weight: 300; } .after { color: var(--faint); font-size: 15px; } .after::before { content: "next "; }
+.traces { box-shadow: -2px 0 0 var(--beam), 2px 0 0 var(--beam); overflow: hidden; }
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trace-of { display: flex; align-items: center; padding: 0 12px; color: var(--faint); font-size: 13px; line-height: 1; white-space: nowrap; }
+.trace-of[data-wide] { font-size: inherit; align-items: flex-start; padding-top: 9px; color: var(--words); } .trace-of[data-wide]::before { content: ""; position: absolute; inset: 3px 1px; background: linear-gradient(90deg, var(--lit), transparent 70%); }
+.trace-of[data-hit]::before { content: ""; position: absolute; inset: 2px 1px; background: var(--lit); box-shadow: inset 0 0 0 2.500px var(--signal); }
+.trace-of[data-hit], .trace-of[data-chosen] { color: var(--words); } .trace-of[data-chosen] > .called { box-shadow: 0 2px 0 var(--signal); }
+.trace-of > .called { line-height: 1.150; }
+.bead { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 60px; height: 60px; margin: 0 0 -30px -30px; border: 2.500px solid var(--hot); scale: .6; opacity: 0; transition: scale var(--near) var(--seat), opacity var(--near); }
+.bead[data-down] { scale: 1; opacity: 1; }
+[data-focus] .traces { outline: 2px solid var(--hot); outline-offset: 4px; }
+[data-focus] .traces::after { content: ""; position: absolute; background: var(--signal); }
+[data-focus="x"] .traces::after { left: calc(var(--x) * 100%); bottom: 0; width: 3px; height: 22px; } [data-focus="y"] .traces::after { right: 0; bottom: calc(var(--y) * 100%); width: 22px; height: 3px; }
+.tube[aria-disabled="true"] { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .bead { transition: none; scale: 1; } }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladder: the days of a week</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/ladder.css">
+<style>body { margin: 0; font: 16px/1.45 system-ui, sans-serif; } [data-pip] { border: 1.5px solid; } [data-pip][data-on] { background: currentColor; } [data-rung], [data-way] > i { border: 2px solid; border-radius: 50%; } [data-is="done"] [data-rung], [data-way] > [data-is="done"] { background: currentColor; } [data-is="now"] [data-rung], [data-way] > [data-is="now"] { border-width: 7px; } [data-is="later"] [data-rung], [data-way] > [data-is="later"] { border-style: dotted; } [data-box] { border: 2px solid; } [data-ask="done"] > [data-box] { background: currentColor; } [data-turn]::before { content: "+"; } details[open] > summary > [data-turn]::before { content: "\2212"; }</style>
+
+<div data-part="ladder" data-el="ladder" data-address="stage" aria-label="Days">
+<div data-el="scroll">
+<div data-el="here"></div>
+<ol data-el="stages"></ol>
+</div>
+<script type="application/json" data-el="data">
+{
+ "at": "tue",
+ "stages": [
+  {
+   "id": "mon",
+   "name": "Monday"
+  },
+  {
+   "id": "tue",
+   "name": "Tuesday"
+  },
+  {
+   "id": "wed",
+   "name": "Wednesday"
+  },
+  {
+   "id": "thu",
+   "name": "Thursday"
+  },
+  {
+   "id": "fri",
+   "name": "Friday"
+  }
+ ]
+}
+</script>
+</div>
+
+<script type="module">
+import './lib/instruments/ladder.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

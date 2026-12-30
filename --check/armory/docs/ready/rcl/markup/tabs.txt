@@ -1,0 +1,8 @@
+<div data-part="tabs" data-el="tabs" aria-label="Views">
+<button type="button" data-el="tab" value="day" aria-controls="view-day" aria-selected="true">Day</button>
+<button type="button" data-el="tab" value="week" aria-controls="view-week">Week</button>
+<button type="button" data-el="tab" value="year" aria-controls="view-year">Year</button>
+</div>
+<div data-el="panel" id="view-day"><h3 data-el="title">Thu 24 Dec</h3><p data-el="text">Stretch, write, run.</p></div>
+<div data-el="panel" id="view-week" hidden><h3 data-el="title">Week 52</h3><p data-el="text">Three days are free.</p></div>
+<div data-el="panel" id="view-year" hidden><h3 data-el="title">2027</h3><p data-el="text">Two trips and one race.</p></div>

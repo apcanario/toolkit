@@ -1,0 +1,4 @@
+@property --minimal-hit { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --minimal-count { syntax: "<number>"; inherits: true; initial-value: 2; }
+@font-face { font-family: "minimal/Inter Tight"; font-weight: 500; font-display: swap; ascent-override: 87%; descent-override: 14.250%; line-gap-override: 0%;  src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "minimal/Inter Tight Full"; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }

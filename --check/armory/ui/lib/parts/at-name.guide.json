@@ -1,0 +1,84 @@
+{
+  "part": "at-name",
+  "is": "A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.",
+  "use_when": [
+    {
+      "say": "a message is for somebody, and the app has to tell them",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"@name\": for chats"
+    },
+    {
+      "say": "a note is about a thing that the app knows, such as an order",
+      "seen": "docs/plans/ar-17/README.md, the line \"@ and a name in a text\": more than one sign"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the answer is one name and no text",
+      "instead": "combobox",
+      "why": "nobody has to know a sign, and what is none of the names is held back"
+    },
+    {
+      "say": "several names are the answer",
+      "instead": "tag-field",
+      "why": "each stands as a tag that one can take away"
+    },
+    {
+      "say": "one looks for a thing to go there",
+      "instead": "commands",
+      "why": "the list opens with a key from everywhere, and nothing is written"
+    }
+  ],
+  "app_gives": [
+    "the names with their values, or the answers for the letters",
+    "the words of the hint, or nobody finds the sign",
+    "who is told, and when: after it was sent, and not while one types",
+    "the same check on the server: may this person name that one?"
+  ],
+  "words": [
+    "the hint says the signs: \"Write @ for a person, # for an order\"",
+    "after the name stands what one knows them by: \"Mill Bakery, Customer\"",
+    "with no answer the line says it for people: \"Nobody has these letters\""
+  ],
+  "examples": [
+    {
+      "name": "a note for a team",
+      "good": true,
+      "markup": "at-name.team.html",
+      "why": "the hint says both signs, each name has a second word, and under the note stands who will be told"
+    },
+    {
+      "name": "a sign that nobody finds",
+      "good": false,
+      "markup": "at-name.bad-hint.html",
+      "why": "no hint says that a sign does something, two lines are the same, and \"No data\" helps nobody"
+    }
+  ],
+  "access": [
+    "all of it goes by key, and the focus stays in the text",
+    "a line that is heard says how many names there are and which key takes one: HTML allows no other role on a text area",
+    "the marked name is told by aria-activedescendant",
+    "the list can be closed with the text as it is, and then the keyboard leaves the field again"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "in the field a name looks as the words round it: a native text area has one drawing for all",
+    "the list hangs on the field, and not on the letter: in a high field it is far from the line that one writes",
+    "two people with the same name: the one that was picked last counts, for all places in the text",
+    "a sign right after a letter opens nothing: in a script with no spaces, as Chinese, one writes a space before it",
+    "no button that writes the sign for one who does not find it on a phone",
+    "with no script it is a text area",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "field",
+    "combobox",
+    "tag-field",
+    "comments",
+    "text-editor"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "def5ec2a",
+    "reviewed": null
+  }
+}

@@ -1,0 +1,13 @@
+/* rstr, the data sphere: a ball that is painted with one figure, and cut in three strips that stand still while it turns under them: each strip has its own paper and its own inks. A point with a name is the sign of its group in the ink of the strip that it is in. What is chosen, and its
+   links, are of the machine. The colours come from the hidden print: ../front.js, `sphere`.
+   From github.com/apcanario/rstr at 652497f. The parts of a poster that are thrown one by one: src/app/App.tsx:1135. The rays: src/engine/graphics/rays.ts:12. */
+.sp { background: var(--plate); }
+.sp-title { font: 700 22px/28px var(--sans); color: var(--ink); } .sp-note { font: 400 13px/18px var(--caption); color: var(--ink-2); }
+.sp-names > * { padding: 1px 7px 2px; border-radius: 7px; background: var(--plate); color: var(--ink); font: 700 13px/17px var(--sans); box-shadow: 0 0 0 1.5px var(--edge); } .sp-names > [data-chosen] { background: var(--main); color: var(--on-main); font-size: 17px; line-height: 22px; }
+/* the word of an arc: a small label, quieter than a name */
+.sp-names > [data-word] { padding: 0 5px 1px; border-radius: 4px; box-shadow: 0 0 0 1px var(--hair); font: 400 13px/16px var(--caption); }
+.sp-mark { border: 3px solid var(--main); outline: 2.5px solid var(--on-main); border-radius: 50%; }
+.sp-groups > button { border-radius: var(--radius-seg); font: 500 13px/18px var(--sans); letter-spacing: -.01em; color: var(--ink-2); } .sp-groups > button > i { flex: none; width: 11px; height: 11px; clip-path: var(--sign); background: currentColor; }
+.sp-groups > button[aria-pressed="true"] { color: var(--ink); } .sp-groups > button[aria-pressed="false"] { text-decoration: line-through 1.5px; } .sp-groups > button[aria-pressed="false"] > i { opacity: .4; }
+@media (hover: hover) { .sp-groups > button:hover { background: var(--on); } }
+.sp-groups > button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: -4px; }

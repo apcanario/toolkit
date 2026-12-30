@@ -1,0 +1,5 @@
+/* tube, the strip: one trace from low to high. A note lifts it to a peak, and the bass is a full post. The steps of the chord are marks under it.
+   From the parts of this look: ./step-grid.css (a trace that is flat, and a peak where something sounds), ../components.css, "Slider" (the posts). */
+.strip-of { box-sizing: border-box; display: grid; align-content: center; height: 100%; padding: 0 14px; }
+.st { background: none; }
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; }

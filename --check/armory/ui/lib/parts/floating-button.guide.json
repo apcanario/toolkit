@@ -1,0 +1,86 @@
+{
+  "part": "floating-button",
+  "is": "The one thing that most people come to a page for, always in reach at the foot of the window.",
+  "use_when": [
+    {
+      "say": "a list is long, people read it on a phone, and the usual next step is to begin a new one",
+      "seen": "docs/plans/ar-17/README.md, the line \"Floating button and its menu\": a round button that floats over the page for the main action"
+    },
+    {
+      "say": "there are a few things to begin with, and each is as likely as the others",
+      "seen": "docs/plans/ar-17/README.md, the line \"Floating button and its menu\": it can open a small menu"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the window is wide, or the page is short",
+      "instead": "page-head",
+      "why": "there is room for the action at the title, and nothing has to lie over the page"
+    },
+    {
+      "say": "it sends the form that one fills in",
+      "instead": "button",
+      "why": "that one belongs at the end of the form, where a person is when it is full"
+    },
+    {
+      "say": "it acts on rows that are ticked",
+      "instead": "act-on-many",
+      "why": "it says how many, and has room for more than one act"
+    },
+    {
+      "say": "a person looks for help, or for a talk with someone",
+      "instead": "help-button",
+      "why": "the corner is for the main action, and two things there lie over each other"
+    }
+  ],
+  "app_gives": [
+    "room at the end of the page, as high as the button with its two gaps, or the last row lies under it for ever",
+    "what the button does, or what each item of the menu begins",
+    "another place for the action where the window is wide",
+    "--foot, when a bar stands at the foot of the page"
+  ],
+  "words": [
+    "one or two words that say what comes: \"New order\"",
+    "with a menu the button says \"New\", and the items say what: \"Order\", \"Invoice\"",
+    "with no words the aria-label says all of it: \"New order\", and not \"Plus\""
+  ],
+  "examples": [
+    {
+      "name": "a long list of orders",
+      "good": true,
+      "markup": "floating-button.orders.html",
+      "why": "one can begin an order from any place of the list, and the last order still ends over the button"
+    },
+    {
+      "name": "a button that throws away",
+      "good": false,
+      "markup": "floating-button.bad-delete.html",
+      "why": "it is always under the thumb, so one presses it by mistake; and nobody comes to the page for it"
+    }
+  ],
+  "access": [
+    "the keyboard reaches it before the list, and not after two hundred rows",
+    "its name is heard whole also when its words are gone",
+    "what has the focus is not under it: the browser scrolls it clear",
+    "the menu is a menu for a screen reader, with the keys of one"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "it covers what is under it until one scrolls on: a small button at the end of a row can be hard to hit",
+    "one in a page. A second one lies over the first",
+    "with no script its words stay, and the menu opens where the browser puts it",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "button",
+    "menu",
+    "page-head",
+    "split-button",
+    "foot-bar"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "def5ec2a",
+    "reviewed": null
+  }
+}

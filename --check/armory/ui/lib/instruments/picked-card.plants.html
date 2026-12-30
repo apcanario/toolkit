@@ -1,0 +1,57 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/picked-card.css">
+
+<ul id="plants">
+<li><button type="button" value="rose">Rose</button></li>
+<li><button type="button" value="garlic">Garlic</button></li>
+<li><button type="button" value="apple">Apple</button></li>
+</ul>
+<div style="height: 320px">
+<div data-part="picked-card" data-el="picked-card">
+<p data-el="empty">Tap a plant</p>
+<div data-el="card" hidden>
+<p data-el="kind">Kind</p>
+<h3 data-el="name">Name</h3>
+<p data-el="line">Line</p>
+<div data-el="near" role="group" aria-label="Near">
+<button data-el="tag" type="button" hidden>1</button>
+<button data-el="tag" type="button" hidden>2</button>
+<button data-el="tag" type="button" hidden>3</button>
+<button data-el="tag" type="button" hidden>4</button>
+<button data-el="tag" type="button" hidden>5</button>
+<button data-el="tag" type="button" hidden>6</button>
+</div>
+<div data-el="actions">
+<button data-el="action" type="button" hidden>1</button>
+<button data-el="action" type="button" hidden>2</button>
+<button data-el="action" type="button" hidden>3</button>
+</div>
+<button data-el="back" type="button" aria-label="Close">×</button>
+</div>
+<p data-el="said" role="status">&nbsp;</p>
+</div>
+</div>
+
+<script type="module">
+import { close, show } from './lib/instruments/picked-card.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const PLANTS = {
+  rose: { kind: 'Flowers', role: 2, name: 'Rose', line: 'Flowers from June on.', near: ['garlic', 'apple'] },
+  garlic: { kind: 'Roots', role: 3, name: 'Garlic', line: 'Keeps mice away from the rose.', near: ['rose'] },
+  apple: { kind: 'Trees', role: 1, name: 'Apple', line: 'Two of them, planted in 1998.', near: ['rose', 'garlic'] },
+};
+const list = document.getElementById('plants'), card = document.querySelector('[data-part="picked-card"]');
+const thing = id => ({ ...PLANTS[id], id, near: PLANTS[id].near.map(id => ({ id, name: PLANTS[id].name, role: PLANTS[id].role })), actions: [{ id: 'water', name: 'Water' }, { id: 'move', name: 'Move' }] });
+const choose = id => { for (const b of list.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id); };
+
+list.addEventListener('click', e => { const id = e.target.value; if (id) { choose(id); show(card, thing(id), { from: e.target }); } });
+card.addEventListener('partchange', e => {
+  const { phase, id, act } = e.detail;
+  if (phase === 'go') { choose(id); show(card, thing(id)); }
+  if (phase === 'back') choose(null);
+  if (phase === 'act' && act === 'move') { choose(null); close(card); }
+});
+</script>

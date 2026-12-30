@@ -1,0 +1,225 @@
+{
+ "part": "edit-in-place",
+ "group": "inputs",
+ "page": "parts/edit-in-place.md",
+ "take": [
+  "edit-in-place",
+  "field"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "edit-in-place.js",
+  "entry.js",
+  "field.js",
+  "said.js",
+  "lib.css",
+  "edit-in-place.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "edit-in-place",
+  "group": "inputs",
+  "source": "The line \"Edit in place\" of docs/plans/ar-17/short-list.md, and the line \"Cells that one edits\" of docs/plans/ar-17/README.md. No app has it yet",
+  "elements": {
+   "edit-in-place": "any element round all of it; it is the part",
+   "field": "in it: the part `field`, with its label, its hint and its error, and with all of its contract",
+   "label": "the label of the field. A press on it opens the field too",
+   "show": "in the field: a native button with type=\"button\". It holds the value while nobody edits it. The library gives it its name: the label, the value and the sign",
+   "words": "in it: the value as one reads it, the same as in the input",
+   "none": "optional, in it: what stands there while there is no value, \"No company yet\"",
+   "sign": "optional, in it: a picture with role=\"img\" and aria-label=\"Change\"",
+   "edit": "in the field: round the input and its two buttons, with hidden",
+   "input": "in it: a native input for words or for a number, or a textarea",
+   "save": "optional: a native button with type=\"button\" and a name",
+   "cancel": "optional: the same, for the way back",
+   "said": "optional: what holds the three lines below: a screen reader hears when one of them comes. Only for an app that gives `until`",
+   "start": "in it: \"Saving\", with hidden",
+   "done": "in it: \"Saved\", with hidden",
+   "failed": "in it: \"Not saved. Your words are still here\", with hidden"
+  },
+  "takes": {
+   "data-text": "on the part, optional: the words round the value, as \"{value} €\""
+  },
+  "layout": "edit-in-place.css: the words, or the field with its buttons at the end of the row",
+  "states": {
+   "rest": "",
+   "hover": ":hover, of show, the input and the two buttons",
+   "focus": ":focus-visible, of the same",
+   "pressed": ":active, of a button",
+   "empty": "none:not([hidden])",
+   "editing": "edit:not([hidden]), and show has hidden",
+   "not valid": "input[aria-invalid=\"true\"]",
+   "saving": "[data-is=\"work\"] on the part: the input is read only, and the two buttons have aria-disabled",
+   "saved": "[data-is=\"done\"], until it is opened again",
+   "failed": "[data-is=\"failed\"]: it stays open with what was typed, until one types on",
+   "disabled": "show:disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "input, save, cancel": "as one reads"
+  },
+  "events": {
+   "partchange": "{open}, before it opens, and before it closes with the old value. {value, was}, before a new value is taken; preventDefault() keeps it open with what was typed. The listener can set e.detail.until to the promise of its write: until then it is open and read only, and when that fails, or gives false, it stays open. {valid} comes from the field",
+   "sync(part)": "the app calls it after it writes the value in code"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }",
+    "{ value: string, was: string }"
+   ],
+   "of": [
+    "field"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }"
+  },
+  "keys": {
+   "Enter, Space": "on the words: the field opens, with its words picked, or with the caret at the end of a textarea. On a button: native",
+   "Enter": "in the input: saves. In a textarea it is a new line",
+   "Ctrl+Enter, Meta+Enter": "in a textarea: saves",
+   "Escape": "anywhere in it while it is open: the old value is back, and the focus is on it. What is round it hears no Escape, so a dialog stays open. While a value is on its way it does nothing",
+   "Tab": "native: the input, save, cancel; one step further leaves the field, which saves"
+  },
+  "rule": "the value of the input is the truth, and the words follow it. Enter, save and leaving the field save; only Escape and cancel throw away. A value that did not change is not sent. A wrong one is not taken: the field stays open with its error, also when one leaves it. When the window loses the focus nothing is saved. An error that the app wrote with setCustomValidity() when it said no shows at once, and goes while one types",
+  "sets": [
+   "hidden on show, edit and none",
+   "the text of words",
+   "aria-labelledby on show, when it has no aria-label",
+   "the old value in the input, after Escape or cancel",
+   "data-is on the part, readonly on the input and aria-disabled on the two buttons, for `until`",
+   "role status and aria-atomic on said, hidden on its three lines"
+  ],
+  "controlled": "the app opens and closes it: it writes hidden, the words, the name and the value. The library sends partchange, and moves the focus after it",
+  "front_draws": [
+   "the words as something that one can press, also with no mouse over them: a line, a sign or a frame",
+   "the words and the field at the same height and with the same letters, so that nothing jumps",
+   "a mark on save and on cancel",
+   "what `field` asks for",
+   "a place for the three lines, so that nothing moves"
+  ],
+  "library_never": [
+   "keeps or sends the value: that is the listener's",
+   "throws away what was typed, but for Escape and cancel",
+   "asks before it saves",
+   "writes a word, or a number format"
+  ]
+ },
+ "guide": {
+  "part": "edit-in-place",
+  "is": "A value that stands in the page as words: a press makes a field of it, and one key gives the old value back.",
+  "use_when": [
+   {
+    "say": "a person reads a record most of the time, and changes one value of it now and then",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"Edit in place\": click a value, change it"
+   },
+   {
+    "say": "each value is saved alone, and nobody waits for a Save at the end of the page",
+    "seen": "docs/plans/ar-17/README.md, the line \"Cells that one edits\": lets a person change a value in its place"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a person fills in all of it, one after the other",
+    "instead": "form",
+    "why": "each value would need one press more, and each would be saved alone"
+   },
+   {
+    "say": "the values go out together",
+    "instead": "field",
+    "why": "a field is open at once, and its value waits for the button of the form"
+   },
+   {
+    "say": "it is a list of names, and each can be moved and taken out too",
+    "instead": "edit-list",
+    "why": "it has the rows, their order, and the way back for a row that went"
+   },
+   {
+    "say": "it is one of a few named values",
+    "instead": "select",
+    "why": "one press shows the values and the next one picks: words in between would only cost a press"
+   },
+   {
+    "say": "the value is on or off",
+    "instead": "switch",
+    "why": "one press does it, and there is nothing to type"
+   },
+   {
+    "say": "the change cannot be taken back, as a price that all customers see",
+    "instead": "danger",
+    "why": "here to leave the field is to save it"
+   }
+  ],
+  "app_gives": [
+   "the value two times: in the words and in the input",
+   "a word for the sign: \"Change\"",
+   "a listener of partchange that writes the value, and sets e.detail.until to the promise of it",
+   "an error for a wrong value, and with setCustomValidity() one for a value that the server does not take",
+   "sync(part) after it writes the value in code",
+   "to get the most out of it: put the values where one reads them, with no second page to change them"
+  ],
+  "words": [
+   "the label is that of a field: \"Company\"",
+   "with no value it says so, and not only a line: \"No address yet\"",
+   "the lines are short: \"Saving\", \"Saved\". The bad end says that nothing is lost: \"Not saved. Your words are still here\""
+  ],
+  "examples": [
+   {
+    "name": "a phone number that is written to a server",
+    "good": true,
+    "markup": "edit-in-place.phone.html",
+    "why": "the field stays open until the write is done, and a number that is too short says why"
+   },
+   {
+    "name": "a value with no sign",
+    "good": false,
+    "markup": "edit-in-place.bad-hidden.html",
+    "why": "it looks as any other words: nobody finds out that one can press it, and a screen reader says a button with no word for what it does"
+   }
+  ],
+  "access": [
+   "the words are a native button, read with the label, the value and what a press does",
+   "the focus goes into the field, and back to the words after it: also when the old value comes back",
+   "on its way and saved are said by a live region. The field is read only for that time and not off, so the focus stays",
+   "an error is that of `field`: said as it comes, and tied to the input"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "to leave the field is to save it. A person who does not know that finds it out one time: the lines say it",
+   "for words, numbers and a textarea. A date or a select in it was not tried",
+   "not for a form that is sent: a wrong value that is closed cannot get the focus",
+   "a write that never ends leaves the field read only: the app needs a time after which it fails",
+   "in a cell of a table it was not tried",
+   "a textarea opens as high as its words only where the browser knows field-sizing; else it has its rows",
+   "before the script runs the words are a button that does nothing",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "comments",
+   "cells-to-edit",
+   "field",
+   "edit-list",
+   "form",
+   "waiting"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "b9924ba7",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a phone number that is written to a server",
+   "good": true,
+   "page": "try/edit-in-place.phone.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/edit-in-place.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"edit-in-place\"] { max-width: 320px; }\n[data-el=\"show\"], [data-el=\"save\"], [data-el=\"cancel\"] { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; }\n[data-el=\"show\"] { padding: 0; border-bottom: 1px solid; }\n[data-el=\"sign\"] { margin-inline-start: auto; }\n[data-el=\"input\"] { min-height: 44px; box-sizing: border-box; }\n</style>\n\n<main>\n<div data-part=\"edit-in-place\" data-el=\"edit-in-place\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"phone\">Phone</label>\n<button type=\"button\" data-el=\"show\"><span data-el=\"words\">+351 210 000 000</span><span data-el=\"sign\" role=\"img\" aria-label=\"Change\">✎</span></button>\n<div data-el=\"edit\" hidden>\n<input data-el=\"input\" id=\"phone\" type=\"tel\" value=\"+351 210 000 000\" minlength=\"9\" required autocomplete=\"off\">\n<button type=\"button\" data-el=\"save\" aria-label=\"Save\">✓</button>\n<button type=\"button\" data-el=\"cancel\" aria-label=\"Cancel\">✕</button>\n</div>\n<p data-el=\"error\" hidden>Write the whole number, with 9 digits or more</p>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved. Your words are still here</span></p>\n</div>\n</div>\n</main>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/edit-in-place.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// a server that is made up: it needs a second\nconst write = value => new Promise(done => setTimeout(done, 1000, value));\ndocument.addEventListener('partchange', e => { if ('was' in e.detail) e.detail.until = write(e.detail.value); });\n</script>"
+  },
+  {
+   "name": "a value with no sign",
+   "good": false,
+   "page": "try/edit-in-place.bad-hidden.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/edit-in-place.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"edit-in-place\"] { max-width: 320px; }\n[data-el=\"show\"], [data-el=\"save\"], [data-el=\"cancel\"] { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; }\n[data-el=\"show\"] { padding: 0; }\n[data-el=\"input\"] { min-height: 44px; box-sizing: border-box; }\n</style>\n\n<main>\n<div data-part=\"edit-in-place\" data-el=\"edit-in-place\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"phone\">Phone</label>\n<button type=\"button\" data-el=\"show\"><span data-el=\"words\">+351 210 000 000</span></button>\n<div data-el=\"edit\" hidden>\n<input data-el=\"input\" id=\"phone\" type=\"tel\" value=\"+351 210 000 000\" minlength=\"9\" required autocomplete=\"off\">\n<button type=\"button\" data-el=\"save\" aria-label=\"Save\">✓</button>\n<button type=\"button\" data-el=\"cancel\" aria-label=\"Cancel\">✕</button>\n</div>\n<p data-el=\"error\" hidden>Write the whole number, with 9 digits or more</p>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved. Your words are still here</span></p>\n</div>\n</div>\n</main>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/edit-in-place.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// a server that is made up: it needs a second\nconst write = value => new Promise(done => setTimeout(done, 1000, value));\ndocument.addEventListener('partchange', e => { if ('was' in e.detail) e.detail.until = write(e.detail.value); });\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"edit-in-place\" data-el=\"edit-in-place\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"company\">Company</label>\n<button type=\"button\" data-el=\"show\"><span data-el=\"words\">North Mill</span><span data-el=\"none\" hidden>No company yet</span><span data-el=\"sign\" role=\"img\" aria-label=\"Change\"></span></button>\n<div data-el=\"edit\" hidden>\n<input data-el=\"input\" id=\"company\" type=\"text\" value=\"North Mill\" required maxlength=\"60\" autocomplete=\"off\">\n<button type=\"button\" data-el=\"save\" aria-label=\"Save\"></button>\n<button type=\"button\" data-el=\"cancel\" aria-label=\"Cancel\"></button>\n</div>\n<p data-el=\"hint\">As it stands on the bill</p>\n<p data-el=\"error\" hidden>Write the name of the company</p>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Saving</span><span data-el=\"done\" hidden>Saved</span><span data-el=\"failed\" hidden>Not saved. Your words are still here</span></p>\n</div>\n</div>\n<div data-part=\"edit-in-place\" data-el=\"edit-in-place\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"contact\">Contact</label>\n<button type=\"button\" data-el=\"show\" hidden><span data-el=\"words\">Front desk</span><span data-el=\"sign\" role=\"img\" aria-label=\"Change\"></span></button>\n<div data-el=\"edit\">\n<input data-el=\"input\" id=\"contact\" type=\"text\" value=\"Front desk\" autocomplete=\"off\">\n<button type=\"button\" data-el=\"save\" aria-label=\"Save\"></button>\n<button type=\"button\" data-el=\"cancel\" aria-label=\"Cancel\"></button>\n</div>\n<p data-el=\"error\" hidden>Write a name</p>\n</div>\n</div>"
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work table: an empty table while it loads</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/table.css">
+<link rel="stylesheet" href="./lib/waiting.css">
+<link rel="stylesheet" href="./lib/work-table.css">
+<style>th, td { padding: 8px 12px; background: Canvas; }</style>
+
+<div data-part="work-table" data-el="work-table" data-is="done">
+<div data-part="table" data-el="table" style="max-height: 260px">
+<table data-el="grid">
+<caption>Invoices</caption>
+<thead><tr><th scope="col"><button type="button">Customer</button></th><th scope="col">For what</th><th scope="col" data-number><button type="button">Price</button></th><td data-act></td></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h2 data-el="title">No invoices yet</h2>
+<button type="button" data-part="button" data-el="offer">Write the first one</button>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden>…</span>
+<p data-el="said" role="status"><span data-el="start" hidden>Loading</span><span data-el="done" hidden></span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+<button type="button" data-el="again" hidden>Load again</button>
+<button type="button" data-el="whole">Whole words</button>
+</div>
+<div data-part="menu" data-el="menu" id="row-menu" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="remind">Send a reminder</button>
+</div>
+</div>
+<p id="heard" role="status"></p>
+
+<script type="module">
+import './lib/work-table.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="work-table"]'), body = part.querySelector('tbody'), said = part.querySelector('[data-el="done"]');
+const cell = (words, name) => { const td = document.createElement('td'); td.textContent = words; if (name) td.toggleAttribute(name, true); return td; };
+function row([number, customer, what, price]) {
+  const tr = document.createElement('tr'), head = document.createElement('th'), act = document.createElement('button'), last = cell('', 'data-act');
+  Object.assign(head, { scope: 'row', textContent: customer });
+  Object.assign(act, { type: 'button', value: number, textContent: '…' });
+  act.setAttribute('aria-label', 'Actions');
+  last.append(act);
+  tr.append(head, cell(what, 'data-long'), cell(price, 'data-number'), last);
+  return tr;
+}
+// an app asks its server here
+const ask = () => new Promise(done => setTimeout(done, 2000, [['1042', 'Mill Bakery', 'Oven mitts, four trays and the long shelf for the shop window', '240'], ['1041', 'Harbour School', 'Chairs', '75'], ['1039', 'North Garage', 'Paint', '1180']]));
+body.replaceChildren(...(await ask()).map(row));
+part.addEventListener('partchange', ({ target, detail }) => { if (target === part && detail.row) document.getElementById('heard').textContent = `${detail.item.textContent}: invoice ${detail.row}`; });
+</script>
+</body>
+</html>

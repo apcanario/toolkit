@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/multiselect.css">
+<link rel="stylesheet" href="./lib/tag-field.css">
+<style>
+/* a theme draws it. With no theme these lines do */
+[data-part="tag-field"] { gap: 4px; padding: 4px 48px 4px 4px; border: 1px solid; }
+[data-part="tag"] { display: inline-flex; align-items: center; gap: 4px; padding-inline-start: 8px; border: 1px solid; }
+</style>
+
+<form>
+<div data-part="multiselect" data-el="multiselect" data-text="{count} picked">
+<label data-el="label" for="skills">What the workshop needs</label>
+<div data-part="tag-field" data-el="tag-field" data-says="{words} is gone">
+<ul data-el="tags" aria-label="What is picked">
+<li data-part="tag" data-el="tag" data-value="bikes"><span data-el="words">Bikes</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="clocks" hidden><span data-el="words">Clocks</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="lamps" hidden><span data-el="words">Lamps</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="radios" hidden><span data-el="words">Radios</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+<li data-part="tag" data-el="tag" data-value="toys" hidden><span data-el="words">Toys</span><button type="button" data-el="remove" aria-label="Remove">×</button></li>
+</ul>
+<input data-el="input" id="skills" type="text" autocomplete="off" required>
+<button type="button" data-el="open" aria-label="Show the list">▾</button>
+<span data-el="count">1 picked</span>
+<p data-el="told"></p>
+</div>
+<textarea data-el="value" name="skills" autocomplete="off" hidden>bikes</textarea>
+<p data-el="hint">An arrow key goes to the tags</p>
+<p data-el="error" hidden>Pick one or more from the list</p>
+<div data-el="box" popover="manual">
+<ul data-el="list">
+<li data-el="option" data-value="bikes">Bikes</li>
+<li data-el="option" data-value="clocks">Clocks</li>
+<li data-el="option" data-value="lamps">Lamps</li>
+<li data-el="option" data-value="radios">Radios</li>
+<li data-el="option" data-value="toys">Toys</li>
+</ul>
+<div data-el="said"><p data-el="none" hidden>Nothing has these letters</p></div>
+</div>
+</div>
+<button data-part="button">Ask for people</button>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/button.js';
+import './lib/tag.js';
+import './lib/multiselect.js';
+import './lib/tag-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  // one entry for each value
+  document.querySelector('body > [role="status"], form + [role="status"]').textContent = `Sent: ${new FormData(e.target).getAll('skills').join(' and ')}`;
+});
+</script>

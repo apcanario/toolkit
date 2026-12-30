@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog: a question that says yes and no</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/dialog.css">
+
+<button type="button" data-part="button" data-el="opener" data-opens="sure">Mill Bakery</button>
+<dialog data-part="dialog" data-el="dialog" id="sure">
+<div data-el="head"><h2 data-el="heading">Are you sure?</h2></div>
+<div data-el="body"><p data-el="text">This cannot be undone.</p></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="act" autofocus>Yes</button><button type="button" data-part="button" data-el="close">No</button></div>
+</dialog>
+
+<script type="module">
+import './lib/button.js';
+import './lib/dialog.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* The dial, the number and the fader of the starter, in one file: each is the slider of ../components.css in another form. A line in the accent says how far, a mark says where. The boxes data-turn, data-thumb, data-scale and data-mark have their places from the part.
+   Files: this one for all three, and dial.html, number-drag.html, fader.html. You read: --at, 0 to 1; --to, how high a fader or the scale of a number is full; data-down, data-focus and data-typing on the part.
+   data-turn turns with the value; data-thumb and data-mark stand at it; data-scale is the place beside a number. The meter: you paint level (all of it, the part cuts it) and peak. */
+.name { font-size: var(--small); color: var(--soft); } .value { font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+/* the dial: an arc, and a short hand. .knob is there for the mark of the keys */
+.arc { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 225deg, var(--accent) calc(var(--at) * 270deg), transparent 0); } .arc::before { content: ""; position: absolute; inset: 1px; border-radius: 50%; background: conic-gradient(from 225deg, transparent calc(var(--at) * 270deg), var(--line) 0 270deg, transparent 0); --in: 2px; } .arc { --in: 4px; }
+.arc, .arc::before { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--in) - .5px), #000 calc(100% - var(--in))); mask: radial-gradient(closest-side, transparent calc(100% - var(--in) - .5px), #000 calc(100% - var(--in))); }
+.knob { position: absolute; inset: 0; border-radius: 50%; }
+.hand::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 16px; background: var(--text); }
+/* the fader: 4 px up to the value, 2 px after it, and a thumb */
+.track { position: absolute; left: calc(50% - 2px); width: 4px; top: 0; bottom: 0; background: linear-gradient(0deg, var(--accent) var(--to), transparent 0), linear-gradient(var(--line), var(--line)) 50% 0 / 2px 100% no-repeat; }
+.thumb::before { content: ""; position: absolute; inset: 2px 8px; border-radius: var(--corner); background: var(--accent); }
+.meter { background: linear-gradient(var(--wash), var(--wash)) 50% 0 / 8px 100% no-repeat; } .full, .peak { margin-inline: 4px !important; } .full { background: var(--accent); } .peak { background: var(--text); }
+/* the number: large digits, and the line of the fader at the side */
+.digits { font-size: 32px; }
+.box { border: var(--weight) solid var(--line); border-radius: var(--corner); } .scale::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 4px; background: linear-gradient(0deg, var(--accent) var(--to), transparent 0), linear-gradient(var(--line), var(--line)) 50% 0 / 2px 100% no-repeat; }
+/* a finger is on it; the keys are on it; off */
+[data-down] .hand::before { background: var(--accent); outline: 1px solid var(--accent); } [data-down] .scale::before { outline: 2px solid var(--accent); } [data-down] .thumb::before { outline: 2px solid var(--text); }
+[data-focus] > .dial > .knob, [data-focus] > .fader, [data-typing] > .box { outline: 2px solid var(--text); outline-offset: 2px; }
+.one:is([aria-disabled="true"], :has(:disabled)) > * { opacity: .5; }
+/* the value beside a finger that covers it */
+.one::after { font-weight: var(--strong); color: var(--text); background: var(--ground); border: var(--weight) solid var(--line); border-radius: var(--corner); }

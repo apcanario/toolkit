@@ -1,0 +1,54 @@
+{
+  "part": "multiselect",
+  "is": "Some of many known answers in one field, each with a tick, found by typing some letters.",
+  "use_when": [
+    { "say": "a form asks for some of hundreds: the customers of a report, the towns of a tour", "seen": "docs/plans/ar-17/README.md, the line \"Pick many from a list\": lets a person pick more than one thing from a list in one field" },
+    { "say": "a list is made shorter by some of its owners, and there is room for one field", "seen": "docs/plans/ar-17/README.md, the line \"Pick many from a list\": count in the field, clear all, select all, filter" }
+  ],
+  "not_when": [
+    { "say": "there are up to about ten answers", "instead": "checkbox", "why": "all of them are in sight, and nothing opens" },
+    { "say": "one answer is right", "instead": "combobox", "why": "its words stand in the field, and the list closes when it is picked" },
+    { "say": "a few words are turned on and off over a list", "instead": "choice", "why": "one tap each, and one sees at once which are on" },
+    { "say": "several conditions at the same time make a list shorter, with the number of hits beside each", "instead": "facets", "why": "here nobody sees how many there are of each" },
+    { "say": "a person writes names that nobody knows yet", "instead": "edit-list", "why": "words that are no answer are an error here" },
+    { "say": "what is picked must stand in the field as tags with a cross", "instead": "tag-field", "why": "it is this field with a tag for each; here the number and the names stand at the field, and it stays one line" }
+  ],
+  "app_gives": [
+    "the answers in the markup, up to about 500, each with a value; or a listener that finds them",
+    "with a server: write the answers and take aria-busy away, also when it failed; say then in the line for none found that it failed, and give the signal to fetch()",
+    "a name for the hidden textarea. The form has one entry for each value: read them with getAll()",
+    "at the start: the values, one on each line, and their answers in the list, also when the app finds the rest later",
+    "the words for the number: \"{count} picked\". In a language with more than one plural the app writes them",
+    "a greatest number, when there is one: refuse the pick in the listener, and say why in the page"
+  ],
+  "words": [
+    "the label is a noun, and more than one: \"Customers\"",
+    "the error says what to do: \"Pick one or more from the list\"",
+    "the button for all says that it means what is in the list now: \"Pick all of these\"",
+    "nothing found says of what: \"No customer has these letters\""
+  ],
+  "examples": [
+    { "name": "the customers of a report", "good": true, "markup": "multiselect.report.html", "why": "the number and the names stand at the field when the list is closed, and what is sent is seen under it" },
+    { "name": "customers from a slow server", "good": true, "markup": "multiselect.server.html", "why": "the list says that it looks, and what is picked stays when other answers come" },
+    { "name": "four answers behind a field", "good": false, "markup": "multiselect.bad-few.html", "why": "four boxes with ticks would be in sight; here a person opens a list to see that there are four, and no number says afterwards what was picked" }
+  ],
+  "access": [
+    "the label is its name; one hears how many are picked, and that a list belongs to it",
+    "the focus stays in the field, and the answer that the keys are on is read with its place in the list, picked or not",
+    "the two buttons under the list are reached with the keyboard while the list is open",
+    "a screen reader hears when it looks and when nothing is found",
+    "the hint and the error are read with the field; no error comes while a person picks"
+  ],
+  "limits": [
+    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+    "up to about 500 answers in the page were tried; for more let the app find them",
+    "the picked answers stay where they are in the list: to take one away a person looks for it, or takes all away",
+    "the names are cut after one line; the number says how many there are",
+    "a point stands between the names, in each language",
+    "before the script runs, or with none, it is a field that sends the values of the start, in one entry",
+    "on a phone the keyboard can cover the lower end of the list; no real phone was tried",
+    "no person has tested it with a screen reader, and this component needs it as much as the one that picks one"
+  ],
+  "related": ["two-lists", "tag-field", "combobox", "checkbox", "tag", "form"],
+  "status": { "state": "progress", "since": "be17e397", "reviewed": null }
+}

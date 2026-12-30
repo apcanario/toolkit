@@ -1,0 +1,45 @@
+/* Where all of a dial, a number and a fader is. The places, the sizes, the axis and the gesture belong to the part, and they are the same in each look: a hand that knows one knows all. A look draws in the boxes: material,
+   colour, line, type, light, and how a touch and the value show.
+   The name and the value stand over what the finger holds, so one reads them while it is down: in groovebox they are under it (src/ui/components.tsx:240), and there the hand is on them.
+   data-form on the part: none is the dial, "number", "fader". --inset: how far from the edge of its tile. */
+[data-part="dial"][data-el="dial"] { position: relative; box-sizing: border-box; container-type: size; display: block; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0 !important; overflow: visible; --inset: 14px; --over-it: 50px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="dial"] > :is([data-el="label"], [data-el="value"], [data-el="unit"]) { position: absolute; z-index: 1; left: var(--inset); right: var(--inset); top: var(--inset); height: 16px; margin: 0; padding: 0; overflow: visible; line-height: 16px; text-align: center; white-space: nowrap; pointer-events: none; }
+[data-part="dial"] > [data-el="value"] { top: calc(var(--inset) + 17px); height: 24px; line-height: 24px; }
+/* what a finger holds: here it drags and does not scroll; beside it the page scrolls. It never moves, grows or shrinks: no move of a look is stronger than this */
+[data-part="dial"] > [data-el="surface"] { position: absolute; box-sizing: border-box; container-type: size; min-width: 0; min-height: 0; margin: 0; padding: 0; touch-action: none; cursor: ns-resize; transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
+[data-part="dial"] > [data-el="surface"] * { pointer-events: none; }
+/* the ranges are there for the keys and for a screen reader; the look draws the value and the mark of the focus */
+[data-part="dial"] [data-el="input"][type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+
+/* the dial: a square of 96, 144, 192 or 240 px, so that a drawing in dots stays in whole dots. Its pointer goes from the left of the foot over the top to the right of it: 270 degrees. Its corners take a finger too */
+[data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 96px; --down: max(0px, (100cqh - 2 * var(--inset) - var(--over-it) - var(--size)) / 2); }
+[data-part="dial"]:not([data-form]) > [data-el="surface"] { --angle: calc(-135deg + 270deg * var(--at, 0)); border-radius: 0 !important; width: var(--size); height: var(--size); left: calc(50cqw - var(--size) / 2); top: calc(var(--inset) + var(--over-it) + var(--down)); }
+/* the name and the value stay close to it in a large tile */
+[data-part="dial"]:not([data-form]) > [data-el="label"] { top: calc(var(--inset) + var(--down)); } [data-part="dial"]:not([data-form]) > [data-el="value"] { top: calc(var(--inset) + 17px + var(--down)); }
+@container (min-width: 172px) and (min-height: 222px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 144px; } }
+@container (min-width: 220px) and (min-height: 270px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 192px; } }
+@container (min-width: 320px) and (min-height: 340px) { [data-part="dial"]:not([data-form]) > *, [data-part="dial"]:not([data-form])::after { --size: 240px; } }
+/* what a look draws in it turns with the value: the box is that of the dial, and its top is where the pointer is */
+[data-part="dial"] [data-turn] { position: absolute; inset: 0; rotate: var(--angle); }
+
+/* the fader: a track of 56 px, its meter of 16 px beside it, and a thumb of 28 px that stays under the finger */
+[data-part="dial"][data-form="fader"] > [data-el="surface"] { width: 56px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw - 28px); bottom: var(--inset); }
+[data-part="dial"][data-form="fader"]:has(> [data-el="meter"]) > [data-el="surface"] { left: calc(50cqw - 41px); }
+[data-part="dial"] > [data-el="meter"] { position: absolute; width: 16px; height: round(down, 100cqh - 2 * var(--inset) - var(--over-it), 4px); left: calc(50cqw + 25px); bottom: var(--inset); margin: 0; }
+[data-part="dial"] [data-thumb] { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 28px; translate: 0 calc(var(--at, 0) * (28px - 100cqh)); }
+
+/* the number: it stands at the left, and where the finger goes up and down a scale shows the place between the limits */
+[data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 96px; } @container (min-width: 320px) and (min-height: 340px) { [data-part="dial"][data-form="number"] > *, [data-part="dial"][data-form="number"]::after { --most: 144px; } }
+[data-part="dial"][data-form="number"] > [data-el="surface"] { left: var(--inset); right: var(--inset); --tall-of: min(var(--most), 100cqh - 2 * var(--inset) - 20px); height: var(--tall-of); top: calc(var(--inset) + 20px + (100cqh - 2 * var(--inset) - 20px - var(--tall-of)) / 2); }
+[data-part="dial"][data-form="number"] > :is([data-el="label"], [data-el="unit"]) { top: calc(var(--inset) + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); text-align: left; } [data-part="dial"][data-form="number"] > [data-el="unit"] { text-align: right; }
+[data-part="dial"] [data-el="input"][type="number"] { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 64px); height: 100%; margin: 0; padding: 0 0 0 14px; border: 0; outline: 0; border-radius: 0; background: none; text-align: left; -webkit-appearance: none; appearance: none; -moz-appearance: textfield; user-select: text; -webkit-user-select: text; font-variant-numeric: tabular-nums; }
+[data-part="dial"] [data-el="input"][type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+[data-part="dial"] [data-scale] { position: absolute; right: 12px; top: 10px; bottom: 10px; width: 40px; }
+/* a finger that covers the value: the same words stand beside it until the finger is up; over a number, between its name and its unit. A look gives them its letters and its ground */
+[data-part="dial"][data-said]::after { content: attr(data-said); position: absolute; z-index: 3; right: calc(50cqw + 28px); top: calc(var(--inset) + 16px + var(--down, 0px)); padding: 0 8px; white-space: nowrap; line-height: 26px; pointer-events: none; }
+[data-part="dial"][data-said][data-right]::after { right: auto; left: calc(50cqw + 28px); }
+[data-part="dial"][data-form="number"][data-said]::after { right: auto; left: 50cqw; translate: -50% 0; top: calc(var(--inset) - 7px + max(0px, (100cqh - 2 * var(--inset) - 20px - var(--most)) / 2)); }
+/* a line with no height at the place of the value */
+[data-part="dial"] [data-mark] { position: absolute; left: 0; right: 0; bottom: 0; height: 0; translate: 0 calc(var(--at, 0) * (20px - 100cqh)); }
+/* for the look: --mid is the middle of the thumb; --to is how high the track is full: up to there, but nothing at the least and all of it at the most. For a number --to is the place of the mark. All from the foot */
+[data-part="dial"][data-form="fader"] > [data-el="surface"] > * { --mid: calc(14px + var(--at, 0) * (100cqh - 28px)); --to: calc(var(--mid) - 14px * max(0, 1 - 12 * var(--at, 0)) + 14px * max(0, 12 * var(--at, 0) - 11)); } [data-part="dial"][data-form="number"] > [data-el="surface"] > * { --to: calc(var(--at, 0) * (100cqh - 20px)); }

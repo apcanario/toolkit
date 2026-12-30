@@ -1,0 +1,87 @@
+{
+  "part": "picture-row",
+  "is": "Pictures or cards in one row, some in view, and a person goes on to the rest.",
+  "use_when": [
+    {
+      "say": "a shop shows some things that go with this one, and the page has other work",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Picture row\": for shops"
+    },
+    {
+      "say": "there are more pictures or cards than the width has room for, and all are of the same weight",
+      "seen": "docs/plans/ar-17/README.md, the line \"Carousel\": a row of pictures or cards that a person moves through, some at a time"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "the pictures show one thing, and one of them is large",
+      "instead": "gallery",
+      "why": "a small one brings the large one, and the text beside it stays"
+    },
+    {
+      "say": "a person looks for one of many things",
+      "instead": "none",
+      "why": "a grid of cards on a page shows all of them, and what is out of view here is seldom found"
+    },
+    {
+      "say": "news go by at the top of a page",
+      "instead": "none",
+      "why": "few people see the second one: write the most important one, and leave the others out"
+    },
+    {
+      "say": "the words are the main thing, and one compares them",
+      "instead": "table",
+      "why": "in a table the numbers stand under each other"
+    }
+  ],
+  "app_gives": [
+    "the items as markup, the most useful one first, for the last ones are seen least",
+    "a file for each picture that is as large as it is shown, and loading=\"lazy\" for the later ones",
+    "a page with all of them, when there are more than about ten",
+    "how many stand in view, when the numbers of the component do not fit"
+  ],
+  "words": [
+    "the name of the row says why these are here: \"Goes with the tent\", and not \"Recommended\"",
+    "the words of a picture say what is on it",
+    "the link to all says how many there are: \"Show all 7\"",
+    "the buttons say what comes: \"More pictures\""
+  ],
+  "examples": [
+    {
+      "name": "what goes with a tent",
+      "good": true,
+      "markup": "picture-row.tent.html",
+      "why": "only whole pictures stand in the row, each has a name and a price, and a link goes to all of them"
+    },
+    {
+      "name": "one large picture that says everything",
+      "good": false,
+      "markup": "picture-row.bad-banner.html",
+      "why": "three messages share one place: most people see the first one alone, and words in a picture do not get larger. Write the one that matters into the page"
+    }
+  ],
+  "access": [
+    "a list with a name: a screen reader says how many items there are, and reaches those that are out of view too",
+    "after a button, or an arrow on the row itself, a screen reader hears which ones are in view now, one time, when the row stands still",
+    "the focus stays on the button, so one can press it again; at the end it is off and keeps the focus",
+    "nobody must swipe: the two buttons and the keys do all of it",
+    "with less motion the row jumps and does not glide"
+  ],
+  "limits": [
+    "no app has it yet, and the pages here show it in four themes; take.py brings it in all but rstr",
+    "it does not move by itself, and there is no setting for it",
+    "with many items the keyboard stops at each link; one key goes to the last one, and from there out of the row",
+    "a mouse cannot drag the row: it has the buttons and the wheel",
+    "with no script there are no buttons and no words: the bar of the browser is there, and a finger and the keyboard go through the row",
+    "no person has tested it with a screen reader, and no hand on a real phone"
+  ],
+  "related": [
+    "gallery",
+    "large-picture",
+    "pager"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "2127b2e4",
+    "reviewed": null
+  }
+}

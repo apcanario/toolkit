@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./lib/lib.css">
+
+<div data-part="progress" data-el="progress" data-is="work">
+<label data-el="label" for="bar">Files for July</label>
+<progress data-el="bar" id="bar" max="12" value="0"></progress>
+<p data-el="said" role="status"><span data-el="start">0 of 12 files are sent</span><span data-el="done" hidden>Done</span><span data-el="failed" hidden>Error</span></p>
+</div>
+
+<script type="module">
+import './lib/progress.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="progress"]'), bar = document.getElementById('bar');
+const time = setInterval(() => {
+  bar.value += 1;
+  part.querySelector('[data-el="start"]').textContent = `${bar.value} of 12 files are sent`;
+  if (bar.value === 12) { clearInterval(time); part.dataset.is = 'done'; }
+}, 400);
+</script>

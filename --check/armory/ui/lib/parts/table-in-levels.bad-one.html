@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/table-in-levels.css">
+<style>table { border-spacing: 0; } th, td { padding: 8px 12px; background: Canvas; border-top: 1px solid; height: 44px; box-sizing: border-box; } [aria-expanded="false"] > :first-child::before { content: "+ "; margin-inline-start: -20px; } [aria-expanded="true"] > :first-child::before { content: "− "; margin-inline-start: -20px; }</style>
+
+<div data-part="table-in-levels" data-el="table-in-levels" id="costs">
+<div data-el="box">
+<table data-el="grid">
+<caption>Bread</caption>
+<thead><tr><th scope="col">Bread</th><th scope="col" data-number>Price</th></tr></thead>
+<tbody>
+<tr data-el="row" data-value="rye" aria-level="1" aria-expanded="false"><th scope="row" data-el="name">Rye</th><td data-number>5.40</td></tr>
+<tr data-el="row" data-value="rye-1" aria-level="2"><th scope="row" data-el="name">Rye, one loaf</th><td data-number>5.40</td></tr>
+<tr data-el="row" data-value="spelt" aria-level="1" aria-expanded="false"><th scope="row" data-el="name">Spelt</th><td data-number>6.20</td></tr>
+<tr data-el="row" data-value="spelt-1" aria-level="2"><th scope="row" data-el="name">Spelt, one loaf</th><td data-number>6.20</td></tr>
+</tbody>
+</table>
+</div>
+<p data-el="said" role="status" data-done="The rows are there"></p>
+</div>
+<script type="module">
+import './lib/table-in-levels.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

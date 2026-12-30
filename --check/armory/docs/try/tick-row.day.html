@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick row: three things of a day</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<style>
+[data-el="tick-row"] { display: block }
+[aria-pressed="true"] [data-el="label"] { text-decoration: line-through }
+[aria-pressed="true"] [data-el="box"]::before { content: "✓ " }
+</style>
+
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false"><i data-el="box" aria-hidden="true"></i><span data-el="label">Water the plants</span></button>
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="true"><i data-el="box" aria-hidden="true"></i><span data-el="label">Send the letter</span></button>
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" disabled><i data-el="box" aria-hidden="true"></i><span data-el="label">Buy bread</span></button>
+
+<script type="module">
+import './lib/tick-row.js';
+import { mount } from './lib/core.js';
+
+// the write of the app. It is refused here for one row, and that row goes back
+const save = row => new Promise((done, refused) => setTimeout(row.textContent.includes('letter') ? refused : done, 400));
+document.addEventListener('partchange', e => { if (e.detail.phase === 'turn') e.detail.until = save(e.target); });
+mount(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<div data-part="field" data-el="field">
+<label data-el="label" for="street">Street</label>
+<div data-part="pick-in-levels" data-el="pick-in-levels">
+<input data-el="input" id="street" name="street" type="text" value="flores" required>
+<button type="button" data-el="opener"><span data-el="empty" hidden>Choose a street</span><span data-el="way">Portugal, Porto,</span> <span data-el="last">Rua das Flores</span></button>
+<div data-el="box" popover>
+<button type="button" data-el="back" hidden>Back from <span data-el="up">Porto</span></button>
+<div data-el="list">
+<div data-el="level"><p data-el="head">Country</p><button type="button" data-el="option" value="pt">Portugal</button><button type="button" data-el="option" value="es">Spain</button><button type="button" data-el="option" value="fr">France</button></div>
+<div data-el="level" data-of="pt"><p data-el="head">Town</p><button type="button" data-el="option" value="lis">Lisbon</button><button type="button" data-el="option" value="opo">Porto</button><button type="button" data-el="option" value="bga">Braga</button></div>
+<div data-el="level" data-of="es" hidden><p data-el="head">Town</p><button type="button" data-el="option" value="mad">Madrid</button><button type="button" data-el="option" value="sev">Seville</button></div>
+<div data-el="level" data-of="fr" hidden><p data-el="head">Town</p><button type="button" data-el="option" value="par">Paris</button></div>
+<div data-el="level" data-of="lis" hidden><p data-el="head">Street</p><button type="button" data-el="option" value="augusta">Rua Augusta</button><button type="button" data-el="option" value="prata">Rua da Prata</button></div>
+<div data-el="level" data-of="opo"><p data-el="head">Street</p><button type="button" data-el="option" value="almada">Rua do Almada</button><button type="button" data-el="option" value="flores">Rua das Flores</button><button type="button" data-el="option" value="miragaia" aria-disabled="true">Rua de Miragaia</button><button type="button" data-el="option" value="santa-catarina">Rua de Santa Catarina</button></div>
+<div data-el="level" data-of="bga" hidden><p data-el="head">Street</p><button type="button" data-el="option" value="souto">Rua do Souto</button></div>
+<div data-el="level" data-of="mad" hidden><p data-el="head">Street</p><button type="button" data-el="option" value="alcala">Calle de Alcalá</button><button type="button" data-el="option" value="mayor">Calle Mayor</button></div>
+<div data-el="level" data-of="sev" hidden><p data-el="head">Street</p><button type="button" data-el="option" value="sierpes">Calle Sierpes</button></div>
+<div data-el="level" data-of="par" hidden><p data-el="head">Street</p><button type="button" data-el="option" value="rivoli">Rue de Rivoli</button></div>
+</div>
+<div data-el="said"><p data-el="wait" hidden>One moment</p><p data-el="fault" hidden>They did not come. Go back and open it again</p></div>
+</div>
+</div>
+<p data-el="hint">Where we come to fetch it</p>
+<p data-el="error" hidden>Choose a street</p>
+</div>

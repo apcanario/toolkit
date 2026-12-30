@@ -1,0 +1,7 @@
+/* What an instrument needs to work, and no look. */
+/* a finger on a field plays, and does not scroll, zoom, select or open a menu; a finger beside the fields scrolls the page.
+   This one has weight: a look says `button { touch-action: manipulation }` in its reset, and then the browser takes the finger away in a slide */
+:where([data-part="handpan"], [data-part="bands"]) { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-part="handpan"] [data-el="field"] { touch-action: none; }
+/* what a look draws on or lays over the fields takes no touch */
+:where(:is([data-part="handpan"], [data-part="bands"]) :is(canvas, i, svg)) { pointer-events: none; }

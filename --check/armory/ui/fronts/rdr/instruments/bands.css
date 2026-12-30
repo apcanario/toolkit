@@ -1,0 +1,12 @@
+/* The six hues of the layers from components.css, from violet at the top to red at the foot. Each field has its square on the line at the left: hollow at rest, full while it sounds. */
+.x-strip { --bands-pad: 0px; --bands-gap: 3px; position: relative; width: 100%; height: 100%; }
+.x-band { isolation: isolate; display: flex; align-items: center; gap: 3px; width: 100%; text-align: start; }
+.x-band::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .9s; }
+.x-band[data-hit]::after { opacity: 1; transition: none; }
+.x-band:disabled { cursor: default; }
+.x-band { padding: 0 14px 0 44px; border: 1px solid var(--rule); background: linear-gradient(var(--rule), var(--rule)) 20px 0 / 1px 100% no-repeat, color-mix(in srgb, var(--c) var(--tint), var(--bg)); font: 400 17px/1 var(--mono); color: var(--tx); cursor: pointer; } .x-band:last-child { font-size: 24px; }
+.x-band { --c: var(--purple); } .x-band:nth-child(n+3) { --c: var(--blue); } .x-band:nth-child(n+5) { --c: var(--green); } .x-band:nth-child(n+7) { --c: var(--orange); } .x-band:nth-child(9) { --c: var(--red); }
+.x-band::before { content: ""; position: absolute; inset-inline-start: 14px; top: calc(50% - 7px); width: 13px; height: 13px; border: 1px solid var(--c); background: var(--bg); } .x-band:is([data-hit], [data-down])::before { background: var(--c); }
+.x-oct { font-size: 12px; color: var(--mut); margin-top: .6em; }
+.x-band::after { inset-inline-start: 20px; top: auto; bottom: 0; height: 2px; background: var(--c); } .x-band[data-hit="app"]::after { background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 16px); }
+.x-band[data-down] { border-color: var(--c); background-color: color-mix(in srgb, var(--c) 26%, var(--bg)); } .x-band[data-down] .x-oct { color: var(--tx); } .x-band:focus-visible { outline: 1px solid var(--tx); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); } .x-band:disabled { opacity: var(--dim); }

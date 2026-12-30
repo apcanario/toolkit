@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-mode="{mode}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ececec">
+<title>{title}</title>
+<link rel="icon" href="data:,">
+<!-- the first picture waits until both groups of the switches are there, or the first one would move for the second. The browser goes on at the start of what is named here, so it is what comes after them -->
+<link rel="expect" href="#mode" blocking="render">
+{head}
+</head>
+<body>
+<header><h1>Systems</h1><p>{looks} looks, {parts} parts, {libraries} library</p>{seed}{back}</header>
+<div id="bar">{bar}</div>
+{jumps}
+{groups}
+<section id="compare" aria-labelledby="compare-name" hidden><header><h2 id="compare-name" tabindex="-1"></h2>{sound}<button id="compare-close" type="button">All parts</button></header><ul id="compare-list"></ul></section>
+<div id="under">{under}</div>
+{script}
+</body>
+</html>

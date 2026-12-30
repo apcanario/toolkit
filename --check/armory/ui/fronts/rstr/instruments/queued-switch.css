@@ -1,0 +1,16 @@
+/* rstr, the queued switch: a key of the machine with its knob, and a poster that is printed when it is on. What waits has turned the first of its three strips; the other two wait for the bar, and the knob stands in the middle.
+   The strips: ../front.js. From github.com/apcanario/rstr at 652497f. The switch and its knob: src/app/app.css:80-84. The parts of a poster that are thrown one by one: src/app/App.tsx:1135. */
+.qs-key { border-radius: var(--radius-plate); background: var(--inner); transition: border-radius var(--time); } .qs-key[aria-checked="true"] { background: var(--on); }
+.qs-words { color: var(--ink); } .qs-name { font: 700 16px/1.2 var(--sans); } .qs-state { font: 500 13px/1.2 var(--sans); }
+.qs-key .sheet { position: absolute; left: 82px; top: 50%; width: 54px; height: 47px; translate: 0 -50%; } @container (max-width: 289px) { .qs-key .sheet { display: none; } }
+.qs-key:not([aria-checked="true"]) .wet { transform: translateY(-101px); } .qs-key:not([aria-checked="true"]) .dry { transform: none; }
+[data-waiting] > .qs-key:not([aria-checked="true"]) .sheet > :first-child .wet { transform: none; } [data-waiting] > .qs-key:not([aria-checked="true"]) .sheet > :first-child .dry { transform: translateY(101px); }
+[data-waiting] > .qs-key[aria-checked="true"] .sheet > :first-child .wet { transform: translateY(-101px); } [data-waiting] > .qs-key[aria-checked="true"] .sheet > :first-child .dry { transform: none; }
+.qs-lamp { border-radius: 16px; box-shadow: inset 0 0 0 var(--edge-width) var(--edge); } .qs-lamp::before { content: ""; position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--edge); transition: left var(--time); }
+.qs-key[aria-checked="true"] > .qs-lamp { background: var(--main); box-shadow: none; } .qs-key[aria-checked="true"] > .qs-lamp::before { left: 30px; background: var(--on-main); }
+[data-waiting] > .qs-key { box-shadow: inset 0 0 0 var(--edge-width) var(--edge); } [data-waiting] > .qs-key > .qs-lamp { background: none; box-shadow: inset 0 0 0 var(--edge-width) var(--ink); } [data-waiting] > .qs-key > .qs-lamp::before { left: 18px; background: none; box-shadow: inset 0 0 0 4px var(--ink); }
+[data-waiting="off"] > .qs-key > .qs-lamp { background: linear-gradient(90deg, transparent 50%, var(--ink) 0); } [data-waiting="off"] > .qs-key > .qs-lamp::before { background: var(--plate); }
+.qs-key:active:not(:disabled) { border-radius: 24px; } .qs-key:active:not(:disabled) > .qs-lamp::before { border-radius: 6px; }
+.qs-key:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.qs-item:has(:disabled), .qs[aria-disabled="true"] > .qs-item { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .qs-key, .qs-lamp::before { transition: none; } }

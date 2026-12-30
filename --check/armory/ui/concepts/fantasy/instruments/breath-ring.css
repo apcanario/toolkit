@@ -1,0 +1,14 @@
+/* fantasy, the breath ring: a round cut with light in it. It is as wide as the breath: when a person has breathed in it stands at the foot of the rays. With no breath it is shut: a line.
+   From the parts of this look: ../components.css, "Toast" (the seal, its rays and its round cut), "The cut". */
+.x-stage { position: absolute; inset: 15px; container-type: size; } .x-breath { --breath-ring-gap: 1px; width: 100%; height: 100%; }
+/* where the breath goes to */
+.x-breath::before { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.x-breath::before { width: calc(min(100cqw, 100cqh) + 24px); aspect-ratio: 1; background: repeating-conic-gradient(from -.350deg, var(--line) 0 .700deg, transparent 0 5deg); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 8.500px), #000 calc(100% - 8px) calc(100% - 1px), transparent); mask: radial-gradient(closest-side, transparent calc(100% - 8.500px), #000 calc(100% - 8px) calc(100% - 1px), transparent); }
+.x-ring { border: 6px solid var(--lit); box-shadow: 0 0 0 1.500px var(--slot), inset 0 0 0 1.500px var(--slot); } .x-ring:active { background: var(--sunk); box-shadow: 0 0 0 1.500px var(--slot), inset 0 0 0 1.500px var(--slot), inset 4px 6px 9px var(--shade); } .x-breath:has(> .x-word:empty) > .x-ring { border-color: transparent; box-shadow: 0 0 0 2px var(--line); }
+.x-ring:focus-visible { outline: 3px solid var(--text); outline-offset: 5px; } @media (hover: hover) { .x-ring:hover:not(:active) { border-color: var(--lit-high); } }
+.x-word { font-size: 38px; font-weight: 500; line-height: 1; } .x-left { font-size: 16px; line-height: 18px; text-align: center; text-wrap: balance; } /* on a small phone the line is two, or the ring would go through it */ @container (max-width: 275px) { .x-left { max-width: 92px; text-wrap: wrap; } }
+/* the small form, round a thing of the app: the cut goes between two thin lines */
+.x-around { position: absolute; inset: 0; margin: auto; width: 132px; height: 132px; display: grid; place-items: center; } .x-core, .x-around::after { width: 108px; height: 108px; border-radius: 50%; border: 1px solid var(--line); } .x-around::after { content: ""; position: absolute; width: 164px; height: 164px; }
+.x-halo { position: absolute; inset: 6px; border: 4px solid var(--lit); box-shadow: 0 0 0 1.500px var(--slot), inset 0 0 0 1.500px var(--slot); opacity: .4; transition: transform 6s ease-in-out, opacity 6s; }
+.x-halo:is([data-phase="in"], [data-phase="hold"]) { opacity: 1; transform: scale(1.280); transition: transform 4s ease-in-out, opacity 4s; }
+@media (prefers-reduced-motion: reduce) { .x-halo, .x-halo[data-phase] { transform: none; transition: opacity 4s !important; } }

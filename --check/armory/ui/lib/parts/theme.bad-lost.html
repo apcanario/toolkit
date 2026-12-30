@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+:root { color-scheme: light dark; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+</style>
+
+<button type="button" data-part="theme" data-el="theme">Dark</button>
+
+<script type="module">
+import './lib/theme.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

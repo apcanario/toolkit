@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right click: three files</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/right-click.css">
+
+<div data-part="right-click" data-el="right-click" id="files">
+<ul aria-label="Files">
+<li data-el="thing"><span>Letter to the bank</span> <button type="button" data-el="opener" value="letter" popovertarget="actions" aria-label="Actions for Letter to the bank">…</button></li>
+<li data-el="thing"><span>Plan of the garden</span> <button type="button" data-el="opener" value="plan" popovertarget="actions" aria-label="Actions for Plan of the garden">…</button></li>
+<li data-el="thing"><span>Rent for March</span> <button type="button" data-el="opener" value="rent" popovertarget="actions" aria-label="Actions for Rent for March">…</button></li>
+</ul>
+<div data-part="menu" data-el="menu" id="actions" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="copy">Make a copy</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="bin">Put in the bin</button>
+</div>
+</div>
+<p role="status"></p>
+
+<script type="module">
+import './lib/right-click.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.getElementById('files').addEventListener('partchange', ({ detail: { thing, open, value } }) => {
+  if (!thing) return; // the menu itself, on its way up
+  // before it opens: the rent is paid from here, so nobody throws it away
+  if (open) document.querySelector('[value="bin"]').setAttribute('aria-disabled', thing === 'rent');
+  else document.querySelector('[role="status"]').textContent = `${thing}: ${value}`;
+});
+</script>
+</body>
+</html>

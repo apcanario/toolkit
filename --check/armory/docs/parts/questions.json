@@ -1,0 +1,139 @@
+{
+ "part": "questions",
+ "group": "reading",
+ "page": "parts/questions.md",
+ "take": [],
+ "files": [
+  "lib.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "questions",
+  "group": "reading",
+  "source": "https://github.com/apcanario/learning at 9daef92: kit/mdcourse.py, ol.quiz with a details for each answer",
+  "elements": {
+   "questions": "an ol; it is the part",
+   "question": "li: the words of the question, then its answer",
+   "answer": "a native details. With data-part=\"disclosure\" on it the app hears each one that opens",
+   "summary": "says what opens: \"Answer\" or \"Model answer\"",
+   "body": "the answer"
+  },
+  "with": [
+   "disclosure: the answer, when the app counts or refuses"
+  ],
+  "states": {
+   "to be answered": "answer:not([open])",
+   "answered": "answer[open]",
+   "hover": ":hover",
+   "focus": ":focus-visible",
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "of the part disclosure on an answer: {open}"
+  },
+  "types": {
+   "of": [
+    "disclosure"
+   ]
+  },
+  "keys": {
+   "Enter, Space": "native, on a summary"
+  },
+  "sets": [],
+  "front_draws": [
+   "the question larger than its answer",
+   "the number of the question",
+   "a mark that shows open and closed",
+   "an answer that does not move its question when it opens",
+   "a focus mark with 3:1 against the ground",
+   "a hit area of 44 by 44 px or more",
+   "text at 4.5:1",
+   "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file",
+   "says right or wrong: a person asks themselves"
+  ]
+ },
+ "guide": {
+  "part": "questions",
+  "is": "Questions that a person answers in their head, and then opens the answer.",
+  "use_when": [
+   {
+    "say": "a unit ends, and a person wants to know what stayed",
+    "seen": "learning kit/mdcourse.py: history_html(), ol.quiz with a details for each answer, at 9daef92"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the page says right or wrong",
+    "instead": "choice",
+    "why": "a person must choose an answer then, and the app must know the right one"
+   },
+   {
+    "say": "they are questions of visitors with the answers of the site",
+    "instead": "disclosure",
+    "why": "the question itself opens then; here it stays in view and the answer is what one waits for"
+   },
+   {
+    "say": "the answer is written",
+    "instead": "field",
+    "why": "a text needs a field"
+   }
+  ],
+  "app_gives": [
+   "the questions and the answers, in the page: they work with no script"
+  ],
+  "words": [
+   "the summary is \"Answer\", or \"Model answer\" when more than one is right",
+   "a question ends with a question mark, or asks for a list"
+  ],
+  "examples": [
+   {
+    "name": "two questions",
+    "good": true,
+    "markup": "questions.two.html",
+    "why": "the question stays, the answer waits"
+   },
+   {
+    "name": "an answer in sight",
+    "good": false,
+    "markup": "questions.bad-open.html",
+    "why": "a person reads the answer before they think"
+   }
+  ],
+  "access": [
+   "the number says which question it is, and the native block says if its answer is open"
+  ],
+  "limits": [
+   "each \"Answer\" sounds the same in a list of buttons: the question before it says which one",
+   "one app has it",
+   "nothing is counted: an app that counts puts the component disclosure on the answers and listens to it"
+  ],
+  "related": [
+   "disclosure"
+  ],
+  "status": {
+   "state": "update",
+   "plan": "ui/product/BACKLOG.md",
+   "since": "12b62dc",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "two questions",
+   "good": true,
+   "page": "try/questions.two.html",
+   "code": "<style>\nsummary { padding: 12px 0; }\n</style>\n\n<ol data-part=\"questions\" data-el=\"questions\">\n<li data-el=\"question\">Where is the state of a component?<details data-el=\"answer\"><summary data-el=\"summary\">Answer</summary><div data-el=\"body\">In ARIA and in native attributes.</div></details></li>\n<li data-el=\"question\">Who draws it?<details data-el=\"answer\"><summary data-el=\"summary\">Model answer</summary><div data-el=\"body\">The theme. The library has no colour.</div></details></li>\n</ol>"
+  },
+  {
+   "name": "an answer in sight",
+   "good": false,
+   "page": "try/questions.bad-open.html",
+   "code": "<ol data-part=\"questions\" data-el=\"questions\">\n<li data-el=\"question\">Who draws a component?<details data-el=\"answer\" open><summary data-el=\"summary\">Answer</summary><div data-el=\"body\">The theme.</div></details></li>\n</ol>"
+  }
+ ],
+ "markup": "<ol data-part=\"questions\" data-el=\"questions\">\n<li data-el=\"question\">Which month brings the flood?<details data-part=\"disclosure\" data-el=\"answer\"><summary data-el=\"summary\">Answer</summary><div data-el=\"body\">The third.</div></details></li>\n<li data-el=\"question\">What is older, the walls or the name?<details data-part=\"disclosure\" data-el=\"answer\"><summary data-el=\"summary\">Answer</summary><div data-el=\"body\">The walls.</div></details></li>\n</ol>"
+}
