@@ -68,7 +68,8 @@ test('what changes while a part is away is there when it comes back, and a new s
 });
 
 test('the colour of a group alone is seen on the ball, and a drawing of the app takes the place of that of the base', async ({ page }) => {
-  await open(page, 'rcl', all); await full(page); // what the app writes counts for the part, too
+  await open(page, 'rcl', all); await full(page);
+  await page.evaluate(async () => { const { focus } = await import('http://ink.test/lib/instruments/sphere.js' as string); focus(document.querySelector('[data-part="sphere"]'), 'a'); }); await page.waitForTimeout(100); // a point with a colour comes to the front
   await page.addStyleTag({ content: ':root, [data-mode], [data-size] { --a-role-1: rgb(2 3 250); --a-role-2: rgb(2 3 250) }' });
   await expect.poll(() => page.locator('canvas[data-el="ball"]').evaluate((c: HTMLCanvasElement) => { const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && d[i] < 40 && d[i + 2] > 200) return true; return false; })).toBe(true);
   const left = await page.evaluate(async () => { const kind = await import('http://ink.test/lib/instruments/radar.js' as string), part = document.querySelector('[data-part="radar"]')!; let n = 0; const off = kind.wear(part, { frame() { n++; } }); kind.draw(part); const none = part.querySelector('canvas') === null; off(); kind.draw(part); return [n, none, part.querySelector('canvas') !== null]; });
