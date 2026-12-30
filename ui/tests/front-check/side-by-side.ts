@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { asOneStep } from '../../front-check.mjs';
 import { INSTRUMENTS } from '../../front-check-instruments.mjs';
 import { runs } from '../../touched.mjs';
 
@@ -24,10 +25,6 @@ function long([, parts]: Case) {
   for (const part of typeof parts === 'string' ? parts.split(',') : parts) { if (!controls.has(part)) controls.set(part, SLOW.includes(part) ? MANY : of(part)); sum += controls.get(part)!; }
   return sum;
 }
-
-/** The test runner writes a step and reads the stack for each call to the browser, and a run makes hundreds: half of its work in Node. In here they are one call for the runner, as those that Playwright makes inside of its own.
-    The browser gets the same calls. A Playwright without this name runs them as before, only slower. */
-export const asOneStep = <R>(browser: Browser, run: () => Promise<R>): Promise<R> => { const one = browser as any; return one._wrapApiCall ? one._wrapApiCall(run, { internal: true }) : run(); };
 
 /** A pull request that changes the check or its tests runs each case; one that does neither runs those of the components that it reaches.
     `begin` makes the folder and the run of one case, `judge` says in its test if the answer is right. What `begin` throws is thrown in the test of that case. */

@@ -1216,3 +1216,9 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the longest time in which a hand waits 0.2 to 0.4 s, before 3 to 5.3 s (WebKitGTK, `docs/plans/tk-50/README.md`). In Chromium nothing changed: 167 to 169 ms before and after.
 - **Went wrong:** the first try took the box of the cell itself, and a test that no cell moves was red. The second let the tiles sleep on after the load, and tests that read a tile at once found it empty. The row spoke of time alone, and about 25 tests were red for other reasons: six new components had never run in WebKit, for the run stops at six red tests in a part. A thought about late letters in the menu of the site was wrong, and only the numbers from GitHub showed the cause: half a px. A fresh reviewer found that a list out of view still lost its place, and that a change of mode moved one table: the test had scrolled one list and asked after one change.
 - **Picture:** none, for the board looks the same.
+
+### TK-57: a job that doubled in one day
+- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs about 10 % less time for the same answers.
+- **Decision:** what grows with each component goes to jobs that hold nothing else that grows. Lost: threads in the check, and a screen without its limit of 60 frames, for both gained nothing on a full machine; and to skip what did not change on main.
+- **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
+- **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.
