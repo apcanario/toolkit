@@ -1,6 +1,6 @@
 """The front check of the looks that the job `front` leaves out: every part, state, mode and rule of ui/front-check.mjs, and each look beside each other one.
 
-It stands here for the time: this job had room, and the jobs `board`, which had it before, did not (docs/plans/tk-53/README.md). Python runs it alone, before the tests of Node that measure in a browser.
+It stands here for the time: this job has room, and grows with nothing else that a new component brings (docs/plans/tk-57/README.md). Python runs it alone.
 """
 import subprocess
 import unittest

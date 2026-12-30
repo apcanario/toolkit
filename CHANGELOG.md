@@ -1,12 +1,50 @@
 # Changelog
 
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
-TK-33 · 2026-12-30 · 00:28 to 01:05 UTC · 37 min
+TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
 - **No code, test or limit changed.** The red of the row (118 and 122 ms) is of a pull request of 28 December. TK-41, a day later, gave the test `ui/tests/steady.ts`, which has the idea of the judge of TK-32: over 100 ms, all is measured again on five new pages, with the runner measured too.
 - **The cause:** the old test judged one measure of one page. Probably one stall of the machine put one number over the limit; a runner that is slow for the whole run is the other possible cause, and the logs of the two red runs were not read. Another worker counted in the logs of GitHub: in 26 of 96 runs since TK-41 the first measure was over 100 ms, with the fixed work at 80 to 109 ms (52 is normal), and none was red. A component that is slow is slow on each new page, and this one was not in 30 runs.
 - **Measured** on one machine of 4 processors, ms, processor 4 times slower, the old test and the one of today on the same component. Idle, 10 runs each: a letter at the most 42.7 to 50.9 before and 43.1 to 49.7 now; all picked 33.0 to 37.8 and 33.1 to 37.9; all green. With 12 busy loops, 20 runs each: all green; in one run of today's test a stall gave 103.1, and the five new pages 31.6 for that act.
 - **A planted stall** of 80 ms in the first page only: the old test red in 10 of 10 (118.0 and 124.7 in the two looked at), today's green in 10 of 10.
 - **A component made slower on purpose,** 100 ms more in one letter or in "Pick all of these": idle, red in 10 of 10 each. With the busy loops: the letter red in 10 of 10, "all" in 9 of 10, for a runner that is found slow is corrected, by 1.5 at the most. With 150 ms more: red in 10 of 10 each.
+
+## 2026-12-30 — TK-58: a tile is as wide on the smaller board as on the whole one (no version)
+TK-58 · 2026-12-30 · 01:23 to 03:14 UTC · 1 h 51 min
+- **The red of a pull request that touches no component** ("room for the words" in `ui/tests/swap-layout.spec.ts`) came from the width of a tile. On a phone two small tiles beside each other share a row. The whole board has a larger tile between each two of them, so each small one has a whole row, 328 px at a width of 360. The smaller board of a pull request leaves those larger tiles out, so `choice`, `tabs`, `sheet` and others stood there in 158 px.
+- **`fewer()` of `ui/gallery/board_build.py` keeps the widths of the whole board.** `test_a_tile_is_as_wide_with_fewer_tiles_as_with_all` holds it, and the layout test asks the same number of tiles in a row of both boards; before, it let the smaller one have two.
+- **The narrow tile had a real fault too, which the whole board hid,** since AR-22.2: `ui/gallery/board_places.css` gave "Open sheet" 4 px at its sides, and made three words of a `choice` or of `tabs` share a row in equal cells, too narrow for the longest. The button has 7 px now, and in a tile of 158 px each cell is as wide as its word needs, and at least 44 px. The letters are as large as before. The button was seen by a person: in the view of one part at 1000 px and wider. No file of the library changed, so no app has another look.
+- **Asked from now on, of both boards:** the room for the words with each small tile as half of a row, at 360 and 390 px; and in the view of one part at 1000 px. The limits are as before: 6 px, and 8 px in grv.
+- Six old pages in `docs/plans/` hold that sheet and are made again by their scripts.
+
+## 2026-12-29 — AR-24.5: each state is seen in high contrast, and the words are whole at 200 % (no version)
+AR-24.5 · 2026-12-29 · 22:15 to 02:34 UTC (30 December) · 4 h 19 min (about 1 h of it waits: between two sessions, and for the checks on GitHub)
+- **What is on, chosen, open, off or wrong is seen in the high contrast of Windows,** in each component and in rcl, esc, portfolio and grv. Before, 47 to 60 kinds of control in each theme lost a state there. `ui/lib/forced.css` has one rule for each state, by names, and `take.py` puts it last in `look.css`. A theme says only its own signs, in `<look>/forced.css`.
+- **Gone at rest, and back:** the track of the slider in rcl, the arrows and play in portfolio, play in esc and grv, the plus on `tiles`, the points of the handle of `move-by-hand`, the edge of the buttons in grv, and the ground of `trail-reader` in esc.
+- **With text at 200 % no word of a component of the base is cut:** `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, and of the instruments `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
+- **Still cut at 200 %,** in one theme or more: 8 components that the themes draw by hand, in tiles of a fixed size (15 before AR-22.2). They get right with AR-22.3 and .4 (`docs/plans/ar-24-5/README.md`). The box of 230 px is there only for these; the base has none.
+- **`ui/forced.test.mjs`** asks each component in each of the four themes for each state and each word, and finds ten planted faults. It runs with the unit tests of `ui`, not on the board.
+- **With no high contrast and text at 100 % the look is the same,** dot by dot.
+- **After AR-22.2** the thirteen new drawings were asked again: no state is lost and no word is cut. The choices got their edge back, and the point of what is ticked is full. `esc` and `grv` need no `forced.css` of their own any more.
+
+## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
+TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
+- **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
+- **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
+- **The front check does the same with about 10 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
+- **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.
+- **No test is lost:** 360 tests of `verify/` on main, 28 there and 332 in `ui/` here, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+
+## 2026-12-29 — TK-50: the board answers at once in Safari, and the night in WebKit is nearly green (no version)
+TK-50 · 2026-12-29 · 18:12 to 01:25 UTC (30 December) · 7 h 13 min (1 h 38 min of it a wait for the checks and for Pedro's yes)
+- **No whole nightly run was green.** In run 52619420820 five of six parts were, with one red test, that is repaired. In the next one, on slower machines, four parts were not. What is left: `docs/plans/tk-50/README.md`.
+- **In WebKit the board gives no styles to the tiles that nobody sees while the look or the mode changes** (`ui/gallery/board.js`). `content-visibility` leaves them out in Chromium, and in WebKit it does not. The longest time in which a hand waits is 0.2 to 0.4 s, and was 3 to 5.3 s; one pass of styles right after a change takes 0.11 to 0.17 s, and took 0.9 to 2.1. Measured in WebKitGTK, before and after with the same command: `docs/plans/tk-50/README.md`.
+- **At rest each tile is there as before,** for a search in the page, Tab and a screen reader. In the second or two in which the tiles come back, a key that goes on or opens the search brings all of them at once. Chromium does nothing new.
+- **Three faults of the board and its parts in Safari, repaired:** a change of look threw a list back to its first line; the focus was lost in a year of the thread that is out of view; a table with two columns that stay went to the side for the focus on their head.
+- **One fault in each browser, repaired:** a box with handles that was hidden, written and shown again before a picture came lay outside its work.
+- **The menu of the documentation site** stops 2 px further down, so no row of it is cut to less than 24 px where a browser rounds.
+- **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
+- **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
+- **The test of the lines of the documentation site** (`ui/tests/lib-docs.spec.ts`) no longer takes two lines beside each other for one when they are not at the same height. With AR-22.2 it said that a tab's line ended in the air, and it did not.
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min

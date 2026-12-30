@@ -60,7 +60,13 @@ const leastOf = box => Number(box.dataset.least) || LEAST, keeps = box => box.ha
 function write(box, to) { for (const n of NAMES) set(box, `data-${n}`, tidy(to[n]) % 360 || n !== 'turn' ? tidy(to[n]) : 0); }
 const same = (a, b) => !!b && NAMES.every(n => tidy(a[n]) === tidy(b[n]));
 /** The app puts a box there, with one number or with all five. It stays in the work, and no event comes. While nobody sees it the numbers wait, and are made to fit when it is seen. */
-export function put(box, to = {}) { write(box, { ...boxOf(box), ...to }); const at = lies.get(box); if (at) { at.size = ''; at.gave = null; lay(box); fill(rootOf(box)); } }
+export function put(box, to = {}) {
+  write(box, { ...boxOf(box), ...to });
+  const at = lies.get(box);
+  if (!at) return;
+  at.size = ''; at.gave = null; lay(box); fill(rootOf(box));
+  if (!at.size) requestAnimationFrame(() => { if (!at.size) lay(box); }); // hidden and shown again before a picture came: then no observer says that it is there
+}
 
 /** On the work as it lies now. While it glides the box goes along, in each frame, whatever the way of the theme is. */
 function lay(box) {

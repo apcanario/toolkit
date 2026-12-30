@@ -7,6 +7,53 @@
 - Backlog: `ui/tests/lib-facets.spec.ts:200` and `ui/tests/lib-glossary.spec.ts:187` measure the runner but take no second look, as the swaps did before TK-32. None of this list was changed.
 - Backlog: a slow act that is planted for good in a test of `multiselect`, so that the judge of `steady.ts` cannot become too kind unseen.
 
+**The smaller board has the widths of the whole one (2026-12-30, step TK-58):** the red "room for the words" of a pull request with no component is gone. The cause and the repair: `CHANGELOG.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
+- **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
+- **For who changes a small tile of the board:** no two of them share a row of a phone today, but one component less between them is enough. The layout test asks each as half of a row at 360 and 390 px, by day.
+- **To see the letters as GitHub draws them:** Chromium with `--font-render-hinting=full`. There the words of rcl and portfolio are up to 1.7 px wider than in a session, so a room that is just enough here is red there.
+- Backlog, a find: as half of a row the widths between the two are not clean. At 376 px `button`, `choice` and `tabs` of eightbit have 4 px to the side, at 380 px `choice` of wado 5.5 px, and at both widths items of `choice` (rlx, wado) are 43.3 px wide. The first two were so before this step. Nobody sees them, for each small tile has a whole row today.
+- Seen on the way: `node ui/front-check.mjs` with all looks beside another run lost its browser on a machine with 4 processors ("Target page, context or browser has been closed"), and each part after that was a fault. Alone, with the three parts, it had none.
+
+**High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
+- **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
+- **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
+- **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
+- Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
+- Backlog, a find: a change of theme with the chart in view stands near its limit of 200 ms in grv, on main too: 154 to 192 ms on GitHub, and once 210 (`swap.spec.ts`, CPU 6x).
+- Backlog, a find: a new product of the template does not get `ui/lib/forced.css`: `look_files()` in `template/tasks.py` makes its own `look.css`, and it has only what stands in `ui/lib/draw/`. An app that takes with `take.py` has the rules.
+- Backlog, a find: the four themes were looked at, and not the ten that have values alone. They get the same `ui/lib/forced.css`. The review measured three: a few signs are gone still in ram (`pager`, `radar`, `plan`), rdr (`pager`, `touch-pad`) and rlx (`cited-answer`).
+- Backlog, a find: in rcl the numbers over the steps of `step-grid` touch the points at 200 %.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Windows, Firefox and Edge.
+
+**What a new component brings leaves the two jobs of `design` (2026-12-30, step TK-57):** the front check of 13 looks runs in `units (gate ...)`, the planted faults in `units (ui drift release)`. No version.
+- **Waits for Pedro:** the merge.
+- **Is a job slower, or is its machine?** In the log of `units (design)` the step "the words of each control" is the same work each time, before and after this row: 151 s from its line to the next one is a normal machine, 123 a fast one, 195 a slow one. The three looks are checked before it, by the front check, and that got faster here. `docs/plans/tk-57/README.md` has the table.
+- **For a job that takes in work of another one:** ask if it grows with the components. `python3 docs/plans/tk-57/two_components.py` puts two more into a copy and says what the two jobs of `design` do with them.
+- **To watch:** `units (gate ...)` took 14.5 minutes on a slow machine, and `front` 11.7 of its 12. The next look to leave `front` is `portfolio`, and it needs a job with room.
+- **What still grows with each component:** `ui`, `front` (six visits to a part), `board`, and now `units (ui drift release)` by its planted faults.
+- Backlog, a find: the change of look with the chart in view stands at its limit in `grv`: 201 ms and 200 allowed, on a machine of normal speed (`swap.spec.ts`, job `ui`, first run of #223). TK-49 saw 204 one time. Nothing of this row is in that page.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
+**The board in Safari, and the night in WebKit (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there. **No whole night was green yet:** five of six parts in run 52619420820, and two in the next, on slower machines. Causes, repairs and what is left: `docs/plans/tk-50/README.md`. No version.
+- **Next, row TK-56, a green night** (each red test of run 52622638034, and what is not known: "What is left" in `docs/plans/tk-50/README.md`): a `NORMAL` for WebKit in `swap-judge.ts` (the find below), and a seventh part in `.github/workflows/webkit-nightly.yml`, which a worker may not change. Then look at the two tests of pictures that were red one time.
+- **Pedro said yes to the merge on 30 December,** without a green night. That stays open as TK-56.
+- **For TK-56, from the code and not run:** a test of AR-28 asks for `newCDPSession` with no way for WebKit (`ui/tests/lib-one-time-code.spec.ts`, "a keyboard that puts a word together"), so it will be red in the night. The new test files of AR-24.2 and AR-28 have no times yet in `ui/tests/times-webkit.json`.
+- **For TK-56, a second one from the code and not run:** the board keeps the scroll place of what has a `data-el` (`rolled` and `roll` in `ui/gallery/board.js`), and not of a place itself (`[data-place]`). So in Safari the tiles `reader`, `form`, `form-steps`, and since AR-22.2 `gallery` and `tiles`, probably come back at their top when the mode changes while they are out of view. The test "a tile far down keeps its words" scrolls tables alone.
+- **For a script or a test that reads a tile out of view:** right after a change of look or of mode it has no box in Safari until the board rests (`[data-board-sleeps]`). `allDressed()` of `ui/tests/drawn.ts` waits for that.
+- **For a test with a finger:** `fingers(page)` of `ui/tests/finger.ts`, and `tap()` of `ui/tests/lib-bare.ts`. Both work in WebKit too. A test that asks for `newCDPSession` alone is red in the night.
+- **For a test in WebKit:** the hand comes in whole px; a scroll ends at a whole px; and after `focus()` the browser scrolls a moment later, so a test waits for a picture before it scrolls itself.
+- **A new component runs in WebKit in the night first,** and its reds are found by the next row. Start it by hand on the branch: `gh api -X POST repos/apcanario/toolkit/actions/workflows/webkit-nightly.yml/dispatches -f ref=<branch>`. It takes 18 to 20 minutes.
+- Backlog: a part of the night has 20 minutes, and takes 11 to 18 with three workers on most machines, and more than 20 on a slow one. It needs a seventh part (`.github/workflows/webkit-nightly.yml`).
+- **A find: the tests "CPU 6x" are red in the night on a slow runner,** and nothing in the code need be wrong. In WebKit they have the limit of 200 ms and no correction for the machine (`swap-judge.ts` has a `NORMAL` for Chromium alone). In runs 52613988712 and 52622638034 the fixed work took 60 and 54 ms, and 30 to 45 in the three runs that passed; `picked-card` took 209 ms there and 154 before. On one machine the board of both runs takes the same time. To do: a `NORMAL` for WebKit, from the runs of some nights.
+- Backlog: an app with many components on one page has the same cost in Safari, for `content-visibility` does not leave out styles there. What the board does could be a small engine.
+- Backlog: `pagination` shows all pages while it has no box, and puts the ones without room away when it comes into view. No one sees that.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- A known limit in Safari: in the 1.5 to 4 s in which the tiles wake after a change, a search opened from a menu or on an iPhone, and the swipe of a screen reader, send no key, and find no tile that still sleeps.
+- Not seen: Safari itself, an iPhone, a screen reader.
+
 **Button, sheet, tabs and ten more in the base (2026-12-29, step AR-22.2):** part 2 of 4 of AR-22, and `tabs` from part 4. `docs/plans/ar-22/README.md` says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/2-<theme>-light.jpg`, `2-<theme>-dark-dense.jpg` and `2-open-after.jpg`, and the merge.
 - **Next:** AR-22.3, the 21 instruments of part 3; nothing of part 2 is left for it. Then part 4: `slider`, `pager` and `card`, which are the last standard components drawn by hand in the four, and nine instruments with a script.
@@ -210,7 +257,7 @@
 - **For a new part, three things of Safari:** it scrolls to the focus after `focus()` and after `focusin`, so a part that puts something in its place there calls `holdTop()` or brings the element into view itself; it says no `focusout` when the element with the focus is taken out; and `max-height: 100%` straight in a dialog is 0.
 - **To see it here:** WebKit of Playwright cannot be fetched in a cloud session. Ubuntu has WebKitGTK, and `webkit.connectOverCDP()` of Playwright speaks to its inspector: how, and what it cannot do, is in the same file.
 - **After a slice with many tests:** `node ui/times.mjs --webkit` when the night was green.
-- **The night is not green yet, and the board is why.** In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
+- **The board is done by TK-50, above:** the night was not green yet, and the board was why. In the four looks of the base (esc, grv, portfolio, rcl) one pass of styles over its 3,700 elements takes WebKit 1.35 s, and with the tiles out of view on `display: none` 0.12 s (measured in WebKitGTK). About 20 tests of the board and the swap run into 90 to 240 s here. Next: in WebKit a tile that nobody sees gets no styles, and the tests that dress all tiles in each look and mode are cut into looks. More work on the selectors gives nothing: tried. This is row TK-50, after TK-43. Then one start of the night by hand; it was not started for TK-46.
 - Backlog, a find: an app has the same rules (`take.py`), with fewer elements. `keyed()` would do for them too, but it writes each kept page again.
 - Not seen: Safari itself, an iPhone, a screen reader.
 
