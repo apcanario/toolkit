@@ -414,11 +414,13 @@ function themes(again) {
 /** What draws this part when nobody gave it a drawing (wear()): `plain`, that of the theme, or nothing. again(): draw once more, when that of the theme is there. */
 function drawnBy(part, name, plain, again) {
   const by = getComputedStyle(part).getPropertyValue('--ink').trim();
-  if (!by) { part.querySelector(':scope > canvas[data-ink]')?.remove(); return undefined; }
+  if (!by) { bareOf(part); return undefined; }
   if (by !== 'theme') return plain;
   if (!theirs) { themes(again); return plain; }
   return theirs[name] ?? plain;
 }
+/** Another drawing is put on the part: the canvas of the base goes. */
+const bareOf = part => part.querySelector(':scope > canvas[data-ink]')?.remove();
 /** again() at each change of the inks of this canvas. */
 function hears(canvas, again) {
   const was = heard.get(canvas);
@@ -459,9 +461,15 @@ function redraws(draw) {
   const last = new WeakMap(); // part -> { now, raf, again }
   return (part, name, plain, now) => {
     let one = last.get(part);
-    if (!one) last.set(part, one = { raf: 0, again: () => { one.raf ||= requestAnimationFrame(() => { one.raf = 0; if (part.isConnected) draw(part, one.now); }); } });
+    if (!one) {
+      last.set(part, one = { raf: 0, look: null, wide: part.clientWidth, high: part.clientHeight, again: () => { one.raf ||= requestAnimationFrame(() => { one.raf = 0; if (part.isConnected) draw(part, one.now); }); } });
+      // a new size, and the way back from a tab that was closed: what is not there starts no transition, so a change of look while it was away is not heard
+      new ResizeObserver(() => { const { clientWidth: wide, clientHeight: high } = part; if (wide === one.wide && high === one.high) return; Object.assign(one, { wide, high }); if (wide && high) one.again(); }).observe(part);
+    }
     one.now = now;
     const look = drawnBy(part, name, plain, one.again);
+    if (one.look && look !== one.look) bareOf(part); // the draw.js of the theme came: the picture of the base goes, for that one can have a canvas of its own
+    one.look = look;
     return look?.frame && ((view, still) => look.frame(part, view, still, now, box => pen(part, box, one.again)));
   };
 }
@@ -473,7 +481,7 @@ const spot = (g, c, x, y, r) => { fill(g, c.loud, () => disc(g, x, y, r)); if (c
 /** Fill, or draw the line of, one path. */
 const fill = (g, ink, path) => { g.fillStyle = ink; g.beginPath(); path(); g.fill(); };
 const line = (g, ink, wide, path) => { g.strokeStyle = ink; g.lineWidth = wide; g.beginPath(); path(); g.stroke(); };
-return { drawnBy, hears, canvasOf, inksOf, pen, redraws, TAU, disc, spot, fill, line };
+return { drawnBy, bareOf, hears, canvasOf, inksOf, pen, redraws, TAU, disc, spot, fill, line };
 })();
 const $radar_ink = (() => {
 // The default drawing of a radar: rings, a dot on each with a short tail behind it, a spoke to each mark that is on. What sounds now is loud, and has a ring: so it is seen with one ink too.
@@ -510,7 +518,7 @@ const $radar = (() => {
 //   part.addEventListener('partchange', e => { hits[e.detail.index] = e.detail.on; });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 const { all, define, give, isControlled, isOff, named, partOf, rove, send, set } = $core;
 const { noThrow } = $strokes;
-const { redraws } = $ink;
+const { bareOf, redraws } = $ink;
 const { plain } = $radar_ink;
 const { still } = $frames;
 
@@ -528,7 +536,7 @@ const marksOf = part => all(part, MARK);
 
 // ---- the drawing: it runs when the app says so, and at no other time ----
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
-function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
+function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing. The contract has its form. */
 function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));
@@ -618,7 +626,7 @@ const plain = {
     if (!g) return;
     const { w, h, ticks, notes } = view, mid = h / 2, other = [...part.querySelectorAll('[data-el="note"]')].map(n => !!n.closest('[data-other]'));
     g.fillStyle = c.line; g.fillRect(0, mid - c.thin / 2, w, c.thin);
-    for (const on of [false, true]) { g.fillStyle = on ? c.ink : c.quiet; for (const t of ticks) if (t.on === on) g.fillRect(t.x - 0.5, mid - (on ? 9 : 3), 1, on ? 18 : 6); }
+    for (const on of [false, true]) { g.fillStyle = on ? c.ink : c.quiet; for (const t of ticks) if (t.on === on) g.fillRect(t.x - (on ? 1 : 0.5), mid - (on ? 11 : 3), on ? 2 : 1, on ? 22 : 6); }
     for (const { i, x } of notes) {
       fill(g, c.under, () => disc(g, x, mid, 9.5));
       if (other[i]) line(g, c.ink, 2.5, () => disc(g, x, mid, 6)); else spot(g, c, x, mid, 6.5);
@@ -634,7 +642,7 @@ const $strip = (() => {
 //   import { wear, feed, draw } from './instruments/strip.js'; import { mount } from './core.js'; mount(document);
 //   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 const { all, define, give, isControlled, write } = $core;
-const { redraws } = $ink;
+const { bareOf, redraws } = $ink;
 const { plain } = $strip_ink;
 const { still } = $frames;
 
@@ -646,7 +654,7 @@ const looks = new WeakMap(), asks = new WeakMap(), told = new WeakMap();
 /** The system asks for less motion, or the app does (data-still). */
 const isStill = still;
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
-function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
+function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing. The contract has its form. */
 function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));
@@ -708,7 +716,7 @@ const $bloom = (() => {
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
 const { define, give, isControlled, isOff, named, partOf, send, set } = $core;
 const { noThrow } = $strokes;
-const { redraws } = $ink;
+const { bareOf, redraws } = $ink;
 const { plain } = $bloom_ink;
 const { still } = $frames;
 
@@ -740,7 +748,7 @@ function hit(part, x, y) {
 
 // ---- the drawing: it runs when the app says so, and at no other time ----
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
-function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
+function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing and for each touch. The contract has its form. */
 function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));

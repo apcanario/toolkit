@@ -1,0 +1,95 @@
+{
+  "part": "message-list",
+  "is": "The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.",
+  "use_when": [
+    {
+      "say": "two people, or a person and a program, write to each other in turns",
+      "seen": "docs/plans/ar-33/README.md, The cases: a shop and its customer write about an order"
+    },
+    {
+      "say": "an answer comes word by word, and the person reads it while it grows",
+      "seen": "docs/plans/ar-33/README.md, The cases: a program answers a question"
+    }
+  ],
+  "not_when": [
+    {
+      "say": "people leave notes on a thing, and answer one of them",
+      "instead": "comments",
+      "why": "a comment has a heading, answers under it, and can be changed or taken away"
+    },
+    {
+      "say": "what happened to a thing, and nobody writes back",
+      "instead": "history",
+      "why": "nobody is mine or theirs, and nothing is sent"
+    },
+    {
+      "say": "short words that say that an act worked",
+      "instead": "toast",
+      "why": "they come and go, and are no talk"
+    },
+    {
+      "say": "what the program told, to read again",
+      "instead": "old-notes",
+      "why": "it is one voice, and it has a number of the new ones"
+    }
+  ],
+  "app_gives": [
+    "each message in the markup, the oldest first, with its words written by textContent",
+    "data-value on each, your id for it: by it the component knows a list that you draw again",
+    "data-is=\"grows\" on a message that you fill later, or add it whole: an empty one is heard by its name alone",
+    "data-mine on those of the reader, and \"You\" or their name as the writer",
+    "a time in each, in the words of your language",
+    "data-is on a message as it changes: waits, failed, grows",
+    "a listener for partchange that sends a failed one again",
+    "the sending, and the keeping: the component has neither",
+    "to get the most out of it: put older messages in before the first one; the component keeps the place of the person"
+  ],
+  "words": [
+    "the name of the log says with whom: \"Messages with Mill Bakery\"",
+    "\"Not sent\" and \"Send again\", and not \"Error\"",
+    "a day in words: \"Today\", \"Yesterday\", a date"
+  ],
+  "examples": [
+    {
+      "name": "a talk about an order",
+      "good": true,
+      "markup": "message-list.order.html",
+      "why": "a message goes out, one that fails says so and goes again, and an answer grows word by word"
+    },
+    {
+      "name": "notes on an order, as a talk",
+      "good": false,
+      "markup": "message-list.bad-notes.html",
+      "why": "nobody writes back and nobody is mine or theirs: it is a history, take history"
+    }
+  ],
+  "access": [
+    "the list is a log with a name, and a key scrolls it",
+    "a new message of another one is heard with the name of its writer",
+    "a growing message is heard one time, when it is whole",
+    "that a message did not go out is heard",
+    "mine and theirs differ by their side and their name, and not by colour alone",
+    "with forced colours mine have an edge"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "words alone: no picture, no file, no bold letters and no links in a message",
+    "each message is in the page: a talk of thousands of messages needs the app to hold back the old ones",
+    "two or more messages that come at once into a list with no known one count as a history: nobody hears them",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": [
+    "message-field",
+    "comments",
+    "history",
+    "old-notes",
+    "toast",
+    "copy"
+  ],
+  "status": {
+    "state": "progress",
+    "since": "23e5493a",
+    "reviewed": null
+  }
+}

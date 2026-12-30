@@ -13,6 +13,15 @@ AR-22.4 · 2026-12-30 · 08:00 to TIME_END UTC · TIME_MIN min
 - **Ornaments** that went away: `docs/plans/ar-22/ornaments.md`, 23 lines more. The old files are in `docs/plans/ar-22/by-hand/`.
 - **No limit is another one.** A change of look at CPU 6x with the ball in view takes 124 to 134 ms in the four, and 200 are allowed.
 
+## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
+AR-33 · 2026-12-30 · 06:22 to 08:30 UTC · 119 min, no work from 07:14 to 07:23
+- **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.
+- **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
+- **Left out,** for armory has it: a menu on a message, copy, the face of a writer, upload, names with `@`, comments, history.
+- **After a blind review:** a history that comes, or a list drawn again, is read out to nobody; older messages at the top keep the place; the field follows a value that the app writes, after `sync()`; messages that come fast are all heard; the focus stays when a key goes; "New messages" goes when nothing new is left; Arabic runs from the right; a long name breaks.
+- **Tests:** 52 in the browser and 36 planted faults, each found.
+
 ## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
 TK-63 · 2026-12-30 · 07:37 to 08:03 UTC · 12 min, no work from 07:48 to 08:02
 - **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).

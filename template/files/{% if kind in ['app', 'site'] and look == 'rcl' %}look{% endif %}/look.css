@@ -2544,6 +2544,37 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 @media (forced-colors: active) {
 :root:root :where([data-part="menu-bar"] [data-part="menu"]):where(:not([class])) { background-color: Canvas !important; }
 }
+:root:root :where([data-part="message-field"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); color: var(--a-ink); }
+:root:root :where([data-part="message-field"] > [data-el="label"]):where(:not([class])) { padding: 0; color: inherit; font: var(--a-weight-control) var(--a-size)/1.35 var(--a-font); }
+:root:root :where([data-part="message-field"] > [data-el="box"]):where(:not([class])) { gap: calc(8 * var(--a-unit)); }
+:root:root :where([data-part="message-field"] [data-el="field"]):where(:not([class])) { min-height: var(--a-hit); margin: 0; padding: calc((var(--a-hit) - 1.45 * var(--a-size-field)) / 2) max(var(--a-field-pad), calc(10 * var(--a-unit))); border: 0 solid var(--a-field-edge); border-width: var(--a-field-line); border-radius: var(--a-corner-field); background: var(--a-field); box-shadow: var(--a-field-shadow); color: var(--a-ink); font: var(--a-weight-field) var(--a-size-field)/1.45 var(--a-font); letter-spacing: normal; text-transform: none; }
+@media (hover: hover) {
+:root:root :where([data-part="message-field"] [data-el="field"]:hover:not(:disabled, :focus)):where(:not([class])) { box-shadow: inset 0 0 0 1px var(--a-field-edge); }
+}
+:root:root :where([data-part="message-field"] [data-el="field"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 1px; }
+:root:root :where([data-part="message-field"] [data-el="field"]:disabled):where(:not([class])) { opacity: var(--a-off-field); }
+:root:root :where([data-part="message-field"] [data-el="field"]:read-only:not(:disabled)):where(:not([class])) { border-style: dashed; }
+:root:root :where([data-part="message-field"] > [data-el="hint"]):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+:root:root :where([data-part="message-list"]):where(:not([class])) { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.5 var(--a-font); }
+:root:root :where([data-part="message-list"] [data-el="list"]):where(:not([class])) { gap: calc((20 - 10 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) 4px; }
+:root:root :where([data-part="message-list"] > [data-el="log"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+:root:root :where([data-part="message-list"] :is([data-el="day"], [data-el="head"], [data-el="state"])):where(:not([class])) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+:root:root :where([data-part="message-list"] [data-el="head"]):where(:not([class])) { gap: 0 8px; }
+:root:root :where([data-part="message-list"] [data-el="by"]):where(:not([class])) { color: var(--a-ink); font-weight: var(--a-weight-control); }
+:root:root :where([data-part="message-list"] [data-el="words"]):where(:not([class])) { margin-block-start: 4px; color: inherit; font: inherit; }
+:root:root :where([data-part="message-list"] > [data-el="said"]):where(:not([class])) { color: inherit; }
+:root:root :where([data-part="message-list"] [data-mine] > [data-el="words"]):where(:not([class])) { padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((14 - 6 * var(--a-dense)) * var(--a-unit)); background: var(--a-soft); border-radius: min(var(--a-corner), 14px); }
+:root:root :where([data-part="message-list"] [data-is="grows"] > [data-el="words"]):where(:not([class]))::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; vertical-align: text-bottom; background: var(--a-mark); }
+:root:root :where([data-part="message-list"] [data-is="waits"] > [data-el="words"]):where(:not([class])) { color: var(--a-quiet); }
+:root:root :where([data-part="message-list"] [data-el="state"]):where(:not([class])) { gap: 0 calc(12 * var(--a-unit)); margin-block-start: 4px; --a-raise: none; }
+:root:root :where([data-part="message-list"] [data-el="failed"]):where(:not([class])) { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
+:root:root :where([data-part="message-list"] [data-el="message"]:focus):where(:not([class])) { outline: none; }
+:root:root :where([data-part="message-list"] [data-el="message"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+:root:root :where([data-part="message-list"] > [data-el="more"]):where(:not([class])) { background: var(--a-over); box-shadow: var(--a-raise); }
+@media (forced-colors: active) {
+:root:root :where([data-part="message-list"] [data-mine] > [data-el="words"]):where(:not([class])) { border: 1px solid CanvasText; }
+:root:root :where([data-part="message-list"] [data-is="grows"] > [data-el="words"]):where(:not([class]))::after { forced-color-adjust: none; background: CanvasText; }
+}
 :root:root :where([data-part="month"]):where(:not([class])) { --day: calc((44 - 14 * var(--a-dense)) * 1px); margin: 0; color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 :root:root :where([data-part="month"] button):where(:not([class])) { box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: 400 var(--a-size)/1.4 var(--a-font); letter-spacing: normal; text-transform: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 :root:root :where([data-part="month"] > [data-el="top"]):where(:not([class])) { border-bottom: var(--a-hair) solid var(--a-line); }

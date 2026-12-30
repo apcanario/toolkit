@@ -1,0 +1,15 @@
+{
+  "word": "Message field",
+  "height": 190,
+  "tile": 250,
+  "states": "rest hover focus disabled dense|read only|off",
+  "is": ["fits"],
+  "takes": { "field": ["hover", "focus", "disabled", "read only"], "send": ["PRESS", "off"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "search": "chat composer prompt input sender reply textarea autosize growing enter to send",
+  "access": { "file": "lib-message-field", "wcag": "a screen reader hears one field and its button, and axe finds nothing", "keys": {
+      "Enter": "Enter sends, Shift and Enter make a new line, and a composing person keeps Enter",
+      "Shift+Enter": "Enter sends, Shift and Enter make a new line, and a composing person keeps Enter",
+      "Tab": "a screen reader hears one field and its button, and axe finds nothing"
+    } }
+}
