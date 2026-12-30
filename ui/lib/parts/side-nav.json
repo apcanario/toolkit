@@ -4,10 +4,10 @@
   "source": "The line \"Main menu at the side\" of docs/plans/ar-17/README.md, and the W3C example \"Disclosure navigation menu\". No app has it yet",
   "elements": {
     "side-nav": "a native nav with an id and a name of its own (aria-label). It is the part",
-    "opener": "optional: a native button with popovertarget=\"<id>\" and data-away in the markup, anywhere in the page, as in a top-bar before the name. It is there when the window is narrow. 1 or more",
+    "opener": "optional: a native button with popovertarget=\"<id>\" and data-away in the markup, anywhere in the page, as in a top-bar before the name (there it is a tool with data-sign=\"menu\"). It is there when the window is narrow. 1 or more",
     "rail": "optional: a native button that folds the menu to its pictures and back, with aria-expanded=\"true\" for in full. Its words stay the same",
     "close": "optional: a native button. It is there when the menu lies over the page",
-    "group": "optional: a block that folds, best an li: its head and its body. No group in a group",
+    "group": "optional: a block that folds, for places of one kind; data-over on it, or on an entry: it is there over the page alone, for beside the page a top-bar has these places in a fold with data-menu. Best an li: its head and its body. No group in a group",
     "head": "a native button in the group, aria-expanded=\"true\" when the group begins open. It may stand in a heading",
     "body": "what the group shows: a div with an id and a list of links. A sibling of the head, or of its heading",
     "title": "optional: a p in the body, first, with the name of the group. It is seen in the box of the rail alone",

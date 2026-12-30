@@ -1347,6 +1347,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
 - **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`
 
+### AR-27: menus, spacing and long texts
+- **Changed:** on a phone one button of three lines opens all places, where there were two menus or a menu beside its own places. 8 px stand between two things to press. A long text in a table wraps, and its column takes the free room.
+- **Decision:** the places stand in the bar and in the menu, and one of the two is there at a time. Lost: moving the element, for a framework would lose it; and three dots with a tooltip, for a finger has none.
+- **Numbers:** 316 kinds of fault in the example app before, in 14 themes at three widths with words as they are and 40 percent longer; none after (`ui/tests/lib-room-for-words.spec.ts`).
+- **Went wrong:** the check compared no places of words at first, and said that all was well. A planted fault showed it. And the front check had measured the wrong box of a tick, which passed because a line touched it. On GitHub a focus moved the table of rcl by 31 px and on the machine of the builder it did not: the browsers are 161 and 159. The buttons of the head had a width that was worked out from a percentage; now the cell has the room. And on GitHub alone the check for high contrast was red: letters were smoothed in colour in one of two pictures, and that counted as a state.
+- **Picture:** `docs/plans/ar-27/phone-1.jpg`.
+
 ### TK-66: four things that an app lacked
 - **Changed:** a row shows the value of a setting, a breath ring holds a level, the plate of a handpan is the hit, a choice has pictures.
 - **Decision:** each is an element or an attribute of a component that was there. Lost: a level as a line across the ring, for it goes through the word; and a level that breathes with the ring, for nobody can read half of it.

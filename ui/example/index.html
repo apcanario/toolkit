@@ -9,10 +9,10 @@
 
 <header data-part="top-bar" data-el="top-bar">
 <a data-el="skip" href="#content">To the content</a>
+<button type="button" data-el="tool" data-sign="menu" aria-label="Menu" popovertarget="main-menu" data-away></button>
 <a data-el="name" href="#home">Tern</a>
-<button type="button" data-part="button" data-kind="quiet" data-el="opener" popovertarget="main-menu" data-away>Menu</button>
 <button type="button" data-el="open" popovertarget="pages" data-away>Office: <span data-el="now">Sales</span></button>
-<nav data-el="fold" id="pages" aria-label="Parts of the office">
+<nav data-el="fold" id="pages" data-menu="main-menu" aria-label="Parts of the office">
 <a data-el="link" href="#sales" aria-current="page">Sales</a>
 <a data-el="link" href="#stock">Stock</a>
 <a data-el="link" href="#staff">Staff</a>
@@ -32,6 +32,8 @@
 <li data-el="entry"><a data-el="link" href="#customers"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M10 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM4 17v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span><span data-el="words">Customers</span></a></li>
 <li data-el="group"><button type="button" data-el="head" aria-expanded="false"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6"/></svg></span><span data-el="words">Reports</span></button>
 <div data-el="body" id="reports"><p data-el="title">Reports</p><ul data-el="list"><li data-el="entry"><a data-el="link" href="#month">By month</a></li><li data-el="entry"><a data-el="link" href="#customer">By customer</a></li></ul></div></li>
+<li data-el="group" data-over><button type="button" data-el="head" aria-expanded="false"><span data-el="sign" aria-hidden="true"><svg data-own viewBox="0 0 20 20"><path d="M3 3.5h5.5v5.5H3zM11.5 3.5H17v5.5h-5.5zM3 11.5h5.5V17H3zM11.5 11.5H17V17h-5.5z"/></svg></span><span data-el="words">Office</span></button>
+<div data-el="body" id="office"><p data-el="title">Office</p><ul data-el="list"><li data-el="entry"><a data-el="link" href="#sales" aria-current="true">Sales</a></li><li data-el="entry"><a data-el="link" href="#stock">Stock</a></li><li data-el="entry"><a data-el="link" href="#staff">Staff</a></li></ul></div></li>
 </ul>
 </nav>
 
@@ -130,7 +132,6 @@
 <span data-el="sign" aria-hidden="true" hidden></span>
 <p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>The invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
 </div>
-<button type="button" data-el="whole" aria-pressed="false">Whole words</button>
 </div>
 <div data-part="menu" data-el="menu" id="row-actions" popover>
 <button type="button" data-el="item" value="open">Open</button>

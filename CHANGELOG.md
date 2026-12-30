@@ -1,11 +1,23 @@
 # Changelog
 
 ## 2026-12-30 — TK-68: the test of React does not hang on the light of a hit (no version)
-TK-68 · 2026-12-30 · 16:20 to 16:31 UTC · 11 min
+TK-68 · 2026-12-30 · 16:20 to 16:47 UTC · 27 min
 - **The fault was in the test.** A hit of `bands` shines for 1.4 s, and now and then its clock ended between the two pictures that the test compares. React takes nothing back: an app that draws again in that moment keeps the light.
 - **The clocks stand while the test compares,** for all components in one place (`STAND` in `ui/tests/lib-react.spec.ts`). `handpan`, `copy` and `hidden-controls` had the same fault.
 - **The test sees more:** `hidden-controls` and the words for a screen reader were left out because of their clocks, and are compared now.
 - **The proof:** `node docs/plans/tk-68/prove.mjs` is red before and green after, and finds two planted faults.
+
+## 2026-12-30 — AR-27: menus, spacing and long texts in 14 themes (no version)
+AR-27 · 2026-12-30 · 12:17 to 16:15 UTC · 3 h 41 min, and 17 min parked
+- **One way to navigate on a phone:** a button of three lines (`data-sign="menu"` on a tool of `top-bar`). `data-menu` on a fold of the bar and `data-over` in `side-nav` say which places the menu takes over while it lies over the page.
+- **8 px between two things to press,** from one name of the theme, `--a-press-gap` (4 px dense): the bar, the side menu, menus, tools, pages, the rows of a table, the feet of `dialog`, `side-panel` and `small-question`. A row of a table with ticks is 8 px higher.
+- **A long text in `work-table` wraps, and its column takes the free room.** Only with the button `whole` is it cut until one presses it.
+- **A check** (`ui/tests/fit.ts`) finds a text that is cut or runs over its box or its neighbour, and keys that stand too close: 14 themes, three widths, and words 40 percent longer. Before: 316 kinds of fault in the example app. After: none.
+- **The front check measures the drawn box of a tick in `pick-rows`,** as in `own-columns`. It measured the 44 px round it, and was right only because the line of the row touched them. A weak tick is planted for it.
+- **The check for high contrast looks at grey letters** (`launch` in `ui/forced.mjs`). GitHub smooths letters in colour, and Chromium did so in one picture and not in the next: a day counted for a state that is drawn, and a tick for none.
+- **Two tests, after AR-25 came in:** the test of "Your own" gives `own-columns` the room of two columns, so each word of its table is seen; and `lib-room-for-words` removes each of its folders one time, also when a worker comes back to the file.
+- **Contracts:** `top-bar`, `side-nav`, `work-table`. Nothing went away.
+- **Pictures and decisions:** `docs/plans/ar-27/`.
 
 ## 2026-12-30 — WP-4: armory has its icon (no version)
 WP-4 · 2026-12-30 · 14:41 to 15:41 UTC · 43 min, no work from 15:19 to 15:36

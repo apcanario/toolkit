@@ -10,5 +10,5 @@ export declare const WorkTableNone: PartElementComponent<'work-table', 'div'>;
 export declare const WorkTableFoot: PartElementComponent<'work-table', 'div'>;
 /** optional: a native button in the foot, with hidden in the markup: it shows after a bad end */
 export declare const WorkTableAgain: PartElementComponent<'work-table', 'button'>;
-/** optional: a native button in the foot that shows long words whole */
+/** optional: a native button in the foot that shows long words whole. With none they are whole from the start */
 export declare const WorkTableWhole: PartElementComponent<'work-table', 'button'>;
