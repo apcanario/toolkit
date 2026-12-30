@@ -1,0 +1,14 @@
+/* The default drawing of a piece of code: a flat box on a quiet ground, the same room on all sides, and one edge that is not plain. The words by kind are in one loud colour, a tone of it and a quiet ink; with forced colours all is plain. */
+[data-part="code-block"] { margin: 0; border: solid var(--a-code-edge); border-width: 0; border-inline-start-width: var(--a-code-edge-line); border-radius: var(--a-corner-box); background: var(--a-code-ground); color: var(--a-code-ink); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
+[data-part="code-block"] > [data-el="name"] { padding: var(--pad) var(--pad) 0; font: 400 var(--a-size-small)/1.4 var(--a-font-data); color: var(--a-code-comment); overflow-wrap: anywhere; }
+[data-part="code-block"] > [data-el="box"] { padding: var(--pad) 0; border: 0; border-radius: inherit; background: none; color: inherit; font: 400 var(--a-size-code)/1.6 var(--a-font-code); font-variant-ligatures: none; letter-spacing: 0; text-transform: none; tab-size: 2; }
+[data-part="code-block"] > [data-el="box"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="code-block"] [data-el="text"] { padding: 0 var(--pad); font: inherit; background: none; }
+[data-part="code-block"] [data-el="numbers"] { padding: 0 var(--pad); background: var(--a-code-ground); color: var(--a-code-comment); box-shadow: inset calc(-1 * var(--a-hair)) 0 0 var(--a-line); }
+[data-part="code-block"] [data-el="numbers"]::before { content: attr(data-lines); }
+[data-part="code-block"] [data-el="text"]::highlight(a-code-comment) { color: var(--a-code-comment); }
+[data-part="code-block"] [data-el="text"]::highlight(a-code-string) { color: var(--a-code-string); }
+[data-part="code-block"] [data-el="text"]::highlight(a-code-number) { color: var(--a-code-number); }
+[data-part="code-block"] [data-el="text"]::highlight(a-code-keyword) { color: var(--a-code-keyword); }
+[data-part="code-block"] [data-el="text"]::highlight(a-code-name) { color: var(--a-code-name); }
+@media (forced-colors: active) { [data-part="code-block"] { background: Canvas; color: CanvasText; border-color: CanvasText; } [data-part="code-block"] [data-el="numbers"] { background: Canvas; color: CanvasText; } [data-part="code-block"] [data-el="text"]::highlight(a-code-comment), [data-part="code-block"] [data-el="text"]::highlight(a-code-string), [data-part="code-block"] [data-el="text"]::highlight(a-code-number), [data-part="code-block"] [data-el="text"]::highlight(a-code-keyword), [data-part="code-block"] [data-el="text"]::highlight(a-code-name) { color: CanvasText; } }

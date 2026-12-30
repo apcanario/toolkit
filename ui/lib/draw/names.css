@@ -136,3 +136,10 @@
   /* a button that works: how long its point goes one way, and how */
   --a-busy: 2.4s ease;
 }
+/* AR-31, coloured code: these names stand apart, for this row only. Its ground is opaque, for the numbers stay over the words. The words by kind are one loud colour (keyword, name), a tone of it (string, number) and a quiet ink (comment): each 4.5:1 or more on the ground */
+:root {
+  --a-font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --a-size-code: calc(14px - 1px * var(--a-dense));
+  --a-code-ground: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); --a-code-ink: var(--a-ink); --a-code-edge: var(--a-ink); --a-code-edge-line: 3px;
+  --a-code-comment: color-mix(in srgb, var(--a-code-ink) 72%, var(--a-code-ground)); --a-code-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-code-ink)); --a-code-name: var(--a-code-keyword);
+  --a-code-string: color-mix(in srgb, var(--a-code-keyword) 45%, var(--a-code-ink)); --a-code-number: var(--a-code-string);
+}

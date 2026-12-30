@@ -1,0 +1,42 @@
+{
+  "part": "code-block",
+  "is": "A piece of code with colours, which a person reads and copies.",
+  "use_when": [
+    {"say": "a page shows the markup or the script that a person takes into their own", "seen": "docs/plans/ar-31/README.md, The cases: the documentation of a library"},
+    {"say": "a person is told to run a command", "seen": "docs/plans/ar-31/README.md, The cases: the steps of an install"}
+  ],
+  "not_when": [
+    {"say": "the text to copy is words and no code, as a prompt or a coupon", "instead": "copy", "why": "words wrap, and code does not"},
+    {"say": "the code is one word in a sentence", "instead": "none", "why": "a box for one word cuts the sentence in two"},
+    {"say": "a person changes the code", "instead": "native:textarea", "why": "this box only shows: it is no editor"}
+  ],
+  "app_gives": [
+    "the code as text inside the element code, with the signs of HTML escaped as for any text",
+    "data-language, when the code is of a language that it knows",
+    "a label of the box that says what is in it: a screen reader reads it when the box gets the focus",
+    "the part copy round it, when a person takes the code with them",
+    "after it writes data-language or data-numbers anew: sync(part)"
+  ],
+  "words": [
+    "the name is the file or the thing: \"greet.js\", \"Command\"",
+    "the button says what it copies: \"Copy code\""
+  ],
+  "examples": [
+    {"name": "a command", "good": true, "markup": "code-block.shell.html", "why": "the text is there to read and to select, with no script too"},
+    {"name": "a picture of code", "good": false, "markup": "code-block.bad-picture.html", "why": "nobody can copy it, search it or hear it, and it does not grow with the letters"}
+  ],
+  "access": [
+    "a screen reader reads the code as it is written, with no numbers between",
+    "a person with a keyboard comes to the box and scrolls it without a mouse",
+    "a colour says nothing that the words do not say"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "it is no parser: it knows enough to colour an example, and where it is not sure the word stays plain. In shell a variable has no colour; in JavaScript there is no JSX",
+    "Firefox before 140 and Safari before 17.2 show the code plain",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["copy"],
+  "status": {"state": "progress", "since": "8a1fa89a", "reviewed": null}
+}
