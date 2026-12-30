@@ -18,9 +18,9 @@ sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
 import board_still  # noqa: E402
 
-# the main button of each look, as its sheet or its board has it
-MAIN = {"esc": "raise pill light", "ram": "btn primary", "wado": "hajime", "rdr": "btn main", "academy": "fill", "rstr": "main", "rlx": "body coral", "grv": "key idea", "portfolio": "block",
-        "rcl": "btn pri", "minimal": "act", "fantasy": "inked", "scifi": "hold start", "eightbit": "arch plate main", "tube": "face key done"}
+# the main button of each look that draws it by hand, as its sheet or its board has it
+MAIN = {"ram": "btn primary", "wado": "hajime", "rdr": "btn main", "academy": "fill", "rstr": "main", "rlx": "body coral", 
+        "minimal": "act", "fantasy": "inked", "scifi": "hold start", "eightbit": "arch plate main", "tube": "face key done"}
 BOOKED = [("Bell and rain", "2026-12-28", "28 Dec", 20), ("Drum circle", "2027-01-09", "9 Jan", 90), ("Handpan solo", "2026-12-30", "30 Dec", 45), ("Rain on a roof", "2027-01-02", "2 Jan", 120), ("Sea at six", "2027-01-05", "5 Jan", 30)]
 
 box = lambda kind, name, value, words, more="": f'<label data-el="item"><input data-el="box" type="{kind}" name="{name}" value="{value}"{more}><span data-el="words">{words}</span></label>'
@@ -32,7 +32,7 @@ PARTS = [
     ("radio", '<fieldset data-part="radio" data-el="set"><legend data-el="label">How long</legend>' + box("radio", "long", "30", "Half an hour") + box("radio", "long", "60", "1 hour", " checked") + box("radio", "long", "120", "2 hours") + "</fieldset>"),
     ("checkbox", '<fieldset data-part="checkbox" data-el="set"><legend data-el="label">Have ready for me</legend>' + '<label data-el="item"><input data-el="box" type="checkbox" data-all><span data-el="words">All three</span></label>' + box("checkbox", "have", "mats", "Mats") + box("checkbox", "have", "tea", "Tea", " checked") + box("checkbox", "have", "blankets", "Blankets") + "</fieldset>"),
     ("link", '<div data-el="group"><p data-el="text">Shoes stay at the door: see <a data-part="link" data-el="link" href="#rules">the rules of the house</a></p><a data-part="link" data-el="link" href="#way">The way to the studio</a><a data-part="link" data-el="link" href="#prices" data-visited>Prices</a><a data-part="link" data-el="link" href="https://www.w3.org/WAI/" rel="external">Help for all at w3.org</a></div>'),
-    ("danger", '<div data-part="danger" data-el="danger"><p data-el="text">All 5 booked sessions go away, and nobody can bring them back.</p><button type="button" data-part="button" data-el="keep">Keep them</button><button type="button" data-part="button" data-el="act">Delete 5 sessions</button></div>'),
+    ("danger", '<div data-part="danger" data-el="danger"><p data-el="text">All 5 booked sessions go away, and nobody can bring them back.</p><button type="button" data-part="button" data-el="keep">Keep them</button><button type="button" data-part="button" data-kind="danger" data-el="act">Delete 5 sessions</button></div>'),
 ]
 # the words of info, success and warning come from what a person did
 ALERTS = {"success": ("Booked", "-"), "fault": ("Not booked", "A room is missing. Choose one."), "warning": ("All sessions are gone", "The list is empty now."), "info": ("Not booked yet", "Choose a room, then book it.")}
@@ -48,7 +48,8 @@ def alert(look, kind: str) -> str:
     drawn = board_still.Tree(board_still.dress(f'<div data-el="group">{four}</div>', look.markup["alert"])).top
     for node in board_still.every(drawn):
         node[2] = [c for c in node[2] if isinstance(c, str) or c[1].get("data-kind") in (None, kind)]
-    return board_still.text_of(drawn)
+    html = board_still.text_of(drawn)
+    return f'<div data-cell="alert">{html}</div>' if "data-place=" in html else html
 
 
 def page() -> str:
@@ -59,7 +60,8 @@ def page() -> str:
         css += "" if "/*part:names*/" in look.css else own[1]
         tiles = dict((p, tile(look, p, bare)) for p, bare in PARTS)
         lock = '<i class="echo"></i><i class="charge"></i>' if name == "scifi" else ""
-        send = f'<div class="send p-ground{" red" if name == "academy" else ""}"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>'
+        send = (f'<div class="send p-ground{" red" if name == "academy" else ""}"><div class="plain"><button type="submit" class="{MAIN[name]}">{lock}Book the room</button></div></div>' if name in MAIN else
+                '<div data-cell="button"><div data-place="send"><button type="submit" data-part="button" data-kind="main">Book the room</button></div></div>')
         looks[name] = {"word": look.word, "css": css, "html": tiles["search"] + tiles["table"] + '<form id="book" novalidate>' + tiles["select"] + tiles["radio"] + tiles["checkbox"] + tiles["link"] + f'{send}<div id="said" role="status" tabindex="-1"></div></form>' + tiles["danger"],
                        "alerts": {k: alert(look, k) for k in ALERTS}}
     lib = board_build.joined([UI / "lib" / "core.js", *(UI / "lib" / f"{p}.js" for p in ("button", "select", "checkbox", "search", "table"))])
@@ -78,6 +80,7 @@ FRAME = """
 [data-cell] > .p-ground.form, [data-cell] > .p-ground .form { padding: 16px; }
 [data-cell] > .p-ground > .plain { padding-bottom: 24px; }
 [data-cell="table"] > .p-ground > .p-table { position: static; max-height: 420px; }
+[data-cell] > [data-place][data-place] { height: auto; overflow: visible; container-type: inline-size; }
 #book { display: grid; gap: 12px; } .all { display: grid; gap: 12px; }
 #said:empty { display: none; }
 .send > .plain { display: grid; padding: 0; background: none; border-radius: 0; } .send button { width: auto; min-height: 56px; } .send .arch { padding-inline: 16px; } .send .block { font-size: 24px !important; line-height: 1 !important; }

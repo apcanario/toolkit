@@ -1,7 +1,7 @@
 /* grv, the queued switch: as it is in the app. On, the key is full of the colour of its instrument; off, it is a plain key; while it waits for the bar it has the hatched frame in that colour, round a plain centre;
    the centre keeps a little of the colour when the instrument still plays.
    From github.com/apcanario/groovebox at 762b969. Toggle: src/ui/components.tsx:398. On and off: src/style.css:89-105, :129-132. The hatched frame of 5 px: src/style.css:134-160, :3210-3221. The key in its window is that of this look:
-   ../components.css:62-74 ("Switch"). */
+   ../components.css before AR-22.2, line 62-74 ("Switch"). */
 .qs-item { --c: var(--coral); } .qs-item:nth-of-type(4n + 2) { --c: var(--teal); } .qs-item:nth-of-type(4n + 3) { --c: var(--purple); } .qs-item:nth-of-type(4n) { --c: var(--yellow); }
 .qs-key { border-radius: var(--r); background: var(--key); } .qs-key[aria-checked="true"] { background: var(--c); } [data-waiting="on"] > .qs-key { background: var(--key); } [data-waiting="off"] > .qs-key { background: color-mix(in srgb, var(--c) 22%, var(--key)); }
 .qs-words { color: var(--ink); } .qs-key[aria-checked="true"] + .qs-words { color: var(--on); } [data-waiting] > .qs-words.qs-words { color: var(--ink); } .qs-name { font-size: 17px; font-weight: 700; } .qs-state { font-size: 14px; font-weight: 500; }

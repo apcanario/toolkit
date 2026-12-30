@@ -36,7 +36,7 @@ curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
 ```
 <!-- /ready -->
 
-**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
+**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `button`, `tabs`, `sheet`, `work-table`, `form` and `menu`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
 
 ```html
 <!doctype html>
@@ -51,7 +51,6 @@ curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
   .box, .box [data-cell] { margin-block: 16px; }
   h1, .words { padding-inline: 12px; } /* a theme draws about 12 px inside its box: so your words stand in line with it */
   [hidden] { display: none !important; }
-  [data-cell="tabs"] { height: 88px; } /* the row of tabs alone, see below */
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 </head>
@@ -94,18 +93,17 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 **A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
-- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
+- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. Leave it as it is when you do not have to.
 - **A slider has two forms.** `slider` is large, for one value that counts. `slider-ticks` is low, for one of many settings; its theme draws ten steps, so leave `data-ticks="10"` as it is.
-- **No box stands in a box.** Tabs over other components: delete each whole element with `data-el="panel"` in the box of the tabs (in some themes they stand before the row of tabs), and write your own after the box, in the page. Then they are as high as what is in them:
+- **No box stands in a box.** Tabs have no box, so a component in a box can stand in one of their panels:
 
 ```html
-<div data-cell="tabs"> … the three buttons, with aria-controls="view-day" and so on, and no panel … </div>
-<section data-el="panel" id="view-day" class="box"> <div data-cell="button"> … </div> </section>
-<section data-el="panel" id="view-week" class="box" hidden> … </section>
-<section data-el="panel" id="view-year" class="box" hidden> … </section>
+<div data-part="tabs" data-el="tabs" aria-label="Views"> … the buttons, with aria-controls="view-day" and so on … </div>
+<section data-el="panel" id="view-day"> <div data-cell="slider"> … </div> </section>
+<section data-el="panel" id="view-week" hidden> … </section>
 ```
 
-- **A theme is drawn for the number of things in its markup:** three tabs, three switches. Fewer switches is fine: delete the button with all that is in it. More switches: a second box. Take two tabs or three, not four.
+- **A drawing in a box is made for the number of things in its markup,** as a pager of five.
 - **A box is 160 to 600 px wide.** Your own words stand outside of it.
 - **Your own CSS** stands on classes of your own, before `look.css`: a rule for each `button` or `p` reaches into the box.
 

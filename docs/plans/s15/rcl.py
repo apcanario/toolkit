@@ -134,26 +134,11 @@ def markup() -> dict:
     fold = f'<details data-el="disclosure" class="fold"><summary data-el="summary" class="head"><i class="disc"><i></i></i></summary><div class="open-of"><div data-el="body" class="told"></div>{sphere("side", 48, 3.4)}</div></details>'
     moon = '<button data-el="switch" class="turn"><i class="way"><i class="moon"></i></i></button>'
     row = lambda hue: f'<li data-el="row" class="line">{SQ(hue)}<span data-el="name"></span><span data-el="meta" class="k"></span></li>'
-    week = "".join(f'<circle class="{"free" if i in (2, 5, 6) else "full"}" cx="{12 + 26 * i}" cy="50" r="{8 if i in (2, 5, 6) else 9}"/>' for i in range(7))
-    year = lambda front: "".join(f'<circle class="{"full" if i in (1, 4, 6) else "free"}" cx="{90 + 80 * math.cos(a):.0f}" cy="{50 + 34 * math.sin(a):.0f}" r="{6 + 3.5 * math.sin(a):.1f}"/>' for i in range(12) if (math.sin(a := math.tau * (i + .5) / 12) > 0) == front)
     view = lambda name, art: f'<div data-el="panel" class="view"><svg class="art {name}" viewBox="0 0 180 100" aria-hidden="true">{art}</svg><h3 data-el="title" class="h"></h3><p data-el="text" class="mu"></p></div>'
     return {
-        "button": '<div class="tile keys"><button data-el="button" class="btn pri"></button><button data-el="button" class="btn rep"></button><button data-el="button" class="btn"></button>'
-                  '<button data-el="button" class="planet"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path class="go" d="M-6 -10L11 0L-6 10z"/><path class="hold" d="M-7 -9h4.500v18h-4.500zM2.500 -9h4.500v18h-4.500z"/></svg></button>'
-                  f'<i class="way-round">{orbit()}</i></div>',
-        "choice": f'<div class="tile picks"><div data-el="choice" class="rank">{item("size s1", "<i></i>")}{item("size s2", "<i></i>")}{item("size s3", "<i></i>")}</div><div data-el="choice" class="set">{item("fl", SQ(8))}{item("fl", SQ(2))}{item("fl", SQ(3))}</div></div>',
-        "switch": f'<div class="tile turns">{moon * 3}</div>',
         "slider": f'<div class="tile"><div data-el="slider" class="reach"><label data-el="label" class="k"></label><output data-el="output" class="n"></output><i class="full-of">{filling()}</i><i class="thread"></i><i class="core">{orbit()}</i><input data-el="input" class="pull"></div></div>',
-        "tabs": '<div class="tile sections">' + view("day", '<circle class="full" cx="130" cy="50" r="40"/><path class="orbit" d="M10 50H178"/><circle class="gap" cx="46" cy="50" r="7"/>') + view("week", f'<path class="orbit" d="M0 50H180"/>{week}')
-                + view("year", f'{year(False)}<ellipse class="orbit" cx="90" cy="50" rx="80" ry="34"/>{year(True)}') + '<div data-el="tabs" class="nav"><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button></div></div>',
-        "sheet": f'<div class="tile door"><i class="sky"><i class="sun">{sphere("", 90, 2.3)}</i><i class="leaf"><i></i><i></i><i></i></i></i><button data-el="opener" class="btn"></button></div>'
-                 f'<dialog data-el="sheet" class="reader"><h2 data-el="heading" class="h"></h2><button data-el="close" class="btn"></button><div data-el="body" class="read"><p data-el="text"></p><label data-el="label" class="k"></label><input data-el="field" class="q"><button data-el="next" class="btn pri"></button></div>'
-                 f'<i class="rise-of">{sphere("", 150, 1.7, (), link(150, top, []))}</i></dialog>',
-        "disclosure": f'<div class="tile folds">{fold * 2}</div>',
         "pager": f'<div class="tile"><div data-el="pager" class="pages"><i class="system">{sphere("", 48, 3)}{"".join(f"<i class={chr(34)}p{i}{chr(34)}></i>" for i in range(1, 6))}<i class="here"></i></i><button data-el="step" class="icon">{ARROW}</button><output data-el="output" class="k"></output><button data-el="step" class="icon on-of">{ARROW}</button></div></div>',
         "card": f'<div class="tile"><div class="in-view"><article data-el="card" class="peek"><p data-el="meta" class="k">{SQ(8)}</p><h3 data-el="title" class="h"></h3><p data-el="text" class="mu"></p></article><i class="world">{sphere("", 90, 2.2, tuple((i, 8) for i in near), link(90, high, near))}</i></div></div>',
-        "row": f'<div class="tile"><ul data-el="list" class="ls">{row(3)}{row(8)}{row(6)}</ul></div>',
-        "toast": f'<div class="tile door"><i class="flow"><i class="stop"></i><i class="trip"></i></i><button data-el="opener" class="btn pri"></button></div><div data-el="toast"><div data-el="note" class="status"><i class="load"></i><span data-el="text"></span><button data-el="action" class="btn"></button><button data-el="close" class="icon">{CROSS}</button></div></div>',
     }
 
 

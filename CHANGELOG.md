@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
+AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
+- **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
+- **`tabs` moved from part 4 of AR-22 to this row,** for with `button` and `sheet` it made a change of theme cost most (AR-24). Nothing of part 2 is left for AR-22.3.
+- **Ornaments** went to `::before` and `::after` of the theme, or away: the globe, the land, the notes, the pictures of a day, a week and a year.
+- **The kinds of a button are in the markup:** `data-kind="main"`, `"danger"`, `"quiet"`, and `data-sign`.
+- **How they move is a name of the theme:** `--sheet-come`, `--toast-come`, `--tabs-move`, `--switch-slide`, `--disclosure-open`, `--tiles-open`, `--gallery-change`, `--choice-move`, `--row-move`, `--button-move`.
+- **The app of the example** holds the thirteen in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, and opens the sheet, the pictures and the note.
+- **The front check** sees the sign of an alert that is drawn in `::before`; two planted faults prove it. No limit is wider, and no test is skipped.
+- **Repaired on the way:** the form page `docs/plans/fix-f/form.html` showed its fields as strips of 30 px in the four themes since AR-21.4.
+
 ## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
 AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min
 - **`one-time-code`:** the field for a code from a message or an app. One native input lies unseen over a row of cells, so a screen reader hears one field, the phone can put the code in, and it goes with the form. A paste takes all of it, also out of a sentence; a wrong digit is typed over; `data-takes="letters"` for letters and digits. The error is that of `field`, and `refuse(part, words)` shows what the server said.

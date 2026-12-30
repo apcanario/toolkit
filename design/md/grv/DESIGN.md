@@ -124,10 +124,7 @@ motion:
     timingFunction: "linear"
 components:
   button:
-    backgroundColor: "{colors.light.orange}"
-    textColor: "{colors.light.on}"
     rounded: "{rounded.r}"
-    height: "48px"
   card:
     backgroundColor: "{colors.light.key}"
     rounded: "{rounded.r}"
@@ -136,13 +133,9 @@ components:
   card-meta:
     backgroundColor: "{colors.light.win}"
     textColor: "{colors.light.wtx}"
-  choice-item:
-    rounded: "{rounded.r}"
-  choice-item-chosen:
-    textColor: "{colors.light.on}"
-    rounded: "{rounded.r}"
+  disclosure:
+    textColor: "{colors.light.ink}"
   disclosure-summary:
-    backgroundColor: "{colors.light.key}"
     rounded: "{rounded.r}"
   disclosure-body:
     backgroundColor: "{colors.light.win}"
@@ -164,67 +157,31 @@ components:
     height: "48px"
   pager-output:
     textColor: "{colors.light.wtx}"
-  row-list:
-    backgroundColor: "{colors.light.win}"
-    textColor: "{colors.light.wtx}"
-    rounded: "{rounded.r}"
+  row:
+    textColor: "{colors.light.ink}"
   row-current:
     backgroundColor: "{colors.light.teal}"
     textColor: "{colors.light.on}"
-  sheet-opener:
-    rounded: "{rounded.r}"
-    height: "48px"
   sheet:
     backgroundColor: "{colors.light.body}"
     textColor: "{colors.light.ink}"
-  sheet-close:
-    rounded: "{rounded.r}"
-    height: "48px"
-  sheet-text:
-    textColor: "{colors.light.mut}"
   sheet-label:
     textColor: "{colors.light.mut}"
+    typography: "{typography.type-13}"
   sheet-field:
     backgroundColor: "{colors.light.key}"
-    textColor: "{colors.light.ink}"
-    rounded: "{rounded.r}"
-    height: "48px"
-  sheet-next:
-    textColor: "{colors.light.on}"
-    rounded: "{rounded.r}"
-    height: "48px"
   slider-label:
     textColor: "{colors.light.mut}"
   slider-input:
     rounded: "{rounded.r}"
   switch:
-    backgroundColor: "{colors.light.key}"
     rounded: "{rounded.r}"
-    height: "48px"
-  tabs-panel:
-    backgroundColor: "{colors.light.win}"
-    textColor: "{colors.light.wtx}"
-    rounded: "{rounded.r}"
-  tabs-text:
-    textColor: "{colors.light.wmut}"
-  tabs-tab:
-    textColor: "{colors.light.mut}"
-  tabs-tab-chosen:
+  tabs:
     textColor: "{colors.light.ink}"
-  toast-opener:
-    rounded: "{rounded.r}"
   toast-note:
     backgroundColor: "{colors.light.win}"
     textColor: "{colors.light.wtx}"
     rounded: "{rounded.r}"
-  toast-action:
-    textColor: "{colors.light.ink}"
-    rounded: "{rounded.r}"
-    height: "48px"
-  toast-close:
-    textColor: "{colors.light.ink}"
-    rounded: "{rounded.r}"
-    height: "48px"
 ---
 
 # grv
@@ -266,7 +223,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "DM Sans", sans-serif. Set most often in the parts as `500 14px/1.3`, `500 34px/1`, `500 16px/1.2`.
+- `sans`: "DM Sans", sans-serif. Set most often in the parts as `500 14px/1.3`.
 
 Weights:
 
