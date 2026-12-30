@@ -324,7 +324,7 @@ for (const theme of THEMES) for (const mode of ['light', 'dark']) test(`${theme}
 for (const theme of THEMES) test(`${theme}: with forced colours the line of a picture row shows which piece is in view`, async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'it has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });
-  { await app(page, theme); const line = await page.locator('#picture-row [data-el="line"]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e).backgroundColor]); expect(line[0], theme).not.toBe(line[1]); await page.unrouteAll(); }
+  await app(page, theme); const line = await page.locator('#picture-row [data-el="line"]').evaluate(e => [getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e).backgroundColor]); expect(line[0], theme).not.toBe(line[1]); await page.unrouteAll();
 });
 
 for (const theme of THEMES) test(`${theme}: with forced colours any colour keeps the colours that one picks from, and the focus is told from the chosen one`, async ({ page, browserName }) => {

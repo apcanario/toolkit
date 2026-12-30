@@ -29,8 +29,8 @@ test('fantasy: the number and the name of the slider are over its way, and all o
       await page.setViewportSize({ width, height });
       const found = await page.locator('#grid [data-cell="slider"]').evaluate(cell => {
         const of = (s: string) => cell.querySelector(s)!.getBoundingClientRect(), tile = of('[data-place]'), way = of('[data-el="input"]'), number = of('[data-el="output"]'), name = of('[data-el="label"]');
-        const middle = (way.top + way.bottom) / 2;
-        return { number: middle - number.bottom, name: middle - name.bottom, head: Math.min(number.top, name.top) - tile.top, foot: tile.bottom - way.bottom, apart: Math.max(number.top - name.bottom, number.left - name.right) };
+        const grip = way.top + 6.5; // the top of the grip: 22 px high, its middle 17.5 px under the top of the input (ui/lib/draw/slider.css)
+        return { number: grip - number.bottom, name: grip - name.bottom, head: Math.min(number.top, name.top) - tile.top, foot: tile.bottom - way.bottom, apart: Math.max(number.top - name.bottom, number.left - name.right) };
       });
       expect(Math.min(found.number, found.name), `${mode}, ${width} x ${height}: between the words and the way`).toBeGreaterThanOrEqual(0);
       expect(Math.min(found.head, found.foot), `${mode}, ${width} x ${height}: in the tile`).toBeGreaterThan(0);

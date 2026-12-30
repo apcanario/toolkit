@@ -6,6 +6,7 @@
 - **For AR-25, the theme builder:** a `theme.css` of names alone draws all components on the board. What gives such a theme its voice is the last block of each of the three files.
 - **Watch:** the themes share one base, so the front check says "too alike" fast. fantasy (0.98) and academy (0.96) have each space a little smaller for that reason alone. Say so when a theme of the builder comes near to another one.
 - **Backlog:** the job `front` of GitHub checks six themes now and has 30 minutes. Before part 2, `left()` in `ui/front-check.mjs` sends some to the shares.
+- **Backlog, a find:** in `own-columns` the two arrows still have lines of 1.5 px, beside a minus and a plus of 2.
 
 **armory 0.7.0 (2026-12-30, step AM-13):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.7.0.md`. It is built from the merge commit of this pull request on `main`.
 - **Waits for Pedro:** Publish, with the filled-in form in `docs/plans/ds-5/release-0.7.0-form.txt`, when `main` of armory has the build.
