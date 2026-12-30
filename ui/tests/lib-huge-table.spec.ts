@@ -60,7 +60,7 @@ test('a small step asks for nothing, and a row that is there stays the same', as
 });
 test('a screen reader gets the number of the list and of each row, with the head as row 1', async ({ page }) => {
   await start(page); const is = () => page.evaluate(() => { const { one, root } = window as any; return { count: one('#grid').getAttribute('aria-rowcount'), head: one('thead tr').getAttribute('aria-rowindex'), wrong: [...root.querySelectorAll('#rows tr')].filter((e: any) => +e.getAttribute('aria-rowindex') !== 10002 - +e.querySelector('th').textContent.replace('Customer ', '')).length }; });
-  expect(await is()).toEqual({ count: '10001', head: '1', wrong: 0 }); await tick(page, 9999).focus(); await to(page, 200000); expect(await is()).toEqual({ count: '10001', head: '1', wrong: 0 });
+  expect(await is()).toEqual({ count: '10001', head: '1', wrong: 0 }); await tick(page, 9999).focus(); /* WebKit scrolls to it a moment later, and would take the next line back */ await drawn(page); await to(page, 200000); expect(await is()).toEqual({ count: '10001', head: '1', wrong: 0 });
   const cdp = await page.context().newCDPSession(page).catch(() => null);
   if (cdp) { const { nodes } = await cdp.send('Accessibility.getFullAXTree'), rows = nodes.filter((n: any) => !n.ignored && n.role?.value === 'row'); expect(rows.length, 'the room that is kept is no row').toBe(await page.locator('tr').count()); }
   await run(page, "window.list = window.list.slice(0, 40); window.showRows(one('#huge'), 40);"); expect((await is()).count).toBe('41'); expect((await seen(page)).last).toBe(9961);

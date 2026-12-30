@@ -104,12 +104,13 @@ test('the app writes the commands again while it is open: the same one is marked
 test('the opener is drawn again while it is open: the focus goes to the new one', async ({ page }) => {
   await open(page, HTML.replace('data-opens="commands"', 'data-opens="commands" id="way"'), { css: CSS, app: "root.addEventListener('partchange', e => { if (e.detail.open === undefined) window.where = root.activeElement.id; });" }); await page.locator('#way').click(); await page.evaluate(() => { const old = (window as any).one('#way'); old.replaceWith(old.cloneNode(true)); }); await page.keyboard.press('Enter'); await expect(box(page)).toBeHidden(); expect(await at(page)).toBe('way'); expect(await page.evaluate(() => (window as any).where), 'before the command runs').toBe('way');
 });
-test('the place: high up and always there, never out of the window, and the list scrolls to what is marked with the name of its group', async ({ page }) => {
+test('the place: high up and always there, never out of the window, and the list scrolls to what is marked with the name of its group', async ({ page, browserName }) => {
+  const whole = browserName === 'webkit' ? .95 : .97; // at the end of a list WebKit stands at a whole px, and the list and what is in it are rounded each: 1.4 px of the 30 of a row
   const many = Array.from({ length: 40 }, (_, i) => `<button type="button" data-el="option" value="${i}"><span data-el="word">Page ${i}</span></button>`).join('');
   for (const [width, height] of [[1440, 900], [1024, 700], [390, 700], [320, 480], [700, 340]]) {
     await page.setViewportSize({ width, height }); await open(page, HTML.replace('<a data-el="option"', `${many}<a data-el="option"`), { css: CSS }); await page.keyboard.press('Control+k'); const b = (await box(page).boundingBox())!;
     expect(b.x).toBeGreaterThanOrEqual(8); expect(b.x + b.width).toBeLessThanOrEqual(width - 8); expect(b.y + b.height).toBeLessThanOrEqual(height - 8); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    if (height > 360) { await page.keyboard.press('ArrowUp'); await expect(now(page)).toBeInViewport({ ratio: .97 }); await expect(field(page)).toBeInViewport({ ratio: 1 }); await page.keyboard.press('ArrowDown'); expect(await page.locator('[data-el="list"]').evaluate(e => e.scrollTop)).toBe(0); }
+    if (height > 360) { await page.keyboard.press('ArrowUp'); await expect(now(page)).toBeInViewport({ ratio: whole }); await expect(field(page)).toBeInViewport({ ratio: 1 }); await page.keyboard.press('ArrowDown'); expect(await page.locator('[data-el="list"]').evaluate(e => e.scrollTop)).toBe(0); }
     await page.keyboard.type('customers'); expect((await box(page).boundingBox())!.y, 'the field does not move').toBe(b.y);
   }
 });

@@ -45,7 +45,7 @@ for (const shadow of [false, true]) test.describe(shadow ? 'in a shadow root' : 
     const more = page.locator('[data-el="more"]'), list = page.locator('[data-el="list"]');
     await expect(rows(page)).toHaveCount(30); await expect(more).toHaveText('30 more');
     await run(page, "window.first = [...$el('groups').querySelectorAll('[data-el=row]')]");
-    await more.focus(); const top = await list.evaluate(l => l.scrollTop); expect(top).toBeGreaterThan(500);
+    await more.focus(); await drawnAfter(page, 0); const top = await list.evaluate(l => l.scrollTop); expect(top).toBeGreaterThan(500);
     await page.keyboard.press('Enter');
     await expect(rows(page)).toHaveCount(60); await expect(more).toBeFocused();
     expect(await list.evaluate(l => l.scrollTop)).toBe(top);
@@ -190,7 +190,7 @@ test('30 more that do not come: the rows, the scroll and the focus stay, the sen
   await open(page, 'find-all', { box: 'height: 420px', data: `(() => { const d = ${MANY}, find = d.find; d.find = (w, f, limit) => window.broken ? Promise.reject(new Error()) : find(w, f, limit); return d; })()` });
   await type(page, 'x');
   const more = page.locator('[data-el="more"]'), list = page.locator('[data-el="list"]');
-  await run(page, 'window.broken = true'); await more.focus(); const top = await list.evaluate(l => l.scrollTop);
+  await run(page, 'window.broken = true'); await more.focus(); await drawnAfter(page, 0); const top = await list.evaluate(l => l.scrollTop);
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-el="trouble"]')).toHaveText('It did not load. Try again.'); await expect(rows(page)).toHaveCount(30); await expect(more).toBeFocused(); expect(await list.evaluate(l => l.scrollTop)).toBe(top);
   await run(page, 'window.broken = false'); await page.keyboard.press('Enter');

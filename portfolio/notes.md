@@ -1210,6 +1210,19 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
 
+### TK-50: the board answers at once in Safari
+- **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is not green as a whole yet: five of six parts in the best run.
+- **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.
+- **Numbers:** the longest time in which a hand waits 0.2 to 0.4 s, before 3 to 5.3 s (WebKitGTK, `docs/plans/tk-50/README.md`). In Chromium nothing changed: 167 to 169 ms before and after.
+- **Went wrong:** the first try took the box of the cell itself, and a test that no cell moves was red. The second let the tiles sleep on after the load, and tests that read a tile at once found it empty. The row spoke of time alone, and about 25 tests were red for other reasons: six new components had never run in WebKit, for the run stops at six red tests in a part. A thought about late letters in the menu of the site was wrong, and only the numbers from GitHub showed the cause: half a px. A fresh reviewer found that a list out of view still lost its place, and that a change of mode moved one table: the test had scrolled one list and asked after one change.
+- **Picture:** none, for the board looks the same.
+
+### TK-57: a job that doubled in one day
+- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs about 10 % less time for the same answers.
+- **Decision:** what grows with each component goes to jobs that hold nothing else that grows. Lost: threads in the check, and a screen without its limit of 60 frames, for both gained nothing on a full machine; and to skip what did not change on main.
+- **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
+- **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.
+
 ### TK-58: the tile that only a pull request had
 - **Changed:** the board with fewer tiles, on which a pull request is tested, gives each tile the width that it has on the whole board. In a narrow tile "Open sheet" has 7 px at its sides and not 4, and a long word of `choice` or `tabs` has a wider cell than a short one.
 - **Decision:** the width comes from the whole board, for a test should look at a tile that exists. Lost: only to repair the narrow tile, for then the two boards still show different things; and only to keep the widths, for then nobody would see the narrow tile until the day when it is back. So the narrow tile is asked for by itself, on both boards.

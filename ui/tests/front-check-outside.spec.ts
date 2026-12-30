@@ -1,6 +1,6 @@
 // front-check.mjs --all: a look from outside this repo. The starter passes; then one planted fault per rule, each with a picture and a repair in words, and no other fault beside it.
 // `cd ui && npx playwright test front-check-outside`. WebKit: lib-outside.spec.ts, for the job that has that browser.
-import { expect, test, type Browser } from '@playwright/test';
+import { chromium, expect, test, type Browser } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../front-check-instruments.mjs';
 import { runs } from '../touched.mjs';
 import { undrawn } from '../each.mjs';
-import { check, contract, lineFor, sift } from '../front-check.mjs';
+import { asOneStep, check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
-import { asOneStep, sideBySide } from './front-check/side-by-side';
+import { sideBySide } from './front-check/side-by-side';
 
 const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
@@ -174,6 +174,14 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
   const run = (...args: string[]) => new Promise<{ code: number; out: string }>(done => { const p = execFile(process.execPath, [join(link, 'front-check.mjs'), dir, '--part', 'card', ...args], { cwd: info.outputDir }, (_, out, err) => done({ code: p.exitCode!, out: out + err })); });
   expect((await run()).out).toMatch(/1 looks, 1 parts/);
   expect((await run('--jobs', '0')).code).toBe(2);
+});
+
+test('one browser of some that does not start ends the run, and it does not hang', async ({}, info) => {
+  const dir = copy(info.outputDir, []), first = join(info.outputDir, 'first'), exe = join(info.outputDir, 'browser');
+  // the first one starts, and each one after it does not: a folder can be made one time
+  writeFileSync(exe, `#!/bin/sh\nmkdir '${first}' 2>/dev/null || exit 1\nexec '${process.env.VERIFY_CHROMIUM ?? chromium.executablePath()}' "$@"\n`, { mode: 0o755 });
+  const code = await new Promise(done => { const p = execFile(process.execPath, [TOOL, dir, '--part', 'card,button', '--jobs', '2'], { timeout: 20_000, killSignal: 'SIGKILL', env: { ...process.env, VERIFY_CHROMIUM: exe } }, () => done(p.exitCode)); });
+  expect(code).toBe(2);
 });
 
 test('the starter has a drawing for each standard part', () => {
