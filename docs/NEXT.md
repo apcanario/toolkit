@@ -10,6 +10,19 @@
 - **The 13 of AR-22.2** may get their title sizes and main keys back in the same way; that is a later row.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
+- **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
+- **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
+- **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
+- Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
+- Backlog, a find: a change of theme with the chart in view stands near its limit of 200 ms in grv, on main too: 154 to 192 ms on GitHub, and once 210 (`swap.spec.ts`, CPU 6x).
+- Backlog, a find: a new product of the template does not get `ui/lib/forced.css`: `look_files()` in `template/tasks.py` makes its own `look.css`, and it has only what stands in `ui/lib/draw/`. An app that takes with `take.py` has the rules.
+- Backlog, a find: the four themes were looked at, and not the ten that have values alone. They get the same `ui/lib/forced.css`. The review measured three: a few signs are gone still in ram (`pager`, `radar`, `plan`), rdr (`pager`, `touch-pad`) and rlx (`cited-answer`).
+- Backlog, a find: in rcl the numbers over the steps of `step-grid` touch the points at 200 %.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Windows, Firefox and Edge.
+
 **What a new component brings leaves the two jobs of `design` (2026-12-30, step TK-57):** the front check of 13 looks runs in `units (gate ...)`, the planted faults in `units (ui drift release)`. No version.
 - **Waits for Pedro:** the merge.
 - **Is a job slower, or is its machine?** In the log of `units (design)` the step "the words of each control" is the same work each time, before and after this row: 151 s from its line to the next one is a normal machine, 123 a fast one, 195 a slow one. The three looks are checked before it, by the front check, and that got faster here. `docs/plans/tk-57/README.md` has the table.

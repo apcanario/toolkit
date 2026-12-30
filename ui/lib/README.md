@@ -315,6 +315,7 @@ Two more forms of `design/gallery.json`:
 | the names | `draw/names.css` | each with a value for a look that says nothing. `ui/test_base.py`: each name is used |
 | a look | `<look>/theme.css` | `:root { --a-ink: var(--fg); ... }`, and rules only for what no name can say. No layout: `/* layout: why */` before a rule that must |
 | a look from values alone | `<look>/values.css` | names in `:root` and `[data-mode="…"]`, each made of the tokens of the look, and no rule for a part. `take.py` reads it where there is no `theme.css`. `ui/tests/lib-example.spec.ts` holds the example app (`ui/example/`) in each of the 14 |
+| the states with forced colours | `forced.css`, and `<look>/forced.css` | one rule for each state, for all components and themes, by names. `take.py` puts it last in `look.css`; the board does not take it. A look says only the signs that it draws with a class of its own. `ui/forced.test.mjs` asks each component for each state, and for its words at 200 % |
 | the place on the board | `ui/gallery/board_places.css` | the box round a part there. An app does not get it |
 
 - **Write plain selectors.** `weighed()` in `ui/take.py` gives each rule of the base the weight of `:root:root :where(...)`, and one of a look `:root:root:root :where(...)`. So in one file the later line wins, a look wins over the base, and `* { padding: 0 }` or `button:focus-visible { ... }` of a page wins over neither.

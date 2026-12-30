@@ -180,12 +180,12 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
         elif path != "look/look.css":
             files[path[5:]] = [1, body.decode()] if path.endswith(".txt") else [0, base64.b64encode(body).decode()]
     sheets, faces = [], ""
-    for n in ("components", "extra", "plain", "reader"):
+    for n in ("components", "extra", "plain", "reader", "forced"):
         if f"{home}/{n}.css" not in source.there:
             continue
         css = text(f"{home}/{n}.css")
         # the three sheets beside components.css are for the standard parts: their .box is another one than the .box of a number, so they do not reach an instrument
-        one = sheet(css, "div:where([data-cell])" if n == "components" else PLAIN, plates)
+        one = sheet(css, "div:where([data-cell])" if n in ("components", "forced") else PLAIN, plates)
         faces += one.pop("pages")
         sheets.append({"classes": classes(css), "always": n == "components", **one})
     # what the base draws in this look: its markup is that of the library, and a kit puts it in a box as each other part, with the ground of the look as its place
@@ -226,7 +226,7 @@ def data(source: Drawn | None = None, repo: str = take.REPO, tag: str | None = N
         folder = f"ui/concepts/{of}/fonts"
         faces[name] = {"licence": [licence, text(f"{folder}/{licence}")], "files": [[weight, file, base64.b64encode(source.read(f"{folder}/{file}")).decode()] for weight, file in files]}
     told = {
-        "repo": repo, **({"tag": tag} if tag else {}), "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "lib": lib,
+        "repo": repo, **({"tag": tag} if tag else {}), "path": take.PATH, "commit": source.commit, "shown": SHOWN, "looks": looks, "faces": faces, "cell": take.CELL, "forced": take.forced(source), "lib": lib,
         "parts": {p: {"made": made[p], "files": sorted(where[p]), "played": p in played, "what": guide(p).get("is", "")} for p in names},
         "tilt": (HERE / "tilt.js").read_text("utf-8"),
         "more": sheet((HERE / "more.css").read_text("utf-8"), "div:where([data-cell])"),

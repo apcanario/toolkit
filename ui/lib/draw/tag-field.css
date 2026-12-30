@@ -5,3 +5,5 @@
 [data-part="tag-field"] > [data-el="input"]:focus-visible { outline-offset: -4px; } [data-part="tag-field"]:has(> :disabled) [data-el="remove"] { cursor: default; }
 [data-part="tag-field"] > [data-el="open"] { --sign: var(--a-sign-open); } [data-part="tag-field"] > [data-el="open"][aria-expanded="true"]::before { rotate: 180deg; } [data-part="tag-field"] > [data-el="open"]:not(:active)[aria-expanded="true"] { background: none; color: inherit; } @media (hover: hover) { [data-part="tag-field"] > [data-el="open"]:not(:active)[aria-expanded="true"]:hover { background: var(--a-soft); } }
 [data-part="tag-field"] > [data-el="open"]:focus-visible { outline-offset: 3px; } [data-part="tag-field"] > [data-el="told"] { margin: -1px; padding: 0; }
+/* a field with no words in it has nothing that can get the ink of what is off: so its edge has it */
+@media (forced-colors: active) { [data-part="tag-field"] > [data-el="input"]:disabled { outline: 1px solid GrayText; outline-offset: -1px; } }
