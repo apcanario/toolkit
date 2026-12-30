@@ -11,6 +11,8 @@ This repository is **PUBLIC**.
 
 Follow `system/pipeline/router.md` in `apcanario/personal-assistant-vault` when the vault is attached. Work on a branch, run the checks below before pushing, and end every session by updating `docs/NEXT.md`.
 
+All text for Pedro follows the Minto Pyramid Principle: the main point first, then at most three points that do not overlap, then the proof under each.
+
 ## Layout
 
 - `gate/` — lean test gate (step B1)

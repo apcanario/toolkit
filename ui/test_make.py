@@ -37,7 +37,7 @@ class Kit(unittest.TestCase):
 
     def test_the_drawing_and_the_files_are_those_of_take(self):
         """With no effect a kit is the look as take.py gives it, rule for rule, in each look."""
-        r, names, looks = random.Random(4), sorted(self.told["parts"]), sorted(self.told["looks"])
+        r, names, looks = random.Random(4), sorted(self.told["parts"]), sorted({*self.told["looks"]} - {"own"})          # own is no look of take.py: test_own
         some = [[look, parts] for look in looks for parts in (names, r.sample(names, r.randint(1, 8)))] + [["starter", ["meter"]], ["ram", ["tabs"]], ["esc", ["handpan", "sheet"]]]
         code = """import { readFileSync } from 'node:fs'; import { drawing, files, madeOf } from './make/pack.js'; import { unmark } from './make/effects.js'; import { start } from './make/kit.js';
             const [data, some] = process.argv.slice(1).map(f => JSON.parse(readFileSync(f, 'utf8'))); data.more.rules = [];
@@ -95,6 +95,15 @@ class Kit(unittest.TestCase):
         for name in ("academy", "grv"):
             self.assertTrue([f for f in self.told["looks"][name]["files"] if f.startswith("LICENSE-")], name)
         self.assertIn("data-credit", self.told["looks"]["academy"]["forms"]["card"]["html"])
+
+    def test_own(self):
+        """A theme from values alone: the base of its kit is that of take.py, byte for byte, and each part with a drawing is in it."""
+        look, drawn = self.told["looks"]["own"], [p.stem for p in (take.CLONE / take.DRAW).glob("*.css") if p.stem != "names"]
+        code = "import { readFileSync } from 'node:fs'; import { based } from './make/pack.js'; const { looks: { own } } = JSON.parse(readFileSync(process.argv[1], 'utf8')); console.log(JSON.stringify(based(own, Object.keys(own.forms))));"
+        ours = json.loads(node(code, str(self.tmp / "data.json")))
+        read = lambda name: "" if name == "none/theme.css" else (take.CLONE / name).read_text("utf-8")
+        self.assertEqual(ours, take.base_of("none", drawn, read))
+        self.assertEqual({d for f in look["forms"].values() for d in f["draw"]}, {*drawn})
 
     def test_take_accepts_the_kit_and_finds_an_edit(self):
         lib = self.tmp / "kit" / "lib"

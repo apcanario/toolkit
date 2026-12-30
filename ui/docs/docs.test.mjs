@@ -72,8 +72,9 @@ test('the scripts without comments, planted: words that only look like a comment
   const [text] = bare(['const a = `\n// not a comment\n`;\n']);
   assert.notDeepEqual(tokens(text), tokens('const a = `\n// not a comment\n`;\n'));
   // what bare() does not know: the parser sees each one, as other tokens or as no script at all
-  for (const code of ['const r = /[;] // x/;\n', "s = '\\'; // x';\n", 'const b = `\nfoo, // x\n`;\n', 'const c = `\na\n\nb\n`;\n']) assert.throws(() => assert.deepEqual(tokens(bare([code])[0]), tokens(code)), code);
+  for (const code of ['const r = /[;] // x/;\n', "s = '\\'; // x';\n", 'const b = `\nfoo, // x\n`;\n', 'const c = `\na\n\nb\n`;\n', 'const f = `\n  a\n`;\n', "const d = '{ /* x */ }';\n", 'const e = a => { return/** @type {any} */ a; };\n']) assert.throws(() => assert.deepEqual(tokens(bare([code])[0]), tokens(code)), code);
   assert.deepEqual(bare(['a(); // goes\n  // goes\n/** goes\n * too */\n/* stays */ b();\n']), ['a();\n/* stays */ b();\n']);
   assert.deepEqual(bare(["a('x; // y');\nb(`; // z\n`);\n"]), ["a('x; // y');\nb(`; // z\n`);\n"], 'in quotes it is no comment');
+  assert.deepEqual(bare(['f(/** @param {any} e */ ({ t }) => /** @type {any} */ (t));\ntry { g(); } catch { /* no matter */ }\n']), ['f(({ t }) => (t));\ntry { g(); } catch { }\n'], 'a type, and why a block is empty');
   assert.deepEqual(bare(['/* a */ b();\nc();\nd(); /* e */\nf();\n']), ['/* a */ b();\nc();\nd(); /* e */\nf();\n']);
 });

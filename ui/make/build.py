@@ -47,6 +47,8 @@ STARTER = "ui/concepts/starter"
 WORDS = {  # the demo of the sheet speaks of the switchboard, and a kit has none
     "This sheet stays open when the look changes. So do the words and the focus.": "Escape, a tap beside the sheet or Done closes it.", ">Next look<": ">Keep it<"}
 ORDER = ["starter", "minimal", "fantasy", "scifi", "tube", "eightbit"]          # then the looks of the apps, by their name
+NOT_GIVEN = {("glossary", "choose"), ("step-grid", "now"), ("stage", "place")}        # these change what is shown already
+THEN = {"feed": "; $.draw(el)", "scenes": "?.run(true)", ("trail-reader", "fill"): "; $.open(el, 'flour', { quiet: true })"}        # what an app does after it: a canvas is drawn, a page is opened
 PLAIN = "div:where([data-cell]:not([data-played]))"
 SHOWN = ["button", "choice", "card", "slider", "tabs", "switch", "field", "checkbox", "sheet", "dial"]            # live on the page, in this order
 FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typefaces that are in the library. The page knows how each is used (kit.js)
@@ -204,6 +206,44 @@ def look(name: str, home: str, names: list[str], made: dict, source) -> dict:
             "tokens": tokens(text(f"{home}/design/tokens.css")), "roles": json.loads(text(f"{home}/roles.json")), "plates": plates}
 
 
+def own(names: list[str], known: set[str], source) -> dict:
+    """The theme of a person, from values alone: each component that the base draws, with the one markup. No drawing by hand is in it, so all of them come.
+    `names`: the parts that the page has already; what is in `parts` and `lib` here comes with this theme only, so the other themes load as before."""
+    text = lambda n: source.read(n).decode("utf-8").replace("\r\n", "\n")
+    there = {n[len(take.DRAW) + 1:-4] for n in source.there if re.fullmatch(rf"{take.DRAW}/[\w-]+\.css", n)}
+    contracts = {m[2]: m[1] for n in sorted(source.there) if (m := re.fullmatch(rf"{take.PATH}/(parts|instruments)/([\w-]+)\.json", n))}
+    markup = {m[2]: m[1] for n in sorted(source.there) if (m := re.fullmatch(rf"{take.PATH}/(parts|instruments)/([\w-]+)\.html", n))}
+    forms, parts, lib, group = {}, {}, {}, {}
+    for form, folder in markup.items():
+        html = text(f"{take.PATH}/{folder}/{form}.html")
+        inside = list(dict.fromkeys(re.findall(r'data-part="([\w-]+)"', html)))
+        if form not in contracts and not set(inside) <= set(contracts):
+            continue
+        draw = [d for d in take.drawings([*inside, form]) if d in there]
+        if not draw:
+            continue
+        forms[form] = {"html": demo(html).strip() + "\n", "played": folder == "instruments", "of": form if form in contracts else sorted(inside), "draw": draw}
+    for p in [p for p in contracts if p not in names and any(p == f or p in f["of"] for f in forms.values())]:
+        made = take.made_of([p], source)
+        files = take.files_of(made, source)
+        guide = f"{take.PATH}/{contracts[p]}/{p}.guide.json"
+        parts[p] = {"made": made, "files": sorted(files), "played": contracts[p] == "instruments", "what": json.loads(text(guide)).get("is", "") if guide in source.there else ""}
+        lib |= {to: text(path) for to, path in files.items() if to not in known}
+    for f, form in forms.items():
+        first = f if f in contracts else form["of"][0]
+        group.setdefault(json.loads(text(f"{take.PATH}/{contracts[first]}/{first}.json"))["group"], []).append(f)
+    said = json.loads(text(f"{take.PATH}/groups.json"))
+    # an instrument has nothing to show before its app gives it something: the small example of its contract
+    given = {p: [f"$.{name}(el, {code}){THEN.get((p, name), THEN.get(name, ''))};" for name, code in g.items() if (p, name) not in NOT_GIVEN] for p in sorted(contracts) if (g := json.loads(text(f"{take.PATH}/{contracts[p]}/{p}.json")).get("types", {}).get("given"))}
+    drawn = take.drawings({d for f in forms.values() for d in f["draw"]})
+    names_css = text(f"{take.DRAW}/names.css")          # `sizes` and `times`: the letters and the movement of the base, for a person who wants them larger or slower
+    return {"name": "own", "line": "Your colours and your typeface, on each component of the library.", "forms": forms, "parts": parts, "given": {p: g for p, g in given.items() if g}, "stage": text("engines/stage/stage.js"), "lib": lib, "scripts": {}, "types": {}, "own": {}, "files": {}, "faces": "", "sheets": [], "base": {},
+            "names": take.weighed(names_css + text(f"{take.PATH}/art.css")), "apart": take.APART, "draw": {d: take.weighed(text(f"{take.DRAW}/{d}.css"), apart="¤") for d in drawn},          # ¤: `apart`, that stands in each selector
+            "sizes": dict(re.findall(r"--(a-size[\w-]*): ((?:calc\()?\d+px(?: - \d+px \* var\(--a-dense\)\))?);", names_css)), "times": dict(re.findall(r"--(a-[\w-]+): (\d+ms);", names_css)),
+            "groups": [[name, group[g]] for g, name in said.items() if g in group],
+            "tokens": {"light": {}, "dark": {}}, "roles": {}, "plates": {"button": [], "tile": [], "round": 0}}
+
+
 def data(source: Drawn | None = None, repo: str = take.REPO, tag: str | None = None) -> dict:
     """All that the page knows. repo, tag: what the lock of a kit says, for the folder of a version."""
     source = source or Drawn()
@@ -220,6 +260,7 @@ def data(source: Drawn | None = None, repo: str = take.REPO, tag: str | None = N
     lib = {to: text(path) for p in names for to, path in where[p].items()}
     homes = {p.split("/")[2]: "/".join(p.split("/")[:3]) for p in sorted(source.there) if re.fullmatch(r"ui/(concepts|fronts)/[^/]+/design/tokens\.css", p)}
     looks = {n: look(n, homes[n], names, made, source) for n in ORDER if n in homes} | {n: look(n, h, names, made, source) for n, h in homes.items() if n not in ORDER}
+    looks = {"own": own(names, {*lib}, source)} | looks
     guide = lambda p: json.loads(lib.get(f"{p}.guide.json") or lib.get(f"instruments/{p}.guide.json") or "{}")
     faces = {}
     for name, (of, licence, files) in FACES.items():
@@ -258,10 +299,15 @@ def script(told: dict, board, more: tuple = (), frame: tuple = ()) -> str:
     return "'use strict';\n{\n" + board.joined(code) + "\n}"
 
 
+def app(told: dict) -> str:
+    """app.html with the groups of the components."""
+    return (HERE / "app.html").read_text("utf-8").replace("/*GROUPS*/", "".join(f"<option>{name}</option>" for name, _ in told["looks"]["own"]["groups"]))
+
+
 def page(told: dict) -> str:
     """The page as one file, with no request: each look is packed until somebody chooses it."""
     fill = {
-        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "maker.css").read_text("utf-8"), "APP": (HERE / "app.html").read_text("utf-8"), "TILT": told["tilt"],
+        "SITE": (UI / "docs/site.css").read_text("utf-8"), "STYLE": (HERE / "maker.css").read_text("utf-8"), "APP": app(told), "TILT": told["tilt"],
         "DATA": text_of(told | {"looks": {n: listed(l) | packed(l) for n, l in told["looks"].items()}}).replace("<", "\\u003c"),
         "SCRIPT": script(told, load(UI / "gallery/board_build.py", "kit_board")).replace("</script", "<\\/script"),
     }
@@ -277,7 +323,7 @@ def in_site(out: Path, told: dict, board, more: tuple, small, frame: tuple = ())
     write("make/data.js", f"window.kitData = {text_of(told | {'looks': {n: listed(l) for n, l in told['looks'].items()}})};\n")
     write("make/maker.css", small((HERE / "maker.css").read_text("utf-8")) + "\n")
     write("js/make.js", f"{told['tilt']}\n{script(told, board, more, frame)}\n")
-    return (HERE / "app.html").read_text("utf-8").strip()
+    return app(told).strip()
 
 
 def main() -> int:

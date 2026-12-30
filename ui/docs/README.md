@@ -69,6 +69,8 @@ The page is fields with full lines between them, and no line ends in the air: `e
 - `CNAME`: the domain. GitHub Pages serves `docs/` of armory, and each new version writes that folder again; with no `CNAME` in it the domain goes away.
 - In the head of each page its address (`canonical`), and what a link to it shows. The title and the description of the home are `CLAIM` and `ABOUT`.
 - `link.png`, the picture of a link. `link.mjs` makes it, by hand, when the words of the home or one of its four themes change.
+- The icon: the files of `icons/` at the root, and four lines in the head of each page. The examples in `try/` have none, for a person copies them; nor has a site in a folder of another one.
+- On the home, what a search engine reads of the site and of the library (JSON-LD). Its words are `CLAIM` and `ABOUT`.
 - `sitemap.xml` and `robots.txt`. A robot may read all, for an AI reads `llms.txt` there.
 - `404.html`. GitHub Pages gives it for a wrong address in any folder, so its addresses begin at the root: the one page that does.
 - The mark that keeps the pages out of text and data mining (`tdm-reservation`), as the portfolio has it. The code stays under MIT.
