@@ -2,11 +2,11 @@
 
 **armory at armory-kit.com (2026-12-30, step AM-11):** the built `docs/` has all that a site at a root needs. `ui/docs/README.md`, "At its own address". No version yet.
 - **Waits for Pedro:** his yes to the sentence for an AI with the new address, and to the new words and the picture (all in the pull request); then the merge.
-- **After the version that has it,** in this order: `docs/CNAME` is in `main` of armory; GitHub Pages from `main`, folder `/docs`; the DNS; HTTPS. The sentence leads nowhere until then, so the version and the domain belong together.
+- **The domain is on:** GitHub Pages serves `docs/` of armory from `main`, and http://armory-kit.com/llms.txt answers (30 December, 12:16 UTC). HTTPS had no certificate for the name yet. The pages there are those of the version before: the new head, the 404 page and the picture come with the next version.
 - **For the portfolio:** its copy of `docs/` in `systems/library/` has a head of its own from this version on: the mark against mining, the way to the privacy page, the picture. What the portfolio adds there itself would stand two times. Each page names armory-kit.com as its address, so a search engine takes that one. A page that leads on is better than a copy.
 - **`ui/docs/check.py` with a `CNAME` in the folder** asks for the whole set. The site of a copy with no `CNAME` is asked as before.
 - Backlog, a find: the page of a component loads `look.css` two times, 5.6 kB each: once for its styles and once as a text for the live part (seen with `parts/tabs.html`).
-- Not seen: the real domain, for it is not on; how a chat app shows the picture.
+- Not seen: these pages at the real domain; how a chat app shows the picture.
 
 **Layout and the text of a page (2026-12-30, step AR-32):** `stack`, `grid` and `prose`, CSS alone. `docs/plans/ar-32/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
