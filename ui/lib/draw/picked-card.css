@@ -17,3 +17,4 @@
 [data-part="picked-card"] :is([data-el="back"]):is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="picked-card"] [data-el="back"] { width: var(--a-hit); height: var(--a-hit); min-width: 0; border-radius: var(--a-corner-control); font-size: var(--a-size-cross); line-height: 1; }
 @media (forced-colors: active) { [data-part="picked-card"] :is([data-el="kind"], [data-el="tag"])::before { forced-color-adjust: none; background: ButtonText; } }
+/* and what one does breaks to a second row when its words are longer than its share */ [data-part="picked-card"] [data-el="actions"] { flex-wrap: wrap; } [data-part="picked-card"] [data-el="action"] { min-width: min-content; max-width: 100%; }
