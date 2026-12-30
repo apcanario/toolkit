@@ -1,7 +1,8 @@
 {
   "word": "Messages",
-  "height": 520,
+  "height": 700,
   "states": "rest hover focus dense|waits|failed|grows|new messages",
+  "is": ["fits"],
   "takes": { "log": ["focus"], "again": ["PRESS"] },
   "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
   "search": "chat conversation bubble thread messenger inbox assistant ai streaming log",

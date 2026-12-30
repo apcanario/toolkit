@@ -1,6 +1,6 @@
 /* The layout of a list of messages, one for all looks: a box that scrolls, the messages one under the other, theirs at the start and mine at the end, a day in the middle, and the key for new ones over the end of the box.
    A look gives the height: --message-list-high. No colour, no gap. :where() has no weight, so one class of a look wins. */
-:where([data-part="message-list"]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; --message-list-high: min(60vh, 480px); }
+:where([data-part="message-list"]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; --message-list-high: min(75vh, 640px); }
 :where([data-part="message-list"] > [data-el="log"]) { max-height: var(--message-list-high); overflow-y: auto; overscroll-behavior: contain; }
 :where([data-part="message-list"] [data-el="list"]) { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 :where([data-part="message-list"] [data-el="day"]) { align-self: center; max-width: 100%; }

@@ -1,7 +1,8 @@
 {
   "word": "Message field",
-  "height": 140,
+  "height": 190,
   "states": "rest hover focus disabled dense|read only|off",
+  "is": ["fits"],
   "takes": { "field": ["hover", "focus", "disabled", "read only"], "send": ["PRESS", "off"] },
   "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
   "search": "chat composer prompt input sender reply textarea autosize growing enter to send",

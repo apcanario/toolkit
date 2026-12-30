@@ -10,7 +10,7 @@
 /* what still grows ends in a caret that stands still */
 [data-part="message-list"] [data-is="grows"] > [data-el="words"]::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; vertical-align: text-bottom; background: var(--a-mark); }
 [data-part="message-list"] [data-is="waits"] > [data-el="words"] { color: var(--a-quiet); }
-[data-part="message-list"] [data-el="state"] { gap: 0 calc(12 * var(--a-unit)); margin-block-start: 4px; }
+[data-part="message-list"] [data-el="state"] { gap: 0 calc(12 * var(--a-unit)); margin-block-start: 4px; --a-raise: none; }
 [data-part="message-list"] [data-el="failed"] { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
 [data-part="message-list"] [data-el="message"]:focus { outline: none; } [data-part="message-list"] [data-el="message"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 4px; }
 [data-part="message-list"] > [data-el="more"] { background: var(--a-over); box-shadow: var(--a-raise); }
