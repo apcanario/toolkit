@@ -1571,8 +1571,8 @@ const left = () => everyLook().filter(f => !existsSync(join(f, 'theme.css')) || 
 export const APART = {
   looks: left,
   shares: {
-    gate: { test: join(UI, '..', 'gate/test_looks.py'), has: () => others().slice(0, Math.ceil(others().length / 2)) },
-    design: { test: join(UI, '..', 'design/test_looks_design.py'), has: () => others().slice(Math.ceil(others().length / 2)) },
+    gate: { test: join(UI, '..', 'gate/test_looks.py'), has: () => others().slice(0, Math.ceil(others().length * 2 / 3)) },
+    design: { test: join(UI, '..', 'design/test_looks_design.py'), has: () => others().slice(Math.ceil(others().length * 2 / 3)) },
     verify: { test: join(UI, '..', 'verify/tests/looks.spec.ts'), has: () => left().filter(f => basename(f) === 'esc') },
   },
   beside: has => left().slice(left().indexOf(has[0]) + 1).filter(f => !has.includes(f)),

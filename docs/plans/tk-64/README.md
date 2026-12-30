@@ -29,7 +29,7 @@ So the looks have no work to take out without a weaker proof. They are divided.
 
 | what | where | seconds on the machine of the session |
 |---|---|---|
-| looks of the base without `theme.css` (6 + 6) | `units (gate ...)`, `units (design)` | 150, 119 |
+| looks of the base without `theme.css` (8 + 4) | `units (gate ...)`, `units (design)` | about 200, 80 |
 | `esc` | `design` | 260 |
 | planted parts 1, 2, 5 | `units (ui drift release)` | 37, 31, 53 |
 | planted part 3 | `units (gate ...)` | 139 |
