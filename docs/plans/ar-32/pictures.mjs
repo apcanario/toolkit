@@ -35,10 +35,21 @@ const PAGE = `<div data-part="stack" data-el="stack" data-gap="large">
 </div>
 </div>`;
 
-const app = theme => {
+// The repairs after the blind review: what has no width of its own in a stack, a plain hr in a row, the small headings, and paragraphs that are not direct children.
+const lib = name => readFileSync(join(UI, 'lib', 'parts', `${name}.html`), 'utf8');
+const REPAIRS = cell => `<div data-part="stack" data-el="stack" data-gap="large">
+<div data-part="stack" data-el="stack" data-way="row">${lib('breadcrumbs')}<button type="button" data-part="button" data-el="button">Print</button></div>
+<div data-part="stack" data-el="stack" data-align="start">${lib('toolbar')}${lib('work-table')}</div>
+<div data-part="stack" data-el="stack" data-way="row">${cell('card')}${cell('slider')}</div>
+<div data-part="stack" data-el="stack" data-way="row"><span>Today</span><hr><span>Tomorrow</span></div>
+<article data-part="prose" data-el="prose"><h4>A fourth heading</h4><p>Bread that is ordered is baked.</p><h5>A fifth heading</h5>
+<ul><li><p>Rye on Monday.</p><p>Order it until Friday.</p></li></ul></article>
+</div>`;
+
+const app = (theme, repairs) => {
   const dir = mkdtempSync(join(tmpdir(), `ar32-${theme}-`));
-  execFileSync('python3', [join(UI, 'take.py'), 'stack', 'grid', 'prose', 'button', '--look', theme, '--into', join(dir, 'lib')], { stdio: 'pipe' });
-  writeFileSync(join(dir, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>bread</title><link rel="stylesheet" href="lib/look/look.css"><style>body { margin: 0; padding: 20px; background: var(--a-page); color: var(--a-ink); font-family: var(--a-font) }</style>${PAGE}`);
+  execFileSync('python3', [join(UI, 'take.py'), 'stack', 'grid', 'prose', 'button', ...(repairs ? ['breadcrumbs', 'toolbar', 'work-table', 'card', 'slider'] : []), '--look', theme, '--into', join(dir, 'lib')], { stdio: 'pipe' });
+  writeFileSync(join(dir, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>bread</title><link rel="stylesheet" href="lib/look/look.css"><style>body { margin: 0; padding: 20px; background: var(--a-page); color: var(--a-ink); font-family: var(--a-font) }</style>${repairs ? REPAIRS(name => readFileSync(join(dir, 'lib', 'look', 'markup', `${name}.html`), 'utf8')) : PAGE}`);
   return `file://${join(dir, 'index.html')}`;
 };
 const browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {});
@@ -88,5 +99,15 @@ for (const theme of [...FULL, ...VALUES]) {
   if (FULL.includes(theme)) await sheet(`${theme}.jpg`, 1500, [shots[0], shots[1], shots[2], shots[3]], 2);
 }
 await sheet('values.jpg', 1580, small, 5);
+for (const theme of FULL) {
+  const url = app(theme, true), shots = [];
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 700 } });
+    await page.goto(url); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700);
+    shots.push([`${theme} ${width}`, await page.screenshot({ fullPage: true, type: 'jpeg', quality: 80 }), width === 390 ? 390 : 1000]);
+    await page.close();
+  }
+  await sheet(`repairs-${theme}.jpg`, 1500, shots, 2);
+}
 for (const [theme, [value, name, mode]] of Object.entries(lowest)) console.log(theme.padEnd(10), 'lowest contrast', value, name, mode);
 await browser.close();

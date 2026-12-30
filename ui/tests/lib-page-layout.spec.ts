@@ -164,7 +164,8 @@ test('the card, the slider and the pager that a theme draws with markup of its o
     const into = mkdtempSync(join(tmpdir(), 'stack-'));
     execFileSync('python3', [fileURLToPath(new URL('../take.py', import.meta.url)), 'card', 'slider', 'pager', '--look', look, '--into', into]);
     const read = (f: string) => readFileSync(join(into, 'look', f), 'utf8'), cells = readdirSync(join(into, 'look', 'markup')).map(f => read(`markup/${f}`));
-    await page.setContent(`<style>${read('look.css').replace(/@import[^;]+;|@font-face\s*\{[^}]*\}/g, '')}\n${LAYOUTS()}\n${drawn(PARTS)} body { margin: 0 } .box { width: 600px }</style>${cells.flatMap(c => ['data-way="row"', 'data-align="start"'].map(a => `<div class="box" data-part="stack" data-el="stack" ${a}>${c}</div>`)).join('')}`);
+    // in the order of an app: look.css imports the layouts and then says its own
+    await page.setContent(`<style>${LAYOUTS()}\n${read('look.css').replace(/@import[^;]+;|@font-face\s*\{[^}]*\}/g, '')}\n${drawn(PARTS)} body { margin: 0 } .box { width: 600px }</style>${cells.flatMap(c => ['data-way="row"', 'data-align="start"'].map(a => `<div class="box" data-part="stack" data-el="stack" ${a}>${c}</div>`)).join('')}`);
     const narrow = await page.locator('.box > [data-cell]').evaluateAll(all => all.map(e => [e.getAttribute('data-cell'), Math.round(e.getBoundingClientRect().width)] as const).filter(([, w]) => w < 200));
     expect(narrow, look).toEqual([]);
     rmSync(into, { recursive: true });
