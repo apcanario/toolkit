@@ -1,9 +1,9 @@
 'use client';
 // Made by ui/react.mjs from instruments/glossary.json and instruments/glossary.html. Do not edit.
-import { fill } from '../instruments/glossary.js';
+import { fill, choose } from '../instruments/glossary.js';
 import { element } from './part.js';
 
-export const Glossary = /* @__PURE__ */ element('Glossary', 'div', { 'data-part': 'glossary', 'data-el': 'glossary' }, { fill });
+export const Glossary = /* @__PURE__ */ element('Glossary', 'div', { 'data-part': 'glossary', 'data-el': 'glossary' }, { fill, choose });
 export const GlossaryBox = /* @__PURE__ */ element('GlossaryBox', 'div', { 'data-el': 'box' });
 export const GlossaryHead = /* @__PURE__ */ element('GlossaryHead', 'div', { 'data-el': 'head' });
 export const GlossaryFind = /* @__PURE__ */ element('GlossaryFind', 'div', { 'data-el': 'find' });

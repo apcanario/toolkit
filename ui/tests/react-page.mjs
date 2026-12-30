@@ -16,7 +16,7 @@ const open = { name: 'open', setup(b) { b.onLoad({ filter: /[\\/]ui[\\/]react[\\
   return { loader: 'jsx', contents: text.replace("import { useState } from 'react';", '').replace('useState(', `window.useOutside('${name}', `).replace(/onPartchange=\{(e => .*)\}(?=[\s>])/, (_, hear) => `onPartchange={window.heard('${name}', ${hear})}`).replace(root, all => `${all} onPartchange={window.heard('${name}')}`) };
 }); } };
 /** The same, with no data: as the markup of the component is. */
-const bare = { name: 'bare', setup(b) { b.onLoad({ filter: /[\\/]ui[\\/]react[\\/][\w-]+\.jsx$/ }, ({ path }) => ({ loader: 'jsx', contents: readFileSync(path, 'utf8').replace(/ (?:fill|follow|level|now|place)=\{(?:DATA|value|[^{}]*|\{[^{}]*\}|[^{}]*\{[^{}]*\}[^{}]*)\}(?=[ >])/, '') })); } };
+const bare = { name: 'bare', setup(b) { b.onLoad({ filter: /[\\/]ui[\\/]react[\\/][\w-]+\.jsx$/ }, ({ path }) => ({ loader: 'jsx', contents: readFileSync(path, 'utf8').replace(/ (?:fill|follow|level|now|place|choose|seek)=\{(?:DATA|value|[^{}]*|\{[^{}]*\}|[^{}]*\{[^{}]*\}[^{}]*)\}(?=[ >])/g, '') })); } };
 const list = names => `${names.map((n, i) => `import { Example as E${i} } from '${join(UI, 'react', n)}.jsx';`).join('\n')}
 import { createElement as h } from 'react';
 export const examples = { ${names.map((n, i) => `'${n}': E${i}`).join(', ')} };

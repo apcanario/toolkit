@@ -6,7 +6,7 @@ export function Example() {
   const [value, setValue] = useState('4');
   return (
     <>
-      <Stars>
+      <Stars onPartchange={e => setValue(e.detail.value)}>
         <StarsLabel>How was the rye bread?</StarsLabel>
         <StarsRow>
           <StarsItem>

@@ -26,8 +26,8 @@ const CAMEL = 'tabIndex maxLength minLength autoComplete autoFocus autoCapitaliz
 for (const name of CAMEL) NAMES[name.toLowerCase()] = name;
 const NUMBERS = new Set('tabIndex maxLength minLength colSpan rowSpan rows cols size width height'.split(' '));
 
-/** The props of a component that are functions of its script: "fill", "shown". */
-const callsOf = ({ types = {} }) => { const { given = {}, value } = types; return [...Object.keys(given), ...value && (value.name === 'shown' || value.name in (types.calls ?? {})) ? [value.name] : []]; };
+/** The props of a component that are functions of its script: "fill", "shown". The data comes first. */
+const callsOf = ({ types = {} }) => { const { given = {}, value } = types; return [...Object.keys(given).sort((a, b) => (b === 'fill') - (a === 'fill')), ...value && (value.name === 'shown' || value.name in (types.calls ?? {})) ? [value.name] : []]; };
 export const pascal = name => name.replace(/(?:^|-)(\w)/g, (_, c) => c.toUpperCase());
 const read = file => readFileSync(file, 'utf8');
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
@@ -121,7 +121,8 @@ function componentOf(name, { folder, contract, root, elements, script }) {
   const own = callsOf(contract), has = contract.types?.calls ?? {}, takes = own.filter(n => n !== 'shown');
   if (own.includes('shown')) takes.push(...has.show ? ['show'] : ['begin'], ...has.hide ? ['hide'] : []);
   const show = has.show ? 'show' : '(el, opener) => { begin(el, opener); el.showModal(); }', calls = own.map(n => n === 'shown' ? `shown: shows(${show}${has.hide ? ', hide' : ''})` : n).join(', ');
-  const line = (el, { tag, fixed }) => `export const ${nameOf(name, el)} = /* @__PURE__ */ element('${nameOf(name, el)}', '${tag}', ${sheet(fixed)}${!el && calls ? `, { ${calls} }` : ''});`;
+  const value = contract.types?.value, told = value && value.name in has ? `${value.name}: '${value.is}'` : '';
+  const line = (el, { tag, fixed }) => `export const ${nameOf(name, el)} = /* @__PURE__ */ element('${nameOf(name, el)}', '${tag}', ${sheet(fixed)}${!el && calls ? `, { ${calls} }${told ? `, { ${told} }` : ''}` : ''});`;
   return `'use client';
 ${FIRST} ${folder}/${name}.json and ${folder}/${name}.html. Do not edit.
 ${script ? `import ${takes.length ? `{ ${takes.join(', ')} } from ` : ''}'${up}${name}.js';\n` : ''}import { element${own.includes('shown') ? ', shows' : ''} } from './part.js';
@@ -159,7 +160,8 @@ function stateOf(name, all, top) {
   if (value.is === 'input') {
     if (checks && first.attrs.type === 'radio') {
       const group = inside.filter(n => n.attrs.name === first.attrs.name), was = group.find(n => 'checked' in n.attrs);
-      return { on: on(group.map(n => [n, `checked={value === ${text(n.attrs.value ?? '')}} onChange={() => setValue(${text(n.attrs.value ?? '')})}`])), start: text(was?.attrs.value ?? ''), name: 'value' };
+      const clears = shapesOf(name, all).some(s => /\bvalue: ''/.test(s)) ? [root, 'onPartchange={e => setValue(e.detail.value)}'] : undefined;
+      return { hear: clears, on: on(group.map(n => [n, `checked={value === ${text(n.attrs.value ?? '')}} onChange={() => setValue(${text(n.attrs.value ?? '')})}`])), start: text(was?.attrs.value ?? ''), name: 'value' };
     }
     if (checks) return { on: on([[first, 'checked={on} onChange={e => setOn(e.target.checked)}']]), start: String('checked' in first.attrs), name: 'on' };
     const chosen = first.tag === 'select' && (every(first).find(o => 'selected' in o.attrs) ?? every(first).find(o => o.tag === 'option'));
@@ -173,7 +175,7 @@ function stateOf(name, all, top) {
   if (/\[\]$/.test(kind)) return { ...is, on: on([[first, `${prop}={${value.is}.join('\\n')}`]]), start: `[${written.split('\n').filter(Boolean).map(text).join(', ')}]` };
   if (/boolean|true|false/.test(kind)) return { ...is, on: on([[first, `${prop}={${value.is}}`]]), start: String(isYes(first.attrs, value.name)) };
   if (/number/.test(kind)) return { ...is, on: on([[first, `${prop}={${value.is}}`]]), start: String(+written || 40) };
-  if (value.name === 'value') return { ...is, on: on([[first, `${prop}={${value.is}}`]]), start: text(written) };
+  if (value.name === 'value' || isCall) return { ...is, on: on([[first, `${prop}={${value.is}}`]]), start: text(written) };
   const word = n => n.attrs.value ?? n.attrs['data-value'] ?? n.attrs.id ?? n.children.filter(c => typeof c === 'string').join('').trim(), was = inside.find(n => isYes(n.attrs, value.name));
   return { ...is, on: on(inside.map(n => [n, `${prop}={${value.is} === ${text(word(n))}}`])), start: text(was ? word(was) : '') };
 }

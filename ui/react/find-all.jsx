@@ -6,10 +6,15 @@ import { fits } from './lib/instruments/find-all.js';
 const DATA = { examples: ['iris'], find: words => { const rows = [{ id: 'p7', title: 'Blue iris', place: 'bed 4' }, { id: 'p4', title: 'Sage' }].filter(row => fits(words)(row.title)); return { groups: [{ id: 'plants', name: 'Plants', total: rows.length, rows }] }; } };
 
 export function Example() {
-  const [value, setValue] = useState('');
+  const [words, setWords] = useState('');
   return (
-    <FindAll aria-label="Look through the club" fill={DATA}>
-      <FindAllInput placeholder="What am I looking for?" enterKeyHint="search" value={value} onInput={e => setValue(e.target.value)} />
+    <FindAll
+      aria-label="Look through the club"
+      fill={DATA}
+      seek={words}
+      onPartchange={e => { if (e.detail.words !== undefined) setWords(e.detail.words); }}
+    >
+      <FindAllInput placeholder="What am I looking for?" enterKeyHint="search" />
       <FindAllCount role="status" />
       <FindAllList>
         <FindAllFilters />

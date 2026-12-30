@@ -3,7 +3,7 @@
 import { place } from '../two-panes.js';
 import { element } from './part.js';
 
-export const TwoPanes = /* @__PURE__ */ element('TwoPanes', 'div', { 'data-part': 'two-panes', 'data-el': 'two-panes' }, { place });
+export const TwoPanes = /* @__PURE__ */ element('TwoPanes', 'div', { 'data-part': 'two-panes', 'data-el': 'two-panes' }, { place }, { place: 'value' });
 export const TwoPanesFirst = /* @__PURE__ */ element('TwoPanesFirst', 'div', { 'data-el': 'first' });
 export const TwoPanesBar = /* @__PURE__ */ element('TwoPanesBar', 'div', { 'data-el': 'bar' });
 export const TwoPanesSecond = /* @__PURE__ */ element('TwoPanesSecond', 'div', { 'data-el': 'second' });

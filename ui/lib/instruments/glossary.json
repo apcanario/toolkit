@@ -20,8 +20,7 @@
       "show": "(part: Element, id: Id) => boolean",
       "choose": "(part: Element, to: { text?: string, by?: 'group' | 'letter' }) => void"
     },
-    "value": {"in": "search", "name": "value", "is": "input"},
-    "given": {"fill": "{ groups: [{ id: 'dough', name: 'Dough' }], terms: [{ id: 'crumb', term: 'Crumb', meaning: 'The soft inside of a bread.', group: 'dough' }, { id: 'leaven', term: 'Leaven', meaning: 'Flour and water that rise by themselves.', group: 'dough' }] }"}
+    "given": {"choose": "{ by: 'letter' }", "fill": "{ groups: [{ id: 'dough', name: 'Dough' }], terms: [{ id: 'crumb', term: 'Crumb', meaning: 'The soft inside of a bread.', group: 'dough' }, { id: 'leaven', term: 'Leaven', meaning: 'Flour and water that rise by themselves.', group: 'dough' }] }"}
   },
   "calls": {"fill(part, data)": "the terms; the same call again, also in another language, keeps the search, the order, the place and the focus", "show(part, id)": "brings a term into view, with the focus on it; a search that hides it ends. false: it is not there", "choose(part, { text, by })": "a search and an order, with no event"},
   "gestures": {"tap": "on a name in the strip: goes there. On the order: the same terms in the other one, and the term that one reads stays"},

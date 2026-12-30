@@ -5,14 +5,20 @@ import { PictureDictionary, PictureDictionaryAbout, PictureDictionaryAfter, Pict
 const DATA = { groups: [{ id: 'water', name: 'Water' }], signs: [{ id: 'ford', name: 'Cross here', meaning: 'Not deeper than a knee.', pictures: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"%3E%3Cpath d="M44 14h8v68h-8z"/%3E%3C/svg%3E', group: 'water' }] };
 
 export function Example() {
-  const [value, setValue] = useState('');
+  const [text, setText] = useState('');
   return (
-    <PictureDictionary data-finder aria-label="Signs" fill={DATA}>
+    <PictureDictionary
+      data-finder
+      aria-label="Signs"
+      fill={DATA}
+      choose={text}
+      onPartchange={e => { if (e.detail.text !== undefined) setText(e.detail.text); }}
+    >
       <PictureDictionaryBox>
         <PictureDictionaryHead>
           <PictureDictionaryFind>
             <i data-lens="" />
-            <PictureDictionarySearch value={value} onInput={e => setValue(e.target.value)} />
+            <PictureDictionarySearch />
             <PictureDictionaryEmpty hidden>
               <i data-cross="" />
             </PictureDictionaryEmpty>

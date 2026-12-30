@@ -27,7 +27,7 @@
       "terms": "(words: string) => string[]",
       "fits": "(words: string) => (text: string) => boolean"
     },
-    "value": {"in": "input", "name": "value", "is": "input"},
+    "value": {"in": "find-all", "name": "seek", "is": "words"},
     "given": {"fill": "{ examples: ['iris'], find: words => { const rows = [{ id: 'p7', title: 'Blue iris', place: 'bed 4' }, { id: 'p4', title: 'Sage' }].filter(row => fits(words)(row.title)); return { groups: [{ id: 'plants', name: 'Plants', total: rows.length, rows }] }; } }"}
   },
   "calls": { "fill(part, data)": "the same call again keeps the words, the filters and what is folded", "ready(part, at)": "how much of the data is there; with 1 the words are looked for", "seek(part, words)": "other words, by the app; no event", "back(part)": "after the thing is closed: the same row has the focus, at the same height", "state(part)": "{ words, filters }", "terms(words)": "what is looked for, as a list; words in quotes are one", "fits(words)": "a test for a text: all of it is in it, without accents and capitals" },

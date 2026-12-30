@@ -32,9 +32,9 @@ const TIDY = `window.tidy = node => {
   if (node.nodeType === 3) return node.data.replace(/\\s+/g, ' ').trim();
   if (node.nodeType !== 1) return '';
   const drop = a => ['data-opens', 'selected', 'checked'].includes(a.name) || a.name === 'value' && node.matches('input') && !a.value;
-  const attrs = [...node.attributes].filter(a => !drop(a)).map(a => a.name + '="' + a.value.replace(/part-\\d+/g, 'part-N').replace(/\\s*([:;])\\s*/g, '$1').replace(/;$/, '') + '"').sort().join(' ');
+  const attrs = [...node.attributes].filter(a => !drop(a)).map(a => a.name + '="' + a.value.replace(/(part|-way)-\\d+/g, '$1-N').replace(/\\s*([:;])\\s*/g, '$1').replace(/;$/, '') + '"').sort().join(' ');
   const state = node.matches('input, textarea, select') ? ' {' + (node.checked ?? '') + ' ' + node.value + '}' : '';
-  return '<' + node.localName + ' ' + attrs + state + '>\\n' + [...(node.content ?? node).childNodes].map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
+  return '<' + node.localName + ' ' + attrs + state + '>\\n' + (window.quiet && node.matches('[role="status"]') ? [] : [...(node.content ?? node).childNodes]).map(tidy).filter(Boolean).join('\\n') + '\\n</' + node.localName + '>';
 };
 window.shots = () => Object.fromEntries([...document.querySelectorAll('[data-example]')].map(s => [s.dataset.example, [...s.childNodes].map(tidy).filter(Boolean).join('\\n')]));`;
 const shots = (page: Page) => page.evaluate(() => (window as any).shots()) as Promise<Record<string, string>>;
@@ -113,13 +113,15 @@ test('a value that the app writes from outside is that of the component: it is a
   const has = NAMES.filter(n => all[n].contract.types?.value), wrong = await open(page, '<div id="root"></div>', await script(OPEN, has, { how: 'open' }));
   const faults = await page.evaluate(async values => {
     const w = window as any, faults: string[] = [], shot = (name: string) => w.shots()[name];
+    w.quiet = true; // what a screen reader hears comes a moment later, so that it does not hear each letter
+    const byName: Record<string, string> = { 'any-colour': '#2f9e44', 'pick-in-levels': 'santa-catarina', 'find-all': 'iris' };
     const byType: Record<string, string> = { number: '5', date: '2026-12-09', time: '10:30', range: '61' };
     for (const [name, value] of Object.entries(values)) {
       const box = document.querySelector(`[data-example="${name}"]`)!, was = w.now[name], first = shot(name);
       const items = [...box.querySelectorAll<HTMLInputElement>(`[data-el="${value.in}"], [data-part="${value.in}"]`)], at = items[0];
       const words = items.filter(i => !i.disabled && i.getAttribute('aria-disabled') !== 'true').map(i => i.getAttribute('value') ?? i.dataset.value ?? (i.id || i.textContent!.trim()));
       const options = at instanceof HTMLSelectElement ? [...at.options].map(o => o.value) : value.name.startsWith('aria-') || at.type === 'radio' ? words : [...box.querySelectorAll<HTMLElement>('[data-el="option"]')].filter(o => o.getAttribute('aria-disabled') !== 'true').map(o => o.dataset.value);
-      const to = typeof was === 'boolean' ? !was : typeof was === 'number' ? was + 1 : Array.isArray(was) ? [options[0]] : value.is === 'html' ? '<p>Bring the flour.</p>' : options.find(o => o && o !== was) ?? byType[at.type] ?? 'Faro';
+      const to = typeof was === 'boolean' ? !was : typeof was === 'number' ? was + 1 : Array.isArray(was) ? [options[0]] : value.is === 'html' ? '<p>Bring the flour.</p>' : byName[name] ?? options.find(o => o && o !== was) ?? byType[at.type] ?? 'Faro';
       w.write[name](to);
       await w.settle();
       const now = shot(name);

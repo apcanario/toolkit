@@ -1,9 +1,9 @@
 // Made by ui/react.mjs from instruments/picture-dictionary.json and instruments/picture-dictionary.html. Do not edit.
-import type { fill } from '../instruments/picture-dictionary.js';
+import type { fill, choose } from '../instruments/picture-dictionary.js';
 import type { PartComponent, PartElementComponent } from './part.js';
 
 /** any element with data-finder and an aria-label; it is the part */
-export declare const PictureDictionary: PartComponent<'picture-dictionary', 'div', { fill?: Parameters<typeof fill>[1] }>;
+export declare const PictureDictionary: PartComponent<'picture-dictionary', 'div', { fill?: Parameters<typeof fill>[1], choose?: Parameters<typeof choose>[1] }>;
 /** what holds head and list */
 export declare const PictureDictionaryBox: PartElementComponent<'picture-dictionary', 'div'>;
 /** what stays when the list scrolls. In a page that scrolls it stays at --finder-top, for a bar of the site */

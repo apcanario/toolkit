@@ -84,18 +84,22 @@ export const shows = (show, hide = el => el.close()) => (el, on) => {
   if (on) show(el, at === body ? null : at); else hide(el);
 };
 
-/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. calls: the functions of its script that are props of it, fill={data} for fill(element, data). */
-export function element(name, tag, fixed, calls = {}) {
+/** A component for one element. name: as React shows it. tag: what it is when you do not say `as`. fixed: the attributes that it always has. calls: the functions of its script that are props of it, fill={data} for fill(element, data). told: which of them get what the event says, { seek: 'words' }. */
+export function element(name, tag, fixed, calls = {}, told = {}) {
   const names = Object.keys(calls);
   const Element = forwardRef(function Part({ as = tag, children, onPartchange, ...props }, ref) {
-    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({});
+    const at = useRef(null), hears = useRef(onPartchange), known = useRef(null), [place, setPlace] = useState(null), writes = useRef(false), gave = useRef({}), kept = useRef({}), heard = useRef({}), marksNow = useRef(null);
     const gives = {};
     for (const one of names) { gives[one] = props[one]; delete props[one]; }
     useImperativeHandle(ref, () => at.current, [as]);
     useCommit(() => { hears.current = onPartchange; });
     useCommit(() => {
-      const el = at.current, hear = e => hears.current?.(e);
-      const typed = e => { if (e.target !== el) return; const now = stateOf(el); if (writes.current && !e.isTrusted && now !== known.current) forget(el); known.current = now; };
+      const el = at.current, hear = e => {
+        for (const [n, is] of Object.entries(told)) if (e.target === el && e.detail?.[is] !== undefined) heard.current[n] = e.detail[is];
+        hears.current?.(e);
+        if (e.defaultPrevented) heard.current = {}; // it stays as it was
+      };
+      const typed = e => { if (e.target !== el) return; const now = `${stateOf(el)}${JSON.stringify(marksNow.current)}`; if (writes.current && !e.isTrusted && now !== known.current) forget(el); known.current = now; };
       ease(el.parentNode);
       ease(el);
       el.addEventListener('partchange', hear);
@@ -107,17 +111,27 @@ export function element(name, tag, fixed, calls = {}) {
     useCommit(() => {
       const { el, now = {} } = gave.current, fresh = el !== at.current, due = names.filter(n => gives[n] !== undefined && (fresh || !(n in now) || !same(now[n], gives[n])));
       gave.current = { el: at.current, now: gives };
+      // what comes back is what the component said a moment ago: it has it, and a person can be further by now, as with one more space in a search
+      for (const n of [...due]) if (n in heard.current && !fresh && same(heard.current[n], gives[n])) due.splice(due.indexOf(n), 1); else delete heard.current[n];
       // after start(), as on a page without React
       if (due.length) queueMicrotask(() => { const { el: here, now: newest } = gave.current; if (here?.isConnected) for (const n of due) if (newest[n] !== undefined) calls[n](here, lasting(newest[n], () => gave.current.now[n])); });
     });
     useCommit(() => {
       const el = at.current;
-      if (!isField(el)) return;
-      const now = stateOf(el), was = known.current;
+      // the attributes of the contract: the library looks by itself at those that change often, and here it is told of the others
+      const now = `${isField(el) ? stateOf(el) : ''}${JSON.stringify(marks)}`, was = known.current;
       known.current = now;
       if (was !== null && was !== now) tell(el);
     });
-    const own = { ...fixed, ...given(props), ref: at };
+    const own = { ...fixed, ...given(props), ref: at }, marks = Object.entries(own).filter(([n]) => n.startsWith('data-'));
+    useCommit(() => { marksNow.current = marks; });
+    // React writes the type and the name of an input again each time that it is drawn. The library changes them (a password that is shown), so what it wrote stays until the app says another one
+    if (as === 'input') for (const n of ['type', 'name']) {
+      const said = own[n], here = at.current;
+      if (here && kept.current.el === here && kept.current[n] === said) own[n] = here.getAttribute(n) ?? undefined;
+    }
+    const { type: typeSaid, name: nameSaid } = { ...fixed, ...props };
+    useCommit(() => { kept.current = { el: at.current, type: typeSaid, name: nameSaid }; });
     if (FIELDS.includes(as) && (props.value ?? props.checked) !== undefined) { own.onChange ??= props.onInput ? undefined : silent; writes.current = !!props.onChange; }
     // what is in a template stands beside the page, in its `content`: there the library takes a copy of it. A server draws it empty
     return createElement(as, own, as === 'template' ? place && createPortal(children, place) : joined(children));
