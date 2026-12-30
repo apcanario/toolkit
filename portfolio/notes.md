@@ -820,6 +820,7 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 ### TK-33: a red test that was repaired before its row began
 - **Changed:** no part and no test.
 - **Decision:** `ui/tests/steady.ts` of TK-41 stays as it is, and the limit of 100 ms too. Lost: a second judge for this test alone.
+- **Cause:** probably one stall of the machine in the one measure of the old test; a runner that is slow for the whole run is the other possible cause. Another worker counted in the logs of GitHub 26 of 96 runs since TK-41 with a first measure over 100 ms, the fixed work at 80 to 109 ms (52 is normal), none red.
 - **Numbers:** in `CHANGELOG.md`, TK-33. A planted stall made the old test red in 10 of 10 and today's in 0 of 10. 100 ms more in the component was red in 39 of 40 runs, 150 ms more in 20 of 20.
 - **Went wrong:** the row was written from a red of 28 December and did not say that the test had changed since.
 - **Picture:** none, for nothing that a person sees changed.
