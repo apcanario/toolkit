@@ -1,5 +1,11 @@
 # Next
 
+**The test of 500 answers in `multiselect` (2026-12-30, step TK-33):** its repair came with TK-41; no code changed. Numbers in the changelog.
+- **Waits for Pedro:** the merge.
+- Backlog, tests with a fixed limit in ms and no measure of the runner: `ui/tests/lib-plan.spec.ts:352` (16 ms, the middle of 20); `ui/tests/lib-text-editor.spec.ts:176` (40 ms between two times); `ui/tests/lib-work-table.spec.ts:130` (2000 ms, the middle of five).
+- Backlog, the same for times of an animation or of a whole command: `ui/tests/lib-sphere-arcs.spec.ts:79`, `ui/tests/lib-sphere-swap.spec.ts:45`, `guard/test_guard.py` (lines 156, 227, 408), `narrative/test_narrative.py:653`, `template/test_template.py:769`.
+- Backlog: `ui/tests/lib-facets.spec.ts:200` and `ui/tests/lib-glossary.spec.ts:187` measure the runner but take no second look, as the swaps did before TK-32. None of this list was changed: none is the same small change as a call of `steady()`, or it has a wide limit.
+
 **One-time code, skip link, menu bar (2026-12-29, step AR-28):** three new components in four themes. What was decided and what lost: `docs/plans/ar-28/README.md`. No version.
 - **Waits for Pedro:** the merge, and a look at `docs/plans/ar-28/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
 - **Next of AR-24.9:** coloured code, layout, chat. The ten other themes draw the three from their values when the board knows them.

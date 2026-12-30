@@ -817,6 +817,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the slow look planted for the proof was at first too small and came only to the limit; a fresh reviewer saw it. The first two rules were wrong. The first kept "more than three looks over is red with no second look", and a machine that was slow for some seconds had seven over. The second asked every look again, and was red in 4 of 30 runs, two of them for a look that was well the first time. A fresh reviewer found that the second look was on a warm page, and that a rounding was lost, which made the limit half a millisecond wider.
 - **Picture:** none, for nothing that a person sees changed.
 
+### TK-33: a red test that was repaired before its row began
+- **Changed:** no part and no test.
+- **Decision:** `ui/tests/steady.ts` of TK-41 stays as it is, and the limit of 100 ms too. Lost: a second judge for this test alone.
+- **Numbers:** in `CHANGELOG.md`, TK-33. A planted stall made the old test red in 10 of 10 and today's in 0 of 10. 100 ms more in the component was red in 39 of 40 runs, 150 ms more in 20 of 20.
+- **Went wrong:** the row was written from a red of 28 December and did not say that the test had changed since.
+- **Picture:** none, for nothing that a person sees changed.
+
 ### TK-34: a box opened again before the browser has told of the first time
 - **Changed:** `time-field`, `date-range`, `pick-in-levels`. Opened again at once, the box comes in at the value just taken, and the focus does not jump from the button back to the field.
 - **Decision:** what belongs to the time before is cleared as the box opens. Lost: to wait in the test until `toggle` has come, for a person on a slow machine has the same fault; and one function for the three in `hang.js`, for it is one line in each.
