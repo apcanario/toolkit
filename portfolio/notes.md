@@ -1188,7 +1188,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
 - **Picture:** none, for nothing on a page changed.
 
-
+### AR-22.2: the three that everybody uses first, and ten more
+- **Changed:** `button`, `sheet`, `tabs` and ten more components have one markup and a drawing in the base. Four themes had drawn each of them by hand, with their own boxes, pictures and classes; now their theme file says what is theirs.
+- **Decision:** the character stays where a line of CSS can say it: the red point of rcl, the lit rim of esc, the letters A and B and the orange of portfolio, the dark windows and lamps of grv. Lost: the globe, the contour land, the notes and the small calendars, for each needed markup that only one theme understood.
+- **Decision:** the tabs stand over their panel in each theme. Lost: the row at the foot, which three of the four had; a page cannot follow a theme there without a box round both.
+- **Numbers:** 1,272 pairs of pictures before and after, none equal (`docs/plans/ar-22/same-2.json`). In 14 themes the same page holds all 13 (`ui/tests/lib-example.spec.ts`). Twelve faults that the front check had known since December in the four themes are gone from `ui/front-known.json`.
+- **Went wrong:** `max(44px, min-content)` is no CSS, and the browser drops the whole line in silence. The words of a choice ran out of their cells in the small tile, and the front check found it. An old page of a plan had shown strips in the place of fields for days, and nobody had looked. A fresh reviewer put a switch into the panel of tabs in grv and could not read it, 1.1 to 1, and saw with forced colours no open tab in two themes; both have a test now. The travelling point of a busy button moved with `left`, and the browser counted it as a page that jumps; it is painted now.
+- **Picture:** `docs/plans/ar-22/2-esc-light.jpg`, `docs/plans/ar-22/2-portfolio-light.jpg`, `docs/plans/ar-22/2-grv-light.jpg`, `docs/plans/ar-22/2-open-after.jpg`
 
 ### AR-24.2: the app gives the words, the component writes the rest
 - **Changed:** `dialog`, `combobox` and `breadcrumbs` have a function `make(words)`. A question with a title, a text and two buttons stands in an empty page from one line of script.
