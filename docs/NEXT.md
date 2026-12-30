@@ -2,7 +2,7 @@
 
 **Layout and the text of a page (2026-12-30, step AR-32):** `stack`, `grid` and `prose`, CSS alone. `docs/plans/ar-32/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
-- **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there.
+- **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
 
 **The 21 instruments of part 3 in the base (2026-12-30, step AR-22.3):** each has one markup and a drawing in `ui/lib/draw/`, and 14 themes draw them. `docs/plans/ar-22/README.md`, "Part 3", says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/3-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.

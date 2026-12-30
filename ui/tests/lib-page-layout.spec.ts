@@ -133,14 +133,16 @@ test('what stands over the page keeps its own margins in each of the three', asy
 });
 /** The real markup of each part and each of its forms, and the layout of each: a component that is added comes into this with no line here. */
 const LIB_DIR = new URL('../lib/', import.meta.url);
-const REAL = readdirSync(new URL('parts/', LIB_DIR)).filter(f => f.endsWith('.html') && !f.includes('.bad-')).sort();
-const LAYOUTS = () => ['lib.css', ...readdirSync(LIB_DIR).filter(f => f.endsWith('.css') && f !== 'lib.css').sort()].map(f => readFileSync(new URL(f, LIB_DIR), 'utf8')).join('\n');
+const FOLDERS = ['parts/', 'instruments/'], of = (dir: string, kind: string) => readdirSync(new URL(dir, LIB_DIR)).filter(f => f.endsWith(kind) && !f.includes('.bad-')).sort().map(f => dir + f);
+const REAL = FOLDERS.flatMap(dir => of(dir, '.html'));
+const LAYOUTS = () => ['lib.css', ...of('./', '.css').filter(f => f !== './lib.css'), ...of('instruments/', '.css')].map(f => readFileSync(new URL(f, LIB_DIR), 'utf8')).join('\n');
 test('no component that does not ask its content how wide it is gets narrow in a stack or a grid: all of them, with their real markup', async ({ page }) => {
   const ways = { block: 'div', row: 'div data-part="stack" data-el="stack" data-way="row"', start: 'div data-part="stack" data-el="stack" data-align="start"', grid: 'div data-part="grid" data-el="grid"', inner: 'div data-part="stack" data-el="stack" data-way="row"' };
-  const html = REAL.map(f => Object.entries(ways).map(([way, open]) => `<${open} class="box" data-of="${f}" data-in="${way}">${way === 'inner' ? '<div data-part="stack" data-el="stack">' : ''}${readFileSync(new URL(`parts/${f}`, LIB_DIR), 'utf8')}${way === 'inner' ? '</div>' : ''}</div>`).join('')).join('');
+  const html = REAL.map(f => Object.entries(ways).map(([way, open]) => `<${open} class="box" data-of="${f}" data-in="${way}">${way === 'inner' ? '<div data-part="stack" data-el="stack">' : ''}${readFileSync(new URL(f, LIB_DIR), 'utf8')}${way === 'inner' ? '</div>' : ''}</div>`).join('')).join('');
   await page.setContent(`<style>${LAYOUTS()}\n${drawn(PARTS)} body { margin: 0; font: 14px/1.2 Arial } .box { width: 600px } .box[data-in="grid"] { width: 300px }</style>${html}`);
   const found = await page.evaluate(() => {
-    const sized = (e: Element) => [e, ...e.querySelectorAll('*')].some(x => { const s = getComputedStyle(x); return s.containerType !== 'normal' || /inline-size|size|strict/.test(s.contain); });
+    // (what lies over its box says nothing of its width anyway, and a box that an example makes a size container by its own style is the app's: the limit in the guide)
+    const sized = (e: Element) => !(e as HTMLElement).style.containerType && [e, ...e.querySelectorAll('*')].some(x => { const s = getComputedStyle(x); return !['absolute', 'fixed'].includes(s.position) && (s.containerType !== 'normal' || /inline-size|size|strict/.test(s.contain)); });
     const kids = (box: Element) => [...((box as HTMLElement).dataset.in === 'inner' ? box.firstElementChild! : box).children].filter(e => !e.matches('dialog, [popover], script, template') && !['fixed', 'absolute'].includes(getComputedStyle(e).position) && getComputedStyle(e).display !== 'none');
     const out: string[] = []; let asked = 0;
     for (const box of document.querySelectorAll('.box:not([data-in="block"])')) {
