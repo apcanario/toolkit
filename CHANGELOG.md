@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
+AR-30 · 2026-12-30 · 00:20 to @@END@@ UTC · @@DUR@@
+- **A place for art in each component.** A theme names the components in `--a-art`, and `core.js` puts one `<i data-art>` into each. The theme fills it with CSS or with its `draw.js`. It is inert, takes no room and lies behind the words. An app writes nothing for it, and a theme that asks for none gets no element.
+- **Names for a voice,** each with today's drawing as its default: the width, height, shape, letters and sign of the main button; the size of the title of a page and of an error page; three arrangements of title and key in a sheet; the head and the keys of a dialog and a panel.
+- **The check of the layout** says what can break and why, in `ui/theme_check.py`: reach, the order of reading, words that are cut. A size, a place or a space in a theme is not red any more. The limits of the front check for reach and contrast are as they were.
+- **`take.py --look ./my-look`** takes a theme from a folder of a person into an app, with its `draw.js`.
+- **The documentation:** "A wild theme, with no markup" in `ui/docs/pages/make-a-look.md`, with one worked example that `ui/tests/lib-art.spec.ts` takes out of the page and runs.
+- **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
+
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
 AR-22.2 · 2026-12-29 · 20:59 to 00:11 UTC (30 December) · 3 h 12 min
 - **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.

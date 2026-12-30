@@ -136,7 +136,7 @@ class Good(WithServer):
         self.assertEqual(sorted(lock["files"]), sorted(names))
         self.assertEqual((lock["tag"], lock["repo"], lock["path"]), (ONE, "apcanario/toolkit", "ui/lib"))
         self.assertRegex(lock["commit"], r"^[0-9a-f]{40}$")
-        self.assertEqual(sorted({p.split("/", 2)[2] for p in Server.asked}), sorted(["ui/files.json", "LICENSE", *(f"ui/lib/{n}" for n in names[:7]), *(f"ui/lib/parts/{n}" for n in names[7:-1])]), "it asks for the list and for these files, and for nothing else")
+        self.assertEqual(sorted({p.split("/", 2)[2] for p in Server.asked}), sorted(["ui/files.json", "LICENSE", *(f"ui/lib/{n}" for n in names[:9]), *(f"ui/lib/parts/{n}" for n in names[9:-1])]), "it asks for the list and for these files, and for nothing else")
         self.assertIn(ONE, self.ok("sheet", "--into", "lib"), "the tag of the lock")
         self.assertTrue((self.app / "lib/tabs.js").exists() and (self.app / "lib/sheet.js").exists())
         self.ok("--tag", TWO, "--into", "lib")
