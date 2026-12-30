@@ -139,3 +139,4 @@
 [data-part="thread"] { --a-size-place: calc(26px - 7px * var(--a-dense)); --a-weight-head: 200; }
 :is([data-part="trail-reader"], [data-el="stage"]:has(> [data-part="trail-reader"])) { --a-size-large: calc(36px - 12px * var(--a-dense)); --a-weight-head: 200; --a-size-row: calc(18px - 4px * var(--a-dense)); --a-weight-row: calc(300 + 100 * var(--a-dense)); }
 /* layout: the number has no box, so its digits begin at the edge */ [data-part="dial"][data-form="number"] [data-el="input"] { padding-inline-start: 0; }
+/* red ink cannot be read, so where one is has its red under the word, as before */ [data-part="ladder"] [data-is="now"] > details > summary > [data-state] { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
