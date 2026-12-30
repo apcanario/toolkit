@@ -5,6 +5,7 @@
 - **Next rows:** AR-25.2 the short code and `take.py --theme`, AR-25.3 one command for a project, AR-25.4 the way of a person beside shadcn, AR-25.5 by npm, after AR-24.4.
 - **Backlog, a find:** `own.json` of the page is large, for it has the CSS and the scripts of all components. The page could load a group when it is chosen.
 - **Backlog, a find:** `handles`, `stage` and `doors` are as high as a part of the window, also in a small box of a page.
+- **Backlog, a find:** the first view of the page has nothing for axe. Four of its groups have some findings, for example demos of a search and of two navigations with the same name, a heading that leaves out a level, and attributes that a button may not have (Reading and media, 8). Are the last ones in the components, or only here?
 - Not seen: `ui.shadcn.com` is closed for the session; a real phone; Safari and Firefox.
 
 **The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.

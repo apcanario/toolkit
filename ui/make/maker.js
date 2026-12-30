@@ -46,8 +46,14 @@ function showOwn(made) {
     host.still.textContent = text;
     host.stop?.();
     const html = together(look, forms);
-    host.page.innerHTML = forms.map((f, i) => `<section data-form="${f}" aria-label="${upper(f.replaceAll('-', ' '))}">${look.forms[f].played ? `<div class="room">${html[i]}</div>` : html[i]}</section>`).join('');
+    host.page.innerHTML = forms.map((f, i) => `<section role="group" data-form="${f}" aria-label="${upper(f.replaceAll('-', ' '))}">${look.forms[f].played ? `<div class="room">${html[i]}</div>` : html[i]}</section>`).join('');
     host.stop = run(host.root);
+    // each place that a screen reader lists stands here two times, so its name says which one it is
+    host.page.append(make('span', { id: 'k-mode', hidden: true, textContent: upper(mode) }));
+    for (const el of host.page.querySelectorAll('[role="region"], section:not([role]), nav, aside, header, footer, main, form, search, [role="navigation"], [role="complementary"], [role="search"]')) {
+      if (el.hasAttribute('aria-labelledby')) el.setAttribute('aria-labelledby', `${el.getAttribute('aria-labelledby')} k-mode`);
+      else if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', `${el.getAttribute('aria-label')}, ${mode}`);
+    }
   }
   drawnFor = key; shown = 'own'; document.documentElement.dataset.kit = write(kit);
 }
