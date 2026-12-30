@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/message-list.css">
+
+<div data-part="message-list" data-el="message-list">
+<div data-el="log" role="log" aria-live="off" aria-label="Order 1042">
+<ol data-el="list" role="list">
+<li data-el="message"><p data-el="head"><span data-el="by">System</span> <time datetime="2026-12-23T09:00">23 December</time></p><p data-el="words">The order was made.</p></li>
+<li data-el="message"><p data-el="head"><span data-el="by">System</span> <time datetime="2026-12-24T06:00">24 December</time></p><p data-el="words">The order left the shop.</p></li>
+</ol></div>
+<button type="button" data-el="more" hidden>New messages</button>
+<p data-el="said" role="status"></p>
+</div>
+
+<script type="module">
+import './lib/message-list.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

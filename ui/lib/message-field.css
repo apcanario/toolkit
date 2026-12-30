@@ -1,0 +1,7 @@
+/* The layout of the field for a message, one for all looks: its name, then the field with the button at its end, on the line of the last words, then a hint. With no room the button goes under the field.
+   A look gives the most height: --message-field-high. No colour, no gap. :where() has no weight, so one class of a look wins. */
+:where([data-part="message-field"]) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; --message-field-high: 10.5em; }
+:where([data-part="message-field"] > [data-el="box"]) { display: flex; flex-wrap: wrap; align-items: flex-end; min-width: 0; }
+:where([data-part="message-field"] [data-el="field"]) { box-sizing: border-box; flex: 1 1 12em; min-width: 0; width: 0; max-height: var(--message-field-high); resize: none; overflow-y: auto; }
+:where([data-part="message-field"] [data-el="send"]) { flex: none; margin-inline-start: auto; }
+:where([data-part="message-field"] :is([data-el="label"], [data-el="hint"])) { margin: 0; min-width: 0; }

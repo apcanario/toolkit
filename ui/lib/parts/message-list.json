@@ -1,0 +1,77 @@
+{
+  "part": "message-list",
+  "group": "lists",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui and @ant-design/x have chat components",
+  "elements": {
+    "message-list": "any element; it is the part",
+    "log": "in it: the box that scrolls, with role=\"log\", aria-live=\"off\" and a name (aria-label)",
+    "list": "in the log: an ol with role=\"list\"",
+    "day": "optional: in the list, where a day begins: an li with a time",
+    "message": "in the list: an li for each message, the oldest first. data-mine: it is from the person who reads. data-value: your id for it. data-is: how it stands",
+    "head": "in a message: who and when",
+    "by": "in the head: the name of the writer, also for a message of the reader (\"You\")",
+    "words": "in a message: the text. Write it with textContent",
+    "state": "optional: in a message of the reader: the line with the three words and the button",
+    "sent": "optional: in the state: the words for a message that went out",
+    "waits": "optional: in the state: the words for one that is on its way",
+    "failed": "optional: in the state: the words for one that did not go out. A screen reader hears them",
+    "again": "optional: in the state: a button that sends it again",
+    "more": "a button after the log, hidden: new messages are under what the person reads",
+    "said": "a p with role=\"status\": what a screen reader hears. It is not seen"
+  },
+  "takes": {
+    "data-is": "on a message: \"waits\", \"failed\" or \"grows\". With none it went out",
+    "data-mine": "on a message: it is from the person who reads"
+  },
+  "layout": "message-list.css: the messages one under the other, theirs at the start and mine at the end, in a box that scrolls (--message-list-high)",
+  "states": {
+    "rest": "",
+    "hover": "a button:hover",
+    "focus": "log:focus-visible, a button:focus-visible",
+    "waits": "message[data-is=\"waits\"]",
+    "failed": "message[data-is=\"failed\"]",
+    "grows": "message[data-is=\"grows\"]",
+    "new messages": "more:not([hidden])",
+    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+    "partchange": "{does: \"again\", text, value}: send this message again. The component sets data-is=\"waits\". Set e.detail.until to the promise of your write: it ends in no words, or in \"failed\" when the promise breaks or gives false. With no promise you write data-is yourself"
+  },
+  "types": {
+    "partchange": [
+      "{ does: 'again'; text: string; value?: string; until?: Promise<unknown> }"
+    ]
+  },
+  "keys": {
+    "Tab": "to the list, then to each button in it, then to \"new messages\"",
+    "ArrowUp, ArrowDown, PageUp, PageDown, Home, End": "scroll the list that has the focus (native)",
+    "Enter, Space": "press a button (native)"
+  },
+  "rule": "the messages are in your markup, the oldest first, and you add and change them. The list stays at its end for a person who is at its end, also while a message grows and when a message of their own comes. A person who went up stays where they are, and a key says that there are new messages. A screen reader hears a message of another one when it is there, a growing one one time when it is whole, and that one of theirs did not go out. What you put in before the newest one that was there is older, and is not told; a person who is not at the end keeps what they see. Two or more that come when no known one is left are a history, or a list drawn again, and are not told. A message is known by its node or its data-value. While a person has words marked in the list, it does not move for what grows",
+  "sets": [
+    "tabindex on the log, when it is missing",
+    "the scroll of the log",
+    "hidden on sent, waits, failed, again and more",
+    "dir=\"auto\" on by and words, when it is missing",
+    "aria-busy on a message that grows",
+    "the words of said",
+    "data-is on a message that is sent again, and tabindex on it for the focus"
+  ],
+  "controlled": "the app writes hidden on sent, waits, failed and again, aria-busy and data-is. The component still writes the scroll, hidden on more, and the words of said",
+  "front_draws": [
+    "no box round the list or round a message of another one",
+    "mine told from theirs by its side, its name and a ground",
+    "who and when small over the words",
+    "a day as a quiet line",
+    "failed in more than its colour",
+    "what grows ends in a caret that stands still",
+    "44 px or more for each button, 24 or more when dense",
+    "text at 4.5:1"
+  ],
+  "library_never": [
+    "sends or saves a message",
+    "reads the words of a message as HTML",
+    "writes a time",
+    "takes a message away"
+  ]
+}
