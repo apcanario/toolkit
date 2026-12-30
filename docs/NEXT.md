@@ -4,6 +4,20 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
 - **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there. `python3 docs/plans/ar-21/build-app.py` stops: "rcl: the base is not the same in it".
 
+**Chat parts (2026-12-30, step AR-33):** `message-list` and `message-field`, in four themes. `docs/plans/ar-33/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-33/390.jpg`, `1440.jpg` and `hard.jpg`, and the merge.
+- **AR-24.9:** this was its last slice of this row. The ten other themes draw the two from their values when the board knows them.
+- Backlog, a find: the front check counts a word that a box has scrolled up and out of view as cut, so a component with a log needs a tile that holds all of its example (`height` in `ui/each/message-list.json`).
+- Backlog, a find: a new component that is higher than 200 px needs `tile` in its file of `ui/each/`, and only the board tests say it (`ui/tests/swap-layout.spec.ts`). The front check of one component does not.
+- Backlog, a find: a size that a script sets after a `ResizeObserver` (the height of `message-field`) comes a frame late, and the check measured its words at the old place. `"is": ["fits"]` in the file of the component makes it wait.
+- Backlog: a message with a link or bold words, a menu on a message, and older messages that a list asks for at its start.
+- Not seen: a real phone and its keyboard, Safari, Firefox, a person with a screen reader.
+
+**The browser that does not start (2026-12-30, step TK-63):** the cause of its one red on GitHub is not found, and it is not speed. No code of the command changed. The numbers: the changelog. No version.
+- **Waits for Pedro:** the merge.
+- Backlog, open: why job 163103569742 got code 0 from `one browser of some that does not start` (`ui/tests/front-check-outside.spec.ts`).
+- **When `one browser of some that does not start` is red again:** read `asked` in its log. Only `started`: the command asked for one browser, look at the processors in the line above. `started` two times: the folder `first` was not there for the second one. `refused` and `started` with code 0: the command took a browser that did not start for one that did.
+
 **The 21 instruments of part 3 in the base (2026-12-30, step AR-22.3):** each has one markup and a drawing in `ui/lib/draw/`, and 14 themes draw them. `docs/plans/ar-22/README.md`, "Part 3", says what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/3-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
 - **Next:** part 4 of AR-22: `slider`, `pager` and `card`, the last standard components drawn by hand in the four, and nine instruments with a script.

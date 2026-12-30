@@ -1,0 +1,17 @@
+/* The layout of a list of messages, one for all looks: a box that scrolls, the messages one under the other, theirs at the start and mine at the end, a day in the middle, and the key for new ones over the end of the box.
+   The height: --message-list-high, on the component or on any box round it. No colour, no gap. :where() has no weight, so one class of a look wins. */
+:where([data-part="message-list"]) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+:where([data-part="message-list"] > [data-el="log"]) { max-height: var(--message-list-high, min(75vh, 640px)); overflow-y: auto; overscroll-behavior: contain; }
+:where([data-part="message-list"] [data-el="list"]) { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+:where([data-part="message-list"] [data-el="day"]) { align-self: center; max-width: 100%; }
+:where([data-part="message-list"] [data-el="message"]) { display: flex; flex-direction: column; align-items: flex-start; align-self: flex-start; max-width: min(85%, 68ch); min-width: 0; }
+:where([data-part="message-list"] [data-el="message"][data-mine]) { align-self: flex-end; align-items: flex-end; }
+:where([data-part="message-list"] :is([data-el="head"], [data-el="state"])) { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; max-width: 100%; }
+:where([data-part="message-list"] [data-el="state"]) { align-items: center; }
+/* a long name with no space breaks, too */
+:where([data-part="message-list"] [data-el="by"]) { min-width: 0; overflow-wrap: anywhere; }
+/* the lines that a person made stay, and a long word breaks */
+:where([data-part="message-list"] [data-el="words"]) { margin: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+:where([data-part="message-list"] > [data-el="more"]) { position: absolute; inset-block-end: 8px; justify-self: center; }
+/* heard, and not seen */
+[data-part="message-list"] > [data-el="said"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }

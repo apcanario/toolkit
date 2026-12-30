@@ -11,6 +11,22 @@ AR-32 · 2026-12-30 · 05:26 to 06:50 UTC · 84 min
 - **What the rules cost:** 5, 3 and 20 selectors in the base.
 - **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
 
+## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
+AR-33 · 2026-12-30 · 06:22 to 08:30 UTC · 119 min, no work from 07:14 to 07:23
+- **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.
+- **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
+- **Left out,** for armory has it: a menu on a message, copy, the face of a writer, upload, names with `@`, comments, history.
+- **After a blind review:** a history that comes, or a list drawn again, is read out to nobody; older messages at the top keep the place; the field follows a value that the app writes, after `sync()`; messages that come fast are all heard; the focus stays when a key goes; "New messages" goes when nothing new is left; Arabic runs from the right; a long name breaks.
+- **Tests:** 52 in the browser and 36 planted faults, each found.
+
+## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
+TK-63 · 2026-12-30 · 07:37 to 08:03 UTC · 12 min, no work from 07:48 to 08:02
+- **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).
+- **It is not speed.** The command starts each of its browsers and waits for all of them before the first part is looked at. A second browser that ends after 0, 1 or 15 s gave 2 each time, and 200 runs with 4 side by side and 8 busy loops gave 2 in all. So the command does what TK-57 wrote, and `ui/front-check.mjs` is not changed.
+- **Two things give the red, both made here:** a command that asks for one browser only (`os.cpus()` with one processor), and two browsers that both start. Each gives a whole run and code 0. Nothing shows that one of them was on GitHub.
+- **The test says which.** The made-up browser writes down each call, and the test asks for one that started, one that was refused and the code 2. A red one shows the calls, the processors and the words of the command. It asks more than before, and takes the same time: 50 runs with 8 busy loops, the middle 2.0 s before and 1.9 s now, all green.
+
 ## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
 AR-22.3 · 2026-12-30 · 00:13 to 07:19 UTC · 7 h 6 min (about 1 h of it waits, for TK-59 and AR-31)
 - **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.

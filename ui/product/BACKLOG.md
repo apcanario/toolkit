@@ -13,6 +13,7 @@ What stands between this version and version 1.
 
 ## Faults that are known
 
+- `message-list`: two real messages that come at once into an empty talk count as a history, and a screen reader says neither.
 - With text at 200 % words are cut in some themes in `card`, `dial`, `harmony-pad`, `pager`, `queued-switch`, `slider` and `trail-reader`. Their tile has a fixed size.
 - High contrast was tried in Chromium, and not on a real Windows.
 - `find-all`, `glossary`, `picture-dictionary` and `facets` stop with an error in Safari before 17.4, because they ask for `checkVisibility()`.
