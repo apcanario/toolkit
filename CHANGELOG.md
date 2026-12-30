@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
+TK-63 · 2026-12-30 · 07:37 to 07:46 UTC · 9 min
+- **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).
+- **It is not speed.** The command starts each of its browsers and waits for all of them before the first part is looked at. A second browser that ends after 0, 1 or 15 s gave 2 each time, and 200 runs with 4 side by side and 8 busy loops gave 2 in all. So the command does what TK-57 wrote, and `ui/front-check.mjs` is not changed.
+- **Two things give the red, both made here:** a command that asks for one browser only (`os.cpus()` with one processor), and two browsers that both start. Each gives a whole run and code 0. Nothing shows that one of them was on GitHub.
+- **The test says which.** The made-up browser writes down each call, and the test asks for one that started, one that was refused and the code 2. A red one shows the calls, the processors and the words of the command. It asks more than before, and takes the same time: 50 runs with 8 busy loops, the middle 2.0 s before and 1.9 s now, all green.
+
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
 TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
 - **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
