@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../front-check-instruments.mjs';
 import { runs } from '../touched.mjs';
 import { undrawn } from '../each.mjs';
-import { check, contract, lineFor, sift } from '../front-check.mjs';
+import { asOneStep, check, contract, lineFor, sift } from '../front-check.mjs';
 import { WORDS, report } from '../front-check-report.mjs';
-import { asOneStep, sideBySide } from './front-check/side-by-side';
+import { sideBySide } from './front-check/side-by-side';
 
 const STARTER = fileURLToPath(new URL('../concepts/starter', import.meta.url)), TOOL = fileURLToPath(new URL('../front-check.mjs', import.meta.url)), LIVE = fileURLToPath(new URL('../front-check-live.py', import.meta.url)), FONTS = fileURLToPath(new URL('front-check/reserved', import.meta.url));
 type Change = [file: string, from: string | RegExp | null, to: string]; // from null: a line more, or a new file
