@@ -1,6 +1,8 @@
-<div class="tile">
-  <div data-el="tabs" class="tabs"><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button><button data-el="tab" class="tab"></button></div>
-  <div data-el="panel" class="view"><div class="say"><h3 data-el="title" class="display"></h3><p data-el="text" class="reading"></p></div><i class="pace"><i class="line"><i style="left:4%;width:17%"></i></i><i class="line"><i style="left:25%;width:36%"></i></i><i class="line"><i class="open" style="left:61%;width:14%"></i></i><i class="line"><i style="left:78%;width:20%"></i></i></i></div>
-  <div data-el="panel" class="view"><div class="say"><h3 data-el="title" class="display"></h3><p data-el="text" class="reading"></p></div><i class="pace"><i class="line"><i style="left:0%;width:40%"></i></i><i class="line"><i style="left:14%;width:26%"></i><i class="open" style="left:57%;width:12%"></i></i><i class="line"><i style="left:0%;width:12%"></i><i style="left:28%;width:14%"></i></i><i class="line"><i style="left:71%;width:27%"></i></i></i></div>
-  <div data-el="panel" class="view"><div class="say"><h3 data-el="title" class="display"></h3><p data-el="text" class="reading"></p></div><i class="pace"><i class="line"><i class="open" style="left:0%;width:14%"></i><i style="left:30%;width:22%"></i></i><i class="line"><i style="left:58%;width:18%"></i></i><i class="line"><i style="left:44%;width:9%"></i><i style="left:86%;width:8%"></i></i><i class="line"><i style="left:12%;width:70%"></i></i></i></div>
+<div data-part="tabs" data-el="tabs" aria-label="Views">
+<button type="button" data-el="tab" value="day" aria-controls="view-day" aria-selected="true">Day</button>
+<button type="button" data-el="tab" value="week" aria-controls="view-week">Week</button>
+<button type="button" data-el="tab" value="year" aria-controls="view-year">Year</button>
 </div>
+<div data-el="panel" id="view-day"><h3 data-el="title">Thu 24 Dec</h3><p data-el="text">Stretch, write, run.</p></div>
+<div data-el="panel" id="view-week" hidden><h3 data-el="title">Week 52</h3><p data-el="text">Three days are free.</p></div>
+<div data-el="panel" id="view-year" hidden><h3 data-el="title">2027</h3><p data-el="text">Two trips and one race.</p></div>

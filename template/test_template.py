@@ -573,7 +573,7 @@ class App(Scratch):
         self.assertFalse((self.repo / "www").exists())
         self.assertTrue((self.repo / "android").is_dir())
         self.assertNotIn("dress:", self.read("index.html"))
-        self.assertIn('class="planet"', self.read("index.html"))          # the drawing of rcl
+        self.assertIn('data-sign="play"', self.read("index.html"))         # the one markup, that the base draws in rcl
         self.assertNotIn("www/", self.read("backlog/04-slice-1.md") + self.read("tools/icons.mjs") + self.read("AGENTS.md"))
         kept = json.loads(re.search(r"const FILES = (\[.*?\]);", self.read("dist/sw.js"))[1])
         self.assertIn("'network' === 'cache'", self.read("dist/sw.js"))
