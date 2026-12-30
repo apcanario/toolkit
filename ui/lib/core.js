@@ -8,16 +8,11 @@ const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls',
 const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
-<<<<<<< HEAD
 /** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
-export function define(name, part) { PARTS.set(name, part); }
-=======
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
 export function define(name, part) {
   if (!PARTS.has(name)) for (const join of JOIN) join(part);
   PARTS.set(name, part);
 }
->>>>>>> origin/main
 
 export const all = (el, selector) => [...el.querySelectorAll(selector)];
 // all in el, and el itself
