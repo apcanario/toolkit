@@ -185,6 +185,8 @@ function spread(html, bare) {
     const one = own.content.querySelector(at);
     // the ring of a ball is one, and comes with its ball
     if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue;
+    // the one markup of the base has them all
+    if (own.content.querySelectorAll(at).length > 1) continue;
     const many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
@@ -261,6 +263,8 @@ export const plain = part => whole && !!grid.querySelector(`[data-board-plain] >
 /** Does the base draw this part in this look? Its CSS is in the sheet of the form, for the field is one of the parts that a root can show alone. */
 export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
+/** Of the plain set of a look the rules for these parts, and what is for all, to wear at rest too. */
+const drawingsOf = ({ form }, parts) => pieces.get(form).filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.own ??= sheetOf(one.css));
 /** What needed() says for the root of a change. settled() puts the whole sheets there again. */
 // root -> puts the whole sheets there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
 const partly = new WeakMap();
@@ -268,8 +272,17 @@ function inFrame(root, name, form, shown) {
   partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
   return needed(sheets(name, form), shown);
 }
-/** The sheets of an instrument in a look, or nothing when the look does not draw it. */
-export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
+/** The parts that a script of an instrument makes, as the groups of a filter: they are not in its markup (test_board.py asks the scripts). */
+const BY_SCRIPT = ['choice', 'disclosure'];
+/** The sheets of an instrument in a look, or nothing when the look does not draw it. What the base draws needs its names and the rules of the theme too, and those stand in the plain set.
+    Of the drawings in that set it gets those of the parts that it holds: with all of them, 2,560 rules, a change of look took 40 ms more at CPU 6x with the thread in view. */
+export function worn(name, part) {
+  const front = fronts[name], own = front.worn?.[part];
+  if (!own) return own;
+  if (!placed(name, part) || !front.form) return [PLAYED, ...sheets(name), own];
+  const parts = new Set([part, ...BY_SCRIPT, ...[...front.markup[part].content.querySelectorAll('[data-part]')].map(el => el.dataset.part)]);
+  return [PLAYED, ...sheets(name), ...drawingsOf(front, parts), own];
+}
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;

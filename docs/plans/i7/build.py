@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# a file of the drawing of a look. The four have theirs from the base since AR-22.3, so this page keeps the one by hand
+of = lambda folder, f: own if (own := folder / "instruments" / f).exists() else HERE.parent / "ar-22" / "by-hand" / folder.name / f
 
 
 def other(step: str):
@@ -32,9 +34,9 @@ PARTS = ("sphere", "thread")
 
 
 def cell(folder: Path, part: str, lib: str, tokens: str) -> str:
-    name, own = folder.name, folder / "instruments"
-    styles = tokens + board.small((own / f"{part}.css").read_text("utf-8"))
-    markup = pads.dress((LIB / f"{part}.html").read_text("utf-8"), re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8")))
+    name = folder.name
+    styles = tokens + board.small(of(folder, f"{part}.css").read_text("utf-8"))
+    markup = pads.dress((LIB / f"{part}.html").read_text("utf-8"), re.sub(r"\s*\n\s*", "", of(folder, f"{part}.html").read_text("utf-8")))
     return f'<figure><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}" data-kind="{part}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%;container-type:size}}[hidden]{{display:none!important}}\n{lib}\n{styles}</style>{markup}</template></div></figure>'
 
 
@@ -46,7 +48,7 @@ def page() -> str:
         cells = []
         for path in folders:
             folder = UI / path
-            if not all((folder / "instruments" / f"{p}.css").exists() for p in PARTS):
+            if not all(of(folder, f"{p}.css").exists() for p in PARTS):
                 continue
             css = (folder / "components.css").read_text("utf-8")
             head.append(pan.faces(folder, css))

@@ -19,6 +19,8 @@ spec.loader.exec_module(before)
 pads, pan, board, UI, LIB, LOOKS, WORDS = before.pads, before.pan, before.board, before.UI, before.LIB, before.LOOKS, before.WORDS
 PARTS = [("trail-reader", "Trail reader"), ("find-all", "Find all"), ("cited-answer", "Cited answer"), ("line-in-place", "Line in place"), ("work-steps", "Work steps")]
 WIDE = ("fronts/wado", "fronts/portfolio", "concepts/scifi")  # the looks that show the reader at the side of its list
+# a file of the drawing of a look. The four have theirs from the base since AR-22.3, so this page keeps the one by hand
+of = lambda folder, f: own if (own := folder / "instruments" / f).exists() else HERE.parent / "ar-22" / "by-hand" / folder.name / f
 
 
 def page() -> str:
@@ -30,7 +32,7 @@ def page() -> str:
             folder = UI / path
             name, css = WORDS.get(folder.name, folder.name), (folder / "components.css").read_text("utf-8")
             head.append(pan.faces(folder, css))
-            sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + (folder / "instruments" / "reading.css").read_text("utf-8"))}</style>')
+            sheets.append(f'<style media="not all" data-of="{folder.name}">{board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + of(folder, "reading.css").read_text("utf-8"))}</style>')
             cells.append(f'<article id="{folder.name}" aria-label="{name}"><h3>{name}</h3><div class="row">{"".join(before.host(folder, part, lib, part, title) for part, title in PARTS)}</div></article>')
             jumps.append(f'<option value="{folder.name}">{name}</option>')
         sections.append(f'<section aria-label="{group}"><h2>{group}</h2>{"".join(cells)}</section>')

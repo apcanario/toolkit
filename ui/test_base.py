@@ -29,6 +29,11 @@ class Themes(unittest.TestCase):
             if said:
                 print(f"{f.parent.name}: {len(said)} with a reason")
 
+    def test_a_name_of_the_base_is_given_one_time(self):
+        # two rows that take one name: the later value wins, and the part of the first one is drawn wrong (AR-31: the QR code and the coloured code)
+        names = [p for head, body, before in flat((DRAW / "names.css").read_text("utf-8")) if head == ":root" and "@media" not in bare(before) for p, _ in pairs(body)]
+        self.assertEqual(sorted({p for p in names if names.count(p) > 1}), [])
+
     def test_the_check_says_what_breaks_and_why(self):
         for css, why in (('[data-part="tag"] { pointer-events: none; }', REACH), ('@media (hover: hover) { [data-part="tag"]:hover { display: none !important; } }', REACH), ('[data-part="tag"] { opacity: 0; }', REACH),
                          ('[data-part="sheet"] > [data-el="body"] { order: -1; }', ORDER), ('/* layout: no */ [data-part="tag"] { flex-direction: row-reverse; }', ORDER),
@@ -96,12 +101,13 @@ class Values(unittest.TestCase):
             name, there = "here", {f"ui/{p.relative_to(UI).as_posix()}" for d in ("lib", "concepts", "fronts") for p in (UI / d).rglob("*") if p.is_file()}
             read = staticmethod(lambda n: (UI.parent / n).read_bytes())
         for f in VALUES:
-            got = take.look_of(f.parent.name, ["dial", "form", "pager"], Here)          # an instrument, one of the base, one that the look draws by hand
+            got = take.look_of(f.parent.name, ["radar", "dial", "form", "pager"], Here)          # an instrument that the look draws by hand, one of the base, one more of the base, one that the look draws by hand
             css = got["look/look.css"].decode()
             with self.subTest(theme=f.parent.name):
                 self.assertNotIn(b"data-cell", got["look/markup/form.html"])
                 self.assertIn(b'data-cell="pager"', got["look/markup/pager.html"])
-                self.assertIn(b'data-cell="dial"', got["look/markup/dial.html"])
+                self.assertIn(b'data-cell="radar"', got["look/markup/radar.html"])
+                self.assertNotIn(b"data-cell", got["look/markup/dial.html"])
                 self.assertIn(take.weighed(re.sub(r"var\(--(?!a-)", "var(--theme-", f.read_text("utf-8")), theme=True), css)
 
 

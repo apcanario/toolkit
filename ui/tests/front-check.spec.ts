@@ -56,6 +56,13 @@ test('a look can leave out a part beside the board; one that has it has all its 
   writeFileSync(path, readFileSync(path, 'utf8').replace('<i data-el="box" class="x-box"></i>', ''));
   expect((await check([dir], { parts: ['tick-row'], jobs: 1, browser, modes: ['light'] })).faults.map(short)).toEqual(['missing / tick-row']);
 });
+test('an instrument that the base draws is looked at in a look with a theme, and a switch that waits must look so', async ({ browser }, info) => {
+  const at = (look: string) => check([look], { parts: ['queued-switch', 'step-grid'], jobs: 1, browser, siblings: false, modes: ['light'] });
+  const clean = await at(RCL); expect(clean.parts).toEqual(['step-grid', 'queued-switch']); expect(clean.faults.map(lineFor)).toEqual([]);
+  const dir = join(info.outputDir, 'planted'), path = join(dir, 'theme.css'); cpSync(RCL, dir, { recursive: true });
+  writeFileSync(path, `${readFileSync(path, 'utf8')}\n[data-part="queued-switch"] [data-waiting] [data-lamp]::after { opacity: 0; } [data-part="queued-switch"] [data-waiting] > [data-el="switch"] { border-color: transparent; }\n`);
+  expect((await at(dir)).faults.map(f => `${f.part} ${f.rule}`)).toContain('queued-switch state');
+});
 
 // the parts of a desktop app: the first half of the list. The second one: planted.spec.ts
 plantDesk(0);

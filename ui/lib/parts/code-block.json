@@ -1,0 +1,37 @@
+{
+  "part": "code-block",
+  "group": "reading",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): Web Awesome and shadcn/ui have it. The CSS Custom Highlight API Module Level 1",
+  "elements": {
+    "code-block": "any element round the box, as a figure; it is the part. data-language: what the code is. data-numbers: with a number for each line",
+    "name": "optional: the name of the file or of what is shown",
+    "box": "a native pre with tabindex=\"0\", a role and an aria-label: it scrolls, so it takes the focus",
+    "numbers": "optional: an empty span with aria-hidden=\"true\", first in the box. It is for data-numbers",
+    "text": "a native code in the box: the app writes the code into it as text. It is what a person copies"
+  },
+  "takes": {
+    "data-language": "optional: html, css, js, ts, json or sh (also xml, svg, jsx, tsx, javascript, typescript, jsonc, bash, shell, zsh). Another one, or none, stays plain",
+    "data-numbers": "optional: a number before each line. It needs the element numbers"
+  },
+  "layout": "code-block.css: the box scrolls in both ways and never makes the page wider; the code is not wrapped and runs from left to right in each language",
+  "states": {
+    "rest": "",
+    "focus": "box:focus-visible",
+    "dense": "optional: inside [data-size=\"dense\"]: less room; the letters of the code keep their 14 px"
+  },
+  "events": {},
+  "types": {},
+  "keys": {
+    "Tab": "to the box, and past it",
+    "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "scroll the box that has the focus (native)"
+  },
+  "rule": "the text is never changed: no element is made in it, and a word is marked with a range of the CSS Custom Highlight API, by one of five kinds: comment, string, number, keyword, name. The numbers are drawn from an attribute, so no one copies, finds or hears them. A code of more than 200,000 letters stays plain. With no script, or in a browser with no such API, it is plain and reads as before",
+  "sets": ["data-lines on the element numbers", "ranges in CSS.highlights, under the names a-source-<kind>"],
+  "controlled": "nothing to draw",
+  "front_draws": [
+    "a ground for the box, and each kind of word at 4.5:1 or more on it",
+    "all words plain and readable with forced colours",
+    "a focus mark with 3:1 against the ground"
+  ],
+  "library_never": ["changes the text", "wraps a line", "copies: the part copy does"]
+}

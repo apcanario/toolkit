@@ -13,6 +13,7 @@ The table comes from the guides (`ui/lib/*/<part>.guide.json`), and `docs/plans/
 | looks for one of twenty or more commands of a program, by its kind | menu-bar |
 | comes to a page by keyboard, and wants to be past its links | skip-link |
 | types a short code that came in a message | one-time-code |
+| takes a piece of code or a command into their own program | code-block |
 | does the usual thing with one press, and sees that there are other ways | split-button |
 | does something with one of many things, with the right button of the mouse | right-click |
 | opens a small box beside its button, and goes on with the page | popover |
