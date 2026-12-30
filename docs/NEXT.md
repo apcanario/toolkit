@@ -10,6 +10,11 @@
 - Backlog, a find: a kit of "Make your kit" puts the names of a theme on the cell and not on the page, so `--a-art` is not read there and a kit has no art. No theme asks for any yet.
 - **For a new component:** a rule or a script that counts the children of the component itself leaves out `[data-art]`: `:is(:last-child, :has(+ [data-art]))`.
 
+**`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
+- **Waits for Pedro:** the merge. The branch holds TK-33 (#224) too. An app has the faster rule when it pins a toolkit tag or commit that has it.
+- Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.
+- Not measured: `info.html` of hikite itself and its test on GitHub. That repo is not in this session.
+
 **The test of 500 answers in `multiselect` (2026-12-30, step TK-33):** its repair came with TK-41; no code changed. Numbers in the changelog.
 - **Waits for Pedro:** the merge.
 - Backlog, tests with a fixed limit in ms and no measure of the runner: `ui/tests/lib-plan.spec.ts:352` (16 ms, the middle of 20); `ui/tests/lib-text-editor.spec.ts:176` (40 ms between two times); `ui/tests/lib-work-table.spec.ts:130` (2000 ms, the middle of five); 2 ms for the middle of what the library takes of an event: `ui/tests/lib-pads.spec.ts:292`, `lib-dial.spec.ts:367`, `lib-handpan.spec.ts:178`, `lib-steps.spec.ts:260`, `lib-radar.spec.ts:208`. `lib-plan` looks like an easy call of `steady()`.

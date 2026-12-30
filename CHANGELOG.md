@@ -10,10 +10,15 @@ AR-30 · 2026-12-30 · 00:20 to 04:45 UTC · 4 h 25 min
 - **What it costs an app that uses none of it:** the example app with 21 components and the theme `minimal` loads 1.8 kB more (`gzip -9`, from 119.8 to 121.6 kB of scripts and styles). A theme with art loads `art.js` too, 1.5 kB. Before the code for art had a file of its own it was 2.7 kB for each app, and script, styles and layout of the start took about 0.004 seconds more (99.5 ms and not 95.8, the middle of 12); that time was not taken again.
 - **The pages of the documentation stay under their limits,** 30 and 90 kB: the code for art stood in `core.js`, so each page paid for it one to three times. `foundations.html` came to 29.7 kB and `parts/tabs.html` to 90.5; now they have 29.2 and 89.3 (main: 28.9 and 88.1).
 - **Nothing else moved** (`docs/plans/ar-30/same.mjs`, no tolerance): 336 pictures in the 14 themes, the ten from values alone among them, are the same to the last pixel. So are 144 of a page with the markup of 0.6.0, in six themes. In 130 components with art in each, no element that one sees moves.
-- **A change of theme on the board costs what it cost.** The first form took about 9 % more work for styles there, and GitHub found it: 206 ms with the chart in view, and the limit is 200. The rules for art stand in the fixed sheet of the board now, and no component is asked with `:has()`. Now `grv` takes 196 ms there, and main 197 (GitHub, corrected for the machine).
+- **A change of theme on the board costs what it cost.** The first form took about 9 % more work for styles there, and GitHub found it: 206 ms with the chart in view, and the limit is 200. The rules for art stand in the fixed sheet of the board now, and no component is asked with `:has()`. Now `grv` takes 196 to 204 ms there, and main 197 (GitHub, corrected for the machine); beside each other on one machine the two are the same. The test stands at its limit on main too (TK-59).
 - **A review by a fresh agent** found four errors, all repaired, each with a test: the width that an app gives a main button in a layer of its own, fitted words that shrank for the art, a row that lost its link, and a list with a typing mistake that stopped the page.
 - **A second review,** of that move: if `art.js` does not come the first time, the next look at a component asks again.
 - **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
+
+## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
+TK-60 · 2026-12-30 · 03:19 to 03:49 UTC · 30 min
+- **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
+- **The cause was the compare loop:** each line with each other line, and each close pair with each border line.
 
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
 TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
