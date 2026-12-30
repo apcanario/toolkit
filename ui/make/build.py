@@ -48,6 +48,7 @@ WORDS = {  # the demo of the sheet speaks of the switchboard, and a kit has none
     "This sheet stays open when the look changes. So do the words and the focus.": "Escape, a tap beside the sheet or Done closes it.", ">Next look<": ">Keep it<"}
 ORDER = ["starter", "minimal", "fantasy", "scifi", "tube", "eightbit"]          # then the looks of the apps, by their name
 NOT_GIVEN = {("glossary", "choose"), ("step-grid", "now"), ("stage", "place")}        # these change what is shown already
+THEN = {"feed": "; $.draw(el)", "scenes": "?.run(true)", ("trail-reader", "fill"): "; $.open(el, 'flour', { quiet: true })"}        # what an app does after it: a canvas is drawn, a page is opened
 PLAIN = "div:where([data-cell]:not([data-played]))"
 SHOWN = ["button", "choice", "card", "slider", "tabs", "switch", "field", "checkbox", "sheet", "dial"]            # live on the page, in this order
 FACES = {  # id -> (word, folder, licence, [(weight in the CSS, file)]): the typefaces that are in the library. The page knows how each is used (kit.js)
@@ -233,7 +234,7 @@ def own(names: list[str], known: set[str], source) -> dict:
         group.setdefault(json.loads(text(f"{take.PATH}/{contracts[first]}/{first}.json"))["group"], []).append(f)
     said = json.loads(text(f"{take.PATH}/groups.json"))
     # an instrument has nothing to show before its app gives it something: the small example of its contract
-    given = {p: [[name, code] for name, code in g.items() if (p, name) not in NOT_GIVEN] for p in sorted(contracts) if (g := json.loads(text(f"{take.PATH}/{contracts[p]}/{p}.json")).get("types", {}).get("given"))}
+    given = {p: [f"$.{name}(el, {code}){THEN.get((p, name), THEN.get(name, ''))};" for name, code in g.items() if (p, name) not in NOT_GIVEN] for p in sorted(contracts) if (g := json.loads(text(f"{take.PATH}/{contracts[p]}/{p}.json")).get("types", {}).get("given"))}
     drawn = take.drawings({d for f in forms.values() for d in f["draw"]})
     names_css = text(f"{take.DRAW}/names.css")          # `sizes` and `times`: the letters and the movement of the base, for a person who wants them larger or slower
     return {"name": "own", "line": "Your colours and your typeface, on each component of the library.", "forms": forms, "parts": parts, "given": {p: g for p, g in given.items() if g}, "stage": text("engines/stage/stage.js"), "lib": lib, "scripts": {}, "types": {}, "own": {}, "files": {}, "faces": "", "sheets": [], "base": {},

@@ -23,7 +23,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
-- **"Your own" in "Make your kit":** set your colours, corners, spaces and typeface, and take every component in them. The theme is one file, `look/theme.css`, with its typeface in `look/fonts/`: put another one in its place, and your page stays as it is. <!-- AR-25 · 2026-12-30 · 14:19 to @@ UTC · ## min -->
+- **"Your own" in "Make your kit":** set your colours, corners, spaces and typeface, and take every component in them. The theme is one file, `look/theme.css`, with its typeface in `look/fonts/`: put another one in its place, and your page stays as it is. <!-- AR-25 · 2026-12-30 · 14:19 to 14:45 UTC · 26 min -->
 - **The documentation has an address of its own:** https://armory-kit.com/. An AI reads https://armory-kit.com/llms.txt.
 - **`stack`, `grid` and `prose`:** the layout and the text of a page, with no CSS of your own. `stack` puts things under each other or side by side with the same space between two; `grid` makes as many equal columns as have room; `prose` draws plain headings, paragraphs, lists, a quote, code, small text and links. A native `<hr>` in `stack` or `prose` divides. No script.
 - **`message-list`:** the messages of a talk: who wrote each, when, and how it stands (on its way, not sent with a way to send it again, or still growing). It stays at its end for a person who is at its end, and else a key says that there are new ones. A screen reader hears each new message one time.

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-25: a theme from values alone draws all components (no version)
-AR-25 · 2026-12-30 · 14:19 to @@ UTC · ## min
+AR-25 · 2026-12-30 · 14:19 to 14:45 UTC · 26 min
 - **"Your own" in "Make your kit",** and the page begins with it: a colour, a ground, corners, lines, spaces, letters, a typeface. The base draws each component from these values, and the page shows them by their group, by day and by night. The finished themes are there as before.
 - **The kit has all components,** each with the one markup, no class and no box. `index.html` shows them all, and what gets its data from an app has a small example.
 - **The theme is one file,** `look/theme.css`, with its typeface in `look/fonts/`. Another theme takes its place, and the rest of the kit is the same but for the two texts that tell of it.

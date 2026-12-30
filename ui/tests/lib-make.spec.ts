@@ -372,7 +372,7 @@ test('another look keeps the colour and the effects, and what a drawing cannot c
   await expect(page.getByRole('slider', { name: 'Corner' })).toBeVisible();
 });
 
-for (const [part, look] of [['tabs', 'wado'], ['handpan', 'wado'], ['line-in-place', 'own']]) test(`own-page.html of a kit works from a server: ${part}, ${look}`, async ({ page }) => {
+for (const [part, look] of [['tabs', 'wado'], ['handpan', 'wado'], ['line-in-place', 'own'], ['bloom', 'own']]) test(`own-page.html of a kit works from a server: ${part}, ${look}`, async ({ page }) => {
   const kit = join(tmp, `own-${part}`), types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
   execFileSync('node', [join(MAKE, 'make.mjs'), `look=${look}&tilt=4`, kit, part]);
   const server = createServer((q, r) => { try { const body = readFileSync(join(kit, q.url!)); r.writeHead(200, { 'content-type': types[extname(q.url!)] ?? 'text/plain' }).end(body); } catch { r.writeHead(404).end(); } });
@@ -383,7 +383,7 @@ for (const [part, look] of [['tabs', 'wado'], ['handpan', 'wado'], ['line-in-pla
     await page.goto(`http://127.0.0.1:${(server.address() as { port: number }).port}/own-page.html`);
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
     if (part === 'tabs') { await page.getByRole('tab', { name: 'Week' }).click(); await expect(page.getByText('Three days are free.')).toBeVisible(); }
-    else if (look === 'own') { await expect(page.getByText('The horn is broken.')).toBeVisible(); expect((await page.locator(`[data-part="${part}"]`).boundingBox())!.height).toBeGreaterThan(200); }     // an instrument has a height, and something to show
+    else if (look === 'own') { if (part === 'bloom') expect(await page.locator('canvas').evaluate(c => (c as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data.some(Boolean))).toBe(true); else await expect(page.getByText('The horn is broken.')).toBeVisible(); expect((await page.locator(`[data-part="${part}"]`).boundingBox())!.height).toBeGreaterThan(200); }     // an instrument has a height, and something to show
     else { const field = page.locator('[data-el="field"]').first(); await field.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true, bubbles: true, pointerType: 'touch' }); await expect(field).toHaveAttribute('data-hit'); }
     noise = noise.filter(n => !n.includes('favicon') && !n.includes('404'));
   } finally { server.close(); }
@@ -403,6 +403,8 @@ for (const [mode, kit] of [['light', 'look=own&main=ffd400&lead=main&ground=10&c
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(10500);          // measure() sees what is in the window
   expect(await page.locator('[data-cell]').count()).toBe(forms.length);
+  // each canvas has something on it: the example of its contract is drawn too
+  await expect.poll(() => page.locator('canvas').evaluateAll(all => all.filter(c => { const { width: w, height: h } = c as HTMLCanvasElement; if (!w || !h) return true; const copy = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })!; copy.drawImage(c as HTMLCanvasElement, 0, 0); return !copy.getImageData(0, 0, w, h).data.some(Boolean); }).map(c => c.closest('[data-cell]')!.getAttribute('data-cell')))).toEqual([]);
   const all = await measure(page, eye);
   // a word with no pixel to see: scrolled out of its box, for the ear alone, folded, or the space at the end of a line. In another component it is a word that has the colour of its ground
   expect(all.filter((w: { ratio: number, cell: string }) => !w.ratio && !OUT_OF_SIGHT.has(w.cell)).map((w: { cell: string, text: string }) => `${w.cell} "${w.text}"`)).toEqual([]);

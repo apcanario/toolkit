@@ -89,7 +89,7 @@ export function oneScript(data, parts, look, root = 'document') {
     return `const ${id} = (() => {\n${code.replace(/^export /gm, '')}\nreturn { ${names.join(', ')} };\n})();\n`;
   };
   const worn = formsOf(look, parts).filter(f => look.scripts[f]);
-  const gives = parts.filter(p => look.given?.[p]).map(p => `for (const el of ${root}.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${name(p)}; ${look.given[p].map(([call, value]) => `${name(p)}.${call}(el, ${value});`).join(' ')} }\n`).join('');
+  const gives = parts.filter(p => look.given?.[p]).map(p => `for (const el of ${root}.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${name(p)}; ${look.given[p].map(code => code.replace(/\$\./g, () => `${name(p)}.`)).join(' ')} }\n`).join('');
   return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}${root === 'document' ? '' : 'const stop = '}$core.mount(${root});\n${worn.map(f => {
     const part = look.forms[f].of[0];
     return `for (const el of document.querySelectorAll('[data-cell="${f}"] [data-part="${part}"]')) ${name(part)}.wear(el, $look_${name(f).slice(1)}.look);\n`;
@@ -365,7 +365,7 @@ ${tops.map(([name, of]) => `<h2>${name}</h2>\n<div>\n${of.map(f => `<section dat
 <script type="module">
 ${needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}import { mount } from './lib/core.js';
 ${gives.map(p => `import * as ${p.replaceAll('-', '_')} from './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}mount(document);
-${gives.map(p => `// an example, so that it shows something. Your app gives its own\nfor (const el of document.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${p.replaceAll('-', '_')}; ${look.given[p].map(([call, value]) => `${p.replaceAll('-', '_')}.${call}(el, ${value});`).join(' ')} }\n`).join('')}document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+${gives.map(p => `// an example, so that it shows something. Your app gives its own\nfor (const el of document.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${p.replaceAll('-', '_')}; ${look.given[p].map(code => code.replaceAll('$.', `${p.replaceAll('-', '_')}.`)).join(' ')} }\n`).join('')}document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
 </script>
 </body>
 </html>
