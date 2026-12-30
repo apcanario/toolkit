@@ -1211,8 +1211,8 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
 
 ### TK-58: the tile that only a pull request had
-- **Changed:** the board with fewer tiles, on which a pull request is tested, gives each tile the width that it has on the whole board. In a narrow tile "Open sheet" has 7 px at its sides and not 4, and the words of `choice` and `tabs` are smaller.
+- **Changed:** the board with fewer tiles, on which a pull request is tested, gives each tile the width that it has on the whole board. In a narrow tile "Open sheet" has 7 px at its sides and not 4, and a long word of `choice` or `tabs` has a wider cell than a short one.
 - **Decision:** the width comes from the whole board, for a test should look at a tile that exists. Lost: only to repair the narrow tile, for then the two boards still show different things; and only to keep the widths, for then nobody would see the narrow tile until the day when it is back. So the narrow tile is asked for by itself, on both boards.
 - **Numbers:** the tiles of the whole board, put into 158 px by hand, had the same faults as the smaller board, to a tenth of a pixel; those of the smaller board, given 328 px, had none. 8 of 10 parts red before, 10 of 10 green after (`ui/tests/swap-layout.spec.ts`).
-- **Went wrong:** an earlier step had seen that the smaller board has two tiles in a row, and had let the test allow it. Main was green, for it never had that tile. And the first two repairs of the letters did nothing in portfolio: its theme writes the size on the part, and wins over the sheet of the board.
+- **Went wrong:** an earlier step had seen that the smaller board has two tiles in a row, and had let the test allow it. Main was green, for it never had that tile. And the first repair made the letters 12 px, with all tests of the board green: rcl allows none under 14 px, and the test of that rule never sees a narrow tile. The cells got another width in its place.
 - **Picture:** `docs/plans/tk-58/half-of-a-row.jpg`

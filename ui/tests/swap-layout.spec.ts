@@ -96,6 +96,7 @@ for (const [tenth, looks] of TENTHS.entries()) test(`each width: no horizontal s
       expect(half, `${at}: the small tiles as half of a row`).toEqual(OLD.map(() => HALF[width]));
       await settle(page);
       await ask(`${width} px, half of a row`);
+      expect((await measure(page)).small, `${at}: a small target, half of a row`).toEqual([]);
       await small.evaluateAll((all, alone) => all.forEach((e, i) => e.toggleAttribute('data-board-wide', alone[i])), alone);
     }
     await page.emulateMedia({ reducedMotion: null });
