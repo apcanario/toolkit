@@ -1,6 +1,6 @@
 {
   "part": "code-block",
-  "group": "content",
+  "group": "reading",
   "source": "The comparison with other kits of 28 December 2026 (AR-24.9): Web Awesome and shadcn/ui have it. The CSS Custom Highlight API Module Level 1",
   "elements": {
     "code-block": "any element round the box, as a figure; it is the part. data-language: what the code is. data-numbers: with a number for each line",
