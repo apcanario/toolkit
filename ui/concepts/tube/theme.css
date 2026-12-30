@@ -3,8 +3,6 @@
   --a-ground: var(--glass); --a-over: var(--plate); --a-ink: var(--words); --a-quiet: var(--faint); --a-line: var(--deep); --a-edge: var(--far); --a-control: transparent; --a-field-edge: var(--beam); --a-control-line: 2px; --a-field-line: 2px; --a-quiet-soft: var(--words); --a-weak: 84%; --a-faint-over: color-mix(in srgb, var(--words) 66%, var(--plate));
   --a-accent: var(--main); --a-on-accent: var(--on-main); --a-full: color-mix(in srgb, var(--beam) 30%, var(--glass)); --a-on-full: var(--words); --a-mark: var(--beam); --a-mark-main: var(--on-main); --a-focus: var(--hot); --a-bad: var(--signal);
   --a-font: var(--face); --a-weight: 500; --a-weight-control: 500; --a-weight-head: 300; --a-weight-number: 300; --a-size: calc(14.5px - 2.5px * var(--a-dense)); --a-size-head: calc(27px - 5px * var(--a-dense)); --a-size-number: calc(36px - 8px * var(--a-dense)); --a-track-control: .03em; --a-track-head: 0;
-  /* and each space is a little smaller than in the base */
-  --a-unit: .94px;
   --a-size-small: calc(13px - 1px * var(--a-dense)); --a-size-row: calc(15px - 2px * var(--a-dense));
   /* a row is a frame of wire of its own, with room before the next one */
   --a-row-ink: var(--far); --a-row-edge: 1px; --a-row-line: 0px; --a-rows-gap: 6px; --a-corner-row: 2px; --a-lines-pad: 10px;
