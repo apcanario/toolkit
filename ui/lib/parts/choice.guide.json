@@ -44,7 +44,7 @@
     { "name": "one of three, and some of three", "good": true, "markup": "choice.walk.html", "why": "both kinds on one page: with the first a tap takes the place of the one before, with the second each tap stands for itself" },
     { "name": "on and off as two values", "good": false, "markup": "choice.bad-on-off.html", "why": "one thing that is on or off is a switch: here a person reads three words to learn one" },
     { "name": "a parcel, in a form", "good": true, "markup": "choice.parcel.html", "why": "what is on goes out with the form under its name, and the reset brings the first ones back" },
-    { "name": "some of four sounds, each with a picture", "good": true, "markup": "choice.pictures.html", "why": "equal cells, and a tick on the picture: one sees what is on with no colour" }
+    { "name": "some of three sounds, each with a picture", "good": true, "markup": "choice.pictures.html", "why": "equal cells, and a tick on the picture: one sees what is on with no colour" }
   ],
   "access": [
     "one of many is heard as radio buttons with the name of the group and \"2 of 3\"",

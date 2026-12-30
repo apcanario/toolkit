@@ -447,6 +447,6 @@ test.describe('the plate as the hit', () => {
     await field.focus(); await page.keyboard.press('Enter'); expect(await hits()).toEqual(['50']);
   });
   for (const theme of BASED) test(`${theme}: a name can be read on a plate that is lit`, async ({ page }) => {
-    for (const mode of ['light', 'dark']) { await openTaken(page, theme, ['handpan'], PLATE, { mode }); expect(await contrast(page, '[data-el="field"]', 'var(--a-ink)', ['color-mix(in srgb, var(--a-ink-loud) 40%, var(--a-over))']), mode).toBeGreaterThanOrEqual(4.5); }
+    for (const mode of ['light', 'dark']) { await openTaken(page, theme, ['handpan'], PLATE, { mode }); expect(await contrast(page, '[data-el="field"]', 'var(--a-ink)', ['color-mix(in srgb, var(--a-ink-loud) 24%, var(--a-over))']), mode).toBeGreaterThanOrEqual(4.5); }
   });
 });

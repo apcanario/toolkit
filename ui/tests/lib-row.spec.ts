@@ -8,9 +8,9 @@ test.afterAll(clean);
 
 test('a setting says its value, opens with the keyboard and takes the new one', async ({ page }) => {
   await openTaken(page, 'rcl', PARTS, example('parts/row.settings.html'));
-  const length = page.getByRole('button', { name: 'Length 10 min' }), sign = () => page.locator('#length').evaluate(el => getComputedStyle(el, '::after').content);
+  const length = page.getByRole('button', { name: 'Length 10 min' }), sign = () => page.locator('#length').evaluate(el => getComputedStyle(el, '::after').clipPath);
   await page.keyboard.press('Tab'); await expect(length).toBeFocused();
-  expect(await sign()).toBe('""'); expect(await page.locator('#pace').evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+  expect(await sign()).toContain('polygon'); expect(await page.locator('#pace').evaluate(el => getComputedStyle(el, '::after').clipPath)).toBe('none');
   const rest = await length.evaluate(el => getComputedStyle(el).backgroundColor);
   await page.keyboard.press('Enter'); await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('#length')).toHaveAttribute('aria-expanded', 'true');
@@ -32,6 +32,7 @@ for (const theme of BASED) test(`${theme}: the value is at the end of the line, 
     }));
     const say = `${mode} ${width} ${JSON.stringify(got)}`;
     expect(got.every(g => g.high >= 44 && g.apart >= 4 && g.out < 1 && g.end < 60), say).toBe(true);
+    expect(Math.abs(got[0].end - got[1].end), `${say}: the values end on one line`).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), say).toBeLessThanOrEqual(0);
     if (width === 390) expect((await new AxeBuilder({ page }).analyze()).violations.filter(v => !['page-has-heading-one', 'region'].includes(v.id)).map(v => `${v.id} ${v.nodes[0].html}`)).toEqual([]);
   }

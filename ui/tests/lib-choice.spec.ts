@@ -23,7 +23,7 @@ for (const theme of BASED) test(`${theme}: pictures stand in equal cells, and a 
     await openTaken(page, theme, ['choice'], `<main>${example('parts/choice.pictures.html')}${HARD}</main>`, { mode });
     const got = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-el="item"]')].map(b => { const r = b.getBoundingClientRect(), p = b.querySelector('[data-el="picture"]')!.getBoundingClientRect(), n = b.querySelector('[data-el="name"]')!; return { wide: Math.round(r.width), form: +(p.width / p.height).toFixed(1), in: p.right <= r.right + .5 && n.scrollWidth <= n.clientWidth && n.getBoundingClientRect().bottom <= r.bottom + .5 }; }));
     const say = `${mode} ${width} ${JSON.stringify(got)}`;
-    expect(new Set(got.slice(0, 4).map(g => g.wide)).size, say).toBe(1);
+    expect(new Set(got.slice(0, 3).map(g => g.wide)).size, say).toBe(1);
     expect(got.every(g => g.in && g.form === 1.3 && g.wide >= 88), say).toBe(true);
     if (width === 390) expect((await new AxeBuilder({ page }).analyze()).violations.filter(v => !['page-has-heading-one', 'region'].includes(v.id)).map(v => `${v.id} ${v.nodes[0].html}`)).toEqual([]);
   }
