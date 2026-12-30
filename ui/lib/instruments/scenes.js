@@ -11,7 +11,7 @@ import { plain } from '../draw/scenes-ink.js';
 /** The colours of a canvas in the theme of now, as read() gives them: the ink, the line, what is loud and the ground, each [r, g, b]. */
 export function coloursOf(canvas) {
   const { ink, line, loud, under } = inksOf(canvas), g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
-  return [ink, line, loud, under].map(colour => { g.clearRect(0, 0, 1, 1); g.fillStyle = colour; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); });
+  return [ink, line, loud, under].map(colour => { for (const one of [under, colour]) { g.fillStyle = one; g.fillRect(0, 0, 1, 1); } /* a line can be seen through: on its ground */ return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); });
 }
 const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 

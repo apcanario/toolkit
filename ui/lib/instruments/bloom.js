@@ -8,7 +8,7 @@
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
 import { define, give, isControlled, isOff, named, partOf, send, set } from '../core.js';
 import { noThrow } from '../strokes.js';
-import { redraws } from '../draw/ink.js';
+import { bareOf, redraws } from '../draw/ink.js';
 import { plain } from '../draw/bloom-ink.js';
 import { still } from './frames.js';
 
@@ -40,7 +40,7 @@ export function hit(part, x, y) {
 
 // ---- the drawing: it runs when the app says so, and at no other time ----
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
-export function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
+export function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing and for each touch. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));

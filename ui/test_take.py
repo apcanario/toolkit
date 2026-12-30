@@ -174,6 +174,15 @@ class Take(Clone):
         self.assertIn(b"from '../instruments/touch-pad.js'", look["look/harmony-pad.d.ts"])
         self.assertIn("look/front.d.ts", take.look_of("rstr", ["tabs"], real))
 
+    def test_an_app_that_had_the_script_of_an_instrument_goes_on(self):
+        """The base draws it now: the file stays, and draws nothing. One that never had it gets none."""
+        drawn, there = {"look/markup/radar.html": b"", "look/markup/dial.html": b""}, {f"{take.DRAW}/radar.css"}
+        got = take.quiet({"look/radar.js": "", "look/front.js": "", "core.js": ""}, drawn, there)
+        self.assertEqual(sorted(got), ["look/radar.d.ts", "look/radar.js"])
+        self.assertTrue(got["look/radar.js"].endswith(b"export const look = null;\n"))
+        self.assertEqual(take.quiet({}, drawn, there), {})
+        self.assertEqual(take.quiet({"look/radar.js": ""}, drawn | {"look/radar.js": b"own"}, there), {}, "a look that brings its own keeps it")
+
     def test_a_look_in_a_folder_of_a_person(self):
         """It goes into the app with its drawings, the lock names it from the library on, and one goes back to a look of the library."""
         import shutil

@@ -618,6 +618,21 @@ def unpacked(folder: Path) -> bool:
     return (folder / LIST).is_file() and (folder / "ui" / "front-check.mjs").is_file() and not (folder / ".git").exists()
 
 
+NONE = b"// The base draws this one now, in the colours of the look: lib/draw/. This file is here so that an app that imports it goes on. Copy the markup new, then take out the import and wear().\n"
+
+
+def quiet(old: dict, drawn: dict, there) -> dict[str, bytes]:
+    """The script that a look had for an instrument, when the app has it and the base draws it now: a drawing that is none. A file that is not there would stop the whole script of the app."""
+    out = {}
+    for name in old:
+        form = re.fullmatch(r"look/([\w-]+)\.js", name)
+        if form and name not in drawn and f"look/markup/{form[1]}.html" in drawn and f"{DRAW}/{form[1]}.css" in there:
+            scene = form[1] == "scenes"
+            out[name] = NONE + (b"export const colours = ['--a-ink'];\nexport const scene = () => {};\n" if scene else b"export const look = null;\n")
+            out[name[:-3] + ".d.ts"] = NONE + (b"export declare const colours: string[];\nexport declare const scene: () => void;\n" if scene else b"export declare const look: null;\n")
+    return out
+
+
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
     lock = locked(into)
     old = lock["files"]
@@ -655,6 +670,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
             drawn = look_of(look, parts, own)
             if "look/draw.js" in drawn and places.pop("art.js", None):         # an older version has no art.js
                 drawn["art.js"] = drawing(source.read(f"{PATH}/art.js"), "./look/draw.js")
+            drawn |= quiet(old, drawn, source.there)
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
     new = {n: sha(body) for n, body in bodies.items()}
@@ -707,6 +723,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
             print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
+        if other := [n for n in lock["files"] if re.fullmatch(r"look/[\w-]+\.js", n) and (args.into / n).read_bytes().startswith(NONE)]:
+            print(f"draws nothing any more, for the library draws it: {', '.join(other)}. Copy the markup new, then take out the import and wear()")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0

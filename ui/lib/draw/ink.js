@@ -11,11 +11,13 @@ function themes(again) {
 /** What draws this part when nobody gave it a drawing (wear()): `plain`, that of the theme, or nothing. again(): draw once more, when that of the theme is there. */
 export function drawnBy(part, name, plain, again) {
   const by = getComputedStyle(part).getPropertyValue('--ink').trim();
-  if (!by) { part.querySelector(':scope > canvas[data-ink]')?.remove(); return undefined; }
+  if (!by) { bareOf(part); return undefined; }
   if (by !== 'theme') return plain;
   if (!theirs) { themes(again); return plain; }
   return theirs[name] ?? plain;
 }
+/** Another drawing is put on the part: the canvas of the base goes. */
+export const bareOf = part => part.querySelector(':scope > canvas[data-ink]')?.remove();
 /** again() at each change of the inks of this canvas. */
 export function hears(canvas, again) {
   const was = heard.get(canvas);
@@ -56,9 +58,15 @@ export function redraws(draw) {
   const last = new WeakMap(); // part -> { now, raf, again }
   return (part, name, plain, now) => {
     let one = last.get(part);
-    if (!one) last.set(part, one = { raf: 0, again: () => { one.raf ||= requestAnimationFrame(() => { one.raf = 0; if (part.isConnected) draw(part, one.now); }); } });
+    if (!one) {
+      last.set(part, one = { raf: 0, look: null, wide: part.clientWidth, high: part.clientHeight, again: () => { one.raf ||= requestAnimationFrame(() => { one.raf = 0; if (part.isConnected) draw(part, one.now); }); } });
+      // a new size, and the way back from a tab that was closed: what is not there starts no transition, so a change of look while it was away is not heard
+      new ResizeObserver(() => { const { clientWidth: wide, clientHeight: high } = part; if (wide === one.wide && high === one.high) return; Object.assign(one, { wide, high }); if (wide && high) one.again(); }).observe(part);
+    }
     one.now = now;
     const look = drawnBy(part, name, plain, one.again);
+    if (one.look && look !== one.look) bareOf(part); // the draw.js of the theme came: the picture of the base goes, for that one can have a canvas of its own
+    one.look = look;
     return look?.frame && ((view, still) => look.frame(part, view, still, now, box => pen(part, box, one.again)));
   };
 }

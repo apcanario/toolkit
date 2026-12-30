@@ -4,7 +4,7 @@
 //   import { wear, feed, draw } from './instruments/strip.js'; import { mount } from './core.js'; mount(document);
 //   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 import { all, define, give, isControlled, write } from '../core.js';
-import { redraws } from '../draw/ink.js';
+import { bareOf, redraws } from '../draw/ink.js';
 import { plain } from '../draw/strip-ink.js';
 import { still } from './frames.js';
 
@@ -16,7 +16,7 @@ const looks = new WeakMap(), asks = new WeakMap(), told = new WeakMap();
 /** The system asks for less motion, or the app does (data-still). */
 export const isStill = still;
 /** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
-export function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
+export function wear(part, look) { if (look) bareOf(part); looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
 const based = redraws((part, now) => draw(part, now));
