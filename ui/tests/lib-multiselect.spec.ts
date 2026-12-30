@@ -147,6 +147,7 @@ test('500 answers: a letter, and all of them picked at once, take less than 100 
 });
 test('500 answers: a planted slow letter, one of nine acts, is found, also at the second look', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can be slowed down');
+  test.setTimeout(60_000); // always measured two times: on a slow runner it must end in the judge, not in the clock
   // real work of the browser and no wait by the clock: a slow machine takes longer for it, as for a slow list. SLOW_ROUNDS by hand only: how many lists more are laid for the letter
   const { slow, said } = await timed(page, `const rows = one('[data-el="list"]').innerHTML; root.addEventListener('input', e => { if (e.target.value === '${LETTERS[3]}') for (let i = 0; i < ${process.env.SLOW_ROUNDS ?? 5}; i++) { const twin = document.createElement('div'); twin.innerHTML = rows; document.body.append(twin); void twin.offsetHeight; twin.remove(); } });`);
   console.log(`500 answers, a planted slow letter; ${said}`); expect(slow, said).toEqual([3]);
