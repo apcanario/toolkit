@@ -49,6 +49,8 @@ export function basis(look, parts) {
   const forms = formsOf(look, parts).filter(f => look.base.of?.[f]), own = new Set(forms.flatMap(f => look.base.of[f]));
   return forms.length ? `${look.base.names}${Object.entries(look.base.draw).filter(([name]) => own.has(name)).map(([, css]) => css).join('')}${look.base.theme}` : '';
 }
+/** The parts that the look gives art, at the root of the page: core.js asks there, and in a kit the names of the look stand on the box of a part. */
+export const artOf = (look, parts) => { const names = basis(look, parts) && /--a-art:\s*([^;}]+)/.exec(look.base.theme)?.[1].trim(); return names && names !== 'none' ? `:root { --a-art: ${names}; }\n` : ''; };
 /** The drawing as this kit needs it: with an effect its marks are variables. */
 export const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts) + data.forced; return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
@@ -92,7 +94,7 @@ export function oneScript(data, parts, look) {
 /** A page of one kit with all in it, for the tools (plates.mjs, sweep.mjs) and the tests. */
 export function bare(data, kit, shown = Object.keys(data.parts), css = '') {
   const look = data.looks[kit.look], parts = madeOf(data, shown), forms = formsOf(look, parts).sort((a, b) => look.forms[a].played - look.forms[b].played);
-  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${drawn(data, look, parts, kit)}${effects(kit, look)}
+  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${artOf(look, parts)}${drawn(data, look, parts, kit)}${effects(kit, look)}
 body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; }${css}</style>${forms.map(f => look.forms[f].html).join('')}<script>${oneScript(data, parts, look)}</script>`;
 }
 
@@ -257,7 +259,7 @@ export function files(data, kit, chosen) {
   put('own-page.html', own(kit, made, markup(one), one, needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join(''), worn ? `import { wear } from './lib/instruments/${worn}.js';\nimport { look } from './look/${one}.js';\nwear(document.querySelector('[data-part="${worn}"]'), look);\n` : ''));
   put('parts.js', oneScript(data, parts, look));
   put('DESIGN.md', design(data, kit, look, made, named));
-  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}/* My kit: ${write(kit)} */\n${faceRules(data, look, kit, file => `fonts/${file}`)}${cellOf(data, look, kit)}${values(made)}${drawn(data, look, parts, kit)}${effects(kit, look) ? `/* The effects */\n${effects(kit, look)}\n` : ''}`);
+  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}/* My kit: ${write(kit)} */\n${faceRules(data, look, kit, file => `fonts/${file}`)}${cellOf(data, look, kit)}${values(made)}${artOf(look, parts)}${drawn(data, look, parts, kit)}${effects(kit, look) ? `/* The effects */\n${effects(kit, look)}\n` : ''}`);
   if (kit.tilt) put('look/tilt.js', data.tilt);
   for (const f of forms) put(`look/markup/${f}.html`, markup(f));
   // a script of the look that belongs to no form draws in all of them (the posters of rstr)
