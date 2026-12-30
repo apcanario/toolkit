@@ -1320,4 +1320,4 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Decision:** the folder that each version writes is the site, served as it is. Lost: a build of its own on GitHub, for it would be a second way to make the same pages. And only the site at the root names its address; a copy in another site stays as it was.
 - **Numbers:** a page of a component would have gone from 89 to 90 kB, and the limit is under 90. It is at 89: remarks in the code went out of what is sent (`CHANGELOG.md`, AM-11).
 - **Went wrong:** the first picture had half of a word at the edge of each tile.
-- **Picture:** `ui/docs/link.png`
+- **Picture:** `ui/docs/link.png`, and the page for a wrong address, `docs/plans/am-11/404.jpg`

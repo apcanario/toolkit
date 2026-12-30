@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AM-11: armory at an address of its own, armory-kit.com (no version)
-AM-11 · 2026-12-30 · 11:40 to @@ UTC · @@ min
+AM-11 · 2026-12-30 · 11:40 to 12:00 UTC · 20 min
 - **`SITE` is `https://armory-kit.com/`,** and with it the sentence for an AI on the home, on each component and in the README of armory. The address before, `systems/library/` of the portfolio, stands in no file any more but in old plans. The sentence waits for the yes of its owner.
 - **`write_site(at_root=True)`** (`ui/docs/build.py --at-root`) writes what a site at a root needs: `CNAME`, `sitemap.xml`, `robots.txt`, `404.html`, `link.png`, and in the head of each page its address, a title, a description and a picture for a link, the mark against text and data mining, and the way to the privacy page. `ui/product/build.py` asks for it; a copy in the folder of another site is as before.
 - **`docs/CNAME` comes with each version.** GitHub Pages reads the domain there, and a version writes `docs/` again. A test holds it.

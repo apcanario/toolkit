@@ -455,7 +455,8 @@ for (const path of ['index', 'make-your-kit', 'install', 'parts/tabs', 'parts/re
 test('each page is reached from the home in three taps at 390 px, and the name leads home from each', async ({ page }) => {
   await page.goto(SITE);
   const ways = await page.locator('.side').evaluate(side => [...side.querySelectorAll('a[href]')].map(a => ({ to: a.getAttribute('href')!, taps: a.closest('[data-el="body"]') ? 3 : 2 })));
-  const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html');
+  const all = readdirSync(OUT).filter(f => f.endsWith('.html')).concat(readdirSync(join(OUT, 'parts')).filter(f => f.endsWith('.html')).map(f => `parts/${f}`)).filter(f => f !== 'index.html' && f !== '404.html');
+  expect(ways.filter(w => w.to.endsWith('404.html')), 'the page for a wrong address is in no menu').toEqual([]);
   expect(all.filter(f => !ways.some(w => w.to === f && w.taps <= 3))).toEqual([]);
   // one of each kind, by hand
   for (const [section, name, file] of [['Components', 'Dial', 'parts/dial'], ['Themes', 'Foundations', 'foundations'], ['', 'Changelog', 'changes']]) {
