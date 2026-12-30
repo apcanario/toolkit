@@ -389,8 +389,8 @@ for (const [part, look] of [['tabs', 'wado'], ['handpan', 'wado'], ['line-in-pla
   } finally { server.close(); }
 });
 
-// four components are as high as a part of the window, and this window has them all
-const TALL = 'body { grid-template-columns: repeat(10, 280px) !important; } [data-cell] { contain: layout; } [data-cell]:is([data-cell="doors"], [data-cell="side-nav"], [data-cell="handles"], [data-cell="stage"]) { height: 700px; overflow: hidden; } [data-part="doors"] { height: 680px !important; }';
+// four components are as high as a part of the window, and this window has them all. The table of own-columns is wider than 280 px and scrolls: with two columns each of its words is seen
+const TALL = 'body { grid-template-columns: repeat(10, 280px) !important; } [data-cell="own-columns"] { grid-column: span 2; } [data-cell] { contain: layout; } [data-cell]:is([data-cell="doors"], [data-cell="side-nav"], [data-cell="handles"], [data-cell="stage"]) { height: 700px; overflow: hidden; } [data-part="doors"] { height: 680px !important; }';
 const OUT_OF_SIGHT = new Set(['find-all', 'code-block', 'copy', 'count', 'cut-words', 'grey-forms', 'huge-table', 'message-list', 'person', 'pick-rows', 'picture-row', 'stars', 'table', 'text-editor', 'wide', 'work-table']);
 // the pixels are asked for a word, and for a control in the box of its own. These are for the ear alone (1 px), or their edge is drawn by the box round them, in the colour of the edge that ui/make/colour.js holds at 3:1
 const NOT_BY_ITSELF = /^(count "(3 new|something new|Notices)"|person "(Night Shift|Front Desk)"|bloom "\(range|signature "\(radio|(date|edit-in-place|field-extras|handles|number-drag|number-field|signature|tag-field|time-field) "\((text|number|date|time|password) )/;

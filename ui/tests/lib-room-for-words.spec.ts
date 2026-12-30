@@ -11,7 +11,7 @@ import { longer, misfits } from './fit.ts';
 const UI = new URL('../', import.meta.url).pathname, APP = join(UI, 'example'), KIND: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2' };
 const TAKEN = readFileSync(join(APP, 'README.md'), 'utf8').match(/take\.py ([\w -]+?) --look/)![1].split(' ');
 const THEMES = ['theme.css', 'values.css'].flatMap(file => ['fronts', 'concepts'].flatMap(d => readdirSync(join(UI, d)).filter(n => existsSync(join(UI, d, n, file)))));
-const made: string[] = []; test.afterAll(() => { for (const to of made) rmSync(to, { recursive: true }); });
+const made: string[] = []; test.afterAll(() => { for (const to of made.splice(0)) rmSync(to, { recursive: true }); }); // a worker can come back to this file after it
 async function open(page: Page, theme: string) {
   const lib = mkdtempSync(join(tmpdir(), 'fit-')); made.push(lib); await promisify(execFile)('python3', [join(UI, 'take.py'), ...TAKEN, '--look', theme, '--into', lib]);
   await page.route('http://example.test/**', r => { const path = new URL(r.request().url()).pathname.slice(1) || 'index.html', file = path.startsWith('lib/') ? join(lib, path.slice(4)) : join(APP, path); return existsSync(file) ? r.fulfill({ contentType: KIND[extname(file)] ?? 'text/plain', body: readFileSync(file) }) : r.fulfill({ status: 204 }); });
