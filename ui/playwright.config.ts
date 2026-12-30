@@ -17,7 +17,7 @@ process.env.DOCS_RUN ??= `${Date.now()}-${process.pid}`;
 const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0);
 // Each part is cut by a job of its own. One that cannot read the base would cut another list than the other three, and some tests would be in no part: then it is red, and is run again
 if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
-if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
+if (false && parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) { // HUNT
   // in WebKit the board takes longer, and the first part has the tests with "CPU 6x" after its own (webkit-nightly.yml): about 300 s, of one worker and not of three
   const webkit = !!process.env.UI_WEBKIT, times = JSON.parse(readFileSync(new URL(webkit ? 'tests/times-webkit.json' : 'tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
   // the tests as they are now, asked of Playwright itself (8 seconds): the same command, with no part, that lists them
@@ -31,7 +31,7 @@ export default defineConfig({
   globalSetup: './tests/reached.ts', testDir: 'tests',
   // the night in WebKit has 20 minutes for a part, and on a slow runner two workers were not through by then (run 52603216308). A runner has four cores
   ...process.env.UI_WEBKIT && process.env.CI ? { workers: 3 } : {},
-  testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
+  testMatch: process.env.SHARD ? /board-hunt/ : /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },
     // WebKit on a runner has no graphics card: tests that go through all looks take it 30 to 80 s (docs/plans/tk-50/README.md), so a test may take longer there. One question waits 10 s: a cold board on a busy runner has its look after more than 5
