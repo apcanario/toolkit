@@ -30,6 +30,9 @@
 [data-part="upload"] [data-el="area"] [data-part="file-preview"] { display: contents; } [data-part="upload"] [data-el="area"] [data-el="view"] { grid-area: 1 / 1 / 2 / -1; aspect-ratio: auto; } [data-part="upload"] [data-el="area"] [data-el="text"] { grid-area: 2 / 1; } :where([data-part="upload"] [data-el="area"] [data-el="row"]) > :where(button) { grid-row: 2; }
 [data-part="upload"] [data-el="area"]:has(> [data-el="rows"]:not([hidden])) > [data-el="call"], [data-part="upload"]:has([data-el="area"] > [data-el="rows"]) > [data-part="progress"] > [data-el="label"] { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-part="upload"] > [data-part="progress"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused]) [data-el="bar"][hidden] { display: inline-block !important; visibility: hidden; }
+:where([data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused])) :where([data-el="said"]) { min-height: 1lh; }
+:where([data-part="upload"] [data-el="row"]:has(> [data-el="save"]):not([data-refused])) :where([data-el="value"]):empty::before { content: "\200b"; }
 :host {
 --bg: #efeee9;
 --fg: #101014;
