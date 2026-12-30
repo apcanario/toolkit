@@ -1,0 +1,3 @@
+/* The layout of a menu bar, one for all looks: its names stand in one line, and go on in the next one where there is no room: none is cut and none is away. The place of a menu is that of hang.css. :where() has no weight, so one class of a look wins. */
+:where([data-part="menu-bar"]) { display: flex; flex-wrap: wrap; min-width: 0; }
+:where([data-part="menu-bar"] > [data-el="opener"]) { flex: none; max-width: 100%; }

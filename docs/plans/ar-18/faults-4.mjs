@@ -58,8 +58,8 @@ export const FAULTS = [
   { name: "the button does not say the page", file: "top-bar.js", from: "if (now.textContent !== words) now.textContent = words;", to: "", test: "right at 1440" },
   { name: "the button does not say that its box is closed", file: "top-bar.js", from: "    set(button, 'aria-expanded', box.hasAttribute('popover') && isOpen(box));\n", to: "", test: "right at 1440" },
   { name: "nobody looks when the width changes", file: "top-bar.js", from: "if (one?.isConnected) fit(one);", to: "", test: "right at 1440" },
-  { name: "the link moves no focus", file: "top-bar.js", from: "  goal.focus({ preventScroll: true });", to: "", test: "the first stop" },
-  { name: "the link does not bring the page there", file: "top-bar.js", from: "  goal.scrollIntoView({ block: 'start' });", to: "", test: "the first stop" },
+  { name: "the link moves no focus", file: "skip.js", from: "  goal.focus({ preventScroll: true });", to: "", test: "the first stop" },
+  { name: "the link does not bring the page there", file: "skip.js", from: "  goal.scrollIntoView({ block: 'start' });", to: "", test: "the first stop" },
   { name: "a search opens and one cannot type", file: "top-bar.js", from: "if (field) field.focus({ preventScroll: true });", to: "", test: "by key: a box opens" },
   { name: "a link leaves the box open", file: "top-bar.js", from: "e.target.closest('a[href]')) hide(box);", to: "false) hide(box);", test: "by key: a box opens" },
   { name: "the focus is lost when it folds", file: "top-bar.js", from: "  if (held) {", to: "  if (false) {", test: "when it folds" },
@@ -89,7 +89,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const some = process.argv.slice(2).map(Number), left = FAULTS.map((f, i) => ({ ...f, n: i + 1 })).filter(f => !some.length || some.includes(f.n)), missed = [], UI = fileURLToPath(new URL('../../../ui/', import.meta.url));
   const one = f => new Promise(done => {
     const out = mkdtempSync(join(tmpdir(), 'fault-')), words = f.test.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const p = spawn('npx', ['playwright', 'test', f.file.startsWith('top-bar') ? 'lib-top-bar' : 'lib-multiselect', '--project', 'chromium', '--workers', '1', '--timeout', '15000', '--max-failures', '1', '--output', out, '-g', words], { cwd: UI, env: { ...process.env, FAULT: `4.${f.n}` } });
+    const p = spawn('npx', ['playwright', 'test', /^(top-bar|skip)/.test(f.file) ? 'lib-top-bar' : 'lib-multiselect', '--project', 'chromium', '--workers', '1', '--timeout', '15000', '--max-failures', '1', '--output', out, '-g', words], { cwd: UI, env: { ...process.env, FAULT: `4.${f.n}` } });
     let said = ''; p.stdout.on('data', d => { said += d; });
     p.on('close', code => { rmSync(out, { recursive: true, force: true }); const ok = code === 1 && /\d+ failed/.test(said) && !/finds nothing to change/.test(said); console.log(`${ok ? 'found ' : 'MISSED'} ${f.n} ${f.name}`); if (!ok) missed.push(f.n); done(); });
   });

@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/skip-link.css">
+<link rel="stylesheet" href="./lib/side-nav.css">
+<style>
+[data-part="skip-link"] { padding: 14px 20px; background: #000; color: #fff; }
+.page { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+/* as high as its rows, and not as the window: an example has no window of its own */
+#menu:not([popover]) { height: auto; }
+</style>
+
+<a data-part="skip-link" data-el="skip-link" href="#content">To the orders</a>
+<div class="page">
+<nav data-part="side-nav" data-el="side-nav" id="menu" aria-label="Main">
+<button type="button" data-el="rail" aria-expanded="true"><span data-el="sign" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor"><path d="M3 3.5h14v13H3zM8 3.5v13"/></svg></span> <span data-el="words">Menu</span></button>
+<button type="button" data-el="close">Close</button>
+<ul data-el="list">
+<li data-el="entry"><a data-el="link" href="#today"><span data-el="sign" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor"><path d="M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5"/></svg></span> <span data-el="words">Today</span></a></li>
+<li data-el="entry"><a data-el="link" href="#orders" aria-current="page"><span data-el="sign" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor"><path d="M5 2.5h10v15H5zM8 7h4M8 10h4"/></svg></span> <span data-el="words">Orders</span></a></li>
+</ul>
+</nav>
+<main data-el="content" id="content">
+<h1>Orders</h1>
+<p><a href="#order-114">Order 114, oats</a></p>
+<p><a href="#order-115">Order 115, rye</a></p>
+</main>
+</div>
+
+<script type="module">
+import './lib/skip-link.js';
+import './lib/side-nav.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

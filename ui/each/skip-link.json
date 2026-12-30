@@ -1,0 +1,21 @@
+{
+  "word": "Skip link",
+  "height": 170,
+  "tile": 170,
+  "states": "rest focus pressed dense|hover",
+  "takes": { "skip-link": ["focus", "pressed"] },
+  "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
+  "place": "contain: layout; align-content: end; gap: 12px",
+  "unseen": "[data-part=\"skip-link\"]:not(:focus)",
+  "away": "[data-part=\"skip-link\"]",
+  "search": "skip to content main navigation bypass blocks jump keyboard landmark",
+  "access": { "file": "lib-skip-link", "wcag": "a screen reader hears a link, and axe finds nothing", "keys": {
+      "Tab": "it takes no room, and who goes on with Tab comes to the navigation",
+      "Enter": "with a side-nav and a bar that sticks: over both, past both, and the head of the content is not under the bar"
+    } },
+  "planted": [
+    ["a skip link", ["skip-link"], [], []],
+    ["skip link: no frame when it has the focus, and weak words", ["skip-link"], [["theme.css", null, "[data-part=\"skip-link\"]:focus { color: #999; background: #bbb; }"]], ["contrast / skip-link / focus", "focus / skip-link / dense, focus", "focus / skip-link / focus"]],
+    ["skip link: too small for a finger", ["skip-link"], [["theme.css", null, "[data-part=\"skip-link\"] { min-height: 20px; padding-block: 0; }"]], ["focus / skip-link / dense, focus", "focus / skip-link / focus", "hit size / skip-link / seen"]]
+  ]
+}
