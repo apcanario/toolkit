@@ -22,6 +22,8 @@ So the picture never gets "ready", the compositor asks for it in each frame (tha
 
 **Not known:** which line of Chromium loses the tasks. `cc/raster/categorized_worker_pool.cc` runs them; its source could not be read from the session, and a short search of the web found no report.
 
+**The other form: the script answers, and no frame comes** (eightbit in run 52596840120, and again on main dc6d1f05, job 163149297587). It fits the same fault: the main thread has no next picture to hand over yet, so nothing holds it. A page whose threads for tiles were stopped from outside was in that form, with the same lines of the compositor. No proof, for the logs of eightbit had lost the tiles.
+
 ## The search
 `hunt.mjs`, four at once on a runner of GitHub with Chromium 161. "As the test": the mouse, axe and a new page. An open is one press of the note and the sheet.
 
