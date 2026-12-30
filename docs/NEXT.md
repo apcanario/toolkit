@@ -1,5 +1,12 @@
 # Next
 
+**What esc still lacked (2026-12-30, step TK-66):** a value in `row`, a level in `breath-ring`, the plate as the hit of `handpan`, pictures in `choice`. `docs/plans/tk-66/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/tk-66/before-after.jpg`, `390.jpg` and `1440.jpg`, and the merge.
+- **For esc:** the markup is in `row.settings.html`, `breath-ring.level.html`, `handpan.plate.html` and `choice.pictures.html`. The app was not read here: if its level is another thing than an amount from 0 to 100, say so before it takes the part.
+- **For a test of what an app gets:** `ui/tests/taken.ts` makes a page with `take.py`, and `contrast()` in it paints the names of a theme over each other.
+- Backlog: the board has no tile for the four, so the looks that draw by hand there do not show them.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader.
+
 **The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
 - **Waits for Pedro:** the merge.
 - **For a new test that takes long:** `units` jobs take 7 to 10 minutes. Look at the job times before it goes into one. The job `design` has the rest of the work and no limit.

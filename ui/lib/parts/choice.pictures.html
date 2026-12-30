@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the state and the size. With no theme these lines do */
+[data-el="picture"] { width: 64px; display: block; }
+[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M8 5h1.500v6h-1.500zM16 5h1.500v6h-1.500zM24 5h1.500v6h-1.500zM32 5h1.500v6h-1.500zM12 14h1.500v6h-1.500zM20 14h1.500v6h-1.500zM28 14h1.500v6h-1.500zM8 20h1.500v6h-1.500zM16 20h1.500v6h-1.500zM24 20h1.500v6h-1.500zM32 20h1.500v6h-1.500z"/></svg><span data-el="name">Rain</span></button>
+<button type="button" data-el="item" value="wind"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M6 8h22v1.500h-22zM10 13h24v1.500h-24zM6 18h16v1.500h-16zM14 23h16v1.500h-16z"/></svg><span data-el="name">Wind</span></button>
+<button type="button" data-el="item" value="sea" aria-pressed="true"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M4 16h32v1.500h-32zM4 20h32v1.500h-32zM4 24h32v1.500h-32zM12 5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"/></svg><span data-el="name">Sea</span></button>
+</div>
+<p>2 on</p>
+
+<script type="module">
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+const on = new Set(['rain', 'sea']);
+document.querySelector('[data-part="choice"]').addEventListener('partchange', e => {
+  if (e.detail.on) on.add(e.detail.value); else on.delete(e.detail.value);
+  document.querySelector('p').textContent = `${on.size} on`;
+});
+mount(document);
+</script>

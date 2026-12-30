@@ -6,7 +6,8 @@
     { "say": "some of them can be on at the same time", "seen": "esc index.html: #amb, \"Ambient sounds\", with data-part=\"choice\" and data-many, at 070c8f4" },
     { "say": "a list is made shorter by group, level or form", "seen": "wado-ryu site/index.html: the FilterPill rows of KumiteDrillsLibrary(), where the first pill of a row is \"All\", at 5b5b03a" },
     { "say": "a setting has two values, and each has a name of its own", "seen": "rstr src/app/App.tsx: modeRow, Light or Dark, at 652497f" },
-    { "say": "a form asks for one of a few short values, or for some of them, and sends them", "seen": "docs/plans/ar-17/README.md, the line \"Choice in a row (segmented control)\": its value does not go out with a form" }
+    { "say": "a form asks for one of a few short values, or for some of them, and sends them", "seen": "docs/plans/ar-17/README.md, the line \"Choice in a row (segmented control)\": its value does not go out with a form" },
+    { "say": "some of a few things can be on, and a picture says faster than a word which is which", "seen": "docs/plans/tk-66/README.md, the table \"What there was\": many of many with a picture" }
   ],
   "not_when": [
     { "say": "they stand in a column beside what they are about, and each has a second line", "instead": "list-to-select", "why": "a button of a choice has room for one or two words, and an arrow chooses at once" },
@@ -31,7 +32,8 @@
     "which one is chosen at the start: aria-checked=\"true\", or with data-many aria-pressed=\"true\" on each",
     "data-many on the component, when more than one can be on",
     "what the value does, in the listener of partchange. A tap on the one that is chosen already sends nothing",
-    "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()"
+    "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()",
+    "for pictures: one in each item, before the word, of the same kind; the word stays, for it is the name"
   ],
   "words": [
     "one or two words for a value, of the same kind: \"Low, Mid, High\", and not \"Low, Loud, On\"",
@@ -41,7 +43,8 @@
   "examples": [
     { "name": "one of three, and some of three", "good": true, "markup": "choice.walk.html", "why": "both kinds on one page: with the first a tap takes the place of the one before, with the second each tap stands for itself" },
     { "name": "on and off as two values", "good": false, "markup": "choice.bad-on-off.html", "why": "one thing that is on or off is a switch: here a person reads three words to learn one" },
-    { "name": "a parcel, in a form", "good": true, "markup": "choice.parcel.html", "why": "what is on goes out with the form under its name, and the reset brings the first ones back" }
+    { "name": "a parcel, in a form", "good": true, "markup": "choice.parcel.html", "why": "what is on goes out with the form under its name, and the reset brings the first ones back" },
+    { "name": "some of three sounds, each with a picture", "good": true, "markup": "choice.pictures.html", "why": "equal cells, and a tick on the picture: one sees what is on with no colour" }
   ],
   "access": [
     "one of many is heard as radio buttons with the name of the group and \"2 of 3\"",

@@ -1734,6 +1734,47 @@ import { mount } from &#x27;./lib/core.js&#x27;;
 // a slide types too, nothing takes a digit back, and no form sends the number
 document.querySelector(&#x27;[data-part=&quot;handpan&quot;]&#x27;).addEventListener(&#x27;partchange&#x27;, e =&gt; { document.querySelector(&#x27;output&#x27;).value += e.detail.value; });
 mount(document);
+&lt;/script&gt;</pre></details><details><summary>Good: the plate itself is the hit</summary><p>all of the field is lit to its edge and goes back, so a finger sees what it touched: data-hit-as=&quot;plate&quot; on the component.</p><pre tabindex="0" aria-label="handpan.plate.html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/lib.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/instruments/instruments.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./lib/instruments/handpan.css&quot;&gt;
+
+&lt;div style=&quot;height: 360px&quot;&gt;
+&lt;div data-part=&quot;handpan&quot; data-el=&quot;handpan&quot; data-hit-as=&quot;plate&quot; aria-label=&quot;Handpan, D Kurd&quot;&gt;
+&lt;p data-el=&quot;tuning&quot;&gt;D Kurd&lt;/p&gt;
+&lt;button data-el=&quot;field&quot; data-centre type=&quot;button&quot; value=&quot;50&quot; aria-keyshortcuts=&quot;1&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;D&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;57&quot; aria-keyshortcuts=&quot;2&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;A&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;58&quot; aria-keyshortcuts=&quot;3&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;B♭&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;60&quot; aria-keyshortcuts=&quot;4&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;C&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;62&quot; aria-keyshortcuts=&quot;5&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;D&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;64&quot; aria-keyshortcuts=&quot;6&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;E&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;65&quot; aria-keyshortcuts=&quot;7&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;F&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;67&quot; aria-keyshortcuts=&quot;8&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;G&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;button data-el=&quot;field&quot; type=&quot;button&quot; value=&quot;69&quot; aria-keyshortcuts=&quot;9&quot;&gt;&lt;span data-el=&quot;note&quot;&gt;A&lt;/span&gt;&lt;span data-el=&quot;octave&quot;&gt;4&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+import &#x27;./lib/instruments/handpan.js&#x27;;
+import { mount } from &#x27;./lib/core.js&#x27;;
+
+const pan = document.querySelector(&#x27;[data-part=&quot;handpan&quot;]&#x27;), sound = new AudioContext();
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener(&#x27;pointerup&#x27;, () =&gt; sound.resume());
+pan.addEventListener(&#x27;partchange&#x27;, e =&gt; {
+  sound.resume();
+  const { value, strength } = e.detail, pitch = 440 * 2 ** ((value - 69) / 12), start = sound.currentTime;
+  // three tones over each other, each softer and shorter than the one before: steel that is struck
+  for (const [times, level, seconds] of [[1, 0.3, 3], [2, 0.12, 2], [3, 0.08, 1.2]]) {
+    const tone = new OscillatorNode(sound, { frequency: pitch * times }), fade = new GainNode(sound, { gain: 0 });
+    fade.gain.setValueAtTime(0, start);
+    fade.gain.linearRampToValueAtTime(level * strength, start + 0.005);
+    fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+    tone.connect(fade).connect(sound.destination);
+    tone.start(start);
+    tone.stop(start + seconds);
+  }
+});
+mount(document);
 &lt;/script&gt;</pre></details></section>
 </main>
 <script>
@@ -2174,13 +2215,13 @@ const plain = {
 return { plain };
 })();
 const $handpan_ink = (() => {
-// The default drawing of a hit on a handpan: a ring in the field that gets smaller and goes. Its colours are of draw/handpan.css, so a change of look is seen in it. Less motion: it stands for a moment.
+// The default drawing of a hit on a handpan: a ring in the field that gets smaller and goes. Its colours are of draw/handpan.css, so a change of look is seen in it. Less motion: it stands for a moment. With data-hit-as="plate" on the part the plate itself is lit, and only goes out.
 const moves = new WeakMap();
 const plain = {
   hit(field, note, still) {
     const from = { opacity: 0.35 + 0.65 * note.strength };
     moves.get(field)?.cancel();
-    moves.set(field, field.animate(still ? [from, from] : [{ ...from, scale: 1 }, { opacity: 0, scale: 0.5 }], { pseudoElement: '::after', duration: still ? 260 : 900, easing: 'ease-out' }));
+    moves.set(field, field.animate(still ? [from, from] : [{ ...from, scale: 1 }, { opacity: 0, scale: field.parentElement.dataset.hitAs === 'plate' ? 1 : 0.5 }], { pseudoElement: '::after', duration: still ? 260 : 900, easing: 'ease-out' }));
   },
 };
 /** The pan under the fields holds a finger, so that a slide can begin between two of them. A look by hand has one in its markup. */
