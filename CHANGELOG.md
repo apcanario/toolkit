@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
+AR-32 · 2026-12-30 · @TIME@
+- **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.
+- **`grid`:** as many equal columns as have room, one on a narrow screen. `data-min`, `data-gap`, and `data-wide` on a cell.
+- **`prose`:** the own text of a page by its native elements: headings, paragraphs, lists, a quote, code, small text, links. A component in it keeps its drawing.
+- **The divider** is a native `<hr>` in `stack` or `prose`. Before, `menu`, `toolbar` and `text-editor` had a line of their own, and nothing else had one.
+- **CSS alone, no script.** One new name, `--a-font-source`, with the value that AR-31 gives it.
+- **What the rules cost:** 5, 3 and 19 selectors in the base.
+- **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
+
 ## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
 AR-30 · 2026-12-30 · 00:20 to 04:45 UTC · 4 h 25 min
 - **A place for art in each component.** A theme names the components in `--a-art`, and `art.js` puts one `<i data-art>` into each. `core.js` loads that file when a theme asks for it, and not before. The theme fills it with CSS or with its `draw.js`. It is inert, takes no room and lies behind the words. An app writes nothing for it, and a theme that asks for none gets no element.

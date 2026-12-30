@@ -26,6 +26,9 @@ What stands between this version and version 1.
 
 ## Components
 
+- `grid` with a fixed number of columns.
+- In `prose`: a drawing of a native table, of a definition list and of a picture with words under it.
+- In a row of a `stack` that goes on in a new line, a line between two things can stand at the end of a line.
 - The pages here, the board and the check of a look (`ui/lib/undrawn.json`) say "not drawn yet" for many components in ten themes. `take.py` brings them there, from the values of the theme. The pages are to show them too.
 - `meter` that lies flat, and with a mark for "too loud".
 - One heading for "Answer" in `questions`: in a list of buttons each of them sounds the same.

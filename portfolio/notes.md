@@ -1252,3 +1252,12 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first form stood in `lib.css`, and the front check was red for every theme of the world, for the library has no look there. The builder had not run it; the stranger who made the wild theme did. The same stranger found that the drawing of a sheet covered the window of the large picture.
 - **Went wrong, too:** the code for art stood in the file that each app loads, and the limit for the weight of a page found it. A theme that wants art brings it now; the others load a question.
 - **Picture:** `docs/plans/ar-30/sheet.jpg`, `docs/plans/ar-30/app.jpg`
+
+## 2026-12-30
+
+### AR-32: the layout and the text of a page
+- **Changed:** three components with no script: `stack`, `grid` and `prose`. A page has its headings, lists and columns with no CSS of the app.
+- **Decision:** three and not four: the divider is a native `<hr>`. `prose` draws only what is the page's own text. Lost: rules for each element, which would redraw a title in a card.
+- **Numbers:** 15 tests and 11 of 11 planted faults (`ui/tests/lib-page-layout.spec.ts`, `docs/plans/ar-18/faults-ar32.mjs`); lowest contrast of a text in 14 themes 4.6:1 (`docs/plans/ar-32/pictures.mjs`).
+- **Went wrong:** the first form took the sizes of `h2` and `h3` from the names for titles of a theme. In three themes a third heading was no larger than the text. The pictures script found it; no test did.
+- **Picture:** `docs/plans/ar-32/portfolio.jpg`

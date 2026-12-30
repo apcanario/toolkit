@@ -439,6 +439,9 @@ Ask the question. The first answer is the part at the left.
 | switch-field, switch | Is it saved with a form? | switch-field: nothing happens before Save | switch: at once |
 | switch-field, checkbox | Would one say that it is on? | switch-field: "Messages, on" | checkbox: "I have read it", or some of a list |
 | wide, table | Is it a drawing, with no rows and columns? | wide | table: the head and the names stay in view |
+| stack, grid | Should all columns be as wide as each other? | grid: cells of one kind | stack: each thing as wide as it needs |
+| grid, table | Has a column a name? | table | grid: cards or tiles |
+| stack, prose | Is it running text? | prose | stack: blocks and components |
 
 ## Nothing here for it
 

@@ -47,6 +47,7 @@ const shot = async (url, width, mode, scale = 1) => {
   await page.goto(url);
   await page.evaluate(mode => { document.documentElement.dataset.mode = mode; }, mode);
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(700); // a button goes to the other mode in its own time
   // each kind of text against the ground of the page (or its own, when it has one): the lowest contrast, and the sizes of the headings
   const told = await page.evaluate(() => {
     const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

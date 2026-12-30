@@ -1,5 +1,10 @@
 # Next
 
+**Layout and the text of a page (2026-12-30, step AR-32):** `stack`, `grid` and `prose`, CSS alone. `docs/plans/ar-32/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-32/<theme>.jpg` and `values.jpg`, and the merge.
+- **With AR-31:** both give `--a-font-source` the same value in `draw/names.css`; keep one of the two lines.
+- **Found, and on main before this row too:** `python3 docs/plans/ds-2/build.py` stops: it reads `ui/fronts/esc/markup/`, which is not there.
+
 **A theme can be wild with the one markup (2026-12-30, step AR-30):** a place for art in each component, names for a voice, and a check that says what breaks. `docs/plans/ar-30/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-30/sheet.jpg`, `page.jpg` and `app.jpg`, and the merge.
 - **For AR-29,** the ornaments of rcl, esc, portfolio and grv: `--a-art` at `:root` of `theme.css`, then rules for `[data-art]` or a `draw.js` beside it. The globe and the notes are art of the `sheet`, the dial of esc is art of the button, the wide key of portfolio is `--a-main-...`, its three columns a grid of its own in `--a-sheet-plan`. For this it still has to do two things: the switchboard and the pages of the documentation inline the library and do not take a `draw.js` yet (only `ui/front-check-live.py` does; art by CSS alone works on the switchboard), and `template/tasks.py` does not bring one.
