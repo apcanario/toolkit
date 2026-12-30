@@ -13,6 +13,15 @@
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Windows, Firefox and Edge.
 
+**What a new component brings leaves the two jobs of `design` (2026-12-30, step TK-57):** the front check of 13 looks runs in `units (gate ...)`, the planted faults in `units (ui drift release)`. No version.
+- **Waits for Pedro:** the merge.
+- **Is a job slower, or is its machine?** In the log of `units (design)` the step "the words of each control" is the same work each time, before and after this row: 151 s from its line to the next one is a normal machine, 123 a fast one, 195 a slow one. The three looks are checked before it, by the front check, and that got faster here. `docs/plans/tk-57/README.md` has the table.
+- **For a job that takes in work of another one:** ask if it grows with the components. `python3 docs/plans/tk-57/two_components.py` puts two more into a copy and says what the two jobs of `design` do with them.
+- **To watch:** `units (gate ...)` took 14.5 minutes on a slow machine, and `front` 11.7 of its 12. The next look to leave `front` is `portfolio`, and it needs a job with room.
+- **What still grows with each component:** `ui`, `front` (six visits to a part), `board`, and now `units (ui drift release)` by its planted faults.
+- Backlog, a find: the change of look with the chart in view stands at its limit in `grv`: 201 ms and 200 allowed, on a machine of normal speed (`swap.spec.ts`, job `ui`, first run of #223). TK-49 saw 204 one time. Nothing of this row is in that page.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
 **The board in Safari, and the night in WebKit (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there. **No whole night was green yet:** five of six parts in run 52619420820, and two in the next, on slower machines. Causes, repairs and what is left: `docs/plans/tk-50/README.md`. No version.
 - **Next, row TK-56, a green night** (each red test of run 52622638034, and what is not known: "What is left" in `docs/plans/tk-50/README.md`): a `NORMAL` for WebKit in `swap-judge.ts` (the find below), and a seventh part in `.github/workflows/webkit-nightly.yml`, which a worker may not change. Then look at the two tests of pictures that were red one time.
 - **Pedro said yes to the merge on 30 December,** without a green night. That stays open as TK-56.
