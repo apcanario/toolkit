@@ -1,5 +1,14 @@
 # Next
 
+**All 74 shared components in the base (2026-12-30, step AR-22.4):** the last twelve have one markup, and the base draws the canvases in the names of the theme. `docs/plans/ar-22/README.md`, "Part 4". No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-22/4-<theme>-...jpg`, the list `docs/plans/ar-22/ornaments.md`, and the merge.
+- **AR-22 is done.** The four themes have no folder `markup/` and no folder `instruments/`. The six other looks of the board (`academy`, `ram`, `rdr`, `rlx`, `rstr`, `wado`) still draw by hand there; an app of five of them gets the base from their `values.css`.
+- **For AR-29, the characters of the four looks:** a theme takes an instrument over with `--a-ink-by: theme` and `instruments` in its `draw.js` (`ui/lib/README.md`, "The base"). The old scripts are in `docs/plans/ar-22/by-hand/<theme>/<part>.js`; they need `pen(view)` in place of their own `pen()`.
+- **For who writes a test on the board:** a tile says which look it wears (`data-wears` on its host). A class of a theme is no question any more, for two themes of the base have none.
+- **For who writes a drawing on a canvas:** `transition: ... !important` stands on it, for a page that takes all transitions away would take the news of a change away too.
+- Backlog, finds that were there before: at 320 px a mark of `radar` goes 2 px out of its tile. `docs/plans/ar-21/build-app.py` stops with "the base is not the same in it" on main too, so `docs/plans/ar-21/app.html` is not made anew. The board has no place for a `draw.js` of a theme yet.
+- Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
+
 **The browser that does not start (2026-12-30, step TK-63):** the cause of its one red on GitHub is not found, and it is not speed. No code of the command changed. The numbers: the changelog. No version.
 - **Waits for Pedro:** the merge.
 - Backlog, open: why job 163103569742 got code 0 from `one browser of some that does not start` (`ui/tests/front-check-outside.spec.ts`).

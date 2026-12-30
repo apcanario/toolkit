@@ -121,7 +121,7 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
     if (slowPart) await slowChart(page, PLANTED);
   };
   const look = async () => {
-    if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
+    if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator(dressedIn('handpan'))).toHaveCount(1); }
     else if (seen === 'chart') { await page.locator('#grid [data-cell="chart"]').evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator('#grid [data-cell="chart"] [data-el="frame"]')).toBeInViewport(); await page.waitForTimeout(1500); }
     else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(dressedIn(seen))).toHaveCount(1); await page.waitForTimeout(3500); } // the points of the ball come out first
   };

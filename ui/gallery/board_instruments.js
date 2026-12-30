@@ -135,7 +135,7 @@ if (names.length) {
     if (one.on !== now.theme) {
       // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
       const at = one.box.shadowRoot, focus = at.activeElement;
-      cut(at, [OWN, ...worn(now.theme, one.part), FULL], seen); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
+      cut(at, [OWN, ...worn(now.theme, one.part), FULL], seen); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = one.box.dataset.wears = now.theme;
       if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
     }
     draw(one.cell, now.theme);
