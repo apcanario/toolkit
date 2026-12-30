@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-63: the red test of the browser that does not start says why the next time (no version)
+TK-63 · 2026-12-30 · 07:37 to 08:03 UTC · 12 min, no work from 07:48 to 08:02
+- **The cause of the one red is not found** (pull request 222, job 163103569742: code 0 and not 2, after 12.4 s where a green run takes 1.4 to 2.2 s).
+- **It is not speed.** The command starts each of its browsers and waits for all of them before the first part is looked at. A second browser that ends after 0, 1 or 15 s gave 2 each time, and 200 runs with 4 side by side and 8 busy loops gave 2 in all. So the command does what TK-57 wrote, and `ui/front-check.mjs` is not changed.
+- **Two things give the red, both made here:** a command that asks for one browser only (`os.cpus()` with one processor), and two browsers that both start. Each gives a whole run and code 0. Nothing shows that one of them was on GitHub.
+- **The test says which.** The made-up browser writes down each call, and the test asks for one that started, one that was refused and the code 2. A red one shows the calls, the processors and the words of the command. It asks more than before, and takes the same time: 50 runs with 8 busy loops, the middle 2.0 s before and 1.9 s now, all green.
+
 ## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
 AR-22.3 · 2026-12-30 · 00:13 to 07:19 UTC · 7 h 6 min (about 1 h of it waits, for TK-59 and AR-31)
 - **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.
