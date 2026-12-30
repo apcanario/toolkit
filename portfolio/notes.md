@@ -1388,3 +1388,17 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** a page of a component goes from 89.3 to 89.4 kB with gzip, the icon counted (`CHANGELOG.md`, WP-4). The page itself has the same pixels as before, at 390 and 1440 px, light and dark.
 - **Went wrong:** the small browser of the tests asks for no icon, so it did not see its weight. A full one did, and two pages were at their limit: spaces and remarks in the scripts and the style sheet made the room.
 - **Picture:** `docs/plans/wp-4/tabs.jpg`
+
+### TK-68: a test that was red by chance
+- **Changed:** nothing that a person sees. The test that React takes nothing back holds the clocks of the page while it compares two pictures.
+- **Decision:** the clocks stand for all components, from the moment that the event is heard. Lost: a longer wait, for it only moves the chance; and one more name in the list of what is not compared, for the test would see less.
+- **Numbers:** four components had the fault: `bands`, `handpan`, `copy`, `hidden-controls` (`docs/plans/tk-68/README.md`).
+- **Went wrong:** the test had left out two things because of their clocks, and nobody asked which others have one. And when the machine was slow, the light was out in both pictures, so the test was green and saw nothing.
+- **Picture:** none, for no drawing changed.
+
+### AM-13: armory 0.7.0
+- **Changed:** the number of the version, the public texts, and the list that `take.py` reads. No component.
+- **Decision:** the old `take.py` is stopped by the form of the list, as for 0.6.0. Lost: only a line in the changelog, for who runs a command does not read first.
+- **Numbers:** the names of 0.6.0 in 15 themes, updated: 0 files gone, 45 markups new in 14 themes; in ten themes the old markup looks as before, dot by dot (`CHANGELOG.md`).
+- **Went wrong:** an update with the `take.py` that a user has gave instruments that import a file that is not there. And the changelog had no word of the 165 components for React: each row had written its own lines, and nobody had read them against the merges until the release.
+- **Picture:** none.

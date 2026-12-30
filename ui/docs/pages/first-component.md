@@ -91,14 +91,14 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 - **Words.** Change the text. What stands in `value="week"` is what your script gets as `e.detail.value`.
 - **Names that belong together.** `id` and `aria-controls`, `id` and `for`: change both. An `id` is on the page one time only.
-- **More, or fewer.** Two tabs or six, any number of rows: what has no room goes on in the next line. Only what stands in a `<div data-cell>`, as a pager of five, is drawn for the number in its demo. Some demos show two groups (`choice`) or one component three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it.
+- **More, or fewer.** Two tabs or six, any number of rows: what has no room goes on in the next line. Only what stands in a `<div data-cell>`, as each component in `rstr`, is drawn for the number in its demo. Some demos show two groups (`choice`) or one component three times (`switch`). To take one out, delete from its `data-part` to its own closing tag, and leave what is round it.
 - **A slider or a dial.** `min`, `max`, `step` and `value` on the input, `data-text="{value} %"` on the component for the words, and the same words in the `<output>`.
 - **Drawing.** `<i>` and `<svg>` with no words are the drawing. Leave them, and leave each `class` and `data-el`. A picture beside the words, such as a clock for a day, you can delete.
 - **A second component.** Take it, copy its markup, and give it its own line in the script: `import './lib/slider.js';`. `mount(document)` stays one time, for all components, also those that come later.
 
-**The box.** Most components, such as `tabs`, `button`, `sheet`, `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. Their file does not begin with a `<div data-cell>`: they stand in your page as any element, as wide as their place and as high as what is in them, and the rest of this paragraph is not about them.
+**The box.** Each component has one markup for all themes but `rstr`. Its file does not begin with a `<div data-cell>`: it stands in your page as any element, as wide as its place and as high as what is in it, and the rest of this paragraph is not about them.
 
-The others, as the slider, begin with `<div data-cell="slider">`. For these the theme touches nothing outside the box; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
+In `rstr` the markup begins with a box, as `<div data-cell="slider">`. There the theme touches nothing outside the box; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
 
 ```css
 [data-cell="slider"] { height: 300px }
