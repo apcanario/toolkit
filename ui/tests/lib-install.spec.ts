@@ -122,7 +122,7 @@ test('first-component.md, the first one: the tabs stand in their look, change wi
   expect(lost).toEqual([]);
 });
 test('first-component.md, the instrument: a hit is heard and drawn', async ({ page }) => {
-  const { said, lost } = await follow(page, ['handpan'], blocks('html')[1]);
+  const { said, lost } = await follow(page, ['handpan'], blocks('html').find(b => b.includes('handpan'))!);
   await page.locator('[data-el="field"][value="69"]').click();
   expect(said.join()).toMatch(/^69 0?\.?\d+/);
   expect(lost).toEqual([]);

@@ -56,6 +56,35 @@ import './lib/button.js';
 
 What it does is yours: `button.addEventListener('click', …)`. All forms of it, and when to take something else, are on the page [Button](parts/button.md).
 
+## With no markup at all
+
+`dialog`, `combobox` and `breadcrumbs` write their own markup, from your words: in the same folder `python3 take.py dialog --into lib`, and this is a whole page.
+
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>My page</title>
+<link rel="stylesheet" href="lib/look/look.css">
+<script type="module">
+import { make, show } from './lib/dialog.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const ask = make({ title: 'Delete Mill Bakery?', text: 'Its 41 invoices go away too.', close: 'Keep it', act: 'Delete it', question: true, danger: true });
+ask.querySelector('[data-el="act"]').addEventListener('click', () => { console.log('delete it'); ask.close(); });
+document.body.append(ask);
+show(ask);
+</script>
+</html>
+```
+
+- **What each one takes** is in its contract, under `make(words)`, and in its types.
+- **Your words are text.** What a person typed can stand in each of them: `<b>` in a name is shown as `<b>`, and never runs. An address of a link in `breadcrumbs` that would run a script is left out.
+- **`make` gives you an element.** You put it where it belongs, and from then on it is the same as one that you wrote by hand. It reads the words one time.
+- **By hand works as before,** and for a form in a dialog, or a list that a server finds, it is still the way. Your own elements go into a `dialog` with `body`.
+
 ## Make it yours
 
 The markup is a small demo. It is yours from the moment that you copy it:

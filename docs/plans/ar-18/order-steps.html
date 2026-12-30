@@ -1587,6 +1587,47 @@ function follows(name, inner, again) {
 }
 return { fit, follows };
 })();
+const $plural = (() => {
+// Plural: the words of the app for a number. No part of its own: ui/take.py brings it with act-on-many and count.
+/** data-none for 0, data-one, data-few and so on for the forms that the language of the page has, data-text for the rest; {count} is the number, in the digits of that language.
+ *  key: one of more words at the same element: with "moved" they are data-moved for the rest, and data-moved-one, data-moved-few and so on. */
+function wordsFor(el, count, key = '') {
+  const own = el.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined;
+  let form, digits;
+  try { form = new Intl.PluralRules(own).select(count); digits = count.toLocaleString(own); } catch { form = 'other'; digits = String(count); } // a language that the browser cannot read
+  if (key) return (el.dataset[key + form[0].toUpperCase() + form.slice(1)] ?? el.dataset[key])?.replaceAll('{count}', digits);
+  return (count ? el.dataset[form] ?? el.dataset.text : el.dataset.none)?.replaceAll('{count}', digits);
+}
+return { wordsFor };
+})();
+const $markup = (() => {
+// Markup: the elements of a component from the words and the values of an app, for the function make() of its script. No part of its own: ui/take.py brings it with a component that imports it.
+// A word goes in as text and never as HTML, the names of elements and attributes are those of the library, and an address is one that a person can go to. So nothing that a person wrote becomes code in the page.
+// The markup itself is that of parts/<name>.html: ui/tests/lib-own-markup.spec.ts holds the two together.
+
+/** An element. attrs: an attribute that is true stands there with no value, and one that is null, undefined or false is left out. children: a string is text, and null or false is left out. */
+function node(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) if (value != null && value !== false) el.setAttribute(name, value === true ? '' : value);
+  el.append(...children.flat().filter(child => child != null && child !== false));
+  return el;
+}
+/** Is there a word? Blank ones are none, or a button would stand there with nothing on it. */
+const has = word => word != null && String(word).trim() !== '';
+/** What a component cannot be without: words that a person reads or hears. Without them it stops here, and not with an empty button on the screen. */
+function needs(part, words, ...names) {
+  for (const name of names) if (!Array.isArray(words?.[name]) && !has(words?.[name])) throw new Error(`toolkit parts: make() of ${part} needs ${name}`);
+}
+const GOES = ['http:', 'https:', 'mailto:', 'tel:'];
+/** The address of a link, or none: one that would run a script, or show what a person wrote as a page (javascript:, data:, blob:), is left out. The link keeps its words then. An app that is a file or has a scheme of its own keeps that one. */
+function address(href) {
+  try {
+    const { protocol } = new URL(href, document.baseURI);
+    return GOES.includes(protocol) || protocol === location.protocol && !['javascript:', 'data:', 'blob:'].includes(protocol) ? href : null;
+  } catch { return null; }
+}
+return { node, has, needs, address };
+})();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
 const { define, partOf, turn } = $core;
@@ -1766,8 +1807,10 @@ return { goalOf, go, look, clear };
 const $breadcrumbs = (() => {
 // Breadcrumbs: where the page stands, and the way back up, in one line that never becomes two. When there is no room the links in the middle fold into a box at one button: the same list in both places, so each link stands in the page one time.
 // The box is of hang.js: its place, Escape, the focus back. Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/. The rule: parts/breadcrumbs.json.
-const { all, define, isControlled, named, partOf, set } = $core;
+const { all, define, idOf, isControlled, named, partOf, set } = $core;
 const { hide, isOpen, listens } = $hang;
+const { address, has, needs, node } = $markup;
+const { wordsFor } = $plural;
 
 const PART = 'breadcrumbs', FOLD = `[data-part="${PART}"] [data-el="fold"]`, AWAY = 'data-away', ASKS = 'data-asks', CUT = 'data-cut';
 const widths = new WeakMap(), shared = listens(FOLD);
@@ -1804,6 +1847,22 @@ function fit(el) {
   if (held && on !== (button === at)) (on ? button : box.querySelector('a[href]'))?.focus({ preventScroll: true });
 }
 
+/** The line from the pages over this one, the top one first. What stands between the first step and the last two folds when there is no room. */
+function make({ name, steps, here, between }) {
+  needs(PART, { name, steps }, 'name', 'steps');
+  const step = (...in_) => node('li', { 'data-el': 'step' }, ...in_), link = one => { needs(PART, one, 'words'); return step(node('a', { 'data-el': 'link', href: address(one.href) }, one.words)); };
+  const last = has(here) ? 1 : 2, middle = !has(between) ? [] : steps.slice(1, -last), after = steps.slice(1 + middle.length), line = steps.slice(0, 1).map(link);
+  if (middle.length) {
+    const box = node('ol', { 'data-el': 'fold' }, middle.map(link)), forms = typeof between === 'object' ? between : { other: between };
+    // the form for the number: plural.js reads it from attributes
+    const words = wordsFor(node('i', Object.fromEntries(Object.entries(forms).map(([form, text]) => [`data-${form === 'other' ? 'text' : form}`, text]))), middle.length);
+    needs(PART, { between: words }, 'between');
+    line.push(step(node('button', { type: 'button', 'data-el': 'open', popovertarget: idOf(box, document), 'aria-label': words, 'aria-expanded': 'false', 'data-away': true }), box));
+  }
+  return node('nav', { 'data-part': PART, 'data-el': PART, 'aria-label': name },
+    node('ol', { 'data-el': 'path' }, line, after.map(link), has(here) ? step(node('span', { 'data-el': 'here', 'aria-current': 'page' }, here)) : null));
+}
+
 const seen = new WeakSet(), waits = new Set();
 let sizes, frame = 0;
 /** A new width of the line or of a step in it: a face that comes in, the dense size. In the next frame, for a new size inside this answer would be a second one, and the browser says so as an error. */
@@ -1828,7 +1887,7 @@ define(PART, {
     },
   },
 });
-return {  };
+return { make };
 })();
 const $page_head = (() => {
 // Page head: where one is, the name of the page, how it stands, and what one can do here. Where the actions have no room beside each other, all but the first go behind one button.

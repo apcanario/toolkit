@@ -3,7 +3,9 @@ import './lib/tabs.js';
 import './lib/edit-list.js';
 import './lib/theme.js';
 import './lib/instruments/work-steps.js';
-import { show as showDialog } from './lib/dialog.js';
+import { make as makeDialog, show as showDialog, type DialogWords } from './lib/dialog.js';
+import { make as makeField } from './lib/combobox.js';
+import { make as makePath } from './lib/breadcrumbs.js';
 import { show as showRow } from './lib/chart.js';
 import { putRows, showRows } from './lib/huge-table.js';
 import { pick, picksOf } from './lib/pick-rows.js';
@@ -57,6 +59,14 @@ const ball = document.querySelector('[data-part="sphere"]')!;
 fill(ball, { points: [{ id: 1, name: 'Bread', group: 'food', named: true }], links: [[1, 2, 3, 'made of']], groups: [{ id: 'food', name: 'Food' }], words: { groups: WORDS.groups } });
 select(ball, null);
 wear(document.querySelector('[data-part="handpan"]')!, look);
+
+// the component writes its own markup, from words
+const words: DialogWords = { title: 'Delete Mill Bakery?', text: 'Its 41 invoices go away too.', close: 'Keep it', act: 'Delete it', question: true, danger: true, wide: 'small' };
+const made = makeDialog(words);
+document.body.append(made, makeField({ label: 'Town', name: 'town', options: ['Braga', { words: 'Porto', value: 7 }], none: 'No town has these letters', value: 7 }));
+document.body.prepend(makePath({ name: 'Breadcrumb', steps: [{ words: 'Tern', href: '/' }], here: '1042', between: { one: '{count} step', other: '{count} steps' } }));
+showDialog(made);
+made.close(made.returnValue);
 
 // what the browser knows by itself stays as it was
 const button: HTMLButtonElement | null = document.querySelector('[data-part="tabs"] button'), own = document.querySelector<HTMLDivElement>('[data-part="tabs"]');

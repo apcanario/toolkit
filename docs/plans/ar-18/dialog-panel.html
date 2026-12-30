@@ -941,6 +941,34 @@ const entry = name => ({
 });
 return { outside, withSets, judge, entry };
 })();
+const $markup = (() => {
+// Markup: the elements of a component from the words and the values of an app, for the function make() of its script. No part of its own: ui/take.py brings it with a component that imports it.
+// A word goes in as text and never as HTML, the names of elements and attributes are those of the library, and an address is one that a person can go to. So nothing that a person wrote becomes code in the page.
+// The markup itself is that of parts/<name>.html: ui/tests/lib-own-markup.spec.ts holds the two together.
+
+/** An element. attrs: an attribute that is true stands there with no value, and one that is null, undefined or false is left out. children: a string is text, and null or false is left out. */
+function node(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) if (value != null && value !== false) el.setAttribute(name, value === true ? '' : value);
+  el.append(...children.flat().filter(child => child != null && child !== false));
+  return el;
+}
+/** Is there a word? Blank ones are none, or a button would stand there with nothing on it. */
+const has = word => word != null && String(word).trim() !== '';
+/** What a component cannot be without: words that a person reads or hears. Without them it stops here, and not with an empty button on the screen. */
+function needs(part, words, ...names) {
+  for (const name of names) if (!Array.isArray(words?.[name]) && !has(words?.[name])) throw new Error(`toolkit parts: make() of ${part} needs ${name}`);
+}
+const GOES = ['http:', 'https:', 'mailto:', 'tel:'];
+/** The address of a link, or none: one that would run a script, or show what a person wrote as a page (javascript:, data:, blob:), is left out. The link keeps its words then. An app that is a file or has a scheme of its own keeps that one. */
+function address(href) {
+  try {
+    const { protocol } = new URL(href, document.baseURI);
+    return GOES.includes(protocol) || protocol === location.protocol && !['javascript:', 'data:', 'blob:'].includes(protocol) ? href : null;
+  } catch { return null; }
+}
+return { node, has, needs, address };
+})();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
 const { define, partOf, turn } = $core;
@@ -1148,6 +1176,7 @@ const $dialog = (() => {
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ and https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/. The rule: parts/dialog.json.
 //   import './dialog.js'; import { mount } from './core.js'; mount(document);
 const { define, give, idOf, isControlled, named, set } = $core;
+const { has, needs, node } = $markup;
 const { begin, modal, stopsIn } = $sheet;
 
 const PART = 'dialog', TYPED = 'input:not([type="button"], [type="submit"], [type="reset"], [type="hidden"]), select, textarea, [contenteditable]';
@@ -1197,6 +1226,21 @@ function show(el, opener) {
   first(el)?.focus();
 }
 
+/** A dialog from words: put it into the page, and open it with show(), or with a button that has data-opens. */
+function make({ title, text, close, act, danger, question, cross, wide, id, body }) {
+  needs(PART, { title, close }, 'title', 'close');
+  const button = (el, words, kind) => node('button', { type: 'button', 'data-part': 'button', 'data-kind': kind, 'data-el': el }, words);
+  const heading = node('h2', { 'data-el': 'heading' }, title), middle = node('div', { 'data-el': 'body' }, has(text) ? node('p', { 'data-el': 'text' }, text) : null, body);
+  const el = node('dialog', { 'data-part': PART, 'data-el': PART, id, role: question ? 'alertdialog' : null, 'data-wide': wide },
+    node('div', { 'data-el': 'head' }, heading, has(cross) ? node('button', { type: 'button', 'data-el': 'close', 'aria-label': cross }) : null),
+    middle,
+    node('div', { 'data-el': 'foot' }, button('close', close), has(act) ? button('act', act, danger ? 'danger' : 'main') : null));
+  // written now, for show() can come before the library has looked at the page
+  set(el, 'aria-labelledby', idOf(heading, document));
+  if (question) set(el, 'aria-describedby', idOf(middle, document));
+  return el;
+}
+
 const kind = modal(PART, { open: show, tells: true });
 define(PART, {
   ...kind,
@@ -1210,7 +1254,7 @@ define(PART, {
     reach(body);
   },
 });
-return { show };
+return { show, make };
 })();
 const $side_panel = (() => {
 // Side panel: more about one thing, beside the page. Where there is room the page stays in use: it gets narrower, and nothing of it is covered. Where there is none the panel lies over the page, and then it is a sheet.
