@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-30 — AR-33: chat parts, a list of messages and the field to write one (no version)
+AR-33 · 2026-12-30 · 06:22 to 07:14 UTC · 52 min
+- **`message-list`:** the messages of a talk, each with its writer, its time and how it stands: on its way, not sent with a way to send it again, or still growing word by word. Mine and theirs differ by side, name and ground. A day line. The list stays at its end for a person who is at its end, and else a key says that there are new messages. To a screen reader it is a log that says each new message one time, a growing one when it is whole. The words are text, and the component sends and saves nothing.
+- **`message-field`:** the field grows with its words, Enter sends, Shift and Enter make a new line, and Enter does nothing while a person composes letters.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: 28 rules, and no line in the file of a theme. No drawing of another component changed (`docs/plans/ar-33/README.md`).
+- **Left out,** for armory has it: a menu on a message, copy, the face of a writer, upload, names with `@`, comments, history.
+- **Tests:** 38 in the browser and 22 planted faults, each found.
+
+## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
+TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
+- **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
+- **The log of the next red test names it by itself** (`ui/tests/stands-still.ts`): if the thread of the page burns or waits, the function and line of a script in a loop, and what the browser's own threads are in. `swap-layout` and `lib-docs` have it.
+- **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
+- **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
+
 ## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
 TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min
 - **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.3 ms before and 17.3 after, with no brake. Five runs in a row of the test: `chart` at most 94 ms, `thread` 145, `picked-card` 104. On GitHub, on a machine of normal speed, the chart has 59 to 83 ms, and had 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
