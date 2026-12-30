@@ -219,7 +219,7 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     if lost := [p for p in parts if p not in plain | played]:
         stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
     more = (".json", ".guide.json")                                   # the contract and the guide: all there is of a part that the browser does alone, as a radio
-    want = ["core.js", "core.d.ts", "art.js", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
+    want = ["core.js", "core.d.ts", "art.js", "art.d.ts", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
     out = {n: f"{PATH}/{n}" for n in want}
     for p in parts:
         ends = more if p in plain else (".js", ".d.ts", ".css", *more)

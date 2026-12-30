@@ -36,11 +36,13 @@ const server = createServer((q, r) => {
   r.writeHead(200, { 'content-type': KIND[extname(path)] ?? 'text/plain' }).end(body);
 });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
-const url = `http://127.0.0.1:${server.address().port}`, browser = await chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}), jobs = Object.keys(sides[1].looks).filter(l => !process.env.LOOKS || process.env.LOOKS.split(',').includes(l));
+const url = `http://127.0.0.1:${server.address().port}`, jobs = Object.keys(sides[1].looks).filter(l => !process.env.LOOKS || process.env.LOOKS.split(',').includes(l));
 const STILL = '*,*::before,*::after,*::backdrop{transition:none!important;animation:none!important;caret-color:transparent!important}';
 let same = 0, bad = 0;
-await Promise.all([0, 1].map(async () => { // two themes at a time, each with a tab for each side
-  const tabs = await Promise.all([0, 1].map(async () => (await browser.newContext({ reducedMotion: 'reduce' })).newPage()));
+// a browser for each side: with two themes in one browser its tabs waited for each other, and for ever
+const browsers = await Promise.all([0, 1].map(() => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {})));
+{
+  const tabs = await Promise.all(browsers.map(b => b.newPage({ reducedMotion: 'reduce' })));
   for (let look; (look = jobs.shift());) {
     await Promise.all(tabs.map(async (tab, n) => { await tab.clock.setFixedTime(new Date('2026-12-30T10:00:00Z')); await tab.goto(`${url}/${n}/${look}/page`); await tab.waitForFunction(() => window.ok); await tab.evaluate(async css => { document.head.append(Object.assign(document.createElement('style'), { textContent: css })); await Promise.all([...document.fonts].map(f => f.load())); }, STILL); }));
     for (const [mode, size] of [['light', ''], ['dark', 'dense']]) for (const width of [390, 1440]) for (const open of ['', ...MODALS]) {
@@ -57,5 +59,5 @@ await Promise.all([0, 1].map(async () => { // two themes at a time, each with a 
       bad++; console.log(look, mode, size, width, open || 'all', where, JSON.stringify(a.high.map((r, i) => [r[0], r[4], b.high[i]?.[4]]).filter(r => r[1] !== r[2])).slice(0, 300));
     }
   }
-}));
-await browser.close(); server.close(); console.log(`${same} pictures are the same to the last pixel, ${bad} differ`); process.exitCode = bad ? 1 : 0;
+}
+await Promise.all(browsers.map(b => b.close())); server.close(); console.log(`${same} pictures are the same to the last pixel, ${bad} differ`); process.exitCode = bad ? 1 : 0;

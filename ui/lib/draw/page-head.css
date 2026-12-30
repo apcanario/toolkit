@@ -1,5 +1,5 @@
 /* The default drawing of the head of a page: the name in large letters, with how it stands beside it. The first act is the full tone and the one loud thing. What has no room goes behind one more button, and is a row there as in a menu. */
-[data-part="page-head"] { gap: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((32 - 8 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0 0 calc((18 - 8 * var(--a-dense)) * var(--a-unit)); border: 0 solid var(--a-line); border-bottom-width: var(--a-hair); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
+[data-part="page-head"] { --a-main-wide: auto; gap: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((32 - 8 * var(--a-dense)) * var(--a-unit)); margin: 0; padding: 0 0 calc((18 - 8 * var(--a-dense)) * var(--a-unit)); border: 0 solid var(--a-line); border-bottom-width: var(--a-hair); color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.4 var(--a-font); }
 /* the first word of the way stands on the margin of the page */
 [data-part="page-head"] > [data-part="breadcrumbs"] { margin-inline-start: calc((-8 + 2 * var(--a-dense)) * var(--a-unit)); margin-bottom: calc((-8 + 4 * var(--a-dense)) * var(--a-unit)); }
 [data-part="page-head"] > [data-el="words"] { gap: calc(4 * var(--a-unit)) calc(16 * var(--a-unit)); padding-top: calc((4 - 4 * var(--a-dense)) * var(--a-unit)); }

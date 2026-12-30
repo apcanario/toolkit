@@ -7,8 +7,8 @@
 :where([data-part]:has(> [data-art])) { position: relative; isolation: isolate; }
 @media (prefers-reduced-motion: reduce) { [data-art], [data-art]::before, [data-art]::after, [data-art] *, [data-art] *::before, [data-art] *::after { animation: none !important; transition: none !important; } }
 @media (forced-colors: active) { [data-art] { display: none !important; } }
-/* main-wide: how wide a look makes the main button where it stands in a line of its own. In a row of tools it is as wide as its words */
-:where([data-part="button"][data-kind="main"]:not([data-cell]:not(:has(> [data-place])) *, :is([data-part="toolbar"], [data-part="split-button"], [data-part="button-group"], [data-part="act-on-many"], [data-part="page-head"], [data-part="top-bar"]) *)) { width: var(--a-main-wide, auto); }
+/* main-wide: how wide a look makes the main button. A row of tools takes the name back, and an old markup in its cell too */
+:where([data-part="button"][data-kind="main"]) { width: var(--a-main-wide, auto); } :where([data-cell]) { --a-main-wide: auto; }
 /* scroll-lock: the page stays where it is behind a modal sheet. A page whose sheets are in a shadow root writes this rule itself. */
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 /* no-zoom: iOS zooms the page into a text field under 16 px */
