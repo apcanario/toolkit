@@ -6,7 +6,7 @@ AR-22 gave the four looks one markup and took their ornaments away. Beside each 
 |---|---|---|---|
 | rcl | thin and large: a card 34 px, a value 60 px | an ink slab; what is on has the red point and no full ground | the globe of points with its ring and one red body: beside a card, at the end of a sheet, under a handpan and a pad, small beside the number of a pager |
 | esc | large, narrow serif; small names in italic | the green pill, in a sheet over the full line | the round dial of raised porcelain: round a number, under a handpan and a radar. A ball of glass with water, and waves behind a slider |
-| portfolio | heavy capitals, up to 96 px in a sheet | the wide orange plate: words at one end, an arrow at the other, up to 72 px high | the land in contour lines, with an orange cross: beside a card and a slider, under a pad, a handpan and a ball. Rings like it round a radar |
+| portfolio | heavy capitals, up to 96 px in a sheet | the wide orange plate: words at one end, an arrow at the other, up to 64 px high | the land in contour lines, with an orange cross: beside a card and a slider, under a pad, a handpan and a ball. Rings like it round a radar |
 | grv | heavy | orange with four lamps where one plays, violet in a form and in a sheet | the dark window with a sequencer: in a card, over a slider, round the number of a pager; a radar, a bloom, a strip and a pad stand in one. A ball of steel with ticks |
 
 The large components have the ornament. The small ones speak by an edge, a sign and a letter: plus and minus in rcl and portfolio, the thread of the steps in rcl, the lamps on the fields of a handpan in grv.
@@ -27,6 +27,6 @@ The large components have the ornament. The small ones speak by an edge, a sign 
 ## The proof
 
 - **With the names covered:** a fresh agent got four pictures before and four now, in another order. It matched 4 of 4, each with 98 of 100, and named the form that it knew each by. Colour was to be seen, so it is no proof of form alone.
-- **Speed:** a change of look at CPU 6x with the ball in view: rcl 119, esc 135, portfolio 131, grv 133 ms, corrected; 200 are allowed. Measured one time with all four, not after each look.
+- **Speed:** a change of look at CPU 6x with the ball in view: rcl 99, esc 106, portfolio 101, grv 101 ms, corrected, on GitHub; 200 are allowed. Measured with all four, not after each look.
 
 The pictures, each before AR-22, after it and now: `<look>-<light|dark>-390.jpg`, `-1440.jpg`, `-390-small.jpg` (keys and rows), and the open sheet and note now: `open-light.jpg`, `open-dark.jpg` (before: `../ar-22/2-open-before.jpg`). `pictures.mjs` makes them.
