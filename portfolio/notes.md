@@ -1244,3 +1244,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** the tiles of the whole board, put into 158 px by hand, had the same faults as the smaller board, to a tenth of a pixel; those of the smaller board, given 328 px, had none. 8 of 10 parts red before, 10 of 10 green after (`ui/tests/swap-layout.spec.ts`).
 - **Went wrong:** an earlier step had seen that the smaller board has two tiles in a row, and had let the test allow it. Main was green, for it never had that tile. And the first repair made the letters 12 px, with all tests of the board green: rcl allows none under 14 px, and the test of that rule never sees a narrow tile. The cells got another width in its place. Then that was red on GitHub by 0.2 and 0.7 px, for its browser draws the letters a little wider; one switch of the browser shows the same letters in a session.
 - **Picture:** `docs/plans/tk-58/half-of-a-row.jpg`
+
+### TK-61: the page that hangs says where
+- **Changed:** nothing that a person sees. When a page hangs in a test, the log names the function that goes round, or the piece of the browser that waits.
+- **Decision:** the test arms the page before it hangs, for a page that hangs takes no new order. Lost: a debugger from outside, for the browser has no names in it; and to ask only after the hang, which gave no answer.
+- **Numbers:** about 2,000 opens of the note and the sheet on a full machine, and no hang (`docs/plans/tk-61/README.md`).
+- **Went wrong:** the cause is still not known. Four steps looked for it by now. The first form of the tool read the whole trace of a loop, which took longer than the test had; and it called a loop on a full machine a wait, for it got a fifth of a processor there. It counts the time in the queue too now.
+- **Picture:** none.

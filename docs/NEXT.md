@@ -1,5 +1,11 @@
 # Next
 
+**A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **When a test is red and its log says "what stands still?":** read the lines under it, then "When it comes again" in that README. It says which line means a loop of ours and which one Chromium.
+- **For a file of tests where a page hung:** one line, `saysWhatStandsStill()`. Not in a file that measures time.
+- Not tried: the pinned Chromium 161. A session cannot load it (`cdn.playwright.dev` is not allowed there), so the search ran on 159.
+
 **`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
 - **Waits for Pedro:** the merge. The branch holds TK-33 (#224) too. An app has the faster rule when it pins a toolkit tag or commit that has it.
 - Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.

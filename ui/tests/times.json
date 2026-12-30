@@ -4,6 +4,7 @@
   "board-instruments.spec.ts": [67,345.4,[40.9,46.9,33.1,36.6,21.8,53.7,81.8,30.5]],
   "board-rcl.spec.ts": [20,22.3],
   "board-rstr.spec.ts": [7,16.4],
+  "board-stands-still.spec.ts": [3,16.7],
   "board-text.spec.ts": [2,17.8],
   "board-tiles.spec.ts": [13,30.2],
   "board.spec.ts": [54,262.3,[6.3,17.4,63.2,69.9,25.9,29.5,12.1,37.9]],

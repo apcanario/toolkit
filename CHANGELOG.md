@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
+TK-61 · 2026-12-30 · 04:43 to 05:17 UTC · 33 min
+- **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
+- **The log of the next red test names it by itself** (`ui/tests/stands-still.ts`): if the thread of the page burns or waits, the function and line of a script in a loop, and what the browser's own threads are in. `swap-layout` and `lib-docs` have it.
+- **Proved in each run** by a planted loop and a planted wait: `ui/tests/board-stands-still.spec.ts`.
+- **A pointer, no proof:** with the one thread stopped that puts the picture of a page together, the log is the same as on GitHub, in both forms that were seen there. A loop in a script fits only one of them (`docs/plans/tk-61/README.md`).
+
 ## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
 TK-60 · 2026-12-30 · 03:19 to 03:49 UTC · 30 min
 - **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
