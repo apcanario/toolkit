@@ -1,10 +1,10 @@
-// The pictures of AR-22.1: before and after beside each other, in one theme. node docs/plans/ar-22/pictures.mjs /tmp/old.json /tmp/new.json <theme> <light|dark> <large|dense> <out.jpg>
+// The pictures of AR-22.1: before and after beside each other, in one theme. node docs/plans/ar-22/pictures.mjs /tmp/old.json /tmp/new.json <theme> <light|dark> <large|dense> <out.jpg>. WIDTH: how wide a tile is, 358 as on a phone, 480 for a window of 1024 px, 595 for one of 1440
 import { readFileSync } from 'node:fs';
 import { HIGH, launch, page, serve, tile } from './page.mjs';
-const [was, now, theme, mode, size, out] = process.argv.slice(2), [a, b] = [was, now].map(f => JSON.parse(readFileSync(f))), look = { mode, size: size === 'dense' ? size : '' };
-const pair = p => `<figure><figcaption>${p}: before, after</figcaption><div>${tile(a, theme, p, look)}${tile(b, theme, p, look)}</div></figure>`, columns = [[], [], []], high = [0, 0, 0];
+const [was, now, theme, mode, size, out] = process.argv.slice(2), [a, b] = [was, now].map(f => JSON.parse(readFileSync(f))), width = +(process.env.WIDTH ?? 358), look = { mode, size: size === 'dense' ? size : '', width }, many = width > 400 ? 2 : 3;
+const pair = p => `<figure><figcaption>${p}: before, after</figcaption><div>${tile(a, theme, p, look)}${tile(b, theme, p, look)}</div></figure>`, columns = Array.from({ length: many }, () => []), high = Array(many).fill(0);
 for (const p of Object.keys(HIGH).sort((x, y) => HIGH[y] - HIGH[x])) { const i = high.indexOf(Math.min(...high)); columns[i].push(p); high[i] += HIGH[p] + 34; }
-const site = await serve(() => page(a.looks[theme].faces + b.looks[theme].faces, 'body{margin:16px;background:#8b8b8b;display:grid;grid-template-columns:repeat(3,max-content);gap:24px;align-items:start}figure{margin:0 0 12px}figure div:not(.h){display:flex;gap:8px}figcaption{font:14px/22px sans-serif;color:#fff}', columns.map(c => `<section>${c.map(pair).join('')}</section>`).join('')));
-const browser = await launch(), tab = await browser.newPage({ viewport: { width: 2256, height: 900 }, reducedMotion: 'reduce' });
-await tab.goto(site.url); await tab.waitForFunction(() => window.ok); await tab.evaluate(() => document.fonts.ready.then(() => null)); await tab.waitForTimeout(300);
-await tab.screenshot({ path: out, fullPage: true, type: 'jpeg', quality: 82 }); await browser.close(); site.close();
+const site = await serve(() => page(a.looks[theme].faces + b.looks[theme].faces, `body{margin:16px;background:#8b8b8b;display:grid;grid-template-columns:repeat(${many},max-content);gap:24px;align-items:start}figure{margin:0 0 12px}figure div:not(.h){display:flex;gap:8px}figcaption{font:14px/22px sans-serif;color:#fff}`, columns.map(c => `<section>${c.map(pair).join('')}</section>`).join('')));
+const browser = await launch(), tab = await browser.newPage({ viewport: { width: many * (2 * width + 32) + 12, height: 900 }, reducedMotion: 'reduce' });
+await tab.goto(site.url); await tab.waitForFunction(() => window.ok); await tab.evaluate(() => document.fonts.ready.then(() => null)); await tab.setViewportSize({ width: many * (2 * width + 32) + 12, height: await tab.evaluate(() => document.documentElement.scrollHeight) }); /* the years of a thread are drawn when one can see them */ await tab.waitForTimeout(600);
+await tab.screenshot({ path: out, fullPage: true, type: 'jpeg', quality: +(process.env.QUALITY ?? 82) }); await browser.close(); site.close();

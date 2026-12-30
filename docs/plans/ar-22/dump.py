@@ -30,5 +30,20 @@ for name in ("rcl", "esc", "portfolio", "grv"):
     own = {p: next((text(f) for n in (p, *board.parts_of(UI, p)[:1], json.loads(text(UI / "lib" / "instruments" / f"{board.parts_of(UI, p)[0]}.json")).get("drawn_in", p)) if (f := folder / "instruments" / f"{n}.css").exists()), "") for p in PLAYED if (folder / "instruments" / f"{p}.html").exists()} if SLICE == "3" else {}
     new, base = board.based(folder, [*bare])
     hand = lambda p: re.sub(r"\s*\n\s*", "", text(folder / ("instruments" if p in PLAYED else "markup") / f"{p}.html"))
-    looks[name] = {"own": own, "css": css + base, "faces": board.inside(board.Look(name, "", folder, {}, "", faces, {}, {})), "cells": {p: board.board_still.dress(html, new.get(p) or hand(p)) for p, html in bare.items()}}
+    def spread(p, html):
+        """The markup by hand has the place of a row and of a step one time, and the board repeats it (spread() of board.js)."""
+        for el in ("step", "row", "channel") if p in ("step-grid", "queued-switch") else ():
+            one = re.search(rf'<(\w+) data-el="{el}"[^>]*>', html)
+            if not one or html.count(f'data-el="{el}"') > 1:
+                continue
+            depth, end = 0, one.start()
+            for m in re.finditer(rf"<(/?){one[1]}\b[^>]*>", html[one.start():]):
+                depth += -1 if m[1] else 1
+                if not depth:
+                    end = one.start() + m.end()
+                    break
+            many = bare[p].count(f'data-el="{el}"') // (bare[p].count('data-el="row"') if el == "step" else 1)
+            html = html[:one.start()] + html[one.start():end] * many + html[end:]
+        return html
+    looks[name] = {"own": own, "css": css + base, "faces": board.inside(board.Look(name, "", folder, {}, "", faces, {}, {})), "cells": {p: board.board_still.dress(html, new.get(p) or spread(p, hand(p))) for p, html in bare.items()}}
 out.write_text(json.dumps({"lib": lib, "frame": text(UI / "gallery" / "frame.css"), "looks": looks}), "utf-8")

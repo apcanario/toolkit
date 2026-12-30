@@ -141,3 +141,6 @@
 /* layout: the number has no box, so its digits begin at the edge */ [data-part="dial"][data-form="number"] [data-el="input"] { padding-inline-start: 0; }
 /* red ink cannot be read, so where one is has its red under the word, as before */ [data-part="ladder"] [data-is="now"] > details > summary > [data-state] { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
 [data-part="work-steps"] [data-step] > [data-word] { background: none; color: var(--fg); text-decoration: underline var(--red) 2px; text-underline-offset: 4px; }
+/* the mark of a near thing grows under the hand */ [data-part="picked-card"] [data-el="tag"]:active::before { scale: 1.5; }
+/* keys of a book, a list and a diary say their words as they are written; the loud ones alone are in capitals */ :is([data-part="language"], [data-part="glossary"], [data-part="picture-dictionary"], [data-part="filter-rail"], [data-part="line-in-place"], [data-part="thread"], [data-part="film"], [data-part="work-steps"], [data-part="find-all"], [data-part="ladder"], [data-part="picked-card"] > [data-el="card"] > [data-el="near"]) { --a-case-control: none; --a-track-control: normal; }
+/* the step that sounds now is the red body */ [data-part="step-grid"] [data-el="step"][data-now]::after { border-color: var(--red); }
