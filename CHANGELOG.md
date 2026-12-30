@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
-AR-22.2 · 2026-12-29 · 20:59 to 00:11 UTC (30 December) · 3 h 12 min
+AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
 - **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
 - **`tabs` moved from part 4 of AR-22 to this row,** for with `button` and `sheet` it made a change of theme cost most (AR-24). Nothing of part 2 is left for AR-22.3.
 - **Ornaments** went to `::before` and `::after` of the theme, or away: the globe, the land, the notes, the pictures of a day, a week and a year.
