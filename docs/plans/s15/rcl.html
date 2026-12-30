@@ -5021,7 +5021,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 /*part:*/
 [data-cell][data-cell]:has(> [data-place]) :where([open] > summary), [data-cell][data-cell]:where(:has(> [data-place])) [data-el="head"]:where([data-open] > [data-el="head"]) { --a-sign-open: inset(46% 0); }
 /*part:button*/
-[data-cell][data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active)) { --fill: transparent; --on-fill: var(--fg); --tint: radial-gradient(circle, var(--dot) 3.5px, transparent 4px) 4px 50% / 8px 8px no-repeat; }
+[data-cell][data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active, [data-part="toolbar"] > *)) { --fill: transparent; --on-fill: var(--fg); --tint: radial-gradient(circle, var(--dot) 3.5px, transparent 4px) 4px 50% / 8px 8px no-repeat; }
 /*part:step-grid*/
 [data-cell][data-cell]:where(:has(> [data-place])) [data-part="step-grid"]:where([data-part="step-grid"]) { --a-control: var(--bg); }
 [data-cell][data-cell]:where(:has(> [data-place])) [data-el="step"]:where([data-part="step-grid"] [data-el="step"]) { background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; }

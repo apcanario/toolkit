@@ -72,11 +72,13 @@ export function oneScript(data, parts, look) {
     for (const [, to] of data.lib[path].matchAll(/^import (?:[^'"]* from )?'([^']+)';/gm)) add(new URL(to, `http://x/${path}`).pathname.slice(1));
     order.push(path);
   };
+  // the place for art, for a look that asks for it: core.js and ink.js take it by an import() when they need it, and from the disk there is none
+  if (/--a-art:(?! *none)/.test(look.base?.theme ?? '')) add('art.js');
   for (const p of parts) add(isPlayed(data, p) ? `instruments/${p}.js` : `${p}.js`);
   add('core.js');
   const name = path => `$${path.split('/').pop().replace('.js', '').replaceAll('-', '_')}`;
   const wrap = (id, text) => {
-    const code = text.replace(/^import '[^']+';\n/gm, '').replace(/^import (\{[^}]*\}) from '([^']+)';/gm, (_, what, from) => `const ${what.replaceAll(' as ', ': ')} = ${name(from)};`).replace(/^import \* as (\w+) from '([^']+)';/gm, (_, as, from) => `const ${as} = ${name(from)};`);
+    const code = (order.includes('art.js') ? text.replace(/import\('\.\.?\/art\.js'\)/g, 'Promise.resolve($art)') : text).replace(/^import '[^']+';\n/gm, '').replace(/^import (\{[^}]*\}) from '([^']+)';/gm, (_, what, from) => `const ${what.replaceAll(' as ', ': ')} = ${name(from)};`).replace(/^import \* as (\w+) from '([^']+)';/gm, (_, as, from) => `const ${as} = ${name(from)};`);
     const names = [...code.matchAll(/^export (?:const|let|function|async function) (\w+)/gm)].map(m => m[1]);
     return `const ${id} = (() => {\n${code.replace(/^export /gm, '')}\nreturn { ${names.join(', ')} };\n})();\n`;
   };

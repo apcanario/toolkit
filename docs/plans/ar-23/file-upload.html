@@ -640,7 +640,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="sphere"] > [data-el="stage"])::after { width: calc(var(--sphere-grip, 0px) * 1.04); z-index: -1; aspect-ratio: 9; rotate: 8deg; border-width: 1px; border-top-color: var(--line); background: none; }
 [data-cell][data-cell]:has(> [data-place]) :where(:is([data-part="disclosure"], [data-part="task-cards"], [data-part="ladder"], [data-part="find-all"], [data-part="role-rows"], [data-part="facets"], [data-part="work-steps"]) :is(summary, [data-el="head"])) { --a-sign-open: polygon(0 46%, 46% 46%, 46% 0, 54% 0, 54% 46%, 100% 46%, 100% 54%, 54% 54%, 54% 100%, 46% 100%, 46% 54%, 0 54%); }
 [data-cell][data-cell]:has(> [data-place]) :where([open] > summary), [data-cell][data-cell]:has(> [data-place]) :where([data-open] > [data-el="head"]) { --a-sign-open: inset(46% 0); }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active)) { --fill: transparent; --on-fill: var(--fg); --tint: radial-gradient(circle, var(--dot) 3.5px, transparent 4px) 4px 50% / 8px 8px no-repeat; }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="button"][aria-pressed="true"]:not([data-sign], [data-kind], :active, [data-part="toolbar"] > *)) { --fill: transparent; --on-fill: var(--fg); --tint: radial-gradient(circle, var(--dot) 3.5px, transparent 4px) 4px 50% / 8px 8px no-repeat; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"]) { --a-control: var(--bg); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="step-grid"] [data-el="step"]) { background: linear-gradient(var(--fg) 0 0) 50% / 100% 1px no-repeat; }
 @media (forced-colors: active) {
@@ -1294,7 +1294,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="handpan"] > :is([data-el="tuning"], [data-el="field"]) > *), [data-cell][data-cell]:has(> [data-place]) :where([data-part="handpan"] > [data-el="tuning"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="sphere"] > [data-el="title"]), [data-cell][data-cell]:has(> [data-place]) :where([data-part="touch-pad"] :is([data-el="x-label"], [data-el="y-label"])) { font-style: italic; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="radar"] > [data-ink]) { --a-hair: 3px; --a-ink-line: color-mix(in srgb, var(--fg) 20%, transparent); --a-ink: var(--accent); --a-quiet: color-mix(in srgb, var(--accent) 52%, transparent); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="radar"])::before { content: ""; position: absolute; left: 50%; top: 50%; width: 87cqmin; height: 87cqmin; translate: -50% -50%; border-radius: 50%; background: var(--disc); box-shadow: var(--disc-shadow); pointer-events: none; }
-[data-cell][data-cell]:has(> [data-place]) :where([data-part="bloom"] > [data-ink]) { --a-ink: var(--accent); }
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="bloom"] > [data-ink]) { --a-ink: color-mix(in srgb, var(--accent) 80%, var(--fg)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="strip"]) { isolation: isolate; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="strip"])::before { content: ""; position: absolute; z-index: -1; inset: calc(50% - 16px) 0; border-radius: 99px; background: var(--surface-sunk); box-shadow: var(--shadow-sunk); pointer-events: none; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="touch-pad"] > [data-el="surface"]) { isolation: isolate; background-color: transparent; box-shadow: var(--shadow-sunk); }
@@ -1916,6 +1916,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pager"] > [data-el="step"])::before { width: 20px; height: 20px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pager"] > [data-el="output"]) { min-width: min-content; overflow-wrap: normal; font-size: calc(clamp(26px, 12cqi, 42px) * (1 - .45 * var(--a-dense))); text-transform: uppercase; }
 @container (max-width: 220px) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="row"]) { --a-size-list: calc(22px - 5px * var(--a-dense)); }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pager"] > [data-el="output"]) { min-width: 0; overflow-wrap: anywhere; }
 }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="handpan"] > [data-pan]) { border-width: var(--band-rule); background: none; }
@@ -2702,6 +2703,7 @@
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="card"] > [data-el="meta"]) { padding: var(--a-art-room) 10px 6px; border-radius: var(--r); background: linear-gradient(var(--wtx) 0 0) 68% 6px / 2px calc(var(--a-art-room) - 8px) no-repeat, var(--a-art-1) 50% 6px / calc(100% - 20px) calc(var(--a-art-room) - 8px) no-repeat, var(--win); color: var(--wtx); text-align: end; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="pager"] > [data-el="output"]) { flex: 1; min-width: min-content; overflow-wrap: normal; display: grid; align-items: center; box-sizing: border-box; min-height: calc(72px - 40px * var(--a-dense)); padding: 8px clamp(0px, 10% - 20px, 12px) calc(18px - 6px * var(--a-dense)); border-radius: var(--r); background: linear-gradient(var(--coral) 0 0) 0 100% / 17% 4px no-repeat, linear-gradient(var(--teal) 0 0) 25% 100% / 17% 4px no-repeat, linear-gradient(var(--purple) 0 0) 50% 100% / 17% 4px no-repeat, linear-gradient(var(--yellow) 0 0) 75% 100% / 17% 4px no-repeat, linear-gradient(var(--blue) 0 0) 100% 100% / 17% 4px no-repeat, var(--win); background-origin: content-box; background-position-y: calc(100% + 8px); color: var(--wtx); font-size: calc(27px - 11px * var(--a-dense)); }
 @container (max-width: 220px) {
+[data-cell][data-cell]:has(> [data-place]) :where([data-part="button"][data-kind="main"]) { --a-main-sign: none; --a-main-spread: center; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="card"]) { --a-art-room: 14px; padding-block: 7px 5px; line-height: 1.35; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="card"] > [data-el="title"]) { font-size: 16px; }
 [data-cell][data-cell]:has(> [data-place]) :where([data-part="card"] > [data-el="meta"]) { padding-bottom: 3px; }

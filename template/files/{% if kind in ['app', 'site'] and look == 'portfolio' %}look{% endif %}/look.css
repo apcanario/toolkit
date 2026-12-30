@@ -5215,6 +5215,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 :root:root:root :where([data-part="pager"] > [data-el="step"]):where(:not([class]))::before { width: 20px; height: 20px; }
 :root:root:root :where([data-part="pager"] > [data-el="output"]):where(:not([class])) { min-width: min-content; overflow-wrap: normal; font-size: calc(clamp(26px, 12cqi, 42px) * (1 - .45 * var(--a-dense))); text-transform: uppercase; }
 @container (max-width: 220px) {
+:root:root:root :where([data-part="row"]):where(:not([class])) { --a-size-list: calc(22px - 5px * var(--a-dense)); }
 :root:root:root :where([data-part="pager"] > [data-el="output"]):where(:not([class])) { min-width: 0; overflow-wrap: anywhere; }
 }
 :root:root:root :where([data-part="handpan"] > [data-pan]):where(:not([class])) { border-width: var(--band-rule); background: none; }
