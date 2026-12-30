@@ -18,20 +18,23 @@ const parts = +(process.argv.join(' ').match(/--shard[ =]\d+\/(\d+)/)?.[1] ?? 0)
 // Each part is cut by a job of its own. One that cannot read the base would cut another list than the other three, and some tests would be in no part: then it is red, and is run again
 if (parts > 1 && answer().apart) throw new Error(`${answer().why}. This job is one of ${parts} parts, and the others may have the base: run it again`);
 if (parts > 1 && !process.env.PWTEST_SHARD_WEIGHTS) {
-  // in WebKit the board takes four times as long, and the first part has the tests with "CPU 6x" after its own (webkit-nightly.yml): about 150 s, of one worker and not of two
+  // in WebKit the board takes longer, and the first part has the tests with "CPU 6x" after its own (webkit-nightly.yml): about 300 s, of one worker and not of three
   const webkit = !!process.env.UI_WEBKIT, times = JSON.parse(readFileSync(new URL(webkit ? 'tests/times-webkit.json' : 'tests/times.json', import.meta.url), 'utf8')), files = readdirSync(new URL('tests', import.meta.url)).filter(f => /^(lib|swap|board)[\w-]*\.spec\.ts$/.test(f) && !left.includes(f));
   // the tests as they are now, asked of Playwright itself (8 seconds): the same command, with no part, that lists them
   const [node, cli, ...args] = process.argv, list = execFileSync(node, [cli, ...args.filter((a, i) => !/^--shard/.test(a) && args[i - 1] !== '--shard'), '--list'], { encoding: 'utf8', maxBuffer: 1 << 28 }), now = counted(list);
   // Playwright reads whole numbers: with three tests or fewer all four would be 0, and each part would be empty and green
-  if (Object.keys(now).length) process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, webkit ? 300 : 0, now).map(n => Math.round(n * 1000)).join(':');
+  if (Object.keys(now).length) process.env.PWTEST_SHARD_WEIGHTS = weights(times, files.filter(f => now[f]), parts, webkit ? 900 : 0, now).map(n => Math.round(n * 1000)).join(':');
 }
 
 const exe = process.env.VERIFY_CHROMIUM;
 export default defineConfig({
-  globalSetup: './tests/reached.ts', testDir: 'tests', testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
+  globalSetup: './tests/reached.ts', testDir: 'tests',
+  // the night in WebKit has 20 minutes for a part, and on a slow runner two workers were not through by then (run 52603216308). A runner has four cores
+  ...process.env.UI_WEBKIT && process.env.CI ? { workers: 3 } : {},
+  testMatch: /(kit|(front-check|lib|swap|board)[\w-]*)\.spec\.ts$/, testIgnore: left.map(f => `**/${f}`), fullyParallel: true, forbidOnly: !!process.env.CI, reporter: 'list',
   projects: [
     { name: 'chromium', use: exe ? { launchOptions: { executablePath: exe } } : {} },
-    // WebKit on a runner has no graphics card: the board of a hundred parts, that Chromium has in 1 s, takes it 8 to 17 s, and a change of look 1 to 2 s. So a test may wait longer there. No test asks for a time with this: those with a brake have their own limit
-    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, timeout: 90_000, expect: { timeout: 15_000 }, use: { browserName: 'webkit' as const } }] : [],
+    // WebKit on a runner has no graphics card: tests that go through all looks take it 30 to 80 s (docs/plans/tk-50/README.md), so a test may take longer there. One question waits 10 s: a cold board on a busy runner has its look after more than 5
+    ...process.env.UI_WEBKIT ? [{ name: 'webkit', testMatch: /(lib|swap|board)[\w-]*\.spec\.ts$/, timeout: 90_000, expect: { timeout: 10_000 }, use: { browserName: 'webkit' as const } }] : [],
   ],
 });

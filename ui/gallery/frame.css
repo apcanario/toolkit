@@ -29,7 +29,7 @@
 /* the place of the name is there before the name: the page comes in from top to bottom, and the names stand after the tiles in it */
 [data-board-name] { min-height: 82px; } [data-board-group="actions"] > [data-board-name] { min-height: 44px; }
 /* a part that waits for its drawing in this look: the tile keeps its place, and the words stand in it */
-[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }
+[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } /* and a tile out of view while the look changes, in WebKit (board.js): its cell keeps its place, and what is in it has no box */ :is([data-board-waits], [data-board-sleeps]) > * { display: none !important; }
  [data-board-tiles] > [data-item="popover"], [data-board-tiles] > [data-item="menu"], [data-board-tiles] > [data-item="tooltip"], [data-board-tiles] > [data-item="toolbar"], [data-board-tiles] > [data-item="tag"], [data-board-tiles] > [data-item="top-bar"], [data-board-tiles] > [data-item="breadcrumbs"], [data-board-tiles] > [data-item="many-tabs"], [data-board-tiles] > [data-item="dialog"] { min-height: 172px; }
 [data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }
