@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-sys.path.insert(0, str(UI / "gallery"))
+sys.path[:0] = [str(UI), str(UI / "gallery")]
 import board_build  # noqa: E402
 import take  # noqa: E402
 
