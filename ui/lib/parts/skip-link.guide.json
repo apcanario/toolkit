@@ -1,0 +1,45 @@
+{
+  "part": "skip-link",
+  "is": "The first link of a page: by keyboard it leads past the navigation to the content.",
+  "use_when": [
+    { "say": "a page has a menu at its side, or a head with links, before its content", "seen": "docs/plans/ar-28/README.md, Skip link: a page whose navigation comes first" },
+    { "say": "pages of a site begin with the same links", "seen": "docs/plans/ar-28/README.md, Skip link: the rule 2.4.1 of WCAG" }
+  ],
+  "not_when": [
+    { "say": "the page has a `top-bar`", "instead": "top-bar", "why": "that bar has such a link in it as one of its elements, and two would say the same" },
+    { "say": "a list of the headings of a long text", "instead": "contents", "why": "it is seen by all, and leads to more than one place" },
+    { "say": "the content is the first thing in the page", "instead": "none", "why": "there is nothing to jump past, and one more stop costs a press" },
+    { "say": "a way back to the start of a long page", "instead": "native:a", "why": "that link is for all, so it is always seen" }
+  ],
+  "app_gives": [
+    "its place: the first thing in the body, before a bar or a menu",
+    "an id on the content, as a rule on the one main of the page",
+    "scroll-padding-top on html, as high as a bar that sticks: else the head of the content is under the bar",
+    "to get the most out of it: let main begin with the heading of the page, so that this is what one hears after the jump",
+    "to get the most out of it: in an app that draws a new page without a load, give the focus to that heading yourself, and not to this link"
+  ],
+  "words": [
+    "what one comes to: \"To the content\"; or the thing itself: \"To the orders\"",
+    "the same words on each page of a site",
+    "no \"click here\", and no \"skip navigation\" alone: it says what one leaves and not where one goes"
+  ],
+  "examples": [
+    { "name": "a page with a menu at its side", "good": true, "markup": "skip-link.side-menu.html", "why": "the first stop of the keyboard shows the link, and the next thing after the jump is in the list of orders and not in the menu" },
+    { "name": "a link after the menu", "good": false, "markup": "skip-link.bad-place.html", "why": "a person has gone through all links of the menu when it comes, and there is nothing left to jump past" }
+  ],
+  "access": [
+    "a person with a keyboard comes to the content with two presses, on each page",
+    "the focus moves too, so a screen reader reads on from there",
+    "it is seen as long as it has the focus, over all that sticks to the start of the page"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "a page has one: for two places, as the content and a search, put a second landmark into the page and no second link",
+    "it does not know if the id is there: with a wrong one it does nothing",
+    "a dialog that is open lies over it",
+    "only tried in Chromium; Safari on a Mac goes to links by keyboard only when a setting of it is on",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["top-bar", "side-nav", "contents"],
+  "status": { "state": "progress", "since": "f57221d6", "reviewed": null }
+}

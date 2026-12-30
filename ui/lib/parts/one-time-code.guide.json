@@ -1,0 +1,55 @@
+{
+  "part": "one-time-code",
+  "is": "A field for the short code that comes in a message or from an app.",
+  "use_when": [
+    { "say": "a person signs in, and a code comes to the phone or stands in an app for codes", "seen": "docs/plans/ar-28/README.md, One-time code: a code from a message or an app, which other kits have a field for" },
+    { "say": "a person proves that an address or a number is theirs, before the first order", "seen": "docs/plans/ar-28/README.md, One-time code: the second case" }
+  ],
+  "not_when": [
+    { "say": "a person chooses the word and keeps it, as a password", "instead": "field", "why": "it must be hidden, and a password manager fills it; a code is seen and used one time" },
+    { "say": "a number that one reads off a card, a bill or a parcel", "instead": "field", "why": "it is long and has spaces that people type, and the phone would offer a code of a message for it" },
+    { "say": "how many of a thing", "instead": "number-field", "why": "a code is no number: it can begin with a zero, and one more is no answer" },
+    { "say": "a phone shows the code to another device", "instead": "qr-code", "why": "a camera reads it, and nobody types" }
+  ],
+  "app_gives": [
+    "the component `field` round it, with a label, a hint and an error",
+    "as many cells as the code has characters",
+    "a listener for partchange on the component: with detail.value the code is whole. Send it to the server then, and nobody has to press a button",
+    "a button that sends too, for a person who wants to look first",
+    "refuse(part, words) when the server says no, with words that say what to do",
+    "a way to get another code, beside the field, and one that needs no code",
+    "to get the most out of it: end the message with a line \"@example.org #482913\", with the name of your site. Then the phone knows whose code it is, and offers it on that site alone",
+    "to get the most out of it: write only digits when you can. A phone shows large keys for them"
+  ],
+  "words": [
+    "the label says where the code is: \"Code from the message\", \"Code from your app\"",
+    "the hint says how long it is, and where it went: \"6 digits, sent to the number that ends in 21\"",
+    "the error for a code that is too short says the whole: \"Write all 6 digits\"",
+    "the words of the server say what is wrong and what to do: \"This code is too old. Ask for a new one\", and not \"Error\""
+  ],
+  "examples": [
+    { "name": "a sign-in with a code from a message", "good": true, "markup": "one-time-code.sign-in.html", "why": "the code goes to the server as soon as it is whole, a wrong one says why and is typed over at once, and there is a way to get a new one" },
+    { "name": "a code of letters and digits", "good": true, "markup": "one-time-code.letters.html", "why": "small letters become capitals, so nobody has to think of it" },
+    { "name": "the number of a card", "good": false, "markup": "one-time-code.bad-card.html", "why": "sixteen cells are too narrow on a phone, the spaces of the card are gone, and the phone offers a code of a message for it: take a field" }
+  ],
+  "access": [
+    "it is heard as one field with its label, its hint and its error, and never as six",
+    "nobody has to learn or copy the code: the phone puts it in, and a paste takes all of it",
+    "it is one stop of the keyboard",
+    "a wrong digit is typed over in its place",
+    "with text of twice the size the cells grow, and the code stays in one row",
+    "with forced colours each cell has its edge, and the cell of now its frame"
+  ],
+  "limits": [
+    "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+    "a code in which small and capital letters differ does not work: all letters become capitals",
+    "more than about eight characters have no room on a phone: ask for a shorter code",
+    "the offer of a phone was read and not tried: a test puts the code in as a browser does",
+    "a magnifier that goes with the caret can stand a little beside the cell, for the caret is that of the unseen input",
+    "a stroke of the mouse over the cells marks none of them: a press goes to one cell, and the keys mark some",
+    "only tried in Chromium",
+    "no person has tested it with a screen reader"
+  ],
+  "related": ["field", "form", "qr-code"],
+  "status": { "state": "progress", "since": "f57221d6", "reviewed": null }
+}

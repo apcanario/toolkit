@@ -313,6 +313,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
+- **menu-bar**: A row of names with a menu behind each: all that a program can do, in one place.
 - **menu**: A few actions for one thing, behind one button.
 - **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
 - **month**: The days of one month in the page, to pick one from.
@@ -321,6 +322,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
+- **one-time-code**: A field for the short code that comes in a message or from an app.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
@@ -350,6 +352,7 @@ Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **signature**: A person writes their name by hand, or types it, and the app gets a picture of it.
+- **skip-link**: The first link of a page: by keyboard it leads past the navigation to the content.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.

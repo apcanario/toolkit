@@ -260,7 +260,7 @@ class Pieces(unittest.TestCase):
         for name in ("esc", "rcl", "grv", "portfolio"):
             css = board_build.based(UI / "fronts" / name)[1]
             drawn = board_base.based([f"{board_base.DRAW}/{f.name}" for f in (UI / "lib" / "draw").glob("*.css")])
-            whole = board_build.keyed(board_base.base_of(f"ui/fronts/{name}", drawn, read, page=False) + board_base.weighed((UI / "gallery" / "board_places.css").read_text("utf-8"), page=False))
+            whole = board_build.keyed(board_base.base_of(f"ui/fronts/{name}", drawn, read, page=False) + board_base.weighed(board_each.places(UI), page=False))
             self.assertEqual(board_build.PIECE.sub("", css), whole)
             self.assertGreater(len(board_build.PIECE.findall(css)), 70)
             self.assertEqual(board_build.PIECE.sub("", board_build.small_pieces(css)).split(), board_build.small(whole).split())

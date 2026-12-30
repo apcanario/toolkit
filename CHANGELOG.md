@@ -10,7 +10,7 @@ AR-30 · 2026-12-30 · 00:20 to @@END@@ UTC · @@DUR@@
 - **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
-AR-22.2 · 2026-12-29 · 20:59 to 00:11 UTC (30 December) · 3 h 12 min
+AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
 - **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
 - **`tabs` moved from part 4 of AR-22 to this row,** for with `button` and `sheet` it made a change of theme cost most (AR-24). Nothing of part 2 is left for AR-22.3.
 - **Ornaments** went to `::before` and `::after` of the theme, or away: the globe, the land, the notes, the pictures of a day, a week and a year.
@@ -19,6 +19,15 @@ AR-22.2 · 2026-12-29 · 20:59 to 00:11 UTC (30 December) · 3 h 12 min
 - **The app of the example** holds the thirteen in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, and opens the sheet, the pictures and the note.
 - **The front check** sees the sign of an alert that is drawn in `::before`; two planted faults prove it. No limit is wider, and no test is skipped.
 - **Repaired on the way:** the form page `docs/plans/fix-f/form.html` showed its fields as strips of 30 px in the four themes since AR-21.4.
+
+## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
+AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min
+- **`one-time-code`:** the field for a code from a message or an app. One native input lies unseen over a row of cells, so a screen reader hears one field, the phone can put the code in, and it goes with the form. A paste takes all of it, also out of a sentence; a wrong digit is typed over; `data-takes="letters"` for letters and digits. The error is that of `field`, and `refuse(part, words)` shows what the server said.
+- **`skip-link`:** the first link of a page, past the navigation to the content. `top-bar` had this for itself: the code of it is now `ui/lib/skip.js`, and both use it. The markup and the look of `top-bar` are as before. New for both: a link to another page is left to the browser, also when this page has that id too, and an id with a `%` in it is found.
+- **`menu-bar`:** a row of names with a menu behind each, by the keys of the ARIA pattern, by mouse and by finger. It is made of `menu`, which opens a third level and hands on the arrows in a `menu-bar` alone. The guide says what to take for pages and on a phone.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: no line in the file of a theme. Looked at in 390, 1024 and 1440 px, light and dark, dense, with words 40 percent longer, letters of twice the size and forced colours (`docs/plans/ar-28/pictures.mjs`, which stops when a word is cut).
+- **Tests:** 63 in the browser by key, mouse and finger, 44 planted faults in what they do and 6 in how they look, each found.
+- **A test corrected:** `test_the_pieces_together_are_the_base` in `ui/test_board.py` read the places of the tiles without those that a component names in its own file (`place`), as the board does. `skip-link` is the first to name one.
 
 ## 2026-12-29 — AR-24.2: a component writes its own markup from words (no version)
 AR-24.2 · 2026-12-29 · 22:38 to 23:22 UTC · 44 min

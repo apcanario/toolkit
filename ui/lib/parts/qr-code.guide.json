@@ -42,6 +42,6 @@
     "letters outside of ASCII are sent as UTF-8 with no sign that says so: the decoders that were tried read them",
     "no person has tested it with a screen reader"
   ],
-  "related": ["copy", "large-picture"],
+  "related": ["copy", "large-picture", "one-time-code"],
   "status": {"state": "progress", "since": "1ba7adeb", "reviewed": null}
 }

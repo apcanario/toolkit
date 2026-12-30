@@ -1,0 +1,3 @@
+/* The layout of the link to the content, one for all looks: over the start of the page, on top of a bar that stays there, and seen only by who comes with the keyboard. It takes no room, so nothing moves when it comes. :where() has no weight, so one class of a look wins. */
+:where([data-part="skip-link"]) { position: fixed; z-index: 10; inset-inline-start: 0; top: 0; max-width: 100%; }
+[data-part="skip-link"]:not(:focus, :active) { opacity: 0; clip-path: inset(50%); pointer-events: none; }
