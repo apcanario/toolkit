@@ -1,5 +1,12 @@
 # Next
 
+**The unit jobs do less work (2026-12-30, step TK-64):** `test_looks` is one test and not 58; the toolkit was copied with 280 MB of pictures into each scratch product; the looks and the planted faults are divided by their seconds. `docs/plans/tk-64/README.md`. No version.
+- **Waits for Pedro:** the merge.
+- **For a new test that takes long:** `units` jobs take 7 to 10 minutes. Look at the job times before it goes into one. The job `design` has the rest of the work and no limit.
+- Backlog, a find: `package.json` has no `files`, so each product gets all of `docs/` (280 MB of `docs/plans`) in `node_modules/toolkit`, and each `npm ci` of a product takes the time for it.
+- Backlog: the three wrappers in `verify/tests/looks.spec.ts` test `ui/`. A job of their own in `ci.yml` is their place.
+- Backlog: the looks in `verify/playwright.config.ts` wait for the tests of the pack (`dependencies: ['pack']`), so a red test of the pack hides them for that run.
+
 **Components for React (2026-12-30, step AR-24.3):** 165, made by `node ui/react.mjs` from the contracts and the markup. How an app uses them: `ui/docs/pages/frameworks.md`, "React". No version.
 - **Waits for Pedro:** the merge, and the new words of "Use in a framework".
 - **For AR-24.4 (npm):** `react` and `react-dom` 18 or 19 are peer packages of `lib/react/` alone. The library starts by itself there.
@@ -122,7 +129,7 @@
 
 **High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
-- **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
+- **For AR-22.3 and .4:** when a component gets its drawing in the base, `verify/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
 - **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
 - **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
 - Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
