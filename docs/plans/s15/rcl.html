@@ -4741,7 +4741,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 [data-cell]:where(:has(> [data-place])) [data-el="tab"]:where([data-place="tabs"] [data-el="tab"]), [data-cell]:where(:has(> [data-place])) [data-el="item"]:where([data-place="choice"] > [data-part="choice"][data-many] > [data-el="item"]) { flex-basis: auto; min-width: 44px; }
 [data-cell]:where(:has(> [data-place])) [data-part="choice"]:where([data-place="choice"] > [data-part="choice"][data-many]) { gap: 3px; }
 }
-[data-cell]:where(:has(> [data-place])) [data-place]:where([data-place][data-place="tabs"]) { padding: min(12px, 4%, 10% - 12px); }
+[data-cell]:where(:has(> [data-place])) [data-place]:where([data-place]:is([data-place="tabs"], [data-place="choice"])) { padding: min(12px, 4%, 10% - 12px); }
 [data-cell]:where(:has(> [data-place])) [data-place="skip-link"]:where([data-place="skip-link"]) { contain: layout; align-content: end; gap: 12px }</style><style data-begin>:host, *, *::before, *::after { transition: none !important; }</style><div data-board><section data-board-group="actions" ><div data-board-name><slot name="name-actions"></slot></div><div data-board-tiles><div data-item="button" data-board-wide><div data-cell="button">
 
 

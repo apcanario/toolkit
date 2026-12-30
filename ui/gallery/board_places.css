@@ -66,4 +66,4 @@
   [data-place="disclosure"] > [data-part] { --a-row-pad: 8px; --a-row-high: calc(44px - 12px * var(--a-dense)); } [data-place="disclosure"] [data-el="body"] { padding-block: 2px 6px; line-height: 1.3; } [data-place="tabs"] > [data-el="panel"] { --a-size-panel: 21px; padding-top: 8px; line-height: 1.25; } }
 /* TK-58: three words beside each other in half of a row of a phone of 360 px. A cell is as wide as its word and an equal part of what is left, and never under 44 px: so a long word has its room too, and the letters stay as large */
 @container (max-width: 155px) { [data-place="tabs"] [data-el="tab"], [data-place="choice"] > [data-part="choice"][data-many] > [data-el="item"] { flex-basis: auto; min-width: 44px; } [data-place="choice"] > [data-part="choice"][data-many] { gap: 3px; } }
-/* the same as the others from 200 px on, and less air at the edge of a narrow one */ [data-place][data-place="tabs"] { padding: min(12px, 4%, 10% - 12px); }
+/* the same as the others from 200 px on, and less air at the edge of a narrow one */ [data-place]:is([data-place="tabs"], [data-place="choice"]) { padding: min(12px, 4%, 10% - 12px); }

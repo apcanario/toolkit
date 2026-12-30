@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
 - **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
 - **For who changes a small tile of the board:** no two of them share a row of a phone today, but one component less between them is enough. The layout test asks each as half of a row at 360 and 390 px, by day.
+- **To see the letters as GitHub draws them:** Chromium with `--font-render-hinting=full`. There the words of rcl and portfolio are up to 1.7 px wider than in a session, so a room that is just enough here is red there.
 - Backlog, a find: as half of a row the widths between the two are not clean. At 376 px `button`, `choice` and `tabs` of eightbit have 4 px to the side, at 380 px `choice` of wado 5.5 px, and at both widths items of `choice` (rlx, wado) are 43.3 px wide. The first two were so before this step. Nobody sees them, for each small tile has a whole row today.
 - Seen on the way: `node ui/front-check.mjs` with all looks beside another run lost its browser on a machine with 4 processors ("Target page, context or browser has been closed"), and each part after that was a fault. Alone, with the three parts, it had none.
 
