@@ -1,7 +1,7 @@
 /* The layout of a first and a last day, one for all looks: the two fields share the line, and the button of the calendar stands at its end, in the row of the inputs. hang.css has the place of the box. */
-:where([data-part="date-range"]) { display: grid; grid-template: auto minmax(0, auto) / minmax(0, 1fr) minmax(0, 1fr) auto; }
-:where([data-part="date-range"]) > :where([data-el="name"]) { grid-column: 1 / -1; }
-:where([data-part="date-range"]) > :where([data-el="from"], [data-el="to"], [data-el="opener"]) { grid-row: 2; min-width: 0; }
+:where([data-part="date-range"]) { display: flex; flex-wrap: wrap; }
+:where([data-part="date-range"]) > :where([data-el="name"]) { flex: 0 0 100%; }
+:where([data-part="date-range"]) > :where([data-el="from"], [data-el="to"]) { flex: 1 1 max(5em, min(100% - 60px, (11em + 60px - 100%) * 999)); min-width: 0; } /* with no room for both, as with large text, the last day goes under the first one with the button beside it, and no date is cut */
 :where([data-part="date-range"]) :where([data-el="input"]) { box-sizing: border-box; width: 100%; min-width: 0; }
 /* the sign of the browser would open a second calendar */
 [data-part="date-range"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
