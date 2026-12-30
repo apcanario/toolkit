@@ -7,6 +7,9 @@ AR-30 · 2026-12-30 · 00:20 to @@END@@ UTC · @@DUR@@
 - **The check of the layout** says what can break and why, in `ui/theme_check.py`: reach, the order of reading, words that are cut. A size, a place or a space in a theme is not red any more. The limits of the front check for reach and contrast are as they were.
 - **`take.py --look ./my-look`** takes a theme from a folder of a person into an app, with its `draw.js`.
 - **The documentation:** "A wild theme, with no markup" in `ui/docs/pages/make-a-look.md`, with one worked example that `ui/tests/lib-art.spec.ts` takes out of the page and runs.
+- **What it costs an app that uses none of it:** the example app with 22 components and the theme `minimal` grows by 2.7 kB (`gzip -9`, from 118.7 to 121.4 kB of scripts and styles; 9.9 kB raw), and script, styles and layout of its start take about 0.004 seconds more (99.5 ms and not 95.8, the middle of 12). With the wild theme it is 105.7 ms.
+- **Nothing else moved** (`docs/plans/ar-30/same.mjs`, no tolerance): 336 pictures in the 14 themes, the ten from values alone among them, are the same to the last pixel. So are 144 of a page with the markup of 0.6.0, in six themes. In 130 components with art in each, no element that one sees moves.
+- **A review by a fresh agent** found four errors, all repaired, each with a test: the width that an app gives a main button in a layer of its own, fitted words that shrank for the art, a row that lost its link, and a list with a typing mistake that stopped the page.
 - **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
 
 ## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)

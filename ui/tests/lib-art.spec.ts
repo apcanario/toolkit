@@ -80,6 +80,8 @@ test('art in a component moves nothing in it: not what counts its children, and 
   const was = await boxes();
   await page.evaluate(async () => { document.documentElement.style.setProperty('--a-art', '*'); (window as any).sync(document); await new Promise(done => setTimeout(done, 60)); });
   expect(await page.locator('[data-art]').count()).toBe(await page.locator('[data-part]').count()); expect(await boxes()).toEqual(was);
+  // words that the app puts after the art, and fits in the same breath
+  expect(await page.evaluate(async () => { const b = document.querySelector<HTMLElement>('[data-fit]')!, { fitAll } = await import('/lib/fit.js' as string); b.style.width = '120px'; b.append(' to the garden and the balcony'); fitAll(); return [b.style.fontSize, b.lastElementChild!.hasAttribute('data-art')]; })).toEqual(['12px', true]);
 });
 
 test('a list of components that is written wrong says so, and the page works', async ({ page }) => {
