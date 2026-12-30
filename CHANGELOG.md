@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-22.3: the 21 instruments have one markup and a drawing in the base (no version)
-AR-22.3 · 2026-12-30 · 00:13 to 04:00 UTC · 3 h 47 min
+AR-22.3 · 2026-12-30 · 00:13 to 04:20 UTC · 4 h 7 min
 - **21 instruments that each theme drew by hand have one markup:** `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them.
 - **The title letters and the main key of each theme** are as large and have the colour that they had, by names in the file of the theme: the wide orange key of portfolio, the coral key of a film in grv.
 - **Ornaments:** what CSS or one picture behind the thing can hold stays. The rest is in `docs/plans/ar-22/ornaments.md` with its theme and waits for AR-30; the old drawings stay in `docs/plans/ar-22/by-hand/`.
@@ -11,6 +11,14 @@ AR-22.3 · 2026-12-30 · 00:13 to 04:00 UTC · 3 h 47 min
 - **A page with rules of its own for all buttons, inputs and paragraphs** does not change the 21: 12 of the drawings left something open, as the capitals of a search field and the colour of a title.
 - **On the board an instrument wears the drawings of the parts that it holds,** and not the whole set of 2,560 rules (`worn` in `ui/gallery/board.js`). With the set a change of look with the diary in view took 201 ms in rcl at CPU 6x, and 200 are allowed; now it takes 146.
 - **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
+
+## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
+TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
+- **No code, test or limit changed.** The red of the row (118 and 122 ms) is of a pull request of 28 December. TK-41, a day later, gave the test `ui/tests/steady.ts`, which has the idea of the judge of TK-32: over 100 ms, all is measured again on five new pages, with the runner measured too.
+- **The cause:** the old test judged one measure of one page. Probably one stall of the machine put one number over the limit; a runner that is slow for the whole run is the other possible cause, and the logs of the two red runs were not read. Another worker counted in the logs of GitHub: in 26 of 96 runs since TK-41 the first measure was over 100 ms, with the fixed work at 80 to 109 ms (52 is normal), and none was red. A component that is slow is slow on each new page, and this one was not in 30 runs.
+- **Measured** on one machine of 4 processors, ms, processor 4 times slower, the old test and the one of today on the same component. Idle, 10 runs each: a letter at the most 42.7 to 50.9 before and 43.1 to 49.7 now; all picked 33.0 to 37.8 and 33.1 to 37.9; all green. With 12 busy loops, 20 runs each: all green; in one run of today's test a stall gave 103.1, and the five new pages 31.6 for that act.
+- **A planted stall** of 80 ms in the first page only: the old test red in 10 of 10 (118.0 and 124.7 in the two looked at), today's green in 10 of 10.
+- **A component made slower on purpose,** 100 ms more in one letter or in "Pick all of these": idle, red in 10 of 10 each. With the busy loops: the letter red in 10 of 10, "all" in 9 of 10, for a runner that is found slow is corrected, by 1.5 at the most. With 150 ms more: red in 10 of 10 each.
 
 ## 2026-12-30 — TK-58: a tile is as wide on the smaller board as on the whole one (no version)
 TK-58 · 2026-12-30 · 01:23 to 03:14 UTC · 1 h 51 min
