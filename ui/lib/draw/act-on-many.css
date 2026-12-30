@@ -14,3 +14,5 @@
 [data-part="act-on-many"] > button:active:not(:disabled, [aria-disabled="true"]) { background: var(--a-full); color: var(--a-on-full); } [data-part="act-on-many"] > button:is(:disabled, [aria-disabled="true"]) { color: var(--a-faint); cursor: default; } [data-part="act-on-many"] > button:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 [data-part="act-on-many"] > [data-part="toolbar"] { justify-content: flex-end; min-width: calc(80px - 16px * var(--a-dense)); padding: 0; border: 0; } [data-part="act-on-many"] > [data-part="toolbar"] > [data-part="button"] { color: var(--on-fill); }
 @media (forced-colors: active) { [data-part="act-on-many"] > [data-el="clear"]::before, [data-part="act-on-many"] > [data-el="said"]::before, [data-part="act-on-many"] [data-el="more"]::after { forced-color-adjust: none; background: ButtonText; } [data-part="act-on-many"] { --loud: Canvas; --on-loud: CanvasText; } [data-part="act-on-many"]:not([data-bare]) { outline: 1px solid; outline-offset: -1px; } }
+/* a window of 340 px or less has no room for the space between */
+@media (max-width: 340px) { [data-part="act-on-many"] { column-gap: 0; } }

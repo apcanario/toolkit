@@ -10,3 +10,5 @@
 [data-part="toolbar"] > [data-part="button"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; } [data-part="toolbar"] > [data-el="more"][aria-expanded="true"]:focus-visible { outline-color: var(--a-on-full); }
 [data-part="toolbar"] > [data-el="line"] { width: 0; height: calc(24px - 8px * var(--a-dense)); margin: 0 calc((5 - 2 * var(--a-dense)) * var(--a-unit)); border: 0; border-inline-start: var(--a-hair) solid var(--a-line); }
 @media (forced-colors: active) { [data-part="toolbar"] > [data-part="button"]::after { forced-color-adjust: none; background: ButtonText; } [data-part="toolbar"] > [data-part="button"][aria-pressed="true"]::after { background: Highlight; } }
+/* a window of 340 px or less has no room for the space between */
+@media (max-width: 340px) { [data-part="toolbar"] { gap: 2px; } }
