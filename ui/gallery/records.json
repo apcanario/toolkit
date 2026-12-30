@@ -9,7 +9,7 @@
  },
  "fronts": {
   "esc": {
-   "kB": 62.8,
+   "kB": 61.8,
    "fonts_kB": 91.1
   },
   "ram": {
@@ -37,15 +37,15 @@
    "fonts_kB": 13.3
   },
   "grv": {
-   "kB": 93.0,
+   "kB": 90.2,
    "fonts_kB": 36.9
   },
   "portfolio": {
-   "kB": 70.9,
+   "kB": 60.1,
    "fonts_kB": 123.3
   },
   "rcl": {
-   "kB": 49.7,
+   "kB": 44.3,
    "fonts_kB": 60.1
   },
   "minimal": {
@@ -75,8 +75,8 @@
   "width": 390,
   "runs": 105,
   "looks": 15,
-  "median": 78,
-  "worst": 155,
+  "median": 85,
+  "worst": 197,
   "limit": 200
  }
 }

@@ -125,6 +125,9 @@ CROSS = '<svg class="shut" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l
 SQ = lambda hue: f'<i class="sq a{hue}"></i>'
 
 
+HAND = Path(__file__).resolve().parents[1] / "ar-22" / "by-hand" / "rcl"      # the base draws these since AR-22.4: the pages of the plans still wear them
+
+
 def markup() -> dict:
     f = front_points(90, 9)
     high = min((i for i, p in enumerate(cloud(90)) if p[2] > .3 and p[3] > 1.1), key=lambda i: abs(cloud(90)[i][1] + 62) + abs(cloud(90)[i][0] + 20))  # the picked point is where a low tile still shows it
@@ -156,8 +159,8 @@ def played() -> dict:
 
 def main() -> int:
     files = {RCL / "design" / "tokens.json": tokens()}
-    files |= {RCL / "markup" / f"{n}.html": h + "\n" for n, h in markup().items()}
-    files |= {RCL / "instruments" / f"{n}.html": h + "\n" for n, h in played().items()}
+    files |= {HAND / f"{n}.html": h + "\n" for n, h in markup().items()}
+    files |= {HAND / f"{n}.html": h + "\n" for n, h in played().items()}
     if "--check" in sys.argv:
         old = [p.name for p, text in files.items() if not p.exists() or p.read_text("utf-8") != text]
         if not old and front_tokens.printed(RCL) != (RCL / "design" / "tokens.css").read_text("utf-8"):

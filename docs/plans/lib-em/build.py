@@ -56,7 +56,7 @@ def faces(path: str) -> str:
 
 
 def drawing(path: str) -> str:
-    code = re.sub(r"^export ", "", (UI / path / "instruments" / "scenes.js").read_text("utf-8"), flags=re.M)
+    code = re.sub(r"^export ", "", next(f for f in (UI / path / "instruments" / "scenes.js", HERE.parent / "ar-22" / "by-hand" / Path(path).name / "scenes.js") if f.exists()).read_text("utf-8"), flags=re.M)
     return f"SCENES[{json.dumps(Path(path).name)}] = (() => {{\n{code}return {{ scene, colours }};\n}})();"
 
 

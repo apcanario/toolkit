@@ -44,7 +44,8 @@ ASKS = {"select", "search", "combobox", "multiselect"}
 SHARED = {"field", "select", "search", "checkbox", "radio",
           "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo",
           "alert", "button", "choice", "danger", "disclosure", "gallery", "row", "sheet", "switch", "tabs", "tiles", "toast",
-          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps"}
+          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps",
+          "bloom", "card", "handpan", "harmony-pad", "pager", "radar", "scenes", "slider", "sphere", "sphere-swap", "strip", "touch-pad"}
 
 
 def based(there) -> list[str]:

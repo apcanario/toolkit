@@ -35,7 +35,7 @@ def page() -> str:
             cells = []
             for name in looks:
                 folder = UI / where / name
-                own = folder / "instruments"
+                own = (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name)
                 if not (own / f"{part}.css").exists():
                     continue
                 if name not in sheets:

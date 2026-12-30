@@ -237,3 +237,5 @@
 /* the line of the years and its stems are grooves of the case */ [data-part="thread"] [data-line] { border-color: var(--win); } [data-part="thread"] [data-stem] { border-top-width: 4px; border-color: var(--track); } [data-part="thread"] [data-gap] [data-line] { border-color: var(--track); }
 /* AR-31, coloured code: a dark window, as its tables, with the orange for the words that lead */
 [data-part="code-block"] { --a-source-ground: var(--win); --a-source-ink: var(--wtx); --a-source-edge: var(--orange); --a-source-comment: var(--wmut); --a-source-keyword: color-mix(in srgb, var(--orange) 78%, var(--wtx)); --a-source-name: var(--a-source-keyword); --a-source-string: color-mix(in srgb, var(--orange) 30%, var(--wtx)); --a-source-number: var(--a-source-string); --a-focus: var(--wtx); --a-line: color-mix(in srgb, var(--wtx) 30%, var(--win)); border-radius: var(--r); }
+/* AR-22.4, what draws on a canvas: the orange of this look with an edge of ink, for alone it is too pale on this ground */
+:root { --a-ink-loud: var(--orange); --a-ink-loud-edge: var(--a-ink); }

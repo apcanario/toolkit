@@ -16,12 +16,12 @@
     },
     "calls": {
       "feed": "(part: Element, ask: () => StripData | null | undefined) => void",
-      "wear": "(part: Element, look: StripLook) => () => void",
+      "wear": "(part: Element, look: StripLook | null) => () => void",
       "draw": "(part: Element, now?: number) => void",
       "isStill": "(part: Element) => boolean"
     }
   },
-  "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()", "draw(part, now)": "draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself", "isStill(part)": "for a look" },
+  "calls": { "feed(part, ask)": "ask() gives the data. It is asked at each draw()", "wear(part, look)": "a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/strip-ink.js), and draws it again when these change; null: that one again", "draw(part, now)": "draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself", "isStill(part)": "for a look" },
   "sets": ["role=\"group\", when the app has no other", "the words of the notes: at once, then one time in a second at the most. It is no live region: nobody is told"],
   "controlled": "data-controlled: the library writes no words",
   "front_draws": ["the ruler, and the steps that are marked, with no colour alone", "each note, and one that is another kind than the others", "all of it with less motion: `still` is told to the look"],

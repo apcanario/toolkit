@@ -227,6 +227,9 @@ def files_of(parts: list[str], source) -> dict[str, str]:
         out.update({(f"{p}{end}" if p in plain else f"instruments/{p}{end}"): f"{PATH}/{'parts' if p in plain else 'instruments'}/{p}{end}" for end in ends})
     if not plain.issuperset(parts):
         out.update({f"instruments/{n}": f"{PATH}/instruments/{n}" for n in ("frames.js", "instruments.css")})
+    # what the base draws on a canvas, for the instruments that ask for it
+    if any("/draw/ink.js'" in source.read(f"{PATH}/instruments/{p}.js").decode("utf-8") for p in parts if f"{PATH}/instruments/{p}.js" in there):
+        out.update({f"draw/{n}.js": f"{DRAW}/{n}.js" for n in ("ink", *(f"{p}-ink" for p in parts))})
     out["LICENSE"] = "LICENSE"
     return {n: p for n, p in out.items() if p in there}
 
@@ -270,7 +273,8 @@ ASKS = {"select", "search", "combobox", "multiselect"}
 SHARED = {"field", "select", "search", "checkbox", "radio",
           "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo",
           "alert", "button", "choice", "danger", "disclosure", "gallery", "row", "sheet", "switch", "tabs", "tiles", "toast",
-          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps"}
+          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps",
+          "bloom", "card", "handpan", "harmony-pad", "pager", "radar", "scenes", "slider", "sphere", "sphere-swap", "strip", "touch-pad"}
 
 
 def based(there) -> list[str]:
@@ -614,6 +618,21 @@ def unpacked(folder: Path) -> bool:
     return (folder / LIST).is_file() and (folder / "ui" / "front-check.mjs").is_file() and not (folder / ".git").exists()
 
 
+NONE = b"// The base draws this one now, in the colours of the look: lib/draw/. This file is here so that an app that imports it goes on. Copy the markup new, then take out the import and wear().\n"
+
+
+def quiet(old: dict, drawn: dict, there) -> dict[str, bytes]:
+    """The script that a look had for an instrument, when the app has it and the base draws it now: a drawing that is none. A file that is not there would stop the whole script of the app."""
+    out = {}
+    for name in old:
+        form = re.fullmatch(r"look/([\w-]+)\.js", name)
+        if form and name not in drawn and f"look/markup/{form[1]}.html" in drawn and f"{DRAW}/{form[1]}.css" in there:
+            scene = form[1] == "scenes"
+            out[name] = NONE + (b"export const colours = ['--a-ink'];\nexport const scene = () => {};\n" if scene else b"export const look = null;\n")
+            out[name[:-3] + ".d.ts"] = NONE + (b"export declare const colours: string[];\nexport declare const scene: () => void;\n" if scene else b"export declare const look: null;\n")
+    return out
+
+
 def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
     lock = locked(into)
     old = lock["files"]
@@ -635,7 +654,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
     else:
         asked = look
         look = said = None if look == "none" else look or lock.get("look")
-        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
+        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith(("look/", "draw/"))}
         parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
@@ -651,6 +670,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
             drawn = look_of(look, parts, own)
             if "look/draw.js" in drawn and places.pop("art.js", None):         # an older version has no art.js
                 drawn["art.js"] = drawing(source.read(f"{PATH}/art.js"), "./look/draw.js")
+            drawn |= quiet(old, drawn, source.there)
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
     new = {n: sha(body) for n, body in bodies.items()}
@@ -703,6 +723,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
             print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
+        if other := [n for n in lock["files"] if re.fullmatch(r"look/[\w-]+\.js", n) and (args.into / n).read_bytes().startswith(NONE)]:
+            print(f"draws nothing any more, for the library draws it: {', '.join(other)}. Copy the markup new, then take out the import and wear()")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0

@@ -6,6 +6,8 @@
 //   part.addEventListener('partchange', e => sound(e.detail.value, e.detail.strength));   play(part, value, strength): a note of the app itself
 import { all, define, give, isOff, partOf, rove, send, set } from '../core.js';
 import { noThrow } from '../strokes.js';
+import { drawnBy } from '../draw/ink.js';
+import { pan, plain } from '../draw/handpan-ink.js';
 import { drawings, still } from './frames.js';
 
 const FIELDS = '[data-el="field"]', HAND = 0.8, SLIDE = 0.75, RING = 1.4;
@@ -24,13 +26,13 @@ export const levelOf = (note, now, ring) => note ? note.strength * Math.max(0, 1
 // ---- the drawing of a look: { hit(field, note, still), frame(part, fields, still) }, both optional ----
 // frame() is asked for one time when it is put on, at each new size, at each change of the fields, and in each frame while a field sounds. At rest nothing runs.
 // It gives back false when it cannot draw yet: then it is asked again.
-const { paint, wear: dress, lookOf } = drawings((part, on, now) => {
+const { paint, wear: dress, begin, lookOf } = drawings((part, on, now) => {
   const ring = ringOf(part), fields = fieldsOf(part).map(el => ({ el, note: notes.get(el), level: levelOf(notes.get(el), now, ring), down: el.hasAttribute('data-down') }));
   // false: the look has no colours or no picture yet, and asks for the next frame. After a second it is left
   on.late = on.look.frame(part, fields, isStill(part), now) === false ? (on.late ?? 0) + 1 : 0;
   return fields.some(f => f.level > 0) || on.late && on.late < 60;
-});
-/** Put the drawing of a look on a part. Gives back off(). */
+}, part => { const look = drawnBy(part, 'handpan', plain, () => paint(part)); if (look) pan(part); return look; });
+/** Put a drawing on a part. Gives back off(). With none the base draws the hits, or the draw.js of the theme. */
 export const wear = dress;
 
 // ---- a hit ----
@@ -79,6 +81,7 @@ function letGo(code) { const field = keys.get(code); keys.delete(code); if (fiel
 define('handpan', {
   strokes(part) { noThrow(part, '[data-el="field"], [data-pan]'); },
   sync(part) {
+    begin(part);
     const fields = fieldsOf(part), ring = fields.filter(f => !f.hasAttribute('data-centre'));
     give(part, 'role', 'group');
     rove(fields, fields.find(f => f.getAttribute('tabindex') === '0'));

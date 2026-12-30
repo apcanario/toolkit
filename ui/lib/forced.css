@@ -11,7 +11,7 @@
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-webkit-slider-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
   [data-part="slider"]:not([data-ticks]) > input[type="range"]::-moz-range-thumb { background: linear-gradient(ButtonText 0 0) 50% / 10px 28px no-repeat !important; }
   [data-part="dial"][data-form="fader"] [data-el="surface"] > i[data-thumb]:last-of-type { outline: 2px solid ButtonText; }
-  [data-part="film"] button > i::before, [data-part="radar"] [data-el="mark"]:not([aria-pressed="true"])::before { forced-color-adjust: none !important; background: ButtonText !important; }
+  [data-part="film"] button > i::before, [data-part="radar"] [data-el="mark"][class]:not([class=""]):not([aria-pressed="true"])::before { forced-color-adjust: none !important; background: ButtonText !important; }
   :where([data-cell]) button:is([data-el="close"], [data-el="back"]) > i { forced-color-adjust: none !important; color: ButtonText !important; }
   :where([data-cell]) button:is([data-el="close"], [data-el="back"]):is(:disabled, [aria-disabled="true"]) > i { color: GrayText !important; }
   [data-part="tiles"] [data-el="tile"]::after { forced-color-adjust: none !important; background: linear-gradient(ButtonText 0 0) 50% / 12px 2px no-repeat, linear-gradient(ButtonText 0 0) 50% / 2px 12px no-repeat, ButtonFace !important; }
@@ -19,7 +19,8 @@
   /* what lies over the page has a ground, or the words under it are read through it */
   [data-part="trail-reader"], [data-part="sheet"] { background: Canvas !important; }
   /* on, chosen, the one that one is at: the pair of colours of the system for it */
-  :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"], [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"]:not([data-part="tiles"] *, [data-part="signature"] *))[aria-pressed="true"],
+  /* (a mark of a radar with a class was drawn by hand, as a plane; that of the base is a ring) */
+  :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"][class]:not([class=""]), [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"]:not([data-part="tiles"] *, [data-part="signature"] *))[aria-pressed="true"],
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"],
   [data-part="tabs"] [data-el="tab"][aria-selected="true"],
   :is([data-part="line-in-place"] [data-el="line"], [data-part="pagination"] [data-el="page"])[aria-current]:not([aria-current="false"]) { forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: HighlightText !important; outline: none; box-shadow: none !important; }
@@ -43,7 +44,7 @@
   :where([data-cell]) button:focus-visible { outline-style: solid !important; outline-width: 3px !important; }
   /* a line that a theme made transparent is there again, in the place of the line of the focus */
   [data-part="comments"] [data-el="acts"] > button { border-color: Canvas !important; }
-  :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"], [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"])[aria-pressed="true"]:focus-visible,
+  :is([data-part="button"], [data-part="step-grid"] [data-el="step"], [data-part="radar"] [data-el="mark"][class]:not([class=""]), [data-part="sphere"] button, [data-part="filter-rail"] button, [data-part="thread"] [data-el="turn"], [data-part="tick-row"]:not(:has(> [data-el="box"])), [data-part="choice"] [data-el="item"])[aria-pressed="true"]:focus-visible,
   :is([data-part="choice"] [data-el="item"], [data-part="glossary"] button, [data-part="language"] button, [data-part="switch"], [data-part="queued-switch"] [data-el="switch"])[aria-checked="true"]:focus-visible,
   [data-part="move-by-hand"] [data-el="row"][data-held] > :focus-visible, [data-part="plan"] [data-el="bar"][data-held]:focus-visible, :is([data-part="at-name"], [data-part="commands"]) [data-el="option"][data-now]:not([aria-disabled="true"]):focus-visible,
   [data-part="menu-bar"] > [data-el="opener"][aria-expanded="true"]:focus-visible,

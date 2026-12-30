@@ -23,7 +23,7 @@ for (const path of PAGES) for (const width of [390, 1440]) test(`rcl, ${path.mat
     await use('thread', t => t.locator('[data-open]').first().dispatchEvent('click'), '[data-month]', '[data-item]');
     await use('glossary', t => t.locator('[data-el="search"]').fill('the', { force: true }), 'mark');
     await use('find-all', t => t.locator('[data-el="input"]').fill('zzqq', { force: true }), '[data-el="say"] > p');
-    await use('sphere', async t => { const list = t.locator('[data-el="list"]'); await list.focus(); await list.press('Home'); await list.press('Enter'); }, '.sp-names > *');
+    await use('sphere', async t => { const list = t.locator('[data-el="list"]'); await list.focus(); await list.press('Home'); await list.press('Enter'); }, '[data-el="names"] > *');
     await use('picture-dictionary', async t => { await t.locator('[data-el="search"]').fill('t', { force: true }); await t.locator('[data-sign]').first().dispatchEvent('click'); }, '[data-el="about"] [data-name]'); // the last one: it is modal, and nothing beside it can be used
   }
   for (const size of ['', 'dense']) for (const mode of ['light', 'dark']) {

@@ -62,7 +62,7 @@ def page() -> str:
             cells = []
             for path in folders:
                 folder = UI / path
-                name, own = folder.name, folder / "instruments"
+                name, own = folder.name, (own if (own := folder / "instruments").exists() else HERE.parent / "ar-22" / "by-hand" / folder.name)
                 css = (folder / "components.css").read_text("utf-8")
                 if part == PADS[0][0]:
                     head.append(pan.faces(folder, css))

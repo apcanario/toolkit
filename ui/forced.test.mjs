@@ -25,7 +25,7 @@ const FAULTS = [
   ['rcl', ['edit-list', 'open-rows'], /\[data-part="open-rows"\] \[data-tick\] > button, \[data-part="edit-list"\]/, '[data-part="edit-list"]', 'open-rows: button, disabled'],
   ['portfolio', ['field', 'number-field'], /outline: 2px dashed CanvasText !important;/, '', 'field: input, aria-invalid'],
   ['grv', ['switch', 'choice'], /background: GrayText !important; color: Canvas !important;/, '', 'switch: switch, disabled, dark and chosen'],
-  ['portfolio', ['pager'], /\.to::before (?=\{ forced)/, '.gone ', 'pager: step, at rest'],
+  ['portfolio', ['radar'], /forced-color-adjust: none; border-color: ButtonText; background: Canvas;/, 'forced-color-adjust: none; border-color: Canvas; background: Canvas;', 'radar: mark, at rest'],
   ['rcl', ['button', 'compare'], /outline: 2px solid HighlightText !important; outline-offset: -5px !important;/, 'outline-color: HighlightText !important;', 'button: button, focus, dark and chosen'],
   ['rcl', ['time-field'], /\[data-part="time-field"\] \[data-el="option"\]\[aria-selected="true"\]:focus-visible, /, '', 'time-field: option, focus, dark and chosen'],
   ['grv', ['move-by-hand'], /\[data-part="move-by-hand"\] \[data-el="row"\]\[data-held\] > :focus-visible, /, '', 'move-by-hand: handle, focus, dark and chosen'],
