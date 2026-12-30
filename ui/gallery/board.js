@@ -316,11 +316,11 @@ function wake() {
   };
   more();
 }
-/** Tells `meet` which of these a person sees, or nearly; with `near` = false, only what is seen. What stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more. */
-export function inSight(all, meet, near = true) {
-  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${(near ? 16 : 0) - bar.offsetHeight}px` : near ? '10%' : '0px';
+/** Tells `meet` which of these a person sees, or nearly: `ahead` is how much of a screen further, and 0 is only what is seen. What stands behind the bar at the foot of a phone is not seen: with it a change of look dressed one tile more. */
+export function inSight(all, meet, ahead = .1) {
+  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${(ahead ? 16 : 0) - bar.offsetHeight}px` : `${ahead * 100}%`;
   let seen, foot;
-  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `${near ? '10%' : '0px'} 0px ${now}` }); for (const one of all) seen.observe(one); };
+  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `${ahead * 100}% 0px ${now}` }); for (const one of all) seen.observe(one); };
   watch();
   addEventListener('resize', watch);
 }
@@ -341,7 +341,7 @@ if (whole) {
     overtake(waiting().filter(one => came.has(one.cell.parentElement)));
   });
   inSight(groups.map(one => one.at), list => { for (const { target, isIntersecting } of list) if (isIntersecting) { farGroups.delete(target); back(target); } else farGroups.add(target); });
-  inSight(cells.map(one => one.cell), list => { for (const { target, isIntersecting } of list) if (isIntersecting) out.delete(target); else out.add(target); overtake(waiting().filter(one => !unseen(one.cell))); }, false);
+  inSight(cells.map(one => one.cell), list => { for (const { target, isIntersecting } of list) if (isIntersecting) out.delete(target); else out.add(target); overtake(waiting().filter(one => !unseen(one.cell))); }, 0);
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
@@ -364,7 +364,9 @@ export function wear(root, cells, name, form) {
     }
     if (wait) late.add(one); else if (has) dress(one, name);
   }
-  if (all) for (const { at, own } of groups) if (farGroups.has(at) && own.every(one => hold.has(one) || !draws(name, one.part) && far.has(one.cell.parentElement))) at.style.contentVisibility = 'hidden'; else back(at);
+  // the names of the tiles stand in the page (slot): the group of the one that has the focus stays
+  const named = all && document.activeElement?.closest?.('#grid > [slot]')?.assignedSlot;
+  if (all) for (const { at, own } of groups) if (farGroups.has(at) && !(named && at.contains(named)) && own.every(one => hold.has(one) || !draws(name, one.part) && far.has(one.cell.parentElement))) at.style.contentVisibility = 'hidden'; else back(at);
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -520,6 +522,7 @@ async function warm(list) {
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
   root.append(grid.querySelector('[data-board], [data-grid]').cloneNode(true));
   const copies = cellsOf(root).filter((one, i) => { const out = SLEEPS && far.has(cells[i].cell.parentElement); one.cell.toggleAttribute('data-board-sleeps', out); one.cell.style.contentVisibility = ''; return !out; });
+  for (const at of root.querySelectorAll('[data-board-tiles]')) back(at);
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);

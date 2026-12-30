@@ -34,17 +34,25 @@ Tried, with no gain: no `*::before` in the cut; the pieces of a sheet as one she
 1. `without()` and `pieced()` in `ui/gallery/board_build.py` find for each rule the parts without which it matches nothing, from its selector, and mark each run of such rules. No rule moves, and nothing is a list by hand. A rule that names no part is for all.
 2. `needed()` in `ui/gallery/board.js` gives a root the pieces of the parts that are in it and seen, for the frame of a change of look. The whole sheets come in the task after it, as before. The instruments do the same (`cut()` in `board_instruments.js`).
 3. In that frame `[data-board-seen]` on a cell stands for `:has(> [data-place])`, with the same weight. A cell that waits does not have it, and so no names.
-4. A tile that is near and not seen waits for the pause, as the far ones do. When it comes into view before that, it is dressed at once. A person who scrolls in the 0.3 s after a change can meet it one frame late; before, that was so for a tile more than 10 % of the screen away.
+4. A tile that is near and not seen waits for the pause, as the far ones do. When it comes into view before that, it is dressed at once.
+5. A group of tiles that nobody is near (10 % of the screen) is left out as a whole till the pause (`groups` in `board.js`). The hundred tiles themselves, and what the browser asks of each box, were 15 to 19 % of a change with `thread` in view. The group keeps its height (`contain-intrinsic-height: auto`), so nothing moves. All are back for a key, for the way back from the view of one part, and with the pause; the one whose name has the focus stays.
+
+A person who scrolls fast in the 0.3 s after a change can meet a tile one to three frames late. Before this step it was as many frames, and at 120 px a frame it met two of six groups and not six.
 
 ## The numbers
 
-The main thread in one change, no brake, the lower quarter of 72, ms: chart 35.9 to 18.3, thread 24.2 to 22.3. Questions, esc to grv: 273,705 to 39,802.
+The main thread in one change, no brake, the lower quarter of 72, ms: chart 35.3 to 17.3, thread 29.0 to 23.2 (main cfc5a884 and this step). Questions, esc to grv: 273,871 to 27,467.
 
-Five runs in a row of the test itself here, with the brake at 4, for this machine is slower than a normal one (fixed work 58 to 65 ms; corrected by the judge):
+Five runs in a row of the test itself here, with the brake at 4, for this machine is slower than a normal one (fixed work 61 to 70 ms; corrected by the judge):
 
-FIVE
-
-On GitHub (job 163001908439, a slow machine: fixed work 61 to 68 ms, corrected), the four looks: chart 89 to 100, thread 114 to 136, picked-card 72 to 79. The run before this step on main (176ae504, fixed work 50.9): chart 176 to 191.
+| run | chart: esc, grv, portfolio, rcl | thread | picked-card |
+|---|---|---|---|
+| 1 | 91, 90, 84, 89 | 115, 124, 112, 105 | 82, 71, 69, 68 |
+| 2 | 91, 92, 86, 86 | 134, 145, 122, 109 | 79, 63, 65, 66 |
+| 3 | 90, 81, 77, 79 | 126, 120, 118, 105 | 75, 65, 66, 68 |
+| 4 | 89, 94, 87, 85 | 145, 116, 119, 108 | 104, 83, 91, 89 |
+| 5 | 91, 91, 84, 84 | 126, 119, 120, 108 | 84, 72, 75, 72 |
+On GitHub, before the groups were left out (job 163001908439, a slow machine: fixed work 61 to 68 ms, corrected), the four looks: chart 89 to 100, thread 114 to 136, picked-card 72 to 79. The run before this step on main (176ae504, fixed work 50.9): chart 176 to 191.
 
 ## What one more component costs
 
@@ -52,19 +60,20 @@ On GitHub (job 163001908439, a slow machine: fixed work 61 to 68 ms, corrected),
 
 | | questions for one more component | the main thread, no brake |
 |---|---|---|
-| main | 9,800 | 0.05 ms |
-| this step | 130 | 0.06 ms |
+| main | 9,800 | 0.12 ms (33.9 to 36.3 for the 20) |
+| this step | 130 | too little to measure (17.6 and 17.4 for the 20) |
 
-So 21 more instruments in the base would be about 1 ms of 18 with no brake, and 5 to 8 ms at CPU 6x. What is left is the tile itself: four elements that get styles in each change. The rules of a new part cost the others nothing any more, unless one of them names no part.
+A new part has its tile in a group, and the groups that nobody is near are left out; the rules of a new part are not in the frame of the others, unless one of them names no part. So 21 more instruments in the base do not make a change of look slower, but where one sees them.
 
 ## The checks
 
-- The limit of 200 ms, the judge and the fixed work are the same. It is not lower, though there is room now: the times of single runs go up and down by a third, and `thread` has up to 145. What must not come back is held by the counted tests below.
-- **The planted slow chart has 160 measures more and not 12.** One of them takes a twentieth of the time now, so 12 were no slow chart any more: 10 ms. 160 bring a look from about 90 ms to about 230, not far over the limit. PLANT
-- New, counted and with no clock: in the frame only the tiles that a person sees are dressed, at ten places of the board, and only they have the names; the frame has less than a third of the rules of the library (it is 3 % in the middle); each instrument looks in the frame as with all rules, and has all of them after it; the build leaves fewer than 40 rules of the library to all parts.
+- The limit of 200 ms, the judge and the fixed work are the same. It is not lower, though there is room now: the times of single runs go up and down by a third, and `thread` has up to 145 here. What must not come back is held by the counted tests below.
+- **The planted slow chart has 160 measures more and not 12.** One of them takes a twentieth of the time now, so 12 were no slow chart any more: 10 ms. 160 bring a look from about 90 ms to about 230, not far over the limit. Found in the four looks that draw a chart and in no other: 227 to 290 ms, and 212 to 252 in the second measure.
+- New, counted and with no clock: in the frame only the tiles that a person sees are dressed, at ten places of the board, and only they have the names; the frame has less than a third of the rules of the library (it is 3 % in the middle); a group that is left out moves nothing, comes back for a hand and a key, and keeps the focus on its names; each instrument looks in the frame as with all rules, and has all of them after it; the build leaves fewer than 40 rules of the library to all parts.
 - No picture changes: the board before and after, all 15 looks, light and dark, 390 and 1440 px (`docs/plans/tk-44/same.mjs`): 814 pairs of screens and 3,300 rows of tools. One pair differs, esc by day at 1440 px, by at most 2 of 255 levels in its wide soft grounds. It does not when the two builds change places, nor in six fresh loads. So `rest.mjs` compares with no picture: every computed style and place of 69,388 elements at rest in the four looks at both widths, and none differs.
 
 ## Not done
 
-- `thread` is the dearest now: 414 elements of its own, and the tile over it is in view too. The skeleton of the grid, about 460 elements, gets styles though nothing of it is on the screen. Without it the change is 15 % quicker (24.6 to 20.9 ms). A section that the browser leaves out says that it has no box, and the board decides from the boxes what waits, so that is a step of its own.
+- `thread` is the dearest now: 414 elements of its own, and the tile over it is in view too.
+- WebKit was not measured. There the tiles out of view sleep (TK-50), and no group is left out.
 - The judge says nothing about a machine that is faster than normal. Whoever compares two runs divides by the fixed work, which stands in the line of each.

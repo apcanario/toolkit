@@ -324,6 +324,14 @@ test('a group that nobody is near is left out as a whole till the pause, moves n
   expect(came.high).toBeGreaterThan(100);
   await page.keyboard.press('Tab');
   expect((await state()).away, 'all are back for a key').toBe(0);
+  // the names of the tiles stand in the page and not in a tile: the one that has the focus keeps it, also far away
+  const name = page.locator('#grid > .cap .name').first();
+  await name.focus();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  await page.keyboard.press('3');
+  expect((await state()).away, 'the others are left out').toBeGreaterThan(3);
+  await expect(name).toBeFocused();
   await swapTo(page, 'rcl');
   await expect.poll(async () => (await state()).away, { message: 'and with the pause', timeout: 15_000 }).toBe(0);
 });

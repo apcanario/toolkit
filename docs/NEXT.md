@@ -2,11 +2,44 @@
 
 **A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
-- **AR-22.3 and AR-30 can go on:** one more component costs about 0.05 ms of the 18 that a change takes with no brake, and its rules cost the other parts nothing. Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
+- **AR-22.3 and AR-30 can go on:** one more component costs a change of look too little to measure (on main 0.12 ms of 34, with no brake). Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
 - **It had hardly grown.** The 118 to 132 ms of TK-49 were from a machine 1.4 times faster than normal. Whoever compares two runs of `swap.spec.ts` divides by the fixed work in their lines (normal 52 ms).
-- Backlog, a find: with `thread` in view the skeleton of the grid, about 460 elements, gets styles though none of it is on the screen: 15 % of that change. The tiles of a group that is out of view could be left out as a whole, but such a tile says that it has no box, and the board decides from the boxes what waits (`far` and `out` in `board.js`).
+- **For a script or a test that goes to a tile right after a change of look:** in the pause of 0.3 s a group of tiles that is far away is left out as a whole, and its tiles have no box. `allBack()` of `board.js` brings them back at once; a key does it too. In a test: wait till no `[data-board-tiles]` has a `content-visibility`.
 - Backlog, a find: the judge (`swap-judge.ts`) makes a slow machine equal and says nothing about a fast one, so a number from a fast machine looks like room that is not there.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
+**`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
+- **Waits for Pedro:** the merge. The branch holds TK-33 (#224) too. An app has the faster rule when it pins a toolkit tag or commit that has it.
+- Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.
+- Not measured: `info.html` of hikite itself and its test on GitHub. That repo is not in this session.
+
+**The test of 500 answers in `multiselect` (2026-12-30, step TK-33):** its repair came with TK-41; no code changed. Numbers in the changelog.
+- **Waits for Pedro:** the merge.
+- Backlog, tests with a fixed limit in ms and no measure of the runner: `ui/tests/lib-plan.spec.ts:352` (16 ms, the middle of 20); `ui/tests/lib-text-editor.spec.ts:176` (40 ms between two times); `ui/tests/lib-work-table.spec.ts:130` (2000 ms, the middle of five); 2 ms for the middle of what the library takes of an event: `ui/tests/lib-pads.spec.ts:292`, `lib-dial.spec.ts:367`, `lib-handpan.spec.ts:178`, `lib-steps.spec.ts:260`, `lib-radar.spec.ts:208`. `lib-plan` looks like an easy call of `steady()`.
+- Backlog, the same for times of an animation or of a whole command: `ui/tests/lib-sphere-arcs.spec.ts:79`, `ui/tests/lib-sphere-swap.spec.ts:45`, `guard/test_guard.py` (lines 156, 227, 408), `narrative/test_narrative.py:653`, `template/test_template.py:769`.
+- Backlog: `ui/tests/lib-facets.spec.ts:200` and `ui/tests/lib-glossary.spec.ts:187` measure the runner but take no second look, as the swaps did before TK-32. None of this list was changed.
+- Backlog: a slow act that is planted for good in a test of `multiselect`, so that the judge of `steady.ts` cannot become too kind unseen.
+
+**The smaller board has the widths of the whole one (2026-12-30, step TK-58):** the red "room for the words" of a pull request with no component is gone. The cause and the repair: `CHANGELOG.md`. No version.
+- **Waits for Pedro:** the merge, and a look at `docs/plans/tk-58/half-of-a-row.jpg`.
+- **For TK-33 and each open pull request that was red there:** take main in when this one is merged.
+- **For who changes a small tile of the board:** no two of them share a row of a phone today, but one component less between them is enough. The layout test asks each as half of a row at 360 and 390 px, by day.
+- **To see the letters as GitHub draws them:** Chromium with `--font-render-hinting=full`. There the words of rcl and portfolio are up to 1.7 px wider than in a session, so a room that is just enough here is red there.
+- Backlog, a find: as half of a row the widths between the two are not clean. At 376 px `button`, `choice` and `tabs` of eightbit have 4 px to the side, at 380 px `choice` of wado 5.5 px, and at both widths items of `choice` (rlx, wado) are 43.3 px wide. The first two were so before this step. Nobody sees them, for each small tile has a whole row today.
+- Seen on the way: `node ui/front-check.mjs` with all looks beside another run lost its browser on a machine with 4 processors ("Target page, context or browser has been closed"), and each part after that was a fault. Alone, with the three parts, it had none.
+
+**High contrast and text at 200 % (2026-12-29, step AR-24.5):** each state of each component is seen with forced colours in rcl, esc, portfolio and grv, and no word of the base is cut at 200 %. `docs/plans/ar-24-5/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-24-5/<theme>.jpg`, before and after, and the merge.
+- **For AR-22.3 and .4:** when a component gets its drawing in the base, `ui/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
+- **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
+- **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
+- Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
+- Backlog, a find: a change of theme with the chart in view stands near its limit of 200 ms in grv, on main too: 154 to 192 ms on GitHub, and once 210 (`swap.spec.ts`, CPU 6x).
+- Backlog, a find: a new product of the template does not get `ui/lib/forced.css`: `look_files()` in `template/tasks.py` makes its own `look.css`, and it has only what stands in `ui/lib/draw/`. An app that takes with `take.py` has the rules.
+- Backlog, a find: the four themes were looked at, and not the ten that have values alone. They get the same `ui/lib/forced.css`. The review measured three: a few signs are gone still in ram (`pager`, `radar`, `plan`), rdr (`pager`, `touch-pad`) and rlx (`cited-answer`).
+- Backlog, a find: in rcl the numbers over the steps of `step-grid` touch the points at 200 %.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+- Not seen: a real Windows, Firefox and Edge.
 
 **What a new component brings leaves the two jobs of `design` (2026-12-30, step TK-57):** the front check of 13 looks runs in `units (gate ...)`, the planted faults in `units (ui drift release)`. No version.
 - **Waits for Pedro:** the merge.
@@ -398,7 +431,7 @@
 - Backlog: an orange line in portfolio by day and in grv. Their orange has under 3:1 there, so the loud line is black and thick.
 - Backlog, a find: no script hears that `dir` of a page changed, so a chart that stands there needs `sync()`. `core.js` could look at `dir` and `lang` of the page for all components.
 - Backlog, a find: `docs/plans/ar-18/pictures-*.mjs` are the same 40 lines in each step, copied. One file with a list for each step would do.
-- Backlog, two finds in tests that this row does not touch: "500 answers" in `lib-multiselect.spec.ts` has a limit of 100 ms, and GitHub measured 102.7 and 103 with no change there; and "a finger that stops a page that still runs" in `lib-radar.spec.ts` was red 1 time on GitHub and 3 of 184 times here, on a page with no changed file (repaired: TK-47).
+- Closed, two finds in tests: "500 answers" in `lib-multiselect.spec.ts`, 102.7 and 103 ms on GitHub with no change there (repaired: TK-41, looked at again: TK-33); and "a finger that stops a page that still runs" in `lib-radar.spec.ts` (repaired: TK-47).
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the thirteen of the frame (2026-12-29, step AR-21.6):** `top-bar`, `side-nav`, `breadcrumbs`, `many-tabs`, `page-head`, `product-menu`, `commands`, `tree`, `list-to-select`, `move-by-hand`, `two-panes`, `pick-in-levels` and `tour` have one markup in rcl, esc, portfolio and grv. No version.

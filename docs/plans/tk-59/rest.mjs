@@ -1,5 +1,5 @@
 // Is each thing on the board at rest as in another build? node docs/plans/tk-59/rest.mjs <old page> <new page> [width] [looks, by comma]
-// (sorted: Chromium lists the names of a page in an order of its own.) Every computed style and the place of every element of the grid and of the instruments, and of its ::before and ::after, after a change of look and the pause: no picture, so no rounding of colours.
+// (Without contain-intrinsic-*, the height that a group keeps while it is left out; sorted: Chromium lists the names of a page in an order of its own.) Every computed style and the place of every element of the grid and of the instruments, and of its ::before and ::after, after a change of look and the pause: no picture, so no rounding of colours.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(new URL('../../../ui/tests/', import.meta.url))('@playwright/test');
 const [old, fresh, width = '1440', looks = 'esc,grv,portfolio,rcl'] = process.argv.slice(2);
@@ -20,7 +20,7 @@ const read = async file => {
       const all = []; const walk = root => { for (const el of root.querySelectorAll('*')) { all.push(el); if (el.shadowRoot) walk(el.shadowRoot); } };
       walk(document.getElementById('grid').shadowRoot); for (const p of document.querySelectorAll('.played')) walk(p.shadowRoot);
       const hash = text => { let h = 5381; for (let i = 0; i < text.length; i++) h = h * 33 + text.charCodeAt(i) | 0; return h; };
-      return { name: `${look} ${mode}`, all: all.map(el => { const r = el.closest('canvas, svg') ? { x: 0, y: 0 } : el.getBoundingClientRect(); return `${el.localName} ${el.dataset?.el ?? ''} ${hash(['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return p && s.content === 'none' ? '' : [...s].sort().map(n => `${n}:${s.getPropertyValue(n)}`).join(';'); }).join('|') + Math.round(r.x * 10) + ',' + Math.round((r.y + scrollY) * 10))}`; }) };
+      return { name: `${look} ${mode}`, all: all.map(el => { const r = el.closest('canvas, svg') ? { x: 0, y: 0 } : el.getBoundingClientRect(); return `${el.localName} ${el.dataset?.el ?? ''} ${hash(['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return p && s.content === 'none' ? '' : [...s].sort().filter(n => !n.startsWith('contain-intrinsic')).map(n => `${n}:${s.getPropertyValue(n)}`).join(';'); }).join('|') + Math.round(r.x * 10) + ',' + Math.round((r.y + scrollY) * 10))}`; }) };
     }, { look, mode }));
   }
   await page.close();
