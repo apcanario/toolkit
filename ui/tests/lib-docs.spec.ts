@@ -10,7 +10,7 @@ import { LOOKS } from './looks';
 import { pageRuns } from '../touched.mjs';
 import { drawn, drawnAfter } from './drawn';
 import { docsSite } from './docs-site';
-import { saysWhatStandsStill } from './stands-still';
+import { collectsOnOneThread, saysWhatStandsStill } from './stands-still';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.md': 'text/markdown', '.txt': 'text/plain' };
@@ -29,6 +29,7 @@ test.beforeAll(async () => {
 });
 test.afterAll(() => { server.close(); });
 test.use({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
+collectsOnOneThread(); // docs/plans/tk-62/README.md
 saysWhatStandsStill();
 test.beforeEach(({ page }) => {
   noise = []; hosts = [];
