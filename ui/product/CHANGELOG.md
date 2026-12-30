@@ -9,7 +9,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **Get the new `take.py` first:** `curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.7.0/ui/take.py`. The one of 0.6.0 stops at this version and changes nothing. With a clone or a download, take the new folder.
 - **45 components need their markup in your page again, one time,** in each theme but `rstr`. `python3 take.py --tag ui-v0.7.0 --into lib` updates the files and names each markup that is another one. The three groups are below. In `rstr` it names four files, and your page stays as it is.
 - **A cell with `data-long` in `work-table` is whole from the start** when the table has no button `whole`: its column takes the free room and the words wrap. With the button nothing changes. Rows can be higher.
-- **There are 8 px between two things to press** in `top-bar`, `side-nav`, `menu`, `toolbar`, `text-editor`, `pagination`, `dialog`, `side-panel`, `small-question` and the tables. They can be higher, and `pagination` can take one line more on a phone. Set `--a-press-gap` for another space.
+- **There are 8 px between two things to press,** and 4 px with `data-size="dense"`, in `top-bar`, `side-nav`, `menu`, `toolbar`, `text-editor`, `page-head`, `pagination`, `dialog`, `side-panel`, `small-question` and the tables. They can be higher, and `pagination` can take one line more on a phone. For another space write `:root, [data-mode], [data-size] { --a-press-gap: 4px }`.
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
   - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
   - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
@@ -41,6 +41,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **`one-time-code`:** the field for a code from a message or an app. One real field, with a cell for each character. It takes a paste of the whole code, also out of a sentence, and the phone can put it in. A wrong digit is typed over. `refuse(part, words)` shows what the server said.
 - **`skip-link`:** the first link of a page, that leads past the navigation to the content. `top-bar` has one of its own as before; this one is for a page with a side menu or a head of its own.
 - **`menu-bar`:** a row of names with a menu behind each, as at the top of a program, with as many levels as you write. It uses `menu`. It is not for the pages of a site, and not for a phone beside another menu: its guide says what to take there.
+- **All themes but `rstr` draw the nine new components:** `stack`, `grid`, `prose`, `message-list`, `message-field`, `code-block`, `one-time-code`, `skip-link` and `menu-bar`.
 - **High contrast.** With the forced colours of Windows each state is seen: on, chosen, open, off, focus and wrong, in each component. It comes with `look.css`; you add nothing. Tried in Chromium, with `rcl`, `esc`, `portfolio` and `grv`.
 - **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
 - **A wild theme with the markup as it is.** Nothing changes in a page whose theme uses none of this. How, with one example: `docs/make-a-look.md`, "A wild theme, with no markup".
@@ -52,7 +53,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Changed
 
-- **`rcl`, `esc`, `portfolio` and `grv` have large titles, a main button of their own and one ornament each.** Your markup stays. A main button is large where it stands alone in the page or in a sheet; in `portfolio` its words are in capitals, and in `grv` it is violet in a form.
+- **`rcl`, `esc`, `portfolio` and `grv` have large titles, a main button of their own and one ornament each.** Your markup stays. In `portfolio` and `grv` a main button is large where it stands alone; in `esc`, `portfolio` and `grv` it is as wide as a sheet. In `portfolio` its words are in capitals, and in `grv` it is violet in a form.
 - **`questions` has a plus and no arrow** in `rcl` and `portfolio`.
 
 ### Fixed
@@ -60,7 +61,7 @@ What is new for a person who uses the library, the newest version first. The for
 - **In Safari a table with columns that stay** went to the side when something in such a column got the focus.
 - **`handles`:** a box that was hidden, written and shown again before a picture came lay outside its work.
 - **The link past the navigation in `top-bar`** leaves a link to another page to the browser, and finds an id with a `%` in it.
-- **Large text.** With text at 200 % no word is cut in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
+- **Large text.** With text at 200 % no word is cut in `rcl`, `esc`, `portfolio` and `grv` in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit.
 
 ## [0.6.0] - 2026-12-29
 
