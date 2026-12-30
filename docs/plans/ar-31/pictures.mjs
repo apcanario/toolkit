@@ -67,9 +67,9 @@ try {
   for (const theme of THEMES) { dirs[theme] = mkdtempSync(join(tmpdir(), 'ar-31-')); execFileSync('python3', [join(ROOT, 'ui/take.py'), 'code-block', 'copy', '--look', theme, '--into', join(dirs[theme], 'lib')], { stdio: 'pipe' }); }
   const sheet = async (name, columns, worlds) => {
     const cells = []; for (const [theme, world] of worlds) cells.push(await shot(browser, theme, dirs[theme], world));
-    const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: name === "hard" ? 1200 : 1600, height: 900 }, deviceScaleFactor: 1 });
     await page.setContent(`<style>body { margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(${columns}, minmax(0, 1fr)); gap: 24px 16px; background: #888; font: 14px Arial } figure { margin: 0; display: grid; gap: 6px; align-content: start } img { width: 100%; display: block }</style>${cells.map(c => `<figure><figcaption>${c.where}</figcaption><img src="data:image/png;base64,${c.png}"></figure>`).join('')}`);
-    writeFileSync(join(to, `${name}.jpg`), await page.screenshot({ fullPage: true, type: "jpeg", quality: 72 })); await page.close(); console.log(`${name}.jpg`);
+    writeFileSync(join(to, `${name}.jpg`), await page.screenshot({ fullPage: true, type: "jpeg", quality: 65 })); await page.close(); console.log(`${name}.jpg`);
   };
   const both = wide => ['light', 'dark'].flatMap(mode => THEMES.map(t => [t, { wide, mode }]));
   await sheet('390', 4, both(390)); await sheet('1024', 4, both(1024)); await sheet('1440', 4, both(1440));
