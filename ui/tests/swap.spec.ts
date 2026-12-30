@@ -86,16 +86,19 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-/** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
-const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
+/** A slow chart, for the test that must find it: each time the chart lays a new picture, it measures one word after the other for so many ms more, each time after something new in it. So did the chart itself, eight times, before step TK-49.
+    A time and no count, since step TK-59: 12 measures more were 160 ms before it, and one of them takes .5 to .9 ms now, as the machine is; 160 and 240 of them stood at the limit on a normal and on a fast runner.
+    300 ms are 200 and the change itself after the largest correction (CAP), and no machine is so fast that it is less. */
+const PLANTED = 300;
+const slowChart = (page: Page, ms: number) => page.evaluate(ms => {
   const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
   new MutationObserver(list => {
     if (!list.some(m => [...m.addedNodes].some(n => (n as HTMLElement).dataset?.el === 'frame'))) return;
     const frame = cell.querySelector<HTMLElement>('[data-el="frame"]')!, tick = frame.querySelector<HTMLElement>('[data-el="tick"]')!;
-    for (let i = 0; i < rounds; i++) { const word = tick.cloneNode(true) as HTMLElement; frame.append(word); void word.offsetWidth; word.remove(); }
+    for (const from = performance.now(); performance.now() - from < ms;) { const word = tick.cloneNode(true) as HTMLElement; frame.append(word); void word.offsetWidth; word.remove(); }
     (window as any).slowed = ((window as any).slowed ?? 0) + 1;
   }).observe(cell, { childList: true, subtree: true });
-}, rounds);
+}, ms);
 
 // the chart is a tile of the grid, and the looks that do not draw it have no measure of it: what is asked of it is asked of the others. The last one is the proof that a slow one is found, in each run
 const SEEN = ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail', 'chart'].map(seen => ({ seen, planted: false }));
@@ -112,7 +115,7 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
     await fontsHere(page);
     await page.waitForTimeout(1500); // the looks are drawn one time out of sight
     if (SWAP_PLANT && planted) await plant(page, +SWAP_PLANT);
-    if (slowPart) await slowChart(page, 12);
+    if (slowPart) await slowChart(page, PLANTED);
   };
   const look = async () => {
     if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
@@ -231,37 +234,143 @@ test('in the frame of a change the board wears the drawings of what is in view a
   await page.goto(`${WHOLE}?theme=esc&mode=light`);
   await fontsHere(page);
   const said = await page.evaluate(async () => {
-    const root = document.getElementById('grid')!.shadowRoot!, based = ['esc', 'portfolio', 'rcl', 'grv'], wrong: string[] = [], seen = new Set<string>(), rules: number[][] = [];
-    // after the library, the frame of the board and what the look draws by hand
-    const count = () => root.adoptedStyleSheets.slice(3).reduce((n, s) => n + s.cssRules.length, 0), frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
+    const root = document.getElementById('grid')!.shadowRoot!, based = ['esc', 'portfolio', 'rcl', 'grv'], wrong: string[] = [], seen = new Set<string>(), rules: number[][] = [], library: number[][] = [];
+    const count = (sheets: CSSStyleSheet[]) => sheets.reduce((n, s) => n + s.cssRules.length, 0), frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
     const look = (cells: Element[]) => new Map(cells.flatMap(c => [c, ...c.querySelectorAll('*')]).flatMap(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return [`${(el.closest('[data-cell]') as HTMLElement).dataset.cell} ${el.localName} ${(el as HTMLElement).dataset?.el ?? ''}${p}`, el, p, p && s.content === 'none' ? '' : [...s].filter(n => !/^(transition|animation)/.test(n)).map(n => `${n}:${s.getPropertyValue(n)}`).join(';')] as const; })).map(([name, el, p, css], i) => [`${i} ${name}`, css] as const));
     const tiles = [...root.querySelectorAll<HTMLElement>('[data-cell]')], names = tiles.map(t => t.dataset.cell!);
     let at = 0;
     for (const name of names) {
       const cell = tiles[names.indexOf(name)];
       if (seen.has(name)) continue;
+      while (root.querySelector('[data-board-tiles][style*="content-visibility"]')) await frames(1); // a script goes to no tile of a group that is left out for the pause
       cell.parentElement!.scrollIntoView({ block: 'start' });
       await frames(2);
       document.querySelector<HTMLElement>(`#themes [value="${based[++at % based.length]}"]`)!.click();
       for (let i = 0; i < 5; i++) await null; // what the library does with new markup
       const cells = tiles.filter(t => t.style.contentVisibility !== 'hidden' && t.parentElement!.style.display !== 'none' && t.querySelector('[data-place]'));
       for (const c of cells) seen.add(c.dataset.cell!);
-      const few = count(), worn = root.adoptedStyleSheets.slice(0, -1); // the last is the cut: nothing moves
+      const worn = root.adoptedStyleSheets.slice(0, -1); // the last is the cut: nothing moves
       await frames(1); // settled(): the whole sheet, and no pause yet
       const all = [...root.adoptedStyleSheets], whole = look(cells);
-      rules.push([few, count()]);
+      // all: the library, the frame of the board, what the look draws by hand, the base. In the frame of a change the first and the last are in pieces, round the two
+      const base = (sheets: CSSStyleSheet[]) => count(sheets.slice(sheets.indexOf(all[2]) + 1)), lib = (sheets: CSSStyleSheet[]) => count(sheets.slice(0, sheets.indexOf(all[1])));
+      rules.push([base(worn), base(all)]);
+      library.push([lib(worn), lib(all)]);
       root.adoptedStyleSheets = worn; // the same moment, with the sheets of the frame
       const first = look(cells);
       root.adoptedStyleSheets = all;
       for (const [k, css] of first) if (css !== whole.get(k)) { const other = new Set(whole.get(k)?.split(';')); wrong.push(`${based[at % based.length]} ${k}: ${css.split(';').filter(x => !other.has(x)).slice(0, 4)}`); }
     }
-    return { wrong, seen: seen.size, rules };
+    return { wrong, seen: seen.size, rules, library };
   });
   expect(said.wrong.slice(0, 20)).toEqual([]);
   expect(said.seen, 'each part that the base draws there, on main more than 80').toBeGreaterThan(REACHED ? Object.keys(DESK).length : 80);
-  const middle = said.rules.map(([few, all]) => few / all).sort((a, b) => a - b)[said.rules.length >> 1];
-  console.log(`${said.seen} parts, ${said.rules.length} changes, the rules of the base in the frame are ${(middle * 100).toFixed(0)} % of all in the middle, ${(Math.max(...said.rules.map(([f, a]) => f / a)) * 100).toFixed(0)} % at most`);
+  const share = (all: number[][]) => all.map(([few, all]) => few / all).sort((a, b) => a - b)[all.length >> 1], middle = share(said.rules), library = share(said.library);
+  console.log(`${said.seen} parts, ${said.rules.length} changes, the rules of the base in the frame are ${(middle * 100).toFixed(0)} % of all in the middle, ${(Math.max(...said.rules.map(([f, a]) => f / a)) * 100).toFixed(0)} % at most; of the library ${(library * 100).toFixed(0)} % in the middle`);
   expect(middle, 'a third of the rules, in the middle').toBeLessThan(.34);
+  expect(library, 'a third of the rules of the library too').toBeLessThan(.34);
+});
+
+// what the time of a change hangs on, counted and with no clock: it holds on each machine, and it is the same however many parts the library has
+test('in the frame of a change only the tiles that a person sees are dressed, and only they have the names of the base', async ({ page }) => {
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await fontsHere(page);
+  const said = await page.evaluate(async based => {
+    const root = document.getElementById('grid')!.shadowRoot!, cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')], out: { dressed: number; extra: string[]; missing: string[]; names: string[] }[] = [];
+    const rest = (ms: number) => new Promise(done => setTimeout(done, ms)), foot = document.getElementById('bar')!.getBoundingClientRect().top;
+    const isSeen = (c: HTMLElement) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < foot; }, chart = root.querySelector('[data-cell="chart"]')!;
+    const at = [...cells.filter((_, i) => i % 12 === 5).map(c => [c, 'start'] as const), [chart, 'center'] as const];
+    for (const [i, [cell, block]] of at.entries()) {
+      while (root.querySelector('[data-board-tiles][style*="content-visibility"]')) await rest(20); // a script goes to no tile of a group that is left out for the pause
+      cell.scrollIntoView({ block });
+      await rest(700); // the pause: all of them are dressed
+      document.querySelector<HTMLElement>(`#themes [value="${based[(i + 1) % based.length]}"]`)!.click();
+      await new Promise(done => requestAnimationFrame(done));
+      const dressed = cells.filter(c => c.style.contentVisibility !== 'hidden'), name = (c: HTMLElement) => c.dataset.cell!;
+      out.push({ dressed: dressed.length, extra: dressed.filter(c => !isSeen(c)).map(name), missing: cells.filter(c => isSeen(c) && !dressed.includes(c)).map(name), names: cells.filter(c => !dressed.includes(c) && getComputedStyle(c).getPropertyValue('--a-ground')).map(name) });
+    }
+    return out;
+  }, CHARTED);
+  for (const one of said) expect(one, 'dressed and not seen, seen and not dressed, with the names and not dressed').toMatchObject({ extra: [], missing: [], names: [] });
+  expect(said.at(-1)!.dressed, 'with the chart in the middle nothing else is seen').toBe(1);
+  expect(Math.min(...said.map(one => one.dressed)), 'something is seen each time').toBeGreaterThan(0);
+});
+
+test('a group that nobody is near is left out as a whole till the pause, moves nothing, and is there when a person comes first', async ({ page }) => {
+  // the pause of the board (PAUSE in board.js) takes 4 s here, so that what comes back before it does not come by it
+  await page.addInitScript(() => { const was = window.setTimeout; (window as any).setTimeout = (f: TimerHandler, ms?: number, ...more: unknown[]) => was(f, ms === 300 ? 4000 : ms, ...more); });
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await fontsHere(page);
+  await page.locator('.played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.played [data-cell="thread"] > [data-part]')).toHaveClass(/./);
+  const state = () => page.evaluate(() => { const all = [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-board-tiles]')]; return { away: all.filter(g => g.style.contentVisibility === 'hidden').length, all: all.length, high: all.map(g => g.offsetHeight), page: document.documentElement.scrollHeight, at: scrollY }; });
+  await page.waitForTimeout(300); // the observers have said where all of it is
+  const before = await state();
+  await swapTo(page, 'grv');
+  const after = await state();
+  expect(after.away, 'no tile of the grid is near the thread').toBe(after.all);
+  expect({ ...after, away: 0 }, 'no height and no place changes').toEqual({ ...before, away: 0 });
+  const came = await page.evaluate(async () => {
+    const root = document.getElementById('grid')!.shadowRoot!, chart = root.querySelector<HTMLElement>('[data-cell="chart"]')!, from = performance.now();
+    root.querySelector('[data-board-tiles]:has([data-cell="chart"])')!.scrollIntoView({ block: 'start' });
+    for (let i = 0; i < 8; i++) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done)));
+    chart.scrollIntoView({ block: 'center' });
+    for (let i = 0; i < 8; i++) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done)));
+    const box = chart.getBoundingClientRect();
+    return { ms: performance.now() - from, waits: chart.style.contentVisibility, drawn: !!chart.querySelector('[data-el="frame"]'), high: box.height, top: box.top, away: [...root.querySelectorAll<HTMLElement>('[data-board-tiles]')].filter(g => g.style.contentVisibility === 'hidden').length };
+  });
+  expect(came.ms, 'before the pause').toBeLessThan(4000);
+  expect(came, 'the group and the tile are back').toMatchObject({ waits: '', drawn: true });
+  expect(came.away, 'the others wait still').toBeGreaterThan(0);
+  expect(came.high).toBeGreaterThan(100);
+  await page.keyboard.press('Tab');
+  expect((await state()).away, 'all are back for a key').toBe(0);
+  // the names of the tiles stand in the page and not in a tile: the one that has the focus keeps it, also far away
+  const name = page.locator('#grid > .cap .name').first();
+  await name.focus();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  await page.keyboard.press('3');
+  expect((await state()).away, 'the others are left out').toBeGreaterThan(3);
+  await expect(name).toBeFocused();
+  await swapTo(page, 'rcl');
+  await expect.poll(async () => (await state()).away, { message: 'and with the pause', timeout: 15_000 }).toBe(0);
+});
+
+test('an instrument looks in the frame of a change as with all rules of the library, and has all of them after it', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // nothing may be on its way in one of the two measures
+  await page.goto(`${FILE}?theme=esc&mode=light`);
+  await fontsHere(page);
+  const said = await page.evaluate(async () => {
+    const looks = [...document.querySelectorAll<HTMLButtonElement>('#themes [value]')], frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
+    const boxes = () => [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('*')]).filter(e => e.shadowRoot && (e as HTMLElement).offsetHeight), wrong: string[] = [], seen = new Set<string>(), few: number[][] = [];
+    const count = (root: ShadowRoot) => root.adoptedStyleSheets.reduce((n, s) => n + s.cssRules.length, 0);
+    // not content-visibility and the size that goes with it: in the frame the years of a thread that are out of view are left out (YEARS in board_instruments.js)
+    const look = (root: ShadowRoot) => [...root.querySelectorAll('*')].flatMap(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return p && s.content === 'none' ? '' : [...s].filter(n => !/^(transition|animation|content-visibility|contain-intrinsic)/.test(n)).map(n => `${n}:${s.getPropertyValue(n)}`).join(';'); }));
+    let at = 0;
+    for (const box of boxes()) {
+      const name = box.shadowRoot!.querySelector<HTMLElement>('[data-cell]')!.dataset.cell!;
+      box.scrollIntoView({ block: 'center' });
+      await frames(3);
+      looks[++at % looks.length].click();
+      for (let i = 0; i < 5; i++) await null;
+      const root = box.shadowRoot!, worn = [...root.adoptedStyleSheets], less = count(root);
+      if (!(box as HTMLElement).offsetHeight) continue; // this look does not draw it
+      await frames(4);
+      const whole = [...root.adoptedStyleSheets], all = look(root);
+      few.push([less, count(root)]);
+      root.adoptedStyleSheets = worn;
+      const first = look(root);
+      root.adoptedStyleSheets = whole;
+      seen.add(name);
+      first.forEach((css, i) => { if (css !== all[i]) { const other = new Set(all[i].split(';')); wrong.push(`${looks[at % looks.length].value} ${name} ${i}: ${css.split(';').filter(x => !other.has(x)).slice(0, 4)}`); } });
+    }
+    return { wrong, seen: seen.size, few };
+  });
+  expect(said.wrong.slice(0, 20)).toEqual([]);
+  expect(said.seen, 'the instruments').toBeGreaterThan(15);
+  for (const [less, all] of said.few) expect(less, 'the rules in the frame, and all of them after it').toBeLessThan(all / 2);
 });
 
 test('the swap changes its sheets together', async ({ page }) => {

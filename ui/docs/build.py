@@ -799,7 +799,7 @@ def scripts(lib: Library, out: Path) -> None:
     hook = (HERE / "live.js").read_text("utf-8")
     alone = json.dumps({k: v for k, v in data.items() if k != "played"}, ensure_ascii=False, separators=(",", ":"))
     # the pieces of the board, as it is: board.py names them. The view of one part in all looks has no place here
-    own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n != "board_compare.js")
+    own = tuple(n for n in inspect.signature(kit.script).parameters["own"].default if n not in ("board_compare.js", "board_groups.js"))  # what the page of the board alone has
     page = "../docs/page.js"
     # no page shows a part of a desktop app live yet: its examples have pages of their own (try/), with their own files. So no script of the site has them
     words_alone = replace(board, form={n: f for n, f in board.form.items() if not f["desk"] or n in FRAME})
