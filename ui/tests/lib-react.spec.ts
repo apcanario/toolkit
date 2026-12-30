@@ -53,6 +53,8 @@ test('drawn on a server and taken over in strict mode, each component has the ma
     const Page = () => { useEffect(() => { settle().then(() => { window.ready = true; }); }, []); return <All />; };
     hydrateRoot(document.querySelector('#root'), <StrictMode><Page /></StrictMode>, { onRecoverableError: e => faults.push(e.message), onUncaughtError: e => faults.push(e.message) });`, NAMES, { how: 'bare' }),
   script(`${NAMES.map(n => scriptOf(n)).filter(f => existsSync(LIB + f)).map(f => `import './lib/${f}';`).join('\n')} import { mount } from './lib/core.js'; ${SETTLE}${TIDY} mount(document); await settle(); window.ready = true;`)]);
+  // both pages stay at their first moment: a word that comes after a time (grey-forms, 1 s) would stand in one of them and not yet in the other. A timer with no time runs
+  await context.addInitScript(() => { const run = window.setTimeout; (window as any).setTimeout = (does: TimerHandler, ms = 0, ...rest: unknown[]) => ms > 0 ? 0 : run(does, 0, ...rest); });
   const other = await context.newPage();
   const markup = NAMES.map(n => `<section data-example="${n}">${read(`${folderOf(n)}/${n}.html`)}</section>`).join('');
   const [wrong] = await Promise.all([open(page, `<div id="root">${html}</div>`, react), open(other, `<div id="root"><main>${markup}</main></div>`, plain)]);
