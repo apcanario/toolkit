@@ -8,7 +8,7 @@ AR-24.8 · 2026-12-30 · 13:21 to 13:44 UTC · 23 min
 - **Three tests ask more:** `test_base` holds that the three have names alone and draw all; `forced.test.mjs` asks the themes of `ui/concepts/` that have a `theme.css` too; `test_undrawn` lets none of the 89 come back.
 
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
-AR-24.3 · 2026-12-30 · 09:14 to 13:03 UTC · 164 min, no work from 10:24 to 10:43 and from 11:26 to 12:12
+AR-24.3 · 2026-12-30 · 09:14 to 13:47 UTC · 168 min, no work from 10:24 to 10:43, from 11:26 to 12:12 and from 13:03 to 13:43
 - **165 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.
 - **One markup:** a component is one element of the markup, `Tabs` and `TabsTab`, and the script of the library does the rest. In a test all of them, drawn on a server and taken over in strict mode, give the markup of the page without React.
 - **Values and events:** `onPartchange` tells what a person does, the attribute writes the value, and the value of the app counts. Three new keys of `types` in a contract say it: `value`, `given` (data as a prop, `fill={...}`) and `tags`.
