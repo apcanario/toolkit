@@ -28,5 +28,5 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 /* the names of the rows are never cut: they take a second line, and at most half of a phone */
 :where([data-part="work-table"]) :where(tbody th) { white-space: normal; overflow-wrap: anywhere; min-width: min(18ch, 30cqi); max-width: min(28ch, 44cqi); }
 :where([data-part="work-table"]) :where(tbody td[data-long]) { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
-:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { min-width: min(26ch, 56cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { width: 100%; max-width: none; min-width: min(18ch, 38cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
 :where([data-part="work-table"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }

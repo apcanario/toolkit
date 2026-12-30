@@ -1,6 +1,6 @@
 # An app that changes its theme
 
-One page with 20 components: a list of invoices that one searches, ticks, opens, deletes and adds to. The people, the firms and the numbers in it are examples.
+One page with 20 components: a list of invoices that one searches, ticks, opens, deletes and adds to. The people, the firms and the numbers in it are examples. On a phone one button opens the menu with all places; on a computer they stand in the bar and at the side.
 
 In a copy of this folder, with the folder of the library beside it:
 

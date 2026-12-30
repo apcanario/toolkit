@@ -12,7 +12,7 @@ export declare const TopBarName: PartElementComponent<'top-bar', 'a'>;
 export declare const TopBarOpen: PartElementComponent<'top-bar', 'button'>;
 /** optional: a span in the button of the pages. The library writes the words of the current page into it */
 export declare const TopBarNow: PartElementComponent<'top-bar', 'span'>;
-/** optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with role="search" for the search. A child of the bar. With no button of its own it stays in the row */
+/** optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with role="search" for the search. A child of the bar. With no button of its own it stays in the row. data-menu="<id of a side-nav>": while that menu lies over the page the fold and its button are away, for the menu holds the same places (data-over), and there is one way to navigate */
 export declare const TopBarFold: PartElementComponent<'top-bar', 'nav'>;
 /** optional: a link in the fold of the pages. aria-current="page" on the one that is open: the app writes it */
 export declare const TopBarLink: PartElementComponent<'top-bar', 'a'>;
@@ -20,5 +20,5 @@ export declare const TopBarLink: PartElementComponent<'top-bar', 'a'>;
 export declare const TopBarInput: PartElementComponent<'top-bar', 'input'>;
 /** optional: what stands at the end of the row and never folds: tools and the account */
 export declare const TopBarEnd: PartElementComponent<'top-bar', 'div'>;
-/** optional: a native button or a link in it. With a picture only it has a name (aria-label), and a tooltip. popovertarget: it opens a menu, as that of the account */
+/** optional: a native button or a link in it. With a picture only it has a name (aria-label), and a tooltip. popovertarget: it opens a menu, as that of the account. data-sign="menu", with data-away and the popovertarget of a side-nav: the button of three lines, a child of the bar before the name */
 export declare const TopBarTool: PartElementComponent<'top-bar', 'button'>;

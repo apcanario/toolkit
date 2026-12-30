@@ -6,7 +6,7 @@
 :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]) > [data-part="toolbar"]) { grid-row: 2; }
 :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"]) > [data-el="instead"]) { grid-row: 1 / span 2; }
 @container (min-width: 600px) {
-  :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"])) { grid-template-columns: minmax(0, 20em) minmax(0, 1fr); }
+  :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"])) { grid-template-columns: minmax(0, 24em) minmax(0, 1fr); }
   :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]) > [data-part="toolbar"]) { grid-area: 1 / 2; justify-content: end; }
   :where([data-part="table-bar"]) :where([data-el="upper"]:has(> [data-part="search"]):has(> [data-part="toolbar"]) > [data-el="instead"]) { grid-area: 1 / 1 / 2 / -1; }
 }
