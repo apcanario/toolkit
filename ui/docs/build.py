@@ -436,7 +436,7 @@ def part_page(lib: Library, part: Part, first) -> list:
     if (jsx := lib.lib.parent / "react" / f"{part.name}.jsx").is_file():
         code = jsx.read_text("utf-8").split("\n", 1)[1]
         names = sorted(set(re.findall(r"'\./lib/react/([\w-]+)\.js'", code)))
-        out += [H(2, "React"), P(["The same component for React, with its types: ", Code(f"take.py {' '.join(names)} --react --into src/lib"), ". How it goes together: ", Link("Use in a framework", "../frameworks.html#react"), "."]), Pre(code.strip(), f"{part.name}.jsx", "jsx")]
+        out += [H(2, "React"), P([Link("How to take it", "../frameworks.html#react"), ": ", Code(f"take.py {' '.join(names)} --react"), "."]), Pre(code.strip(), f"{part.name}.jsx", "jsx")]
     out += made("Get the most out of it", [Box("two", [Box("", lines("Words", g["words"])), Box("", lines("Limits", g["limits"]))])] if g else [], [b for e in part.examples if not e["good"] for b in example(part, e, up)],
                 [H(3, "Beside it"), P([x for r in g["related"] for x in (*instead(lib, r, up), ", ")][:-1])] if g.get("related") else [])
     out += made("Keys and access", [Table(["Key", "What it does"], [[[Code(k)], said(v)] for k, v in keys.items()])] if keys else [],
@@ -777,8 +777,9 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 
 def bare(js: str) -> str:
-    """A script without the comments that have lines of their own. One behind code stays: to find its end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
-    return re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
+    """A script without the comments that have lines of their own, and those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. A test reads each script with one, before and after (docs.test.mjs)."""
+    js = re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
+    return re.sub(r"^(.*[;{},)\]]) +// .*$", lambda m: m[0] if any(m[1].count(q) % 2 for q in "'\"`") or "/*" in m[1] else m[1], js, flags=re.M)
 
 
 def no_desk(lib: Library) -> str:

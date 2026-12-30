@@ -280,7 +280,7 @@ test('on a small phone too; the copy is a whole page, all looks at once, and the
 test('the part comes first and the looks last, and a person who jumps to the looks stays there', async ({ page }) => {
   for (const part of ['tabs', 'handpan']) {
     await page.goto(`${SITE}parts/${part}.html`);
-    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Build with AI', 'Install', 'Why use it', 'How to use it', 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
+    expect(await page.locator('main > h2').allTextContents(), part).toEqual(['The component', 'Build with AI', 'Install', 'Why use it', 'How to use it', ...existsSync(join(LIB, `../react/${part}.jsx`)) ? ['React'] : [], 'Get the most out of it', 'Keys and access', 'What it is made of', 'Themes']);
     expect(await page.evaluate(() => document.querySelector('main')!.lastElementChild!.id), part).toBe('live');
   }
   await page.goto(`${SITE}parts/tabs.html`);
