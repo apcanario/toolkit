@@ -761,6 +761,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 [data-cell]:where(:has(> [data-place])) [data-place="grouped-list"]:where([data-place="grouped-list"]) { align-content: start; }
 [data-cell]:where(:has(> [data-place])) [data-place]:where([data-place][data-place="fit"]) { grid-template-columns: 3fr 2fr; }
 [data-cell]:where(:has(> [data-place])) [data-place]:where([data-place][data-place="link"]) { align-content: start; padding: 10px calc(16px - 4px * var(--a-dense)) 6px; }
+[data-cell]:where(:has(> [data-place])) [data-place]:where([data-place][data-place="prose"]) { padding-block: 13px; }
 [data-cell]:where(:has(> [data-place])) [data-place]:where([data-place][data-place="contents"]) { grid-template: minmax(0, 1fr) / minmax(104px, 2fr) 3fr; align-content: stretch; gap: 14px; }
 [data-cell]:where(:has(> [data-place])) [data-part]:where([data-place="contents"] > [data-part]) { align-self: start; }
 [data-cell]:where(:has(> [data-place])) [data-place]:where([data-place]:is([data-place="hidden-controls"], [data-place="table"], [data-place="bands"])) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
@@ -791,6 +792,7 @@ transform: translateY(104%); transition: transform var(--motion-sheet), display 
 }
 @container (max-width: 220px) {
 [data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-place]:is([data-place="button"], [data-place="form-buttons"], [data-place="sheet"]) > [data-part="button"]:not([data-sign])) { padding-inline: 4px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+[data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-place="button"] > [data-part="button"][data-kind="main"]:not([data-sign])) { padding-inline: 8px; }
 [data-cell]:where(:has(> [data-place])) [data-part="button"]:where([data-place="sheet"] > [data-part="button"][data-part]) { padding-inline: 7px; }
 [data-cell]:where(:has(> [data-place])) [data-el="tab"]:where([data-place="tabs"] [data-el="tab"]), [data-cell]:where(:has(> [data-place])) [data-el="item"]:where([data-place="choice"] [data-el="item"]) { --a-size-control: 14px; padding-inline: 2px; letter-spacing: 0; }
 [data-cell]:where(:has(> [data-place])) [data-part="choice"]:where([data-place="choice"] > [data-part="choice"][data-part]) { gap: min(4px, var(--a-choice-gap)); }

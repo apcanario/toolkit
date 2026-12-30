@@ -83,7 +83,7 @@ components:
   field-label:
     textColor: "{colors.light.faint}"
   field-input:
-    backgroundColor: "{colors.light.plate}"
+    backgroundColor: "{colors.light.glass}"
   field-hint:
     textColor: "{colors.light.faint}"
   field-error:
@@ -100,7 +100,7 @@ components:
   sheet-label:
     textColor: "{colors.light.faint}"
   sheet-field:
-    backgroundColor: "{colors.light.plate}"
+    backgroundColor: "{colors.light.glass}"
   slider:
     textColor: "{colors.light.words}"
   slider-label:

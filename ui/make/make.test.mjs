@@ -74,7 +74,7 @@ test('the address holds the whole kit, and a wrong one gives no wrong value', ()
   assert.equal(whole({ look: 'ram', face: 'eightbit' }).face, 'own');
   assert.deepEqual(whole(), STARTER);
   assert.ok(FIELDS.face.every(f => f in FACES));
-  for (const look of FIELDS.look) assert.ok(carries(look, 'depth') && carries(look, 'main') === (look !== 'rstr'));
+  for (const look of FIELDS.look) assert.ok(carries(look, 'depth') === (look !== 'own') && carries(look, 'main') === (look !== 'rstr'));
   // what is not good on a drawing does not come by an address either
   assert.equal(write(read('look=rstr&main=ff0000')), 'look=rstr');
   assert.equal(write(read('look=scifi&shadow=hard&thick=5&depth=raised')), 'look=scifi&depth=raised');
@@ -85,3 +85,16 @@ test('the hash is SHA-256, and the zip has the same bytes each time', () => {
   const all = () => new Map([['a.txt', new TextEncoder().encode('one')], ['b/c.txt', new Uint8Array(300)]]);
   assert.deepEqual(zip(all(), 'my-kit'), zip(all(), 'my-kit'));
 });
+
+test('a theme from values alone is one file: the same address gives the same bytes, and another theme changes that file and what tells of it', async () => {
+  const { files } = await import('./pack.js');
+  const lib = { 'core.js': '', 'a.js': '' }, inter = { licence: ['OFL.txt', ''], files: [['400', 'inter.woff2', '']] }, other_ = { licence: ['OFL-2.txt', ''], files: [['400', 'saira.woff2', '']] };
+  const data = () => ({ repo: 'x/y', path: 'ui/lib', commit: '0', forced: '', lib: { ...lib }, faces: { inter, saira: other_ }, parts: {}, looks: { own: { name: 'own', faces: '', line: '', forms: { a: { html: '<p id="x" data-part="a"></p>\n', of: 'a', draw: ['a'] } }, parts: { a: { made: ['a'], files: ['a.js', 'core.js'], what: '' } }, lib: {}, scripts: {}, given: {}, base: {}, names: ':root {}', draw: { a: '¤' }, apart: '', sizes: { 'a-size': 'calc(16px - 2px * var(--a-dense))' }, times: { 'a-fast': '140ms' }, groups: [['A', ['a']]] } } });
+  const kit = text => new Map([...files(data(), read(text), ['a'])].map(([n, b]) => [n, Buffer.from(b).toString()])), one = kit('look=own&main=ff3b1f'), other = kit('look=own&main=0a7a4b&corner=8&size=125&motion=still&line=2');
+  assert.deepEqual(one, kit('main=ff3b1f&look=own'));
+  assert.deepEqual([...one.keys()].filter(n => one.get(n) !== other.get(n)), ['README.md', 'DESIGN.md', 'look/theme.css']);
+  const face = kit('look=own&face=saira');       // and a typeface brings its files
+  assert.deepEqual([...new Set([...one.keys(), ...face.keys()])].filter(n => one.get(n) !== face.get(n)).filter(n => !n.startsWith('look/fonts/')), ['README.md', 'DESIGN.md', 'look/theme.css']);
+  assert.match(other.get('look/theme.css'), /--a-size: calc\(20px - 2.5px \* var\(--a-dense\)\);/);
+});
+test('no seed of a paper becomes "own"', () => { let n = 5; for (let i = 0; i < 300; i++) assert.notEqual(fromSeed(newSeed(() => (n = n * 16807 % 2147483647) / 2147483647)).look, 'own'); });

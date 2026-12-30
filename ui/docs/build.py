@@ -34,6 +34,8 @@ TITLE, CLAIM = "armory", "Free components for your website or app."
 # what a search engine and a link that somebody sends say of the home
 ABOUT = f"{CLAIM} The usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things."
 PICTURE, SEEN = "link.png", "A handpan in four themes"  # link.mjs makes it
+ICONS = HERE / "icons"          # the icon in each size and the manifest: at the root of SITE
+NO_ICON = '<link rel="icon" href="data:,">\n'  # a browser then asks for none
 LOST = "404.html"               # GitHub Pages gives it for each address that is not there, in any folder: so its own addresses begin at the root
 # the first words of the home, approved by the owner of the library: not to be changed here
 IS = "armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing."
@@ -728,8 +730,7 @@ def frame(lib: Library, path: str, title: str, blocks: list, script: str, head: 
 <meta name="description" content="{escape(about or CLAIM)}">
 <meta name="theme-color" content="#f4f4f4">
 {lib.robots}<title>{escape(title)}</title>
-{shared(lib, path, title, about or CLAIM)}<link rel="icon" href="data:,">
-{twin}<link rel="stylesheet" href="{up}site.css">
+{shared(lib, path, title, about or CLAIM)}{icon(lib, path)}{twin}<link rel="stylesheet" href="{up}site.css">
 {head}<script src="{up}{script}" defer></script>
 </head>
 <body{' class="first"' if path == "index.html" else ' class="making"' if path == KIT else ""}>
@@ -754,7 +755,26 @@ def shared(lib: Library, path: str, title: str, about: str) -> str:
         return '<meta name="robots" content="noindex">\n'
     at = address(path)
     og = {"type": "website", "title": title, "description": about, "url": at, "image": SITE + PICTURE, "image:alt": SEEN}
-    return f'<link rel="canonical" href="{at}">\n' + "".join(f'<meta property="og:{k}" content="{escape(v)}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n'
+    return f'<link rel="canonical" href="{at}">\n' + "".join(f'<meta property="og:{k}" content="{escape(v)}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n' + (told() if path == "index.html" else "")
+
+
+def told() -> str:
+    """What a search engine reads of the site and of the library, on the home alone. The words are those of the home."""
+    of = [{"@type": "WebSite", "url": SITE, "name": TITLE, "description": ABOUT, "inLanguage": "en"},
+          {"@type": "SoftwareSourceCode", "name": TITLE, "url": SITE, "description": CLAIM, "codeRepository": REPO, "license": "https://opensource.org/license/mit"}]
+    return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": of}, ensure_ascii=False)}</script>\n'
+
+
+def icon(lib: Library, path: str) -> str:
+    """The icon stands at the root of SITE. A copy in a folder of another site has no such files, and that site has an icon of its own."""
+    if not lib.at_root:
+        return NO_ICON
+    up = "/" if path == LOST else to_top(path) or "./"
+    return f"""<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="manifest" href="{up}manifest.webmanifest">
+"""
 
 
 def address(path: str) -> str:
@@ -763,7 +783,7 @@ def address(path: str) -> str:
 
 def tried(lib: Library, e: dict, part: Part) -> str:
     """An example alone in the empty page, byte for byte as a person copies it, with lib/ beside it. More than that: light and dark, and what tells the page of the part how high it is."""
-    more = f'{lib.reserve}{lib.robots}<link rel="icon" href="data:,">\n<style>:root {{ color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }} body {{ margin: 16px; }}</style>\n<script src="../js/try.js"></script>\n'
+    more = f'{lib.reserve}{lib.robots}{NO_ICON}<style>:root {{ color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }} body {{ margin: 16px; }}</style>\n<script src="../js/try.js"></script>\n'
     return EMPTY.replace("<title>A page</title>\n", f'<title>{escape(part.word)}: {escape(e["name"])}</title>\n{more}').replace("<!-- the example -->", e["code"]) + "\n"
 
 
@@ -815,9 +835,12 @@ ONE_CELL = "[data-grid]{display:block!important}[data-grid]>[data-item]{display:
 
 
 def bare(js: str) -> str:
-    """A script without empty lines, without the comments that have lines of their own, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, and a comment or an empty line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
+    """A script without empty lines and the room at the start of a line, without the comments that have lines of their own, without a type and the reason of an empty block in a line of code, and without those behind code whose end is sure: the quotes before them are in pairs. The others stay: to find their end needs a parser. Not known here: a `//` in a regular expression or behind an escaped quote, a type or an empty block with its reason in a text, a type with no space before it, and a comment, an empty line or room at the start of a line in a template of more than one line. A test reads each script with a parser, before and after, and is red at one of these (docs.test.mjs)."""
     js = re.sub(r"^[ \t]*(?://.*|/\*(?:(?!\*/)[^\0])*\*/[ \t]*)\n", "", js, flags=re.M)
     js = re.sub(r"\n{2,}", "\n", js)
+    # in a line of code: the type of a name, and why a block is empty
+    js = re.sub(r"/\*\* @(?:type|param) \{[^{}*`'\"\n]*\}(?: \w+)? \*/ |(?<=\{ )/\*[^*`'\"\n]*\*/ (?=\})", "", js)
+    js = re.sub(r"^[ \t]+", "", js, flags=re.M)  # the room at the start of a line
     return re.sub(r"^(.*[;{},)\]]) +// .*$", lambda m: m[0] if any(m[1].count(q) % 2 for q in "'\"`") or "/*" in m[1] else m[1], js, flags=re.M)
 
 
@@ -862,7 +885,8 @@ def scripts(lib: Library, out: Path) -> None:
         (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + code(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
     (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + code(words_alone, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
-    (out / "site.css").write_text("\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
+    sheet = "\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n"
+    (out / "site.css").write_text(re.sub(r""""[^"\n]*"|'[^'\n]*'| (?=[{}])|(?<=[{;:]) |; ?(?=\n?\})""", lambda m: m[0] if m[0][0] in "\"'" else "", sheet), "utf-8")  # each page has it: no room beside a brace, a colon or a semicolon, and no last semicolon. A text in quotes stays
 
 
 def looks(lib: Library, out: Path) -> None:
@@ -956,7 +980,7 @@ def script_module(path: Path, name: str):
 def write_site(ui: Path, out: Path, found: bool = False, commit: str | None = None, taken: dict | None = None, at_root: bool = False) -> dict:
     """The whole site in one folder. Gives back { path: blocks } of its pages. found: a search engine may list it; else each page says noindex.
     commit: for the line at the foot, when neither PIN.toml nor git can say it. taken: {repo, tag} of a version, for the lock of a kit that a person makes on the page.
-    at_root: the folder is the root of SITE. It names that domain (CNAME), each page its address there, and it has a sitemap, robots.txt, a picture for a link and a page for an address that is not there. A search engine may list it."""
+    at_root: the folder is the root of SITE. It names that domain (CNAME), each page its address there, and it has a sitemap, robots.txt, an icon, a picture for a link and a page for an address that is not there. A search engine may list it."""
     lib = Library(Path(ui).resolve(), found or at_root, commit, at_root)
     lib.version = taken["tag"].removeprefix("ui-v") if taken else "0"
     if out.exists():
@@ -1015,7 +1039,8 @@ def at_home(lib: Library, out: Path, pages: dict) -> None:
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8")
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{escape(address(p))}</loc></url>\n" for p in sorted(pages)) + "</urlset>\n", "utf-8")
     (out / LOST).write_text(frame(lib, LOST, f"No page here · {TITLE}", lost(), "js/page.js"), "utf-8")
-    shutil.copyfile(HERE / PICTURE, out / PICTURE)
+    for file in (HERE / PICTURE, *ICONS.iterdir()):
+        shutil.copyfile(file, out / file.name)
 
 
 def first_line(blocks: list) -> str:
@@ -1032,7 +1057,7 @@ def main() -> None:
     args.add_argument("out", nargs="?", type=Path, default=HERE / "out" / "site")
     args.add_argument("--ui", type=Path, default=HERE.parent, help="another copy of ui/")
     args.add_argument("--found", action="store_true", help="search engines may list it: no page says noindex")
-    args.add_argument("--at-root", action="store_true", help=f"as it stands at {SITE}: with its domain, sitemap, page for a wrong address and picture for a link")
+    args.add_argument("--at-root", action="store_true", help=f"as it stands at {SITE}: with its domain, sitemap, page for a wrong address, icon and picture for a link")
     a = args.parse_args()
     pages = write_site(a.ui, a.out, a.found, at_root=a.at_root)
     files = [p for p in a.out.rglob("*") if p.is_file()]

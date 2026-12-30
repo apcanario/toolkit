@@ -93,7 +93,7 @@ class Product(unittest.TestCase):
     def test_the_folder_of_the_pages_keeps_its_domain(self):
         """GitHub Pages serves docs/ at the domain that docs/CNAME names. A new version writes the folder again, and with no CNAME it takes the domain away."""
         self.assertEqual(self.files["docs/CNAME"], b"armory-kit.com\n")
-        for name in (".nojekyll", "404.html", "robots.txt", "sitemap.xml", "link.png"):
+        for name in (".nojekyll", "404.html", "robots.txt", "sitemap.xml", "link.png", "favicon.ico", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest"):
             self.assertIn(f"docs/{name}", self.files)
         self.assertIn("https://armory-kit.com/llms.txt", self.files["README.md"].decode())
         self.assertEqual([n for n, b in self.files.items() if b"portfolio/systems/library" in b], [])

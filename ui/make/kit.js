@@ -36,8 +36,13 @@ export const LOOKS = {
   rlx: { no: ['surface', 'blend', 'lean'] },
   rstr: { corner: 10, face: ['sans'], line: ['edge-width'], space: ['gap'], no: ['main', 'turn'] },   // black and white with the posters: no part has the main colour
   wado: { corner: 14, face: ['sans'] },
+  // from values alone: the base draws each component, and no drawing by hand carries an effect. The last one, for the seeds count the themes before it
+  own: { corner: 0, no: ['turn', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'face:eightbit'] },
 };
-const MORE = { starter: ['lead', 'knob', 'title', 'line', 'space', 'face'] };
+const SEEDED = Object.keys(LOOKS).filter(name => name !== 'own');
+/** A theme that is values alone. */
+export const bareValues = kit => kit.look === 'own';
+const MORE = { own: ['lead', 'knob', 'title', 'line', 'space', 'face'], starter: ['lead', 'knob', 'title', 'line', 'space', 'face'] };
 
 /** What one can choose, in the order of the address. A number has [least, most, step]; a word has its list, and the first one is "as drawn" or "none". */
 export const FIELDS = {
@@ -54,7 +59,7 @@ export const FIELDS = {
 };
 const BASE = { main: '', turn: 'all', ground: 0, contrast: 0, lead: 'words', corner: 0, knob: 'round', line: 1, space: 100, face: 'own', size: 100, title: 'normal', depth: 'flat', light: 7, height: 4, shadow: 'none', strength: 5, tilt: 0, thick: 0, lean: 0, surface: 'matt', blend: 'none', second: 'e0457b', angle: 1, edge: 0, motion: 'own' };
 /** The kit that is this look and nothing more. */
-export const start = name => ({ look: name, ...BASE, corner: LOOKS[name].corner ?? 0, ...name === 'starter' ? { contrast: 6 } : {} });
+export const start = name => ({ look: name, ...BASE, corner: LOOKS[name].corner ?? 0, ...['starter', 'own'].includes(name) ? { contrast: 6 } : {} });
 export const STARTER = start('starter');
 /** The fields that this look can carry. */
 export const carries = (look, field, value) => !LOOKS[look].no?.some(n => n === field || n === `${field}:${value}`) && (field in LOOKS[look] || (MORE[look] ?? []).includes(field) || !['lead', 'knob', 'title', 'corner', 'line', 'space', 'face'].includes(field) && !(field === 'size' && ['eightbit', 'rlx'].includes(look)));
@@ -105,7 +110,7 @@ export const MIXES = [
 /** The same five letters give the same kit, on each machine. Do not change the order of the lines: each one takes the next number. */
 export function fromSeed(seed) {
   const r = rng(numberOf(seed)), from = (a, b) => a + r.next() * (b - a), often = (chance, value, other) => r.next() < chance ? value : other;
-  const look = pick(r, FIELDS.look), own = start(look), hue = from(0, 360);
+  const look = pick(r, SEEDED), own = start(look), hue = from(0, 360);
   const some = { look, main: often(look === 'starter' ? 1 : .65, hexOf(fit([from(.42, .78), from(.08, .24), hue])), ''), turn: often(.75, 'all', 'main'), ground: often(.35, pick(r, [-1, 1]) * from(2, 10), 0), contrast: often(.3, from(2, 10), own.contrast) };
   const corner = pick(r, [0, 4, 8, 12, 16, 22]), line = pick(r, [1, 2, 3]), space = pick(r, FIELDS.space[0] === 75 ? [75, 100, 125, 150] : [100]), face = pick(r, FIELDS.face), size = pick(r, [100, 105, 110]);
   Object.assign(some, { corner: often(.4, corner, own.corner), line: often(.25, line, 1), space: often(.3, space, 100), face: often(look === 'starter' ? 1 : .2, face, 'own'), size: often(.2, size, 100), title: pick(r, FIELDS.title), lead: pick(r, FIELDS.lead) });
@@ -119,6 +124,7 @@ const pixels = value => /^-?[\d.]+px$/.test(value) ? parseFloat(value) : null;
 /** The custom properties of a kit: { light: {name: value}, dark: {…}, four: the colours of the roles }. Light has all, dark has what differs. `look` is the look as build.py collected it. */
 export function tokens(kit, look) {
   if (kit.look === 'starter') return starter(kit);
+  if (bareValues(kit)) return named(kit, look);
   const { light, dark, four } = repaint(kit, look), able = LOOKS[kit.look], both = [light, dark];
   const scale = (names, by) => { if (by !== 1) for (const name of names ?? []) for (const set of both) { const px = pixels(set[name] ?? ''); if (px !== null) set[name] = `${Math.round(px * by * 10) / 10}px`; } };
   scale(able.line, 1 + (kit.line - 1) / 2);
@@ -146,12 +152,32 @@ function starter(kit) {
   };
 }
 
+/** The names of the base (ui/lib/draw/names.css) that a person sets. `light` and `dark`: the colours; `all`: what is the same in both. What is as the base has it is not in here, so the file of the theme is short. */
+function named(kit, look) {
+  const four = colours({ ...kit, main: kit.main || '1d57c4' }), face = FACES[kit.face === 'own' ? 'inter' : kit.face], px = v => `${Math.round(v * 10) / 10}px`, all = {}, by = kit.size / 100;
+  const colour = ({ ground, text, accent, line }) => ({ 'a-ground': ground, 'a-ink': text, 'a-loud': accent, 'a-edge': line });
+  const loud = 'var(--a-loud)', on = 'var(--a-ground)';
+  // the edge of a tick and of a radio stays the ink: it stands on a picked row too, where the line of a field has no 3:1
+  Object.assign(all, { 'a-accent': kit.lead === 'main' ? loud : 'var(--a-ink)', 'a-on-accent': on, 'a-mark': loud, 'a-link': loud, 'a-picked': loud, 'a-on-picked': on, 'a-chosen': loud, 'a-on-chosen': on, 'a-chosen-over': loud, 'a-way-full': loud, 'a-used': loud,
+    'a-mark-main': on, 'a-field-edge': 'var(--a-edge)', 'a-thumb-edge': 'var(--a-edge)', 'a-way': 'var(--a-edge)', 'a-font': face.css });
+  if (kit.corner) { all['a-corner'] = px(kit.corner); }
+  if (kit.knob === 'corner') all['a-corner-thumb'] = all['a-corner-now'] = px(kit.corner);
+  if (kit.line > 1) for (const name of ['a-hair', 'a-control-line', 'a-field-line', 'a-mark-line', 'a-thumb-line', 'a-way-high', 'a-head-line']) all[name] = `${kit.line}px`;
+  if (kit.space !== 100) all['a-unit'] = `${kit.space / 100}px`;
+  const heads = ['a-size-head', 'a-size-title', 'a-size-number', 'a-size-large', 'a-size-sheet'], loudly = { quiet: .82, normal: 1, loud: 1.4 }[kit.title];
+  for (const [name, value] of Object.entries(look.sizes)) { const more = by * (heads.includes(name) ? loudly : 1); if (more !== 1) all[name] = value.replace(/\d+(?=px)/g, n => Math.round(n * more * 10) / 10); }
+  if (kit.title === 'loud') all['a-weight-head'] = all['a-weight-number'] = '700';
+  if (['still', 'slow'].includes(kit.motion)) for (const [name, value] of Object.entries(look.times)) all[name] = kit.motion === 'still' ? '1ms' : `${Math.round(parseFloat(value) * 1.9)}ms`;
+  if (kit.motion === 'springy') all['a-ease'] = all['a-slide-ease'] = 'cubic-bezier(.3, 1.5, .5, 1)';
+  return { four, light: colour(four.light), dark: colour(four.dark), all };
+}
+
 /** What was not done as it was asked, one short sentence each. `made`: tokens(kit, look). */
 export function said(kit, made) {
   const { light, dark } = made.four, out = [], wish = kit.main && `#${kit.main}`;
   if (wish) {
     const other = mode => mode.accent.toLowerCase() !== wish;
-    if (kit.look === 'starter') {
+    if (kit.look === 'starter' || bareValues(kit)) {
       if (other(light) && other(dark)) out.push(`So that one can read it, your colour is ${light.accent} by day and ${dark.accent} by night.`);
       else if (other(light)) out.push(`By day your colour is ${light.accent}, so that one can read it.`);
       else if (other(dark)) out.push(`By night your colour is ${dark.accent}, so that one can read it.`);
