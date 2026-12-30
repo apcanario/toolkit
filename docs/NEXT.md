@@ -1,10 +1,11 @@
 # Next
 
-**A page of the board that stands still (2026-12-30, step TK-61):** not made to hang, and the cause is still open. The next red test says by itself where the page is. `docs/plans/tk-61/README.md`. No version.
+**Why a page of the board stands still (2026-12-30, step TK-62):** a fault of Chromium, made to hang on 159 and 161. It leaves tiles undone when a garbage collection comes in the same moment. Not rlx: minimal and wado hang too. `docs/plans/tk-62/README.md`. No version, and no look changed.
 - **Waits for Pedro:** the merge.
-- **When a test is red and its log says "what stands still?":** read the lines under it, then "When it comes again" in that README. It says which line means a loop of ours and which one Chromium.
-- **For a file of tests where a page hung:** one line, `saysWhatStandsStill()`. Not in a file that measures time.
-- Not tried: the pinned Chromium 161. A session cannot load it (`cdn.playwright.dev` is not allowed there), so the search ran on 159.
+- **For a file of tests that opens many pages and hangs:** `collectsOnOneThread()` beside `saysWhatStandsStill()`. Not in a file that measures time.
+- **When a log says "tasks for its tiles were given ... ran since ... a garbage collection came":** it is this fault, in a file without that line.
+- **With each new Chromium of Playwright:** `hunt.mjs` as it is, four at once for 17 minutes on a runner. No hang in two rounds: the line can go.
+- Open: a report to Chromium. Nobody has written one; the README has what it needs, but no small page.
 
 **A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.

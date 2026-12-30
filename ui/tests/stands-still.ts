@@ -146,6 +146,10 @@ export async function standsStill(page: Page, say: (line: Said) => void = () => 
   }
   return said + more;
 }
+/** One time in a file of tests, for one that opens many new pages and measures no time: V8 collects its garbage on the main thread alone. Chromium paints the tiles of a page on the threads that V8 collects on, and one time in some hundred opens it leaves the tiles undone when both come at once: then the page stands still for good (docs/plans/tk-62/README.md). What the page is and does is the same. Away when Chromium has it repaired: hunt.mjs there counts. */
+export function collectsOnOneThread() {
+  test.use({ launchOptions: [async ({ launchOptions, browserName }, use) => { await use(browserName === 'chromium' ? { ...launchOptions, args: [...launchOptions.args ?? [], '--js-flags=--single-threaded-gc'] } : launchOptions); }, { scope: 'worker' }] });
+}
 /** One time in a file of tests: when a test is red and its page stands still, the log says where. Not in a file that measures time: the trace costs some. */
 export function saysWhatStandsStill() {
   // a tool that cannot begin makes no test red: board-stands-still.spec.ts asks if it does its work

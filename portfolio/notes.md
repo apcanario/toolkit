@@ -1266,3 +1266,10 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Numbers:** about 2,000 opens of the note and the sheet on a full machine, and no hang (`docs/plans/tk-61/README.md`).
 - **Went wrong:** the cause is still not known. Four steps looked for it by now. The first form of the tool read the whole trace of a loop, which took longer than the test had; and it called a loop on a full machine a wait, for it got a fifth of a processor there. It counts the time in the queue too now.
 - **Picture:** none.
+
+### TK-62: the hang was in the browser
+- **Changed:** nothing that a person sees. Two files of tests run with a browser that collects its garbage on one thread, and the log of a page that hangs is read in the moment when it falls silent.
+- **Decision:** the switch of the browser in the tests alone. Lost: another scrim or sheet for rlx, for it hung without its dots and its cut corners too; and a second try for the test, which would hide it.
+- **Numbers:** @@NUM@@ (`docs/plans/tk-62/README.md`).
+- **Went wrong:** three ideas were wrong before the right one: an animation that never ends, a thread that hangs, the fonts of the machine. One row of the search compared nothing, for its switch did not do what its name said. No small page could be made that hangs.
+- **Picture:** none, for no drawing changed.

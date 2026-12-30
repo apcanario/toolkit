@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — TK-62: why a page of the board stood still (no version)
+TK-62 · 2026-12-30 · 07:37 to @@END@@ UTC · @@MIN@@ min
+- **A fault of Chromium, and not of rlx.** It paints the tiles of a page on the threads that V8 collects its garbage on. When both come at once, tiles are left undone, and the page waits for them for good. Made to hang on Chromium 159 and 161; minimal and wado hang too (`docs/plans/tk-62/README.md`).
+- **The proof:** in 13 of 13 hangs a collection came within 5 ms after the tiles were given, and in pages that do not hang that is so for 3 of 100. @@PROOF@@
+- **`swap-layout` and `lib-docs` keep out of its way:** V8 collects on one thread there. No question of a test and no limit changed, and no look.
+- **The log of a page that hangs is read when it falls silent,** not when the test is red: by then the trace had lost what the main thread did. It counts the tiles that were left undone, and names what each thread waits for.
+
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)
 TK-61 · 2026-12-30 · 04:43 to 06:22 UTC · 1 h 39 min (about 1 h of it waits, for the checks and for main)
 - **The cause of the page that stands still is not named.** It did not come back in about 2,000 opens of the note and the sheet on a full machine, on Chromium 159 (GitHub has 161). No part of the library changed.
