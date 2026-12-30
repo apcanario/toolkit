@@ -45,7 +45,7 @@ dialog > [data-flat] { max-height: 100vh; max-height: 100dvh; }
 :where([data-part="work-table"]) :where(thead tr > [data-act]) { top: 0; z-index: 2; }
 :where([data-part="work-table"]) :where(tbody th) { white-space: normal; overflow-wrap: anywhere; min-width: min(18ch, 30cqi); max-width: min(28ch, 44cqi); }
 :where([data-part="work-table"]) :where(tbody td[data-long]) { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
-:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { min-width: min(26ch, 56cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+:where([data-part="work-table"][data-whole]) :where(tbody td[data-long]) { width: 100%; max-width: none; min-width: min(18ch, 38cqi); white-space: normal; overflow-wrap: anywhere; overflow: visible; }
 :where([data-part="work-table"]) :where([data-el="foot"]) { display: flex; flex-wrap: wrap; align-items: center; }
 :where([data-part="toolbar"]) { display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
 :where([data-part="toolbar"][data-row]) { flex-wrap: nowrap; }
@@ -1405,6 +1405,8 @@ function show(el, root) {
   // the table with its heads goes too: nobody goes through the names of 20 columns to hear that there is nothing in them
   hideIt(box, empty); hideIt(none, !empty); hideIt(again, is !== 'failed'); hideIt(whole, bare);
   if (whole) { give(whole, 'aria-pressed', false); put(el, 'data-whole', whole.getAttribute('aria-pressed') === 'true'); }
+  // with no button to show them whole, long words are never cut: nobody could read them. The huge table has rows of one height
+  else if (!el.closest('[data-part="huge-table"]') && el.querySelector('td[data-long]')) put(el, 'data-whole', true);
   if (wait) { give(wait, 'data-region', idOf(named(el, 'grid'), root)); if (is) set(wait, 'data-is', is); else wait.removeAttribute('data-is'); }
   const acts = rove(el), menu = menuOf(el), { stop } = worldOf(el);
   follow(el, acts, root);
