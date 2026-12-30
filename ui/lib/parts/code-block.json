@@ -17,7 +17,7 @@
   "states": {
     "rest": "",
     "focus": "box:focus-visible",
-    "dense": "optional: inside [data-size=\"dense\"]: smaller letters and less room"
+    "dense": "optional: inside [data-size=\"dense\"]: less room; the letters of the code keep their 14 px"
   },
   "events": {},
   "types": {},
