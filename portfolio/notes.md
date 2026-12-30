@@ -1333,6 +1333,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** React writes the type of an input again at each drawing, so a password that was shown was hidden at the next letter. A search lost the space at its end, for the app gave back the word that it had just heard. The review found two errors that the tests did not: an app that says "no, 2" to a pager at 3 saw 3 and knew 2, and the check was green for an element with no component. A bloom took back each value that the app wrote into its ranges, and a value that the app refused stood right in the field while the component knew another one: both came out only when an app held one of two values.
 - **Picture:** none, for no drawing changed.
 
+### AR-29: the character of four looks comes back
+- **Changed:** rcl, esc, portfolio and grv have their large titles, their main key and one ornament again: the globe of points, the round dial, the land in contour lines, the dark window with a sequencer.
+- **Decision:** CSS of each theme alone, with the means that a stranger has. A picture is a mask, so it has the ink of the theme by day and by night. Lost: a script for each theme that draws the canvases, for the board has no place for it yet; and the land over the whole radar, where it crossed the rings.
+- **Numbers:** a fresh agent matched 4 of 4 looks with their names covered, each with 98 of 100. A change of look with the ball in view takes 99 to 106 ms on GitHub, with the browser made slow, and 200 are allowed.
+- **Went wrong:** the first land of portfolio was not there at all in five components, for a name of the canvas had the name of its ink. A review of real pages found what the board did not show: a long word on the orange key went out of a phone by 66 px, a button in a card lost its middle, and the globe took nearly half of a long sheet. It stands at the end of the text now, where one scrolls to it. And the page "Make your kit" had no file for art: no look had ever asked for one.
+- **Picture:** `docs/plans/ar-29/portfolio-light-390.jpg`, `docs/plans/ar-29/rcl-light-390.jpg`
+
 ### AM-11: armory gets an address of its own
 - **Changed:** the documentation can stand at the root of armory-kit.com: a page for a wrong address, a picture for a link, a map for search engines, and the domain itself in the folder. The sentence for an AI has the short address.
 - **Decision:** the folder that each version writes is the site, served as it is. Lost: a build of its own on GitHub, for it would be a second way to make the same pages. And only the site at the root names its address; a copy in another site stays as it was.

@@ -254,7 +254,7 @@ def script(told: dict, board, more: tuple = (), frame: tuple = ()) -> str:
     """The library, the model and the page as one classic script. `board` is ui/gallery/board_build.py, `more` what the frame of a site brings, and `frame` the parts that it is made of: they come before maker.js, which mounts all."""
     lib = UI / "lib"
     used = sorted({q for p in SHOWN for q in told["parts"][p]["made"]} | {"field"})
-    code = [lib / "core.js", *frame, *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), next(f for f in (UI / "engines/random/random.js", ROOT / "engines/random/random.js") if f.is_file()), *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "maker")), *more]
+    code = [*([f] if (f := lib / "art.js").exists() else []), lib / "core.js", *frame, *(f for p in used if (f := lib / f"{p}.js").exists()), *(f for p in used if (f := lib / "instruments" / f"{p}.js").exists()), next(f for f in (UI / "engines/random/random.js", ROOT / "engines/random/random.js") if f.is_file()), *(HERE / f"{n}.js" for n in ("colour", "kit", "effects", "pack", "maker")), *more]
     return "'use strict';\n{\n" + board.joined(code) + "\n}"
 
 
