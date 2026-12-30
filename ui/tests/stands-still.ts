@@ -1,5 +1,5 @@
 import { test, type Browser, type CDPSession, type Page } from '@playwright/test';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 
 type Said = string;
 const rest = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
@@ -9,12 +9,12 @@ const within = async (work: Promise<unknown>, ms = 4000): Promise<Said> => await
 const frame = () => new Promise<string>(done => { const from = performance.now(); requestAnimationFrame(() => done(`${Math.round(performance.now() - from)} ms`)); });
 
 // ---- what must be on before the page hangs, for a page that hangs takes no new order. Chromium alone
-/** What the browser writes of its own work, by name: its tasks, layout, the calls of scripts, the hand-over of a frame, what it loads. With `blink`, `v8`, `viz` and `gpu` too a test took 17 % longer, and with these 2 % (docs/plans/tk-61/README.md). */
-const KINDS = ['toplevel', 'cc', 'loading', 'devtools.timeline'];
+/** What the browser writes of its own work, by name: its tasks, layout, the calls of scripts, the hand-over of a frame, what it loads, and where a thread waits for another one (`base`). With `blink`, `v8`, `viz` and `gpu` too a test took 17 % longer, and with these 2 % (docs/plans/tk-61/README.md). */
+const KINDS = ['toplevel', 'cc', 'loading', 'devtools.timeline', 'base'];
 const traces = new WeakMap<Browser, CDPSession>(), stops = new WeakMap<Page, CDPSession>();
 const isChromium = (browser: Browser | null) => browser?.browserType().name() === 'chromium';
 /** The browser writes a trace into a ring from now on; nobody reads it when all is green. */
-async function begin(browser: Browser) {
+export async function begin(browser: Browser) {
   if (!isChromium(browser) || traces.has(browser)) return;
   const cdp = await browser.newBrowserCDPSession();
   await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: 8192, includedCategories: KINDS } });
@@ -34,11 +34,28 @@ async function finish(browser: Browser, read = false) {
   return text;
 }
 /** A page whose script can be stopped from outside later, also in the middle of a loop. */
-async function arm(page: Page) {
+export async function arm(page: Page) {
   if (!isChromium(page.context().browser())) return;
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Debugger.enable');
   stops.set(page, cdp);
+  void watch(page, cdp).catch(() => {});
+}
+/** What was read of a page when it had been silent for ten seconds. */
+const silences = new WeakMap<Page, { trace: string; threads: Said }>();
+/** The trace is a ring, and a test is red up to 90 s after its page hung: by then the ticks of the compositor had written over all that the main thread did (docs/plans/tk-62/README.md). So a page is asked for a frame each second, and what is known is read as soon as it is silent for ten. A page that was only slow and answers again: it is thrown away. */
+async function watch(page: Page, cdp: CDPSession) {
+  while (!page.isClosed()) {
+    const ask = cdp.send('Runtime.evaluate', { expression: 'new Promise(done => requestAnimationFrame(() => done(1)))', awaitPromise: true }).catch(() => {});
+    if (await until(ask.then(() => true), 10_000) === null && !page.isClosed()) {
+      const browser = page.context().browser()!, said = await threads(browser).catch(e => `no: ${String(e).split('\n')[0]}`), trace = await finish(browser, true);
+      silences.set(page, { trace, threads: said });
+      await begin(browser);
+      await ask;
+      silences.delete(page);
+    }
+    await rest(1000);
+  }
 }
 
 // ---- what is asked of a page that hangs
@@ -64,6 +81,24 @@ async function burns(browser: Browser): Promise<Said> {
     const lines = Object.entries(now[i]).map(([t, [took, stood]]) => ({ t, main: t === String(p.id), took: part(took - (was[i][t]?.[0] ?? 0)), stood: part(stood - (was[i][t]?.[1] ?? 0)) })).filter(l => l.main || l.took + l.stood >= 5);
     return `${p.type} ${p.id}: ${lines.map(l => { const at = file(p.id, l.t, 'wchan').replace(/^0$/, ''); return `${l.main ? 'main thread' : file(p.id, l.t, 'comm')} ${l.took + l.stood >= 50 ? 'burns' : 'waits'}, ${l.took} % and ${l.stood} % in the queue${at && `, in ${at}`}`; }).join('; ')}`;
   }).join('. ');
+}
+/** Each thread of the pages that waits, and for what: the lock and the thread that holds it, when the lock says so (a mutex of the C library does), and the places of its code on the stack, as offsets in the file of the browser: it has no names in it, but two hangs can be compared (Linux). */
+export async function threads(browser: Browser): Promise<Said> {
+  if (!existsSync('/proc/self/task')) return 'not known on this system';
+  return (await pages(browser)).filter(p => p.type === 'renderer').map(({ id }) => {
+    const text = (t: string, name: string) => { try { return readFileSync(`/proc/${id}/task/${t}/${name}`, 'utf8').trim(); } catch { return ''; } }, all = readdirSync(`/proc/${id}/task`);
+    let memory: number;
+    try { memory = openSync(`/proc/${id}/mem`, 'r'); } catch (e) { return `renderer ${id}: its memory is shut (${(e as NodeJS.ErrnoException).code}). ${all.map(t => `${text(t, 'comm')} ${t} in ${text(t, 'wchan')}`).join(', ')}`; }
+    const read = (at: bigint, n: number) => { const b = Buffer.alloc(n); try { return b.subarray(0, readSync(memory, b, 0, n, at)); } catch { return b.subarray(0, 0); } };
+    const code = readFileSync(`/proc/${id}/maps`, 'utf8').split('\n').flatMap(l => { const m = l.match(/^(\w+)-(\w+) ..x. (\w+) \S+ \S+\s+(\/.*)$/); return m ? [{ from: BigInt(`0x${m[1]}`), to: BigInt(`0x${m[2]}`), at: BigInt(`0x${m[3]}`), file: m[4].split('/').pop()! }] : []; });
+    const lines = all.map(t => {
+      const call = text(t, 'syscall').split(' '), lock = call[0] === '202' ? read(BigInt(call[1]), 16) : Buffer.alloc(0), holder = lock.length === 16 ? String(lock.readInt32LE(8)) : '', places: string[] = [];
+      if (call.length > 3) { const stack = read(BigInt(call.at(-2)!), 16384); for (let i = 0; i + 8 <= stack.length && places.length < 30; i += 8) { const v = stack.readBigUInt64LE(i), m = code.find(c => v >= c.from && v < c.to); if (!m) continue; const before = read(v - 7n, 7); /* a place to come back to stands after a call */ if (before.length === 7 && (before[2] === 0xe8 || [0, 1, 3, 4, 5].some(k => before[k] === 0xff))) places.push(`${m.file.startsWith('chrom') ? '' : `${m.file}+`}${(v - m.from + m.at).toString(16)}`); } }
+      return `${text(t, 'comm')} ${t} ${text(t, 'stat').match(/\) (\w)/)?.[1]} in ${text(t, 'wchan')}${lock.length ? ` of ${call[1]}` : ''}${all.includes(holder) ? `, HELD BY ${text(holder, 'comm')} ${holder}` : ''}: ${places.join(' ')}`;
+    });
+    closeSync(memory);
+    return `renderer ${id}\n    ${lines.join('\n    ')}`;
+  }).join('\n  ');
 }
 type Event = { ph: string; name: string; pid: number; tid: number; ts: number; args?: any };
 /** What began and did not end, for each thread that is in one thing for more than a second: the stack of the browser's own code, by names. And what a thread did most in the last second, for one that goes round. */
@@ -95,7 +130,7 @@ export async function standsStill(page: Page, say: (line: Said) => void = () => 
   const said = `what stands still? The script of the page answers: ${script}. The page gets a frame: ${drawn}. A second page of this browser gets one: ${beside}.`;
   say(said);
   if (![script, drawn, beside].some(s => s.startsWith('no answer')) || !isChromium(browser)) return said;
-  const lines: [string, () => Promise<Said>, number][] = [['Processor time in one second', () => burns(browser), 8000], ['The script is in', () => calls(page), 5000], ['The browser is in', async () => { const text = await finish(browser, true); return text ? unfinished(text, (await pages(browser)).map(p => p.id)) : 'no trace'; }, 45_000]];
+  const lines: [string, () => Promise<Said>, number][] = [['Processor time in one second', () => burns(browser), 8000], ['The script is in', () => calls(page), 5000], ['The threads', async () => silences.get(page)?.threads ?? threads(browser), 8000], ['The browser is in', async () => { const text = silences.get(page)?.trace || await finish(browser, true); return text ? unfinished(text, (await pages(browser)).map(p => p.id)) : 'no trace'; }, 45_000]];
   let more = '', named = false;
   // one after the other: the pause takes processor time too
   for (const [what, ask, ms] of lines) {
