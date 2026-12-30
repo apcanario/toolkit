@@ -412,7 +412,7 @@ class OldRepo(unittest.TestCase):
     def toolkit_copy(cls, top):
         """The working tree of this toolkit as a scratch git repo that copier renders."""
         toolkit = top / "toolkit"
-        shutil.copytree(ROOT, toolkit, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules", "plans"))  # docs/plans: 280 MB of records that no product reads, and each npm install would take them
+        shutil.copytree(ROOT, toolkit, ignore=lambda at, names: shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules")(at, names) | ({"plans"} if at == str(ROOT / "docs") else set()))  # docs/plans: 280 MB of records that no product reads, and each npm install would take them
         env = {**os.environ, "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
                "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
         # after a commit of so many files git cleans up in the background, and would still write here while the folder is taken away

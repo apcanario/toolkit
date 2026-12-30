@@ -209,12 +209,14 @@ test('main, the night, another base and a commit that is no merge start all', ()
   assert.match(pull(append('lib/stars.js'), { event: { head: { sha: 'f'.repeat(40) } } }).why, /base cannot be read/);
 });
 
-test('a job that cannot fetch the base says that it stands alone, and a part of the board is red then: the other parts could be cut from another list', () => {
+test('a job that cannot fetch the base says that it stands alone, and a part of the board or of the planted faults is red then: the other parts could be cut from another list', () => {
   const alone = pull(append('lib/stars.js'), { lost: true });
   assert.deepEqual([alone.all, alone.apart], [true, true]);
-  const list = answer => { try { return execFileSync('npx', ['playwright', 'test', 'lib-stars', '--list', '--shard', '1/6'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: 'pipe', env: { ...process.env, TOUCHED_ANSWER: JSON.stringify(answer) } }); } catch (e) { return `red: ${e.stdout}${e.stderr}`; } };
+  const list = (answer, of = ['lib-stars']) => { try { return execFileSync('npx', ['playwright', 'test', ...of, '--list', '--shard', '1/6'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: 'pipe', env: { ...process.env, TOUCHED_ANSWER: JSON.stringify(answer) } }); } catch (e) { return `red: ${e.stdout}${e.stderr}`; } };
   assert.match(list(alone), /^red: [^]*run it again/);
   assert.match(list({ all: true, why: 'a test' }), /Total: \d+ test/);
+  assert.match(list(alone, ['-c', 'planted.config.ts']), /^red: [^]*run it again/);
+  assert.match(list({ all: true, why: 'a test' }, ['-c', 'planted.config.ts']), /Total: \d+ test/);
 });
 
 test('the parts of the board are cut by their time, and a file that nobody measured is in one of them', () => {
@@ -247,6 +249,8 @@ test('the planted faults stand in four jobs: one half of those of the desktop pa
   const taken = ['test_planted.py', '../template/test_planted_template.py'].flatMap(file => { assert.ok(read(file).includes('["npx", "playwright", "test", "-c", "planted.config.ts", f"--shard={part}/6"]'), file); return read(file).match(/for part in \(([\d, ]+)\):/)[1].split(',').filter(Boolean).map(Number); });
   taken.push(...[...read('../verify/tests/looks.spec.ts').matchAll(/\['playwright', 'test', '-c', 'planted\.config\.ts', '--shard=(\d)\/6'\]/g)].map(m => +m[1]));
   assert.deepEqual(taken.sort(), [1, 2, 3, 4, 5, 6], 'each part of the planted faults runs in one job');
+  // forced colours stands in no folder that a job runs by itself: this file starts it, or its tests go in silence
+  assert.ok(read('../verify/tests/looks.spec.ts').includes("run('node', ['--test', 'verify/forced.test.mjs'], '../..')"));
   assert.ok(readFileSync(new URL('planted.config.ts', import.meta.url), 'utf8').includes('testMatch: /\\/planted\\.spec\\.ts$/'));
 });
 test('each look has its check in the job front or in one share of --apart, and a pull request asks for the parts that it reaches', () => {

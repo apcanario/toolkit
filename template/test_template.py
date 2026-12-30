@@ -299,7 +299,7 @@ class Scratch(unittest.TestCase):
                    "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
         # The whole toolkit as a scratch git repo: the product pins its commit, and npm takes it from here, not from GitHub.
         cls.template = cls.top / "toolkit"
-        shutil.copytree(ROOT, cls.template, ignore=shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules", "plans"))  # docs/plans: 280 MB of records that no product reads, and each npm install would take them
+        shutil.copytree(ROOT, cls.template, ignore=lambda at, names: shutil.ignore_patterns(".git", "__pycache__", "out", "node_modules")(at, names) | ({"plans"} if at == str(ROOT / "docs") else set()))  # docs/plans: 280 MB of records that no product reads, and each npm install would take them
         for i, url in enumerate(("ssh://git@github.com/apcanario/toolkit.git", "https://github.com/apcanario/toolkit.git")):
             cls.env |= {f"GIT_CONFIG_KEY_{i}": f"url.{cls.template.as_uri()}.insteadOf", f"GIT_CONFIG_VALUE_{i}": url}
         cls.env["GIT_CONFIG_COUNT"] = "2"

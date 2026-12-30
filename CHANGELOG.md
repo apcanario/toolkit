@@ -1,9 +1,9 @@
 # Changelog
 
 ## 2026-12-30 — TK-64: the unit jobs do less work (no version)
-TK-64 · 2026-12-30 · 08:37 to 12:14 UTC · 217 min
+TK-64 · 2026-12-30 · 08:37 to 12:38 UTC · 236 min, no work from 12:32 to 12:37
 - **The tests of the template** copy the toolkit into a scratch repo without `docs/plans` (280 of 320 MB): on one machine 823 to 426 s for the 80 tests of `template/`.
-- **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. Three `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
+- **The front check of the looks is in three shares** (`node ui/front-check.mjs --apart --share gate|design|verify`), and the planted faults run in six parts. The four `units` jobs and the job `design`, which had room, have them. No line of `.github` changed, no limit, and nothing is skipped.
 - **`forced.test.mjs` moved** from `ui/` to `verify/`; the job `design` starts it.
 - **The job `design` takes about 13 minutes** and no more 3.
 - The cause, the seconds and what lost: `docs/plans/tk-64/README.md`.
