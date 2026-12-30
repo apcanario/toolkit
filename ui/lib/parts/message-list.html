@@ -1,0 +1,23 @@
+<div data-part="message-list" data-el="message-list">
+<div data-el="log" role="log" aria-live="off" aria-label="Messages with Mill Bakery">
+<ol data-el="list" role="list">
+<li data-el="day"><time datetime="2026-12-23">Yesterday</time></li>
+<li data-el="message" data-value="m1">
+<p data-el="head"><span data-el="by" dir="auto">Mill Bakery</span><time datetime="2026-12-23T16:05">16:05</time></p>
+<p data-el="words" dir="auto">Can you take twelve rye loaves tomorrow?</p></li>
+<li data-el="message" data-mine data-value="m2">
+<p data-el="head"><span data-el="by" dir="auto">You</span><time datetime="2026-12-23T16:20">16:20</time></p>
+<p data-el="words" dir="auto">Yes, twelve. Thank you.</p>
+<p data-el="state"><span data-el="sent">Sent</span><span data-el="waits" hidden>Waits to go out</span><span data-el="failed" hidden>Not sent</span><button type="button" data-part="button" data-el="again" hidden>Send again</button></p></li>
+<li data-el="day"><time datetime="2026-12-24">Today</time></li>
+<li data-el="message" data-mine data-value="m4" data-is="failed">
+<p data-el="head"><span data-el="by" dir="auto">You</span><time datetime="2026-12-24T08:15">08:15</time></p>
+<p data-el="words" dir="auto">The back door is locked until ten. Come to the front.</p>
+<p data-el="state"><span data-el="sent" hidden>Sent</span><span data-el="waits" hidden>Waits to go out</span><span data-el="failed">Not sent</span><button type="button" data-part="button" data-el="again">Send again</button></p></li>
+<li data-el="message" data-value="m5" data-is="grows">
+<p data-el="head"><span data-el="by" dir="auto">Mill Bakery</span><time datetime="2026-12-24T08:16">08:16</time></p>
+<p data-el="words" dir="auto">I will tell the driver to</p></li>
+</ol></div>
+<button type="button" data-part="button" data-el="more" hidden>New messages</button>
+<p data-el="said" role="status"></p>
+</div>

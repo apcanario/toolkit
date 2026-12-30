@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# a file of the drawing of a look. The four have theirs from the base since AR-22.3, so this page keeps the one by hand
+of = lambda folder, f: own if (own := folder / "instruments" / f).exists() else HERE.parent / "ar-22" / "by-hand" / folder.name / f
 
 
 def other(step: str):
@@ -37,11 +39,11 @@ MIXER = [("number-drag", "tempo", "Tempo", 'min="60" max="180" value="96"'), ("d
 HUES = {"drums": 1, "bass": 2, "keys": 3, "tone": 4, "echo": 5, "space": 6}  # the number of a colour, for a look that has one for each voice
 
 
-def mixer(own: Path) -> tuple[str, str]:
+def mixer(folder: Path) -> tuple[str, str]:
     """The seven parts in the markup of a look, and the classes of the ground they stand on: those of the dial but for `v`, which is for what is drawn."""
     out, ground = [], ""
     for part, name, label, limits in MIXER:
-        bare, look = (LIB / f"{part}.html").read_text("utf-8"), re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8"))
+        bare, look = (LIB / f"{part}.html").read_text("utf-8"), re.sub(r"\s*\n\s*", "", of(folder, f"{part}.html").read_text("utf-8"))
         bare = re.sub(r'min="\d+" max="\d+" value="\d+"', limits, bare)
         value = re.search(r'value="(\d+)"', limits)[1]
         bare = re.sub(r'(<span data-el="label">)[^<]*', rf"\g<1>{label}", bare)
@@ -63,14 +65,14 @@ def page() -> str:
         cells = []
         for path in folders:
             folder = UI / path
-            name, own = folder.name, folder / "instruments"
-            if not (own / "dial.css").exists():
+            name = folder.name
+            if not of(folder, "dial.css").exists():
                 continue
             css = (folder / "components.css").read_text("utf-8")
-            drawn = (own / "dial.css").read_text("utf-8")
+            drawn = of(folder, "dial.css").read_text("utf-8")
             head.append(pan.faces(folder, css))
             styles = board.small(board.tokens_css(folder, True) + board.for_document(css)[1] + drawn)
-            parts, ground = mixer(own)
+            parts, ground = mixer(folder)
             cells.append(f'<figure><figcaption>{WORDS.get(name, name)}</figcaption><div class="host" data-look="{name}"><template shadowrootmode="open"><style>:host{{all:initial;display:block;height:100%;container-type:size}}[hidden]{{display:none!important}}\n{lib}\n{styles}\n{frame}</style><div class="{ground} mixer"><div class="desk v-desk">{parts}</div></div></template></div></figure>')
         if cells:
             sections.append(f'<section aria-label="{group}"><h2>{group}</h2><div class="row">{"".join(cells)}</div></section>')

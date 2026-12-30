@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI))
+import drawn  # noqa: E402
+
 PLAN = UI.parent / "docs" / "plans" / "i11"
 LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -25,16 +28,13 @@ class Reading(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_each_look_has_its_files_the_places_of_the_parts_and_its_model(self):
-        looks = sorted(p.parent for p in UI.glob("*/*/instruments/reading.css"))
-        self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"]) + sorted(ORDER["looks"]))
-        for look in looks:
+        looks = drawn.looks("reading", PARTS)
+        self.assertEqual(sorted(look.parent.name for look, *_ in looks), sorted(ORDER["concepts"] + ORDER["looks"]))
+        for look, files, css, first in looks:
             for part in PARTS:
-                self.assertEqual(els((look / f"{part}.html").read_text("utf-8")), els((LIB / f"{part}.html").read_text("utf-8")), f"{look} {part}")
-            text = (look / "reading.css").read_text("utf-8")
-            css = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+                self.assertEqual(els(files[part]), els((LIB / f"{part}.html").read_text("utf-8")), f"{look} {part}")
             # the places are of the parts, and the colours are those of the tokens
             self.assertNotRegex(css, r"--(?:reader-high|reader-wide|find-in|mark-ink|answer-in|line-side|steps-in|steps-side|place-room)\s*:|url\(|#[0-9a-fA-F]{3,8}\b(?<!#000)", look)
-            first = re.match(r"(?s)/\*.*?\*/", text)[0]
             self.assertRegex(first, r"github\.com/apcanario/[\w-]+ at [0-9a-f]{7}[\s\S]*:\d+" if look.parent.name in ORDER["looks"] and look.parent.name not in OWN else r"components\.css", look)
 
     def test_the_contracts_have_each_element_that_the_part_has_or_writes(self):

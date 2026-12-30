@@ -9,7 +9,10 @@ What is new for a person who uses the library, the newest version first. The for
 - **`button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `gallery`, `row`, `switch`, `tiles` and `toast` have one markup in 14 themes,** all but `rstr`. It has no classes and no box round it. After an update copy them into your page again; `take.py` names the files. Then another theme is another `look.css`, and your page stays as it is. Until you copy them:
   - In `academy`, `ram`, `rdr`, `rlx`, `wado`, `minimal`, `scifi`, `eightbit`, `fantasy` and `tube` your old markup stays as it is.
   - In `rcl`, `esc`, `portfolio` and `grv` it has lost its drawing. A page that stays at the version it has does not change.
-- **Three things to know when you copy them:**
+- **21 instruments have one markup in 14 themes,** all but `rstr`: `cited-answer`, `dial`, `facets`, `fader`, `film`, `filter-rail`, `find-all`, `glossary`, `ladder`, `language`, `line-in-place`, `number-drag`, `picked-card`, `picture-dictionary`, `queued-switch`, `role-rows`, `step-grid`, `task-cards`, `thread`, `trail-reader` and `work-steps`. For them it is as for the twelve above: copy them into your page again after an update, and `take.py` names the files. Until then your old markup stays as it is in the ten themes, and has lost its drawing in `rcl`, `esc`, `portfolio` and `grv`. A page that stays at the version it has does not change.
+  - Their scripts, their data and their events are the same as before.
+  - A dial shows its value with two names of its own, `--at` and `--angle`, and needs no element for its hand or its ring any more.
+- **Three things to know when you copy the first twelve:**
   - A button says what it is: `data-kind="main"`, `"danger"` or `"quiet"`, and `data-sign="play"` or `"cross"` in the place of words. Before, that was a class.
   - They are as high as what is in them, and no longer 230 px. Take out a height that you gave to `[data-cell="tabs"]` or another of them.
   - The row of `tabs` stands over what it opens, in each theme. The pictures of a day, a week and a year are gone: a picture there is yours.
@@ -17,6 +20,9 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Added
 
+- **`message-list`:** the messages of a talk: who wrote each, when, and how it stands (on its way, not sent with a way to send it again, or still growing). It stays at its end for a person who is at its end, and else a key says that there are new ones. A screen reader hears each new message one time.
+- **`message-field`:** the field for a message. It grows with its words, a key sends and another one makes a new line, and nothing is sent while a person composes letters. It tells your page and sends nothing itself.
+- **`code-block`:** a piece of code with colours, that a person reads and copies, with line numbers if you want them. HTML, CSS, JavaScript and TypeScript, JSON and shell. The text is yours and stays as you wrote it. The button to copy is `copy` round it.
 - **`one-time-code`:** the field for a code from a message or an app. One real field, with a cell for each character. It takes a paste of the whole code, also out of a sentence, and the phone can put it in. A wrong digit is typed over. `refuse(part, words)` shows what the server said.
 - **`skip-link`:** the first link of a page, that leads past the navigation to the content. `top-bar` has one of its own as before; this one is for a page with a side menu or a head of its own.
 - **`menu-bar`:** a row of names with a menu behind each, as at the top of a program, with as many levels as you write. It uses `menu`. It is not for the pages of a site, and not for a phone beside another menu: its guide says what to take there.

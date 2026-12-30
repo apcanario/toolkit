@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/message-field.css">
+
+<form data-part="message-field" data-el="message-field">
+<label data-el="label" for="question">Your question</label>
+<div data-el="box"><textarea data-el="field" id="question" name="question" rows="1" autocomplete="off"></textarea>
+<button data-el="send">Ask</button></div>
+<p data-el="hint">Enter asks. Shift and Enter make a new line</p>
+</form>
+<p role="status"></p>
+
+<script type="module">
+import './lib/message-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const form = document.querySelector('form'), ask = form.querySelector('[data-el="send"]'), told = document.querySelector('[role="status"]');
+form.addEventListener('partchange', e => {
+  // the words stay in the field while the answer comes
+  ask.setAttribute('aria-disabled', 'true');
+  told.textContent = `You asked: ${e.detail.text}`;
+  setTimeout(() => ask.removeAttribute('aria-disabled'), 1500);
+});
+</script>

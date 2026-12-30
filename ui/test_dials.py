@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI))
+import drawn  # noqa: E402
+
 PLAN = UI.parent / "docs" / "plans" / "i5"
 LIB = UI / "lib" / "instruments"
 ORDER = json.loads((UI / "gallery" / "board.json").read_text("utf-8"))
@@ -19,19 +22,24 @@ class Dials(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_each_look_has_its_files_and_the_places_of_the_part(self):
-        looks = sorted(p.parent for p in UI.glob("*/*/instruments/dial.css"))
-        self.assertEqual([p.parent.name for p in looks], sorted(ORDER["concepts"] + ORDER["starters"]) + sorted(ORDER["looks"]))
-        for look in looks:
+        looks = drawn.looks("dial", PARTS)
+        self.assertEqual(sorted(look.parent.name for look, *_ in looks), sorted(ORDER["concepts"] + ORDER["starters"] + ORDER["looks"]))
+        for look, files, css, _ in looks:
+            based = (look.parent / "theme.css").exists()
             for part in PARTS:
-                markup = (look / f"{part}.html").read_text("utf-8")
+                markup = files[part]
                 for name in set(re.findall(r'data-el="([\w-]+)"', (LIB / f"{part}.html").read_text("utf-8"))):
                     self.assertIn(f'data-el="{name}"', markup, f"{look} {part}")
-                self.assertRegex(markup, {"dial": "data-turn|data-point", "number-drag": "data-mark", "fader": "data-thumb"}[part], look)
+                # what shows the value: an element of the look, or in the base a drawing that reads the value
+                if based:
+                    self.assertRegex(css, {"dial": r"rotate: var\(--angle\)", "number-drag": r'"number"\] > \[data-el="surface"\]::after \{[^}]*var\(--at', "fader": r"\[data-thumb\]::before"}[part], look)
+                else:
+                    self.assertRegex(markup, {"dial": "data-turn|data-point", "number-drag": "data-mark", "fader": "data-thumb"}[part], look)
             # the colours of a look are those of its tokens
-            css = re.sub(r"/\*.*?\*/", "", (look / "dial.css").read_text("utf-8"), flags=re.S)
             self.assertNotRegex(css, r"#[0-9a-fA-F]{3,8}\b(?![^{]*\{)(?<!#000)", look)
             # the places and the sizes of what a finger holds are of the part
-            self.assertNotRegex(css, r'\[data-el="surface"\]|--size:|--inset:|--at:', look)
+            self.assertNotRegex(css, r"--size:|--inset:|--at:" + ("" if based else r'|\[data-el="surface"\]'), look)
+            self.assertEqual(drawn.held(css, "surface"), [], look)
 
     def test_the_contracts_have_each_element_of_the_bare_markup(self):
         said = " ".join(k for part in ("dial", "meter") for k in json.loads((LIB / f"{part}.json").read_text("utf-8"))["elements"])

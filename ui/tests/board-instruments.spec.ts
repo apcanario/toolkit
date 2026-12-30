@@ -53,10 +53,14 @@ const fields = (page: Page) => page.locator('.played [data-cell="handpan"] [data
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
 const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.className).join(' | '));
-const classIn = (look: string, name: string) => JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
+/** The classes that a look puts on an instrument. What the base draws has none (AR-22.3): there the values of the theme say which look it is, and a test of its own asks for them. */
+const drawnByBase = (look: string, name: string) => / data-place="/.test(JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html);
+const classIn = (look: string, name: string) => drawnByBase(look, name) ? '' : JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
 /** As they stand on the board: in the group of their part, and there by its name (board_build.py, standing()). */
 const lib = (file: string) => readFileSync(new URL(`../lib/${file}`, import.meta.url), 'utf8'), partOf = (name: string) => lib(`instruments/${name}.html`).match(/data-part="([\w-]+)"/)![1], groupOf = (name: string) => JSON.parse(lib(`instruments/${partOf(name)}.json`)).group as string;
 const STAND = Object.keys(JSON.parse(lib('groups.json'))).flatMap(g => ALL.filter(name => groupOf(name) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0));
+/** An instrument of the board has its look. One that is not dressed yet has no class either, so what the base draws is known by its place. */
+const dressed = (page: Page, look: string, name: string) => drawnByBase(look, name) ? expect(page.locator(`.played [data-cell="${name}"] > [data-place]`), `${look}, ${name}: dressed`).toHaveCount(1) : expect(page.locator(`.played [data-cell="${name}"] > :first-child`), `${look}, ${name}: dressed`).toHaveClass(classIn(look, name));
 const dressOf = (look: string) => STAND.map(name => classIn(look, name)).join(' | ');
 const surface = (page: Page, pad: string) => page.locator(`.played [data-cell="${pad}"] [data-el="surface"]`);
 /** A finger on the middle of a pad: down, a little to the side, up. */
@@ -90,8 +94,10 @@ for (const width of [390, 1440]) test(`each look and mode dresses each tile, the
     await expect(fields(page).nth(4), look).toHaveAttribute('data-hit', 'hand');
     // each has its own root, and in it the styles of the look and of itself alone: a class of one pad is no rule for the other
     // (what is out of sight is dressed a moment later, and two looks can have one class for a tile: so it is asked again)
-    const own = () => page.locator('.played [data-cell]').evaluateAll(all => { const own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(s => [...s.cssRules].map(r => r.cssText).join(''))); return [own.length, new Set(own.map(s => s.length)).size, new Set(own.flat()).size - own[0].length]; });
-    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual([29, 1, 16]);
+    // the sheets that all roots have are of the look. Beside them each has its own drawing, the last one before that of the page; and what the base draws has the names, the rules of the theme and the drawings of the parts that it holds, never the whole set
+    // (a rule of which each data-part is a work-table is of its drawing: the theme names it beside others, in a rule for a part that is here)
+    const own = () => page.locator('.played [data-cell]').evaluateAll(all => { const foreign = new Set<string>(), read = (s: CSSStyleSheet) => { const text = [...s.cssRules].map(r => r.cssText).join(''); if ([...s.cssRules].some(r => { const of = [...((r as CSSStyleRule).selectorText ?? '').matchAll(/\[data-part="([\w-]+)"\]/g)]; return of.length && of.every(([, part]) => part === 'work-table'); })) foreign.add(text); return text; }, own = all.map(c => (c.getRootNode() as ShadowRoot).adoptedStyleSheets.map(read)), shared = own[0].filter(s => own.every(o => o.includes(s))), hand = own.filter((_, i) => !all[i].querySelector('[data-place]')), base = own.filter(o => !hand.includes(o)); return [own.length, base.length, new Set(hand.map(o => o.length - shared.length)).size, new Set(own.map(o => o.at(-2))).size, base.every(o => o.length > shared.length + 1 && !o.some(s => !shared.includes(s) && foreign.has(s)))]; });
+    await expect.poll(own, `${look}: one sheet of each is its own, the three layouts of the dial have one, and so do the four parts of the handbook, the four of a book and the five for reading`).toEqual(drawnByBase(look, 'dial') ? [29, 21, 1, 29, true] : [29, 0, 1, 17, true]); // what the base draws has a drawing for each of the 21
     for (const pad of PADS) {
       const found = await surface(page, pad).evaluate((s: HTMLElement) => {
         s.scrollIntoView({ block: 'center' }); // the bar of a phone lies over the foot of the page
@@ -402,6 +408,18 @@ for (const width of [390, 1440]) test(`a year of the thread is held as high as i
     expect.soft(wrong, `${look} ${size}`).toEqual([]);
   }
 });
+test('what the base draws has the values of its own theme, in each look with a theme and in each part', async ({ page }) => {
+  const NAMES = ['--a-ink', '--a-over', '--a-accent', '--a-font', '--a-corner-control'], seen: Record<string, string> = {}; let looked = 0;
+  for (const look of LOOKS.filter(l => drawnByBase(l, 'dial'))) {
+    await openLook(page, look, 'light', { few: true }); await near(page); const got: { part: string, value: string }[] = [];
+    for (const part of Object.keys(JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments).filter(p => drawnByBase(look, p))) {
+      const box = page.locator(`.played [data-cell="${part}"] > [data-place]`); await see(page, part); await expect(box, `${look}, ${part}: dressed`).toHaveCount(1);
+      got.push({ part, value: await box.evaluate((e, NAMES) => NAMES.map(n => getComputedStyle(e).getPropertyValue(n)).join('|'), NAMES) });
+    }
+    expect(new Set(got.map(g => g.value)).size, `${look}: one theme on all of them`).toBe(1); expect(got[0].value, look).not.toMatch(/^\||\|\||\|$/); seen[look] = got[0].value; looked += got.length;
+  }
+  expect(looked).toBe(4 * 21); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
+});
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const look of LOOKS) {
@@ -485,7 +503,7 @@ for (const [part, name, first] of [['task-cards', 'Task cards', '[data-card] > d
   await page.goto(`${FILE}?theme=wado&mode=light`);
   await near(page);
   await page.getByRole('button', { name: `${name} in all looks`, exact: true }).click();
-  await expect(page.locator(`#compare-list > li > .one [data-el="${part}"][data-part="${part}"]${part === 'task-cards' ? '.tk' : ''}`)).toHaveCount(LOOKS.length);
+  await expect(page.locator(`#compare-list > li > .one [data-el="${part}"][data-part="${part}"]${part === 'task-cards' ? ':is(.tk, [data-place] > *)' : ''}`)).toHaveCount(LOOKS.length);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll((all, first) => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), at = [...root.querySelectorAll(first)].filter(x => x.checkVisibility()), r = at[0].getBoundingClientRect(); return { dress: root.querySelector('[data-part]')!.className, count: at.length, place: [r.x - box.x, r.y - box.y] }; }), first);
   expect(tiles.map(({ place, ...rest }) => rest)).toEqual(LOOKS.map(look => ({ dress: classIn(look, part), count: tiles[0].count })));
   for (const [i, { place }] of tiles.entries()) if (part !== 'ladder') expect(Math.max(...place.map((v, k) => Math.abs(v - tiles[0].place[k]))), LOOKS[i]).toBeLessThanOrEqual(8);
@@ -899,7 +917,7 @@ test('the frame of the focus on a search stands clear of its lens and its words,
     for (const [host, part] of [['#grid [data-board-plain]', 'search'], ['.played', 'glossary'], ['.played', 'picture-dictionary'], ['.played', 'find-all']]) {
       const input = page.locator(`${host} [data-part="${part}"] input[type="search"]`).first();
       await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-      if (host === '.played') await expect(page.locator(`.played [data-cell="${part}"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, part));
+      if (host === '.played') await dressed(page, look, part);
       await page.keyboard.press('Shift'); // the next focus is that of a key
       await input.focus();
       const m = await input.evaluate((e: HTMLInputElement) => {
@@ -919,7 +937,7 @@ test('the cross of find-all takes a tap 40 px from the end of the field, in each
   for (const look of LOOKS) {
     await openLook(page, look, '', { few: true }); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
     await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-    await expect(page.locator(`.played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
+    await dressed(page, look, 'find-all');
     await input.fill('ma');
     const b = (await input.boundingBox())!;
     await page.mouse.click(b.x + b.width - 40, b.y + b.height / 2);

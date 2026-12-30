@@ -1,0 +1,18 @@
+/* The default drawing of a list of messages: no box round the list and none round their words. Mine stand at the end on a soft ground, so side, name and ground tell them apart. Who and when are small over the words, a day is a quiet line, and what did not go out has the line of a fault under its words. */
+[data-part="message-list"] { color: var(--a-ink); font: var(--a-weight) var(--a-size)/1.5 var(--a-font); }
+[data-part="message-list"] [data-el="list"] { gap: calc((20 - 10 * var(--a-dense)) * var(--a-unit)); padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) 4px; }
+[data-part="message-list"] > [data-el="log"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: -2px; }
+[data-part="message-list"] :is([data-el="day"], [data-el="head"], [data-el="state"]) { color: var(--a-quiet); font: 400 var(--a-size-small)/1.35 var(--a-font-data); }
+[data-part="message-list"] [data-el="head"] { gap: 0 8px; }
+[data-part="message-list"] [data-el="by"] { color: var(--a-ink); font-weight: var(--a-weight-control); }
+[data-part="message-list"] [data-el="words"] { margin-block-start: 4px; color: inherit; font: inherit; }
+[data-part="message-list"] > [data-el="said"] { color: inherit; }
+[data-part="message-list"] [data-mine] > [data-el="words"] { padding: calc((8 - 4 * var(--a-dense)) * var(--a-unit)) calc((14 - 6 * var(--a-dense)) * var(--a-unit)); background: var(--a-soft); border-radius: min(var(--a-corner), 14px); }
+/* what still grows ends in a caret that stands still */
+[data-part="message-list"] [data-is="grows"] > [data-el="words"]::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 2px; vertical-align: text-bottom; background: var(--a-mark); }
+[data-part="message-list"] [data-is="waits"] > [data-el="words"] { color: var(--a-quiet); }
+[data-part="message-list"] [data-el="state"] { gap: 0 calc(12 * var(--a-unit)); margin-block-start: 4px; --a-raise: none; }
+[data-part="message-list"] [data-el="failed"] { color: var(--a-ink); text-decoration: underline 2px var(--a-bad); text-underline-offset: 4px; }
+[data-part="message-list"] [data-el="message"]:focus { outline: none; } [data-part="message-list"] [data-el="message"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 4px; }
+[data-part="message-list"] > [data-el="more"] { background: var(--a-over); box-shadow: var(--a-raise); }
+@media (forced-colors: active) { [data-part="message-list"] [data-mine] > [data-el="words"] { border: 1px solid CanvasText; } [data-part="message-list"] [data-is="grows"] > [data-el="words"]::after { forced-color-adjust: none; background: CanvasText; } }

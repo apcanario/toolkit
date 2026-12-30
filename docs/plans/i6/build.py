@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# a file of the drawing of a look. The four have theirs from the base since AR-22.3, so this page keeps the one by hand
+of = lambda folder, f: own if (own := folder / "instruments" / f).exists() else HERE.parent / "ar-22" / "by-hand" / folder.name / f
 
 
 def other(step: str):
@@ -59,9 +61,9 @@ def switches() -> str:
 
 def cell(path: str, lib: str, desk: str, bare: list, kind: str) -> str:
     folder = UI / path
-    name, own = folder.name, folder / "instruments"
-    line = lambda f: re.sub(r"\s*\n\s*", "", (own / f).read_text("utf-8"))
-    styles = board.small(board.tokens_css(folder, True) + board.for_document((folder / "components.css").read_text("utf-8"))[1] + "".join((own / f"{p}.css").read_text("utf-8") for p in PARTS))
+    name = folder.name
+    line = lambda f: re.sub(r"\s*\n\s*", "", of(folder, f).read_text("utf-8"))
+    styles = board.small(board.tokens_css(folder, True) + board.for_document((folder / "components.css").read_text("utf-8"))[1] + "".join(of(folder, f"{p}.css").read_text("utf-8") for p in PARTS))
     ground, drawn, parts = "", "", []
     for part, markup in bare:
         look = line(f"{part}.html")

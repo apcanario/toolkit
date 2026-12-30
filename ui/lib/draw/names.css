@@ -136,6 +136,45 @@
   /* a button that works: how long its point goes one way, and how */
   --a-busy: 2.4s ease;
 }
+/* AR-22.3, the instruments of a book, of tasks and of a hand: these names stand apart, for this row only */
+:root {
+  /* the colour of each of six groups, and the form of its mark. With no form of the theme each group has its own form (--sign of the component), so a theme with one ink tells them apart too */
+  --a-role-1: var(--a-ink); --a-role-2: var(--a-ink); --a-role-3: var(--a-ink); --a-role-4: var(--a-ink); --a-role-5: var(--a-ink); --a-role-6: var(--a-ink); --a-role-form: initial;
+  /* the name of a thing in a list: its face and how close it is. A mark of a scale, full or empty: how wide, how high, its corners; and the corners of a word on a ground, of a meter and of a way */
+  --a-size-thing: var(--a-size-lead); --a-font-lead: var(--a-font-head); --a-track-lead: normal; --a-pip-wide: 10px; --a-pip-high: 10px; --a-corner-pip: min(var(--a-corner), 5px); --a-corner-word: min(var(--a-corner), 5px);
+  /* the number of a source in a text; the line that was found and the bar at its side; the ground of a page beside a list; the head of an open card; the point in what one picked in a strip */
+  --a-cite: transparent; --a-on-cite: var(--a-ink); --a-found: var(--a-soft); --a-found-bar: var(--a-mark); --a-reader: var(--a-over); --a-card-top: transparent; --a-mark-picked: currentColor;
+  /* work that goes on: how its point moves, or none */
+  --a-work-run: a-work-run 1.3s ease-in-out infinite alternate;
+  /* a way in stages: how high a mark is, the corners of a stage, and where one is */
+  --a-rung-high: 10px; --a-corner-rung: min(var(--a-corner), 50%); --a-here: var(--a-accent); --a-on-here: var(--a-on-accent);
+  /* the line of the years, and a year on it */
+  --a-spine: 1px; --a-body: var(--a-ink); --a-body-shade: none;
+  /* a step of a grid: its edge, its corners, and one that is on */
+  --a-step-edge: var(--a-faint); --a-corner-step: min(var(--a-corner), 8px); --a-step-on: var(--a-picked); --a-on-step-on: var(--a-on-picked);
+  /* the letters of a dial, of a fader and of a number that one drags: the value over it, and the large digits. The name of one step row. The cross that goes back */
+  --a-size-dial: 23px; --a-weight-dial: var(--a-weight-head); --a-size-digits: 52px; --a-weight-digits: var(--a-weight-number); --a-size-step-name: var(--a-size-small); --a-size-cross: 24px; --a-size-asking: var(--a-size-thing);
+  /* the keys of a card that one picked: the letters and the height of what one does, and the room between them. With no room they are one frame, and the line between two is this one */
+  --a-size-act: var(--a-size-control); --a-weight-act: var(--a-weight-control); --a-case-act: var(--a-case-control); --a-act-high: var(--a-hit); --a-acts-gap: 6px; --a-acts-out: 0px; --a-acts-line: none;
+  /* the key on a picture that starts it, and its letters; the key that opens a filter; what is written on a picture, and what lies under that */
+  --a-play: var(--a-accent); --a-on-play: var(--a-on-accent); --a-size-play: var(--a-size-control); --a-filter: var(--a-accent); --a-on-filter: var(--a-on-accent); --a-filter-edge: var(--a-edge-main); --a-on-picture: #fff; --a-picture: #101014;
+  /* one picture that the marks of a dial and the way of a fader are cut from */
+  --a-cut: radial-gradient(closest-side, transparent 80%, #000 80.5%); --a-fader-form: none;
+  /* a switch that waits for the next bar: the ring where its knob will be, on a way that is off and on one that is on */
+  --a-wait: var(--a-ink); --a-wait-on: var(--a-on-chosen);
+  /* a dial: what lies under it, its ring as a mask, what is in the middle of that mask, the part that the value has passed, how much farther that goes, the rest, and the hand, which points up and turns */
+  --a-mark-loud: var(--a-accent); --a-dial-face: none; --a-dial-form: var(--a-cut); --a-dial-middle: none; --a-dial-full: var(--a-ink); --a-dial-more: 0deg; --a-dial-rest: var(--a-faint); --a-dial-hand: linear-gradient(var(--a-mark-loud) 0 0) 50% 0 / 6px 34% no-repeat;
+  /* a fader: how wide its way and its thumb are, their grounds and corners; the meter beside it; the box of a number that one drags */
+  --a-fader-wide: 28px; --a-fader: var(--a-over); --a-fader-full: var(--a-ink); --a-corner-fader: min(var(--a-corner), 14px); --a-fader-thumb: 44px; --a-thumb-face: var(--a-thumb); --a-corner-knob: min(var(--a-corner), 14px); --a-meter: var(--a-line); --a-meter-full: var(--a-ink);
+  --a-number: transparent; --a-on-number: var(--a-ink); --a-number-line: 1px; --a-number-side: 0px;
+}
+/* AR-31, coloured code: these names stand apart, for this row only. Its ground is opaque, for the numbers stay over the words. The words by kind are one loud colour (keyword, name), a tone of it (string, number) and a quiet ink (comment): each 4.5:1 or more on the ground */
+:root {
+  --a-font-source: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --a-size-source: 14px;
+  --a-source-ground: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); --a-source-ink: var(--a-ink); --a-source-edge: var(--a-ink); --a-source-edge-line: 3px;
+  --a-source-comment: color-mix(in srgb, var(--a-source-ink) 72%, var(--a-source-ground)); --a-source-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-source-ink)); --a-source-name: var(--a-source-keyword);
+  --a-source-string: color-mix(in srgb, var(--a-source-keyword) 45%, var(--a-source-ink)); --a-source-number: var(--a-source-string);
+}
 /* AR-30, what gives a look its voice: these names stand apart, for this row only. "initial": the value that stands beside the name in the drawing */
 :root {
   /* the place for art: the parts that get one, as sheet, button[data-kind="main"]. The look fills [data-art] with CSS or with its draw.js */

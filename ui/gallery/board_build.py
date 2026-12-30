@@ -322,6 +322,19 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     return {p: board_base.stamp(p, bare[p]) for p in parts}, keyed(css)
 
 
+def played_by_base(front: Path, names: list, there: list) -> dict:
+    """The instruments that the base draws in a look with a theme.css, as read_played() gives those by hand. The values and the rules of the theme are in the sheet of the look, so each brings its drawing alone.
+    there: the parts whose drawing the sheet of the look has already."""
+    drawn = based(front, list(names))[0]
+    ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
+    has = lambda p: (ui / "lib" / "draw" / f"{p}.css").exists()
+    def one(n):
+        parts = [p for p in dict.fromkeys([*re.findall(r'data-part="([\w-]+)"', drawn[n]), n]) if has(p) and p not in there]
+        css = "".join(board_base.weighed((ui / "lib" / "draw" / f"{p}.css").read_text("utf-8"), page=False) for p in parts)
+        return {"html": re.sub(r"\s*\n\s*", "", drawn[n]), "css": small(keyed(css)), "js": ""}
+    return {n: one(n) for n in names if n in drawn}
+
+
 def drawn_by(front: Path, names: list) -> tuple[dict, str]:
     """({part: its markup in this look}, the CSS of the base for them): drawn by hand, or by the base. For a page that has no board. The CSS of what is drawn by hand is in the sheets of the look."""
     new, css = based(front, names)
@@ -367,7 +380,7 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     if base:
         css[1:] = ["\n".join([*css[1:], base])]
     styles, faces = with_stand_ins(f"\n{FORM_FROM}\n".join([small(tokens + css[0]), *map(small_pieces, css[1:])]), small("".join(faces)))
-    return Look(front.name, app["name"], front, app, styles, faces, markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", read_played(front, played), read_front(front))
+    return Look(front.name, app["name"], front, app, styles, faces, markup, three(tokens, json.loads((front / "roles.json").read_text("utf-8"))), front.parent.name == "concepts", {n: by[n] for by in [{**read_played(front, played), **played_by_base(front, played, [*parts, *tiles, *desk])}] for n in played if n in by}, read_front(front))
 
 
 def read(ui: Path = UI, check: bool = True) -> Board:

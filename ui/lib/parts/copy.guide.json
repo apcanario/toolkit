@@ -6,6 +6,7 @@
     {"say": "a code is typed somewhere else, and a mistake costs time", "seen": "docs/plans/2026-12-23-components.md, The page: copy box: copies a text with one tap; code and coupon pages"}
   ],
   "not_when": [
+    {"say": "it is code, of more than one line or with colours", "instead": "code-block", "why": "that keeps each line and colours its words; the copy component stands round it"},
     {"say": "a person shares the page", "instead": "none", "why": "the share sheet of the phone does that, and the library has no component for it"},
     {"say": "the text is one word in a sentence", "instead": "none", "why": "a button for each word is more to read than the word"},
     {"say": "a person changes the text first", "instead": "field", "why": "then it is a field; the copy component can stand round it"},
@@ -23,6 +24,6 @@
   ],
   "access": ["the button keeps the focus, and its words change under it", "\"Copied\" is told when the element said is there; without it not each screen reader says it"],
   "limits": ["one app has it", "an old browser with no clipboard only selects the text", "in a shadow root the browser does not say what is selected"],
-  "related": ["button", "field", "toast", "qr-code"],
+  "related": ["button", "field", "toast", "qr-code", "code-block"],
   "status": {"state": "done", "since": "12b62dc", "reviewed": null}
 }

@@ -3,6 +3,7 @@
 import { chromium, expect, test, type Browser } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTRUMENTS } from '../front-check-instruments.mjs';
@@ -177,11 +178,13 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
 });
 
 test('one browser of some that does not start ends the run, and it does not hang', async ({}, info) => {
-  const dir = copy(info.outputDir, []), first = join(info.outputDir, 'first'), exe = join(info.outputDir, 'browser');
-  // the first one starts, and each one after it does not: a folder can be made one time
-  writeFileSync(exe, `#!/bin/sh\nmkdir '${first}' 2>/dev/null || exit 1\nexec '${process.env.VERIFY_CHROMIUM ?? chromium.executablePath()}' "$@"\n`, { mode: 0o755 });
-  const code = await new Promise(done => { const p = execFile(process.execPath, [TOOL, dir, '--part', 'card,button', '--jobs', '2'], { timeout: 20_000, killSignal: 'SIGKILL', env: { ...process.env, VERIFY_CHROMIUM: exe } }, () => done(p.exitCode)); });
-  expect(code).toBe(2);
+  const dir = copy(info.outputDir, []), first = join(info.outputDir, 'first'), exe = join(info.outputDir, 'browser'), calls = join(info.outputDir, 'calls');
+  // the first one starts, and each one after it does not: a folder can be made one time. Each one writes down which it was
+  writeFileSync(exe, `#!/bin/sh\nif mkdir '${first}' 2>/dev/null; then echo started >> '${calls}'; else echo refused >> '${calls}'; exit 1; fi\nexec '${process.env.VERIFY_CHROMIUM ?? chromium.executablePath()}' "$@"\n`, { mode: 0o755 });
+  const { code, out } = await new Promise<{ code: number | null; out: string }>(done => { const p = execFile(process.execPath, [TOOL, dir, '--part', 'card,button', '--jobs', '2'], { timeout: 20_000, killSignal: 'SIGKILL', env: { ...process.env, VERIFY_CHROMIUM: exe } }, (_, out, err) => done({ code: p.exitCode, out: out + err })); });
+  // two were asked for and one did not start. Without this the code says nothing: with one browser asked for, or with two that start, the run is whole and right. The command waits for each browser before the work, so no speed changes this
+  const asked = existsSync(calls) ? readFileSync(calls, 'utf8').trim().split('\n').sort() : [];
+  expect({ asked, code }, `${cpus().length} processors\n${out}`).toEqual({ asked: ['refused', 'started'], code: 2 });
 });
 
 test('the starter has a drawing for each standard part', () => {
