@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — WP-4: armory has its icon (no version)
-WP-4 · 2026-12-30 · 14:41 to 15:17 UTC · 36 min
+WP-4 · 2026-12-30 · 14:41 to 15:41 UTC · 43 min, no work from 15:19 to 15:36
 - **The icon stands at the root of armory-kit.com:** `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, two sizes and one with a margin for a phone, and `manifest.webmanifest`. The files are in `ui/docs/icons/`, and `at_home()` copies them. Each page asks for them, and `404.html` from the root.
 - **A search engine reads of the site and of the library** on the home alone (JSON-LD), in the words that the home has already.
 - **Only with `--at-root`.** The examples in `try/` and a site in a folder of another one keep the empty icon.
