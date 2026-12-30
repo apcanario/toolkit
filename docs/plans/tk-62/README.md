@@ -16,9 +16,9 @@ Chromium paints the tiles of a page on the threads of a pool, and V8 collects it
 So the picture never gets "ready", the compositor asks for it in each frame (that was the "animation" in the log of GitHub), the next picture may not be handed over before it, and the main thread waits for that: `PrePaint > LayerTreeHost::WaitForCommitCompletion`.
 
 **How sure it is**
-- All 30 hangs of round two on GitHub, read one second long after the hang: the main thread is ready to hand over, a picture waits and is not ready, and no task for a tile runs.
-- All 13 hangs of round three: 16 to 25 tasks were given, 1 to 6 ran, and a collection came 0.1 to 5.0 ms after them. In pages that do not hang that is so for 5 of 174 such pictures (3 %, on 159).
-- With V8 on one thread (`--js-flags=--single-threaded-gc`) there is no hang: the table below.
+- All 61 hangs of rounds two to four on GitHub, read one second long after the hang: the main thread is ready to hand over, a picture waits and is not ready, and no task for a tile runs.
+- All 31 hangs of rounds three and four: 14 to 25 tasks were given, 1 to 8 ran, and a collection came 0.1 to 5.0 ms after them. In pages that do not hang that is so for 5 of 174 such pictures (3 %, on 159).
+- With V8 on one thread (`--js-flags=--single-threaded-gc`) there is no hang: 0 in 1,861 opens, and 21 in 1,697 without it, side by side in the same jobs. In round four alone (18 to 0) that comes by chance one time in a million.
 
 **Not known:** which line of Chromium loses the tasks. `cc/raster/categorized_worker_pool.cc` runs them; its source could not be read from the session, and a short search of the web found no report.
 
@@ -39,7 +39,8 @@ So the picture never gets "ready", the compositor asks for it in each frame (tha
 | 3 | tiles on one thread (`--num-raster-threads=1`) | 559 | 3 |
 | 3 | V8 without Maglev | 498 | 7 |
 | 3 | **V8 collects on one thread** | 579 | **0** |
-@@R4@@
+| 4 | rlx as it is, a page for each open | 1,143 | **18** |
+| 4 | **V8 collects on one thread** | 1,282 | **0** |
 
 - Each hang is in the first opens of a new page. Where one page opened the sheet more than a hundred times, none hung.
 - The machines differ much: in round three 11 of the 13 hangs were on one of four. So two things are compared inside one job only. A second row of rlx in round two is left out: it should not have pressed the note, and did.
@@ -54,7 +55,7 @@ So the picture never gets "ready", the compositor asks for it in each frame (tha
 ## What was done
 - **`collectsOnOneThread()`** of `ui/tests/stands-still.ts`, one line in `swap-layout` and `lib-docs`, where pages hung: V8 collects on one thread there. The tests ask the same as before, with the same limits. Not in a file that measures time, for a collection takes the main thread longer. When Chromium has it repaired: take the line out, and count with `hunt.mjs`.
 - **Nothing in rlx,** for nothing in it starts the fault.
-- **A person can meet it** in each look, and on each page of the web that paints much while its garbage is collected. A turn of the wheel and a pinch did not wake the page in 13 of 13; it has to be loaded again. How often it comes in a Chrome with a window and a graphics card was not measured.
+- **A person can meet it** in each look, and on each page of the web that paints much while its garbage is collected. A turn of the wheel and a pinch did not wake the page in 31 of 31; it has to be loaded again. How often it comes in a Chrome with a window and a graphics card was not measured.
 - **The tool says it by itself now.** Why it had said nothing of the main thread: the trace is a ring, the test was red a minute after the hang, and by then the ticks of the compositor had written over it. Now a page is asked for a frame each second, and is read as soon as it is silent for ten. New lines: each thread with the lock that it waits for and the places on its stack, and the tiles:
 ```
 The last picture of 3485: 20 tasks for its tiles were given 10.3 s ago, 1 ran since, and a garbage collection came 0.7 ms after them
