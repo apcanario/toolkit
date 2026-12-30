@@ -4,6 +4,8 @@
 //   import { wear, feed, draw } from './instruments/strip.js'; import { mount } from './core.js'; mount(document);
 //   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
 import { all, define, give, isControlled, write } from '../core.js';
+import { redraws } from '../draw/ink.js';
+import { plain } from '../draw/strip-ink.js';
 import { still } from './frames.js';
 
 const PART = 'strip', NOTE = '[data-el="note"]';
@@ -13,15 +15,16 @@ const looks = new WeakMap(), asks = new WeakMap(), told = new WeakMap();
 
 /** The system asks for less motion, or the app does (data-still). */
 export const isStill = still;
-/** Put the drawing of a look on a part: { frame(part, view, still, now) }. Gives back off(). */
+/** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
 export function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
+const based = redraws((part, now) => draw(part, now));
 /** Draw now. */
 export function draw(part, now = performance.now()) {
   const look = looks.get(part), data = asks.get(part)?.();
   if (!data) return;
-  if (look?.frame) look.frame(part, viewOf(data), still(part), now);
+  if (look?.frame) look.frame(part, viewOf(data), still(part), now); else if (!look) based(part, PART, plain, now)?.(viewOf(data), still(part));
   if (!isControlled(part)) say(part, data);
 }
 /** What a look draws: a tick for each whole step, and a place for each note. */

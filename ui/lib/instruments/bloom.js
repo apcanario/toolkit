@@ -8,6 +8,8 @@
 //   choose(part, 2, -1): the app itself picks the third stage, and no line
 import { define, give, isControlled, isOff, named, partOf, send, set } from '../core.js';
 import { noThrow } from '../strokes.js';
+import { redraws } from '../draw/ink.js';
+import { plain } from '../draw/bloom-ink.js';
 import { still } from './frames.js';
 
 const PART = 'bloom', AXES = ['stage', 'line'];
@@ -37,14 +39,16 @@ export function hit(part, x, y) {
 }
 
 // ---- the drawing: it runs when the app says so, and at no other time ----
-/** Put the drawing of a look on a part: { frame(part, view, still, now) }. Gives back off(). */
+/** Put a drawing on a part: { frame(part, view, still, now) }. Gives back off(). With none the base draws it, or the draw.js of the theme. */
 export function wear(part, look) { looks.set(part, look); return () => { if (looks.get(part) === look) looks.delete(part); }; }
 /** ask() gives the data of the app, new for each drawing and for each touch. The contract has its form. */
 export function feed(part, ask) { asks.set(part, ask); }
+const based = redraws((part, now) => draw(part, now));
 /** Draw now. */
 export function draw(part, now = performance.now()) {
   const look = looks.get(part), data = asks.get(part)?.();
-  if (look?.frame && data) look.frame(part, viewOf(part, data), still(part), now);
+  if (!data) return;
+  if (look?.frame) look.frame(part, viewOf(part, data), still(part), now); else if (!look) based(part, PART, plain, now)?.(viewOf(part, data), still(part));
 }
 /** What a look draws: the places of the stages, and the lines in two halves, played and to come. */
 function viewOf(part, data) {

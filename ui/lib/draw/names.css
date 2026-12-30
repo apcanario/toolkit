@@ -193,4 +193,6 @@
   /* a dialog and a side panel: row, or column (the key under the title). How wide the words in the head of a page ask to be: 100%, and the buttons stand under them. The keys at the foot of a dialog, a panel, a question and a tour: 0 beside each other, 1 each over the full width */
   --a-head-way: row; --a-page-words: 16em; --a-keys-full: 0;
 }
+/* AR-22.4, what draws on a canvas: who draws, the base ("plain") or the draw.js of the theme ("theme": instruments in it); and the loud ink on a canvas, which takes a colour and no picture, with the edge that a pale one needs, and a line of the ground there */
+:root { --a-ink-by: plain; --a-ink-loud: var(--a-mark); --a-ink-loud-edge: var(--a-ink-loud); --a-ink-line: var(--a-line); }
 @media (min-width: 720px) { :root { --a-plan-side: "title body" auto "close body" minmax(0, 1fr) "last last" auto / minmax(0, 2fr) minmax(0, 3fr); } }

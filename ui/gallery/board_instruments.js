@@ -47,6 +47,8 @@ export const draw = (cell, look) => {
   const inner = kind === swap ? [...part.querySelectorAll('[data-part="sphere"]')] : null;
   if (DATA.has(kind) && !filled.has(part)) { filled.add(part); if (cell.closest('[data-copy]')) for (const ball of inner ?? [part]) ball.dataset.turn = 'off'; if (kind === facets) listUnder(part); if (kind === cards) part.dataset.scroll = ''; const data = reading[name] ? null : DATA.get(kind)(); if (reading[name]) reading[name](part); else if (inner) inner.forEach((ball, i) => sphere.fill(ball, data[i])); else kind.fill(part, data); }
   if (own) for (const one of inner ?? [part]) (inner ? sphere : kind).wear(one, own);
+  // the base draws it: a drawing of the look before goes
+  else if (kind.wear) for (const one of inner ?? [part]) (inner ? sphere : kind).wear(one, null);
 };
 // the colours are properties of the host. A rule for all that is in the tile, as the one of the grid, would cost each change of look 2 ms of styles
 const AT_ONCE = new CSSStyleSheet();

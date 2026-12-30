@@ -227,6 +227,9 @@ def files_of(parts: list[str], source) -> dict[str, str]:
         out.update({(f"{p}{end}" if p in plain else f"instruments/{p}{end}"): f"{PATH}/{'parts' if p in plain else 'instruments'}/{p}{end}" for end in ends})
     if not plain.issuperset(parts):
         out.update({f"instruments/{n}": f"{PATH}/instruments/{n}" for n in ("frames.js", "instruments.css")})
+    # what the base draws on a canvas, for the instruments that ask for it
+    if any("/draw/ink.js'" in source.read(f"{PATH}/instruments/{p}.js").decode("utf-8") for p in parts if f"{PATH}/instruments/{p}.js" in there):
+        out.update({f"draw/{n}.js": f"{DRAW}/{n}.js" for n in ("ink", *(f"{p}-ink" for p in parts))})
     out["LICENSE"] = "LICENSE"
     return {n: p for n, p in out.items() if p in there}
 
@@ -270,7 +273,8 @@ ASKS = {"select", "search", "combobox", "multiselect"}
 SHARED = {"field", "select", "search", "checkbox", "radio",
           "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo",
           "alert", "button", "choice", "danger", "disclosure", "gallery", "row", "sheet", "switch", "tabs", "tiles", "toast",
-          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps"}
+          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps",
+          "bloom", "card", "handpan", "harmony-pad", "pager", "radar", "scenes", "slider", "sphere", "sphere-swap", "strip", "touch-pad"}
 
 
 def based(there) -> list[str]:

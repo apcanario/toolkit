@@ -329,7 +329,7 @@ def played_by_base(front: Path, names: list, there: list) -> dict:
     ui = front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI
     has = lambda p: (ui / "lib" / "draw" / f"{p}.css").exists()
     def one(n):
-        parts = [p for p in dict.fromkeys([*re.findall(r'data-part="([\w-]+)"', drawn[n]), n]) if has(p) and p not in there]
+        parts = [p for p in dict.fromkeys([*parts_of(ui if (ui / "lib" / "instruments" / f"{n}.html").exists() else UI, n), n]) if has(p) and p not in there]
         css = "".join(board_base.weighed((ui / "lib" / "draw" / f"{p}.css").read_text("utf-8"), page=False) for p in parts)
         return {"html": re.sub(r"\s*\n\s*", "", drawn[n]), "css": small(keyed(css)), "js": ""}
     return {n: one(n) for n in names if n in drawn}
@@ -627,6 +627,8 @@ def joined(paths: list) -> str:
         code = path.read_text("utf-8")
         if path.name == "core.js" and any(p.name == "art.js" for p in paths):
             code = code.replace("import('./art.js')", "Promise.resolve($art)")
+        if path.name == "ink.js":            # the board has no look with a draw.js of its own
+            code = code.replace("import('../art.js')", "Promise.resolve($art)" if any(p.name == "art.js" for p in paths) else "Promise.resolve({ instruments: async () => ({}) })")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
         code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
         code = re.sub(r"^import \* as (\w+) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
@@ -658,6 +660,8 @@ def script(board: Board, own: tuple = ("board.js", "board_groups.js", "board_for
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
         lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for part in (*parts_of(board.ui, name), name) for m in made_of(board.ui, part)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]
+        inks = [f for n in ("ink", *board.played) if (f := board.ui / "lib" / "draw" / ("ink.js" if n == "ink" else f"{n}-ink.js")).exists()]
+        lib = [*(f for f in lib if f.parent.name != "instruments"), *inks, *(f for f in lib if f.parent.name == "instruments")]
     return "'use strict';\n{\n" + joined([*lib, *(board.ui / "gallery" / f for f in own)]) + "\n}"
 
 
