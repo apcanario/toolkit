@@ -3,7 +3,7 @@
 :where([data-part="page-head"]) { display: flex; flex-wrap: wrap; align-items: flex-start; contain: inline-size; }
 :where([data-part="page-head"]) > :where([data-el="breadcrumbs"]) { flex: 1 0 100%; min-width: 0; }
 /* the name asks for 16 times the size of the letters: with less beside the actions they go under it */
-:where([data-part="page-head"]) > :where([data-el="words"]) { flex: 1 1 16em; display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; }
+:where([data-part="page-head"]) > :where([data-el="words"]) { flex: 1 1 var(--a-page-words, 16em); display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; }
 :where([data-part="page-head"]) :where([data-el="title"]) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 :where([data-part="page-head"]) :where([data-el="about"]) { flex: 1 0 100%; min-width: 0; }
 :where([data-part="page-head"] > [data-el="actions"], [data-part="page-head"] > [data-el="actions"] > [data-el="fold"]:not([popover])) { display: flex; flex-wrap: wrap; align-items: center; }

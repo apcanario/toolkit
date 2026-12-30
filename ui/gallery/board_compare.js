@@ -1,7 +1,7 @@
 // One part in all looks beside each other: a tap on the name of a part. The tiles are copies of the live part, each in a shadow root of its
 // own with the sheets of its look and the library on it, all in one mode. A tap on the name of a look opens the board in that look.
 import { mount } from './core.js';
-import { after, asked, cellsOf, draws, dress, hosts, invented, load, lock, now, placed, plain, sheets, starts, stay, want, worn } from './board.js';
+import { after, asked, cellsOf, draws, dress, groups, hosts, invented, load, lock, now, placed, plain, sheets, starts, stay, want, worn } from './board.js';
 import { formOf, formTile } from './board_form.js';
 import { cellOf, cut, draw, isPlayed, listen, tileOf } from './board_instruments.js';
 
@@ -95,6 +95,7 @@ if (view) {
     view.hidden = true;
     delete page.dataset.compare;
     page.removeAttribute('data-compare-played');
+    groups.back(); // a group that is left out has no tile to go to, and no name that takes the focus
     // after a reload the place is not known any more: then it is the tile
     if (from === null) (tileOf(part) ?? formTile(part) ?? host.shadowRoot.querySelector(`[data-item="${part}"]`)).scrollIntoView({ block: 'nearest' }); else scrollTo(0, from);
     captions[part].querySelector('button').focus({ preventScroll: true });

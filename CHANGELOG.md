@@ -13,6 +13,34 @@ AR-22.3 · 2026-12-30 · 00:13 to 05:34 UTC · 5 h 21 min
 - **High contrast and text at 200 %** (AR-24.5) are asked of the 21 in the four themes: the number of a source in `cited-answer` stays in its mark, and four words that were cut or on others are whole. `ui/fronts/rcl/forced.css` is gone, for the base draws the step grid.
 - **An upload keeps the room of what comes after a press on "Save" or "Save all".** The line "On its way" comes up to 100 ms later and made the row higher, so "Save all" went away from under the finger: 4 to 5 px for each row in the dense size, 31 px with no look, and there a second press fell on "Save" of the last file. Nothing moves now, in 14 looks. A row that waits is 4 to 5 px higher in the dense size; the large size is the same to the last pixel. The fault was on `main` too.
 
+## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
+TK-59 · 2026-12-30 · 02:36 to 06:00 UTC · 204 min
+- **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.3 ms before and 17.3 after, with no brake. Five runs in a row of the test: `chart` at most 94 ms, `thread` 145, `picked-card` 104. On GitHub, on a machine of normal speed, the chart has 59 to 83 ms, and had 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
+- **Two causes.** Two tiles beside the chart were dressed in the frame of the change though nobody saw them: one ended over the screen, one began behind the bar. And the frame had the CSS of all parts of the library and all that a look says over the base, for three tiles. TK-44 had cut the drawings into pieces and left these whole. Beside the two: a group of tiles that nobody is near is left out as a whole till the pause.
+- **It had hardly grown since TK-49,** by 2 to 5 %. The low numbers of that step were from a fast machine.
+- **One more component** was 9,800 questions of the browser in each change, and is 130 now; in time 0.12 ms with no brake before, and too little to measure now.
+- **Tests:** three new ones in the browser and three of the build count what is dressed and which rules are there, with no clock. The planted slow chart costs 300 ms more now, and not 12 measures more, for one of them takes a twentieth of the time.
+
+## 2026-12-30 — AR-30: a theme can be wild with the one markup (no version)
+AR-30 · 2026-12-30 · 00:20 to 04:45 UTC · 4 h 25 min
+- **A place for art in each component.** A theme names the components in `--a-art`, and `art.js` puts one `<i data-art>` into each. `core.js` loads that file when a theme asks for it, and not before. The theme fills it with CSS or with its `draw.js`. It is inert, takes no room and lies behind the words. An app writes nothing for it, and a theme that asks for none gets no element.
+- **Names for a voice,** each with today's drawing as its default: the width, height, shape, letters and sign of the main button; the size of the title of a page and of an error page; three arrangements of title and key in a sheet; the head and the keys of a dialog and a panel.
+- **The check of the layout** says what can break and why, in `ui/theme_check.py`: reach, the order of reading, words that are cut. A size, a place or a space in a theme is not red any more. The limits of the front check for reach and contrast are as they were.
+- **`take.py --look ./my-look`** takes a theme from a folder of a person into an app, with its `draw.js`.
+- **The documentation:** "A wild theme, with no markup" in `ui/docs/pages/make-a-look.md`, with one worked example that `ui/tests/lib-art.spec.ts` takes out of the page and runs.
+- **What it costs an app that uses none of it:** the example app with 21 components and the theme `minimal` loads 1.8 kB more (`gzip -9`, from 119.8 to 121.6 kB of scripts and styles). A theme with art loads `art.js` too, 1.5 kB. Before the code for art had a file of its own it was 2.7 kB for each app, and script, styles and layout of the start took about 0.004 seconds more (99.5 ms and not 95.8, the middle of 12); that time was not taken again.
+- **The pages of the documentation stay under their limits,** 30 and 90 kB: the code for art stood in `core.js`, so each page paid for it one to three times. `foundations.html` came to 29.7 kB and `parts/tabs.html` to 90.5; now they have 29.2 and 89.3 (main: 28.9 and 88.1).
+- **Nothing else moved** (`docs/plans/ar-30/same.mjs`, no tolerance): 336 pictures in the 14 themes, the ten from values alone among them, are the same to the last pixel. So are 144 of a page with the markup of 0.6.0, in six themes. In 130 components with art in each, no element that one sees moves.
+- **A change of theme on the board costs what it cost.** The first form took about 9 % more work for styles there, and GitHub found it: 206 ms with the chart in view, and the limit is 200. The rules for art stand in the fixed sheet of the board now, and no component is asked with `:has()`. Now `grv` takes 196 to 204 ms there, and main 197 (GitHub, corrected for the machine); beside each other on one machine the two are the same. The test stands at its limit on main too (TK-59).
+- **A review by a fresh agent** found four errors, all repaired, each with a test: the width that an app gives a main button in a layer of its own, fitted words that shrank for the art, a row that lost its link, and a list with a typing mistake that stopped the page.
+- **A second review,** of that move: if `art.js` does not come the first time, the next look at a component asks again.
+- **Proved by a fresh agent** that had the public documentation alone: `docs/plans/ar-30/README.md`.
+
+## 2026-12-30 — TK-60: `rhythm` compares a line with its neighbours only (no version)
+TK-60 · 2026-12-30 · 03:19 to 03:49 UTC · 30 min
+- **The rule `rhythm` of `verify/` is fast on a long page.** On made pages of about 3,000 lines, one width: 2.2 to 4.2 s before, 0.03 to 0.09 s after. The findings are the same, in the same order: 260 runs on the fixtures and 1,000 made pages (`docs/plans/tk-60/README.md`).
+- **The cause was the compare loop:** each line with each other line, and each close pair with each border line.
+
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
 TK-33 · 2026-12-30 · 00:28 to 03:41 UTC · 3 h 13 min (most of it a wait for TK-58)
 - **No code, test or limit changed.** The red of the row (118 and 122 ms) is of a pull request of 28 December. TK-41, a day later, gave the test `ui/tests/steady.ts`, which has the idea of the judge of TK-32: over 100 ms, all is measured again on five new pages, with the runner measured too.

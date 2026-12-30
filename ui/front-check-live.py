@@ -6,6 +6,7 @@
 It is the switchboard with your folders in the place of the looks of this repo. One file, no request. Needs Python 3.11 and Node 22.
 """
 import argparse
+import base64
 import json
 import re
 import shutil
@@ -14,8 +15,9 @@ import tempfile
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-sys.path.insert(0, str(UI / "gallery"))
+sys.path[:0] = [str(UI), str(UI / "gallery")]
 import board_build  # noqa: E402
+import take  # noqa: E402
 
 
 def long(colour: str) -> str:
@@ -44,7 +46,15 @@ def page(folders: list) -> str:
             app = look / "app.toml"
             if not re.search(r"^\[new\]", app.read_text("utf-8"), flags=re.M):
                 app.write_text(app.read_text("utf-8") + "\n[new]\nmodes = []\nparts = []\n", "utf-8")
-        return board_build.one_file(board_build.read(ui))
+        text = board_build.one_file(board_build.read(ui))
+    # what a look draws in the place for art (draw.js) goes into the one file too. It is one module that imports nothing
+    drawings = [f / "draw.js" for f in folders if (f / "draw.js").exists()]
+    if drawings:
+        if len(folders) > 1:
+            print(f"{', '.join(f.parent.name for f in drawings)}: a draw.js is shown only on a page of one look")
+        else:
+            text = take.drawing(text.encode(), f"data:text/javascript;base64,{base64.b64encode(drawings[0].read_bytes()).decode()}").decode()
+    return text
 
 
 def main() -> None:

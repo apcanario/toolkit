@@ -13,6 +13,7 @@ With the folder of a version, unpacked: the same words with no --tag, and no net
 
 With a clone of the toolkit: the same words with no --tag. The files are those of a commit (HEAD of the clone, or --at), not of the folder.
     python3 <toolkit>/ui/take.py choice sheet slider --into <app>/lib
+    python3 <toolkit>/ui/take.py tabs --look ./my-look --into <app>/lib       a look of your own, in a folder anywhere. An unpacked version can do this too
     python3 <toolkit>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout, instruments.css and the parts that it is made of
     python3 <toolkit>/ui/take.py --engines random --into <app>/engines        an engine, in a folder of its own with its own lock.json. The engines that are there already come too
 
@@ -29,6 +30,7 @@ import html
 import html.parser
 import http.client
 import json
+import os
 import re
 import subprocess
 import sys
@@ -117,6 +119,29 @@ class Folder:
         return body
 
 
+class Beside:
+    """The library of one source, and a look in a folder of the person: its files have the names that a look of the library has."""
+    def __init__(self, source, folder: Path):
+        self.source, self.commit, self.tag, self.name = source, source.commit, source.tag, source.name
+        self.own = {f"ui/concepts/{folder.name}/{f.relative_to(folder).as_posix()}": f for f in sorted(folder.rglob("*")) if f.is_file()}
+        self.there = {n for n in source.there if not re.match(rf"ui/(concepts|fronts)/{re.escape(folder.name)}/", n)} | {*self.own}
+
+    def read(self, name: str) -> bytes:
+        return self.own[name].read_bytes() if name in self.own else self.source.read(name)
+
+
+def beside(look: str, source, home: Path | None = None):
+    """(the name of the look, the source with it in it), where the look is a folder: ./my-look. home: the folder that the words of a lock begin at."""
+    folder = ((home or Path()) / look).resolve()
+    if not re.search(r"[/\\]", look):
+        return look, source
+    if not SAFE.fullmatch(folder.name) or not (folder / "app.toml").is_file():
+        stop(f"{look} is not a look: it has no app.toml.{f' {home}/lock.json names it: is it another folder now? Say --look again' if home else ' A look of the library has a name with no /'}")
+    if not (folder / "design/tokens.css").is_file():
+        stop(f"{look} has no design/tokens.css. It is made of tokens.json: node <toolkit>/tokens/build.mjs {look}/design/tokens.json {look}/design/tokens.css")
+    return folder.name, Beside(source, folder)
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def http_error_302(self, req, fp, code, msg, headers):
         stop(f"{req.full_url} sends on to {headers.get('Location')}. This file follows no redirect. Nothing was written")
@@ -190,12 +215,12 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     """The files of the parts: name in the app -> name in the toolkit. An instrument is in instruments/, for its import is ../core.js."""
     there, out = source.there, {}
     has = lambda folder, end: {p[len(folder) + 1:-len(end)] for p in there if p.startswith(folder + "/") and p.endswith(end) and "/" not in p[len(folder) + 1:]}
-    plain = has(PATH, ".js") - {"core"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
+    plain = has(PATH, ".js") - {"core", "art"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
     played = has(f"{PATH}/instruments", ".js") - {"frames"}
     if lost := [p for p in parts if p not in plain | played]:
         stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
     more = (".json", ".guide.json")                                   # the contract and the guide: all there is of a part that the browser does alone, as a radio
-    want = ["core.js", "core.d.ts", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
+    want = ["core.js", "core.d.ts", "art.js", "art.d.ts", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
     out = {n: f"{PATH}/{n}" for n in want}
     for p in parts:
         ends = more if p in plain else (".js", ".d.ts", ".css", *more)
@@ -317,7 +342,7 @@ def over(home: str, there) -> str | None:
 
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART, sheet: str = "theme.css") -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of the toolkit. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
+    return "".join(weighed(read(p), page=page, apart=apart) for p in [f"{DRAW}/names.css", f"{PATH}/art.css", *(f"{DRAW}/{p}.css" for p in drawings(parts))]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
 
 
 def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[str, bytes]:
@@ -382,7 +407,7 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
         own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
         its = re.compile(rf"--({own})(?![\w-])")
-        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
+        mine = lambda name: "" if name not in source.there else its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)      # an older version has no art.css
         css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
         out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css"))) + forced(source)).encode()
@@ -401,6 +426,14 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     return out | fonts_of(home, source)
 
 
+def drawing(art: bytes, draw: str) -> bytes:
+    """art.js of the library, with the draw.js of a look in it: one line of it says where that is."""
+    out = art.replace(b"const load = async () => ({});", f"const load = () => import('{draw}');".encode())
+    if out == art:
+        stop("art.js has no line that says where the drawings are: ui/take.py and ui/lib/ are of two versions")
+    return out
+
+
 def forced(source) -> str:
     """The states with forced colours, one file for all components and themes: last in the sheet of a look. A tag from before it has none."""
     return source.read(f"{PATH}/forced.css").decode("utf-8").replace("\r\n", "\n") if f"{PATH}/forced.css" in source.there else ""
@@ -408,7 +441,7 @@ def forced(source) -> str:
 
 def fonts_of(home: str, source) -> dict[str, bytes]:
     # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
-    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")} | {f"{home}/front.d.ts"}}
+    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters", "draw")} | {f"{home}/front.d.ts"}}
 
 
 def in_page(css: str) -> str:
@@ -600,18 +633,29 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         held = {Path(n).stem for n in old if n.endswith(".js") and not n.endswith("-native.js")}
         places, drawn = engines_of(sorted({*held, *parts} - {*drop}), source), {}
     else:
-        look = None if look == "none" else look or lock.get("look")
+        asked = look
+        look = said = None if look == "none" else look or lock.get("look")
         held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
-        parts = sorted({*held, *parts} - {"core", "frames", *drop})
+        parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
         parts = made_of(parts, source)
-        places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}
+        places, drawn = files_of(parts, source), {}
+        if look:
+            own = source
+            if re.search(r"[/\\]", look):
+                look, own = beside(look, source, None if asked else into)
+                # from the library to the look, so the lock is right in each folder that one stands in, and names no folder of a machine
+                said = Path(os.path.relpath((Path(said) if asked else into / said).resolve(), into.resolve())).as_posix()
+                said = said if "/" in said else f"./{said}"
+            drawn = look_of(look, parts, own)
+            if "look/draw.js" in drawn and places.pop("art.js", None):         # an older version has no art.js
+                drawn["art.js"] = drawing(source.read(f"{PATH}/art.js"), "./look/draw.js")
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
     new = {n: sha(body) for n, body in bodies.items()}
     # all is read and looked at before one file is written
-    if tag and tag == lock.get("tag") and (lock["commit"] != source.commit or any(old[n] != new[n] for n in places if n in old)):
+    if tag and tag == lock.get("tag") and (lock["commit"] != source.commit or any(old[n] != new[n] for n in places if n in old and n != "art.js")):
         stop(f"{tag} is not what it was when you took it: a tag must not move. Nothing was written. Ask at https://github.com/{REPO}/issues")
     root = into.resolve()
     if out := [n for n in {**old, **new} if not SAFE.fullmatch(n) or root not in (into / n).resolve().parents]:
@@ -624,7 +668,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         (into / name).write_bytes(body)
     for name in gone:
         (into / name).unlink()
-    lock = {"repo": REPO, "path": path, **({"tag": tag} if tag else {}), "commit": source.commit, **({"look": look} if drawn else {}), "files": new}
+    lock = {"repo": REPO, "path": path, **({"tag": tag} if tag else {}), "commit": source.commit, **({"look": said} if drawn else {}), "files": new}
     (into / "lock.json").write_bytes((json.dumps(lock, indent=2) + "\n").encode())
     return lock
 
@@ -635,7 +679,7 @@ def main(argv: list[str] | None = None) -> int:
     where = ap.add_mutually_exclusive_group(required=True)
     where.add_argument("--into", type=Path, metavar="FOLDER")
     where.add_argument("--check", type=Path, metavar="FOLDER")
-    ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. It stays until you say another one, or none")
+    ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. A folder of your own: with a / in it, as ./my-look. It stays until you say another one, or none")
     ap.add_argument("--drop", nargs="+", default=[], metavar="PART", help="these go away again")
     ap.add_argument("--tag", help="from this tag, with no clone: ui-v0.1.0")
     ap.add_argument("--from", dest="base", default=HOST, metavar="URL", help=f"a mirror that has the files of a tag at URL/<tag>/ (default: {HOST})")

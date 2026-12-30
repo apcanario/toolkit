@@ -25,7 +25,7 @@ import { mount } from './core.js';
 import { beds, cardOf, diary, garden, kitchen, sectionsOf } from './board_data.js';
 import { finder, listUnder, piano, pottery, week } from './board_tasks.js';
 import { reading } from './board_reading.js';
-import { after, cellsOf, dress, hosts, inSight, instruments, lock, now, rested, starts, worn } from './board.js';
+import { after, cellsOf, dress, hosts, inSight, instruments, lock, needed, now, rested, starts, worn } from './board.js';
 import * as book from './board_book.js';
 import { glide, sound, struck, tone, turned, wake } from './board_sound.js';
 
@@ -55,12 +55,16 @@ AT_ONCE.replaceSync(':host { transition: none !important; }');
 // None while the focus is in the list: a change of look can bring that year into view, and the rows there are not told yet. None while no year is in view: then the tile itself was out of view, and no row is told
 const YEARS = new CSSStyleSheet();
 YEARS.replaceSync('[data-part="thread"] [data-el="years"]:not(:focus-within):has(> [data-view="in"]) > [data-view="out"] { content-visibility: hidden !important; }');
-/** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. */
-export function cut(root, sheets) {
-  root.adoptedStyleSheets = [...sheets, ...root.querySelector('[data-part="thread"]') && !root.activeElement?.closest('[data-el="years"]') ? [YEARS] : [], AT_ONCE];
+const partly = new WeakMap(); // root -> [the sheets that it wears in the frame of a change, all of them]
+/** The sheets of a look on a root, with no way there: esc holds its colours back for 0.7 s when they change, and one would see it in black and white. `seen`: it is the frame of a change of look, so the root
+    wears what it needs (needed() in board.js), and the whole sheets with the end of the cut. */
+export function cut(root, sheets, seen = false) {
+  const few = seen ? needed(sheets, [root]) : sheets;
+  partly.set(root, [few, sheets]);
+  root.adoptedStyleSheets = [...few, ...root.querySelector('[data-part="thread"]') && !root.activeElement?.closest('[data-el="years"]') ? [YEARS] : [], AT_ONCE];
   // (in Safari the row that has the focus loses it while it moves, and gets it back: one that is left out could not have it)
   // one task later than the end of the cut in board.js: that one reads a colour of the page, and after a change of the sheets the read would work out these tiles too
-  requestAnimationFrame(() => setTimeout(() => setTimeout(() => { if (root.adoptedStyleSheets.includes(AT_ONCE)) root.adoptedStyleSheets = root.adoptedStyleSheets.filter(s => s !== AT_ONCE && s !== YEARS); })));
+  requestAnimationFrame(() => setTimeout(() => setTimeout(() => { if (!root.adoptedStyleSheets.includes(AT_ONCE)) return; const [few, all] = partly.get(root); root.adoptedStyleSheets = [...all, ...root.adoptedStyleSheets.filter(s => s !== AT_ONCE && s !== YEARS && !few.includes(s))]; })));
 }
 let roots = 0;
 // a fader is heard, and its meter shows what is heard: as long as a hand moves it, and a moment more
@@ -122,14 +126,14 @@ if (names.length) {
   hosts.push(() => all);
   let near = false, stale = true, struckAt = -Infinity;
   const inView = new Set();
-  /** One instrument in the look of now. */
-  const put = one => {
+  /** One instrument in the look of now. seen: in the frame of the change. */
+  const put = (one, seen) => {
     one.cell.style.contentVisibility = '';
     one.box.dataset.mode = now.mode;
     if (one.on !== now.theme) {
       // Safari has no moveBefore: the node that has the focus moves to its new place and loses it (as in show() of board.js)
       const at = one.box.shadowRoot, focus = at.activeElement;
-      cut(at, [OWN, ...worn(now.theme, one.part), FULL]); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
+      cut(at, [OWN, ...worn(now.theme, one.part), FULL], seen); one.stop?.(); one.box.dataset.seed = now.seed; dress(one, now.theme); one.stop = starts(at, now.theme); one.on = now.theme;
       if (focus && at.activeElement !== focus) focus.focus({ preventScroll: true });
     }
     draw(one.cell, now.theme);
@@ -151,7 +155,7 @@ if (names.length) {
     }
     // those that a person sees change in the frame of the page. The others cost as much again, so they wait until no other change comes, or until they come into view
     // while they wait the browser leaves out what is in them: a new mode changes the greys of the page, and it would work out each node that inherits them, two screens far. Not the one that has the focus: it would lose it
-    for (const one of drawn) if (inView.has(one.box)) put(one); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
+    for (const one of drawn) if (inView.has(one.box)) put(one, true); else if (!one.box.shadowRoot.activeElement) one.cell.style.contentVisibility = 'hidden';
     calm();
   };
   const meet = list => { for (const { target, isIntersecting } of list) if (!isIntersecting) inView.delete(target); else { inView.add(target); const one = cells.find(c => c.box === target); one.cell.style.contentVisibility = ''; if (!stale && (one.on !== now.theme || one.box.dataset.mode !== now.mode) && worn(now.theme, one.part)) put(one); } };

@@ -2,7 +2,7 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount, sync } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start, played, seed, unseen, own: OWN_FILE } = JSON.parse(document.getElementById('data').textContent);
+const { part, bare, markup, front, lib, frame, modules, start, draws, played, seed, unseen, own: OWN_FILE } = JSON.parse(document.getElementById('data').textContent);
 // each frame that a drawing asks for is counted: at rest there are none
 let asked = 0;
 { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { asked++; return raf(f); }; }
@@ -951,5 +951,7 @@ if (start) {
   log.disconnect();
 }
 if (played) await import('/instruments.js');
+// what draw.js of the look draws in the place for art stands there before the first picture
+if (!['', 'none'].includes(getComputedStyle(cell.querySelector('[data-place]') ?? cell).getPropertyValue('--a-art').trim())) { await import('/lib/art.js'); if (draws) await import('/front/draw.js').catch(() => {}); await new Promise(done => setTimeout(done)); }
 await Promise.allSettled([...document.fonts].map(f => f.load()));
 window.ready = true;

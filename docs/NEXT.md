@@ -10,6 +10,29 @@
 - **The 13 of AR-22.2** may get their title sizes and main keys back in the same way; that is a later row.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
+**A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
+- **Waits for Pedro:** the merge.
+- **AR-22.3 and AR-30 can go on:** one more component costs a change of look too little to measure (on main 0.12 ms of 34, with no brake). Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
+- **It had hardly grown.** The 118 to 132 ms of TK-49 were from a machine 1.4 times faster than normal. Whoever compares two runs of `swap.spec.ts` divides by the fixed work in their lines (normal 52 ms).
+- **For a script or a test that goes to a tile right after a change of look:** in the pause of 0.3 s a group of tiles that is far away is left out as a whole, and its tiles have no box. `groups.back()` of `board.js` brings them back at once; a key does it too. In a test: wait till no `[data-board-tiles]` has a `content-visibility`.
+- Backlog, a find: the judge (`swap-judge.ts`) makes a slow machine equal and says nothing about a fast one, so a number from a fast machine looks like room that is not there.
+- `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
+
+**A theme can be wild with the one markup (2026-12-30, step AR-30):** a place for art in each component, names for a voice, and a check that says what breaks. `docs/plans/ar-30/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-30/sheet.jpg`, `page.jpg` and `app.jpg`, and the merge.
+- **For AR-29,** the ornaments of rcl, esc, portfolio and grv: `--a-art` at `:root` of `theme.css`, then rules for `[data-art]` or a `draw.js` beside it. The globe and the notes are art of the `sheet`, the dial of esc is art of the button, the wide key of portfolio is `--a-main-...`, its three columns a grid of its own in `--a-sheet-plan`. For this it still has to do two things: the switchboard and the pages of the documentation inline the library and do not take a `draw.js` yet (only `ui/front-check-live.py` does; art by CSS alone works on the switchboard), and `template/tasks.py` does not bring one.
+- **The front check counts art as a picture:** at most three of a theme say nothing, and in a button one is 52 px at the most. AR-30 was not to change that rule.
+- **Found, and on main before this row too:** `python3 docs/plans/ar-21/build-app.py` stops with "rcl: the base is not the same in it", so `docs/plans/ar-21/app.html` cannot be built again.
+- **The pictures before and after:** `node docs/plans/ar-30/same.mjs <checkout before> .`; on a busy machine one picture of 480 differed one time, and not when it was taken again.
+- **The page of a standard part has 0.17 kB left** under its limit (`parts/tabs.html`, 89.33 of 89.5 kB; main had 88.07). What an app needs only now and then goes into a file that `core.js` asks for, as `ui/lib/art.js`.
+- Backlog, a find: a kit of "Make your kit" puts the names of a theme on the cell and not on the page, so `--a-art` is not read there and a kit has no art. No theme asks for any yet.
+- **For a new component:** a rule or a script that counts the children of the component itself leaves out `[data-art]`: `:is(:last-child, :has(+ [data-art]))`.
+
+**`rhythm` is fast on a long page (2026-12-30, step TK-60):** a line is compared with its neighbours only. 2.2 to 4.2 s before on 3,000 lines, 0.03 to 0.09 s after, with the same findings. `docs/plans/tk-60/README.md`. No version.
+- **Waits for Pedro:** the merge. The branch holds TK-33 (#224) too. An app has the faster rule when it pins a toolkit tag or commit that has it.
+- Backlog, a find: `contrast` takes 0.6 s (3,120 lines in 600 paragraphs) to 2.6 s (3,000 list items) for one width on a long page. It is the next most slow layout rule. The time is in axe-core or in our points under the text, which was not measured apart. It does not compare lines with each other.
+- Not measured: `info.html` of hikite itself and its test on GitHub. That repo is not in this session.
+
 **The test of 500 answers in `multiselect` (2026-12-30, step TK-33):** its repair came with TK-41; no code changed. Numbers in the changelog.
 - **Waits for Pedro:** the merge.
 - Backlog, tests with a fixed limit in ms and no measure of the runner: `ui/tests/lib-plan.spec.ts:352` (16 ms, the middle of 20); `ui/tests/lib-text-editor.spec.ts:176` (40 ms between two times); `ui/tests/lib-work-table.spec.ts:130` (2000 ms, the middle of five); 2 ms for the middle of what the library takes of an event: `ui/tests/lib-pads.spec.ts:292`, `lib-dial.spec.ts:367`, `lib-handpan.spec.ts:178`, `lib-steps.spec.ts:260`, `lib-radar.spec.ts:208`. `lib-plan` looks like an easy call of `steady()`.
@@ -44,7 +67,7 @@
 - **For a job that takes in work of another one:** ask if it grows with the components. `python3 docs/plans/tk-57/two_components.py` puts two more into a copy and says what the two jobs of `design` do with them.
 - **To watch:** `units (gate ...)` took 14.5 minutes on a slow machine, and `front` 11.7 of its 12. The next look to leave `front` is `portfolio`, and it needs a job with room.
 - **What still grows with each component:** `ui`, `front` (six visits to a part), `board`, and now `units (ui drift release)` by its planted faults.
-- Backlog, a find: the change of look with the chart in view stands at its limit in `grv`: 201 ms and 200 allowed, on a machine of normal speed (`swap.spec.ts`, job `ui`, first run of #223). TK-49 saw 204 one time. Nothing of this row is in that page.
+- A find, done in TK-59: the change of look with the chart in view stands at its limit in `grv`: 201 ms and 200 allowed, on a machine of normal speed (`swap.spec.ts`, job `ui`, first run of #223). TK-49 saw 204 one time. Nothing of this row is in that page.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 
 **The board in Safari, and the night in WebKit (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there. **No whole night was green yet:** five of six parts in run 52619420820, and two in the next, on slower machines. Causes, repairs and what is left: `docs/plans/tk-50/README.md`. No version.

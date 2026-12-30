@@ -5,4 +5,4 @@
   /* a finger on the strip plays, and does not scroll or zoom */
   touch-action: none; }
 [data-part="bands"] > [data-el="field"] { position: relative; box-sizing: border-box; flex: 1; }
-[data-part="bands"] > [data-el="field"]:last-child { flex: 1.5; }
+[data-part="bands"] > [data-el="field"]:is(:last-child, :has(+ [data-art])) { flex: 1.5; }

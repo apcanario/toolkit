@@ -24,9 +24,9 @@ The four themes have the same tree of names in all 74. One tag differs, in harmo
 
 **What it cannot reach**
 
-- **More than two ornaments on one element.** CSS gives `::before` and `::after`. The globe of rcl, the land of portfolio and the notes of grv become one picture behind the thing. Parts of them that move one by one stop, or need the script of an instrument.
+- **More than two ornaments on one element.** *Replaced by AR-30 (30 December 2026): each component has a place for art, `[data-art]`, that a theme asks for with `--a-art` and fills with CSS or its `draw.js`. What stood here: only `::before` and `::after`, so the globe, the land and the notes became one picture, and what moved one by one stopped.*
 - **Pictures that say something** (day, week and year in `tabs`). They are content, so they belong to the app and not to a theme.
-- **Instruments on a canvas or with a drawing script:** bloom, handpan, harmony-pad, radar, scenes, sphere, strip, touch-pad. The base draws a plain one; a theme may bring `draw.js`. It gets the state and never changes it.
+- **Instruments on a canvas or with a drawing script:** bloom, handpan, harmony-pad, radar, scenes, sphere, strip, touch-pad. The base draws a plain one; a theme may bring `draw.js`. It gets the state and never changes it. *Since AR-30 a `draw.js` is not for the instruments alone: it draws in the place for art of any component.*
 - **The order for a screen reader.** It is one for all. A theme that shows the tabs under the panel still has them first in the page.
 - **rstr.** It prints by chance with a script of its own. It stays as it is.
 
@@ -64,7 +64,7 @@ This library had one structure with 93 names before (G6), and G9 took it back be
 
 A rule of the base has the weight `:root:root :where(...)`, and one of a theme one `:root` more: `button:focus-visible` of a page weighs more than a single one, as the build of AR-21.2 found. So the theme wins, and each writes plain selectors; `take.py` adds the weight. A state changes a name (`--fill`), so a theme that draws another rest keeps hover and press. `@layer` lost: with it a page that has `* { padding: 0 }` or `button { background }` stripped the buttons (`make.mjs --layers`: red in both themes that were tried).
 
-**The check of the layout.** Red when a theme sets `display`, `position`, a grid, a flex, a size, a margin, a padding or an overflow on an element of a component. `/* layout: <reason> */` on the rule lets it pass, and the check prints the count. `::before` and `::after` are drawing and are free.
+**The check of the layout.** *Replaced by AR-30.* It was red when a theme set `display`, `position`, a grid, a flex, a size, a margin, a padding or an overflow on an element of a component. Now `ui/theme_check.py` is red for what can break and says why: reach, the order of reading, words that are cut; the front check measures the contrast. Sizes, places and arrangements are free. `/* layout: <reason> */` on the rule still lets it pass, and the check prints the count. `::before`, `::after` and `[data-art]` are drawing and are free.
 
 ## 3. How the old themes and the users of 0.4.0 move
 
@@ -106,7 +106,7 @@ The first condition is true for all components only after AR-22. The six compone
 - **Markup,** one for all: `ui/lib/parts/<name>.html`, with `data-part` and `data-el` and no class. No element that only carries a drawing. One name with two drawings gets an attribute (`data-kind="main"`), never a class.
 - **Layout,** where things stand: `ui/lib/<name>.css`, in `:where()`, as today.
 - **Default drawing,** with each state: `ui/lib/draw/<name>.css`, in plain selectors. Only names `--a-...` (`ui/lib/draw/names.css`), no colour, no letters in px. A space is a number times `--a-unit`, and the dense size is a number less: `calc((16 - 6 * var(--a-dense)) * var(--a-unit))` is 16 and 10.
-- **What only rcl has:** `ui/fronts/rcl/theme.css`. No layout there. No file in `ui/fronts/rcl/markup/`.
+- **What only rcl has:** `ui/fronts/rcl/theme.css`. No file in `ui/fronts/rcl/markup/`.
 - **Before AR-21.2 is merged** nothing reads `draw/`: build the slice as before, and it moves later.
 
 ```css
