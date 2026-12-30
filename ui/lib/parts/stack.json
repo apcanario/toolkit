@@ -9,7 +9,7 @@
   "takes": {
     "data-way": "optional: \"row\": side by side, on as many lines as they need",
     "data-gap": "optional: \"small\" or \"large\"",
-    "data-align": "optional: \"start\": each child is as wide as its own content, and not as the stack",
+    "data-align": "optional: \"start\": each child is as wide as its own content, and not as the stack; a table, a chart, a toolbar and the like, which have no width of their own content, keep the whole width. In a row: the children stand at the top, and not in the middle",
     "data-spread": "optional: in a row, the first at its start and the last at its end"
   },
   "layout": "stack.css: a column, or with data-way=\"row\" a row that goes on in a new line. The margins of the children are 0",

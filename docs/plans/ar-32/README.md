@@ -20,8 +20,8 @@ The third slice of AR-24.9: what Ant Design, MUI and shadcn/ui have and armory d
 ## Cases
 No app has asked for these yet. The cases that the guides name:
 - **stack:** a title, some facts and two buttons under each other with one rhythm; buttons side by side that go to a new line on a phone.
-- **grid:** cards or tiles of one kind that fill the width of a page or a panel.
+- **grid:** cards or tiles of one kind in equal columns on a page or in a panel.
 - **prose:** a page of help or terms that a person reads from the top; text from a file or a database as plain HTML with no names.
 
 ## Cost of the rules
-`stack` 5 selectors in the base, `grid` 3, `prose` 19. Each begins with its own `data-part`.
+`stack` 5 selectors in the base, `grid` 3, `prose` 20. Each begins with its own `data-part`. The layout of `stack` has 8 selectors: 3 of them give a width to what has none of its own.

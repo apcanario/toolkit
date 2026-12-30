@@ -9,7 +9,7 @@
     "data-min": "optional: \"small\" (a column of 10em or more) or \"large\" (24em or more); else 16em",
     "data-gap": "optional: \"small\" or \"large\""
   },
-  "layout": "grid.css: as many equal columns as have room, one on a narrow screen. No size of the window in it",
+  "layout": "grid.css: as many equal columns as have room; data-min says how narrow one can be. No size of the window in it",
   "states": {
     "rest": "",
     "cell widths": "[data-min]",

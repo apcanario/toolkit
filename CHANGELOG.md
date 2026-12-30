@@ -3,11 +3,12 @@
 ## 2026-12-30 — AR-32: layout and the text of a page, `stack`, `grid`, `prose` (no version)
 AR-32 · 2026-12-30 · 05:26 to 06:50 UTC · 84 min
 - **`stack`:** things under each other, or side by side on as many lines as they need, with the same space between two. `data-way="row"`, `data-gap`, `data-align="start"`, `data-spread`.
-- **`grid`:** as many equal columns as have room, one on a narrow screen. `data-min`, `data-gap`, and `data-wide` on a cell.
+- **`grid`:** as many equal columns as have room. `data-min`, `data-gap`, and `data-wide` on a cell.
 - **`prose`:** the own text of a page by its native elements: headings, paragraphs, lists, a quote, code, small text, links. A component in it keeps its drawing.
 - **The divider** is a native `<hr>` in `stack` or `prose`. Before, `menu`, `toolbar` and `text-editor` had a line of their own, and nothing else had one.
 - **CSS alone, no script.** One new name, `--a-font-source`, with the value that AR-31 gives it.
-- **What the rules cost:** 5, 3 and 19 selectors in the base.
+- **In a stack,** a table, a chart, a toolbar and the like, which have no width of their own content, get one. A plain `<hr>` divides, h4 to h6 are told by their weight, and paragraphs keep their space in lists and sections.
+- **What the rules cost:** 5, 3 and 20 selectors in the base.
 - **Pictures:** `docs/plans/ar-32/`; decisions: its `README.md`.
 
 ## 2026-12-30 — TK-61: a page that hangs in a test says where it hangs (no version)

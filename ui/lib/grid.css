@@ -4,4 +4,4 @@
 :where([data-part="grid"][data-min="small"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10em), 1fr)); }
 :where([data-part="grid"][data-min="large"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24em), 1fr)); }
 :where([data-part="grid"]) > :where(:not(dialog, [popover])) { min-width: 0; margin: 0; }
-:where([data-part="grid"]) > :where([data-wide]) { grid-column: 1 / -1; }
+:where([data-part="grid"]) > :where([data-wide]:not([data-part="prose"])) { grid-column: 1 / -1; }

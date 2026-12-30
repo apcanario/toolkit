@@ -1,9 +1,9 @@
 {
   "part": "grid",
-  "is": "Equal columns, as many as have room, one on a narrow screen.",
+  "is": "Equal columns, as many as have room.",
   "use_when": [
     {
-      "say": "cards or tiles of one kind fill the width of a page or of a panel",
+      "say": "cards or tiles of one kind stand in equal columns on a page or in a panel",
       "seen": "docs/plans/ar-32/README.md, Cases: grid"
     }
   ],
