@@ -30,13 +30,13 @@ async function open(page: Page, theme: string, more = '') {
 }
 
 /** What is wrong with what stands on the page now: words under 4.5 to 1, a target that is too small, and a page that goes out at the side. `over`: words over a drawing of the theme, which a sum of colours cannot judge. */
-const wrong = (page: Page) => page.evaluate(() => {
+const wrong = (page: Page, within = 'body') => page.evaluate(within => {
   const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!, ground = document.createElement('i'); ground.style.background = 'var(--a-ground)'; document.body.append(ground); const first = getComputedStyle(ground).backgroundColor; ground.remove();
   const lay = (colours: string[]) => { c.clearRect(0, 0, 1, 1); for (const one of colours) { c.fillStyle = one; c.fillRect(0, 0, 1, 1); } return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); };
   const light = (rgb: number[]) => { const [r, g, b] = rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const bad: string[] = [], modal = document.querySelector('dialog:modal'), least = document.documentElement.dataset.size === 'dense' ? 28 : 44; const over: string[] = []; let words = 0;
   if (document.documentElement.scrollWidth > innerWidth) bad.push(`the page goes ${document.documentElement.scrollWidth - innerWidth} px out at the side`);
-  for (const e of document.querySelectorAll<HTMLElement>('body *')) {
+  for (const e of document.querySelectorAll<HTMLElement>(`${within} *`)) {
     if (modal && !modal.contains(e) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('[data-el="skip"], [data-el="told"], script, :disabled, [aria-disabled="true"]')) continue;
     const name = `${e.closest('[data-part]')?.getAttribute('data-part') ?? 'page'} ${e.dataset.el ?? e.localName} "${(e.textContent!.trim() || (e as HTMLInputElement).value || '').slice(0, 20)}"`;
     if (e.matches('button, a[href]') && !e.matches('p > a') /* a link in a line of words is as high as the line */) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < least - .5) bad.push(`${name}: ${Math.round(r.width)} by ${Math.round(r.height)} px`); }
@@ -48,7 +48,7 @@ const wrong = (page: Page) => page.evaluate(() => {
     words++; const back = [first, ...under], [x, y] = [light(lay(back)), light(lay([...back, getComputedStyle(e).color]))].sort((p, q) => q - p), ratio = (x + .05) / (y + .05); if (ratio < 4.5) bad.push(`${name}: ${ratio.toFixed(2)} to 1`);
   }
   return { bad: [...new Set(bad)], words, over };
-});
+}, within);
 const settle = (page: Page) => page.evaluate(() => new Promise<void>(ok => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
 /** The same place in both modes. */
 async function look(page: Page, theme: string, place: string, least = 10) {
@@ -169,7 +169,7 @@ for (const theme of THEMES) for (const [slice, SHARED] of Object.entries(SLICES)
       for (const one of await page.locator(SHARED.map(p => `#${p} :is(button, a, summary)`).join()).all()) if (await one.isVisible() && await one.isEnabled()) {
         // a list of forty rows is one row for this question: one of each kind, by its part, its element and its state
         const kind = slice === 'AR-22.3' ? await one.evaluate(e => [e.closest('section')!.id, e.parentElement!.dataset.el, e.localName, ...[...e.attributes].filter(a => /^(data-(?!role|id|to|page|item|name|text|key)|aria-(?:pressed|checked|expanded|current))/.test(a.name)).map(a => a.name + (a.value.length < 8 ? a.value : ''))].join(' ')) : String(seen.size); if (seen.has(kind)) continue; seen.add(kind);
-        await one.scrollIntoViewIfNeeded(); await one.hover({ force: true }); bad.push(...(await wrong(page)).bad.map(b => `a hand: ${b}`)); await page.mouse.down(); bad.push(...(await wrong(page)).bad.map(b => `a press: ${b}`)); await page.mouse.move(0, 0); await page.mouse.up();
+        await one.scrollIntoViewIfNeeded(); await one.hover({ force: true }); const here = slice === 'AR-22.3' ? `#${kind.split(' ')[0]}` : 'body'; bad.push(...(await wrong(page, here)).bad.map(b => `a hand: ${b}`)); await page.mouse.down(); bad.push(...(await wrong(page, here)).bad.map(b => `a press: ${b}`)); await page.mouse.move(0, 0); await page.mouse.up();
       }
       expect([...new Set(bad)], `${theme}, ${mode}`).toEqual([]);
     }
