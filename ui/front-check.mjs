@@ -301,7 +301,7 @@ function pageOf(front, part) {
   // an instrument of the board stands on components.css alone, as on the board; what is beside it has the files of its own look too, and a layout of the library
   const css = (own ? [front.css] : [front.css, front.sheets['extra.css'], front.sheets['plain.css'], front.sheets['reader.css'], front.sheets['desk.css'], front.based.css, front.sheets[`instruments/${partOf(part)}.css`]]).filter(Boolean).join('\n'), layout = PLAYED.includes(part) ? ['instruments.css', `${partOf(part)}.css`].map(f => readFileSync(join(LIB, 'instruments', f), 'utf8')).join('\n') : '', data = {
     part, bare: (own ? readFileSync(join(LIB, 'instruments', `${part}.html`), 'utf8') : bareOf(part)).trim(), markup: own ? own.html : front.markup[part], front: front.tokens + css.replace(FACES, ''),
-    lib: ['art.css', 'lib.css', ...MADE_OF[part] ?? [], `${part}.css`, ...hangs(part) || part in MADE_OF ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, seed: SEED.now,
+    lib: ['lib.css', ...MADE_OF[part] ?? [], `${part}.css`, ...hangs(part) || part in MADE_OF ? ['hang.css'] : []].filter(f => existsSync(join(LIB, f))).map(f => readFileSync(join(LIB, f), 'utf8')).join('\n') + layout, frame: readFileSync(join(UI, 'gallery', 'frame.css'), 'utf8'), start: front.script ? '/front/front.js' : null, draws: front.draws, seed: SEED.now,
     // of the components with a file of their own: what no eye reads, on each page, for one can stand in another; and of this one what the lists of front-check-page.js say of the others
     unseen: Object.values(OWN_FILE).flatMap(own => own.unseen ?? []), own: OWN_FILE[part] && { takes: takes(OWN_FILE[part]), is: OWN_FILE[part].is ?? [], opens: OWN_FILE[part].opens, page: existsSync(join(UI, `each/${part}.page.js`)) && `/each/${part}.page.js` },
   };
@@ -341,7 +341,7 @@ class Tab {
       if (url.pathname === '/front/page.html') return route.fulfill({ contentType: 'text/html', body: tab.html });
       const [, where, ...rest] = decodeURIComponent(url.pathname).split('/'), base = { front: tab.folder, lib: LIB, each: join(UI, 'each') }[where];
       // the drawings of the look for the place for art, as take.py gives them to an app
-      if (url.pathname === '/lib/art.js' && tab.front.draws) return route.fulfill({ contentType: 'text/javascript', body: "export { default } from '/front/draw.js';" });
+      if (url.pathname === '/lib/art.js' && tab.front.draws) return route.fulfill({ contentType: 'text/javascript', body: readFileSync(join(LIB, 'art.js'), 'utf8').replace('const load = async () => ({});', "const load = () => import('/front/draw.js');") });
       const file = { '/check.js': join(UI, 'front-check-page.js'), '/instruments.js': join(UI, 'front-check-instruments-page.js') }[url.pathname] ?? (base && normalize(join(base, ...rest)));
       if (file && existsSync(file)) return route.fulfill({ contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
       tab.noise.push({ rule: 'network', reason: `asks for ${url.pathname.replace('/front/', '')}, which is not in the folder of the look` });

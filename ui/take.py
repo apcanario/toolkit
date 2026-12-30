@@ -424,6 +424,14 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     return out | fonts_of(home, source)
 
 
+def drawing(art: bytes, draw: str) -> bytes:
+    """art.js of the library, with the draw.js of a look in it: one line of it says where that is."""
+    out = art.replace(b"const load = async () => ({});", f"const load = () => import('{draw}');".encode())
+    if out == art:
+        stop("art.js has no line that says where the drawings are: ui/take.py and ui/lib/ are of two versions")
+    return out
+
+
 def fonts_of(home: str, source) -> dict[str, bytes]:
     # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
     return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters", "draw")} | {f"{home}/front.d.ts"}}
@@ -634,9 +642,8 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
                 said = Path(os.path.relpath((Path(said) if asked else into / said).resolve(), into.resolve())).as_posix()
                 said = said if "/" in said else f"./{said}"
             drawn = look_of(look, parts, own)
-            if "look/draw.js" in drawn:
-                places.pop("art.js", None)                                 # the file that core.js asks for a drawing is the one of the look now
-                drawn["art.js"] = b"// Written by take.py: what the look draws in the place for art of a part. core.js asks for it.\nexport { default } from './look/draw.js';\n"
+            if "look/draw.js" in drawn and places.pop("art.js", None):         # an older version has no art.js
+                drawn["art.js"] = drawing(source.read(f"{PATH}/art.js"), "./look/draw.js")
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
     new = {n: sha(body) for n, body in bodies.items()}

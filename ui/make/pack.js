@@ -73,6 +73,8 @@ export function oneScript(data, parts, look) {
     order.push(path);
   };
   for (const p of parts) add(isPlayed(data, p) ? `instruments/${p}.js` : `${p}.js`);
+  const art = /--a-art:\s*(?!none)/.test(look.base.theme ?? ''); // it stands in the script, for a page from the disk loads no module
+  if (art) add('art.js');
   add('core.js');
   const name = path => `$${path.split('/').pop().replace('.js', '').replaceAll('-', '_')}`;
   const wrap = (id, text) => {
@@ -81,7 +83,7 @@ export function oneScript(data, parts, look) {
     return `const ${id} = (() => {\n${code.replace(/^export /gm, '')}\nreturn { ${names.join(', ')} };\n})();\n`;
   };
   const worn = formsOf(look, parts).filter(f => look.scripts[f]);
-  return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}$core.mount(document);\n${worn.map(f => {
+  return `'use strict';\n{\n${order.map(p => wrap(name(p), art && p === 'core.js' ? data.lib[p].replace("import('./art.js')", 'Promise.resolve($art)') : data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}$core.mount(document);\n${worn.map(f => {
     const part = look.forms[f].of[0];
     return `for (const el of document.querySelectorAll('[data-cell="${f}"] [data-part="${part}"]')) ${name(part)}.wear(el, $look_${name(f).slice(1)}.look);\n`;
   }).join('')}}\n`;

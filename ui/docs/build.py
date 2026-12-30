@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 from dataclasses import replace
+from functools import partial
 from html import escape
 from pathlib import Path
 
@@ -790,7 +791,9 @@ def no_desk(lib: Library) -> str:
 def scripts(lib: Library, out: Path) -> None:
     """js/page.js: the library's own parts for the frame. js/find.js: the search, when a person goes to its field. js/which.js: with both, and the list of needs. js/part-<part>.js: with the board, for a standard part. js/reader.js and js/extra.js: for the parts that no board has (SHEETS). js/play.js: with the instruments. try.js: in the page of an example."""
     kit, board, small = lib.kit, lib.board, lib.kit.small
+    code = partial(kit.script, art=False)  # no theme of the site asks for art: the file comes when one does
     (out / "js").mkdir()
+    (out / "js" / "art.js").write_text(bare((lib.lib / "art.js").read_text("utf-8")), "utf-8")
     data = json.loads(kit.data(replace(board, frame=board.frame + ONE_CELL)))
     data["lib"] = no_desk(lib)
     hook = (HERE / "live.js").read_text("utf-8")
@@ -803,17 +806,17 @@ def scripts(lib: Library, out: Path) -> None:
     # a page with one standard part has no part of the group "Form" live, and a page with nothing live has the frame alone, and what its words use: tabs, disclosures, the search
     grid_alone = replace(board, form={n: f for n, f in board.form.items() if n in FRAME})
     small_frame = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in ("button", "disclosure", "field", "tabs")})
-    (out / "js" / "page.js").write_text(bare(kit.script(small_frame, (page,)) + "\n"), "utf-8")
+    (out / "js" / "page.js").write_text(bare(code(small_frame, (page,)) + "\n"), "utf-8")
     (out / "js" / "find.js").write_text(bare("'use strict';\n{\n" + kit.joined([HERE / "find.js"]) + "\n}\n"), "utf-8")
-    (out / "js" / "which.js").write_text(bare(kit.script(small_frame, ("../docs/find.js", page, "../docs/which.js")) + "\n"), "utf-8")
+    (out / "js" / "which.js").write_text(bare(code(small_frame, ("../docs/find.js", page, "../docs/which.js")) + "\n"), "utf-8")
     # one for each standard part: its own script, and those of the frame and of the switch of the look
     for name in board.bare:
         few = replace(grid_alone, bare={n: b for n, b in board.bare.items() if n in (*small_frame.bare, "choice", name)})
-        (out / "js" / f"part-{name}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(few, ("board.js", page)) + "\n"), "utf-8")
+        (out / "js" / f"part-{name}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + code(few, ("board.js", page)) + "\n"), "utf-8")
     for sheet, parts in SHEETS.items():
         more = replace(grid_alone, bare={**board.bare, **{n: lib.beside[n] for n in parts if n in lib.beside}})
-        (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + kit.script(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
-    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + kit.script(words_alone, (*own, page)) + "\n"), "utf-8")
+        (out / "js" / f"{sheet}.js").write_text(bare(hook.replace("{/* DATA */}", alone) + code(more, ("board.js", "../docs/beside.js", page)) + "\n"), "utf-8")
+    (out / "js" / "play.js").write_text(bare(hook.replace("{/* DATA */}", json.dumps(data, ensure_ascii=False, separators=(",", ":"))) + code(words_alone, (*own, page)) + "\n"), "utf-8")
     (out / "js" / "try.js").write_text(bare((HERE / "try.js").read_text("utf-8")), "utf-8")
     (out / "site.css").write_text("\n".join(small(f.read_text("utf-8")) for f in (*(lib.lib / f"{n}.css" for n in FRAME if (lib.lib / f"{n}.css").exists()), HERE / "site.css")) + "\n" + kit.dots(board).split("\n", 1)[1] + "\n", "utf-8")
 
@@ -824,6 +827,7 @@ def looks(lib: Library, out: Path) -> None:
     kit.write_files(board, out / "looks")
     for sheet in (out / "looks").glob("*/look.css"):      # no page shows the plain set of a form live, and it is a quarter of the CSS of a look. A standard part that the base draws, as the field, brings its own
         base = kit.based(board.looks[sheet.parent.name].folder, [*board.bare])[1]
+        base = kit.less_art(lib.ui, base)  # stage.css has them
         sheet.write_text("\n".join(filter(None, [sheet.read_text("utf-8").split(kit.FORM_FROM)[0].rstrip(), kit.small(base)])) + "\n", "utf-8")
     (out / "looks" / "stage.css").write_text(f"{no_desk(lib)}\n{board.frame}\n{ONE_CELL}\n", "utf-8")
     for name in ("grid.css", "board.js", "parts.js", "files.js"):
@@ -832,7 +836,7 @@ def looks(lib: Library, out: Path) -> None:
     css = lambda f: kit.small(kit.for_document(f.read_text("utf-8"))[1]) if f.exists() else ""
     for name, k in board.looks.items():
         for sheet, parts in SHEETS.items():
-            (out / "looks" / name / f"{sheet}.css").write_text("\n".join([*(css(lib.lib / f"{n}.css") for n in parts), (out / "looks" / name / "look.css").read_text("utf-8"), css(k.folder / f"{sheet}.css"), kit.small(kit.based(k.folder, [*parts])[1])]), "utf-8")
+            (out / "looks" / name / f"{sheet}.css").write_text("\n".join([*(css(lib.lib / f"{n}.css") for n in parts), (out / "looks" / name / "look.css").read_text("utf-8"), css(k.folder / f"{sheet}.css"), kit.small(kit.less_art(lib.ui, kit.based(k.folder, [*parts])[1]))]), "utf-8")
         folder, drawn = out / "looks" / name, kit.drawn_as(k)
         for old in ("look.json", "foundations.json"):
             (folder / old).unlink()

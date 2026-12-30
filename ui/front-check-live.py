@@ -17,6 +17,7 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI / "gallery"))
 import board_build  # noqa: E402
+import take  # noqa: E402
 
 
 def long(colour: str) -> str:
@@ -52,7 +53,7 @@ def page(folders: list) -> str:
         if len(folders) > 1:
             print(f"{', '.join(f.parent.name for f in drawings)}: a draw.js is shown only on a page of one look")
         else:
-            text = text.replace("import('./art.js')", f"import('data:text/javascript;base64,{base64.b64encode(drawings[0].read_bytes()).decode()}')")
+            text = take.drawing(text.encode(), f"data:text/javascript;base64,{base64.b64encode(drawings[0].read_bytes()).decode()}").decode()
     return text
 
 

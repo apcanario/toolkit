@@ -22,13 +22,13 @@ test.beforeAll(() => {
 test.afterAll(() => rmSync(home, { recursive: true, force: true }));
 
 const bare = (part: string) => readFileSync(join(UI, `lib/parts/${part}.html`), 'utf8');
-/** The same page for each look. own: what a test puts in the place of art.js. */
+/** The same page for each look. own: what a test puts in the place of draw.js. */
 async function open(page: Page, name: string, html: string, { css = '', own = '' } = {}) {
   const asked: string[] = [];
   await page.route('http://art.test/**', r => {
     const path = new URL(r.request().url()).pathname.slice(1), file = join(home, name, path.replace(/^lib\//, '')); asked.push(path);
     if (!path) return r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>art</title><link rel="stylesheet" href="lib/look/look.css"><style>${css}</style><main id="main" style="width:400px">${html}</main><script type="module">${PARTS.filter(p => existsSync(join(home, name, `${p}.js`))).map(p => `import './lib/${p}.js';`).join('')} import { mount, sync } from './lib/core.js'; window.sync = sync; window.stop = mount(document); window.ready = true;</script>` });
-    if (path === 'lib/art.js' && own) return r.fulfill({ contentType: 'text/javascript', body: own });
+    if (path === 'lib/look/draw.js' && own) return r.fulfill({ contentType: 'text/javascript', body: own });
     return existsSync(file) ? r.fulfill({ contentType: KIND[extname(file)] ?? 'text/plain', body: readFileSync(file) }) : r.fulfill({ status: 404 });
   });
   await page.goto('http://art.test/'); await page.waitForFunction(() => (window as any).ready); await page.evaluate(() => new Promise(done => setTimeout(done, 60)));
