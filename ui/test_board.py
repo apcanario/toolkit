@@ -1,5 +1,6 @@
 """The build of the switchboard: the order, the pieces for a site with its own frame, the foundations and the records."""
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -172,6 +173,11 @@ class Board(unittest.TestCase):
         ram = board_foundations.foundations(self.board.looks["ram"].folder)
         self.assertEqual(ram["colour"][0], {"names": ["cream", "ground", "on-fill"], "role": "ground", "light": "#F1E9DA", "dark": "#0b0b0b", "contrast": {"light": 1.0, "dark": 1.0}})
         self.assertIn({"name": "text-focus", "css": "76px", "px": 76}, ram["type"]["sizes"])
+
+    def test_an_instrument_wears_the_drawing_of_each_part_that_its_script_makes(self):
+        kept = set(re.findall(r"'([\w-]+)'", re.search(r"const BY_SCRIPT = \[(.*?)\];", (UI / "gallery/board.js").read_text("utf-8"))[1]))
+        made = {p for n in board_base.SHARED if (f := UI / f"lib/instruments/{n}.js").exists() for p in re.findall(r"\bpart: '([\w-]+)'", f.read_text("utf-8"))}
+        self.assertEqual(kept, made)
 
     def test_the_records_are_the_sizes_of_the_files(self):
         kept, now = json.loads((UI / "gallery" / "records.json").read_text("utf-8")), self.board.records

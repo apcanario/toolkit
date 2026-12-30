@@ -246,6 +246,8 @@ export const plain = part => whole && !!grid.querySelector(`[data-board-plain] >
 /** Does the base draw this part in this look? Its CSS is in the sheet of the form, for the field is one of the parts that a root can show alone. */
 export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
+/** The plain set of a look with the drawings of these parts alone, and what is for all. */
+const pieced = ({ pieces }, parts) => pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css));
 /** The sheets of a root for the frame of a change: of the base only the drawings of the parts that a person sees. The browser asks each element about each rule for a name (data-el), so the drawings of the
     hundred parts that wait cost more than all else in that frame: 748,000 questions for 429 elements (docs/plans/tk-44/README.md). settled() puts the whole sheet there again. */
 const partly = new WeakMap(); // root -> puts the whole sheet there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
@@ -255,11 +257,19 @@ function inFrame(root, name, form, shown) {
   if (!form || !pieces || pieces.length < 2) return sheets(name, form);
   const parts = new Set(shown.flatMap(cell => [...cell.querySelectorAll('[data-part]')].map(el => el.dataset.part)));
   partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
-  return [...sheets(name), ...pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css))];
+  return [...sheets(name), ...pieced(fronts[name], parts)];
 }
-/** The sheets of an instrument in a look, or nothing when the look does not draw it. */
-// what the base draws needs its names and the rules of the theme too, and those stand in the plain set
-export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name, placed(name, part)), fronts[name].worn[part]];
+/** The parts that a script of an instrument makes, as the groups of a filter: they are not in its markup (test_board.py asks the scripts). */
+const BY_SCRIPT = ['choice', 'disclosure'];
+/** The sheets of an instrument in a look, or nothing when the look does not draw it. What the base draws needs its names and the rules of the theme too, and those stand in the plain set.
+    Of the drawings in that set it gets those of the parts that it holds: with all of them, 2,560 rules, a change of look took 40 ms more at CPU 6x with the thread in view. */
+export function worn(name, part) {
+  const front = fronts[name], own = front.worn?.[part];
+  if (!own) return own;
+  if (!placed(name, part) || !front.pieces) return [PLAYED, ...sheets(name), own];
+  const parts = new Set([part, ...BY_SCRIPT, ...[...front.markup[part].content.querySelectorAll('[data-part]')].map(el => el.dataset.part)]);
+  return [PLAYED, ...sheets(name), ...pieced(front, parts), own];
+}
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
