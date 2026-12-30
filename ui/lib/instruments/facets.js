@@ -196,7 +196,7 @@ function lay(part, wide) {
 }
 const fits = (part, width) => lay(part, width >= (Number(part.dataset.wideFrom) || WIDE));
 // the change makes the part higher or lower: in the call itself a browser says "ResizeObserver loop" as an error of the page, so it comes in the next frame
-const eyes = new ResizeObserver(all => requestAnimationFrame(() => { for (const { target, contentRect } of all) if (target.isConnected) fits(target, contentRect.width); }));
+const eyes = globalThis.ResizeObserver && new ResizeObserver(all => requestAnimationFrame(() => { for (const { target, contentRect } of all) if (target.isConnected) fits(target, contentRect.width); }));
 const wired = new WeakSet();
 /** What the part hears of the parts in it, one time for each part. */
 function wire(part) {

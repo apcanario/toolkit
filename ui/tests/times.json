@@ -103,6 +103,7 @@
   "lib-qr-code.spec.ts": [15,14.7],
   "lib-radar.spec.ts": [43,82.1,[1.8,2.1,2.7,5.1,2.2,6.8,49.3,11.9]],
   "lib-range-slider.spec.ts": [17,9.9],
+  "lib-react.spec.ts": [6,40],
   "lib-reading.spec.ts": [18,131.8,[7.4,12.8,12.7,13.7,26.7,26.2,27.4,5]],
   "lib-reset.spec.ts": [10,5.5],
   "lib-right-click.spec.ts": [20,12],

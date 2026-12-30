@@ -30,7 +30,8 @@
   "types": {
     "partchange": [
       "{ text: string }"
-    ]
+    ],
+    "value": {"in": "field", "name": "value", "is": "input"}
   },
   "keys": {
     "Enter": "sends",

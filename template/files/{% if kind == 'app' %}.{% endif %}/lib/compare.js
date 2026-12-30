@@ -61,7 +61,7 @@ function whole(el, name) {
 /** The app puts the line there, 0 to 100 as the range says. No event comes. */
 export function place(el, value) { inputOf(el).value = value; drawLine(el); }
 
-const heard = new WeakSet(), sizes = new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
+const heard = new WeakSet(), sizes = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) { const el = target.closest(`[data-part="${PART}"]`); if (el) draw(el); } });
 function listen(el, stage) {
   if (heard.has(stage)) return;
   heard.add(stage);

@@ -20,7 +20,9 @@
       "stopped": "(part: Element) => void",
       "start": "(part: Element) => void",
       "fill": "(part: Element, data?: { steps?: (string | { text: string, failed?: true | string })[], stopped?: boolean, words?: Partial<WorkWords> }) => void"
-    }
+    },
+    "given": {"fill": "{ steps: ['reads: map 14', { text: 'reads: map 9', failed: 'it is being repaired' }] }"},
+    "tags": {"data": "script"}
   },
   "calls": { "step(part, words)": "the step of now; the first one begins the work, and one after done() begins new work: so none may come late", "failed(part, why)": "the step of now failed; the work goes on", "done(part)": "the answer is there; the steps fold away", "stopped(part)": "the app stopped the work for a person", "start(part)": "new work; needed only after a stop, for a late step does not begin it again", "fill(part, data)": "steps that were done before, and the words" },
   "gestures": { "tap": "on the line: the steps, and away again" },

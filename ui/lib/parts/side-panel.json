@@ -37,7 +37,8 @@
   "types": {
     "element": "HTMLDialogElement",
     "partchange": ["{ open: true, item: HTMLElement }", "{ open: false }"],
-    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "hide": "(el: HTMLDialogElement, value?: string) => void" }
+    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "hide": "(el: HTMLDialogElement, value?: string) => void" },
+    "value": {"in": "side-panel", "name": "shown", "is": "open"}
   },
   "keys": {
     "Tab": "native: the panel comes after the page. Over the page it goes round in the panel",

@@ -104,9 +104,9 @@ function stand(part, first) {
 const open = new Set(), follow = () => { for (const part of open) stand(part); };
 const hear = () => { for (const type of ['scroll', 'resize']) open.size ? addEventListener(type, follow, { passive: true, capture: true }) : removeEventListener(type, follow, { capture: true }); };
 // a list that goes out of the page with its part is closed by the browser with no event
-const gone = new ResizeObserver(seen => { for (const { target } of seen) if (!target.matches(':popover-open')) shut(target.closest(`[data-part="${PART}"]`), target); });
+const gone = globalThis.ResizeObserver && new ResizeObserver(seen => { for (const { target } of seen) if (!target.matches(':popover-open')) shut(target.closest(`[data-part="${PART}"]`), target); });
 // a rail that has left the window, or the box that scrolls round it, takes its list with it: a list with no rail covers what a person scrolled to
-const left = new IntersectionObserver(seen => { for (const { target, isIntersecting } of seen) if (!isIntersecting) { const part = target.closest(`[data-part="${PART}"]`); if (open.has(part)) close(part); } });
+const left = globalThis.IntersectionObserver && new IntersectionObserver(seen => { for (const { target, isIntersecting } of seen) if (!isIntersecting) { const part = target.closest(`[data-part="${PART}"]`); if (open.has(part)) close(part); } });
 function shut(part, list) { if (part) left.unobserve(named(part, 'rail'));  gone.unobserve(list); part?.removeAttribute('data-open'); open.delete(part); hear(); }
 
 /** The list hangs on the rail. mount() does it, and fill() where the app draws the state itself (data-controlled). */

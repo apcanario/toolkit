@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE))
 from words import changed, faults as other_words  # noqa: E402
 
 # the sections of a page of a part, in this order. A page can be without some of them
-ORDER = ("The component", "The markup", "Build with AI", "Install", "Why use it", "How to use it", "Get the most out of it", "Keys and access", "What it is made of", "Themes")
+ORDER = ("The component", "The markup", "Build with AI", "Install", "Why use it", "How to use it", "React", "Get the most out of it", "Keys and access", "What it is made of", "Themes")
 INLINE = {"a", "small", "strong", "em", "mark", "span", "code"}
 VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr", "path", "circle"}
 

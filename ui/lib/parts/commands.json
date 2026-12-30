@@ -61,7 +61,8 @@
   "types": {
     "element": "HTMLDialogElement",
     "partchange": ["{ open: true, item: HTMLElement | null }", "{ open: false, value?: string }", "{ value: string, item: HTMLElement }", "{ text: string, signal: AbortSignal }"],
-    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "hide": "(el: HTMLDialogElement) => void" }
+    "calls": { "show": "(el: HTMLDialogElement, opener?: Element | null) => void", "hide": "(el: HTMLDialogElement) => void" },
+    "value": {"in": "commands", "name": "shown", "is": "open"}
   },
   "keys": {
     "Ctrl+K": "with data-key=\"k\", from anywhere in the root that the library is mounted on: opens it, and closes it. On a Mac ⌘+K. A person with another alphabet presses the same key",

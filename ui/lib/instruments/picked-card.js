@@ -30,7 +30,7 @@ function watch(part, s) {
   s.watch.onclose = () => { s.watch = null; ask(part, 'back'); if (s.id !== null) watch(part, s); };
 }
 // a card that is out of the page, or not seen, does not take the way back from what is there
-const seen = new ResizeObserver(list => { for (const { target } of list) { const part = target.closest(`[data-part="${PART}"]`), s = part && states.get(part); if (!s || s.id === null) continue; if (target.getClientRects().length) watch(part, s); else { s.watch?.destroy(); s.watch = null; } } });
+const seen = globalThis.ResizeObserver && new ResizeObserver(list => { for (const { target } of list) { const part = target.closest(`[data-part="${PART}"]`), s = part && states.get(part); if (!s || s.id === null) continue; if (target.getClientRects().length) watch(part, s); else { s.watch?.destroy(); s.watch = null; } } });
 function hide(part) {
   const s = stateOf(part), card = named(part, 'card'), at = focused(), empty = named(part, 'empty');
   s.id = null; s.own = false;

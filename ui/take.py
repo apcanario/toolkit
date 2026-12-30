@@ -5,6 +5,7 @@ With no clone: this one file, a tag, and Python 3.9 or newer.
     python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its types, its contract and its guide, lib.css, LICENSE, and lock.json
     python3 take.py tabs slider --look minimal --tag ui-v0.1.0 --into lib     and a look for these parts, in lib/look/: its CSS, its markup, its fonts with their licences
     python3 take.py sheet --into lib                                          one more, at the tag of the lock
+    python3 take.py tabs --react --tag ui-v0.2.0 --into src/lib               and each part as components for React, in lib/react/. It stays so for the parts that come later; --no-react takes them away
     python3 take.py --tag ui-v0.2.0 --into lib                                an update: what the lock names, at another tag
     python3 take.py --check lib                                               exit 1, and the name of each file that is not the one of the lock
 
@@ -633,7 +634,7 @@ def quiet(old: dict, drawn: dict, there) -> dict[str, bytes]:
     return out
 
 
-def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
+def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST, react: bool | None = None) -> dict:
     lock = locked(into)
     old = lock["files"]
     if not parts and not old:
@@ -645,6 +646,8 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         stop(f"{into} has files of {path}: this file did not write that lock")
     if path == ENGINES and look:
         stop("an engine has no look")
+    if path == ENGINES and react:
+        stop("an engine has no component for React")
     source = Tag(tag, base) if tag else Folder(clone) if unpacked(clone) else Clone(clone, at)
     tag = source.tag
     # one more comes beside those of the lock, all at one commit; with no name: those of the lock. A file that they need since then comes too (instruments/frames.js)
@@ -654,12 +657,17 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
     else:
         asked = look
         look = said = None if look == "none" else look or lock.get("look")
-        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith(("look/", "draw/"))}
+        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith(("look/", "draw/", "react/"))}
         parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
         parts = made_of(parts, source)
         places, drawn = files_of(parts, source), {}
+        react = any(n.startswith("react/") for n in old) if react is None else react
+        if react:
+            if f"{PATH}/react/part.js" not in source.there:
+                stop(f"{source.name} has no components for React")
+            places |= {n: there for name in ("part", *parts) for end in (".js", ".d.ts") if (there := f"{PATH}/{(n := f'react/{name}{end}')}") in source.there}
         if look:
             own = source
             if re.search(r"[/\\]", look):
@@ -700,6 +708,7 @@ def main(argv: list[str] | None = None) -> int:
     where.add_argument("--into", type=Path, metavar="FOLDER")
     where.add_argument("--check", type=Path, metavar="FOLDER")
     ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. A folder of your own: with a / in it, as ./my-look. It stays until you say another one, or none")
+    ap.add_argument("--react", action=argparse.BooleanOptionalAction, help="with components for React, in FOLDER/react/. It stays until you say --no-react")
     ap.add_argument("--drop", nargs="+", default=[], metavar="PART", help="these go away again")
     ap.add_argument("--tag", help="from this tag, with no clone: ui-v0.1.0")
     ap.add_argument("--from", dest="base", default=HOST, metavar="URL", help=f"a mirror that has the files of a tag at URL/<tag>/ (default: {HOST})")
@@ -716,9 +725,11 @@ def main(argv: list[str] | None = None) -> int:
         if not tag and not clone and not unpacked(CLONE):
             stop("say the version: --tag ui-v0.1.0")
         before = locked(args.into)["files"]
-        lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
+        lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base, react=args.react)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
         drawn = {Path(n).stem for n in lock["files"] if n.startswith("look/markup/")}
+        if any(n.startswith("react/") for n in lock["files"]) and (none := sorted(p for p in {Path(n).stem for n in lock["files"] if n.endswith(".json") and ".guide" not in n} if f"react/{p}.js" not in lock["files"])):
+            print(f"no component for React yet: {', '.join(none)}")
         if drawn and (lacks := sorted(n[:-5] for n in lock["files"] if re.fullmatch(r"[\w-]+\.json", n) and n[:-5] not in drawn)):
             print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:

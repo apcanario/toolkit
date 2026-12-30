@@ -26,7 +26,8 @@
       "ids": "(part: Element) => Id[] | undefined",
       "write": "(state: FacetsState) => string",
       "read": "(groups: FacetsGroup[], text: string) => FacetsState"
-    }
+    },
+    "given": {"fill": "{ groups: [{ id: 'day', name: 'Day', choices: [{ id: 'mon', name: 'Monday' }, { id: 'thu', name: 'Thursday' }] }], items: [{ id: 'yoga', in: { day: 'mon' } }, { id: 'clay', in: { day: ['mon', 'thu'] } }] }"}
   },
   "calls": { "fill(part, data)": "the groups and the things; the same call again keeps what is on, when it has no state", "choose(part, state)": "the whole state, by the app; no event. In the listener it wins over what the person did", "count(part, { left, all, counts, state })": "what the app counted, in the listener or later. With state, the one that it counted, an answer for an old state is left away", "state(part), ids(part)": "what is on; what is left", "write(state), read(groups, text)": "the state as the words of an address, and back. What the groups do not have is left away" },
   "gestures": { "tap": "on a choice: on or off. On a chip: it goes. On the dark place round the sheet: it closes" },

@@ -26,6 +26,8 @@ const CONCERNS = [
   [/^ui\/lib\/(?:parts\/|instruments\/)?([\w-]+)(?:\.[\w-]+)*\.(?:js|css|html|json)$/],
   // the types are made from the contracts (ui/types.mjs), and no browser reads them: ui/check.mjs and types-kit.spec.ts look at all of them each time
   [/^ui\/lib\/(?:instruments\/)?[\w-]+(?:\.look)?\.d\.ts$/, WORDS],
+  // the components for React and their examples are made from the contracts and the markup (ui/react.mjs): lib-react.spec.ts looks at all of them each time
+  [/^ui\/(?:lib\/)?react\/[\w-]+\.(?:js|jsx|d\.ts)$/, WORDS], [/^ui\/tests\/lib-react\.spec\.ts$/, ALWAYS],
   [/^ui\/each\/([\w-]+)\.(?:json|check\.mjs|page\.js)$/],
   [/^ui\/(?:fronts|concepts)\/[\w-]+\/(?:markup|instruments)\/([\w-]+)\.(?:html|css|js)$/],
   [/^ui\/tests\/lib-([\w-]+)\.spec\.ts$/], [/^ui\/tests\/(?:types-kit|kit|lib|swap|board)[\w-]*\.spec\.ts$/, ALWAYS],
