@@ -120,6 +120,9 @@ export function unfinished(text: string, alive: number[]): Said {
     if (/^(CrRendererMain|Compositor|VizCompositor)/.test(name) && !open.length) out.push(`${name} is in no task that the trace knows. It ended at last: ${all.filter(e => 'BX'.includes(e.ph)).slice(-3).reverse().map(e => `${word(e)} ${((end - e.ts) / 1e6).toFixed(1)} s ago`).join(', ')}`);
     if (last.length > 1000) out.push(`${name} did in the last second: ${Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, k]) => `${k} x ${n}`).join(', ')}`);
   }
+  // the picture that the compositor paints now, in the page that it did for last: were the tasks for its tiles done?
+  const mine = events.filter(e => 'BX'.includes(e.ph) && alive.includes(e.pid)).sort((a, b) => a.ts - b.ts), given = mine.findLast(e => e.name === 'TileManager::ScheduleTasks');
+  if (given) { const since = mine.filter(e => e.pid === given.pid && e.ts > given.ts), did = since.filter(e => e.name === 'TaskGraphRunner::RunTask'), junk = since.find(e => /^(MajorGC|V8\.GC_MC)/.test(e.name)); out.push(`The last picture of ${given.pid}: ${given.args?.count} tasks for its tiles were given ${((end - given.ts) / 1e6).toFixed(1)} s ago, ${did.length} ran since${junk ? `, and a garbage collection came ${((junk.ts - given.ts) / 1e3).toFixed(1)} ms after them` : ''}`); }
   return out.join('\n  ') || 'nothing that the trace knows';
 }
 
