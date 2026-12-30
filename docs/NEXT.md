@@ -8,7 +8,7 @@
 - Backlog, a find: `ui/tests/lib-react.spec.ts` was red one time for `bands`: a field keeps `data-hit` while its note rings, and the two pictures of the test stood on both sides of its end.
 - Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
 - Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
-- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,448 bytes, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. A new line of code there needs one taken away first.
+- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,004 bytes in the headless Chromium of GitHub, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. In a full Chromium, which asks for the icon of WP-4 too, it is 89,589 and that test is red: 90 bytes must go.
 - Not seen: a real phone, Safari, Firefox, a screen reader.
 
 **The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
