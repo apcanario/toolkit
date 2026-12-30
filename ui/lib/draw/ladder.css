@@ -18,3 +18,4 @@
 @media (hover: hover) { [data-part="ladder"] [data-ask] a:hover { background: var(--a-soft); --a-quiet: var(--a-quiet-soft); } }
 [data-part="ladder"] [data-ask] a:active { background: var(--a-full); color: var(--a-on-full); } [data-part="ladder"] [data-ask] a:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
 @media (forced-colors: active) { [data-part="ladder"] [data-turn] { forced-color-adjust: none; background: ButtonText; } [data-part="ladder"] :is([data-rung], [data-way] > i):is([data-is="now"], [data-is="now"] *) { forced-color-adjust: none; background: Highlight; } }
+@media (forced-colors: active) { [data-part="ladder"] [data-ask="done"] > [data-box]::after { forced-color-adjust: none; background: ButtonText; } }

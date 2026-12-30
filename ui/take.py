@@ -229,7 +229,8 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 
 DRAW = f"{PATH}/draw"
 # a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
-APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
+# the one <p data-place> that a script of the library writes ("1 of 4" in the large view of a picture dictionary) is no such mark, or a rule of the base would reach into old markup
+APART = ":where(:not([data-cell] *), [data-place] *, [data-place]:not([data-el='about'] > p))"
 # in a shadow root: the cell of a part of the base. Not its place alone, for a box that opens stands beside the place
 CELLED = "[data-cell]:has(> [data-place])"
 BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
