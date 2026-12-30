@@ -172,8 +172,9 @@ class Product(unittest.TestCase):
             lock = json.loads((lib / "lock.json").read_text())
             self.assertEqual((lock["repo"], lock["tag"], lock["look"]), (f"apcanario/{NAME}", f"ui-v{VERSION}", look))
         self.assertEqual((lib / "tabs.js").read_bytes(), self.files["ui/lib/tabs.js"])
-        # the take.py of 0.5.0 knows no base: it took 88 markups of rcl away and brought none. It stops at a list of another form, and says where the new one is
-        self.assertEqual(json.loads(self.files["ui/files.json"])["form"], 2)
+        # the take.py of 0.6.0 does not know draw/, which the instruments import, and takes eight scripts of a theme away. It stops at a list of another form, and says where the new one is
+        self.assertEqual(json.loads(self.files["ui/files.json"])["form"], 3)
+        self.assertTrue((lib / "draw/ink.js").is_file())
         self.assertEqual(self.take("sheet", "--into", lib).returncode, 0)            # one more, with no tag and no network
         self.assertTrue((lib / "sheet.js").is_file())
         self.assertEqual(self.take("--engines", "random", "--into", self.tmp / "page/engines").returncode, 0)

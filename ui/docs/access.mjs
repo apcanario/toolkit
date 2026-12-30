@@ -348,7 +348,7 @@ export function table(all = contracts(), from = HELD) {
     cells.person = reviewed ? { state: 'held', by: 'a person', say: reviewed } : none();
     return { part, kind, cells };
   });
-  return { about: 'What a test holds for each part, in all looks. Written by ui/docs/access.mjs: change nothing here by hand. `none` is an empty cell: nobody looked, or no test holds it.', columns: COLUMNS, not_seen: ['a real phone', 'right to left', 'Firefox', 'large text of the system', 'forced colours'], parts };
+  return { about: 'What a test holds for each part, in all looks. Written by ui/docs/access.mjs: change nothing here by hand. `none` is an empty cell: nobody looked, or no test holds it.', columns: COLUMNS, not_seen: ['a real phone', 'right to left', 'Firefox', 'large text on a real device', 'high contrast on a real Windows'], parts };
 }
 
 /** What is wrong: a test that is not there now, a key of the list that the contract does not have. */

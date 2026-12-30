@@ -255,7 +255,7 @@ class Attacks(WithServer):
         for more in ({"tag": ONE}, {"commit": "main"}, {"files": {"ui/lib/tabs.js": "x"}}):
             self.list_with(**more)
             self.update("is not the list of ui-v0.2.0")
-        self.list_with(form=3)
+        self.list_with(form=4)
         self.update("has another form: take the take.py of that tag")
 
     def test_a_tag_that_moved(self):

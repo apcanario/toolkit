@@ -49,7 +49,7 @@ The components and the theme are now in `my-page/lib/`, with a file `lock.json` 
 <title>My page</title>
 <style>
   body { max-width: 480px; margin: 0 auto; padding: 16px; background: var(--a-page); color: var(--a-ink) }
-  [data-cell] { margin-top: 16px }
+  body > [data-part], [data-cell] { margin-top: 16px }
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 
@@ -110,8 +110,8 @@ python3 ../{{name}}/ui/take.py --look tube --into lib
 
 The script and the head of your page stay as they are. What about the markup?
 
-- **Most components of an app stay as they are too:** `tabs`, `switch`, `button`, `sheet`, `work-table`, `form` with the fields in it, `menu`, `dialog`, `top-bar`. They have one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how they look, and nothing in your page. In `ui/example/` there is an app of 20 of them: one command, and it has another theme.
-- **The others have a markup for each theme,** because each theme draws them in its own way: `slider`, `pager`, `card` and the instruments. Copy `slider.html` from `lib/look/markup/` into the page again, in the place of the old markup. Until then it looks broken.
+- **It stays as it is too.** Each component has one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how it looks, and nothing in your page. In `ui/example/` there is an app of 20 components: one command, and it has another theme.
+- **`rstr` has a markup of its own,** because it draws each component in its own way. When you go to it or come from it, copy the files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
 
 `rstr` prints its posters by chance. The markup has one print of each. To print a new one when a value changes, add this to the script of your page:
 
