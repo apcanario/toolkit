@@ -279,6 +279,17 @@ class Take(Clone):
         self.assertTrue((self.into / "instruments/handpan.json").is_file())
         self.assertEqual(take.check(self.into), [])
 
+    def test_the_components_for_react_come_when_asked_and_stay(self):
+        self.take("tabs")
+        self.assertIn("no components for React", self.refused(react=True))
+        self.save({f"react/{n}": b"r\n" for n in ("part.js", "part.d.ts", "tabs.js", "tabs.d.ts", "slider.js")})
+        self.assertNotIn("react/part.js", self.take()["files"], "nobody asked for them")
+        self.assertEqual([n for n in self.take(react=True)["files"] if n.startswith("react/")], ["react/part.js", "react/part.d.ts", "react/tabs.js", "react/tabs.d.ts"])
+        self.assertIn("react/slider.js", self.take("slider")["files"], "the next one brings its own")
+        self.assertEqual(take.check(self.into), [])
+        self.assertEqual([n for n in self.take(react=False)["files"] if n.startswith("react/")], [])
+        self.assertFalse((self.into / "react/part.js").exists())
+
     def test_one_more_part_comes_beside_the_others_and_one_can_go(self):
         self.take("tabs", "choice")
         new = self.save({"tabs.js": b"new\n"})

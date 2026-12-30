@@ -45,7 +45,7 @@ What stands between this version and version 1.
 
 ## For the person who builds
 
-- An example of each component in React and Preact, and not of tabs alone.
+- The components for React in Preact: not tried yet.
 - "Copy a whole page" in the documentation copies the first example, with no theme. It should bring the theme that is on the screen.
 - A package on npm. Version 0 has none on purpose: you see the files that you take, and a lock knows them. If many people ask for it, it can come beside `take.py`.
 
