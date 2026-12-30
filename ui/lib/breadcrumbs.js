@@ -1,7 +1,9 @@
 // Breadcrumbs: where the page stands, and the way back up, in one line that never becomes two. When there is no room the links in the middle fold into a box at one button: the same list in both places, so each link stands in the page one time.
 // The box is of hang.js: its place, Escape, the focus back. Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/. The rule: parts/breadcrumbs.json.
-import { all, define, isControlled, named, partOf, set } from './core.js';
+import { all, define, idOf, isControlled, named, partOf, set } from './core.js';
 import { hide, isOpen, listens } from './hang.js';
+import { address, has, needs, node } from './markup.js';
+import { wordsFor } from './plural.js';
 
 const PART = 'breadcrumbs', FOLD = `[data-part="${PART}"] [data-el="fold"]`, AWAY = 'data-away', ASKS = 'data-asks', CUT = 'data-cut';
 const widths = new WeakMap(), shared = listens(FOLD);
@@ -36,6 +38,22 @@ function fit(el) {
   set(button, 'aria-expanded', on && isOpen(box));
   // the focus stays with these links
   if (held && on !== (button === at)) (on ? button : box.querySelector('a[href]'))?.focus({ preventScroll: true });
+}
+
+/** The line from the pages over this one, the top one first. What stands between the first step and the last two folds when there is no room. */
+export function make({ name, steps, here, between }) {
+  needs(PART, { name, steps }, 'name', 'steps');
+  const step = (...in_) => node('li', { 'data-el': 'step' }, ...in_), link = one => { needs(PART, one, 'words'); return step(node('a', { 'data-el': 'link', href: address(one.href) }, one.words)); };
+  const last = has(here) ? 1 : 2, middle = !has(between) ? [] : steps.slice(1, -last), after = steps.slice(1 + middle.length), line = steps.slice(0, 1).map(link);
+  if (middle.length) {
+    const box = node('ol', { 'data-el': 'fold' }, middle.map(link)), forms = typeof between === 'object' ? between : { other: between };
+    // the form for the number: plural.js reads it from attributes
+    const words = wordsFor(node('i', Object.fromEntries(Object.entries(forms).map(([form, text]) => [`data-${form === 'other' ? 'text' : form}`, text]))), middle.length);
+    needs(PART, { between: words }, 'between');
+    line.push(step(node('button', { type: 'button', 'data-el': 'open', popovertarget: idOf(box, document), 'aria-label': words, 'aria-expanded': 'false', 'data-away': true }), box));
+  }
+  return node('nav', { 'data-part': PART, 'data-el': PART, 'aria-label': name },
+    node('ol', { 'data-el': 'path' }, line, after.map(link), has(here) ? step(node('span', { 'data-el': 'here', 'aria-current': 'page' }, here)) : null));
 }
 
 const seen = new WeakSet(), waits = new Set();

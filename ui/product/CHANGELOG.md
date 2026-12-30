@@ -11,6 +11,7 @@ What is new for a person who uses the library, the newest version first. The for
 ### Added
 
 - **Types for TypeScript.** `take.py` brings them beside each component, as `lib/tabs.d.ts`. An app builds in strict mode with no `allowJs`, and a wrong name of a component, an event or a value is an error. How: `docs/frameworks.md`, "Vite and TypeScript".
+- **A component from words alone:** `make()` of `dialog`, `combobox` and `breadcrumbs` writes the markup, and you put it into the page. The words go in as text, never as HTML. Markup by hand works as before. How: `docs/first-component.md`, "With no markup at all".
 
 ## [0.6.0] - 2026-12-29
 

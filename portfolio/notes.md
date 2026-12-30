@@ -1188,6 +1188,13 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the first types were written from reading the code, and all checks were green. Then the browser tests ran with a copy of the library that wrote down what each component really sends, and `tsc` compared it: 1,082 different details from all 123 components, and four components were wrong. An id that can be a number, an opener that can be nothing, words that can be missing, a file that is not there yet. Nobody had read those cases out of the code.
 - **Picture:** none, for nothing on a page changed.
 
+### AR-24.2: the app gives the words, the component writes the rest
+- **Changed:** `dialog`, `combobox` and `breadcrumbs` have a function `make(words)`. A question with a title, a text and two buttons stands in an empty page from one line of script.
+- **Decision:** the function writes the markup that a person would copy, and no second one; a test compares the two element by element. Lost: a template that the library fills in, for then a text goes through HTML; an element of its own for each component (`<armory-dialog>`), for it would be a second kind of markup beside the one of all themes; and `tabs`, `button` and `sheet`, which get their one markup in a row beside this one.
+- **Numbers:** `ui/lib/markup.js` is 1.0 kB packed, and each of the three scripts grew by 0.4 to 0.6 kB (`gzip -9`). Seven texts with markup and script go into each word, and eleven addresses that would run a script or are none into the links: none does anything (`ui/tests/lib-own-markup.spec.ts`).
+- **Went wrong:** the comparison of the pictures was red in three themes of 14. The same page by hand, opened two times, was red there too: the browser draws a round corner now and then by 1 of 255 another way. On GitHub, with a newer browser, one picture was off by up to 15. So the test compares no pictures any more: it takes each box, word and style, and those must be the same. The review by a fresh agent found that an answer with two spaces in its words came back with one, and that a test of the documentation took its example by its number on the page.
+- **Picture:** none, for the look is the same.
+
 ### TK-50: the board answers at once in Safari
 - **Changed:** while the look or the mode changes, WebKit gets no box for what is in the tiles out of view, and so no styles to work out. The nightly run in WebKit is not green as a whole yet: five of six parts in the best run.
 - **Decision:** the tiles are away only while the sheets change, and come back four at a time. Lost: to keep them away for good, which is faster still, for then no search, no Tab and no screen reader finds them. Lost too: all of them back in one frame, for the hand would wait 1.4 s for it.

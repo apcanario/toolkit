@@ -11,6 +11,15 @@ TK-50 · 2026-12-29 · 18:12 to 22:46 UTC · 4 h 34 min
 - **About 25 more red tests of the night** had other causes than time: handles, stage, signature, page strip, compare and doors had not run in WebKit before. The six that ask for a finger get one there now, by the rules of the browser (`ui/tests/finger.ts`), and none is left out.
 - **The limits of TK-46 go back where they can:** a question waits 10 s and not 15, the tests of the instruments have 90 s and not 240. A test keeps its 90 s, and `lib-front-seeds` gets 180. One question about ten still frames keeps 15 s. Three measures are wider in WebKit alone, each with its reason beside it. The night has three workers and not two.
 
+## 2026-12-29 — AR-24.2: a component writes its own markup from words (no version)
+AR-24.2 · 2026-12-29 · 22:38 to 23:22 UTC · 44 min
+- **`make(words)` of `dialog`, `combobox` and `breadcrumbs`** gives an element that the app puts into its page: a question from a title, a text and two buttons, with no HTML in the page. It writes the markup of `ui/lib/parts/<name>.html` and no other one, so each theme draws it as before.
+- **Why these two beside `dialog`:** both have the one markup already, and in both the words of an app are a few of many lines. `combobox` has a list with an element for each answer, a field that is not seen with the value, and words that wait. `breadcrumbs` has an element for each page, and a list and a button that belong together by an id. Both also show what comes from people, as the names of customers, and `breadcrumbs` has addresses.
+- **What a person wrote never becomes code.** `ui/lib/markup.js` makes elements by their names and puts words in as text; it reads no HTML. An address that would run a script (`javascript:`, `data:`) is left out, and its words stay. A test puts seven texts with markup and script into each word and value, and eleven bad addresses into the links.
+- **The types come from the contract,** as in AR-24.1. `node ui/check.mjs` is red when the words in the code, in the types and in the text of the contract differ; four planted faults more in `ui/tests/types-kit.spec.ts`.
+- **A page of today works as before:** no style sheet, no markup and no theme changed. In 14 themes at 390, 1024 and 1440 px the page from words and the page by hand have the same picture; where one differs it is by 1 of 255 at a round corner, and the same page opened two times has that too. That was looked at one time, in the browser of the session. The browser of GitHub drew one picture of 12 by up to 15 of 255 another way, so the test compares each box, word and style there, with no tolerance, in two themes.
+- `tabs`, `button` and `sheet` are left to AR-22.2.
+
 ## 2026-12-29 — AR-24.1: types for TypeScript, made from the contracts (no version)
 AR-24.1 · 2026-12-29 · 21:24 to 22:24 UTC · 1 h 0 min
 - **Each component has its types beside its script,** as `ui/lib/tabs.d.ts`: what `detail` of `partchange` has, and each function that a page calls. `core.d.ts` has `mount` and `sync`. An app builds in strict mode with no `allowJs`, and `tsc` marks a wrong name of a component, an event, a function or a value.

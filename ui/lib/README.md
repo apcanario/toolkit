@@ -306,6 +306,7 @@ Two more forms of `design/gallery.json`:
 | What | Where | Rule |
 |---|---|---|
 | the markup | `parts/<part>.html` | names alone (`data-part`, `data-el`), no class, no element that only carries a drawing. An app copies this one, in each look |
+| the markup from words | `make(words)` in `<part>.js` | `dialog`, `combobox` and `breadcrumbs` have it. It writes the markup of `parts/<part>.html` and no other one, with `node()` of `markup.js`: words are text, and an address goes through `address()`. The words that it takes stand in the first line of the function, in `calls` and in `types.names` of the contract: `node ui/check.mjs` holds the first and the last together, and asks only that each name stands somewhere in `calls`; `ui/tests/lib-own-markup.spec.ts` the markup. No other function makes the element of a component |
 | the layout | `<part>.css` | where things stand, in `:where()`, as before |
 | the default drawing and each state | `draw/<part>.css` | made of the names `--a-...`: no colour, no letters in px. Spaces too, for they are numbers times `--a-unit` |
 | the names | `draw/names.css` | each with a value for a look that says nothing. `ui/test_base.py`: each name is used |
