@@ -26,7 +26,7 @@
     "ArrowLeft, ArrowRight, ArrowUp, ArrowDown": "scroll the box that has the focus (native)"
   },
   "rule": "the text is never changed: no element is made in it, and a word is marked with a range of the CSS Custom Highlight API, by one of five kinds: comment, string, number, keyword, name. The numbers are drawn from an attribute, so no one copies, finds or hears them. A code of more than 200,000 letters stays plain. With no script, or in a browser with no such API, it is plain and reads as before",
-  "sets": ["data-lines on the element numbers", "ranges in CSS.highlights, under the names a-code-<kind>"],
+  "sets": ["data-lines on the element numbers", "ranges in CSS.highlights, under the names a-source-<kind>"],
   "controlled": "nothing to draw",
   "front_draws": [
     "a ground for the box, and each kind of word at 4.5:1 or more on it",

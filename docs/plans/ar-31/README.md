@@ -24,7 +24,7 @@ A piece of code that a person reads and copies. The second slice of AR-24.9 (`do
 
 ## The names
 
-`--a-code-ground`, `--a-code-ink`, `--a-code-comment`, `--a-code-string`, `--a-code-number`, `--a-code-keyword`, `--a-code-name`, `--a-code-edge`, `--a-code-edge-line`, `--a-font-code`, `--a-size-code`. Their defaults are in `ui/lib/draw/names.css`.
+`--a-source-ground`, `--a-source-ink`, `--a-source-comment`, `--a-source-string`, `--a-source-number`, `--a-source-keyword`, `--a-source-name`, `--a-source-edge`, `--a-source-edge-line`, `--a-font-source`, `--a-size-source`. Their defaults are in `ui/lib/draw/names.css`.
 
 ## Pictures
 

@@ -303,10 +303,10 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
   --a-busy: 2.4s ease;
 }
 :where(:root, [data-mode], [data-size]) {
-  --a-font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --a-size-code: 14px;
-  --a-code-ground: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); --a-code-ink: var(--a-ink); --a-code-edge: var(--a-ink); --a-code-edge-line: 3px;
-  --a-code-comment: color-mix(in srgb, var(--a-code-ink) 72%, var(--a-code-ground)); --a-code-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-code-ink)); --a-code-name: var(--a-code-keyword);
-  --a-code-string: color-mix(in srgb, var(--a-code-keyword) 45%, var(--a-code-ink)); --a-code-number: var(--a-code-string);
+  --a-font-source: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --a-size-source: 14px;
+  --a-source-ground: color-mix(in srgb, var(--a-ink) 5%, var(--a-over)); --a-source-ink: var(--a-ink); --a-source-edge: var(--a-ink); --a-source-edge-line: 3px;
+  --a-source-comment: color-mix(in srgb, var(--a-source-ink) 72%, var(--a-source-ground)); --a-source-keyword: color-mix(in srgb, var(--a-accent) 60%, var(--a-source-ink)); --a-source-name: var(--a-source-keyword);
+  --a-source-string: color-mix(in srgb, var(--a-source-keyword) 45%, var(--a-source-ink)); --a-source-number: var(--a-source-string);
 }
 :root:root :where([data-part="button"]):where(:not([class])) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--button-move, background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 :root:root :where([data-part="button"][data-kind="main"]):where(:not([class])) { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
@@ -957,23 +957,23 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]:is([aria-checked="true"], [aria-pressed="true"]):not(:focus-visible)):where(:not([class])) { outline: 2px solid Highlight; outline-offset: -4px; }
 :root:root :where([data-part="choice"]:not([data-part="gallery"] > *) > [data-el="item"]):where(:not([class]))::after, :root:root :where([data-part="choice"]:not([data-part="gallery"] > *)[data-many] > [data-el="item"][aria-pressed="true"]):where(:not([class]))::before { forced-color-adjust: none; background: Highlight; }
 }
-:root:root :where([data-part="code-block"]):where(:not([class])) { border: solid var(--a-code-edge); border-width: 0; border-inline-start-width: var(--a-code-edge-line); border-radius: var(--a-corner-box); background: var(--a-code-ground); color: var(--a-code-ink); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
-:root:root :where([data-part="code-block"] > [data-el="name"]):where(:not([class])) { padding: var(--pad) var(--pad) 0; font: 400 var(--a-size-small)/1.4 var(--a-font-data); color: var(--a-code-comment); overflow-wrap: anywhere; }
-:root:root :where([data-part="code-block"] > [data-el="box"]):where(:not([class])) { padding: var(--pad) 0; border: 0; border-radius: inherit; background: none; color: inherit; font: 400 var(--a-size-code)/1.6 var(--a-font-code); font-variant-ligatures: none; letter-spacing: 0; text-transform: none; tab-size: 2; }
+:root:root :where([data-part="code-block"]):where(:not([class])) { border: solid var(--a-source-edge); border-width: 0; border-inline-start-width: var(--a-source-edge-line); border-radius: var(--a-corner-box); background: var(--a-source-ground); color: var(--a-source-ink); --pad: calc((16 - 6 * var(--a-dense)) * var(--a-unit)); }
+:root:root :where([data-part="code-block"] > [data-el="name"]):where(:not([class])) { padding: var(--pad) var(--pad) 0; font: 400 var(--a-size-small)/1.4 var(--a-font-data); color: var(--a-source-comment); overflow-wrap: anywhere; }
+:root:root :where([data-part="code-block"] > [data-el="box"]):where(:not([class])) { padding: var(--pad) 0; border: 0; border-radius: inherit; background: none; color: inherit; font: 400 var(--a-size-source)/1.6 var(--a-font-source); font-variant-ligatures: none; letter-spacing: 0; text-transform: none; tab-size: 2; }
 :root:root :where([data-part="code-block"] > [data-el="box"]:focus-visible):where(:not([class])) { outline: 2px solid var(--a-focus); outline-offset: -2px; }
 :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class])) { padding: 0 var(--pad); font: inherit; background: none; }
-:root:root :where([data-part="code-block"] [data-el="numbers"]):where(:not([class])) { padding: 0 var(--pad); background: var(--a-code-ground); color: var(--a-code-comment); box-shadow: inset calc(-1 * var(--a-hair)) 0 0 var(--a-line); }
+:root:root :where([data-part="code-block"] [data-el="numbers"]):where(:not([class])) { padding: 0 var(--pad); background: var(--a-source-ground); color: var(--a-source-comment); box-shadow: inset calc(-1 * var(--a-hair)) 0 0 var(--a-line); }
 :root:root :where([data-part="code-block"] [data-el="numbers"]):where(:not([class]))::before { content: attr(data-lines); }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-comment) { color: var(--a-code-comment); }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-string) { color: var(--a-code-string); }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-number) { color: var(--a-code-number); }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-keyword) { color: var(--a-code-keyword); }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-name) { color: var(--a-code-name); }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-comment) { color: var(--a-source-comment); }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-string) { color: var(--a-source-string); }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-number) { color: var(--a-source-number); }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-keyword) { color: var(--a-source-keyword); }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-name) { color: var(--a-source-name); }
 @media (forced-colors: active) {
 :root:root :where([data-part="code-block"]):where(:not([class])) { background: Canvas; color: CanvasText; border-color: CanvasText; }
 :root:root :where([data-part="code-block"] > [data-el="name"]):where(:not([class])), :root:root :where([data-part="code-block"] [data-el="numbers"]):where(:not([class])) { color: CanvasText; }
 :root:root :where([data-part="code-block"] [data-el="numbers"]):where(:not([class])) { background: Canvas; }
-:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-comment), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-string), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-number), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-keyword), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-code-name) { color: CanvasText; }
+:root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-comment), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-string), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-number), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-keyword), :root:root :where([data-part="code-block"] [data-el="text"]):where(:not([class]))::highlight(a-source-name) { color: CanvasText; }
 }
 :root:root :where([data-part="combobox"] > [data-el="label"]):where(:not([class])) { margin-bottom: 5px; }
 :root:root :where([data-part="combobox"] > [data-el="input"]):where(:not([class])) { padding-inline-end: calc(40px - 10px * var(--a-dense)); }
@@ -4012,7 +4012,7 @@ button, summary { font: inherit; color: inherit; background: none; border: 0; bo
 :root:root:root :where([data-part="sheet"]:not([data-el="view"])):where(:not([class])) { --a-sheet-from: 102% 0; inset: 0 0 0 auto; width: min(520px, 44vw); height: 100%; max-height: none; margin: 0; border-width: 0; border-inline-start: 1px solid var(--fg); }
 :root:root:root :where([data-part="sheet"]:not([data-el="view"]):dir(rtl)):where(:not([class])) { --a-sheet-from: -102% 0; inset: 0 auto 0 0; }
 }
-:where(:root, [data-mode], [data-size]) { --a-code-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-code-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-code: var(--mono); }
+:where(:root, [data-mode], [data-size]) { --a-source-ground: color-mix(in srgb, var(--fg) 4%, var(--bg)); --a-source-keyword: color-mix(in srgb, var(--red) 82%, var(--fg)); --a-font-source: var(--mono); }
 
 /* The page itself, from roles.json. */
 body { margin: 0; background: var(--bg); color: var(--fg); font: var(--w-text) var(--t-text)/1.4 var(--sans); }

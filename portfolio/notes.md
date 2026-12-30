@@ -1216,6 +1216,6 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Changed:** one new component, `code-block`, drawn in rcl, esc, portfolio and grv. `ui/lib/code-block.js`, `ui/lib/code-words.js`, `ui/lib/draw/code-block.css`.
 - **Decision:** a word is a range of the CSS Custom Highlight API, and the text node of the app is not touched. Lost: a `span` for each word (the library makes no element, and a framework would find other nodes than its own). One loud colour and a tone of it; a colour for each kind lost.
 - **Numbers:** 15 tests in the browser and 7 of the reader, 15 planted faults (`docs/plans/ar-18/faults-ar31.mjs`, `ui/each/code-block.json`).
-- **Went wrong:** with no drawing, the margin of a `figure` made the page 40 px wider than the screen; a test of the swipe found it. In grv the orange had 3.94:1 on its dark window, and is mixed with the ink now.
+- **Went wrong:** with no drawing, the margin of a `figure` made the page 40 px wider than the screen; a test of the swipe found it. The first names of the colours, `--a-code-...`, were those of the QR code: its decoder test failed in three themes; they are `--a-source-...` now, and a test holds that a name is given one time. In grv the orange had 3.94:1 on its dark window, and is mixed with the ink now.
 - **Picture:** `docs/plans/ar-31/1440.jpg`
 

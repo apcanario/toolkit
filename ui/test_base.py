@@ -63,6 +63,11 @@ class Themes(unittest.TestCase):
             if said:
                 print(f"{f.parent.name}: {len(said)} with a reason")
 
+    def test_a_name_of_the_base_is_given_one_time(self):
+        # two rows that take one name: the later value wins, and the part of the first one is drawn wrong (AR-31: the QR code and the coloured code)
+        names = [p for head, body, _ in flat((DRAW / "names.css").read_text("utf-8")) if head == ":root" for p, _ in pairs(body)]
+        self.assertEqual(sorted({p for p in names if names.count(p) > 1}), [])
+
     def test_the_check_finds_a_layout(self):
         for css in ('[data-part="tag"] { padding: 4px; }', '@media (hover: hover) { [data-part="tag"]:hover { display: block; } }', '/* layout: no */ [data-part="tag"] { gap: 1px; }', '[data-part="tag"]::before, [data-part="tag"] { width: 1px; }', '[data-part="count"] { --high: 40px; }', '[data-part="tag"] { & > [data-el="words"] { padding: 9px; } }'):
             self.assertEqual(len(laid_out(css)[0]), 1, css)

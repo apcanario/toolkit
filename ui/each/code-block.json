@@ -1,7 +1,7 @@
 {
   "word": "Code block",
-  "height": 300,
-  "tile": 300,
+  "height": 320,
+  "tile": 320,
   "states": "rest focus dense|numbers",
   "takes": { "box": ["focus"] },
   "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
@@ -12,6 +12,6 @@
     } },
   "planted": [
     ["a code block", ["code-block"], [], []],
-    ["code block: words by kind that one cannot read", ["code-block"], [["theme.css", null, "[data-part=\"code-block\"] { --a-code-keyword: #bbb; --a-code-name: #bbb; }"]], ["contrast / code-block / kinds"]]
+    ["code block: words by kind that one cannot read", ["code-block"], [["theme.css", null, "[data-part=\"code-block\"] { --a-source-keyword: #bbb; --a-source-name: #bbb; }"]], ["contrast / code-block / kinds"]]
   ]
 }

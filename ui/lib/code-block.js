@@ -13,8 +13,8 @@ function clear(el) {
   drawn.delete(el);
 }
 
-/** One highlight for each kind and for all parts: its name is `a-code-<kind>`, and the drawing gives it the colour. */
-const highlightOf = kind => { const name = `a-code-${kind}`; if (!CSS.highlights.has(name)) CSS.highlights.set(name, new Highlight()); return CSS.highlights.get(name); };
+/** One highlight for each kind and for all parts: its name is `a-source-<kind>`, and the drawing gives it the colour. */
+const highlightOf = kind => { const name = `a-source-${kind}`; if (!CSS.highlights.has(name)) CSS.highlights.set(name, new Highlight()); return CSS.highlights.get(name); };
 
 function paint(el) {
   clear(el);

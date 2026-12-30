@@ -8,7 +8,7 @@ const TEXT = /<code data-el="text">([\s\S]*?)<\/code>/.exec(BARE)![1]!.replaceAl
 const LONG = `const a = '${'x'.repeat(300)}';\n`;
 const block = (language: string, code: string, more = '') => `<figure data-part="code-block" data-el="code-block" data-language="${language}"${more}><pre data-el="box" tabindex="0" role="group" aria-label="Code"><span data-el="numbers" aria-hidden="true"></span><code data-el="text">${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</code></pre></figure>`;
 /** The marked words, by kind, in the order of the text. */
-const marked = (page: Page) => page.evaluate(() => [...(CSS as any).highlights].flatMap(([name, all]: [string, Set<Range>]) => [...all].map(r => ({ kind: name.replace('a-code-', ''), words: r.toString(), before: (() => { const code = (r.startContainer as Node).parentElement!.closest('[data-el="text"]')!, all = new Range(); all.setStart(code, 0); all.setEnd(r.startContainer, r.startOffset); return all.toString().length; })() }))).sort((a, b) => a.before - b.before).map(w => `${w.kind} ${w.words}`));
+const marked = (page: Page) => page.evaluate(() => [...(CSS as any).highlights].flatMap(([name, all]: [string, Set<Range>]) => [...all].map(r => ({ kind: name.replace('a-source-', ''), words: r.toString(), before: (() => { const code = (r.startContainer as Node).parentElement!.closest('[data-el="text"]')!, all = new Range(); all.setStart(code, 0); all.setEnd(r.startContainer, r.startOffset); return all.toString().length; })() }))).sort((a, b) => a.before - b.before).map(w => `${w.kind} ${w.words}`));
 const text = (page: Page) => page.evaluate(() => (window as any).one('[data-el="text"]').textContent as string);
 const elements = (page: Page) => page.evaluate(() => (window as any).one('[data-el="text"]').querySelectorAll('*').length as number);
 
@@ -111,8 +111,8 @@ test('in forced colours each kind of word is in the ink of the page', async ({ p
   await open(page, block('js', 'return 1; // x', ' data-numbers'));
   // the drawing comes over the network of the test, so a planted fault is in it
   for (const file of ['names', 'code-block']) await page.addStyleTag({ url: `http://desk.test/draw/${file}.css` });
-  await page.addStyleTag({ content: ':root { --a-code-keyword: rgb(200, 0, 0); --a-code-comment: rgb(0, 100, 0); }' });
-  const inks = await page.evaluate(() => { const code = document.querySelector('[data-el="text"]')!, plain = getComputedStyle(code).color; return ['keyword', 'comment', 'number'].map(k => getComputedStyle(code, `::highlight(a-code-${k})`).color === plain); });
+  await page.addStyleTag({ content: ':root { --a-source-keyword: rgb(200, 0, 0); --a-source-comment: rgb(0, 100, 0); }' });
+  const inks = await page.evaluate(() => { const code = document.querySelector('[data-el="text"]')!, plain = getComputedStyle(code).color; return ['keyword', 'comment', 'number'].map(k => getComputedStyle(code, `::highlight(a-source-${k})`).color === plain); });
   expect(inks).toEqual([true, true, true]);
 });
 test('axe finds nothing, and a screen reader hears the name of the box', async ({ page }) => {

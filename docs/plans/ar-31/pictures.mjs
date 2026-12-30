@@ -36,7 +36,7 @@ const ratios = page => page.evaluate(() => {
   for (const part of document.querySelectorAll('[data-part="code-block"]')) {
     const ground = getComputedStyle(part).backgroundColor, page = getComputedStyle(document.body).backgroundColor, under = rgb(page, ground);
     for (const kind of ['ink', 'comment', 'string', 'number', 'keyword', 'name']) {
-      const probe = part.appendChild(document.createElement('i')); probe.style.color = `var(--a-code-${kind})`;
+      const probe = part.appendChild(document.createElement('i')); probe.style.color = `var(--a-source-${kind})`;
       const [a, b] = [light(rgb(getComputedStyle(probe).color)), light(under)].sort((x, y) => y - x); probe.remove();
       out.push({ kind, ratio: (a + .05) / (b + .05) });
     }

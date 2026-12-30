@@ -8,7 +8,7 @@ export default ({ cell }) => (cell.querySelector('[data-part="code-block"]').set
     const under = light(rgb(getComputedStyle(part).backgroundColor));
     return ['ink', 'comment', 'string', 'number', 'keyword', 'name'].map(kind => {
       const probe = part.appendChild(document.createElement('i'));
-      probe.style.color = `var(--a-code-${kind})`;
+      probe.style.color = `var(--a-source-${kind})`;
       const [a, b] = [light(rgb(getComputedStyle(probe).color)), under].sort((x, y) => y - x);
       probe.remove();
       return { kind, ratio: (a + .05) / (b + .05) };
