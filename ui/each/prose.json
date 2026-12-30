@@ -1,5 +1,6 @@
 {
   "word": "Text",
+  "tile": 400,
   "height": 420,
   "states": "rest dense|a link",
   "undrawn": [
