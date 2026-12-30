@@ -236,14 +236,16 @@ test('the parts of the board are cut by their time, and a file that nobody measu
   assert.deepEqual(byFile(tests(log)), { 'b.spec.ts': [1, .5], 'lib-a.spec.ts': [2, 1.5] });
 });
 
-test('the planted faults stand in four jobs: one half of those of the desktop parts in ui, the other half and all others in six parts in three units jobs', () => {
+test('the planted faults stand in five jobs: one half of those of the desktop parts in ui, the other half and all others in six parts in units jobs and in the job design', () => {
   const calls = ['ui/tests', 'verify/tests'].flatMap(dir => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => f.endsWith('.spec.ts')).flatMap(f => [...readFileSync(new URL(`../${dir}/${f}`, import.meta.url), 'utf8').matchAll(/^(?:plantDesk\(\d\)|sideBySide\((?:PLANTED, name => `planted: \$\{name\}`, async|Object\.values\(EACH\)))/gm)].map(m => `${dir}/${f} ${m[0].slice(0, 24)}`)));
   assert.deepEqual(calls.sort(), ['ui/tests/front-check.spec.ts plantDesk(0)', 'ui/tests/planted.spec.ts plantDesk(1)', 'ui/tests/planted.spec.ts sideBySide(Object.values', 'ui/tests/planted.spec.ts sideBySide(PLANTED, name']);
   assert.match(readFileSync(new URL('tests/front-check/desk.ts', import.meta.url), 'utf8'), /DESK\.filter\(\(_, i\) => i % 2 === n\)/);
   // the job runs each test_*.py of ui/, that one starts the config, and the config has this file and no other
   const jobs = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.match(jobs, /folders: \[[^\]]*[,[] ?ui drift release[,\]]/); assert.match(jobs, /folders: \[[^\]]*[,[] ?template[,\]]/); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
-  const taken = ['test_planted.py', '../gate/test_planted_gate.py', '../template/test_planted_template.py'].flatMap(file => { const text = readFileSync(new URL(file, import.meta.url), 'utf8'); assert.ok(text.includes('["npx", "playwright", "test", "-c", "planted.config.ts", f"--shard={part}/6"]'), file); return text.match(/for part in \(([\d, ]+)\):/)[1].split(',').filter(Boolean).map(Number); });
+  assert.match(jobs, /folders: \[[^\]]*[,[] ?ui drift release[,\]]/); assert.match(jobs, /[,[] ?design[,\]]/); assert.match(jobs, /cd verify && npx playwright test/); assert.match(jobs, /discover -s "\$dir" -p 'test_\*\.py'/);
+  const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
+  const taken = ['test_planted.py', '../gate/test_planted_gate.py', '../design/test_planted_design.py'].flatMap(file => { assert.ok(read(file).includes('["npx", "playwright", "test", "-c", "planted.config.ts", f"--shard={part}/6"]'), file); return read(file).match(/for part in \(([\d, ]+)\):/)[1].split(',').filter(Boolean).map(Number); });
+  taken.push(...[...read('../verify/tests/looks.spec.ts').matchAll(/\['playwright', 'test', '-c', 'planted\.config\.ts', '--shard=(\d)\/6'\]/g)].map(m => +m[1]));
   assert.deepEqual(taken.sort(), [1, 2, 3, 4, 5, 6], 'each part of the planted faults runs in one job');
   assert.ok(readFileSync(new URL('planted.config.ts', import.meta.url), 'utf8').includes('testMatch: /\\/planted\\.spec\\.ts$/'));
 });

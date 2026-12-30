@@ -1,5 +1,5 @@
 // front-check.mjs with planted faults: one fault for each rule, those that a component has in its own file (ui/each/<name>.json, "planted"), and the second half of those in the parts of a desktop app (front-check/desk.ts). The rest of the check: front-check.spec.ts, in the job `ui`.
-// They run in six parts in three `units` jobs, by planted.config.ts and a test_planted*.py in ui/, gate/ and template/, for no job has room for all (docs/plans/tk-64/README.md). A pull request runs those of the components that it reaches (touched.mjs), and main all.
+// They run in six parts, by planted.config.ts, a test_planted*.py in ui/, gate/ and design/ and verify/tests/looks.spec.ts, for no job has room for all (docs/plans/tk-64/README.md). A pull request runs those of the components that it reaches (touched.mjs), and main all.
 import { expect } from '@playwright/test';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
