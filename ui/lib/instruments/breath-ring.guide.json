@@ -19,16 +19,20 @@
     {
       "say": "the breath is a quiet sign beside the main thing, and nobody must follow it",
       "seen": "esc engine/main.js: breathe(), at 070c8f4"
+    },
+    {
+      "say": "one amount stands in the ring while the breath goes on, as the time that is over",
+      "seen": "docs/plans/tk-66/README.md, the table \"What there was\": a level in the ring"
     }
   ],
   "not_when": [
     {
       "say": "it shows how much of a task is done",
       "instead": "none",
-      "why": "a ring that goes back and forth says a rhythm, not an amount; the native progress element says an amount"
+      "why": "a ring that goes back and forth says a rhythm. Its level is for an amount beside a breath; the native progress element says an amount alone"
     },
     {
-      "say": "it shows a level of sound",
+      "say": "it shows a level of sound that jumps",
       "instead": "meter",
       "why": "a meter holds a peak and is never said aloud"
     },
@@ -48,7 +52,8 @@
     "the words of the phases, in the form of a command: \"in\", \"hold\", \"out\"",
     "the line under the ring",
     "what a tap on the ring does, and its name",
-    "a vibration at a new phase, if it wants one"
+    "a vibration at a new phase, if it wants one",
+    "for a level: an element before the ring with a name, and the amount from 0 to 1 with the clock"
   ],
   "words": [
     "one or two words for a phase",
@@ -69,6 +74,12 @@
       "why": "no word and no touch: it is beside the main thing"
     },
     {
+      "name": "the time that is over, as a level",
+      "good": true,
+      "markup": "breath-ring.level.html",
+      "why": "it stands still while the ring moves, and no line of it goes through the words"
+    },
+    {
       "name": "a ring as a loading sign",
       "good": false,
       "markup": "breath-ring.bad-progress.html",
@@ -78,7 +89,8 @@
   "access": [
     "the word is a live region: a screen reader says each new phase, and waits for what it says now",
     "the ring moves also for a person who wants less motion: the move is the message, it is slow, and it is one thing in one place",
-    "the halo says nothing to a screen reader"
+    "the halo says nothing to a screen reader",
+    "the level is heard as a meter with its name when a person comes to it, and no change of it is said"
   ],
   "limits": [
     "one app has it: esc",

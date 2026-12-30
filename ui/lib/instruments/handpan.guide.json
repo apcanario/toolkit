@@ -24,7 +24,8 @@
   "words": ["a field has the name of its note and its octave: they are what a screen reader says", "no word in a field other than its name"],
   "examples": [
     { "name": "nine notes with a tone for each", "good": true, "markup": "handpan.sound.html", "why": "the bare markup and some lines that make a tone: it sounds when it is copied" },
-    { "name": "a number pad made of a handpan", "good": false, "markup": "handpan.bad-numbers.html", "why": "round buttons with digits are not a handpan: a form wants a field" }
+    { "name": "a number pad made of a handpan", "good": false, "markup": "handpan.bad-numbers.html", "why": "round buttons with digits are not a handpan: a form wants a field" },
+    { "name": "the plate itself is the hit", "good": true, "markup": "handpan.plate.html", "why": "all of the field is lit to its edge and goes back, so a finger sees what it touched: data-hit-as=\"plate\" on the component" }
   ],
   "access": [
     "each field is a native button with its note as its name, so a switch or a screen reader can play it",
