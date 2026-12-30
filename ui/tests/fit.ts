@@ -60,7 +60,7 @@ export function misfits(within = 'body') {
   }
   /** The letters themselves, and not the room that a font keeps over and under them: a tall face with a low line has rows whose rooms meet and whose letters do not. */
   const pen = document.createElement('canvas').getContext('2d')!;
-  const ink = (e: Element, r: Box) => { const s = getComputedStyle(e); pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const m = pen.measureText('Hg'), line = r.top + m.fontBoundingBoxAscent; return { ...r, top: Math.max(r.top, line - m.actualBoundingBoxAscent), bottom: Math.min(r.bottom, line + m.actualBoundingBoxDescent) }; };
+  const ink = (e: Element, r: Box) => { const s = getComputedStyle(e); pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const m = pen.measureText('Hg'), line = r.top + m.fontBoundingBoxAscent; return { left: r.left, right: r.right /* a DOMRect gives nothing to a spread */, top: Math.max(r.top, line - m.actualBoundingBoxAscent), bottom: Math.min(r.bottom, line + m.actualBoundingBoxDescent) }; };
   for (const one of words) one.all = one.all.map(r => ink(one.e, r));
   words.forEach((a, i) => { for (const b of words.slice(i + 1)) if (a.all.some(p => b.all.some(q => { const m = meet(p, q); return m.right - m.left > 1 && m.bottom - m.top > 1; }))) found.push(`over its neighbour: ${named(a.e)} and ${named(b.e)}`); });
 
