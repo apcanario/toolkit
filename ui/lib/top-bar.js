@@ -63,7 +63,7 @@ function watch(el) {
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
   // an app that draws its pages itself says with aria-current alone that another one is the current one
-  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { if (asks) fit(one); tell(one); } });
+  marks ??= new MutationObserver(records => { const asks = records.some(r => r.attributeName === 'data-menu'); for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) { for (const { target } of records) if (asks && target.matches('[data-el="fold"]:not([data-menu])') && one.contains(target)) put(target, false); if (asks) fit(one); tell(one); } });
   if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }

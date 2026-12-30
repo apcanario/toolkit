@@ -37,10 +37,10 @@ for (const theme of THEMES) test(`${theme}: no text is cut or over its box, 8 px
       const there = await nav.locator('a').evaluateAll(all => all.filter(a => a.checkVisibility()).map(a => a.getAttribute('href'))); expect(there, `${place}: all places`).toEqual(['#today', '#invoices', '#customers', '#month', '#customer', '#sales', '#stock', '#staff']);
       await fits(page, `${place}, the menu`, '#main-menu'); await page.keyboard.press('Escape'); await expect(nav).toBeHidden(); await expect(menu).toBeFocused();
       // each long text, brought into view by a finger, is there between what stays: in full at once; with longer words the names take more room, and both ends of a line can be reached
-      const under = await page.evaluate(() => { const box = document.querySelector('[data-part="table"]')!; return [...document.querySelectorAll('td[data-long]')].filter(c => c.checkVisibility()).map(cell => {
+      const under = await page.evaluate(() => { const box = document.querySelector('[data-part="table"]')!, all = [...document.querySelectorAll('td[data-long]')].filter(c => c.checkVisibility()).map(cell => {
         const row = cell.parentElement!, words = document.createRange(); words.selectNodeContents(cell); const r = () => words.getBoundingClientRect(), from = row.querySelector('th')!.getBoundingClientRect().right, to = row.querySelector('[data-act]')!.getBoundingClientRect().left;
         box.scrollLeft += r().left - from - 1; const start = Math.max(0, from - r().left), once = Math.max(0, r().right - to); box.scrollLeft += once; return { start: Math.round(start), once: Math.round(once), end: Math.round(Math.max(0, r().right - to)) };
-      }); });
+      }); box.scrollLeft = 0; return all; });
       expect(under.length, place).toBe(8); for (const { start, once, end } of under) expect([start, long ? 0 : once, end], `${place}: px of a long text that stay under the names or the buttons`).toEqual([0, 0, 0]);
     } else {
       expect(await ways(page), place).toHaveLength(3); expect(await page.locator('#main-menu [data-over]').isVisible(), `${place}: the places of the bar are not in the menu too`).toBe(false);
