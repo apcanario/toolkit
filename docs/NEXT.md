@@ -1,5 +1,9 @@
 # Next
 
+**The Minto Pyramid Principle in each repo (2026-12-30, step MP-1):** the rule for text is in the template and in `AGENTS.md`, and `drift/` asks each repo for it. No version.
+- **Waits for Pedro:** the merge, and the merge of the small pull request in each other repo. The list is in the pull request of this row.
+- **Next, for the config of `drift/`:** the standard router text takes rule 9 of `template/files/AGENTS.md.jinja`, word for word; until then the page of `drift/` says that the two differ. A repo that stays without the rule gets `text = "<reason>"` under `[repo.on_purpose]`.
+
 **What esc still lacked (2026-12-30, step TK-66):** a value in `row`, a level in `breath-ring`, the plate as the hit of `handpan`, pictures in `choice`. `docs/plans/tk-66/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/tk-66/before-after.jpg`, `390.jpg` and `1440.jpg`, and the merge.
 - **For esc:** the markup is in `row.settings.html`, `breath-ring.level.html`, `handpan.plate.html` and `choice.pictures.html`. The app was not read here: if its level is another thing than an amount from 0 to 100, say so before it takes the part.

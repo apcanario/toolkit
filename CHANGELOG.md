@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — MP-1: the Minto Pyramid Principle in each repo (no version)
+MP-1 · 2026-12-30 · 13:29 to 15:12 UTC · 17 min, and 1 h 26 min parked
+- **The rule:** all text for Pedro has the main point first, then at most three points, then the proof under each. It is rule 9 of the router text in `template/files/AGENTS.md.jinja` and a line of its own in `AGENTS.md` here, so a new product has it from the start.
+- **`drift/` asks each repo for it,** word for word, in the router text or as a line of its own, also a repo with `waits`. `--fix` adds it; in a repo with `waits` it adds only that, and no router text or `CLAUDE.md`. A repo that must not have it stands in the config: `text = "<reason>"` under `[repo.on_purpose]`.
+
 ## 2026-12-30 — TK-66: a value in a row, a level in the breath ring, a plate as the hit, pictures in a choice (no version)
 TK-66 · 2026-12-30 · 13:42 to 14:51 UTC · 69 min
 - **`row`:** `data-el="value"` in the button of a row is what a setting is now. With `aria-haspopup` it has a sign after it; `aria-expanded` gives it a ground while its place is open.
