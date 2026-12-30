@@ -78,7 +78,9 @@ for f in <toolkit>/ui/lib/draw/*.css; do n=$(basename $f .css); rm -f my-look/ma
 rm -f my-look/markup/text-field.html my-look/markup/typed-fields.html my-look/markup/fixed-fields.html my-look/markup/form-buttons.html
 ```
 
-What is left in `markup/` and `instruments/` you draw as in level 2. For the others you have four things:
+What is left in `markup/` and `instruments/` you draw as in level 2, in `components.css` and on `:host`. `theme.css` is another thing: it is for the page of an app, so its names stand on `:root`. The first run of the check, with your names alone, still finds some faults in `history`, `huge-table`, `switch-field`, `time-field` and `top-bar`: they are small, and a rule of yours repairs each.
+
+For the components of the library you have four things:
 
 | You want | You write | Where |
 |---|---|---|
@@ -95,7 +97,7 @@ A sheet with a title of 120 px, rings that turn slowly behind it, and a main key
 :root {
   --a-ground: var(--ground); --a-ink: var(--text); --a-font: var(--face); --a-accent: var(--accent); --a-on-accent: var(--ground);
   /* the title, and where its key stands: under it */
-  --a-size-sheet: clamp(52px, 15vw, 120px); --a-leading-head: .9; --a-sheet-wide: 760px; --a-sheet-plan: var(--a-plan-stack);
+  --a-size-sheet: clamp(52px, 15cqi, 120px); --a-leading-head: .9; --a-sheet-wide: 760px; --a-sheet-plan: var(--a-plan-stack);
   /* the main key */
   --a-main-wide: 100%; --a-main-high: 88px; --a-size-main: 28px; --a-corner-main: 0px; --a-main-spread: space-between; --a-main-sign: "";
   /* these components get a place for art */
@@ -121,16 +123,20 @@ export default {
 };
 ```
 
+**Three things to know about the rules in `theme.css`.** `take.py` gives them all the same weight, over that of the library: so the last line wins, and not the longer selector. A `background` on a button is therefore there under a hand and a press too: write `--a-accent` or `--a-control` in its place, or write those states again. And a name of your own begins with `--a-` as well: `--a-dial`.
+
+**A large title** has its size in `cqi`, a part of the width of the box round it: in a small box it is smaller, and in an app with no such box it goes by the window. `vw` is as large in a small box as in a large one.
+
 ### The place for art
 
 `--a-art` stands at `:root` and is a list of components. A word is a component, and what stands behind it says which ones: `button[data-kind="main"]`. Each of them gets one element, `<i data-art>`, as its last child. The app writes nothing for it.
 
-- **It lies behind the words and over the ground,** as large as the component. `inset` makes it larger or smaller. It cuts what goes out of its own box, and `overflow: visible` lets it out. A sheet and a dialog cut at their edge.
-- **Nobody has to know of it.** A screen reader skips it, no key goes into it, and a press goes through it to what lies behind. No rule of yours can change that.
+- **It lies behind the words and over the ground,** as large as the component. `inset` makes it larger or smaller. It cuts what goes out of its own box, and `overflow: visible` lets it out. A sheet and a dialog cut at their edge. In a sheet it can stand in one place of the arrangement: `grid-area: title`.
+- **Nobody has to know of it.** A screen reader skips it, no key goes into it, and a press goes through it to what lies behind. No rule of yours can change that, nor that it takes no room.
 - **CSS is enough for most:** a background, `::before`, `::after`, an animation. The states of the component are there: `[data-part="switch"][aria-checked="true"] > [data-art]`. So are its values: a slider has `--at`, from 0 to 1.
 - **`draw.js` is one file that imports nothing.** Its default export has a function for each component: `sheet(place, part, { signal })`. Draw in `place`. Read `part`, and change nothing in it. Give back a function, and it is called when the state of the component changes. A loop of your own stops at `signal`, and asks `matchMedia('(prefers-reduced-motion: reduce)')` first. A drawing that breaks says so in the console, and the component works on.
 - **Who asked for less movement** gets your drawing with its CSS standing still. With forced colours it is gone.
-- **A `disclosure`** has it behind what opens, and a group of fields (`checkbox`, `radio`) under its name. `scenes` has none that one sees, for it is a canvas.
+- **A `disclosure`** has it behind what opens, and a group of fields (`checkbox`, `radio`) under its name. `scenes` has none that one sees, for it is a canvas, and the window of a `large-picture` has none.
 - **You change the CSS of a page that runs?** Call `sync(document)` after it.
 
 ### The names for a voice
@@ -138,11 +144,11 @@ export default {
 | Name | What it does | Without it |
 |---|---|---|
 | `--a-font-head`, `--a-weight-head`, `--a-leading-head` | the letters of each title | the letters of the text |
-| `--a-size-sheet`, `--a-size-head`, `--a-size-page`, `--a-size-error`, `--a-size-panel`, `--a-size-title` | how large: in a sheet; in a dialog, a panel and an empty place; at the head of a page; on an error page; in tabs; in smaller things | 30, 26, 34, up to 48, 26 and 21 px |
-| `--a-main-wide`, `--a-main-high`, `--a-corner-main`, `--a-main-pad` | the width, height, shape and air of the main button. In a row of tools it stays as wide as its words | as each button |
+| `--a-size-sheet`, `--a-size-head`, `--a-size-page`, `--a-size-error`, `--a-size-panel`, `--a-size-title` | how large: in a sheet; in a dialog, a panel and an empty place, and the small headings of `record-facts` and `history` too, so give a large one near: `[data-part="dialog"] { --a-size-head: 64px; }`; at the head of a page; on an error page; in tabs; in smaller things | 30, 26, 34, up to 48, 26 and 21 px |
+| `--a-main-wide`, `--a-main-high`, `--a-corner-main`, `--a-main-pad` | the width, height, shape and air of the main button. In a row of tools it stays as wide as its words. In a small box a high one is too much: `[data-part="form-steps"] { --a-main-high: 48px; --a-main-wide: auto; }` | as each button |
 | `--a-font-main`, `--a-size-main`, `--a-weight-main`, `--a-main-spread` | its letters; `space-between` puts the words at one end and the sign at the other | as each button, in the middle |
-| `--a-main-sign: "";`, `--a-sign-main`, `--a-main-sign-size`, `--a-main-sign-at` | a sign in it; its form, a `polygon()` or a `path()` for 16 px; its size; `-1` for before the words | no sign |
-| `--a-sheet-plan` | `var(--a-plan-line)`: the title with its key at the end of the line. `var(--a-plan-stack)`: the title over the full width, the key under it. `var(--a-plan-side)`: both in a column beside the rest, and on a phone as `stack` | `line` |
+| `--a-main-sign: "";`, `--a-sign-main`, `--a-main-sign-size`, `--a-main-sign-at` | a sign in it; its form, a `polygon()` or a `path()` for 16 px; its size; `-1` for before the words. It is the `::before` of the button; `::after` is free, but while the button works | no sign |
+| `--a-sheet-plan` | `var(--a-plan-line)`: the title with its key at the end of the line. `var(--a-plan-stack)`: the title over the full width, the key under it. `var(--a-plan-side)`: both in a column beside the rest, and on a phone as `stack`. A grid of your own with the names `title`, `close`, `body` and `last` works too | `line` |
 | `--a-head-way: column` | the same for a dialog and a side panel: the key under the title | `row` |
 | `--a-page-words: 100%` | at the head of a page the buttons stand under the name | beside it, where there is room |
 | `--a-keys-full: 1` | the keys at the foot of a dialog, a panel, a question and a tour stand under each other, each over the full width | beside each other |
@@ -151,7 +157,7 @@ export default {
 
 ```sh
 python3 <toolkit>/ui/theme_check.py my-look       # the rules that can break a component, in words. It reads the CSS alone
-node <toolkit>/ui/front-check.mjs my-look --all   # the same on the page, in pixels
+node <toolkit>/ui/front-check.mjs my-look --all   # the same on the page, in pixels. Its page with a picture of each fault comes with --all
 ```
 
 | It breaks | When | Who finds it |

@@ -1,6 +1,14 @@
 /* The whole of the library's CSS. No look: a rule is here only when a part does not work without it. :where() has no weight, so one class of a front end wins. */
 /* hidden-is-hidden: a front end's `display` must not show what the app hid */
 [hidden] { display: none !important; }
+/* art: the place that core.js puts into a part when the look asks for it (--a-art). It takes no room and no press, and stands behind the words. The look says how large it is, with inset, and what is in it */
+[data-art] { position: absolute !important; pointer-events: none !important; grid-area: auto !important; margin: 0; }
+:where([data-art]) { inset: 0; z-index: -1; display: block; overflow: clip; contain: layout style; }
+:where([data-part]:has(> [data-art])) { position: relative; isolation: isolate; }
+@media (prefers-reduced-motion: reduce) { [data-art], [data-art]::before, [data-art]::after, [data-art] *, [data-art] *::before, [data-art] *::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { [data-art] { display: none !important; } }
+/* main-wide: how wide a look makes the main button. A row of tools takes the name back, and an old markup in its cell too */
+:where([data-part="button"][data-kind="main"]) { width: var(--a-main-wide, auto); } :where([data-cell]) { --a-main-wide: auto; }
 /* scroll-lock: the page stays where it is behind a modal sheet. A page whose sheets are in a shadow root writes this rule itself. */
 :where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
 /* no-zoom: iOS zooms the page into a text field under 16 px */
