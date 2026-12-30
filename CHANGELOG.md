@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — AR-24.3: the components for React, made from the contracts (no version)
-AR-24.3 · 2026-12-30 · 09:14 to 10:24 UTC · 70 min
+AR-24.3 · 2026-12-30 · 09:14 to 11:26 UTC · 113 min, no work from 10:24 to 10:43
 - **162 components for React,** each with its types and an example on its page of the documentation. `node ui/react.mjs` writes them from the contract and the markup, and no hand does. `harmony-pad` has no component of its own: it is the markup of `touch-pad` with lanes, and `TouchPadLane` is there.
 - **One markup:** a component is one element of the markup, `Tabs` and `TabsTab`, and the script of the library does the rest. In a test all of them, drawn on a server and taken over in strict mode, give the markup of the page without React.
 - **Values and events:** `onPartchange` tells what a person does, the attribute writes the value, and the value of the app counts. Three new keys of `types` in a contract say it: `value`, `given` (data as a prop, `fill={...}`) and `tags`.
@@ -10,7 +10,7 @@ AR-24.3 · 2026-12-30 · 09:14 to 10:24 UTC · 70 min
 - **`ui/check.mjs` is red** when a contract, its markup and its React part differ, and when an element has no component. 16 planted faults, each found.
 - **`take.py --react`** brings them into `lib/react/`. React is needed there alone: a page without it loads nothing new.
 - **The library, for each page:** no script stops any more when a server without a document reads it, and a component whose file comes after `mount` is heard.
-- **After a blind review:** an app that answers with another value has that value; a box that comes into the page later has its data; a shadow root is let go; `onChange` hears a step also in a field that keeps its own value.
+- **After a blind review:** an app that answers with another value has that value; a box that comes into the page later has its data; a shadow root is let go; `onChange` hears a step also in a field that keeps its own value. The files of an `upload` stay when an app listens for `onChange`; `scenes` runs in strict mode too, and `off()` lets go of the window; a `bloom` that gets more lines and a higher value in one drawing has both.
 - **Documentation:** "Use in a framework" has React, Vue and Svelte. There are no components for Vue and Svelte.
 
 ## 2026-12-30 — AR-22.4: the last twelve shared components, and one line for each client (no version)
