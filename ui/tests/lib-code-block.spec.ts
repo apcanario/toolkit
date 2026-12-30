@@ -20,7 +20,7 @@ test.use({ viewport: { width: 390, height: 700 } });
 for (const shadow of [false, true]) test(`the words are marked by kind, and the text is that of the app${shadow ? ', in a shadow root' : ''}`, async ({ page }) => {
   await open(page, BARE, { shadow });
   const all = await marked(page);
-  for (const one of ['keyword export', 'keyword function', 'keyword return', 'string `Hello, ${name}`', "string 'Pedro'", 'comment // 1']) expect(all).toContain(one);
+  for (const one of ['keyword function', 'keyword return', 'string `Hi, ${n}`', "string 'Pedro'", 'comment // 1', 'comment // greet by name']) expect(all).toContain(one);
   expect(await text(page)).toBe(TEXT);
   expect(await elements(page), 'no element is made in the code').toBe(0);
 });
@@ -39,7 +39,7 @@ test('each line has its number, a last line break begins none, and nobody hears 
   await expect(page.locator('[data-el="numbers"]')).toHaveAttribute('data-lines', Array.from({ length: lines }, (_, i) => i + 1).join('\n'));
   await expect(page.locator('[data-el="numbers"]')).toHaveText('');
   const heard = await page.locator('[data-part="code-block"]').ariaSnapshot();
-  expect(heard).toContain('export function greet'); expect(heard).not.toMatch(/\b1 2 3\b/);
+  expect(heard).toContain('function hi'); expect(heard).not.toMatch(/\b1 2 3\b/);
 });
 test('with no data-numbers there are none', async ({ page }) => {
   await open(page, block('js', 'let a;'));
@@ -118,6 +118,6 @@ test('in forced colours each kind of word is in the ink of the page', async ({ p
 test('axe finds nothing, and a screen reader hears the name of the box', async ({ page }) => {
   await open(page, `<main><h1>Code</h1>${BARE}</main>`);
   expect((await new AxeBuilder({ page }).include('[data-part="copy"]').analyze()).violations).toEqual([]);
-  await expect(page.getByRole('group', { name: 'Code, greet.js' })).toHaveCount(1);
+  await expect(page.getByRole('group', { name: 'Code, hi.js' })).toHaveCount(1);
   expect(await at(page)).toBe('');
 });

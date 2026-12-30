@@ -1,6 +1,7 @@
 {
   "word": "Code block",
-  "height": 210,
+  "height": 300,
+  "tile": 300,
   "states": "rest focus dense|numbers",
   "takes": { "box": ["focus"] },
   "undrawn": ["ram", "wado", "rdr", "academy", "rstr", "rlx", "minimal", "fantasy", "scifi", "eightbit", "tube", "starter"],
