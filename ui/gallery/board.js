@@ -104,10 +104,12 @@ import './used-space.js';
 import './history.js';
 import { mount } from './core.js';
 
-const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
+// ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
+const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000;
 const { lib, frame, fronts, played } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
 const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes'), items = bar.getElementsByClassName('switch');
-const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]'); // whole: all parts by their groups in this one root (groups() of board_build.py), those of a form too
+// whole: all parts by their groups in this one root (groups() of board_build.py), those of a form too
+const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]');
 /** What the address asked for, before the board writes its own. */
 export const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
@@ -181,7 +183,8 @@ function spread(html, bare) {
   const own = template(html), live = template(bare).content;
   for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry', 'sphere'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = own.content.querySelector(at);
-    if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue; // the ring of a ball is one, and comes with its ball
+    // the ring of a ball is one, and comes with its ball
+    if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue;
     const many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
@@ -235,7 +238,7 @@ export const cellsOf = root => (ATOMIC || root.addEventListener('scroll', rolled
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
   return { cell, part: cell.dataset.cell, live, stamped: outer(cell, cell.querySelectorAll('[data-el]')) };
 }));
-const cells = cellsOf(grid);
+export const cells = cellsOf(grid);
 const move = ATOMIC ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
 
 export function dress(one, name) {
@@ -259,7 +262,8 @@ export const plain = part => whole && !!grid.querySelector(`[data-board-plain] >
 export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 /** What needed() says for the root of a change. settled() puts the whole sheets there again. */
-const partly = new WeakMap(); // root -> puts the whole sheets there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
+// root -> puts the whole sheets there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
+const partly = new WeakMap();
 function inFrame(root, name, form, shown) {
   partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
   return needed(sheets(name, form), shown);
@@ -269,30 +273,26 @@ export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...she
 /** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
 export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 export const invented = name => !!fronts[name].invented;
-const scripts = new WeakMap(); // root -> what stops the script of the look in it
+// root -> what stops the script of the look in it
+const scripts = new WeakMap();
 // The board with all parts in one root: a change of look dresses the tiles that a person sees. The others cost as much again, so they wait until no other change comes, or until they
 // come near; till then the browser leaves out what is in them (as in board_instruments.js). Not a tile with the focus, or with something open: it is dressed at once
-const far = new Set(), out = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
+export const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
 // WebKit works out the styles of what `content-visibility` leaves out too: 1.4 s for the board in a look of the base, at each change of a sheet, and 0.12 s when what is in the tiles out of view has no box (docs/plans/tk-50/README.md).
 // So there they sleep ([data-board-sleeps] in frame.css) while the sheets change, and wake a few in a frame when the board rests. The cell keeps its place. At rest none sleeps: find in page, Tab and a screen reader reach each
-const SLEEPS = whole && navigator.vendor.startsWith('Apple'), asleep = new Set();
-let began = false; // the parts have begun: till then what sleeps is dressed all the same, for the page has loaded with all of them
-// far: the tiles that a person does not see, nor nearly. out: the cells of which nothing is seen, also when they are near. In the frame of a change both wait, so it has only what is seen (docs/plans/tk-59/README.md).
-// A cell that the look before did not draw had no box, so nobody knows if it is seen now: there the tile counts
-const unseen = cell => far.has(cell.parentElement) || out.has(cell) && !cell.hasAttribute('data-board-waits') && cell.parentElement.style.display !== 'none';
-const mayWait = (cell, focus = grid.activeElement) => unseen(cell) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+export const SLEEPS = whole && navigator.vendor.startsWith('Apple'), asleep = new Set();
+// the parts have begun: till then what sleeps is dressed all the same, for the page has loaded with all of them
+let began = false;
+// far: the tiles that a person does not see, nor nearly. What is near and not seen waits too (unseen() in board_groups.js), so the frame of a change has only what is seen (docs/plans/tk-59/README.md)
+const mayWait = (cell, focus = grid.activeElement) => (far.has(cell.parentElement) || groups.unseen(cell)) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
 function sleep(one) { asleep.add(one); one.cell.style.contentVisibility = 'hidden'; one.cell.dataset.boardSleeps = ''; }
-// The tiles of a group that is not near are left out as a whole when all of them wait: the tiles themselves, some hundred with four elements each, were 15 % of a change with `thread` in view. The group keeps its height (frame.css).
-// Its tiles have no box then, and that tells the observers nothing new: they were far, and stay so till the group is back. It comes back when a person comes near it, and with the pause
-const groups = whole && !SLEEPS ? [...grid.querySelectorAll('[data-board-tiles]')].map(at => ({ at, own: cells.filter(one => at.contains(one.cell)) })) : [], farGroups = new Set();
-const back = at => { if (at.style.contentVisibility) at.style.contentVisibility = ''; };
-/** All groups are back: before a key goes on to a name of a tile or opens the search of the browser, and before a script goes to a tile. */
-export const allBack = () => { for (const { at } of groups) back(at); };
-if (groups.length) for (const type of ['keydown', 'beforeprint']) addEventListener(type, allBack, { capture: true });
-function overtake(list) {
-  for (const { cell } of list) back(cell.parentElement.parentElement);
+/** What the page of the board alone has, board_groups.js: whole groups of tiles are left out for the pause and come back, and a tile that is near can be one that nobody sees. */
+export const groups = { leave() {}, back() {}, unseen() {} };
+export function overtake(list) {
+  groups.back(list.map(({ cell }) => cell.parentElement.parentElement));
   if (!list.length) return;
-  partly.get(grid)?.(); // these are not in the drawings of the frame
+  // these are not in the drawings of the frame
+  partly.get(grid)?.();
   // what had no box begins with no transition, and the sheet of the cut would be two more rounds over all
   if (!SLEEPS) atOnce(grid);
   const undressed = list.filter(one => late.delete(one));
@@ -303,7 +303,7 @@ function overtake(list) {
   scripts.get(grid)?.();
   scripts.set(grid, starts(grid, now.theme));
 }
-const waiting = () => [...SLEEPS ? asleep : late];
+export const waiting = () => [...SLEEPS ? asleep : late];
 let waking = 0;
 /** All that sleeps wakes, four at a time and for 60 ms of a frame, so that a hand is answered in between. A new change takes its place. */
 function wake() {
@@ -340,8 +340,6 @@ if (whole) {
     for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) { far.delete(target); came.add(target); } else far.add(target);
     overtake(waiting().filter(one => came.has(one.cell.parentElement)));
   });
-  inSight(groups.map(one => one.at), list => { for (const { target, isIntersecting } of list) if (isIntersecting) { farGroups.delete(target); back(target); } else farGroups.add(target); });
-  inSight(cells.map(one => one.cell), list => { for (const { target, isIntersecting } of list) if (isIntersecting) out.delete(target); else out.add(target); overtake(waiting().filter(one => !unseen(one.cell))); }, 0);
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
 export function wear(root, cells, name, form) {
@@ -364,9 +362,7 @@ export function wear(root, cells, name, form) {
     }
     if (wait) late.add(one); else if (has) dress(one, name);
   }
-  // the names of the tiles stand in the page (slot): the group of the one that has the focus stays
-  const named = all && document.activeElement?.closest?.('#grid > [slot]')?.assignedSlot;
-  if (all) for (const { at, own } of groups) if (farGroups.has(at) && !(named && at.contains(named)) && own.every(one => hold.has(one) || !draws(name, one.part) && far.has(one.cell.parentElement))) at.style.contentVisibility = 'hidden'; else back(at);
+  if (all) groups.leave(name, hold);
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -402,7 +398,7 @@ export function rested(then) {
   };
 }
 const calm = rested(() => {
-  allBack();
+  groups.back();
   if (SLEEPS) wake(); else overtake([...late]);
   const under = document.getElementById('under'), front = fronts[now.theme];
   if (under && front.under && below !== now.theme) { under.innerHTML = front.under; below = now.theme; }
@@ -483,8 +479,10 @@ lock(grid);
 // all parts have begun: the page has every tile before it says that it has loaded
 began = true;
 if (SLEEPS) {
-  host.offsetHeight; // what is in view has its styles: so the cut can end now, and not in a round over all of them
-  if (!still.isConnected) settled(grid, now.theme, whole); // the page can wear the sheet that it came with
+  // what is in view has its styles: so the cut can end now, and not in a round over all of them
+  host.offsetHeight;
+  // the page can wear the sheet that it came with
+  if (!still.isConnected) settled(grid, now.theme, whole);
   overtake(waiting());
 }
 
@@ -522,7 +520,7 @@ async function warm(list) {
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
   root.append(grid.querySelector('[data-board], [data-grid]').cloneNode(true));
   const copies = cellsOf(root).filter((one, i) => { const out = SLEEPS && far.has(cells[i].cell.parentElement); one.cell.toggleAttribute('data-board-sleeps', out); one.cell.style.contentVisibility = ''; return !out; });
-  for (const at of root.querySelectorAll('[data-board-tiles]')) back(at);
+  groups.back(root.querySelectorAll('[data-board-tiles]'));
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);

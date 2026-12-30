@@ -4,7 +4,7 @@
 - **Waits for Pedro:** the merge.
 - **AR-22.3 and AR-30 can go on:** one more component costs a change of look too little to measure (on main 0.12 ms of 34, with no brake). Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
 - **It had hardly grown.** The 118 to 132 ms of TK-49 were from a machine 1.4 times faster than normal. Whoever compares two runs of `swap.spec.ts` divides by the fixed work in their lines (normal 52 ms).
-- **For a script or a test that goes to a tile right after a change of look:** in the pause of 0.3 s a group of tiles that is far away is left out as a whole, and its tiles have no box. `allBack()` of `board.js` brings them back at once; a key does it too. In a test: wait till no `[data-board-tiles]` has a `content-visibility`.
+- **For a script or a test that goes to a tile right after a change of look:** in the pause of 0.3 s a group of tiles that is far away is left out as a whole, and its tiles have no box. `groups.back()` of `board.js` brings them back at once; a key does it too. In a test: wait till no `[data-board-tiles]` has a `content-visibility`.
 - Backlog, a find: the judge (`swap-judge.ts`) makes a slow machine equal and says nothing about a fast one, so a number from a fast machine looks like room that is not there.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 

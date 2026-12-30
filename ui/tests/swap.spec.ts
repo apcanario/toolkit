@@ -86,24 +86,25 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
-/** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
-// 240 times, and 12 before step TK-59: with less in the frame of a change one more measure takes a twentieth of the time (18 and .8 ms at CPU 6x), so 12 of them are no slow chart any more. 240 bring a look from about 80 ms to 260 on a normal runner: over the limit, and not far over. 160 stood at it, 189 to 223
-const MEASURED = 240;
-const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
+/** A slow chart, for the test that must find it: each time the chart lays a new picture, it measures one word after the other for so many ms more, each time after something new in it. So did the chart itself, eight times, before step TK-49.
+    A time and no count, since step TK-59: 12 measures more were 160 ms before it, and one of them takes .5 to .9 ms now, as the machine is; 160 and 240 of them stood at the limit on a normal and on a fast runner.
+    300 ms are 200 and the change itself after the largest correction (CAP), and no machine is so fast that it is less. */
+const PLANTED = 300;
+const slowChart = (page: Page, ms: number) => page.evaluate(ms => {
   const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
   new MutationObserver(list => {
     if (!list.some(m => [...m.addedNodes].some(n => (n as HTMLElement).dataset?.el === 'frame'))) return;
     const frame = cell.querySelector<HTMLElement>('[data-el="frame"]')!, tick = frame.querySelector<HTMLElement>('[data-el="tick"]')!;
-    for (let i = 0; i < rounds; i++) { const word = tick.cloneNode(true) as HTMLElement; frame.append(word); void word.offsetWidth; word.remove(); }
+    for (const from = performance.now(); performance.now() - from < ms;) { const word = tick.cloneNode(true) as HTMLElement; frame.append(word); void word.offsetWidth; word.remove(); }
     (window as any).slowed = ((window as any).slowed ?? 0) + 1;
   }).observe(cell, { childList: true, subtree: true });
-}, rounds);
+}, ms);
 
 // the chart is a tile of the grid, and the looks that do not draw it have no measure of it: what is asked of it is asked of the others. The last one is the proof that a slow one is found, in each run
 const SEEN = ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail', 'chart'].map(seen => ({ seen, planted: false }));
 for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: true }]) test(slowPart ? `a planted slow ${seen} is found: a change of look at CPU 6x is over ${LIMIT} ms with it` : `with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.skip(slowPart && browserName !== 'chromium', 'there is no brake, so the planted work is short');
-  test.setTimeout(slowPart ? 480_000 : 240_000); // a second measure on a slow runner must end in the judge, not in the clock. The planted one always has a second, and each of its changes is slow
+  test.setTimeout(240_000); // a second measure on a slow runner must end in the judge, not in the clock
   // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
   const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('.played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
@@ -114,7 +115,7 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
     await fontsHere(page);
     await page.waitForTimeout(1500); // the looks are drawn one time out of sight
     if (SWAP_PLANT && planted) await plant(page, +SWAP_PLANT);
-    if (slowPart) await slowChart(page, MEASURED);
+    if (slowPart) await slowChart(page, PLANTED);
   };
   const look = async () => {
     if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }

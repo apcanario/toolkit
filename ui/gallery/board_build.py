@@ -639,7 +639,7 @@ def beside_core(core: Path, texts: list, known: list) -> list:
     return found
 
 
-def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js"), art: bool = True) -> str:
+def script(board: Board, own: tuple = ("board.js", "board_groups.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js"), art: bool = True) -> str:
     """The library and the board. art: with the file that makes the place for art in it. Without it core.js asks for art.js beside this script, when a look wants one."""
     lib = [*([f] if art and (f := board.ui / "lib" / "art.js").exists() else []), board.ui / "lib" / "core.js", *(f for p in board.scripts or [*board.bare, *board.form] if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
