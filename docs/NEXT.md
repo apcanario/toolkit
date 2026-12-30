@@ -1,5 +1,13 @@
 # Next
 
+**Chat parts (2026-12-30, step AR-33):** `message-list` and `message-field`, in four themes. `docs/plans/ar-33/README.md`. No version.
+- **Waits for Pedro:** the pictures `docs/plans/ar-33/390.jpg`, `1440.jpg` and `hard.jpg`, and the merge.
+- **AR-24.9:** this was its last slice of this row. The ten other themes draw the two from their values when the board knows them.
+- Backlog, a find: the front check counts a word that a box has scrolled up and out of view as cut, so a component with a log needs a tile that holds all of its example (`height` in `ui/each/message-list.json`).
+- Backlog, a find: a size that a script sets after a `ResizeObserver` (the height of `message-field`) comes a frame late, and the check measured its words at the old place. `"is": ["fits"]` in the file of the component makes it wait.
+- Backlog: a message with a link or bold words, a menu on a message, and older messages that a list asks for at its start.
+- Not seen: a real phone and its keyboard, Safari, Firefox, a person with a screen reader.
+
 **A change of look works out what a person sees (2026-12-30, step TK-59):** with `chart` in view the four looks of the base take about half of the time. The cause, the numbers and the commands: `docs/plans/tk-59/README.md`. No version, and no drawing changed.
 - **Waits for Pedro:** the merge.
 - **AR-22.3 and AR-30 can go on:** one more component costs a change of look too little to measure (on main 0.12 ms of 34, with no brake). Keep it so: each rule of `ui/lib/<part>.css` and of a `theme.css` names its part (`[data-part="…"]`). One that names none is asked in each change; `ui/test_board.py` counts them.
