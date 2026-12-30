@@ -37,7 +37,7 @@ NEEDS = "needs JavaScript"
 SHEETS = ("components.css", "plain.css")  # what a look draws: its parts, and the parts of a form
 DESK = "desk.css"  # the parts of a desktop app: a look can be without one, and then ui/lib/undrawn.json says so
 FORM_FROM = "/*form*/"  # in the CSS of a look: from here on only the group "Form" needs it, and board.js gives it to no other root
-PIECE = re.compile(r"(/\*part:[\w -]*\*/)")  # in the CSS of the base: from here on it is the drawing of these parts, or of all. In the frame of a change of look board.js wears what is in view alone (piecesOf)
+PIECE = re.compile(r"(/\*part:[\w -]*\*/)")  # in the CSS of the base, of the library, of a theme and of the instruments: from here on it is for these parts, or for all. In the frame of a change of look board.js wears what is in view alone (needed)
 FINGER, HANDS = '<i data-el="finger"></i>', 4  # how many fingers a pad of the board takes: the part leaves it to the app
 BOOK = "book"  # the file in which a look draws the glossary, the picture dictionary, the film and the language switch: it can have a typeface of its own
 SOUNDS = {"handpan", "touch-pad", "dial", "step-grid", "radar", "bloom", "strip"}  # the parts that the board gives a sound (board_instruments.js): their groups have the switch

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — TK-59: a change of look works out what a person sees, and nothing else (no version)
+TK-59 · 2026-12-30 · TIME
+- **With the `chart` in view the four looks of the base take about half of the time:** the main thread 35.9 ms before and 18.3 after, with no brake. On GitHub, on a slow machine and corrected, 89 to 100 ms, and 176 to 191 on main before. The limit of 200 ms is the same (`docs/plans/tk-59/README.md`).
+- **Two causes.** Two tiles beside the chart were dressed in the frame of the change though nobody saw them: one ended over the screen, one began behind the bar. And the frame had the CSS of all parts of the library and all that a look says over the base, for three tiles. TK-44 had cut the drawings into pieces and left these whole.
+- **It had hardly grown since TK-49,** by 2 to 5 %. The low numbers of that step were from a fast machine.
+- **One more component** was 9,800 questions of the browser in each change, and is 130 now; in time 0.05 ms with no brake, before and after.
+- **Tests:** four new ones count what is dressed and which rules are there, with no clock. The planted slow chart is measured 160 times more and not 12, for one of them takes a twentieth of the time now.
+
 ## 2026-12-30 — TK-57: what a new component brings leaves the two jobs of `design` (no version)
 TK-57 · 2026-12-30 · 00:01 to 01:54 UTC · 1 h 53 min
 - **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).

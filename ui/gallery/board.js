@@ -282,7 +282,15 @@ let began = false; // the parts have begun: till then what sleeps is dressed all
 const unseen = cell => far.has(cell.parentElement) || out.has(cell) && !cell.hasAttribute('data-board-waits') && cell.parentElement.style.display !== 'none';
 const mayWait = (cell, focus = grid.activeElement) => unseen(cell) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
 function sleep(one) { asleep.add(one); one.cell.style.contentVisibility = 'hidden'; one.cell.dataset.boardSleeps = ''; }
+// The tiles of a group that is not near are left out as a whole when all of them wait: the tiles themselves, some hundred with four elements each, were 15 % of a change with `thread` in view. The group keeps its height (frame.css).
+// Its tiles have no box then, and that tells the observers nothing new: they were far, and stay so till the group is back. It comes back when a person comes near it, and with the pause
+const groups = whole && !SLEEPS ? [...grid.querySelectorAll('[data-board-tiles]')].map(at => ({ at, own: cells.filter(one => at.contains(one.cell)) })) : [], farGroups = new Set();
+const back = at => { if (at.style.contentVisibility) at.style.contentVisibility = ''; };
+/** All groups are back: before a key goes on to a name of a tile or opens the search of the browser, and before a script goes to a tile. */
+export const allBack = () => { for (const { at } of groups) back(at); };
+if (groups.length) for (const type of ['keydown', 'beforeprint']) addEventListener(type, allBack, { capture: true });
 function overtake(list) {
+  for (const { cell } of list) back(cell.parentElement.parentElement);
   if (!list.length) return;
   partly.get(grid)?.(); // these are not in the drawings of the frame
   // what had no box begins with no transition, and the sheet of the cut would be two more rounds over all
@@ -332,6 +340,7 @@ if (whole) {
     for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) { far.delete(target); came.add(target); } else far.add(target);
     overtake(waiting().filter(one => came.has(one.cell.parentElement)));
   });
+  inSight(groups.map(one => one.at), list => { for (const { target, isIntersecting } of list) if (isIntersecting) { farGroups.delete(target); back(target); } else farGroups.add(target); });
   inSight(cells.map(one => one.cell), list => { for (const { target, isIntersecting } of list) if (isIntersecting) out.delete(target); else out.add(target); overtake(waiting().filter(one => !unseen(one.cell))); }, false);
 }
 /** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
@@ -355,6 +364,7 @@ export function wear(root, cells, name, form) {
     }
     if (wait) late.add(one); else if (has) dress(one, name);
   }
+  if (all) for (const { at, own } of groups) if (farGroups.has(at) && own.every(one => hold.has(one) || !draws(name, one.part) && far.has(one.cell.parentElement))) at.style.contentVisibility = 'hidden'; else back(at);
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -390,6 +400,7 @@ export function rested(then) {
   };
 }
 const calm = rested(() => {
+  allBack();
   if (SLEEPS) wake(); else overtake([...late]);
   const under = document.getElementById('under'), front = fronts[now.theme];
   if (under && front.under && below !== now.theme) { under.innerHTML = front.under; below = now.theme; }

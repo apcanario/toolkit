@@ -87,8 +87,8 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
 });
 
 /** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
-// 300 times, and 12 before step TK-59: with less in the frame of a change one more measure takes a twentieth of the time (18 and .8 ms at CPU 6x), so 12 of them are no slow chart any more
-const MEASURED = 300;
+// 160 times, and 12 before step TK-59: with less in the frame of a change one more measure takes a twentieth of the time (18 and .8 ms at CPU 6x), so 12 of them are no slow chart any more. 160 bring a look from about 90 ms to 230: over the limit, and not far over
+const MEASURED = 160;
 const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
   const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
   new MutationObserver(list => {
@@ -103,7 +103,7 @@ const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
 const SEEN = ['instrument', 'sphere', 'thread', 'radar', 'facets', 'sphere-swap', 'picked-card', 'filter-rail', 'chart'].map(seen => ({ seen, planted: false }));
 for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: true }]) test(slowPart ? `a planted slow ${seen} is found: a change of look at CPU 6x is over ${LIMIT} ms with it` : `with the ${seen} in view a change of look at CPU 6x stays under ${LIMIT} ms too`, async ({ page, browserName }) => {
   test.skip(slowPart && browserName !== 'chromium', 'there is no brake, so the planted work is short');
-  test.setTimeout(240_000); // a second measure on a slow runner must end in the judge, not in the clock
+  test.setTimeout(slowPart ? 480_000 : 240_000); // a second measure on a slow runner must end in the judge, not in the clock. The planted one always has a second, and each of its changes is slow
   // the runner is measured at the top of the page: a ball that turns draws in each frame, and its cost would count as a slow runner
   const cpu = browserName === 'chromium' ? await page.context().newCDPSession(page) : null, slow = (rate: number) => cpu?.send('Emulation.setCPUThrottlingRate', { rate });
   const runner = async () => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); expect(await page.locator('.played [data-part="sphere"]').evaluateAll(all => all.every(e => e.getBoundingClientRect().top > innerHeight)), 'no ball in view').toBe(true); return fixedWork(page); };
@@ -241,6 +241,7 @@ test('in the frame of a change the board wears the drawings of what is in view a
     for (const name of names) {
       const cell = tiles[names.indexOf(name)];
       if (seen.has(name)) continue;
+      while (root.querySelector('[data-board-tiles][style*="content-visibility"]')) await frames(1); // a script goes to no tile of a group that is left out for the pause
       cell.parentElement!.scrollIntoView({ block: 'start' });
       await frames(2);
       document.querySelector<HTMLElement>(`#themes [value="${based[++at % based.length]}"]`)!.click();
@@ -279,6 +280,7 @@ test('in the frame of a change only the tiles that a person sees are dressed, an
     const isSeen = (c: HTMLElement) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < foot; }, chart = root.querySelector('[data-cell="chart"]')!;
     const at = [...cells.filter((_, i) => i % 12 === 5).map(c => [c, 'start'] as const), [chart, 'center'] as const];
     for (const [i, [cell, block]] of at.entries()) {
+      while (root.querySelector('[data-board-tiles][style*="content-visibility"]')) await rest(20); // a script goes to no tile of a group that is left out for the pause
       cell.scrollIntoView({ block });
       await rest(700); // the pause: all of them are dressed
       document.querySelector<HTMLElement>(`#themes [value="${based[(i + 1) % based.length]}"]`)!.click();
@@ -291,6 +293,39 @@ test('in the frame of a change only the tiles that a person sees are dressed, an
   for (const one of said) expect(one, 'dressed and not seen, seen and not dressed, with the names and not dressed').toMatchObject({ extra: [], missing: [], names: [] });
   expect(said.at(-1)!.dressed, 'with the chart in the middle nothing else is seen').toBe(1);
   expect(Math.min(...said.map(one => one.dressed)), 'something is seen each time').toBeGreaterThan(0);
+});
+
+test('a group that nobody is near is left out as a whole till the pause, moves nothing, and is there when a person comes first', async ({ page }) => {
+  // the pause of the board (PAUSE in board.js) takes 4 s here, so that what comes back before it does not come by it
+  await page.addInitScript(() => { const was = window.setTimeout; (window as any).setTimeout = (f: TimerHandler, ms?: number, ...more: unknown[]) => was(f, ms === 300 ? 4000 : ms, ...more); });
+  await page.goto(`${FILE}?theme=esc&mode=dark`);
+  await fontsHere(page);
+  await page.locator('.played [data-cell="thread"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.played [data-cell="thread"] > [data-part]')).toHaveClass(/./);
+  const state = () => page.evaluate(() => { const all = [...document.getElementById('grid')!.shadowRoot!.querySelectorAll<HTMLElement>('[data-board-tiles]')]; return { away: all.filter(g => g.style.contentVisibility === 'hidden').length, all: all.length, high: all.map(g => g.offsetHeight), page: document.documentElement.scrollHeight, at: scrollY }; });
+  await page.waitForTimeout(300); // the observers have said where all of it is
+  const before = await state();
+  await swapTo(page, 'grv');
+  const after = await state();
+  expect(after.away, 'no tile of the grid is near the thread').toBe(after.all);
+  expect({ ...after, away: 0 }, 'no height and no place changes').toEqual({ ...before, away: 0 });
+  const came = await page.evaluate(async () => {
+    const root = document.getElementById('grid')!.shadowRoot!, chart = root.querySelector<HTMLElement>('[data-cell="chart"]')!, from = performance.now();
+    root.querySelector('[data-board-tiles]:has([data-cell="chart"])')!.scrollIntoView({ block: 'start' });
+    for (let i = 0; i < 8; i++) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done)));
+    chart.scrollIntoView({ block: 'center' });
+    for (let i = 0; i < 8; i++) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done)));
+    const box = chart.getBoundingClientRect();
+    return { ms: performance.now() - from, waits: chart.style.contentVisibility, drawn: !!chart.querySelector('[data-el="frame"]'), high: box.height, top: box.top, away: [...root.querySelectorAll<HTMLElement>('[data-board-tiles]')].filter(g => g.style.contentVisibility === 'hidden').length };
+  });
+  expect(came.ms, 'before the pause').toBeLessThan(4000);
+  expect(came, 'the group and the tile are back').toMatchObject({ waits: '', drawn: true });
+  expect(came.away, 'the others wait still').toBeGreaterThan(0);
+  expect(came.high).toBeGreaterThan(100);
+  await page.keyboard.press('Tab');
+  expect((await state()).away, 'all are back for a key').toBe(0);
+  await swapTo(page, 'rcl');
+  await expect.poll(async () => (await state()).away, { message: 'and with the pause', timeout: 15_000 }).toBe(0);
 });
 
 test('an instrument looks in the frame of a change as with all rules of the library, and has all of them after it', async ({ page }) => {

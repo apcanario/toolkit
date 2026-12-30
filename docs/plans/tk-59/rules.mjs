@@ -24,7 +24,6 @@ await page.waitForTimeout(60); await swap(before); await page.waitForTimeout(60)
 await browser.startTracing(page, { categories: ['devtools.timeline', 'blink.user_timing', 'disabled-by-default-blink.debug', 'disabled-by-default-devtools.timeline'] });
 await swap(look);
 const { traceEvents } = JSON.parse((await browser.stopTracing()).toString()), from = traceEvents.find(e => e.name === `from ${look}`).ts, end = traceEvents.find(e => e.name === `end ${look}`).ts;
-if (process.env.RAW) console.log(JSON.stringify(traceEvents.filter(e => e.name === "SelectorStats").slice(0, 2)).slice(0, 900));
 const sums = {}, bySheet = {};
 for (const e of traceEvents) for (const t of e.name === 'SelectorStats' && e.ts >= from && e.ts <= end ? e.args.selector_stats?.selector_timings ?? e.args.data?.selector_stats?.selector_timings ?? [] : []) {
   const one = sums[t.selector] ??= { us: 0, asked: 0, quick: 0, hit: 0 };

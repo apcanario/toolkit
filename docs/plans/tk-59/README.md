@@ -1,0 +1,70 @@
+# TK-59: what a change of look costs, and why it stood at its limit
+
+The test: `ui/tests/swap.spec.ts`, "with the chart in view", limit 200 ms at CPU 6x. The four looks that the base draws (esc, grv, portfolio, rcl) stood at 183 to 206 ms, the eleven others at 50 to 70.
+
+The commands, after `python3 ui/gallery/board_build.py --one-file`: `busy.mjs` (builds against each other, the time in which the main thread works; it is steadier than the clock), `builds.mjs` (the same by the clock, with the brake), `rules.mjs` (how often the browser asked an element about a rule, by sheet), `rest.mjs` (is all at rest as before) and `grow.py` (a copy of the board with more components). Another Chromium than the one of Playwright: `VERIFY_CHROMIUM=<path>`.
+
+## Has it grown? Hardly
+
+The 118 to 132 ms of TK-49 are from **a fast machine**: its fixed work took 36.5 ms, and 52 is normal. The judge makes a slow machine equal, and does not say when one is fast. The later runs with 183 to 206 ms had 50 to 53.
+
+| | TK-49 (7a190698) | main (176ae504) |
+|---|---|---|
+| time of the four looks, divided by the fixed work, on GitHub | 3.40 (job 162780463919) | 3.23 in the middle of 20 runs until midnight, 3.39 in the 18 after it |
+| the main thread in one change, no brake, builds in turns here | 35.9 ms | 36.8 |
+| how often an element was asked about a rule, esc to grv | 270,627 | 273,705 |
+| rules in the frame: the library | 855 | 866 |
+| rules in the frame: what the look says over the base, grv and esc | 248 and 157 | 318 and 212 |
+| names of the base (`--a-…`) on each cell | 253 | 297 |
+
+On GitHub, by the speed of the machine (38 runs of 29 and 30 December, the highest of the four looks, in the middle): 137 ms where the fixed work took under 42 ms, 160 from 42 to 49, 175 from 49 to 56. The base added 2 to 5 %. The change was too dear all the time.
+
+## The cause
+
+| | Possible cause | One would see | Seen |
+|---|---|---|---|
+| A | In the frame the root wears rules of parts that nobody sees | most questions of the browser go to sheets that hit nothing | **yes.** TK-44 cut the drawings (`ui/lib/draw/`) into pieces and left three sheets whole: `ui/lib/lib.css` with the CSS of all parts, 866 rules and half of the time of all questions; the `theme.css` of the look, 212 to 318; and for the instruments the library again and their own 624: with `thread` in view 64,000 of 98,000 questions, for 497 hits |
+| B | The names of the base are worked out on each cell, also on the hundred that wait | less time when only the cells in view have them | yes, but small: 29.6 to 28.6 ms |
+| C | Tiles are dressed that nobody sees | the frame gets quick when the neighbours of the chart are away | **yes, the largest:** 28.1 to 17.4 ms. "In sight" went 10 % of the screen further. With the chart in the middle, `cells-to-edit` ended 11 px over the screen and `comments` began behind the bar at the foot, which is not transparent. Both were dressed and worked out. And with them in the frame each new word of the chart was dear: one more measure of a word took 18 ms at CPU 6x, and takes 0.8 |
+
+Tried, with no gain: no `*::before` in the cut; the pieces of a sheet as one sheet; `:has(> [data-place])` as a mark, by itself (it stayed, for it is how B is done).
+
+## The repair
+
+1. `without()` and `pieced()` in `ui/gallery/board_build.py` find for each rule the parts without which it matches nothing, from its selector, and mark each run of such rules. No rule moves, and nothing is a list by hand. A rule that names no part is for all.
+2. `needed()` in `ui/gallery/board.js` gives a root the pieces of the parts that are in it and seen, for the frame of a change of look. The whole sheets come in the task after it, as before. The instruments do the same (`cut()` in `board_instruments.js`).
+3. In that frame `[data-board-seen]` on a cell stands for `:has(> [data-place])`, with the same weight. A cell that waits does not have it, and so no names.
+4. A tile that is near and not seen waits for the pause, as the far ones do. When it comes into view before that, it is dressed at once. A person who scrolls in the 0.3 s after a change can meet it one frame late; before, that was so for a tile more than 10 % of the screen away.
+
+## The numbers
+
+The main thread in one change, no brake, the lower quarter of 72, ms: chart 35.9 to 18.3, thread 24.2 to 22.3. Questions, esc to grv: 273,705 to 39,802.
+
+Five runs in a row of the test itself here, with the brake at 4, for this machine is slower than a normal one (fixed work 58 to 65 ms; corrected by the judge):
+
+FIVE
+
+On GitHub (job 163001908439, a slow machine: fixed work 61 to 68 ms, corrected), the four looks: chart 89 to 100, thread 114 to 136, picked-card 72 to 79. The run before this step on main (176ae504, fixed work 50.9): chart 176 to 191.
+
+## What one more component costs
+
+`grow.py` puts 20 copies of `tree` into the board, each with its files, its import, its tile, its lines in the four looks and two names.
+
+| | questions for one more component | the main thread, no brake |
+|---|---|---|
+| main | 9,800 | 0.05 ms |
+| this step | 130 | 0.06 ms |
+
+So 21 more instruments in the base would be about 1 ms of 18 with no brake, and 5 to 8 ms at CPU 6x. What is left is the tile itself: four elements that get styles in each change. The rules of a new part cost the others nothing any more, unless one of them names no part.
+
+## The checks
+
+- The limit of 200 ms, the judge and the fixed work are the same. It is not lower, though there is room now: the times of single runs go up and down by a third, and `thread` has up to 145. What must not come back is held by the counted tests below.
+- **The planted slow chart has 160 measures more and not 12.** One of them takes a twentieth of the time now, so 12 were no slow chart any more: 10 ms. 160 bring a look from about 90 ms to about 230, not far over the limit. PLANT
+- New, counted and with no clock: in the frame only the tiles that a person sees are dressed, at ten places of the board, and only they have the names; the frame has less than a third of the rules of the library (it is 3 % in the middle); each instrument looks in the frame as with all rules, and has all of them after it; the build leaves fewer than 40 rules of the library to all parts.
+- No picture changes: the board before and after, all 15 looks, light and dark, 390 and 1440 px (`docs/plans/tk-44/same.mjs`): 814 pairs of screens and 3,300 rows of tools. One pair differs, esc by day at 1440 px, by at most 2 of 255 levels in its wide soft grounds. It does not when the two builds change places, nor in six fresh loads. So `rest.mjs` compares with no picture: every computed style and place of 69,388 elements at rest in the four looks at both widths, and none differs.
+
+## Not done
+
+- `thread` is the dearest now: 414 elements of its own, and the tile over it is in view too. The skeleton of the grid, about 460 elements, gets styles though nothing of it is on the screen. Without it the change is 15 % quicker (24.6 to 20.9 ms). A section that the browser leaves out says that it has no box, and the board decides from the boxes what waits, so that is a step of its own.
+- The judge says nothing about a machine that is faster than normal. Whoever compares two runs divides by the fixed work, which stands in the line of each.
