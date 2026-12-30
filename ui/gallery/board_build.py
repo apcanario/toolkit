@@ -285,6 +285,20 @@ def pieced(css: str) -> str:
     return out + css[len(PIECE.sub("", out)):]  # what stands after the last rule
 
 
+def art_of(ui: Path) -> str:
+    """The rules for the place for art, as a piece of the base."""
+    path = ui / "lib" / "art.css"
+    return f"/*part:*/{board_base.weighed(path.read_text('utf-8'), page=False)}" if path.exists() else ""
+
+
+def less_art(ui: Path, css: str) -> str:
+    """The base for a page that has these rules in its fixed sheet (Board.lib): in the sheet of a look they would be dressed and undressed with each change of look, and that was 9 % more work for styles."""
+    art = keyed(art_of(ui))
+    if css and art not in css:
+        raise SystemExit("ui/gallery/board_build.py: the rules for the place for art are not where they were in the base")
+    return css.replace(art, "", 1) if art else css
+
+
 def based(front: Path, names=None) -> tuple[dict, str]:
     """({part: its markup}, the CSS) of the parts that the base draws in a look that has a theme.css: one markup for all looks, that of the library (ui/lib/draw/). names: those that are asked for."""
     if not (front / "theme.css").exists():
@@ -302,7 +316,8 @@ def based(front: Path, names=None) -> tuple[dict, str]:
     nested = [p for p in there if any(f'data-part="{p}"' in bare[q] for q in parts)]
     used, draw = sorted({*(p for p in parts if p in there), *nested}), lambda p: read(f"{board_base.DRAW}/{p}.css")
     # what base_of() of board_base.py puts together, with a mark before each piece
-    css = "".join(f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)])
+    drawn = [f"/*part:{' '.join(serves(p, draw(p)))}*/{board_base.weighed(draw(p), page=False)}" for p in ["names", *board_base.drawings(used)]]
+    css = "".join([drawn[0], art_of(ui), *drawn[1:]])
     css += pieced(board_base.weighed(read(f"{front.resolve()}/theme.css"), theme=True, page=False) + board_base.weighed(board_each.places(ui if (ui / "gallery" / "board_places.css").exists() else UI), page=False))
     return {p: board_base.stamp(p, bare[p]) for p in parts}, keyed(css)
 
@@ -346,6 +361,7 @@ def read_look(front: Path, parts: list, check: bool = True, played: list = (), f
     # a look that draws no tile of the group "Form" has no group; one that draws a tile draws all
     tiles = form if (front / "theme.css").exists() or any((front / "markup" / f"{n}.html").exists() for n in form) else []
     new, base = based(front, [*parts, *tiles, *desk])
+    base = less_art(front.parents[1] if (front.parents[1] / "lib" / "draw").exists() else UI, base)
     markup = {p: re.sub(r"\s*\n\s*", "", (front / "markup" / f"{p}.html").read_text("utf-8")) for p in [*parts, *tiles, *(n for n in desk if (front / "markup" / f"{n}.html").exists())] if p not in new}
     markup |= new
     if base:
@@ -372,7 +388,7 @@ def read(ui: Path = UI, check: bool = True) -> Board:
     if m := re.search(r'min="(\d+)" max="(\d+)" value="(\d+)"', bare.get("slider", "")):  # the library sets it on the part; before that, and with no script, it is here
         low, high, at = map(int, m.groups())
         frame += f':where([data-part="slider"]){{--at:{(at - low) / (high - low):g}}}'
-    board = Board(ui, looks, bare, small((ui / "lib" / "lib.css").read_text("utf-8")), frame)
+    board = Board(ui, looks, bare, small("".join((ui / "lib" / f).read_text("utf-8") for f in ("art.css", "lib.css") if (ui / "lib" / f).exists())), frame)
     if board_each.each(ui) or (ui / "lib" / "undrawn.json").exists():
         board.undrawn = board_each.undrawn(ui)
         for n, k in looks.items():
@@ -596,6 +612,8 @@ def joined(paths: list) -> str:
     shared += [f for core in paths if core.name == "core.js" for f in beside_core(core, [*texts.values()], [*paths, *shared])]
     for path in [q for p in paths for q in ([p, *shared] if p.name == "core.js" else [p])]:
         code = path.read_text("utf-8")
+        if path.name == "core.js" and any(p.name == "art.js" for p in paths):
+            code = code.replace("import('./art.js')", "Promise.resolve($art)")
         code = re.sub(r"^import '[./]+(?:[\w-]+/)*[\w-]+\.js';\n", "", code, flags=re.M)
         code = re.sub(r"^import (\{[^}]*\}) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1].replace(' as ', ': ')} = ${m[2].replace('-', '_')};", code, flags=re.M)
         code = re.sub(r"^import \* as (\w+) from '[./]+(?:[\w-]+/)*([\w-]+)\.js';", lambda m: f"const {m[1]} = ${m[2].replace('-', '_')};", code, flags=re.M)
@@ -621,9 +639,9 @@ def beside_core(core: Path, texts: list, known: list) -> list:
     return found
 
 
-def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js")) -> str:
-    """The library and the board."""
-    lib = [board.ui / "lib" / "core.js", *(f for p in board.scripts or [*board.bare, *board.form] if (f := board.ui / "lib" / f"{p}.js").exists())]
+def script(board: Board, own: tuple = ("board.js", "board_form.js", "board_sound.js", "board_data.js", "board_turns.js", "board_tasks.js", "board_reading.js", "board_book.js", "board_instruments.js", "board_compare.js"), art: bool = True) -> str:
+    """The library and the board. art: with the file that makes the place for art in it. Without it core.js asks for art.js beside this script, when a look wants one."""
+    lib = [*([f] if art and (f := board.ui / "lib" / "art.js").exists() else []), board.ui / "lib" / "core.js", *(f for p in board.scripts or [*board.bare, *board.form] if (f := board.ui / "lib" / f"{p}.js").exists())]
     if "board_instruments.js" in own:
         # an instrument can be another one with more in its markup: then it has no script of its own (the harmony pad is the touch pad with lanes)
         lib += [f for n in dict.fromkeys(("frames", *(m for name in board.played for part in (*parts_of(board.ui, name), name) for m in made_of(board.ui, part)))) if (f := board.ui / "lib" / "instruments" / f"{n}.js").exists()]

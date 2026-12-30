@@ -1,0 +1,8 @@
+name = "signal"
+line = "The scale of a receiver: the marks turn, and one needle stands still."
+
+[new]
+modes = []
+parts = []
+
+[same_on_purpose]

@@ -18,6 +18,16 @@ const KEYS = ['element', 'partchange', 'of', 'listener', 'calls', 'names'];
 const SHARED = ['Id', 'Place', 'Role', 'Plural']; // names of core.d.ts that a contract may use
 const FIRST = '// Made by ui/types.mjs from';
 
+/** What a look draws in the place for art (draw.js), for one that is written in TypeScript or with JSDoc. */
+const ART = `${FIRST} its own text for art.js. Do not edit.
+import type { PartName } from './core.js';
+/** place: the element to draw in. part: the component, to read and not to write. signal: the place goes away. What it gives back is called when the state of the component changes. */
+export type Drawing = (place: HTMLElement, part: HTMLElement, more: { signal: AbortSignal }) => (() => void) | void;
+export type Drawings = { [name in PartName | (string & {})]?: Drawing };
+/** core.js calls these two, and a page never does. */
+export function adorn(el: Element, names?: string): void;
+export function unart(el: Element): void;
+`;
 const CORE = `${FIRST} the contracts, and from its own text for core.js. Do not edit.
 /** The parts that are in your project: the types of each one add its line here. */
 export interface Parts {}
@@ -170,7 +180,7 @@ function drawnOf(all) {
 }
 /** { name of the file in ui/lib: its text }. */
 export function filesOf(all) {
-  const out = { 'core.d.ts': CORE };
+  const out = { 'core.d.ts': CORE, 'art.d.ts': ART };
   for (const [name, { folder }] of Object.entries(all)) out[`${FOLDERS[folder]}${name}.d.ts`] = typesOf(name, all);
   return Object.assign(out, drawnOf(all));
 }

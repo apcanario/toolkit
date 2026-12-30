@@ -9,65 +9,40 @@ UI = Path(__file__).resolve().parent
 sys.path[:0] = [str(UI), str(UI / "gallery")]
 import board_each  # noqa: E402
 import take  # noqa: E402
+from theme_check import CUT, ORDER, REACH, bare, broken, flat, pairs  # noqa: E402
 
 DRAW = UI / "lib" / "draw"
 THEMES = sorted(f for folder in ("fronts", "concepts") for f in UI.glob(f"{folder}/*/theme.css"))      # not lib/draw/theme.css, the button for day and night
 VALUES = sorted(UI.glob("*/*/values.css"))     # a look that gives names and no drawing
 PARTS = [f.stem for f in sorted(DRAW.glob("*.css")) if f.stem != "names"]
 FILES = {f"ui/{f.relative_to(UI).as_posix()}" for f in (UI / "lib").rglob("*.html")}
-# where a thing stands and how large it is. A sign that a look draws in ::before or ::after is a drawing and is free
-LAYOUT = re.compile(r"display|position|float|order|inset(-.+)?|top|right|bottom|left|z-index|flex(-.+)?|grid(-.+)?|gap|(row|column)-gap|(place|align|justify)-.+|(min-|max-)?(width|height|inline-size|block-size)|aspect-ratio|margin(-.+)?|padding(-.+)?|overflow(-[xy])?|box-sizing|contain(er)?(-.+)?|columns?|vertical-align|zoom|scale|translate|transform")
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!from var\(--a-)")      # one that is made from a name is no colour of its own
-bare = lambda css: re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-
-
-def flat(css: str, inside: str = ""):
-    """(selector, what is in the braces, the comments before it) of each rule, those in @media too."""
-    for head, body in take.rules(css):
-        name = bare(head).strip()
-        if body is None or name.startswith(("@keyframes", "@font-face", "@property")):
-            continue
-        if name.startswith("@"):
-            yield from flat(body, head)
-        else:
-            yield name, body, inside + head
-
-
-def pairs(body: str) -> list:
-    return [(p.strip(), v.strip()) for p, _, v in (one.partition(":") for one in re.split(r";(?![^(]*\))", bare(body))) if v]
-
-
-def laid_out(css: str) -> tuple[list, list]:
-    """(what a theme lays out with no reason, what it lays out with one): `/* layout: <why> */` stands before the rule or in it."""
-    wrong, said = [], []
-    for name, body, before in flat(css):
-        if "{" in bare(body):
-            wrong.append(f"{name}: a rule in a rule: write each one alone")
-            continue
-        # --high of a count is its height: a theme gives the names of the base and those that a state changes, and no other
-        wrong += [f"{name} {{ {p}: {v} }}" for p, v in pairs(body) if p.startswith("--") and not p.startswith("--a-") and p not in ("--fill", "--on-fill", "--tint", "--sign", "--sign-ink")]
-        if name == ":root" or all(re.search(r"::(before|after|placeholder|marker|backdrop)$", s.strip()) for s in name.split(",")):
-            continue
-        for prop, value in pairs(body):
-            if LAYOUT.fullmatch(prop):
-                (said if re.search(r"/\*\s*layout: \S.{7,}?\*/", before + body, re.S) else wrong).append(f"{name} {{ {prop}: {value} }}")
-    return wrong, said
 
 
 class Themes(unittest.TestCase):
-    def test_a_theme_leaves_the_layout_to_the_base(self):
+    def test_a_theme_breaks_no_component(self):
+        """Reach, the order of reading, and words that are cut. All else is free since AR-30: before it a size, a place or a space in a theme was red."""
         for f in THEMES:
-            wrong, said = laid_out(f.read_text("utf-8"))
+            wrong, said = broken(f.read_text("utf-8"))
             with self.subTest(theme=f.parent.name):
-                self.assertEqual(wrong, [], "the layout stands one time, in the base. A theme that must: /* layout: why */ before the rule")
+                self.assertEqual(wrong, [], "ui/theme_check.py says why. A theme that must: /* layout: why */ before the rule")
             if said:
                 print(f"{f.parent.name}: {len(said)} with a reason")
 
-    def test_the_check_finds_a_layout(self):
-        for css in ('[data-part="tag"] { padding: 4px; }', '@media (hover: hover) { [data-part="tag"]:hover { display: block; } }', '/* layout: no */ [data-part="tag"] { gap: 1px; }', '[data-part="tag"]::before, [data-part="tag"] { width: 1px; }', '[data-part="count"] { --high: 40px; }', '[data-part="tag"] { & > [data-el="words"] { padding: 9px; } }'):
-            self.assertEqual(len(laid_out(css)[0]), 1, css)
-        for css in ('/* layout: the band of this look goes to the edge */ [data-part="tag"] { margin: 0; }', '[data-part="tag"]::before { width: 4px; }', '[data-part="tag"] { color: red; }', ":root { --a-hit: 48px; }"):
-            self.assertEqual(laid_out(css)[0], [], css)
+    def test_the_check_says_what_breaks_and_why(self):
+        for css, why in (('[data-part="tag"] { pointer-events: none; }', REACH), ('@media (hover: hover) { [data-part="tag"]:hover { display: none !important; } }', REACH), ('[data-part="tag"] { opacity: 0; }', REACH),
+                         ('[data-part="sheet"] > [data-el="body"] { order: -1; }', ORDER), ('/* layout: no */ [data-part="tag"] { flex-direction: row-reverse; }', ORDER),
+                         ('[data-part="tag"]::before, [data-part="tag"] { overflow: hidden; }', CUT), ('[data-part="tag"] { max-height: 40px; }', CUT), ('[data-part="tag"] { text-overflow: ellipsis; }', CUT), ('[data-part="tag"] { -webkit-line-clamp: 2; }', CUT), ('[data-part="tag"] { height: calc(2em + 4px); }', CUT),
+                         ('[data-part="sheet"] > :not([data-art]) { display: none; }', REACH), ('[data-part="sheet"]:has(> [data-art]) { overflow: hidden; }', CUT), ('[data-part="sheet"]:not(:has([data-art])) > [data-el="close"] { pointer-events: none; }', REACH),
+                         ('[data-part="tag"] { inline-size: 0; }', REACH), ('[data-part="tag"] { scale: 0; }', REACH), ('[data-part="tag"] { font-size: 0; }', REACH), (':root { --a-sheet-plan: "body body" 1fr "title close" auto "last last" auto / 1fr auto; }', ORDER),
+                         ('[data-part="count"] { --high: 40px; }', "a name inside a component"), ('[data-part="tag"] { & > [data-el="words"] { padding: 9px; } }', "a rule in a rule")):
+            wrong = broken(css)[0]
+            self.assertEqual(len(wrong), 1, css)
+            self.assertIn(why, wrong[0])
+        for css in ('/* layout: the row turns, and its two keys do the same */ [data-part="tag"] { flex-direction: row-reverse; }', '[data-part="tag"]::before { height: 4px; overflow: hidden; }', '[data-part="sheet"] > [data-art] { opacity: 0; height: 40px; }', '[data-part="sheet"] > [data-art] svg { display: none; }', '[data-part="tag"] { color: red; }', ":root { --a-hit: 48px; }",
+                    '@starting-style { [data-part="tag"] { opacity: 0; } }', '@media print { [data-part="tag"] { display: none; } }', '[data-part="slider"]::-webkit-slider-thumb { height: 24px; }',
+                    '[data-part="tag"] { display: grid; position: relative; width: 100%; min-height: 96px; margin: -8px; padding: 4px; gap: 1px; height: 100%; max-height: calc(100vh - 8px); }'):
+            self.assertEqual(broken(css)[0], [], css)
 
     def test_a_theme_gives_names_that_are_there(self):
         there = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
@@ -149,6 +124,8 @@ class Base(unittest.TestCase):
     def test_each_name_is_used(self):
         used = "".join(f.read_text("utf-8") for f in [*DRAW.glob("*.css"), *(UI / "lib").glob("*.css")]) + board_each.places(UI)
         names = {p for _, body, _ in flat((DRAW / "names.css").read_text("utf-8")) for p, _ in pairs(body)}
+        # core.js reads --a-art, and a theme takes one of the arrangements: --a-sheet-plan: var(--a-plan-side)
+        used += "".join(f"var({n})" for n in re.findall(r"getPropertyValue\('(--a-[\w-]+)'\)", (UI / "lib" / "core.js").read_text("utf-8"))) + "".join(f"var(--a-plan-{n})" for n in ("line", "stack", "side"))
         self.assertEqual(sorted(n for n in names if f"var({n})" not in used and f"var({n}," not in used), [])
 
     def test_a_rule_for_a_table_alone_reaches_no_work_table(self):
