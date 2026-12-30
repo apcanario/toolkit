@@ -214,7 +214,7 @@
 [data-part="task-cards"] { --a-role-1: var(--orange); --a-role-2: var(--blue); --a-role-3: var(--teal); --a-role-5: var(--yellow); --a-role-6: var(--coral); } [data-part="dial"][data-form="fader"] > [data-el="surface"]::before { border: 0; } [data-part="thread"] [data-disc] { border-color: transparent; }
 :is([data-part="task-cards"] details[open], [data-part="trail-reader"], [data-part="picked-card"] > [data-el="card"]) { background: var(--win); color: var(--wtx); --a-ink: var(--wtx); --a-quiet: var(--wmut); --a-line: var(--wline); --a-focus: var(--wtx); --a-soft: color-mix(in srgb, var(--wtx) 12%, transparent); --a-quiet-soft: var(--wtx); --a-full: var(--key); --a-on-full: var(--ink); --a-link: var(--wtx); }
 [data-part="picked-card"] :is([data-el="tag"], [data-el="action"]) { --a-ink: var(--ink); } [data-part="queued-switch"] [data-lamp] { background: var(--win); } [data-part="queued-switch"] [data-lamp]::before { border-color: transparent; background: var(--cap); }
-[data-part="queued-switch"] { --a-switch-knob: 22px; --a-wait: var(--wtx); --a-wait-on: var(--on); }
+[data-part="queued-switch"] { --a-switch-knob: 22px; --a-wait: var(--wtx); --a-wait-on: var(--wtx); }
 /* the size of the title letters and the main key of each, as they were by hand before AR-22.3 */
 :root { --a-size-dial: 17px; --a-weight-dial: 500; --a-size-digits: 46px; --a-weight-digits: 400; --a-play: var(--coral); --a-on-play: var(--on); --a-filter: var(--key); --a-on-filter: var(--ink); --a-filter-edge: transparent; --a-size-step-name: 13px; --a-size-act: calc(16px - 2px * var(--a-dense)); --a-weight-act: var(--weight-bold); }
 [data-part="dial"] { --a-size-small: 12px; }
