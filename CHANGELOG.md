@@ -1,12 +1,23 @@
 # Changelog
 
 ## 2026-12-30 — TK-33: the test of 500 answers in `multiselect` had its repair already (no version)
-TK-33 · 2026-12-30 · 00:28 to 00:57 UTC · 29 min
+TK-33 · 2026-12-30 · 00:28 to 01:05 UTC · 37 min
 - **No code, test or limit changed.** The red of the row (118 and 122 ms) is of a pull request of 28 December. TK-41, a day later, gave the test `ui/tests/steady.ts`, which has the idea of the judge of TK-32: over 100 ms, all is measured again on five new pages, with the runner measured too.
 - **The cause:** the old test judged one measure of one page. Probably one stall of the machine put one number over the limit; a runner that is slow for the whole run is the other possible cause, and the logs of the two red runs were not read. Another worker counted in the logs of GitHub: in 26 of 96 runs since TK-41 the first measure was over 100 ms, with the fixed work at 80 to 109 ms (52 is normal), and none was red. A component that is slow is slow on each new page, and this one was not in 30 runs.
 - **Measured** on one machine of 4 processors, ms, processor 4 times slower, the old test and the one of today on the same component. Idle, 10 runs each: a letter at the most 42.7 to 50.9 before and 43.1 to 49.7 now; all picked 33.0 to 37.8 and 33.1 to 37.9; all green. With 12 busy loops, 20 runs each: all green; in one run of today's test a stall gave 103.1, and the five new pages 31.6 for that act.
 - **A planted stall** of 80 ms in the first page only: the old test red in 10 of 10 (118.0 and 124.7 in the two looked at), today's green in 10 of 10.
 - **A component made slower on purpose,** 100 ms more in one letter or in "Pick all of these": idle, red in 10 of 10 each. With the busy loops: the letter red in 10 of 10, "all" in 9 of 10, for a runner that is found slow is corrected, by 1.5 at the most. With 150 ms more: red in 10 of 10 each.
+
+## 2026-12-29 — AR-22.2: button, sheet, tabs and ten more have one markup and a drawing in the base (no version)
+AR-22.2 · 2026-12-29 · 20:59 to 00:32 UTC (30 December) · 3 h 33 min
+- **Thirteen components each theme drew by hand have one markup:** `button`, `sheet`, `tabs`, `alert`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `switch`, `tiles` and `toast`. Layout and default drawing are in `ui/lib/draw/`, and 14 themes draw them. In `rcl`, `esc`, `portfolio` and `grv` only `slider`, `pager`, `card` and the instruments are still drawn by hand.
+- **`tabs` moved from part 4 of AR-22 to this row,** for with `button` and `sheet` it made a change of theme cost most (AR-24). Nothing of part 2 is left for AR-22.3.
+- **Ornaments** went to `::before` and `::after` of the theme, or away: the globe, the land, the notes, the pictures of a day, a week and a year.
+- **The kinds of a button are in the markup:** `data-kind="main"`, `"danger"`, `"quiet"`, and `data-sign`.
+- **How they move is a name of the theme:** `--sheet-come`, `--toast-come`, `--tabs-move`, `--switch-slide`, `--disclosure-open`, `--tiles-open`, `--gallery-change`, `--choice-move`, `--row-move`, `--button-move`.
+- **The app of the example** holds the thirteen in 14 themes, by day and by night, large and dense, at 390, 1024 and 1440 px, with words 40 percent longer, and opens the sheet, the pictures and the note.
+- **The front check** sees the sign of an alert that is drawn in `::before`; two planted faults prove it. No limit is wider, and no test is skipped.
+- **Repaired on the way:** the form page `docs/plans/fix-f/form.html` showed its fields as strips of 30 px in the four themes since AR-21.4.
 
 ## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
 AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min

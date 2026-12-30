@@ -1,6 +1,6 @@
-/* The default drawing of a button. data-kind="main": the one that goes on, "danger": the one that costs something, "quiet": less than the rest. data-sign: a sign in the place of words, or before them. The board draws its own tile of this part until AR-22; here it is the button in each other part.
+/* The default drawing of a button. data-kind="main": the one that goes on, "danger": the one that costs something, "quiet": less than the rest. data-sign: a sign in the place of words, or before them.
    What is on, pressed or loud comes from a name, so a theme that gives the button another colour keeps each state. */
-[data-part="button"] { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
+[data-part="button"] { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: calc(7 * var(--a-unit)); min-width: var(--a-hit); min-height: var(--a-hit); margin: 0; padding: 0 calc((16 - 6 * var(--a-dense)) * var(--a-unit)); border: var(--a-control-line) solid var(--a-edge); border-radius: var(--a-corner-control); background: var(--tint), var(--fill); box-shadow: var(--a-raise); color: var(--on-fill); font: var(--a-weight-control) var(--a-size-control)/var(--a-leading-control) var(--a-font-control); white-space: var(--a-wrap-control); letter-spacing: var(--a-track-control); text-transform: var(--a-case-control); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: var(--button-move, background var(--a-fast) var(--a-ease), color var(--a-fast) var(--a-ease), border-color var(--a-fast) var(--a-ease)); --fill: var(--a-control); --on-fill: var(--a-ink); --tint: none; }
 [data-part="button"][data-kind="main"] { --fill: var(--a-accent); --on-fill: var(--a-on-accent); border-color: var(--a-edge-main); }
 /* one that costs something: the thick line, in each theme the ink */
 [data-part="button"][data-kind="danger"] { border: 3px solid var(--a-ink); }
@@ -15,13 +15,14 @@
 [data-part="button"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--a-off); cursor: default; }
 [data-part="button"]:focus-visible { outline: 2px solid var(--a-focus); outline-offset: 3px; }
 [data-part="button"][data-sign]::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; clip-path: var(--sign); }
+/* a sign alone: a square */ [data-part="button"][data-sign]:empty { padding: 0; }
 [data-part="button"][data-sign="play"] { --sign: var(--a-sign-play); } [data-part="button"][data-sign="play"][aria-pressed="true"] { --sign: var(--a-sign-pause); }
 [data-part="button"][data-sign="cross"] { --sign: var(--a-sign-cross); }
-/* it works: a point goes along its foot */
+/* it works: a point goes along its foot. It is painted there and moves no box, or the browser counts each step as a page that jumps */
 [data-part="button"][aria-busy="true"] { position: relative; cursor: progress; }
-[data-part="button"][aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 3px; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--a-mark); animation: a-travel 2.4s ease infinite alternate; }
+[data-part="button"][aria-busy="true"]::after { --point: var(--a-mark); content: ""; position: absolute; inset: auto 6px 3px; height: 7px; background: radial-gradient(circle closest-side, var(--point) 92%, transparent) 0 50% / 7px 7px no-repeat; animation: var(--button-work, a-travel var(--a-busy) infinite alternate); }
 /* on the loud ground the point has the ink of the words: the mark is of the same colour as that ground */
-[data-part="button"][data-kind="main"][aria-busy="true"]::after { background: var(--a-mark-main); }
-@keyframes a-travel { to { left: calc(100% - 19px); } }
+[data-part="button"][data-kind="main"][aria-busy="true"]::after { --point: var(--a-mark-main); }
+@keyframes a-travel { to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { [data-part="button"] { transition: none; } [data-part="button"][aria-busy="true"]::after { animation: none; } }
-@media (forced-colors: active) { [data-part="button"][data-sign]::before, [data-part="button"][aria-busy="true"]::after { forced-color-adjust: none; background: ButtonText; } }
+@media (forced-colors: active) { [data-part="button"][data-sign]::before { forced-color-adjust: none; background: ButtonText; } [data-part="button"][aria-busy="true"]::after { --point: ButtonText; forced-color-adjust: none; } }

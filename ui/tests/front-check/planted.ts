@@ -1,6 +1,6 @@
 // What the tests of the check plant, and how: a clean look (tidy/) or a copy of rcl, with one thing broken in it. PLANTED has a fault for each rule; the faults in the parts of a desktop app are in desk.ts.
 import { expect } from '@playwright/test';
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check } from '../../front-check.mjs';
@@ -170,6 +170,6 @@ PLANTED.push(
 export const RCL = fileURLToPath(new URL('../../fronts/rcl', import.meta.url)), DENSE = ':host([data-size="dense"]) ';
 export const desk = async (browser: any, dir: string, changes: Change[], parts: string[], undrawn?: string[], more = {}) => {
   cpSync(RCL, dir, { recursive: true });
-  for (const [file, from, to] of changes) { const path = join(dir, file), was = readFileSync(path, 'utf8'), now = from === null ? `${was}\n${to}\n` : was.replace(from, to); expect(now, file).not.toBe(was); writeFileSync(path, now); }
+  for (const [file, from, to] of changes) { const path = join(dir, file), was = existsSync(path) ? readFileSync(path, 'utf8') : '' /* a new file */, now = from === null ? `${was}\n${to}\n` : was.replace(from, to); expect(now, file).not.toBe(was); writeFileSync(path, now); }
   return (await check([dir], { parts, jobs: 1, browser, modes: ['light'], undrawn, ...more })).faults;
 };

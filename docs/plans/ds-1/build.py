@@ -55,13 +55,15 @@ def live(folder: str, part: str, path: str, markup: str) -> tuple[str, str]:
     look = UI / path
     css, own = (look / "components.css").read_text("utf-8"), look / "instruments"
     sheets = [LIB / "lib.css"]
+    base = ""      # what the base draws in this look
     if folder == "instruments":
         sheets += [LIB / folder / "instruments.css", LIB / folder / f"{part}.css"]
         drawn, dressed = (own / f"{part}.css").read_text("utf-8"), pan.dress(markup, re.sub(r"\s*\n\s*", "", (own / f"{part}.html").read_text("utf-8")))
     else:
-        drawn, dressed = "", board.board_still.dress(markup, re.sub(r"\s*\n\s*", "", (look / "markup" / f"{part}.html").read_text("utf-8")))
+        own_markup, base = board.drawn_by(look, [part])
+        drawn, dressed = "", board.in_cell(part, board.board_still.dress(markup, own_markup[part]))
     lib = board.small("\n".join(s.read_text("utf-8") for s in sheets))
-    styles = board.small(board.tokens_css(look, True) + board.for_document(css)[1] + drawn)
+    styles = board.small(board.tokens_css(look, True) + board.for_document(css)[1] + drawn) + base
     host = "display:block" if folder == "instruments" else "display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)"
     name = look.name
     script = pan.module(own / f"{part}.js", f"{name}_{part}") if drawn else ""

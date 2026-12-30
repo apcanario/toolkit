@@ -117,7 +117,7 @@ const STANDS: Moves[] = [
 sideBySide(STANDS, name => `desk: ${name}`, ([, , begin], browser, dir) => begin(browser, dir), ([, , , judge], answer) => judge(answer));
 test('desk: a look of this repo that lacks a part is named, and is a fault when the list does not have it', async ({ browser }, info) => {
   const dir = join(info.outputDir, 'rcl');
-  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); rmSync(join(dir, 'markup/tiles.html')); // one that the base does not draw yet: AR-22
+  cpSync(RCL, dir, { recursive: true }); rmSync(join(dir, 'theme.css')); // with no theme.css the base draws neither of the two
   const look = (undrawn?: string[]) => check([dir], { parts: ['menu', 'tiles'], jobs: 1, browser, modes: ['light'], undrawn });
   expect((await look([])).faults.map(short)).toEqual(['missing / menu', 'missing / tiles']);
   const said = await look(['menu', 'tiles']); expect([said.faults, said.notes]).toEqual([[], ['rcl does not draw yet: menu; tiles']]);
