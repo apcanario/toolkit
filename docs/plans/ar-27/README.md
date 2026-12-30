@@ -28,7 +28,7 @@ The check does not look at the dense size, at the 74 components one by one, or a
 - **The day:** the attribute on `td` draws nothing. The edges of the colour in its number counted as 44 px that change, so the check wanted to see them with forced colours too.
 - **The tick:** it is drawn, about 58 px. The letters beside it changed their kind of pixel at the same time, and took it down to 13 px; the limit is 20.
 - **Made again here:** a font setting with LCD letters and the whole Chromium give the same fault in rcl, at the same place (12 px). With `--disable-lcd-text` it is gone. The day in grv was not red here: its cause is read from the pictures of GitHub.
-- **A second fault, from that flag:** a menu that scrolls got a layer of its own, and with four themes at once its picture was empty at times (`menu-bar` in grv, 0 px): 7 of 25 pictures, and 0 of 9 without the flag. `--disable-prefer-compositing-to-lcd-text` leaves the menu in the page: 0 of 18.
+- **A second fault, from that flag:** a menu that scrolls got a layer of its own, and with four themes at once its picture was empty at times (`menu-bar` in grv, 0 px): 4 of 17 pictures, and 0 of 9 without the flag. `--disable-prefer-compositing-to-lcd-text` leaves the menu in the page: 0 of 18.
 - **Repaired in the measure:** `launch` in `ui/forced.mjs` starts Chromium with grey letters, for the test and for the command. No limit is another one, and nothing is left out. `ui/tests/board-eightbit.spec.ts` does the same since before.
 
 ## Pictures
