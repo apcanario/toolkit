@@ -18,7 +18,7 @@
     "partchange": ["{ stage: number, line: number, by: 'hand' | 'key' | 'click', item: HTMLElement }"],
     "calls": {
       "feed": "(part: Element, ask: () => BloomData | null | undefined) => void",
-      "wear": "(part: Element, look: BloomLook) => () => void",
+      "wear": "(part: Element, look: BloomLook | null) => () => void",
       "draw": "(part: Element, now?: number) => void",
       "choose": "(part: Element, stage?: number, line?: number) => void",
       "hit": "(part: Element, x: number, y: number) => BloomPick",

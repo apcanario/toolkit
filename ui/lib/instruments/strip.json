@@ -16,7 +16,7 @@
     },
     "calls": {
       "feed": "(part: Element, ask: () => StripData | null | undefined) => void",
-      "wear": "(part: Element, look: StripLook) => () => void",
+      "wear": "(part: Element, look: StripLook | null) => () => void",
       "draw": "(part: Element, now?: number) => void",
       "isStill": "(part: Element) => boolean"
     }

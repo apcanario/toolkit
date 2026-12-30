@@ -52,7 +52,7 @@ const see = async (page: Page, part: string) => {
 const fields = (page: Page) => page.locator('.played [data-cell="handpan"] [data-el="field"]');
 const ALL = ['handpan', 'touch-pad', 'harmony-pad', 'dial', 'fader', 'number-drag', 'step-grid', 'queued-switch', 'radar', 'bloom', 'strip', 'sphere', 'picked-card', 'thread', 'filter-rail', 'sphere-swap', 'task-cards', 'role-rows', 'facets', 'ladder', 'glossary', 'picture-dictionary', 'film', 'language', 'trail-reader', 'find-all', 'cited-answer', 'line-in-place', 'work-steps'], PADS = ALL.slice(1, 3), DIALS = ALL.slice(3, 6);
 /** What is dressed: the class of each instrument, in the order of the board. */
-const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.matches('[data-place]') ? `${(p.getRootNode() as ShadowRoot).host.getAttribute('data-wears')}: ${p.getAttribute('data-place')}` : p.className).join(' | ')); // what the base draws has no class: its place, and the look that its tile wears
+const dress = (page: Page) => page.locator('.played [data-cell] > :first-child').evaluateAll(all => all.map(p => p.matches('[data-place]') ? `${(p.getRootNode() as ShadowRoot).host?.getAttribute('data-wears')}: ${p.getAttribute('data-place')}` : p.className).join(' | ')); // what the base draws has no class: its place, and the look that its tile wears
 /** The classes that a look puts on an instrument. What the base draws has none (AR-22.3): there the values of the theme say which look it is, and a test of its own asks for them. */
 const drawnByBase = (look: string, name: string) => / data-place="/.test(JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html);
 const classIn = (look: string, name: string) => drawnByBase(look, name) ? '' : JSON.parse(readFileSync(new URL(`site/${look}/look.json`, OUT), 'utf8')).instruments[name].html.match(/^<div (?:data-el="[\w-]+" )?class="([^"]*)"/)![1] as string;
@@ -139,8 +139,11 @@ test('a look draws on the tile again after a change of look and of mode: the pic
   await expect.poll(async () => (await inks()).light).toBeGreaterThan(dark.light + 100);
   await expect.poll(async () => (await inkOn(page)).filter(n => n > 50).length, 'the handpan and the harmony pad; the touch pad draws only a finger').toBe(2);
   await theme(page, 'esc').click();
-  await expect(page.locator('.played canvas:not([data-el="ball"])'), 'the radar, the bloom and the strip, which each look draws on a canvas').toHaveCount(3);
-  await theme(page, 'portfolio').click();
+  // each look draws these three on a canvas. That of the base comes with its first picture, so each is seen first
+  for (const part of ['radar', 'bloom', 'strip']) { await see(page, part); await expect(page.locator(`.played [data-cell="${part}"] canvas`), part).toHaveCount(1); }
+  await expect(page.locator('.played canvas:not([data-el="ball"])'), 'and no other one').toHaveCount(3);
+  await see(page, 'handpan');
+  await theme(page, 'rdr').click(); // back from a look with no canvas on the handpan
   await expect.poll(async () => (await inks()).n).toBeGreaterThan(50);
 });
 
@@ -280,7 +283,7 @@ for (const [pad, name] of [['touch-pad', 'Touch pad'], ['harmony-pad', 'Harmony 
   await expect(page.locator('#compare-list > li > .one [data-part="touch-pad"]')).toHaveCount(LOOKS.length);
   expect(new URL(page.url()).searchParams.get('part')).toBe(pad);
   const tiles = await page.locator('#compare-list > li > .one').evaluateAll(all => all.map(e => { const root = e.shadowRoot!, box = e.getBoundingClientRect(), s = root.querySelector('[data-el="surface"]')!.getBoundingClientRect(), low = [...root.querySelectorAll('[data-el="lane"]')].map(l => l.getBoundingClientRect().height);
-    return { dress: root.querySelector('[data-part]')!.className, words: [...root.querySelectorAll('[data-el$="-label"], [data-el="now"], [data-el="next"]')].map(w => w.getBoundingClientRect().width > 4 ? w.textContent : 'not seen').join(), place: [s.x - box.x, s.y - box.y, s.width / box.width, s.height / box.height].map(v => Math.round(v * 100) / 100).join(), low: low.length ? Math.min(...low) >= 16 : true }; }));
+    return { dress: root.querySelector('[data-part]')!.className, words: [...root.querySelectorAll('[data-el$="-label"], [data-el="now"], [data-el="next"]')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left) /* as one reads them */.map(w => w.getBoundingClientRect().width > 4 ? w.textContent : 'not seen').join(), place: [s.x - box.x, s.y - box.y, s.width / box.width, s.height / box.height].map(v => Math.round(v * 100) / 100).join(), low: low.length ? Math.min(...low) >= 16 : true }; }));
   expect(tiles).toEqual(LOOKS.map(look => ({ dress: classIn(look, pad), words: pad === 'touch-pad' ? 'Edge,Tone' : 'D,A', place: tiles[0].place, low: true })));
   const third = page.locator('#compare-list > li').nth(3), s = third.locator('[data-el="surface"]');
   await s.scrollIntoViewIfNeeded();
@@ -418,7 +421,7 @@ test('what the base draws has the values of its own theme, in each look with a t
     }
     expect(new Set(got.map(g => g.value)).size, `${look}: one theme on all of them`).toBe(1); expect(got[0].value, look).not.toMatch(/^\||\|\||\|$/); seen[look] = got[0].value; looked += got.length;
   }
-  expect(looked).toBe(4 * 21); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
+  expect(looked).toBe(4 * 29); expect(new Set(Object.values(seen)).size, JSON.stringify(seen)).toBe(4);
 });
 test('a day of the thread is one row of 44 px and its words are in the middle of it, and choosing it moves nothing: the tiles of the board are data-item too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -693,8 +696,8 @@ test('a change of the mode in esc, which holds its colours back for 0.7 s: at re
   await page.goto(`${FILE}?theme=esc&mode=dark`);
   const c = page.locator('.played [data-cell="bloom"] canvas');
   await see(page, 'bloom');
-  /** The light of the line that was played, 12 px before the playhead: white by night, a dark green by day. */
-  const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60 && d[i + 1] > 90) dark++; } return [dark > 6, white > 6]; });
+  /** The light of the line that was played, 12 px before the playhead: white by night, the dark ink by day. */
+  const light = () => c.evaluate((c: HTMLCanvasElement) => { const g = new OffscreenCanvas(c.width, c.height).getContext('2d', { willReadFrequently: true })!; g.drawImage(c, 0, 0); const d = g.getImageData(Math.round(c.width * 0.2), 0, 1, c.height).data; let dark = 0, white = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 220) { if (d[i] > 200) white++; else if (d[i] < 60) dark++; } return [dark > 6, white > 6]; });
   await expect.poll(light, 'night').toEqual([false, true]);
   await drawnAfter(page, 1000);
   await page.locator('#mode').click();
@@ -875,7 +878,7 @@ test('esc has its colours in the first frame in which an instrument is seen, aft
   await page.emulateMedia({ colorScheme: 'dark' });
   // the colour of a word and the shadow of a field, from the frame in which the tile has its look and for a second
   const watch = (where: string, start: string) => page.evaluate(async ([where, start]) => {
-    const find = () => where === 'board' ? [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).map(d => d.shadowRoot?.querySelector('.lagoon')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('.lagoon');
+    const find = () => where === 'board' ? [...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('div')]).map(d => d.shadowRoot?.querySelector('[data-cell="handpan"] > [data-place]')).find(Boolean) : document.querySelector('#compare-list .one')?.shadowRoot?.querySelector('[data-cell="handpan"] > [data-place]'); // the base draws it, and ram does it by hand
     if (start === 'scroll') document.getElementById('group-music')!.scrollIntoView(); else if (start) (document.querySelector(start) as HTMLElement).click();
     const seen = new Set<string>(), from = performance.now();
     while (performance.now() - from < 1300) { await new Promise(requestAnimationFrame); const field = find()?.querySelector('[data-el="field"]:not([data-centre])'); if (field) { const s = getComputedStyle(field); seen.add(`${s.color} ${s.boxShadow}`); } }

@@ -13,7 +13,7 @@ declare module '../core.js' {
 /** place(part, x, y): a value of the app itself: drawn, and no event; while a hand is on the pad nothing happens. place(part): the app is done */
 export declare const place: (part: Element, x?: number, y?: number) => void;
 /** wear(part, look): a drawing of your own; with none the CSS of the base draws all of it: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back off() */
-export declare const wear: (part: Element, look: PadLook) => () => void;
+export declare const wear: (part: Element, look: PadLook | null) => () => void;
 /** fingersOf(part), lanesOf(part), isStill(part): for a look */
 export declare const fingersOf: (part: Element) => PadFinger[];
 /** fingersOf(part), lanesOf(part), isStill(part): for a look */

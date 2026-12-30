@@ -17,7 +17,7 @@
     "partchange": ["{ on: boolean, index: number, value: string, by: 'hand' | 'click', item: HTMLElement }"],
     "calls": {
       "feed": "(part: Element, ask: () => RadarData | null | undefined) => void",
-      "wear": "(part: Element, look: RadarLook) => () => void",
+      "wear": "(part: Element, look: RadarLook | null) => () => void",
       "draw": "(part: Element, now?: number) => void",
       "marksOf": "(part: Element) => HTMLElement[]",
       "isStill": "(part: Element) => boolean"

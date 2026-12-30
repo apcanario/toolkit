@@ -28,7 +28,7 @@
       "focus": "(part: Element, id: Id) => void",
       "groups": "(part: Element, ids: Id[] | null) => void",
       "chosen": "(part: Element) => Id | null",
-      "wear": "(part: Element, look: SphereLook) => () => void",
+      "wear": "(part: Element, look: SphereLook | null) => () => void",
       "place": "(part: HTMLElement, spot: SphereSpot | null) => void"
     }
   },

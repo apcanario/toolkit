@@ -15,7 +15,7 @@
       "ScenesLook": "(g: CanvasRenderingContext2D, frame: SceneDrawn & { level: number }, ink: (colour: number[]) => string) => void"
     },
     "calls": {
-      "coloursOf": "(canvas: HTMLCanvasElement): [number, number, number][]",
+      "coloursOf": "(canvas: HTMLCanvasElement) => [number, number, number][]",
       "scenes": "<F extends SceneFrame>(canvas: HTMLCanvasElement, how: { stage: Function, read: () => F, drawings?: Record<string, (g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void>, under?: ((g: CanvasRenderingContext2D, frame: F & SceneDrawn) => void)[], fade?: number, failed?: (name: string, error: unknown) => void, scale?: number, fps?: number, box?: () => [number, number] }) => SceneShow | null"
     }
   },

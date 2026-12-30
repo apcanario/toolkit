@@ -14,7 +14,7 @@ declare module '../core.js' {
 /** feed(part, ask): ask() gives the data. It is asked at each draw() and at each touch, so a touch takes the line where it is at that moment */
 export declare const feed: (part: Element, ask: () => BloomData | null | undefined) => void;
 /** wear(part, look): a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/bloom-ink.js), and draws it again when these change; null: that one again */
-export declare const wear: (part: Element, look: BloomLook) => () => void;
+export declare const wear: (part: Element, look: BloomLook | null) => () => void;
 /** draw(part, now): draws now, one time. The app calls it in its own frame. Nothing runs by itself */
 export declare const draw: (part: Element, now?: number) => void;
 /** choose(part, stage, line): the app picks, or nothing with -1; no event. The app calls it too when the number of stages is another one */

@@ -19,7 +19,7 @@
     ],
     "calls": {
       "place": "(part: Element, x?: number, y?: number) => void",
-      "wear": "(part: Element, look: PadLook) => () => void",
+      "wear": "(part: Element, look: PadLook | null) => () => void",
       "fingersOf": "(part: Element) => PadFinger[]",
       "lanesOf": "(part: Element) => HTMLElement[]",
       "isStill": "(part: Element) => boolean"
