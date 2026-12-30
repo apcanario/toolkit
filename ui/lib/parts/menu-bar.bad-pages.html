@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/hang.css">
+<link rel="stylesheet" href="./lib/menu-bar.css">
+
+<div data-part="menu-bar" data-el="menu-bar" aria-label="Pages">
+<button type="button" data-el="opener" popovertarget="shop">Shop</button>
+<div data-part="menu" data-el="menu" id="shop" popover>
+<button type="button" data-el="item" value="/oats">Oats</button>
+<button type="button" data-el="item" value="/rye">Rye</button>
+</div>
+<button type="button" data-el="opener" popovertarget="help">Help</button>
+<div data-part="menu" data-el="menu" id="help" popover>
+<button type="button" data-el="item" value="/post">Post and prices</button>
+<button type="button" data-el="item" value="/back">Send it back</button>
+</div>
+</div>
+
+<script type="module">
+import './lib/menu-bar.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+document.querySelector('[data-part="menu-bar"]').addEventListener('partchange', ({ detail }) => { if (detail.value) location.hash = detail.value; });
+</script>

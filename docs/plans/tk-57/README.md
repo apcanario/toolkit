@@ -40,13 +40,13 @@ The speed of `front` and `board` is not known: each job has a machine of its own
 
 - **One thread of Node is full, and the processors wait.** False. The first count said that a third of the machine was used; it had left out the processes that the browser starts. With them it is 3.7 of 4 processors. A thread for each processor gained nothing.
 - **It waits for the next frame of a screen.** True for one tab: without the limit of 60 frames a second it took 27 s and not 50. With eight or twelve tabs others work in that time, and it took as long as before or longer.
-- **It does work that nobody needs.** Yes: twelve browsers for twelve tabs, and a stack that is read for each call to the browser. One browser for each processor and no such stack: 25.2 s before, 21.3 after it, and 70 s of a processor became 61.
+- **It does work that nobody needs.** Yes: twelve browsers for twelve tabs, and a stack that is read for each call to the browser. One browser for each processor and no such stack: two looks and ten parts took 25.2 s before and 21.3 after it. Three looks and 22 parts, main and this branch in turns, took 73 and 71 s before, and 64 and 65 after it: **10 %**.
 
 ## What changed
 
 | Change | Why |
 |---|---|
-| The check opens one browser for each processor, and its tabs share them | 15 % less time here, with the same faults |
+| The check opens one browser for each processor, and its tabs share them | about 10 % less time here, with the same faults |
 | The 13 looks go from `units (design)` to the job `units (gate ...)` (`gate/test_looks.py`) | it ended after 5 minutes, and what is in it does not grow with the components |
 | `esc` is checked in one go there. `front` had a third of it | `front` has 786 full visits to a part in the place of 876, and nobody cuts a look in pieces now |
 | The 322 planted faults go from `design` to `units (ui drift release)` (`ui/tests/planted.spec.ts`, `ui/test_planted.py`) | TK-54 took that job from 17 to 6 minutes |
@@ -58,7 +58,15 @@ The speed of `front` and `board` is not known: each job has a machine of its own
 
 `python3 docs/plans/tk-57/two_components.py` puts two components more into a copy of the repo: the QR code under two other names, with its contract, markup, script, drawing, and five planted faults each.
 
-TWO
+| step, on one machine, one after the other | as it is | two components more |
+|---|---|---|
+| `design`: the tests of `verify/` | 28 tests, 39 s | 28 tests, 40 s |
+| `design`: the three looks of tern | 63 s | 64 s |
+| `units (design)`: the tests of Python | 246 s | 249 s |
+| both jobs, all steps | 350 s | 355 s |
+| on main before this row, in `design`: tests | 350 | 360 |
+| `units (ui drift release)`: planted faults | 322 | 332 |
+| `units (gate ...)`: visits to a part | 1,220 | 1,224 |
 
 What a component costs now stands in jobs that have room for it: five planted faults or so, and two visits of 1,220 in `units (gate ...)`, for a new component is drawn by the base alone, and of those looks only `esc` is there. `front` gets six full visits more, for its three looks, and one short one that only compares. That job, `ui` and `board` do still grow.
 
@@ -73,6 +81,8 @@ Lists of `playwright test --list`, on main and on this branch:
 | both, by name | 350 | 350, the same |
 | `ui/` (all that `ui` and `board` take from) | 4,413 | 4,414: the same and one new |
 | looks with a full check | 16 | the same 16: 3 in `front`, 13 in `units (gate ...)` |
+
+With AR-28 (#220) taken in, which brought three real components: 359 in `verify/` on main, and 28 + 331 here; 4,489 in `ui/` on main, and 4,490 here.
 
 The new one: a browser that does not start ends the check with 2. Shared browsers made it hang at first, and the review found it.
 

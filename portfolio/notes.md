@@ -1195,8 +1195,15 @@ Each block: **Changed**, **Decision** (and what lost), **Numbers** (with the fil
 - **Went wrong:** the comparison of the pictures was red in three themes of 14. The same page by hand, opened two times, was red there too: the browser draws a round corner now and then by 1 of 255 another way. On GitHub, with a newer browser, one picture was off by up to 15. So the test compares no pictures any more: it takes each box, word and style, and those must be the same. The review by a fresh agent found that an answer with two spaces in its words came back with one, and that a test of the documentation took its example by its number on the page.
 - **Picture:** none, for the look is the same.
 
+### AR-28: a code in six boxes that is one field
+- **Changed:** three components that other kits have: the field for a code from a message, the link past the navigation, and the row of menus of a program.
+- **Decision:** one input, unseen, over a row of cells that the library fills. Lost: six inputs, of which a screen reader hears six and a phone fills one; and one input with wide letters over a drawn row, for each theme has another typeface and a letter would leave its box. The link was in the top bar already, so both share one file. The menu bar uses the menu that was there: two lines of it changed.
+- **Numbers:** 63 tests, 50 planted faults, 4 themes with no line of their own for the three (`CHANGELOG.md`).
+- **Went wrong:** 7 of 37 planted faults were not found the first time: the tests were green and did not look closely enough. A link that was seen all the time passed as unseen, for the test asked only what lies under a finger. And in forced colours the third menu showed the words of the first one through it, in one theme: no check saw it, a picture did. The review by a fresh agent then found three faults in the code field with all tests green: a part of a code that was pasted into a full one was lost, the same code pasted again was not told to the app, and a reset took away what the server had said.
+- **Picture:** `docs/plans/ar-28/390.jpg`, `docs/plans/ar-28/hard.jpg`
+
 ### TK-57: a job that doubled in one day
-- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs 15 % less time for the same answers.
+- **Changed:** nothing that a person sees. Two long checks run on two other machines, and the front check needs about 10 % less time for the same answers.
 - **Decision:** what grows with each component goes to jobs that hold nothing else that grows. Lost: threads in the check, and a screen without its limit of 60 frames, for both gained nothing on a full machine; and to skip what did not change on main.
 - **Numbers:** `units (design)` took 451 s before one merge and 952 after it, on machines of nearly the same speed; the five merges after it added nothing (`docs/plans/tk-57/README.md`).
 - **Went wrong:** the first count of the work left out the processes that the browser starts, and said that two thirds of the machine were idle. A part of the check was built on that and taken out again.

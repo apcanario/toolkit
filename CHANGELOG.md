@@ -4,9 +4,18 @@
 TK-57 · 2026-12-30 · 00:01 to TIME
 - **It was one merge and no growth.** TK-53 put the front check of 13 looks into `units (design)` and 322 planted faults into `design`, and both doubled that day. The five runs after it, divided by the speed of the machine, are flat: 395 to 476 s for the looks. The machines of GitHub differ by 1.6 times, and that looked like more (`docs/plans/tk-57/README.md`).
 - **Both jobs would have grown from then on,** for the two ask how many components there are. They stand in two other jobs now: the looks in `units (gate ...)` (`gate/test_looks.py`), the planted faults in `units (ui drift release)` (`ui/tests/planted.spec.ts`). With two components more in a copy, `design` and `units (design)` have the same tests and the same time.
-- **The front check does the same with 15 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
+- **The front check does the same with about 10 % less time:** one browser for each processor and not for each tab, and no stack read for each call.
 - **`front` no longer has a third of `esc`,** and no look is cut in pieces any more. The four parts of `board` are cut again by five runs of main.
 - **No test is lost:** 350 tests of `verify/` before, 28 there and 322 in `ui/` now, the same by name; 16 looks before and after. No limit and no line of `.github` changed.
+
+## 2026-12-29 — AR-28: one-time code, skip link and menu bar (no version)
+AR-28 · 2026-12-29 · 22:45 to 00:03 UTC (30 December) · 1 h 18 min
+- **`one-time-code`:** the field for a code from a message or an app. One native input lies unseen over a row of cells, so a screen reader hears one field, the phone can put the code in, and it goes with the form. A paste takes all of it, also out of a sentence; a wrong digit is typed over; `data-takes="letters"` for letters and digits. The error is that of `field`, and `refuse(part, words)` shows what the server said.
+- **`skip-link`:** the first link of a page, past the navigation to the content. `top-bar` had this for itself: the code of it is now `ui/lib/skip.js`, and both use it. The markup and the look of `top-bar` are as before. New for both: a link to another page is left to the browser, also when this page has that id too, and an id with a `%` in it is found.
+- **`menu-bar`:** a row of names with a menu behind each, by the keys of the ARIA pattern, by mouse and by finger. It is made of `menu`, which opens a third level and hands on the arrows in a `menu-bar` alone. The guide says what to take for pages and on a phone.
+- **Drawn in rcl, esc, portfolio and grv** by the base alone: no line in the file of a theme. Looked at in 390, 1024 and 1440 px, light and dark, dense, with words 40 percent longer, letters of twice the size and forced colours (`docs/plans/ar-28/pictures.mjs`, which stops when a word is cut).
+- **Tests:** 63 in the browser by key, mouse and finger, 44 planted faults in what they do and 6 in how they look, each found.
+- **A test corrected:** `test_the_pieces_together_are_the_base` in `ui/test_board.py` read the places of the tiles without those that a component names in its own file (`place`), as the board does. `skip-link` is the first to name one.
 
 ## 2026-12-29 — AR-24.2: a component writes its own markup from words (no version)
 AR-24.2 · 2026-12-29 · 22:38 to 23:22 UTC · 44 min

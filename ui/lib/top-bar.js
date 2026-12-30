@@ -1,8 +1,9 @@
 // Top bar: the head of an app, with its name, its pages, a search, some tools. What does not fit folds into its own button: the same element is a part of the row, or a box that its button opens, so each link stands in the page one time.
 // The library folds and unfolds, says at the button which page is the current one, and brings the focus to the content for the link that goes there. The box is of hang.js: its place, Escape, the focus back.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/ (banner) and G1 of WCAG 2.2. The rule: parts/top-bar.json.
-import { all, define, give, isControlled, named, partOf, set } from './core.js';
+import { all, define, isControlled, named, partOf, set } from './core.js';
 import { hide, isOpen, listens } from './hang.js';
+import { skip } from './skip.js';
 
 const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 const widths = new WeakMap(), shared = listens(FOLD);
@@ -47,16 +48,6 @@ function tell(el) {
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
   }
 }
-/** The focus to the content, and the page goes there: a link alone does neither in a shadow root, and moves no focus. */
-function skip(e) {
-  const link = partOf(e, PART) && e.target.closest('[data-el="skip"]'), id = link?.getAttribute('href')?.split('#')[1], goal = id && link.getRootNode().getElementById(decodeURIComponent(id));
-  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  give(goal, 'tabindex', -1);
-  goal.focus({ preventScroll: true });
-  goal.scrollIntoView({ block: 'start' });
-}
-
 const seen = new WeakSet(), waits = new Set();
 let sizes, marks, frame = 0;
 /** A new width of the bar, or of something in it: a face that comes in, the dense size. In the next frame, for a new size inside this answer would be a second one, and the browser says so as an error. */
@@ -78,7 +69,7 @@ define(PART, {
     ...shared,
     click(e, root) {
       shared.click(e, root);
-      skip(e);
+      skip(e, partOf(e, PART) && e.target.closest('[data-el="skip"]'));
       // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
       if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);

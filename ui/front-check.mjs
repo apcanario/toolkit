@@ -1465,7 +1465,7 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
     });
     const own = safari === true ? await webkit.launch().catch(() => null) : safari || null;
     if (safari && !own) { second.length = 0; notes.push('not looked at in WebKit, the browser of an iPhone: it is not on this machine. `npx playwright install webkit` in the folder of the toolkit brings it, then run this again'); }
-    // one browser for each processor, and its tabs share it: one for each tab costs a seventh more time, for the same pictures
+    // one browser for each processor, and its tabs share it: one for each tab costs about a tenth more time, for the same pictures
     const tabs = Math.min(jobs, list.length), mine = [];
     try {
       // one that does not start ends the run, and those that did start are closed: an open browser keeps the process alive

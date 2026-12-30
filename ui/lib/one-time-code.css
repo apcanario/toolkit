@@ -1,0 +1,9 @@
+/* The layout of a one-time code, one for all looks: a row of cells, as many as the code has characters, and the one input unseen over all of them. A code is read from left to right in each language. Before the script runs the cells are away and the input is a plain one. :where() has no weight, so one class of a look wins. */
+:where([data-part="one-time-code"]) { position: relative; min-width: 0; }
+:where([data-part="one-time-code"][data-drawn]) { direction: ltr; }
+:where([data-part="one-time-code"]) :where([data-el="input"]) { width: 100%; min-width: 0; }
+:where([data-part="one-time-code"][data-drawn]) :where([data-el="cells"]) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+:where([data-part="one-time-code"]) :where([data-el="cell"]) { min-width: 0; }
+/* with their weight: a look that draws each input would show it under the cells */
+[data-part="one-time-code"][data-drawn] > [data-el="input"] { position: absolute; z-index: 1; inset: 0; height: 100%; opacity: 0; }
+[data-part="one-time-code"]:not([data-drawn]) > [data-el="cells"] { display: none; }
