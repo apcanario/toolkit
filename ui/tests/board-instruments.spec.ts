@@ -59,6 +59,8 @@ const classIn = (look: string, name: string) => drawnByBase(look, name) ? '' : J
 /** As they stand on the board: in the group of their part, and there by its name (board_build.py, standing()). */
 const lib = (file: string) => readFileSync(new URL(`../lib/${file}`, import.meta.url), 'utf8'), partOf = (name: string) => lib(`instruments/${name}.html`).match(/data-part="([\w-]+)"/)![1], groupOf = (name: string) => JSON.parse(lib(`instruments/${partOf(name)}.json`)).group as string;
 const STAND = Object.keys(JSON.parse(lib('groups.json'))).flatMap(g => ALL.filter(name => groupOf(name) === g).sort((a, b) => partOf(a) < partOf(b) ? -1 : partOf(a) > partOf(b) ? 1 : 0));
+/** An instrument of the board has its look. One that is not dressed yet has no class either, so what the base draws is known by its place. */
+const dressed = (page: Page, look: string, name: string) => drawnByBase(look, name) ? expect(page.locator(`.played [data-cell="${name}"] > [data-place]`), `${look}, ${name}: dressed`).toHaveCount(1) : expect(page.locator(`.played [data-cell="${name}"] > :first-child`), `${look}, ${name}: dressed`).toHaveClass(classIn(look, name));
 const dressOf = (look: string) => STAND.map(name => classIn(look, name)).join(' | ');
 const surface = (page: Page, pad: string) => page.locator(`.played [data-cell="${pad}"] [data-el="surface"]`);
 /** A finger on the middle of a pad: down, a little to the side, up. */
@@ -913,7 +915,7 @@ test('the frame of the focus on a search stands clear of its lens and its words,
     for (const [host, part] of [['#grid [data-board-plain]', 'search'], ['.played', 'glossary'], ['.played', 'picture-dictionary'], ['.played', 'find-all']]) {
       const input = page.locator(`${host} [data-part="${part}"] input[type="search"]`).first();
       await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-      if (host === '.played') await expect(page.locator(`.played [data-cell="${part}"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, part));
+      if (host === '.played') await dressed(page, look, part);
       await page.keyboard.press('Shift'); // the next focus is that of a key
       await input.focus();
       const m = await input.evaluate((e: HTMLInputElement) => {
@@ -933,7 +935,7 @@ test('the cross of find-all takes a tap 40 px from the end of the field, in each
   for (const look of LOOKS) {
     await openLook(page, look, '', { few: true }); // a page for each: some looks have the same classes, so a change of look in one page has no sign here
     await input.evaluate(e => e.scrollIntoView({ block: 'center' }));
-    await expect(page.locator(`.played [data-cell="find-all"] > :first-child`), `${look}: dressed`).toHaveClass(classIn(look, 'find-all'));
+    await dressed(page, look, 'find-all');
     await input.fill('ma');
     const b = (await input.boundingBox())!;
     await page.mouse.click(b.x + b.width - 40, b.y + b.height / 2);

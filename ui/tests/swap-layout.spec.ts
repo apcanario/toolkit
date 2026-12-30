@@ -169,7 +169,7 @@ for (const look of LOOKS) test(`${look}: axe finds no fault in any mode, with th
     if (!open) await openLook(page, look, mode); // one time: the three open on the page that was read closed
     // the instrument gets its look when a person comes near: axe reads it when it is dressed and at rest, not in the middle of that
     await page.locator('#group-music').evaluate(e => e.scrollIntoView());
-    await expect.poll(() => page.locator('.played [data-cell]').evaluateAll(all => [all.every(c => !!c.firstElementChild!.className), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
+    await expect.poll(() => page.locator('.played [data-cell]').evaluateAll(all => [all.every(c => c.firstElementChild!.matches('[class]:not([class=""]), [data-place]') /* drawn by hand, or by the base */), all.flatMap(c => (c.getRootNode() as ShadowRoot).getAnimations()).length].join()), { message: `${look} ${mode}: the instrument is dressed and at rest` }).toBe('true,0');
     await page.evaluate(() => scrollTo(0, 0));
     if (open) {
       await page.getByRole('textbox', { name: 'Day', exact: true }).fill('99');

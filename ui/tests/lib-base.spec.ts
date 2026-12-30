@@ -443,5 +443,5 @@ test('old and new on one page: no rule of the base reaches into a cell, and a pa
     await page.unrouteAll(); return styles; };
   const both = await seen(css); expect(both.length).toBeGreaterThan(60); expect(both).toEqual(await seen(css.slice(0, from) + css.slice(end)));
   // and the measure is a sharp one: with no guard the base does reach the buttons
-  const open = css.replaceAll(':where(:not([data-cell] *), [data-place] *, [data-place])', ''); expect(open).not.toBe(css); expect((await seen(open)).join() === both.join(), 'with no guard').toBe(false);
+  const open = css.replaceAll(":where(:not([data-cell] *), [data-place] *, [data-place]:not([data-el='about'] > p))", ''); expect(open).not.toBe(css); expect((await seen(open)).join() === both.join(), 'with no guard').toBe(false);
 });

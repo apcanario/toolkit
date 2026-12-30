@@ -86,6 +86,9 @@ test(`a swap of the 12 parts at CPU 6x is under ${LIMIT} ms in ${RUNS} of ${RUNS
   expect(tooMany, `${again.length} swaps needed a second look, the most is ${MOST}. ${said}`).toBe(false);
 });
 
+/** An instrument that has its look: it has a class of the theme that draws it by hand, or it stands in the place that the base gives it. Before that it has neither. */
+const dressedIn = (cell: string) => `.played [data-cell="${cell}"] > :is([data-part][class*="pool-"], [data-place])`;
+
 /** A slow chart, for the test that must find it: each time the chart lays a new picture, it is measured so many times more, each time after something new in it. So did the chart itself, eight times, before step TK-49. */
 const slowChart = (page: Page, rounds: number) => page.evaluate(rounds => {
   const cell = document.getElementById('grid')!.shadowRoot!.querySelector('[data-cell="chart"]')!;
@@ -117,7 +120,7 @@ for (const { seen, planted: slowPart } of [...SEEN, { seen: 'chart', planted: tr
   const look = async () => {
     if (seen === 'instrument') { await page.locator('#group-music').evaluate(e => e.scrollIntoView()); await expect(page.locator('.played [data-part="handpan"]')).toHaveClass(/lagoon/); }
     else if (seen === 'chart') { await page.locator('#grid [data-cell="chart"]').evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator('#grid [data-cell="chart"] [data-el="frame"]')).toBeInViewport(); await page.waitForTimeout(1500); }
-    else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(`.played [data-cell="${seen}"] > [data-part]`)).toHaveClass(/pool-/); await page.waitForTimeout(3500); } // the points of the ball come out first
+    else { await page.locator(`.played [data-cell="${seen}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })); await expect(page.locator(dressedIn(seen))).toHaveCount(1); await page.waitForTimeout(3500); } // the points of the ball come out first
   };
   /** The times of each look, in the order of LOOKS, and the runner before and after them. One round more goes first and does not count: it warms the page. */
   const measure = async (rounds: number) => {
@@ -209,7 +212,7 @@ test('a frame that is late does not take the pause away: what waits is not drawn
   await page.goto(`${FILE}?theme=esc`);
   await page.locator('.played [data-cell="picked-card"]').evaluate(e => e.scrollIntoView({ block: 'center' }));
   // it is dressed when the board knows that the instruments are near: before that nothing of them waits
-  await expect(page.locator('.played [data-cell="picked-card"] > [data-part]')).toHaveClass(/pool-/);
+  await expect(page.locator(dressedIn('picked-card'))).toHaveCount(1);
   const waits = () => [document.getElementById('grid')!.shadowRoot!, ...[...document.querySelectorAll('.played')].flatMap(p => [...p.shadowRoot!.querySelectorAll('*')].flatMap(e => e.shadowRoot ?? []))].map(r => [...r.querySelectorAll<HTMLElement>('[data-cell]')].filter(c => c.style.contentVisibility === 'hidden').length).reduce(([grid, played], n, i) => i ? [grid, played + n] : [n, 0], [0, 0]);
   await expect.poll(() => page.evaluate(waits), 'the page is at rest').toEqual([0, 0]);
   const late = await page.evaluate(async waits => {
