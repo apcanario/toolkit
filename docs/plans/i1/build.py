@@ -118,7 +118,7 @@ def module(path: Path, name: str) -> str:
     more = "\n" + module(path.with_name("strokes.js"), "strokes") if name == "core" else ""
     # what the base draws on a canvas: the instruments ask for it since AR-22.4. No look of these pages has a draw.js
     if name == "frames":
-        more = "".join("\n" + module(f, f.stem.replace("-", "_")) for f in sorted((UI / "lib" / "draw").glob("*ink.js"), key=lambda f: f.name != "ink.js"))
+        more = "".join("\n" + module(f, f.stem.replace("-", "_")) for f in sorted((UI / "lib" / "draw").glob("*ink.js"), key=lambda f: (f.name != "ink.js", f.name)))
     code = code.replace("import('../art.js')", "Promise.resolve({ instruments: async () => ({}) })")
     return f"const ${name} = (() => {{\n{code}return {{ {', '.join(names)} }};\n}})();{more}"
 
