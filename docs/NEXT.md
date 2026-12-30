@@ -4,6 +4,7 @@
 - **Waits for Pedro:** the merge, and a look at `docs/plans/ar-28/390.jpg`, `1024.jpg`, `1440.jpg` and `hard.jpg`.
 - **Next of AR-24.9:** coloured code, layout, chat. The ten other themes draw the three from their values when the board knows them.
 - **For AR-24.5 (forced colours):** in esc a menu has a picture as its ground, and forced colours leave it none: a level that lies over another one shows the words of both. In a `menu-bar` it is repaired (`ui/lib/draw/menu-bar.css`, with `!important`); a plain `menu` with a level below, and the other boxes in that rule of `ui/fronts/esc/theme.css`, are not.
+- **After a new component,** three things are made by a script and stop the checks when they are old: `python3 template/carry.py`, `python3 design/md/make.py`, `python3 ui/gallery/board_build.py --one-file`; and some pages of `docs/plans/` (their `build.py --check` says it). The README of the library does not name them.
 - **For a table of planted faults of a new step:** the tests take it with `require()`, so it has no `import.meta` and no `await` outside of a function (`docs/plans/ar-18/faults-ar28.mjs` is a model). With either one each fault is "missed".
 - Backlog, a find: `docs/plans/ar-18/faults-4.mjs` misses its faults 13 and 63: what they change stands no more as they say. Not looked at.
 - Backlog, a find: `docs/plans/ds-2/build.py` and `prove.mjs` still want the markup that themes had before the one markup, so the page of `guides.html` cannot be made again. The pairs in `which.md` are read as before.
