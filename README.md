@@ -15,7 +15,7 @@ This repository is **public**. No private data, no content from the private vaul
 | `narrative/` | Evidence ledger extractor and fact gate for project narratives | Step E1 |
 | `media/` | Media kit: stills (F1) and deterministic motion capture (F3) | Steps F1, F3 |
 | `tokens/` | Design Tokens 2025.10 subset, CSS extractor, contrast check and builder | Step G1 |
-| `ui/` | Component kit: ten components with no look, a contract of 93 tokens, token files, a gallery and a check | Step G6 |
+| `ui/` | armory, the component library: 142 components, 15 themes, their documentation and checks. Its public folder is `apcanario/armory`, at 0.7.0. Beside it the first kit of ten components | Steps G6, DS |
 | `engines/` | Small modules with no look and no data that apps take by copy: the rules, their check, one interface test for the web and the phone file, `random` | Step EN |
 | `design/` | A design session from brief to locked look: three hand-drawn front folders beside each other, the lock of the winner, drift checks for the look, CSS, code and pictures, a Capacitor checklist | Steps P9, G7, S11 |
 | `lean/` | Lean code report tool and budgets for TypeScript and Python | Step H1 |
@@ -28,7 +28,7 @@ This repository is **public**. No private data, no content from the private vaul
 
 ## How to consume (pinned commit)
 
-Always pin a full commit id so consuming repos stay reproducible. `git ls-remote https://github.com/apcanario/toolkit main` gives the newest one. There is no tag between `v0.5.0` and `v0.27.0`; from then on `guard/update-all.sh` makes each one.
+Always pin a full commit id so consuming repos stay reproducible. `git ls-remote https://github.com/apcanario/toolkit main` gives the newest one. The tags end at `v0.27.0`, and the version is 0.31.0, so pin the commit and not a tag.
 
 - **Node tools** (`devDependencies` in `package.json`):
   ```json

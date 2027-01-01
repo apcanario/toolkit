@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — The records say what is true (no version)
+- **`docs/NEXT.md` begins with the state and the order of work.** Notes that are done, double, out or part of an open row have that at their end, with the day. The sections of 21 to 24 December have one note for all. No text is taken out, and no code is changed.
+- **`README.md`:** the row of `ui/` and the line on the tags. **`ui/product/BACKLOG.md`:** the line on words with more than one plural.
+
 ## 2026-12-30 — AR-24.8: academy, fantasy and tube are drawn by the base, from their values alone (no version)
 AR-24.8 · 2026-12-30 · 13:21 to 18:00 UTC · 271 min, no work from 13:44 to 13:52
 - **All 142 components in academy, fantasy and tube on the board.** Before, 53 were drawn by hand and 89 were missing. Each has one `theme.css` that is names and no rule, and the one markup of the library. So a change between seven themes is one line, on the board as in an app.

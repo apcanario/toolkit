@@ -1,15 +1,26 @@
 # Next
 
+**Where the work stands, 1 January 2027.** Main is 3d73ab1, and armory is at 0.7.0. This block is the state; the blocks below are the notes of each step, the newest first.
+- **The order, with his yes:** safe base, the way of working, checks that one can trust, less bloat and debt, the MVP of armory, then hikite.
+- **NEXT:** row TK-56, the Safari night is green one time. Its last four finished runs are red. In this repo, C-cloud, a strong model; a change of `.github/` needs the yes of Pedro.
+- **Then less to carry:** an app no longer downloads `docs/plans` (307 MB) with the toolkit, see "`package.json` has no `files`" below.
+- **Then the code of armory,** before its MVP: a check of `ui/` for what nothing uses and what stands twice. Each find has a number and a yes or a no before anything is cut.
+- **The MVP of armory,** rows MV-1 to MV-9. First MV-1, the types of `stage` and the picture of a signature, and MV-3, the theme builder with all components. The package for npm is the last before the release. The release, MV-9, waits for a green Safari night.
+- **Out:** the move of the seven old themes and of `rstr` (AR-24.8, parts 2 and later), and a short code for a theme.
+- **Main is protected** since 1 January 2027, by the hand of Pedro: a pull request, no force push, no deletion, and the check `check` is green. Missing: a rule for guarded files, as `guard` in the other repos. Do not run `guard/ruleset.sh` here: it asks for `gate` and `guard`, and this repo has neither.
+- **"Waits for Pedro: the merge" below is over:** the one open pull request is 20, two clips to choose from, and it is never merged. A look at pictures that a block names is not proved by that.
+- **A note with "1 January 2027" at its end** was looked at on that day. A find with no such note is open; most were not tried again.
+
 **academy, fantasy and tube from the base (2026-12-30, step AR-24.8, part 1):** all 142 components, from values alone. `docs/plans/ar-24-8/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-24-8/<theme>-<light|dark>-<390|1440>.jpg`, and the merge.
-- **Next, part 2:** scifi, eightbit and minimal, with `docs/plans/ar-24-8/move.py`. Then wado, rdr and rlx; ram; rstr, which has no values yet.
+- **Next, part 2:** scifi, eightbit and minimal, with `docs/plans/ar-24-8/move.py`. Then wado, rdr and rlx; ram; rstr, which has no values yet. (1 January 2027: out: the seven old themes and `rstr` stay as they are, with the yes of Pedro of 31 December 2026.)
 - **For AR-25, the theme builder:** a `theme.css` of names alone draws all components on the board. What gives such a theme its voice is the last block of each of the three files.
 - **Watch:** the themes share one base, so the front check says "too alike" fast. fantasy (0.98) and academy (0.96) have each space a little smaller for that reason alone. Say so when a theme of the builder comes near to another one.
-- **Backlog:** the job `front` of GitHub checks six themes now and has 30 minutes. Before part 2, `left()` in `ui/front-check.mjs` sends some to the shares.
+- **Backlog:** the job `front` of GitHub checks six themes now and has 30 minutes. Before part 2, `left()` in `ui/front-check.mjs` sends some to the shares. (1 January 2027: out: the seven old themes and `rstr` stay as they are, with the yes of Pedro of 31 December 2026.)
 - **Backlog, a find:** in `own-columns` the two arrows still have lines of 1.5 px, beside a minus and a plus of 2.
 
 **armory 0.7.0 (2026-12-30, step AM-13):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.7.0.md`. It is built from the merge commit of this pull request on `main`.
-- **Waits for Pedro:** Publish, with the filled-in form in `docs/plans/ds-5/release-0.7.0-form.txt`, when `main` of armory has the build.
+- **Waits for Pedro:** Publish, with the filled-in form in `docs/plans/ds-5/release-0.7.0-form.txt`, when `main` of armory has the build. (1 January 2027: the tag is there, read back from GitHub.)
 - **For a change of `ui/take.py` that brings a new kind of file:** try the `take.py` of the last version on the new one. When it does harm, raise the form of the list (`FORMS` in `ui/take.py`, and `ui/product/build.py`). It is 3 now.
 - **For a row that changes `ui/`:** a line in "Unreleased" of `ui/product/CHANGELOG.md` for a user, and no note of the row there: the file goes out as it is.
 
@@ -24,7 +35,7 @@
 - **For a test that compares two pictures:** start Chromium with `--disable-lcd-text` and `--disable-prefer-compositing-to-lcd-text`. GitHub smooths letters in colour, in one picture and not in the next; with the first flag alone a box that scrolls is empty at times (`launch` in `ui/forced.mjs`).
 - Backlog: `ui/tests/fit.ts` looks at the example app alone. The other components, the dense size and `rstr` are not asked. Components that join their keys on purpose (`button-group`, `tabs`, `many-tabs`, `split-button`) are as they were.
 - Backlog, a find: on a phone a long text makes the rows of a table high while its column is out of view at the side (eightbit most of all). A list in place of a table would be the way out.
-- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,004 bytes in the headless Chromium of GitHub, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. In a full Chromium, which asks for the icon of WP-4 too, it is 89,589 and that test is red: 90 bytes must go.
+- **For who changes `core.js`, `side-nav.js`, `top-bar.js` or `site.css`:** the page `tabs` of the documentation weighs 89,004 bytes in the headless Chromium of GitHub, and `ui/tests/lib-docs.spec.ts` lets 89,499 in. In a full Chromium, which asks for the icon of WP-4 too, it is 89,589 and that test is red: 90 bytes must go. (1 January 2027: double of the find "a page of a component weighs 89.44 kB", which stays open.)
 - Not seen: a real phone, Safari, Firefox, a screen reader.
 
 **The icon of armory (2026-12-30, step WP-4):** the icon, its manifest and what a search engine reads stand at the root of the built `docs/`. `ui/docs/README.md`, "At its own address". No version.
@@ -108,7 +119,7 @@
 **`board` in six parts (2026-12-30, step TK-65):** six machines in the place of four, cut by the seconds of five runs of main. No version.
 - **Waits for Pedro:** the merge.
 - **After a slice with many tests:** `node ui/times.mjs --write` with three runs or more of main, as before. The command takes the number of parts from the job.
-- Backlog, a find: in the main run on `dc6d1f05` the test `eightbit: axe finds no fault in any mode` (`ui/tests/swap-layout.spec.ts`) waited 90 s for a frame that did not come (job 163149297587). It is the page that stands still, of TK-61.
+- Backlog, a find: in the main run on `dc6d1f05` the test `eightbit: axe finds no fault in any mode` (`ui/tests/swap-layout.spec.ts`) waited 90 s for a frame that did not come (job 163149297587). It is the page that stands still, of TK-61. (1 January 2027: double of "a test of the board that hangs now and then", which stays open.)
 
 **Chat parts (2026-12-30, step AR-33):** `message-list` and `message-field`, in four themes. `docs/plans/ar-33/README.md`. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-33/390.jpg`, `1440.jpg` and `hard.jpg`, and the merge.
@@ -153,7 +164,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-30/sheet.jpg`, `page.jpg` and `app.jpg`, and the merge.
 - **For AR-29,** the ornaments of rcl, esc, portfolio and grv: `--a-art` at `:root` of `theme.css`, then rules for `[data-art]` or a `draw.js` beside it. The globe and the notes are art of the `sheet`, the dial of esc is art of the button, the wide key of portfolio is `--a-main-...`, its three columns a grid of its own in `--a-sheet-plan`. For this it still has to do two things: the switchboard and the pages of the documentation inline the library and do not take a `draw.js` yet (only `ui/front-check-live.py` does; art by CSS alone works on the switchboard), and `template/tasks.py` does not bring one.
 - **The front check counts art as a picture:** at most three of a theme say nothing, and in a button one is 52 px at the most. AR-30 was not to change that rule.
-- **Found, and on main before this row too:** `python3 docs/plans/ar-21/build-app.py` stops with "rcl: the base is not the same in it", so `docs/plans/ar-21/app.html` cannot be built again.
+- **Found, and on main before this row too:** `python3 docs/plans/ar-21/build-app.py` stops with "rcl: the base is not the same in it", so `docs/plans/ar-21/app.html` cannot be built again. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 - **The pictures before and after:** `node docs/plans/ar-30/same.mjs <checkout before> .`; on a busy machine one picture of 480 differed one time, and not when it was taken again.
 - **The page of a standard part has 0.17 kB left** under its limit (`parts/tabs.html`, 89.33 of 89.5 kB; main had 88.07). What an app needs only now and then goes into a file that `core.js` asks for, as `ui/lib/art.js`.
 - Backlog, a find: a kit of "Make your kit" puts the names of a theme on the cell and not on the page, so `--a-art` is not read there and a kit has no art. No theme asks for any yet.
@@ -184,8 +195,8 @@
 - **For AR-22.3 and .4:** when a component gets its drawing in the base, `verify/forced.test.mjs` begins to ask for its words at 200 %: give it a least height and not a height. Its lines in `ui/forced-cut.json` can go. Its states with forced colours have their rules in `ui/lib/forced.css` already, by names. Then take its signs out of `ui/fronts/<look>/forced.css`; an empty file goes, as in esc and grv. A rule of `ui/lib/forced.css` that begins with `:where([data-cell])` asks for the markup by hand: look whether the component still has its edge. The check does not say it when the words are there.
 - **For a new component:** nothing to add, unless it paints a control with `Highlight` itself: then it goes into the rule "the focus" of `ui/lib/forced.css`, as `menu-bar` of AR-28 did. The check says so. `node ui/forced.mjs rcl` says what is not seen or cut, in about 50 s. It reads a commit. A state with a new attribute, which is not one of those in `states()` of `ui/forced.mjs`, is added there.
 - **A picture of the whole page (`fullPage`) takes the forced colours away in Chromium,** and does not say so. Take pictures of the window.
-- Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4.
-- Backlog, a find: a change of theme with the chart in view stands near its limit of 200 ms in grv, on main too: 154 to 192 ms on GitHub, and once 210 (`swap.spec.ts`, CPU 6x).
+- Backlog, a find: 8 components that the themes draw by hand are cut at 200 % in one theme or more: `card`, `dial`, `fader`, `harmony-pad`, `pager`, `queued-switch`, `slider`, `trail-reader`. They get right with AR-22.3 and .4. (1 January 2027: done by AR-22.3 and .4; `ui/forced-cut.json` is empty.)
+- Backlog, a find: a change of theme with the chart in view stands near its limit of 200 ms in grv, on main too: 154 to 192 ms on GitHub, and once 210 (`swap.spec.ts`, CPU 6x). (1 January 2027: double of the line on a change of theme in `ui/product/BACKLOG.md`, which stays open.)
 - Backlog, a find: a new product of the template does not get `ui/lib/forced.css`: `look_files()` in `template/tasks.py` makes its own `look.css`, and it has only what stands in `ui/lib/draw/`. An app that takes with `take.py` has the rules.
 - Backlog, a find: the four themes were looked at, and not the ten that have values alone. They get the same `ui/lib/forced.css`. The review measured three: a few signs are gone still in ram (`pager`, `radar`, `plan`), rdr (`pager`, `touch-pad`) and rlx (`cited-answer`).
 - Backlog, a find: in rcl the numbers over the steps of `step-grid` touch the points at 200 %.
@@ -204,14 +215,14 @@
 **The board in Safari, and the night in WebKit (2026-12-29, step TK-50):** the board gives no styles to the tiles that nobody sees there. **No whole night was green yet:** five of six parts in run 52619420820, and two in the next, on slower machines. Causes, repairs and what is left: `docs/plans/tk-50/README.md`. No version.
 - **Next, row TK-56, a green night** (each red test of run 52622638034, and what is not known: "What is left" in `docs/plans/tk-50/README.md`): a `NORMAL` for WebKit in `swap-judge.ts` (the find below), and a seventh part in `.github/workflows/webkit-nightly.yml`, which a worker may not change. Then look at the two tests of pictures that were red one time.
 - **Pedro said yes to the merge on 30 December,** without a green night. That stays open as TK-56.
-- **For TK-56, from the code and not run:** a test of AR-28 asks for `newCDPSession` with no way for WebKit (`ui/tests/lib-one-time-code.spec.ts`, "a keyboard that puts a word together"), so it will be red in the night. The new test files of AR-24.2 and AR-28 have no times yet in `ui/tests/times-webkit.json`.
-- **For TK-56, a second one from the code and not run:** the board keeps the scroll place of what has a `data-el` (`rolled` and `roll` in `ui/gallery/board.js`), and not of a place itself (`[data-place]`). So in Safari the tiles `reader`, `form`, `form-steps`, and since AR-22.2 `gallery` and `tiles`, probably come back at their top when the mode changes while they are out of view. The test "a tile far down keeps its words" scrolls tables alone.
+- **For TK-56, from the code and not run:** a test of AR-28 asks for `newCDPSession` with no way for WebKit (`ui/tests/lib-one-time-code.spec.ts`, "a keyboard that puts a word together"), so it will be red in the night. The new test files of AR-24.2 and AR-28 have no times yet in `ui/tests/times-webkit.json`. (1 January 2027: open, part of row TK-56, the Safari night.)
+- **For TK-56, a second one from the code and not run:** the board keeps the scroll place of what has a `data-el` (`rolled` and `roll` in `ui/gallery/board.js`), and not of a place itself (`[data-place]`). So in Safari the tiles `reader`, `form`, `form-steps`, and since AR-22.2 `gallery` and `tiles`, probably come back at their top when the mode changes while they are out of view. The test "a tile far down keeps its words" scrolls tables alone. (1 January 2027: open, part of row TK-56, the Safari night.)
 - **For a script or a test that reads a tile out of view:** right after a change of look or of mode it has no box in Safari until the board rests (`[data-board-sleeps]`). `allDressed()` of `ui/tests/drawn.ts` waits for that.
 - **For a test with a finger:** `fingers(page)` of `ui/tests/finger.ts`, and `tap()` of `ui/tests/lib-bare.ts`. Both work in WebKit too. A test that asks for `newCDPSession` alone is red in the night.
 - **For a test in WebKit:** the hand comes in whole px; a scroll ends at a whole px; and after `focus()` the browser scrolls a moment later, so a test waits for a picture before it scrolls itself.
 - **A new component runs in WebKit in the night first,** and its reds are found by the next row. Start it by hand on the branch: `gh api -X POST repos/apcanario/toolkit/actions/workflows/webkit-nightly.yml/dispatches -f ref=<branch>`. It takes 18 to 20 minutes.
-- Backlog: a part of the night has 20 minutes, and takes 11 to 18 with three workers on most machines, and more than 20 on a slow one. It needs a seventh part (`.github/workflows/webkit-nightly.yml`).
-- **A find: the tests "CPU 6x" are red in the night on a slow runner,** and nothing in the code need be wrong. In WebKit they have the limit of 200 ms and no correction for the machine (`swap-judge.ts` has a `NORMAL` for Chromium alone). In runs 52613988712 and 52622638034 the fixed work took 60 and 54 ms, and 30 to 45 in the three runs that passed; `picked-card` took 209 ms there and 154 before. On one machine the board of both runs takes the same time. To do: a `NORMAL` for WebKit, from the runs of some nights.
+- Backlog: a part of the night has 20 minutes, and takes 11 to 18 with three workers on most machines, and more than 20 on a slow one. It needs a seventh part (`.github/workflows/webkit-nightly.yml`). (1 January 2027: open, part of row TK-56, the Safari night.)
+- **A find: the tests "CPU 6x" are red in the night on a slow runner,** and nothing in the code need be wrong. In WebKit they have the limit of 200 ms and no correction for the machine (`swap-judge.ts` has a `NORMAL` for Chromium alone). In runs 52613988712 and 52622638034 the fixed work took 60 and 54 ms, and 30 to 45 in the three runs that passed; `picked-card` took 209 ms there and 154 before. On one machine the board of both runs takes the same time. To do: a `NORMAL` for WebKit, from the runs of some nights. (1 January 2027: open, part of row TK-56, the Safari night.)
 - Backlog: an app with many components on one page has the same cost in Safari, for `content-visibility` does not leave out styles there. What the board does could be a small engine.
 - Backlog: `pagination` shows all pages while it has no box, and puts the ones without room away when it comes into view. No one sees that.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
@@ -233,8 +244,8 @@
 - **For AR-24.5 (forced colours):** in esc a menu has a picture as its ground, and forced colours leave it none: a level that lies over another one shows the words of both. In a `menu-bar` it is repaired (`ui/lib/draw/menu-bar.css`, with `!important`); a plain `menu` with a level below, and the other boxes in that rule of `ui/fronts/esc/theme.css`, are not.
 - **After a new component,** three things are made by a script and stop the checks when they are old: `python3 template/carry.py`, `python3 design/md/make.py`, `python3 ui/gallery/board_build.py --one-file`; and some pages of `docs/plans/` (their `build.py --check` says it). The README of the library does not name them.
 - **For a table of planted faults of a new step:** the tests take it with `require()`, so it has no `import.meta` and no `await` outside of a function (`docs/plans/ar-18/faults-ar28.mjs` is a model). With either one each fault is "missed".
-- Backlog, a find: `docs/plans/ar-18/faults-4.mjs` misses its faults 13 and 63: what they change stands no more as they say. Not looked at.
-- Backlog, a find: `docs/plans/ds-2/build.py` and `prove.mjs` still want the markup that themes had before the one markup, so the page of `guides.html` cannot be made again. The pairs in `which.md` are read as before.
+- Backlog, a find: `docs/plans/ar-18/faults-4.mjs` misses its faults 13 and 63: what they change stands no more as they say. Not looked at. (1 January 2027: double of "seven planted faults of older steps find no text", which stays open.)
+- Backlog, a find: `docs/plans/ds-2/build.py` and `prove.mjs` still want the markup that themes had before the one markup, so the page of `guides.html` cannot be made again. The pairs in `which.md` are read as before. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 - Backlog, a find: `docs/plans/ds-4/theming.html` and `ds-5a/install.html` are older than their sources on `main`, and no test says so.
 - `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real phone that offers a code, a person with a screen reader, Safari and Firefox. WebKit runs the new tests in the nightly run.
@@ -276,10 +287,10 @@
 - **`ui/docs/check.py` keeps what it has read,** by the whole text of a page. Nobody may change a `Page` after it is made.
 
 **armory 0.6.0 (2026-12-29, step AM-9):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.6.0.md`. It is built from the merge commit of this pull request on `main`.
-- **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.6.0`, when `main` of armory has the build. (1 January 2027: the tag is there, read back from GitHub.)
 - **A new file that the check of a look reads** goes into `WANTED` of `ui/product/build.py`, or the check does not start in the public folder. `test_each_script_has_what_it_imports` in `ui/test_product.py` finds a missing import; a file that is only read at run time it does not find.
 - **The list of armory (`ui/files.json`) has form 2.** Raise it again (`FORMS` in `ui/take.py`, and `ui/product/build.py`) when an old `take.py` would do harm with a new version.
-- Backlog: the site says "not each theme draws it yet" for the 27 new components, and shows them in four themes. `take.py` brings them in 14. No test looks at these 27 in the ten themes that have values alone: they were looked at by eye, light and dark, at one width.
+- Backlog: the site says "not each theme draws it yet" for the 27 new components, and shows them in four themes. `take.py` brings them in 14. No test looks at these 27 in the ten themes that have values alone: they were looked at by eye, light and dark, at one width. (1 January 2027: open, part of row MV-8, the honest marks.)
 
 **The chart in view (2026-12-29, step TK-49):** a change of look from one to another of the four that draw a `chart` was over 200 ms at CPU 6x in each run, and is about 70 ms less. Five runs in a row of the last code are green, three of them in the second measure of the judge. On a normal runner of GitHub the four looks have 118 to 132 ms. There is little room on the noisy machine of the session: a series before had one red of five, with grv at 204. The cause, the numbers and the commands: `docs/plans/tk-49/README.md`. No version.
 - **Waits for Pedro:** the merge.
@@ -297,7 +308,7 @@
 - **`python3 -m unittest discover -s design`** takes about 7 minutes longer, for the looks are checked there. `ui/tests/lib-looks.spec.ts` and `ui/tests/lib-planted.spec.ts` are gone.
 - **A test that reads the documentation site** takes `docsSite()` of `ui/tests/docs-site.ts`.
 - **More time in `board`:** done by TK-65, six machines.
-- Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back.
+- Backlog, a find: the page that gets no more frames (TK-31) came again, `eightbit` with the sheet open, in run 52596840120: its script answers, and a second page of the same browser gets a frame in 3 ms. 221 tries by hand with up to five browsers did not bring it back. (1 January 2027: double of "a test of the board that hangs now and then", which stays open.)
 - Backlog, a find: "reduced motion: no slide" in `ui/tests/swap.spec.ts` opens the one file with 15 looks for each look. The files of one look (`openLook()`) have the same tiles. Left to TK-49, which works on those tests.
 - Backlog, a find: the front check says nothing about a chosen item of `tree`, or a switch of `switch-field`, that slides for a person who asked for less motion. The test above presses them. Not known: if the fault that was planted there is seen by a person at all.
 
@@ -320,12 +331,12 @@
 
 **Twenty shared components in the base (2026-12-29, step AR-22.1):** part 1 of 4 of AR-22. `docs/plans/ar-22/README.md` says which component is in which part, the way for one, and what differs from before. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-22/<theme>-light.jpg` and `<theme>-dark-dense.jpg`, before and after, and the merge.
-- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20.
+- **To decide, for the conductor:** `scenes` and `strip` were in the 22 of this part and in the 8 instruments of the last one. They are in part 4 now, so this part has 20. (1 January 2027: decided: AR-22.4 moved both to the base.)
 - Next: part 2, the 12 standard components with ornaments: `alert`, `button`, `choice`, `danger`, `disclosure`, `form-buttons`, `gallery`, `row`, `sheet`, `switch`, `tiles`, `toast`. After it only instruments and the four with another order are left.
 - **For who writes a selector in a theme:** `weighed()` in `take.py` counts brackets now. Before, `:is()` in `:is()` in `:is()` in `:not()` lost its beginning.
 - For the later parts: run the front check over the moved components in the four (`node front-check.mjs fronts/<look> --part <name>`) before the push. The contract of a moved component needs its state `dense`, and `HANDLED` in `ui/front-check.mjs` its name.
-- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values.
-- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it.
+- Backlog: `reader.css` of the ten other looks, and their rules for the 20 in `extra.css` and `plain.css`, go when those looks are on the board with their values. (1 January 2027: out: the seven old themes and `rstr` stay as they are, with the yes of Pedro of 31 December 2026.)
+- Backlog, a find: the builder of the guides page `docs/plans/ds-2/build.py` is broken since AR-21.4: it asks for `esc/markup/field.html`. No test runs it. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the tests in the nightly run.
 
 **A second try for the step that fetches the code (2026-12-29, step TK-52):** two steps in each job of `.github/workflows/ci.yml` that fetches the code. No version.
@@ -373,10 +384,10 @@
 **A train of four (2026-12-29, step TR-5):** TR-4, the repair of TK-45, AR-23.4 and TK-43 come to main in one pull request; TR-4 (#199) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Waits for Pedro:** the merge, and the pictures of AR-23.4.
 - **For the next train:** when one branch moves code to a new file, look for what the others changed in the old place: git says nothing. List each line that a branch added, and see if it stands in the result. A list of one long line is put together by its words (`git merge-file` with one word on each line).
-- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green.
+- Backlog: `ui/tests/times-webkit.json` has the tests as they stood before TK-43 moved some (`board-text` 17, now 2), so the six parts of the night do not end together. No test is left out. `node ui/times.mjs --webkit` after a night that is green. (1 January 2027: open, part of row TK-56, the Safari night.)
 - The TR-4 block below speaks of two notes that are answered. The one of TK-45, 8 small points or 16, is gone from its block since the repair of TK-45.
 - **For a test that asks if the page stays where it is:** a button that still moves, or has something over it, makes Playwright scroll the page. Wait for the end of the motion before the press (`getAnimations()`).
-- Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then.
+- Backlog, a find: the same test in `ui/tests/lib-docs.spec.ts` waits until each example over the tile is `complete`, and a frame that has not begun to load (`about:blank`) says that too. The page gets 90 px lower after it then. (1 January 2027: done by TK-51, `examplesHere()`.)
 - Backlog: `file-preview`, `stage`, `handles`, `doors` and `compare` go from the old lists to files of their own in `ui/each/`; `qr-code` is the example.
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 
@@ -390,7 +401,7 @@
 - Backlog, a find: at 320 px the words of the first look move a little when the letters come (0.027, and 0.01 is the limit at the other widths). The test holds it at 0.03 there.
 - Backlog, a find: in the view of one part in all looks a high component is cut: 520 px of `chart` in a tile of 280, 346 of `qr-code`. The key `one` in its file, or a line in `page.css`, gives it its height.
 - Backlog, a find: a change of the width of the whole board takes 0.7 s in a look of the base, and nearly all of it is the browser working out styles again, about 100 times: each component that measures itself makes it do so.
-- Backlog, a find: the page that stood still in axe with the sheet open (TK-31) came twice here, `wado` and `rlx` on a full machine: the script of the page did not answer in 4 s, it got no frame, and a second page of the same browser got one in 9 ms. So the page hangs, and not the browser.
+- Backlog, a find: the page that stood still in axe with the sheet open (TK-31) came twice here, `wado` and `rlx` on a full machine: the script of the page did not answer in 4 s, it got no frame, and a second page of the same browser got one in 9 ms. So the page hangs, and not the browser. (1 January 2027: double of "a test of the board that hangs now and then", which stays open.)
 - Backlog, a find: `lib-side-nav.spec.ts`, "by key", was red 2 of 5 times on a busy machine, also on main.
 
 **A box with handles (2026-12-29, step AR-23.4):** the component `handles`, a thing on a `stage` that one places, sizes and turns; a crop frame is the same one. Drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-23/README.md`. No version.
@@ -410,7 +421,7 @@
 **A train of four (2026-12-29, step TR-4):** TR-3 (TK-48 and TK-35), AR-23.2, TK-46 and the end of TK-45 come to main in one pull request; AR-21.8 (#196) and AR-23.3 (#198) went ahead of it. Nothing new was built; what is next stands in their blocks, just below.
 - **Two notes below are answered already.** The find of AR-21.8 about a line on the last pixel of the window (`ui/tests/lib-docs.spec.ts`) is repaired by AR-23.2. And the question of TK-45, 8 small points or 16, was written before the last code ran on GitHub: 104 to 124 ms in all 15 looks, one run on a runner of 1.00 (job 162532699683), where the aim was 140. So it is not needed now.
 - **A case of the front check with an upload** can name the scenes `saves` and `fills`. Their buttons are walked through by day alone.
-- Backlog: the lines of `file-preview`, `stage`, `doors`, `compare`, `chart` and `plan` in `ui/product/CHANGELOG.md` say that the other looks do not draw them yet. Ten of those get the drawing from `take.py` since AR-21.8, and only the board does not show it.
+- Backlog: the lines of `file-preview`, `stage`, `doors`, `compare`, `chart` and `plan` in `ui/product/CHANGELOG.md` say that the other looks do not draw them yet. Ten of those get the drawing from `take.py` since AR-21.8, and only the board does not show it. (1 January 2027: open, part of row MV-8, the honest marks.)
 - **For a test that measures a list with `content-visibility: auto`** (`thread`): after a scroll its height goes on changing for some frames, 160 px here. Wait until it stands still before you measure (`ui/tests/board-instruments.spec.ts`).
 - **For the next train:** git joins the lists of `ui/product/CHANGELOG.md` and the blocks of `portfolio/notes.md` without a word, and here one line was lost and two stood twice. Compare the lines of each branch with the result, and look for lines that stand twice.
 
@@ -440,8 +451,8 @@
 - **`progress` is drawn in the four themes since AR-21.7,** so a drawing of your own from `--at` stands beside it, and not in its place.
 - Backlog: a button "Paste" for a phone, which has no key for it. The browser asks the person first.
 - Backlog: the small picture in the rows of an upload with many files. The code fills a `file-preview` in any row; the drawing has a place for it only where one file fills the area.
-- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` look for a markup file of esc that went away with AR-21.4, so they stop.
-- Backlog, a find: planted fault 2 of `docs/plans/ar-18/faults-8.mjs` finds nothing to change in `said.js`.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` look for a markup file of esc that went away with AR-21.4, so they stop. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
+- Backlog, a find: planted fault 2 of `docs/plans/ar-18/faults-8.mjs` finds nothing to change in `said.js`. (1 January 2027: double of "seven planted faults of older steps find no text", which stays open.)
 - `.agent/profile.toml` and the rules (a) to (g), which the row names, are not in this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -465,13 +476,13 @@
 - **Waits for Pedro:** the page `docs/plans/ar-21/app.html`, the pictures `phone-8.jpg`, `middle-8.jpg`, `desktop-8.jpg` and `themes-8.jpg` beside it, and the merge.
 - **To decide, for Pedro:** nine of 180 comparisons say that two of the ten are one look (the highest: `top-bar` of minimal and scifi, 88 %, where 80 % is the limit; colour does not count). Is that right for a client's theme, or does each get a few rules of its own?
 - Next: AR-22, the components that each look still draws by hand, `tabs` and `table` first, for an app needs them.
-- Backlog: the ten on the board and in the front check. Four looks take 13.5 of 30 minutes there, so the check needs more machines first. Then `values.css` becomes `theme.css` and the lines go out of `ui/lib/undrawn.json`.
+- Backlog: the ten on the board and in the front check. Four looks take 13.5 of 30 minutes there, so the check needs more machines first. Then `values.css` becomes `theme.css` and the lines go out of `ui/lib/undrawn.json`. (1 January 2027: out: the seven old themes and `rstr` stay as they are, with the yes of Pedro of 31 December 2026.)
 - Backlog, a find: in `record-facts` a title beside its button does not wrap, and goes out of the box: rlx at each width, minimal and eightbit at 320 px.
 - Backlog, a find: the name of the current page in a folded `top-bar` is cut at 320 px in academy, rdr and wado, and has no room at all in eightbit.
 - Backlog, a find: eight drawings of the base write a size of letters themselves: `commands`, `date-range`, `error-page`, `month`, `product-menu`, `progress`, `range-slider` and `top-bar`. A theme with a face that needs large letters cannot change them.
-- Backlog: "Make your kit" (`ui/make/`) knows a look with a `theme.css` alone, so it does not give the parts of the base in the ten.
-- Backlog, as before: the guides of the older parts say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). With `take.py` 14 looks do.
-- Backlog, a find: "each line of the grid meets another one" (`ui/tests/lib-docs.spec.ts`) is red when the line at the top of a box falls on the last pixel of the window, for the two lines at its sides are out of view then. The page is right. A new text can bring it at any time; a line that is on the edge of the window should not count.
+- Backlog: "Make your kit" (`ui/make/`) knows a look with a `theme.css` alone, so it does not give the parts of the base in the ten. (1 January 2027: open, part of row MV-3, the theme builder.)
+- Backlog, as before: the guides of the older parts say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). With `take.py` 14 looks do. (1 January 2027: open, part of row MV-8, the honest marks.)
+- Backlog, a find: "each line of the grid meets another one" (`ui/tests/lib-docs.spec.ts`) is red when the line at the top of a box falls on the last pixel of the window, for the two lines at its sides are out of view then. The page is right. A new text can bring it at any time; a line that is on the edge of the window should not count. (1 January 2027: done by AR-23.2.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new test in the nightly run.
 
 **A train of three (2026-12-29, step TR-2):** TK-45, TK-47 and AR-23.1 come to main in one pull request. Nothing new was built; what is next stands in their three blocks, just below.
@@ -500,7 +511,7 @@
 - **Waits for Pedro:** the merge.
 - **For a new test with a pinch:** let the page grow in the last move alone. After the page has grown, a finger of the test stands where the last frame says, not where the test says.
 - **For a new test with a throw:** give the events times of their own, and ask if the page still ran when the next finger came.
-- Backlog, a find: the scripts of the planted faults that read the JSON of Playwright (`docs/plans/lib-r/faults.mjs` and `i6/faults.mjs`, and others made like them) say "THE TESTS DID NOT RUN" for each fault since TK-40: `ui/playwright.config.ts` writes the line of `ui/touched.mjs` to the same output, before the JSON. To write it with `console.error` would do. Until then: `TOUCHED_ANSWER='{"all":true,"why":"planted faults"}'` before the command.
+- Backlog, a find: the scripts of the planted faults that read the JSON of Playwright (`docs/plans/lib-r/faults.mjs` and `i6/faults.mjs`, and others made like them) say "THE TESTS DID NOT RUN" for each fault since TK-40: `ui/playwright.config.ts` writes the line of `ui/touched.mjs` to the same output, before the JSON. To write it with `console.error` would do. Until then: `TOUCHED_ANSWER='{"all":true,"why":"planted faults"}'` before the command. (1 January 2027: double of the find on `docs/plans/i7/faults.mjs`, which stays open.)
 - Not seen: WebKit. It has no door for these touches, and both tests leave it out, as before.
 
 **A plan with bars (2026-12-29, step AR-18.46):** the component `plan`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.46. It takes `ui/lib/scale.js` of AR-18.43. No version.
@@ -509,8 +520,8 @@
 - Backlog: days that a person makes wider (day, week, month), for a long plan on a phone.
 - Backlog: hours, for a plan of one day. And days that are not worked, as a weekend.
 - Backlog: more than one bar in a row, for a plan with a row for each person.
-- Backlog, a find: on the board a change of look with `chart` in view takes about 245 ms at CPU 6x in rcl, portfolio and grv, corrected as in `ui/tests/swap-judge.ts`, where the limit is 200. No test has that tile in view. `plan` in view takes 158 to 174 ms. It read how wide its words are four times in one frame, and reads them one time now (`scale()` in `ui/lib/plan.js`); `chart` can do the same.
-- Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines.
+- Backlog, a find: on the board a change of look with `chart` in view takes about 245 ms at CPU 6x in rcl, portfolio and grv, corrected as in `ui/tests/swap-judge.ts`, where the limit is 200. No test has that tile in view. `plan` in view takes 158 to 174 ms. It read how wide its words are four times in one frame, and reads them one time now (`scale()` in `ui/lib/plan.js`); `chart` can do the same. (1 January 2027: double of the line on a change of theme in `ui/product/BACKLOG.md`, which stays open.)
+- Backlog, a find: `docs/plans/ar-18/pictures-46.mjs` is one more copy of the 40 lines. (1 January 2027: double of the find on `docs/plans/ar-18/pictures-*.mjs`, which stays open.)
 - `.agent/profile.toml`, which the row names, is not in this repo, as was found before.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -528,7 +539,7 @@
 - Backlog, a find: in rcl by day the red mark of the focus on a button of a message that a hand is over has 2.9 to 1. rcl had it before.
 - Backlog, a find: one word of more than about 20 letters is cut in a button of rcl at 320 px, for its words do not wrap (`--a-wrap-control: nowrap`).
 - Backlog, a find: in grv by day a thin dark arc shows at the two round corners of a warning, less than 1 px.
-- Backlog, a find, for TK-44: the change of look with `picked-card` in view was 176 to 194 ms for esc before this row, of 200. The seven tiles that esc, portfolio and grv draw now cost about 7 % more styles (25 -> 26.5 ms with no slowed CPU, the middle of 33 changes); their rules are 0.7 ms of it, the rest is that seven more parts are live. What would win more than that: each rule of the base on the board begins with `[data-cell]:has(> [data-place])` (`CELLED` in `ui/take.py` and `ui/gallery/board_base.py`). Without `:has()` it is 21.4 ms. A mark on the cell beside it, in one `:is()`, wins nothing: the `:has()` has to go. The board, the front check and the pages of the docs read that sheet, so it is a row of its own.
+- Backlog, a find, for TK-44: the change of look with `picked-card` in view was 176 to 194 ms for esc before this row, of 200. The seven tiles that esc, portfolio and grv draw now cost about 7 % more styles (25 -> 26.5 ms with no slowed CPU, the middle of 33 changes); their rules are 0.7 ms of it, the rest is that seven more parts are live. What would win more than that: each rule of the base on the board begins with `[data-cell]:has(> [data-place])` (`CELLED` in `ui/take.py` and `ui/gallery/board_base.py`). Without `:has()` it is 21.4 ms. A mark on the cell beside it, in one `:is()`, wins nothing: the `:has()` has to go. The board, the front check and the pages of the docs read that sheet, so it is a row of its own. (1 January 2027: double of the line on a change of theme in `ui/product/BACKLOG.md`, which stays open.)
 - Backlog, a find: `top-bar` folds one frame after the window got narrower, and for that frame it stands 86 px out at the side (grv, dense, 1440 to 390 px).
 - `ui/test_desk.py` has loops over `desk.css` that no look has today. With AR-22 they can go.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
@@ -560,7 +571,7 @@
 - Backlog: the sum over a pile, and the number at the end of a bar that lies. Today the words over the plot and the table have them.
 - Backlog: one row that is loud among quiet ones, as this month beside the others.
 - Backlog, a find: in the table of a chart on a page from right to left, a minus stands behind its number. The words of the axis and over the plot are repaired.
-- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` stop, for they read a markup in `ui/fronts/esc/markup/` that is not there any more. No test runs them. Their pages are as they were.
+- Backlog, a find: `docs/plans/ds-2/build.py` and `docs/plans/fix-f/build.py` stop, for they read a markup in `ui/fronts/esc/markup/` that is not there any more. No test runs them. Their pages are as they were. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The tests of the front check run side by side (2026-12-29, step TK-38):** `ui/tests/front-check/side-by-side.ts`; the check itself did not change. No version.
@@ -570,7 +581,7 @@
 - A test of such a list is named with the place `side-by-side.ts` in the report, and not with the line of its list. Look for its name.
 - **`asOneStep` uses `_wrapApiCall`, a name inside Playwright.** Without it the tests run as before, only slower. Look at it when Playwright gets a new version.
 - **To measure:** one machine gave 18.1 and 15.2 s for the same tests, so put a run before and a run after next to each other, and more than one of each.
-- Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went.
+- Backlog: on GitHub the processor is the limit now. Nearly half of its work is in the pages of the browser (loading, sizes). To try: several planted faults of one long part in one run, as six cases of `pick-rows` take 15 s each; a table must say where each went. (1 January 2027: open, part of row TK-67, the slow checks.)
 - Tried, and not taken: 12 tabs for all (53 % once, but a planted flash was missed and the longest runs pass 30 s on GitHub); a tab that is used again for the next run (3 %); pictures of the whole window in the place of a piece (more work).
 
 **Charts: lines (2026-12-29, step AR-18.43):** the component `chart`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided, and what bars, points and a plan over time can take over: `docs/plans/ar-18/README.md`, under AR-18.43. Built on AR-18.40. No version.
@@ -589,7 +600,7 @@
 - For AR-21.8: `docs/plans/ar-21/frame.mjs` puts a page together from eleven of these with `take.py`, and with `TABLE=1` the tables too. The example app can begin there.
 - Backlog, a find: an app with `p { text-transform: uppercase }` changes the hint and the error of a `field`: they have no `text-transform` of their own in `ui/lib/draw/field.css`.
 - Backlog, a find: with one level at a time `pick-in-levels` keeps the line at the side of a level that has none beside it. rcl had it before.
-- Backlog, a find: the test "one part in all looks: a list at 390 px" of `board.spec.ts` goes through all components in one go and may take 120 s. Alone it takes 78 s, on GitHub 72, and with four tests beside it on one machine it was over. With each new component it takes longer; by halves, as `swap-layout.spec.ts`, it would have room.
+- Backlog, a find: the test "one part in all looks: a list at 390 px" of `board.spec.ts` goes through all components in one go and may take 120 s. Alone it takes 78 s, on GitHub 72, and with four tests beside it on one machine it was over. With each new component it takes longer; by halves, as `swap-layout.spec.ts`, it would have room. (1 January 2027: open, part of row TK-67, the slow checks.)
 - For who compares with `same.mjs`: `pick-in-levels` with the views 8 and 9 in one call can stop at a line that is not there. One call for each of the two goes through.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -612,8 +623,8 @@
 - Backlog: letters and numbers in fewer bits (the modes of the standard for numbers and for capitals). An address in small letters gains nothing from them.
 - Backlog: a small picture in the middle. It covers a part of the code, so it needs level H and a larger code.
 - Backlog: a button that saves the code as a file, for a poster. `pathOf()` gives the path for it.
-- Backlog: the watermark, the other half of the line in `docs/plans/ar-17/README.md`. No case has it.
-- Backlog, a find: `.agent/profile.toml` stands in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog: the watermark, the other half of the line in `docs/plans/ar-17/README.md`. No case has it. (1 January 2027: dropped: no case asks for it.)
+- Backlog, a find: `.agent/profile.toml` stands in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed. (1 January 2027: over: a row takes its rules from the run, not from a file of this repo.)
 
 **A picture row (2026-12-29, step AR-18.40):** the component `picture-row`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.40. Built on AR-18.39. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-40.jpg`, `desktop-40.jpg` and `themes-40.jpg`, and the merge.
@@ -621,17 +632,17 @@
 - Backlog: in portfolio the days of the week in `month` and `date` are the heads of a table, heavy and in capitals, and in `date-range` they are light, as AR-21.4 drew them. One of the two should follow.
 - Backlog: an event when a finger or a wheel brings other pictures into view, for an app that loads more as one goes on. No case has it.
 - Backlog: a mouse that drags the row. It has the buttons and the wheel today.
-- Backlog, a find: `.agent/profile.toml` and the rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog, a find: `.agent/profile.toml` and the rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed. (1 January 2027: over: a row takes its rules from the run, not from a file of this repo.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **A name with @, and a foot bar (2026-12-29, step AR-18.39):** the components `at-name` and `foot-bar`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.39. Built on AR-18.38 and AR-18.17. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-39.jpg`, `desktop-39.jpg` and `themes-39.jpg`, and the merge.
 - Backlog: a button that writes the sign, for one who does not find `@` on a phone.
-- Backlog: `at-name` in the field of `comments`. The two were not tried together.
+- Backlog: `at-name` in the field of `comments`. The two were not tried together. (1 January 2027: double of "`text-editor` in the field of `comments`", which stays open.)
 - Backlog: a named person drawn in another way in the text while one writes. A native text area cannot do it.
 - Backlog: a place "More" in `foot-bar`, with a menu for the rest, and a second press on the open place that goes to the top of the page.
 - Backlog, a find: a test that takes a component with `take.py` reads the last commit and not the working folder, so `lib-base.spec.ts` is red for a new component until it is committed.
-- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed. (1 January 2027: over: a row takes its rules from the run, not from a file of this repo.)
 - Not seen: a real Safari and Firefox, a real phone with its keyboard, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Month, and date (2026-12-29, step AR-18.17):** the components `month` and `date`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.17. Built on AR-18.38. No version.
@@ -639,7 +650,7 @@
 - Backlog: `date-range` with the part `month` in its box. Today it shares the code of the days (`calendar.js`), and has the markup and the drawing of its own. The change touches its contract, its markup, its tests and the drawing that AR-21.4 makes, and an app must copy the markup again.
 - Backlog, a find: a `date-range` that is moved in the page while its box is open says that it is open still, and a copy of one opens the box of the first. `date` has the repair.
 - Backlog: numbers of the weeks, a list of years, and events on the days of a month. No case has them.
-- Backlog, a find: `docs/plans/ds-2/which.md` still sends a person who picks a colour to the input of the browser, and says that nothing is there for a command that one types. `any-colour` and `commands` are there.
+- Backlog, a find: `docs/plans/ds-2/which.md` still sends a person who picks a colour to the input of the browser, and says that nothing is there for a command that one types. `any-colour` and `commands` are there. (1 January 2027: done: `which.md` names `any-colour` and `commands`.)
 - The rules (a) to (g) of AR-18 stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -650,15 +661,15 @@
 - For AR-21.8: a theme from values alone gets its table on `--a-over`, with the room `--a-inset` in it. With `--a-inset: 0` the words stand at the edge, as in rcl.
 - Backlog: words that one presses with no line round them (`whole`, `again`, `clear`, `all-off`, "Columns") are drawn in three files. A kind of `button` for them would make it one. It touches the button in each look, so it belongs to AR-22.
 - Backlog, a find: at 1440 px in portfolio the arrow of a row of `table-in-levels` still touches the left edge. That component is not of this row. In `open-rows` the arrow stands in the middle of its cell and touches nothing.
-- Backlog, a find: the job `ui` of `ci.yml` is close to its 20 minutes, on `main` too: cut off after 1,214 s on a slow runner, 933 s in the second run. The planted faults in a job of their own would give it room. `front` had the same trouble; TK-37 repaired it.
-- Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now.
+- Backlog, a find: the job `ui` of `ci.yml` is close to its 20 minutes, on `main` too: cut off after 1,214 s on a slow runner, 933 s in the second run. The planted faults in a job of their own would give it room. `front` had the same trouble; TK-37 repaired it. (1 January 2027: open, part of row TK-67, the slow checks.)
+- Backlog, a find: the guides of the parts of AR-21.2 to AR-21.4 still say that only rcl draws them (`limits` in `ui/lib/parts/*.guide.json`). Those of the ten are right now. (1 January 2027: open, part of row MV-8, the honest marks.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The front check does no work two times (2026-12-29, step TK-37):** `ui/front-check.mjs` and `ui/front-check-page.js`; no component and no limit changed. No version.
 - **For a new state in the check:** what changes the page goes through `tab.do()` or `tab.all()`, or calls `tab.touch()` after it. A name goes into `READS` only when it changes nothing that one sees, or the check looks at an old picture.
 - **What it still costs:** the opening of a page, about 100 ms of a processor, as much as 20 pictures. The check opens a part again after each state that it cannot take back.
 - **Tried, and not taken:** `--disable-frame-rate-limit` (no wait for a frame, but the browser then draws empty frames without end: a third of the processor), and a small server in the place of `page.route` (5 % less, but `docs/plans/ds-4/webkitgtk.mjs` hands the check a browser that has only `route`).
-- Backlog: a split in two jobs, when it comes near the 20 minutes again. By looks it is not right, for each look is compared with each other one; by parts the rules over a whole look (three pictures that say nothing, `alike`) need the results of both.
+- Backlog: a split in two jobs, when it comes near the 20 minutes again. By looks it is not right, for each look is compared with each other one; by parts the rules over a whole look (three pictures that say nothing, `alike`) need the results of both. (1 January 2027: open, part of row TK-67, the slow checks.)
 - Not seen: WebKit (`--all`). Its tests run in the nightly run.
 
 **The base, the thirteen of forms (2026-12-28, step AR-21.4):** `form`, `combobox`, `multiselect`, `tag-field`, `number-field`, `field-extras`, `switch-field`, `range-slider`, `date-range`, `time-field`, `upload`, `edit-in-place` and `form-steps`, and with them `field`, `select`, `checkbox`, `radio` and `search`, have one markup in rcl, esc, portfolio and grv. No version.
@@ -667,8 +678,8 @@
 - For AR-21.7: the bar in `upload` is drawn in `ui/lib/draw/upload.css`. When `progress` comes into the base it can take that drawing over.
 - Backlog: a field for one large value (a day, a price) as a form of its own. The four themes had one on the board, and no app could tell it from a normal field.
 - Backlog: the free line under a field is 20 px, and an error in the letters of rcl needs 23. So a form moves by 3 px when one comes. rcl had it before.
-- Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two.
-- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click`, `several-notes` and `two-lists`: their `li` has no margin and no padding, and in `two-lists` no colour, of its own in `ui/lib/draw/`. A rule for the width of each `input` makes the hue of `any-colour` narrower. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it.
+- Backlog, a find: `docs/plans/fix-f/build.py` stops now, for it reads the markup of `search` of esc. `docs/plans/ds-2/build.py` did so before. No test runs the two. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
+- Backlog, a find: an app with rules for `label` and `li` of its own changes the lines of `tag`, `right-click`, `several-notes` and `two-lists`: their `li` has no margin and no padding, and in `two-lists` no colour, of its own in `ui/lib/draw/`. A rule for the width of each `input` makes the hue of `any-colour` narrower. The parts of a form have that now, and `ui/tests/lib-base.spec.ts` holds it. (1 January 2027: double of the find on `p { text-transform: uppercase }`, a page whose own rules reach a component; it stays open.)
 - Backlog, a find: the key of the calendar in `date-range` stands higher than its two fields when the name of a field takes two lines. rcl had it before.
 - Not seen: a real Safari and Firefox, a real phone with its keyboard open, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -694,7 +705,7 @@
 - Backlog: a search in `two-lists` that asks the server, for more than 200 things.
 - Backlog: `floating-button` in a wide window. Material puts it in the rail at the side; `side-nav` has no place for it.
 - Backlog, a find: `hangs()` of `ui/front-check.mjs` sees `hang.js` only in the file of the part itself. A part that gets it through another one, as `floating-button` through `menu`, must stand in `MADE_OF`, or its box has no layout in the check.
-- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed.
+- Backlog, a find: the rules (a) to (g) of AR-18 and `.agent/profile.toml`, which the row names, stand in no file of this repo, as was found before. "The rules for each slice" in `docs/plans/ar-17/plan.md` were followed. (1 January 2027: over: a row takes its rules from the run, not from a file of this repo.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Comments, and a large picture (2026-12-28, step AR-18.35):** the components `comments` and `large-picture`, drawn by the base in rcl, esc, portfolio and grv. What was decided: `docs/plans/ar-18/README.md`, under AR-18.35. Built on AR-18.34. No version.
@@ -702,9 +713,9 @@
 - Backlog: a comment that somebody else writes while the page is open: the app can put it there, and nothing says that it came.
 - Backlog: a file or a picture in a comment, with `upload` and `large-picture`.
 - Backlog: a turned picture that is saved turned.
-- Backlog, asked for by the planner for PDF and slides: size and place of `large-picture` in a file of their own, with nothing of a picture in it: it takes an element and its size, and gives back scale and position. Today they are in `ui/lib/large-picture.js`: `draw()` (the edges), `zoomTo()`, `move()` and `listen()` (wheel, drag, two fingers, two taps). Not done here: the turn, the map and the wipe stand in the same code, and it was built and reviewed. The tests and `docs/plans/ar-18/faults-35.mjs` hold what it does.
+- Backlog, asked for by the planner for PDF and slides: size and place of `large-picture` in a file of their own, with nothing of a picture in it: it takes an element and its size, and gives back scale and position. Today they are in `ui/lib/large-picture.js`: `draw()` (the edges), `zoomTo()`, `move()` and `listen()` (wheel, drag, two fingers, two taps). Not done here: the turn, the map and the wipe stand in the same code, and it was built and reviewed. The tests and `docs/plans/ar-18/faults-35.mjs` hold what it does. (1 January 2027: done: `ui/lib/zoom.js`.)
 - Backlog: when `field` comes into the base (AR-21.4), the field of `comments` can take its drawing from there, and `minus` and `plus` of `number-field` the two signs.
-- Backlog, a find: `* { margin: 0 }` of a page takes away what a layout file of the library says in `:where()`. A step in or a least width that a component needs must stand in `draw/` too.
+- Backlog, a find: `* { margin: 0 }` of a page takes away what a layout file of the library says in `:where()`. A step in or a least width that a component needs must stand in `draw/` too. (1 January 2027: double of the find on `p { text-transform: uppercase }`, a page whose own rules reach a component; it stays open.)
 - Not seen: a real Safari and Firefox, a real phone with two fingers, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Machine mark, and old notes (2026-12-28, step AR-18.36):** the components `machine-mark` and `old-notes`, drawn by the base in rcl, esc, portfolio and grv. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.36. No version.
@@ -714,10 +725,10 @@
 - Backlog: a value that a person wrote over, and the way back to that of the machine. Today the app takes the mark away.
 - Backlog: AR-21.3 gives boxes that tell something a dark window in grv, and the glass of the sheet in esc. The boxes of `machine-mark` and `old-notes` have the ground of the base there, for this row draws by hand in rcl alone. When Pedro likes it, their names go into the lists of the two `theme.css`.
 - Backlog: `machine-mark` in a cell and in the head of a `work-table`. It was not tried there.
-- Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table.
+- Backlog, a find: in the theme portfolio at 1440 px the arrow of a row of `table-in-levels` touches the left edge of the table. (1 January 2027: double of the same find on `table-in-levels`, which stays open.)
 - Backlog, a find: a toast whose `text` element is empty in the markup shows no words: `write()` of `ui/lib/core.js` changes a text that is there and makes none.
 - Backlog, a find: since AR-21.3 the page `docs/plans/ar-18/levels-rules.html` has no drawing, for the base in a shadow root asks for a `[data-cell]` round the `[data-place]`. In `build-36.py` the root has `data-cell="page"`; `build-34.py` needs the same.
-- Backlog, a find: "no cell moves while the looks change in one page" (`ui/tests/board.spec.ts:134`) can be red on a slow machine, on `main` too. On GitHub it had 0.0107 one time (run 52417751884, job 162145962361); the limit is 0.01. By hand, on `main` at 9915cfd1, 1 of 82 loads of the site of many files had 0.0122, with the CPU 2 to 6 times slower. What moves is the links in the head of the board and words in the first tiles, when their letters come in after the first picture. A way out: letters that stand in with the same width (`size-adjust`), or the letters of the head asked for first. The limit was not changed.
+- Backlog, a find: "no cell moves while the looks change in one page" (`ui/tests/board.spec.ts:134`) can be red on a slow machine, on `main` too. On GitHub it had 0.0107 one time (run 52417751884, job 162145962361); the limit is 0.01. By hand, on `main` at 9915cfd1, 1 of 82 loads of the site of many files had 0.0122, with the CPU 2 to 6 times slower. What moves is the links in the head of the board and words in the first tiles, when their letters come in after the first picture. A way out: letters that stand in with the same width (`size-adjust`), or the letters of the head asked for first. The limit was not changed. (1 January 2027: open, part of row T2-4, the job `board` cut evenly.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **The base, the twelve that open over the page (2026-12-28, step AR-21.3):** `menu`, `popover`, `tooltip`, `split-button`, `button-group`, `help-button`, `right-click`, `small-question`, `dialog`, `side-panel`, `several-notes` and `toolbar` have one markup in rcl, esc, portfolio and grv. No version.
@@ -727,7 +738,7 @@
 
 **armory 0.5.0 (2026-12-28, step AM-7):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.5.0.md`.
 - **It is built from the source commit 3c6c6203eb1b8f294484b96d4009a5f4d1ba2206, and not from `main`:** the base (AR-21) is on `main` for eight components, and goes out when it is whole. In a checkout of that commit: `python3 ui/product/build.py <clone of apcanario/armory>`, look for private things, push to its `main`.
-- **Waits for Pedro:** Publish, with the tag `ui-v0.5.0`.
+- **Waits for Pedro:** Publish, with the tag `ui-v0.5.0`. (1 January 2027: the tag is there, read back from GitHub.)
 - Backlog, a find of the review: since AR-18.30 other words in the title or the text of `message-to-close` and `app-message` end the try that runs (`tidy()` in `ui/lib/message.js`), and an app that shows progress there can send two times. The changelog names it under "Breaks"; the contracts of the two do not say it yet, for with them the made pages and the template change too.
 - What came after 8ceb42af stands under "Unreleased" in `ui/product/CHANGELOG.md`. "Before the next release" in the block of AR-21.2 is about the release after 0.5.0.
 - **For a release that is not from `main`:** GitHub tests a pull request as it is after its merge, so with `main` as its base it does not test the source commit. Pull request 160 began with the base `run/AM-6`, a branch that is in the history of the source commit, and got the base `main` after the checks were green.
@@ -747,7 +758,7 @@
 - **Before the next release,** the public pages must say what is new for the eight: `first-component.md` and `steps.md` say that each piece begins with `<div data-cell>`, that the theme draws only what is in one, and that `[data-cell] { --paper: ... }` changes a colour; `themes.md` and the README say that the markup must be copied again. True for the other components. Planned with AR-21.8.
 - The portfolio takes the board again: `board_base.py` and `board_places.css` are new, and a look can have a `theme.css`.
 - No `--old` in `take.py`, as the plan had it: the tag `ui-v0.4.0` gives the old form.
-- Backlog: the other themes get the base with their values alone, in AR-21.8.
+- Backlog: the other themes get the base with their values alone, in AR-21.8. (1 January 2027: done by AR-21.8.)
 
 **The menu and the search of the armory site (2026-12-28, step AM-6):** open and close, one grid of lines, a field for the search. How it is made: `ui/docs/README.md`, "The grid". No version.
 - **Waits for Pedro:** the pictures `docs/plans/am-6/phone.jpg` and `desktop.jpg`, and the merge. It is live after the next release.
@@ -760,7 +771,7 @@
 - What it explains of the reds of `ui/tests/lib-time-field.spec.ts` (their lines before this step): 34, 98 and 107 are the fault of the part. 118 is not: the test measured the box before the first picture, and waits for it now.
 - Files made from `ui/lib`: after a change there, `python3 template/carry.py` and the `build-*.py` of `docs/plans/ar-18/` that have the part.
 - Looked at, and right as they are: `small-question` (its one button always has the focus first), `dialog` and `side-panel` (they only read `autofocus`).
-- Backlog, a find: planted fault 40 of `docs/plans/ar-18/faults-18.mjs` ("the calendar does not hang at its button from right to left") plants nothing, on `main` too: the text that it looks for is no longer in `ui/lib/hang.css`. No check on GitHub runs these files.
+- Backlog, a find: planted fault 40 of `docs/plans/ar-18/faults-18.mjs` ("the calendar does not hang at its button from right to left") plants nothing, on `main` too: the text that it looks for is no longer in `ui/lib/hang.css`. No check on GitHub runs these files. (1 January 2027: double of "seven planted faults of older steps find no text", which stays open.)
 - Not seen: WebKit and Firefox. WebKit runs the new tests in the nightly run.
 
 **A slow runner and a slow look, with a part in view (2026-12-28, step TK-32):** the eight tests "with the … in view" of `ui/tests/swap.spec.ts` measure a second time when a look is over the limit (`judgeRounds` in `swap-judge.ts`). No part and no limit changed. No version.
@@ -788,7 +799,7 @@
 **Pick in levels, and product menu (2026-12-28, step AR-18.32):** the parts `pick-in-levels` and `product-menu`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.32. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-32.jpg` and `desktop-32.jpg`, and the merge.
 - Backlog: a search in all levels of `pick-in-levels`. Today a letter looks in the level that one is in.
-- Backlog: many things from many branches, with a parent that is partly ticked. It belongs to the ticks in a `tree`.
+- Backlog: many things from many branches, with a parent that is partly ticked. It belongs to the ticks in a `tree`. (1 January 2027: double of "ticks for many things in a tree", which stays open.)
 - Backlog: some thousand options that are all in the page. Each step reads all of them again, and that was not measured.
 - Backlog: a button "Try again" beside the words when a level did not come. Today one opens the branch again.
 - Backlog: a box that hangs on a button at the edge of the window begins 8 px beside it (`EDGE` in `ui/lib/hang.js`), so the box of the products does not stand on the line of its button. All boxes that hang have it.
@@ -801,17 +812,17 @@
 - Backlog: `date-range` and `time-field` side by side, for a day and its time. The app writes the times again when the day changes; no part does it for both.
 - Backlog: the busy button of `small-question`, `dialog` and `page-head` stands beside others that do not wait. `button-group` could stand in their foot.
 - Backlog, a find: `date-range` takes the focus back to its day when the app changes something in it while the focus is nowhere (`ui/lib/date-range.js`, the end of `sync`). `time-field` does it only when the time with the focus went. Not changed here.
-- Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it.
-- Backlog, a find: with the sphere-swap in view the change to `ram` took 210 ms one time on GitHub (run 52317267347, a runner 1.29 times slower; the limit is 200). The run before had 149 ms with the same page. In that run all three measures were higher, also after the correction for a slow runner, so the correction does not take all of it out. AR-18.30 has the same find with `eightbit`.
+- Backlog, a find: `docs/plans/ds-2/build.py` stops with an error since parts came that not each look draws: it asks for the markup of each part in esc. It is so on `main` too, and no test runs it. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
+- Backlog, a find: with the sphere-swap in view the change to `ram` took 210 ms one time on GitHub (run 52317267347, a runner 1.29 times slower; the limit is 200). The run before had 149 ms with the same page. In that run all three measures were higher, also after the correction for a slow runner, so the correction does not take all of it out. AR-18.30 has the same find with `eightbit`. (1 January 2027: double of the line on a change of theme in `ui/product/BACKLOG.md`, which stays open.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Error page, and used space (2026-12-28, step AR-18.30):** the parts `error-page` and `used-space`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.30. No version. With them "should" is done without the charts.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-30.jpg` and `desktop-30.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost `error-page`; both are "in progress" now.
-- Backlog, a find: with the thread in view the change to `eightbit` took 212 ms one time on GitHub (run 52307902505, a runner 1.34 times slower; the limit is 200). The two runs before had 144 and 148 ms with the same files of `ui/`, and the runs of other branches 106 to 158. The cause is not known.
+- Backlog, a find: with the thread in view the change to `eightbit` took 212 ms one time on GitHub (run 52307902505, a runner 1.34 times slower; the limit is 200). The two runs before had 144 and 148 ms with the same files of `ui/`, and the runs of other branches 106 to 158. The cause is not known. (1 January 2027: double of the line on a change of theme in `ui/product/BACKLOG.md`, which stays open.)
 - Backlog: an error page as one plain file that a server can send when nothing of the app loads.
 - Backlog: `used-space` in a cell of a `work-table`. It was tried in a plain table.
-- Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must.
+- Backlog, a find: the protocol of Chromium gives the words of a value (`aria-valuetext`) empty for each role, so no test here proves that they are heard. A person with a screen reader must. (1 January 2027: double of the test with a screen reader in `ui/product/BACKLOG.md`, which stays open.)
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **armory 0.4.0 (2026-12-28, step AM-4):** the version and its changelog are here. The text of the release: `docs/plans/ds-5/release-0.4.0.md`.
@@ -823,9 +834,9 @@
 - **After the release, one time more:** a fresh agent with the public address. The proof was with the built site on this machine.
 - **A new theme or component comes into the steps and into `ready/` by itself.** The heights in step 5 are measured by eye in all 15 themes, and `ui/tests/lib-docs.spec.ts` presses the page of the steps in the themes to take.
 - Backlog: `ready/<theme>/look.css` has all components, 340 kB for `minimal` before gzip; `take.py` gives 22 kB for four. One sheet for each component needs a proof that the order of the rules does not count.
-- Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again.
+- Backlog: no agent took the way with `take.py`, though all but one could: the copy lines use the address that they were given. So none has a lock, and an update means to copy again. (1 January 2027: open, part of row MV-4, one command into a project.)
 - Backlog: the themes to take draw ten ticks on a slider, whatever `data-ticks` says; the contract asks for a mark for each step.
-- Backlog, older than this step: many components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take.
+- Backlog, older than this step: many components are drawn in `rcl` alone, and in this source that theme is not one to take; so an agent that needs a menu or a dialog must draw it. The public site has all themes to take. (1 January 2027: over: `take.py` brings the components in 14 themes. What the guides still say is row MV-8.)
 - Backlog, a find: the test "an example that brings something into view itself still moves the page" (`ui/tests/lib-docs.spec.ts`) is red now and then on a loaded machine: 6 of 10 times on `main` (184bfdcf) and 4 of 10 on this branch, side by side in a cloud container. The panel is not in view after 5 s. The cause was not looked for. (Done: TK-51.)
 - Not seen: an agent of another maker, a chat that can write no files, a real phone.
 
@@ -849,7 +860,7 @@
 **Person, and cut words (2026-12-28, step AR-18.27):** the parts `person` and `cut-words`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.27. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-27.jpg` and `desktop-27.jpg`, and the merge.
 - The parts that are planned (`ui/lib/states.json`) lost these two; both are "in progress" now.
-- Backlog: who is there now, as a point at the face. It needs its word too, and no app knows it yet.
+- Backlog: who is there now, as a point at the face. It needs its word too, and no app knows it yet. (1 January 2027: dropped: the contract leaves it to the app, `library_never` in `ui/lib/parts/person.json`.)
 - Backlog: a `person` in the rows of `history`, `work-table` and `list-to-select`. It was not tried there.
 - Backlog: `cut-words` in a cell of a `work-table`, which has one button for all its long words.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
@@ -868,7 +879,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-24.jpg` and `desktop-24.jpg`, and the merge.
 - **A text of his:** `ui/product/BACKLOG.md` said in public that a table for thousands of rows is not planned. That line is out since AM-2, with his yes.
 - Backlog: a huge table with `cells-to-edit`, whose keys go through the rows that are in the page. It was not tried.
-- Backlog: a screen reader that goes through the cells with its own keys comes to the end of the drawn rows. A person must try it; a switch to pages could be the way out.
+- Backlog: a screen reader that goes through the cells with its own keys comes to the end of the drawn rows. A person must try it; a switch to pages could be the way out. (1 January 2027: double of the test with a screen reader in `ui/product/BACKLOG.md`, which stays open.)
 - Backlog: rows of different heights in a huge table, so that long words and `open-rows` work there.
 - Backlog: a list to select with groups, and one that goes out with a form.
 - Not seen: a real Safari and Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
@@ -879,15 +890,15 @@
 - **A new guide says "component" and "theme"** (`ui/guide.md`). One that says "part" and "look" is no fault: the page changes the words, and a contract stays as it is.
 - Backlog: the changelog of this repo is written for the person who builds the library, and the home of a site from the source shows its first three titles. The public site has the changelog of the product.
 - Backlog: `ui/take.py` and the front check still answer with "part" and "look".
-- Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself.
+- Backlog: the menu has all components in each page, some 3 kB with gzip. A page of a standard component has 2 kB of room under its limit (88 of 90 on GitHub; a machine with an older Chromium says 82): with many more components the menu could load by itself. (1 January 2027: double of the find "a page of a component weighs 89.44 kB", which stays open.)
 - Not seen: a real phone, a person with a screen reader.
 
 **Own columns, and cells to edit (2026-12-28, step AR-18.23):** the parts `own-columns` and `cells-to-edit`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.23. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-23.jpg` and `desktop-23.jpg`, and the merge.
 - **For the row "Huge table":** both parts go through all rows that are in the page. A table that draws only the rows in view must give each new cell its `data-column` and each row its `data-row`.
 - Backlog: a column that is moved by a drag of its head.
-- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) takes 26 of its 30 s in a cloud container, and as long without this step. With other tests beside it, it was red one time.
-- Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it.
+- Backlog, a find: the test "desk: the ticks and the line for many, for a finger, and dense" (`ui/tests/front-check.spec.ts`) takes 26 of its 30 s in a cloud container, and as long without this step. With other tests beside it, it was red one time. (1 January 2027: open, part of row TK-67, the slow checks.)
+- Backlog: copy and paste of many cells, and a way back after a save. Today the app hears `was` and can offer it. (1 January 2027: open, part of row AR-23.7, which waits for the PDF tool of hikite.)
 - Backlog: a table that is sorted by a column that is away says so nowhere.
 - Backlog: a tick or a date in a cell. A native date field opens its own calendar, and that was not tried in a cell.
 
@@ -918,7 +929,7 @@
 - **Red again on 29 December, two times.** Job 162780464104 (step TK-49, `minimal`): in the press on "Open sheet", no script and no frame, a second page of the browser had one; as in run 52211519713. The chart, which that step changed, does not draw in `minimal`. Job 162752299756 (step TK-53, `eightbit`): the script answered and no frame came. 48 runs of the test alone with six at a time did not hang.
 - **A person can close the sheet when the script gets no frame at all:** Escape, the button and a tap beside it, in rcl, eightbit and esc (Chromium v1243, by hand). A browser that draws nothing shows it to nobody, and no code of the page can help there.
 - **When it is red again,** look in the log for "what stands still?" (`ui/tests/stands-still.ts`). No script and no frame: a script spins, look for it in the page. The script and no frame: the browser, and if a second page has none either, all of it. It is there for a check that asks again (`expect.poll`) and is red after 5 s too. The probe that did the runs is in commit 4349c0ae (the presses alone: 94c01af3): `ui/tests/swap-probe.spec.ts`, `ui/tests/fixtures/probe-old-sheet.js` and one line of `ui/playwright.config.ts`.
-- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question. **Done in TK-35, 2026-12-29:** the window was read before it stood still.
+- Backlog: the job `front` was red one time and not again (run 52230941757, job 161518394029): "rcl, side-panel, right to left: side-panel.d-beside stays at the right". The branch had no file of the front check or of a look, and the main under it, 61139b23, was green in its own run (job 161517810910); so were 37 other runs of that job, and 12 of 12 of that part by hand. The cause was not looked for. `around()` in `ui/front-check-page.js` waits for no picture between the turn of the page and the question. **Done in TK-35, 2026-12-29:** the window was read before it stood still. (1 January 2027: done by TK-35.)
 - Not seen: the hang itself, a trace of it, WebKit, a real phone. The probe ran this one test alone, again and again; the two red ones came late in a job of 15 minutes, after some 500 other tests in the same browsers.
 
 **A new product begins with its page about privacy (2026-12-28, step PV-12):** in the template, for a page, an app and a site. How: `template/README.md`, "From go to a green repo", point 9. The words: `template/privacy.jinja`. No version.
@@ -947,7 +958,7 @@
 - **For the row "Rows in levels":** the keys of `tree` (`inView()`, `above()`, `shown()` in `ui/lib/tree.js`) are those of a table in levels too, but its markup is another one: `treegrid` has rows and no list in a list.
 - **For the row "List to select":** a `tree` with no branch does it by key, but a screen reader hears a tree. `listbox` is the right role there.
 - Backlog: ticks for many things in a tree, with a parent that is partly ticked.
-- Backlog: a thing that is moved to another branch, by key and by drag.
+- Backlog: a thing that is moved to another branch, by key and by drag. (1 January 2027: double of "a row that goes to another list, or to another branch", which stays open.)
 - Backlog: a button in a line of the tree, as the three points of `work-table`. Today what one does with the chosen thing stands beside the tree.
 - Backlog: thousands of lines that are open at once. An arrow takes 2 ms with 3,000 lines in Chromium on a desktop; to open a branch reads all of them again, and that was not measured, nor was a phone.
 - Backlog: buttons that give the bar two or three sizes, for a person who cannot drag and has no keyboard. An app makes them with `place()` today.
@@ -976,7 +987,7 @@
 **From, to, and a slider with two ends (2026-12-28, step AR-18.18):** the parts `date-range` and `range-slider`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.18. No version.
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-18.jpg` and `desktop-18.jpg`, and the merge.
 - **What AR-18.17 (Month, Date) can take over:** `ui/lib/calendar.js` whole. `draw()` writes a month into a table with the words of the app, `goal()` gives the day that a key leads to, `atEnd()` says if there is a month before or after, and `plusDays()`, `plusMonths()`, `today()` and `within()` count. A single day is `draw()` with `from` and `to` the same. From `date-range.js`: how the box opens with the focus on a day (`autofocus` for one moment), and the keys that open it in a native field. From rcl: `.d-days` to `.d-hear` in `desk.css`. Missing for it: a mark on days that have something, days that are not free, and a month that stands in the page with no box.
-- Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own.
+- Backlog: days that are not free, as in a booking. The native fields do not know them, so it asks for an error of its own. (1 January 2027: open for `date-range`; `month` has it, `data-off`.)
 - Backlog: spans that are ready ("last 30 days") in the box. An app can put a `choice` before the part.
 - Backlog: two months side by side on a wide window.
 - Backlog: a language whose months have another form in a date ("5 января") has one form for both here.
@@ -995,7 +1006,7 @@
 - **Waits for Pedro:** the pictures `docs/plans/ar-18/phone-15.jpg` and `desktop-15.jpg`, and the merge.
 - **The rules (a) to (g) of AR-18** and a line for AR-18.15 are named by the row, and stand in no file of this repo. The two lines "Number with minus and plus" and "Switch" of `docs/plans/ar-17/README.md` and the rules in `plan.md` there were followed.
 - Backlog: a unit in the line of `number-field` (€, kg). `field-extras` has one for a typed number; the two do not stand in each other yet.
-- Backlog: a press on plus says nothing to a screen reader on a phone, for the focus is not in the number.
+- Backlog: a press on plus says nothing to a screen reader on a phone, for the focus is not in the number. (1 January 2027: double of the test with a screen reader in `ui/product/BACKLOG.md`, which stays open.)
 - Backlog: `field-extras` in rcl, a find: when the input stands first in its line, as the weight does, the mark of the focus cuts through the first letter. The front check looks at the first field alone, which has its unit before it. `number-field` has its own answer in `desk.css`.
 - Backlog: a form with a field of the name "elements" stops `field-extras` and `form` when it is sent or reset: they read `form.elements`. `outside()` in `entry.js` shows the way.
 - Backlog: `multiselect` and other parts with buttons do not hear that a fieldset round them goes off or on. `number-field` has its own answer; one for all belongs in `core.js`, and asks for the pages of all older steps to be built again.
@@ -1003,7 +1014,7 @@
 
 **The test of a finger in the trail reader (2026-12-28, step TK-30):** repaired in `ui/tests/lib-trail.spec.ts`; no part changed. No version.
 - **For each test that strokes at the end of a box:** do not bring the box to its end by script. A script stops at a whole pixel; when the real end is up to half a pixel further, Chromium gives the next stroke to that rest and the page stays. Stop before the end and let the finger do the last part.
-- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`.
+- **Backlog: the same in the part.** In Chromium, Back to a page that was left at its end puts it at a whole pixel, and the first stroke there does not move what is round the reader; the second does. Seen 4 times of 4 with the page of the test, whose end is 0.23 px past a whole one. `body.scrollTop = top` in `ui/lib/instruments/trail-reader.js`. (1 January 2027: double of the line on `trail-reader` in `ui/product/BACKLOG.md`, which stays open.)
 - **Backlog: two tests with the same script,** `ui/tests/lib-picked-card.spec.ts:207` and `ui/tests/lib-thread.spec.ts:187`. Both were green 12 times of 12 here. They can turn red when a height in them changes, or with other letters.
 - **Backlog: another test that is red now and then,** `ui/tests/lib-docs.spec.ts:295`, "an example that brings something into view itself still moves the page": the panel does not come into view in 5 s. Red on GitHub in job 161519439671. On main alone (61139b23) it was red 2 times of 40 with 4 tests at a time, and 27 of 40 with 16. The cause was not looked for: the test, or the page. (Done: TK-51.)
 - Not seen: a real phone. Its screen has two or three points to a pixel, so the rest can be another.
@@ -1036,7 +1047,7 @@
 - **The ticked rows in the bar:** `act-on-many` can stand in `instead` of `table-bar`, with both in `pick-rows`. The app takes `hidden` away when its number is above 0. Tested with both parts, and nothing moves. As AR-18.10 has it, the line stands under the table and is always there: both ways are right.
 - **The example page of the last slice** can begin from `docs/plans/ar-18/table-facts.html`. The facts there stand under the table; in the panel of AR-18.7 they have as many columns as the panel has room for.
 - Backlog: filters on a phone take more lines, from the second one. A "+3" that opens the rest is not made.
-- Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet.
+- Backlog, older than this step: `python3 docs/plans/ds-2/build.py` stops, because it asks the look esc for a part that it does not draw yet. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
 **Rows to tick, and one line to act on many (2026-12-28, step AR-18.10):** the parts `pick-rows` and `act-on-many`, in rcl alone. What was read and decided: `docs/plans/ar-18/README.md`, under AR-18.10. No version.
@@ -1044,7 +1055,7 @@
 - **Slice 12 (the bar over the table)** stands on both: after a new filter the app says what counts, or takes the ticks away with `pick(el)`.
 - **Backlog:** the line does not say how many of the ticked rows are on another page or hidden by a filter.
 - **Backlog:** Escape takes all ticks away, and there is no way back in the library. An app can keep the last list from the event.
-- **Backlog:** one row only, as with radios, is not built: no case asks for it yet.
+- **Backlog:** one row only, as with radios, is not built: no case asks for it yet. (1 January 2027: dropped: no case asks for it.)
 - Open: a stroke with a finger over some ticks is not built. A finger has no Shift: it ticks one by one, or the whole page.
 - Not seen: a real Safari, Firefox, a real phone, a screen reader. WebKit runs the new tests in the nightly run.
 
@@ -1060,7 +1071,7 @@
 
 **The test of two tints that was over its time (2026-12-28, step TK-29):** repaired in `ui/tests/front-check-outside.spec.ts`; no part and no check changed. No version.
 - **A question about looks and not about parts** takes a few parts: `few()` and `REST` in that file. Each part of the starter itself is looked at in "the starter: each ...", in Chromium, light and dark; a short test asks that no drawing of it is left out there.
-- **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired:
+- **Backlog: other tests that grow with the parts.** The time is that of the slow run 52188081376 on GitHub, then the limit. Not repaired: (1 January 2027: open, part of row TK-67, the slow checks.)
   - `ui/tests/front-check-outside.spec.ts`, "a tint is named a tint" and "a tint that says so is no fault": 66 and 72 s of 120. Each checks all parts of a copy of the starter and reads all parts of `starter`, `minimal` and `esc`. They grow when one of these draws a new part. They say "of 21 parts" in words, so they are red when the starter draws one more. The next ones to go over the limit.
   - The same file, "an empty look is no look": 8 s of 120. It reads all parts of the starter to compare with nothing.
   - The same file, "the starter: each part, the first half" and "the second half": 72 and 51 s of 120. They must look at all parts, so more parts want more pieces: pieces of a fixed size, and not two halves.
@@ -1092,7 +1103,7 @@
 - **By hand, on any machine:** `SWAP_RATE=10` makes the runner slower, `SWAP_PLANT=250000` makes one look (rlx) slower. Both serve the tests with a part in view too now.
 - Open: a runner can still be too slow. With the slowest times of 27 December the thread is red from about 1.7 times and the sphere from about 1.8; the slowest runner seen in 76 runs was 1.65 (about 86 ms of fixed work). The row spoke of 89 to 92 ms, 1.71 to 1.77 times: that is in no log of these runs, so it is not known where it was measured. At 1.77 the slowest sphere of that day comes to 198 ms and the slowest thread to 204, so a red is still possible there.
 - Backlog: the fixed work has steps. It ends with a frame, so it holds a wait for the screen (at CPU 6x here 11 of 52 ms), and on GitHub it comes out near 36, 52, 69 or 85 ms, one frame of 60 Hz apart. A runner that is a little slower can count as a third slower. To measure the work without the wait needs a new `NORMAL`, from runs on GitHub.
-- Backlog: `swap.spec.ts:318` (reduced motion: no slide, no spring, no fade of the palette) ran into its 90 s in pull request 118 at e669279. Not a slow machine: the test wanted to press the tab "Facts", which `many-tabs` had put away for want of room, and the log says 175 times "element is not visible". It is on that branch alone; its next commit, d1692f4, passes over such a tab. To do: nothing when 118 is merged. A new part that puts something away in its tile on the board brings the same red again.
+- Backlog: `swap.spec.ts:318` (reduced motion: no slide, no spring, no fade of the palette) ran into its 90 s in pull request 118 at e669279. Not a slow machine: the test wanted to press the tab "Facts", which `many-tabs` had put away for want of room, and the log says 175 times "element is not visible". It is on that branch alone; its next commit, d1692f4, passes over such a tab. To do: nothing when 118 is merged. A new part that puts something away in its tile on the board brings the same red again. (1 January 2027: over: 118 is merged.)
 
 **Letters of rcl that one can read (2026-12-27, step AR-20):** no text under 14 px, none lighter than 400 under 18 px. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-20/phone.jpg` (`wide.jpg` is the desktop), and then the merge.
@@ -1160,7 +1171,7 @@
 
 **Five small faults (2026-12-27, step AR-19):** `docs/plans/ar-19/README.md`. No version.
 - **The portfolio** takes a new pin, sets `--sx-margin` to its own margin on the page around the token sheet, and the look rcl then leads to the case `rcl`.
-- Open, older than this step: `docs/plans/ds-2/build.py` stops with "No such file: ui/fronts/esc/markup/menu.html" since AR-18.1, so `docs/plans/ds-2/guides.html` cannot be made anew.
+- Open, older than this step: `docs/plans/ds-2/build.py` stops with "No such file: ui/fronts/esc/markup/menu.html" since AR-18.1, so `docs/plans/ds-2/guides.html` cannot be made anew. (1 January 2027: double of the find near the top that `docs/plans/ds-2/build.py` and `ar-21/build-app.py` stop, which stays open.)
 
 **The base of the parts of a desktop app (2026-12-27, step AR-18.1):** dense size, "not drawn yet", `popover`, `tooltip`, `menu`. How it works, what was read and what is open: `docs/plans/ar-18/README.md`. No version.
 - **Waits for Pedro:** the picture `docs/plans/ar-18/phone.jpg` (rcl; the others stand beside it), the merge, and the new words for "Not planned" in that README.
@@ -1210,15 +1221,15 @@
 - **A new page or address in `ui/docs`:** the build changes addresses of this repo into those of armory (`readdressed()`), and the test finds one that goes nowhere.
 - Open, for Pedro: all texts in `ui/product/` are proposals. Each tag needs his word. So do the issue forms and the release workflow (`docs/plans/ds-5/github/`).
 - Open: `ui/lib/core.js` says "toolkit parts" in an error that a stranger can see.
-- Open: the files of Eightbit and Beam carry `fsType 4`, which says less than their licence.
+- Open: the files of Eightbit and Beam carry `fsType 4`, which says less than their licence. (1 January 2027: double of the line on the typeface files in `ui/product/BACKLOG.md`, which stays open.)
 - Not seen: the release workflow, Windows, Firefox, WebKit, a real phone.
 
 **Each look as a DESIGN.md (2026-12-25, step DESIGN-MD):** `design/md/`; how it was made and measured: `docs/plans/design-md/README.md`. No release, no tag.
 - **After a change of a token, of the first comment of a `components.css`, of a guide or of `design/contract.json`:** `python3 design/md/make.py`, and commit what it writes.
 - Open, for Pedro: the short sentences in `NEW` at the top of `design/md/make.py` are placeholders and not his texts.
-- Open: no link leads to the files yet, not from the documentation and not from the board. A stranger finds them only in the repo.
+- Open: no link leads to the files yet, not from the documentation and not from the board. A stranger finds them only in the repo. (1 January 2027: done: the page of the themes links each DESIGN.md, `drawn_in()` in `ui/docs/build.py`.)
 - Open: Voice & Content Strategy is the same in all 15, for it comes from the guides. No look has a voice of its own written down.
-- Open: tooltip and chips, which the format names among its usual parts, are no parts of the library. A later row.
+- Open: tooltip and chips, which the format names among its usual parts, are no parts of the library. A later row. (1 January 2027: done: `tooltip` and `tag`.)
 - The format is alpha. Before a new version of the linter: `node design/md/lint.mjs design/md/*/DESIGN.md`, and read `npx design.md spec` again.
 - Not tried: an agent that builds a page from one of the files.
 
@@ -1232,8 +1243,8 @@
 - The parts of a form and the other parts beside the board have no live part in the documentation yet: a line in `SHEETS` (`ui/docs/build.py`) for each, when its styles are in one file of the look.
 - A phone with Safari: do two fingers that go up slowly on a place with `touch-action: pan-y` still scroll the page?
 - Open: `find-all.js`, `finder.js`, `picture-dictionary.js` and `facets.js` call `checkVisibility()` too, so in Safari before 17.4 they stop with an error. `isSeen()` is there for them; finder asks for more than it says.
-- Open: a drawer in a shadow root over tiles in the document: with the focus outside the drawer Escape closes the tile, and not the drawer. Read in the code, not tried.
-- Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it.
+- Open: a drawer in a shadow root over tiles in the document: with the focus outside the drawer Escape closes the tile, and not the drawer. Read in the code, not tried. (1 January 2027: double of the line on a drawer in a shadow root in `ui/product/BACKLOG.md`, which stays open.)
+- Open: an open drawer with `data-behind` that is taken out of the page leaves that page `inert`. The app calls `shut()` first; the guide says it. (1 January 2027: double of the line on a drawer with `data-behind` in `ui/product/BACKLOG.md`, which stays open.)
 - Not known: if a touch screen reader (VoiceOver, TalkBack) counts as a finger for "Whole text". Then its focus is lost there as it was in learning.
 
 **The eighth train (2026-12-25, step TRAIN-8):** the class of weak waits, LIB-KEYS and TOOLS-1 on `main` with TRAIN-7; the entries are below. No release, no tag.
@@ -1355,7 +1366,7 @@
 
 **A swipe scrolls the page, names that can be read (2026-12-24, step LIB-SWIPE):** picture `docs/plans/lib-swipe/names.jpg`, before and after.
 - Pedro tries it on a phone: a swipe that begins on the radar, the bloom and the thread of the documentation, and a tap on each. No real phone has seen it, and Safari on a phone sends a click for a place that is no button only under conditions; `cursor: pointer` and a listener on the surface are there for that.
-- The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does.
+- The switchboard does not use the option yet, only the documentation: `ui/gallery/board_instruments.js` belongs to another row. One line there puts `data-swipe="page"` on radar and bloom, as `ui/docs/live.js` does. (1 January 2027: done: `ui/gallery/board_instruments.js`.)
 - The portfolio takes the board and the documentation again. rdr takes `radar.*` and `bloom.*` again, with no change of its own; esc takes `hidden-controls.js`, which has one line more than its own.
 - An app that calls `noThrow()` itself for a controlled part can take that call away; it does no harm.
 - In the middle of the thread a swipe still scrolls the years, 3,700 px in the diary of the documentation. Only at its two ends the page goes on.
@@ -1454,7 +1465,7 @@
 - A repo with long tests and no `[split.seconds]` gets one job with this guard. Before the roll-out: does each repo that has a split now have its numbers in `.agent/gate.toml`?
 - Not seen: the two new workflows on GitHub (actionlint and zizmor pass, the tests play the jobs), a cancelled run there, Windows.
 - Seen by a fresh agent, not repaired: with a look from `ui/fronts/` the board still says "Choose the look" and `design/look.toml` is still the plain one; `design/README.md` says `www/` also in an app.
-- Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what.
+- Seen, not repaired: `node_modules/toolkit` is 54 MB in each product, most of it pictures in `docs/`. A `files` list in `package.json` would cut it; first find who reads what. (1 January 2027: double of the find that `package.json` has no `files`, which stays open.)
 
 **Ten parts of esc and ram are in the library (2026-12-24, step LIB-EM):** `ui/lib/README.md`, "The parts beside the switchboard"; page `docs/plans/lib-em/ten.html`. No release, no tag.
 - Pedro plays the page on a phone: pick a look or a part at the top. Is the line of a long press clear, does a finger slide well over the bands, and which look is the weakest.
@@ -1645,6 +1656,10 @@
 - Left: `drift.py` does not compare the tag; a push to `main` that a workflow hides in a script is not seen by `--rules`.
 
 Library and switchboard with all 12 parts (2026-12-22, steps S1, S3, S4): `ui/lib/`, `ui/fronts/{esc,ram}/`, `ui/gallery/board_build.py`. How to use it: `ui/lib/README.md`. esc and ram are drawn from the two apps for all 12 parts and both modes (step S5). The front check (step S2): `ui/front-check.mjs`, how to read it in `ui/front-check.md`. rdr and rstr are drawn the same way (step S6). portfolio and wado too (steps S7 and S8b), academy and rlx (step S8), grv (step S7b): all nine. The page is built (step S9). Next row of the plan: S10 (the portfolio takes S9). The four playground systems are on the page too (step S14c).
+
+**The sections from here to the end are of 21 to 24 December 2026 (1 January 2027).** What came later took the place of most of it: the base of AR-21 and AR-22, armory 0.7.0, and the guard and the template, which stand in the other repos. Judged by section and not line by line: look at the code before you take a line from here.
+- Still open as a whole: P10, the release path. The phones of I1 to I5 are in `ui/product/BACKLOG.md`, "Real phones". B1, the slow unit tests of rstr, is row TK-6.
+- Done: P6, the guard stands in ram; the plan DS, armory is public.
 
 ## Open from I5 (dial, number, fader, meter)
 - Not verified: a real phone, above all the keyboard that comes with a tap on the number, and the value beside a thumb; a screen reader in use; Firefox.
