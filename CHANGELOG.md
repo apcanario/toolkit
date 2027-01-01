@@ -2,6 +2,7 @@
 
 ## 2027-01-01 — The check with forced colours has a fixed day (no version)
 - **`ui/forced.mjs` opens its page on 28 December 2026.** The example month is December 2026, so from 1 January no day was "today", `aria-current` was not asked, and the check `design` was red for each pull request.
+- **`docs/plans` is not in the archive of the repo** (`.gitattributes`). Who takes toolkit as a package gets 10 MB and not 225; a clone has all as before.
 
 ## 2027-01-01 — The records say what is true (no version)
 - **`docs/NEXT.md` begins with the state and the order of work.** Notes that are done, double, out or part of an open row have that at their end, with the day. The sections of 21 to 24 December have one note for all. No text is taken out, and no code is changed.
