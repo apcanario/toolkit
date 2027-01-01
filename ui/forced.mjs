@@ -53,6 +53,8 @@ export async function open(browser, dir, only, sheet = 'look.css') {
     const file = /^\/board_\w+\.js$/.test(path) ? join(UI, 'gallery', path) : join(dir, path); if (!existsSync(file)) return r.writeHead(404).end(); r.setHeader('content-type', KIND[extname(file)] ?? 'text/plain').end(readFileSync(file)); });
   await new Promise(done => server.listen(0, '127.0.0.1', done)); const at = `http://127.0.0.1:${server.address().port}`, page = await (await browser.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' })).newPage(), wrong = [];
   page.on('pageerror', e => wrong.push(String(e))); page.on('response', r => r.status() > 399 && !r.url().endsWith('favicon.ico') && wrong.push(`${r.status()} ${r.url()}`));
+  /* the month of the example is December 2026: without this no day is today from 1 January 2027, and aria-current is not asked. The day is another one and the time runs: a component that waits has to see it pass */
+  await page.addInitScript(then => { const Own = Date, off = then - Own.now(); globalThis.Date = class extends Own { constructor(...a) { a.length ? super(...a) : super(Own.now() + off); } static now() { return Own.now() + off; } }; }, +new Date(2026, 11, 28, 12));
   await page.goto(`${at}/live`); await page.waitForFunction('window.ready', null, { timeout: 30_000 }); await page.waitForTimeout(400); if (wrong.length) throw new Error(wrong.join('\n'));
   pages['/still'] = await page.evaluate(() => {
     for (const e of document.querySelectorAll('input')) if (/checkbox|radio/.test(e.type)) e.toggleAttribute('checked', e.checked); else e.setAttribute('value', e.value);
