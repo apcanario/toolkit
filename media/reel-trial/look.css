@@ -1,0 +1,22 @@
+/* The one stylesheet of both reels. Colours: esc style.css, Lagoon (--c1..--c3, --b1, --b2); vw/vh written as px of 1080x1920. */
+@font-face{font-family:Inter;font-weight:500;src:url(material/inter-latin-500-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:600;src:url(material/inter-latin-600-normal.woff2);font-display:block}
+@font-face{font-family:'Instrument Serif';font-weight:400;src:url(material/instrument-serif-latin-400-normal.woff2);font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Inter;-webkit-font-smoothing:antialiased}
+.lagoon{background:radial-gradient(1188px 922px at 88% 6%,color-mix(in srgb,#2a7fd0 80%,transparent),transparent 70%),
+  radial-gradient(1296px 998px at 2% 42%,color-mix(in srgb,#19b3b0 85%,transparent),transparent 70%),
+  radial-gradient(1404px 1075px at 82% 80%,color-mix(in srgb,#35c48e 80%,transparent),transparent 70%),
+  radial-gradient(972px 768px at 8% 100%,color-mix(in srgb,#2a7fd0 70%,transparent),transparent 70%),
+  linear-gradient(170deg,#0b3558,color-mix(in srgb,#0b3558,#0f5a4c) 55%,#0f5a4c)}
+.clip{position:absolute;left:0;top:-208px;width:1080px;height:2337px}
+.phone{position:absolute;left:240px;top:470px;width:600px;height:1300px;border-radius:52px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.34);box-shadow:24px 36px 80px rgba(3,30,45,.6),-12px -12px 44px rgba(190,255,245,.14)}
+.phone img{display:block;width:100%;height:100%}
+.words{position:absolute;left:90px;width:900px;text-align:center;text-shadow:0 3px 24px rgba(3,30,45,.75)}
+.words.top{top:250px;height:180px}
+.words.middle{top:560px}
+.name{font-weight:600;font-size:230px;letter-spacing:-5px;line-height:1}
+.claim{font-family:'Instrument Serif';font-size:112px;line-height:1.05;margin:56px auto 0;max-width:780px;text-wrap:balance}
+.small{font-weight:500;font-size:52px;margin-top:56px}
+.caption{font-family:'Instrument Serif';font-size:112px;line-height:1.1}

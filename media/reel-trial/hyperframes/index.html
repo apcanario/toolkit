@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Written by build.mjs from ../timeline.json. Do not edit. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="look.css">
+<style>body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:relative;width:1080px;height:1920px}</style>
+<script src="material/gsap.min.js"></script></head><body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="10">
+  <div class="layer " id="l0" style="opacity:1"><video id="v0" class="clip" src="material/rings.mp4" data-start="0" data-duration="2.1" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div class="words middle" id="w0" style="opacity:1"><div class="name">esc</div><div class="claim">A handpan that plays itself</div><div class="small">A free phone app</div></div></div>
+  <div class="layer lagoon" id="l1" style="opacity:0"><div class="phone" id="p1"><img src="material/listen.jpg" alt=""></div>
+    <div class="words top" id="w1" style="opacity:0"><div class="caption">Six moods</div></div></div>
+  <div class="layer lagoon" id="l2" style="opacity:0"><div class="phone" id="p2"><img src="material/unwind.jpg" alt=""></div>
+    <div class="words top" id="w2" style="opacity:0"><div class="caption">Guided breathing</div></div></div>
+  <div class="layer lagoon" id="l3" style="opacity:0"><div class="phone" id="p3"><img src="material/settings.jpg" alt=""></div>
+    <div class="words top" id="w3" style="opacity:0"><div class="caption">Rain, birds and waves</div></div></div>
+  <div class="layer " id="l4" style="opacity:0"><video id="v4" class="clip" src="material/rings.mp4" data-start="8" data-duration="2" data-media-start="3.5" data-track-index="4" muted playsinline></video>
+    <div class="words middle" id="w4" style="opacity:0"><div class="name">esc</div><div class="claim">Scenes to watch</div><div class="small">Free, no ads.</div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo('#w0',{opacity:1},{opacity:0,duration:0.3,ease:'none',immediateRender:false},1.6);
+tl.fromTo('#l1',{opacity:0},{opacity:1,duration:0.4,ease:'none',immediateRender:false},1.7);
+tl.fromTo('#w1',{opacity:0},{opacity:1,duration:0.3,ease:'none',immediateRender:false},1.9);
+tl.fromTo('#w1',{opacity:1},{opacity:0,duration:0.3,ease:'none',immediateRender:false},3.7);
+tl.fromTo('#p1',{scale:1},{scale:1.025,duration:2.5,ease:'none',immediateRender:false},1.7);
+tl.fromTo('#l2',{opacity:0},{opacity:1,duration:0.4,ease:'none',immediateRender:false},3.8);
+tl.fromTo('#w2',{opacity:0},{opacity:1,duration:0.3,ease:'none',immediateRender:false},4);
+tl.fromTo('#w2',{opacity:1},{opacity:0,duration:0.3,ease:'none',immediateRender:false},5.8);
+tl.fromTo('#p2',{scale:1},{scale:1.025,duration:2.5,ease:'none',immediateRender:false},3.8);
+tl.fromTo('#l3',{opacity:0},{opacity:1,duration:0.4,ease:'none',immediateRender:false},5.9);
+tl.fromTo('#w3',{opacity:0},{opacity:1,duration:0.3,ease:'none',immediateRender:false},6.1);
+tl.fromTo('#w3',{opacity:1},{opacity:0,duration:0.3,ease:'none',immediateRender:false},7.9);
+tl.fromTo('#p3',{scale:1},{scale:1.025,duration:2.5,ease:'none',immediateRender:false},5.9);
+tl.fromTo('#l4',{opacity:0},{opacity:1,duration:0.4,ease:'none',immediateRender:false},8);
+tl.fromTo('#w4',{opacity:0},{opacity:1,duration:0.3,ease:'none',immediateRender:false},8.2);
+tl.set({}, {}, 10);
+window.__timelines = window.__timelines || {}; window.__timelines.root = tl;
+</script></body></html>
