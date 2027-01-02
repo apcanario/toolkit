@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02 — The repo has its own backlog (no version)
+- **`backlog/items.csv` holds each open item of toolkit, armory and devops,** best first, with a size for the usage estimate. How to take, close and add one: `backlog/README.md`. They come from `docs/NEXT.md`, `ui/product/BACKLOG.md` and the plan for the MVP of armory.
+- **Not checked:** most items come from notes, and the column `proof` says so.
+
 ## 2027-01-01 — The check with forced colours has a fixed day (no version)
 - **`ui/forced.mjs` opens its page on 28 December 2026, and the time runs.** The example month is December 2026, so from 1 January no day was "today", `aria-current` was not asked, and the check `design` was red for each pull request.
 - **`docs/plans` is not in the archive of the repo** (`.gitattributes`). Who takes toolkit as a package gets 10 MB and not 225; a clone has all as before.

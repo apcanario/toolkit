@@ -1,6 +1,7 @@
 # Next
 
 **Where the work stands, 1 January 2027.** Main is 3d73ab1, and armory is at 0.7.0. This block is the state; the blocks below are the notes of each step, the newest first.
+- **What is open stands in `backlog/items.csv` since 2 January 2027,** best first; the rules: `backlog/README.md`. A new find goes there, with a size, and not here.
 - **The order, with his yes:** safe base, the way of working, checks that one can trust, less bloat and debt, the MVP of armory, then hikite.
 - **NEXT:** row TK-56, the Safari night is green one time. Its last four finished runs are red. In this repo, C-cloud, a strong model; a change of `.github/` needs the yes of Pedro.
 - **Then less to carry:** an app no longer downloads `docs/plans` (307 MB) with the toolkit, see "`package.json` has no `files`" below.

@@ -1,0 +1,357 @@
+repo,id,title,state,size,needs_pedro,blocked_by,waits_for,hold,his_part,goal,why,proof
+toolkit,DEV-1,"A fix tests its own component in one or two themes; all themes, speed tests and planted faults run at night",inbox,M,,,,,label for the guarded files,T2,"a bug fix is checked in under 5 minutes, not in two hours",ui/touched.mjs; 9 of 102 green runs left tests out
+toolkit,RT-4,Pull request 20 must never be merged,inbox,S,close it,,,,,T1,nobody merges it by mistake,not checked in the code; GitHub not readable here
+toolkit,NX-937,"A board test page sometimes hangs, cause unknown",inbox,S,,,,,,T2,a red check means a real fault,docs/NEXT.md:937 says so; code not checked
+toolkit,TK-56,The Safari night run is green one time,inbox,S,yes: guarded webkit-nightly.yml,,,,,T2,Safari faults are seen before people see them,"webkit-nightly.yml:22 six parts, :24 20 min, :52 stops after 6 reds; ui/tests/swap-judge.ts:8 Chromium only"
+toolkit,T2-5,Let worker machines fetch the test browser,inbox,S,decision: allow cdn.playwright.dev,,,,,T2,reds can be repeated at home,host refused
+toolkit,NX-272,Limit and second try for a slow install step,inbox,S,yes: guarded file .github/workflows/ci.yml,,,,,T2,a red check means a real fault,.github/workflows/ci.yml:49 has neither; docs/NEXT.md:272
+toolkit,NX-486,Planted-fault scripts cannot read the test report,inbox,S,,,,,,T2,a red check means a real fault,ui/playwright.config.ts:11 still writes with console.log; docs/NEXT.md:486
+toolkit,NX-910,Planted faults that find nothing: seven and more,inbox,S,,,,,,T2,a red check means a real fault,docs/NEXT.md:910 says so; code not checked
+toolkit,NX-1110,One Escape closes two boxes on slow machines,inbox,S,,,,,,T2,a red check means a real fault,docs/NEXT.md:1110 says so; code not checked
+toolkit,TK-67,Three slow checks back inside their time,inbox,S,,T2-4,,,,T2,each change waits less,ci.yml limits are 30 min
+toolkit,TK-4,A report for each red Safari night,inbox,S,yes: guarded file,TK-56,,,,T2,a red night is not missed,no such step in webkit-nightly.yml
+toolkit,T2-4,"Cut the board job evenly, split its slowest test",inbox,S,,,,,,T2,one minute and some chance reds less,"cut-board.patch and board-moves.patch, not on main"
+toolkit,EST-1,"board.py asks for a size when an item is added, and its check is red without one",ready,S,,,,,,T2,each new task has a usage estimate,board/board.py
+toolkit,CUT-3,"One record file for each task, in place of four shared ones",ready,M,,,,,label guard-change in hikite,T3,far fewer merge conflicts,"docs/CHANGELOG.md is in 200 of 205 merges, docs/NEXT.md in 189"
+toolkit,CUT-4,The ten themes go out of the template for new products,ready,M,,,,,,T3,"1,143 files fewer","template/carry.py:101, copier.yml:161"
+toolkit,CUT-5,"The old kit goes: one component library, not two",ready,M,,,,,,T3,57 files and about 60 s of each ui job,"template/files/www/index.html.jinja:14, .github/workflows/ci.yml:128"
+toolkit,CUT-6,"Plan pages that tests open are built in the job, not kept in git",ready,M,,,,,,T3,19% of all file changes fall away,"ui/test_rcl.py:10, ui/test_desk.py:12"
+toolkit,NX-90,Two old page builders stop with an error,inbox,S,,,,,,T3,less old code to carry and read,"docs/plans/ds-2/build.py:24 reads ui/fronts/esc/markup, which is gone; docs/NEXT.md:90"
+toolkit,NX-238,Two old documentation pages are older than their sources,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:238 says so; code not checked
+toolkit,NX-582,45 near-equal copies of one picture script,inbox,S,,,,,,T3,less old code to carry and read,"docs/plans/ar-18/pictures-*.mjs, 45 files; docs/NEXT.md:582"
+toolkit,NX-719,An old plan page has lost its drawing,inbox,S,,,,,,T3,less old code to carry and read,docs/plans/ar-18/build-34.py has no data-cell; docs/NEXT.md:719
+toolkit,NX-785,One old builder overwrites its page when checked,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:785 says so; code not checked
+toolkit,NX-864,Two plan texts stand inside each other,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:864 says so; code not checked
+toolkit,NX-360,One shared helper for scrolling near an edge,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:360 says so; code not checked
+toolkit,NX-380,Five components still sit in old shared lists,inbox,S,,,,,,T3,less old code to carry and read,ui/each has no file for them; docs/NEXT.md:380
+toolkit,NX-639,Date span uses the month component inside,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:639 says so; code not checked
+toolkit,NX-651,One kind of button for plain pressable words,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:651 says so; code not checked
+toolkit,NX-706,Comment field takes its drawing from the base,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:706 says so; code not checked
+toolkit,NX-741,Filter rules take drawing from the base fields,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:741 says so; code not checked
+toolkit,NX-880,Source site home shows the builders' changelog,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:880 says so; code not checked
+toolkit,NX-963,One shared file for folding bars,inbox,S,,,,,,T3,less old code to carry and read,ui/lib/top-bar.js and breadcrumbs.js do not import room.js; docs/NEXT.md:963
+toolkit,NX-991,Eight equal lines in two files,inbox,S,,,,,,T3,less old code to carry and read,docs/NEXT.md:991 says so; code not checked
+toolkit,NX-1584,Engine tests run twice,inbox,S,,,,,,T3,less old code to carry and read,ui/engines.test.mjs is still there beside engines/; docs/NEXT.md:1584
+toolkit,TK-15,"Screenshot tool: endless states, all pictures made again",inbox,M,,,,,,T3,pictures cost less time,not checked in the code; docs/NEXT.md:1253-1254
+toolkit,NX-8,The look check must share its work before more themes join,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:8 says so; code not checked
+toolkit,NX-25,The cut-text check looks at one example app only,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:25 says so; code not checked
+toolkit,NX-52,Four new component forms have no tile on the board,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:52 says so; code not checked
+toolkit,NX-59,Three library tests sit in the wrong test folder,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,verify/tests/looks.spec.ts; docs/NEXT.md:59
+toolkit,NX-60,One red test hides the results of others,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,verify/playwright.config.ts:10; docs/NEXT.md:60
+toolkit,NX-75,The board cannot show a theme's own drawing script,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,ui/gallery/board_build.py:637; docs/NEXT.md:75
+toolkit,NX-116,Look check counts scrolled-away words as cut,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:116 says so; code not checked
+toolkit,NX-117,New high components need a tile size nobody mentions early,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:117 says so; code not checked
+toolkit,NX-118,Look check can measure a frame too early,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:118 says so; code not checked
+toolkit,NX-124,"One browser-start test gave a wrong green, cause unknown",inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:124 says so; code not checked
+toolkit,NX-149,Speed judge does not correct for very fast machines,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:149 says so; code not checked
+toolkit,NX-164,The contrast rule is slow on long pages,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:164 says so; code not checked
+toolkit,NX-169,Eight tests have fixed time limits that ignore slow machines,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:169 says so; code not checked
+toolkit,NX-170,More tests with fixed times for animations and commands,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:170 says so; code not checked
+toolkit,NX-171,Two speed tests take no second look,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:171 says so; code not checked
+toolkit,NX-172,Plant a slow action to keep the speed judge honest,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:172 says so; code not checked
+toolkit,NX-179,Small tiles are not clean at some half widths,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:179 says so; code not checked
+toolkit,NX-259,The type check misses wrong values and dead events,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:259 says so; code not checked
+toolkit,NX-288,The theme change test can miss a late drawing,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:288 says so; code not checked
+toolkit,NX-301,The reduced-motion test opens one large file too often,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:301 says so; code not checked
+toolkit,NX-302,Look check misses sliding items for people avoiding motion,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:302 says so; code not checked
+toolkit,NX-391,High components are cut in the all-themes view,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:391 says so; code not checked
+toolkit,NX-392,Changing the board width takes 0.7 seconds,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:392 says so; code not checked
+toolkit,NX-394,Side menu key test is red on busy machines,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:394 says so; code not checked
+toolkit,NX-455,Two table components make the look check slow,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:455 says so; code not checked
+toolkit,NX-494,A new name in the tabs guide breaks two tests,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:494 says so; code not checked
+toolkit,NX-519,The board blocks taps while it redraws everything,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:519 says so; code not checked
+toolkit,NX-520,All-themes view loads more styles than needed,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:520 says so; code not checked
+toolkit,NX-633,Library tests are red until a new component is committed,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:633 says so; code not checked
+toolkit,NX-678,Tiny remaining movement on the board,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:678 says so; code not checked
+toolkit,NX-696,Look check misses boxes opened through another component,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:696 says so; code not checked
+toolkit,NX-742,Look check counts invisible signs as seen,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:742 says so; code not checked
+toolkit,NX-795,One right-to-left look test was red twice,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:795 says so; code not checked
+toolkit,NX-838,Look check looks 24 px beside some signs,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:838 says so; code not checked
+toolkit,NX-899,A pinch test compares numbers too strictly,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:899 says so; code not checked
+toolkit,NX-1007,Two touch tests could turn red later,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1007 says so; code not checked
+toolkit,NX-1094,Speed measure counts in steps of a frame,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1094 says so; code not checked
+toolkit,NX-1289,"One reduced-motion finding in rstr, not proven",inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1289 says so; code not checked
+toolkit,NX-1383,One form of the look check is always red,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1383 says so; code not checked
+toolkit,NX-1533,Three key presses have no test,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1533 says so; code not checked
+toolkit,NX-1558,A pad dragging test fails on busy machines,inbox,S,,,,later: no fix waits for it,,T2,a red check means a real fault,docs/NEXT.md:1558 says so; code not checked
+toolkit,B-29,Look check counts empty drawings as pictures,inbox,S,,,,later: no fix waits for it,,T2,the check counts right,"not checked in the code; ui/product/BACKLOG.md, Themes"
+toolkit,TK-23,Type check on the library as apps do it,inbox,S,,,,later: no fix waits for it,,T2,type faults stay out of apps,"not checked in the code; AR-24.1 tests types, this exact check not found"
+toolkit,T2-3,A hard limit on machine minutes of a run,inbox,S,"yes: guarded, it blocks merges",,,later: no fix waits for it,,T2,checks cannot grow unseen,"no such step in job check, ci.yml:266"
+toolkit,TK-13,Live tiles for components missing on the board,inbox,M,,,,later: no fix waits for it,,T2,more components are tested live,"not checked in the code; its count of 66 is old, not counted again"
+toolkit,NX-189,New apps from the template lack the high contrast rules,inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,template/tasks.py:78 look_files has no forced.css; docs/NEXT.md:189
+toolkit,NX-929,A new app with the esc look starts red,inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,docs/NEXT.md:929 says so; code not checked
+toolkit,TK-25,Cause-first and fresh-review rules for every app repo,inbox,S,,,,later: no fix waits for it,,T4,app chats stop guessing at causes,template/files/AGENTS.md.jinja has neither
+toolkit,TK-22,Rule: the standard changes once a sprint at most,inbox,S,decision,,,later: no fix waits for it,,T4,fewer updates in all repos,
+toolkit,NX-46,The drift page does not know the writing rule yet,inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,docs/NEXT.md:46 says so; code not checked
+toolkit,NX-928,Older apps get no privacy page by update,inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,docs/NEXT.md:928 says so; code not checked
+toolkit,NX-1456,"New app board still says ""Choose the look""",inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,docs/NEXT.md:1456 says so; code not checked
+toolkit,NX-1645,Drift page does not compare the version tag,inbox,S,,,,later: no fix waits for it,,T4,new and old apps get the same standard,docs/NEXT.md:1645 says so; code not checked
+toolkit,TK-6,"Slow checks of wado-ryu, groovebox and rstr",inbox,M,yes: guarded files,,,later: no fix waits for it,,T4,changes in three apps wait less,not checked in the code; apps not read here
+toolkit,TK-7,Drift page shows the check time of toolkit,inbox,S,,,,later: no fix waits for it,,T4,slow checks are seen early,not checked in the code; projects/drift.toml:76 skips toolkit
+toolkit,TK-24,A public post on how repos drift,inbox,M,,,,later: no fix waits for it,text,T4,a story for the portfolio,no post found by grep in portfolio
+toolkit,TK-19,A kit that draws store pictures from code,inbox,M,,,,later: no fix waits for it,,T4,three apps drop their copies,"not checked in the code; media/card.py is there, not compared"
+toolkit,NS-1792,Release path for store apps: pilot and open gaps,inbox,M,keys,,,later: no fix waits for it,,T4,store releases by one way,not checked in the code; docs/NEXT.md:1792; not read in the app repos
+armory,MV-1,"Right types for the stage, faster picture of a signature",ready,S,,,,,,A1,hikite drops two workarounds,ui/lib/stage.js:31 against stage.d.ts no show; ui/lib/signature.js:59 toBlob
+armory,MV-10,"Small points hikite found: doors, upload, one unit, names",ready,M,,MV-1,,,look,A1,hikite needs no own style rules,the rest is not
+armory,MV-2,Six instruments show nothing or break on an empty page,ready,S,,MV-10,,,look,A1,a stranger sees what the page promises,no own-high in ui/lib
+armory,MV-3,"The theme builder gives all 165 components, not 42",ready,M,,,,,look; text,A1,your own theme holds everything,ui/make/build.py
+armory,MV-4,One command brings components and theme into a project,ready,M,,MV-3,,,text,A1,no copying by hand,no ui/start.py
+armory,CH-1,The two kinds of chart that standard systems have and armory lacks,inbox,M,,,,,look,A1,the standard components are complete,
+armory,MV-6,The first ready page: settings,ready,M,,MV-2,,,look; text,A1,a whole screen to copy,
+armory,MV-7,The first ready flow: sign in with a code,ready,M,,MV-6,,,look; text,A1,screens with every wrong answer solved,only ui/lib/parts/one-time-code.sign-in.html
+armory,MV-8,"Honest marks: Done, and New for the newest version",ready,M,,MV-7,,,look; text: meaning of Done,A1,people see what is ready,99 guides say progress; 31 guides say only rcl draws them
+armory,MV-5,"A package for npm, prepared as a file",ready,M,,MV-4,,,"name, account, publishing; text",A1,builders install it the usual way,
+armory,MV-9,"The release, then a fresh AI builds from the site",ready,S,,MV-1 MV-10 MV-2 MV-3 MV-4 CH-1 MV-6 MV-7 MV-8 MV-5 TK-56,,,"text, push to armory, tag, Publish",A1,the MVP is live and proven,"Unreleased has a Breaks entry academy, fantasy, tube"
+armory,NX-33,"Component pages are at their weight limit, no room for more",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,"docs/NEXT.md:27,33; ui/docs/build.py:907; docs/NEXT.md:33"
+armory,NX-85,Component pages load the same style file twice,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:85 says so; code not checked
+armory,NX-357,A missing signature in a form gets no error,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,"ui/lib/signature.js has no ""required""; docs/NEXT.md:357"
+armory,NX-718,A toast with an empty text shows no words,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/core.js:36-39; docs/NEXT.md:718
+armory,NX-731,Changed message text can make an app send twice,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,no such line in ui/lib/parts/message-to-close.json; docs/NEXT.md:731
+armory,NX-1000,"A form field named ""elements"" breaks sending",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,"ui/lib/field-extras.js:9, ui/lib/form.js:11; docs/NEXT.md:1000"
+armory,B-9,Four search components stop in Safari before 17.4,inbox,S,,,,after the armory MVP,,A2,older iPhones can use the search,"unguarded checkVisibility(): find-all.js:131, facets.js:242, picture-dictionary.js:146, finder.js:146"
+armory,B-11,A removed open drawer leaves the page dead,inbox,S,,,,after the armory MVP,,A2,the page cannot freeze,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-16,Two typefaces carry a wrong licence mark,inbox,S,,,,after the armory MVP,,A2,nobody fears a wrong licence,"not checked in the code; ui/product/BACKLOG.md, Faults; docs/NEXT.md:1213; font files not read"
+armory,B-34,"""Copy a whole page"" copies no theme",inbox,S,,,,after the armory MVP,,A2,a copied page looks as shown,"not checked in the code; ui/docs/build.py:327,389; what it copies was not run"
+armory,TK-26,After a swipe Safari keeps the page still,inbox,S,,,,after the armory MVP,,A2,scrolling works on iPhones,ui/lib/strokes.js:22 still 5 px
+armory,NX-26,Long words make table rows very high on a phone,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:26 says so; code not checked
+armory,NX-39,The theme builder page loads everything at once,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:39 says so; code not checked
+armory,NX-40,Three components are too high inside a small box,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:40 says so; code not checked
+armory,NX-41,The theme builder page has faults for screen readers,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:41 says so; code not checked
+armory,NX-67,React: a sheet reports closing differently than a dialog,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:67 says so; code not checked
+armory,NX-68,Opening some components by attribute alone is not noticed,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:68 says so; code not checked
+armory,NX-69,React: a touch pad reads its home place wrongly,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/instruments/touch-pad.js:38; docs/NEXT.md:69
+armory,NX-139,Contrast of code colours in ten themes is not measured,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:139 says so; code not checked
+armory,NX-190,High contrast not checked in the ten other themes,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:190 says so; code not checked
+armory,NX-233,High contrast: menus over each other show both texts in esc,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:233 says so; code not checked
+armory,NX-260,Two event details are missing in the types,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:260 says so; code not checked
+armory,NX-262,Update warnings miss changed functions and types,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,"ui/breaking.mjs names neither ""calls"" nor ""types""; docs/NEXT.md:262"
+armory,NX-309,The library changes text size of every field in an app,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/lib.css:7; docs/NEXT.md:309
+armory,NX-469,Record titles do not wrap beside a button,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:469 says so; code not checked
+armory,NX-470,Current page name is cut in the folded top bar,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:470 says so; code not checked
+armory,NX-471,Eight components ignore a theme's letter size,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:471 says so; code not checked
+armory,NX-528,Focus mark too weak on one red button,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:528 says so; code not checked
+armory,NX-529,Very long words are cut in rcl buttons,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:529 says so; code not checked
+armory,NX-562,Right-to-left chart table shows minus behind the number,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:562 says so; code not checked
+armory,NX-581,Components do not notice a change of reading direction,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/core.js does not watch dir or lang; docs/NEXT.md:581
+armory,NX-590,App styles leak into field hints and errors,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:590 says so; code not checked
+armory,NX-601,Text editor: paste fails on pages with strict security,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,no trusted types in ui/lib/text-editor.js; docs/NEXT.md:601
+armory,NX-640,Date span: a moved or copied one opens wrongly,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:640 says so; code not checked
+armory,NX-677,Button groups jump when fonts load slowly,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:677 says so; code not checked
+armory,NX-783,Tour hangs when the app redraws the page,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:783 says so; code not checked
+armory,NX-803,Date span takes the focus back too eagerly,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:803 says so; code not checked
+armory,NX-827,Sliders always show ten marks,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:827 says so; code not checked
+armory,NX-843,"Toast guide names the wrong component for ""no network""",inbox,S,,,,after the armory MVP,text,A2,a person meets one fault less,ui/lib/parts/toast.guide.json:11; docs/NEXT.md:843
+armory,NX-846,Side menu does not know the message strip,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,only top-bar.css knows --app-message; docs/NEXT.md:846
+armory,NX-891,Sorted by a hidden column is not said,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:891 says so; code not checked
+armory,NX-898,"Safari: focus is lost after ""Show earlier""",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:898 says so; code not checked
+armory,NX-906,A row opened at the edge stays hidden,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:906 says so; code not checked
+armory,NX-982,Months are wrongly formed in some languages,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:982 says so; code not checked
+armory,NX-990,Search field outside its form is not reset,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:990 says so; code not checked
+armory,NX-999,Focus mark cuts through the first letter,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:999 says so; code not checked
+armory,NX-1001,Most components miss when their group is switched off,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,only ui/lib/number-field.js:51 listens; docs/NEXT.md:1001
+armory,NX-1016,Long press blocks the browser menu on links,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/long-press.js:43; docs/NEXT.md:1016
+armory,NX-1045,Ticked rows on other pages are not counted aloud,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1045 says so; code not checked
+armory,NX-1046,"Escape clears all ticks, no way back",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1046 says so; code not checked
+armory,NX-1171,Hanging boxes are misplaced on zoomed pages,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1171 says so; code not checked
+armory,NX-1173,Picked card can move the page in Safari,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1173 says so; code not checked
+armory,NX-1500,"rstr: late share is refused, page says nothing",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1500 says so; code not checked
+armory,NX-1539,Meter tells screen readers an old level,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1539 says so; code not checked
+armory,NX-1592,Screen stays awake too long in old browsers,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1592 says so; code not checked
+armory,B-5,Two messages at once in an empty chat are not read aloud,inbox,S,,,,after the armory MVP,,A2,blind people hear each message,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-6,Old messages that load in parts are read aloud,inbox,S,,,,after the armory MVP,,A2,blind people are not flooded,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-7,Titles cut at double text size in some themes,inbox,S,,,,after the armory MVP,,A2,a known public fault is gone,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-10,"Escape closes the tile behind, not the drawer",inbox,S,,,,after the armory MVP,,A2,a known public fault is gone,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-12,First finger stroke lost after going back in the reader,inbox,S,,,,after the armory MVP,,A2,a known public fault is gone,"ui/product/BACKLOG.md, Faults; code not checked"
+armory,B-13,Line under a word missing in Safari before 26.2,inbox,S,,,,after the armory MVP,,A2,links look like links on iPhones,87 short forms of text-decoration in the CSS of ui; not tried in Safari
+armory,B-25,All answer buttons in questions sound the same,inbox,S,,,,after the armory MVP,,A2,blind people know which answer opens,ui/lib/parts/questions.html:2-3
+armory,B-27,Seven small faults in a theme made from names,inbox,S,,,,after the armory MVP,,A2,own themes start clean,"not checked in the code; ui/product/BACKLOG.md, Themes; AR-25 and AR-27 came later"
+armory,B-30,Tab rows with four or five tabs in all themes,inbox,S,,,,after the armory MVP,,A2,more tabs do not break,"not checked in the code; ui/product/BACKLOG.md, Themes"
+armory,AR-16,"Kit builder on a phone: menu, dark start, emblem",inbox,S,,,,after the armory MVP,,A2,the builder works on a phone,"not checked in the code; the page was rebuilt by AR-25, not run here"
+armory,TK-16,"Storage: slow update called blocked, waiting says nothing",inbox,S,,,,after the armory MVP,,A2,apps say the truth about saving,not checked in the code; docs/NEXT.md:1350-1351; engines/storage/storage.js:41-46
+armory,TK-17,Kit builder: one style breaks a number,inbox,S,,,,after the armory MVP,,A2,own kits look right,not checked in the code; ui/make/build.py:189 names the clash; not run
+armory,NX-9,Arrows in the column chooser are thinner than plus and minus,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:9 says so; code not checked
+armory,NX-98,Radar mark 2 px outside its tile on small phones,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:98 says so; code not checked
+armory,NX-133,Timeline head and film text leave their box at some widths,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:133 says so; code not checked
+armory,NX-159,Kits lose the art of a theme,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:159 says so; code not checked
+armory,NX-191,Step grid numbers touch the points at double text size,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:191 says so; code not checked
+armory,NX-216,Page numbers show all pages while out of view,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:216 says so; code not checked
+armory,NX-227,In portfolio quiet and second buttons look alike,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:227 says so; code not checked
+armory,NX-310,Library readme wrong on what changes with a theme,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:310 says so; code not checked
+armory,NX-317,The command box has a fixed time in its drawing,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/draw/commands.css:4; docs/NEXT.md:317
+armory,NX-390,"Words move a little when fonts arrive, smallest phones",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:390 says so; code not checked
+armory,NX-402,Field names are small in two themes,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:402 says so; code not checked
+armory,NX-429,Component and engine are both called stage,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,engines/stage and ui/lib/stage.js; docs/NEXT.md:429
+armory,NX-466,Nine theme pairs look alike beyond the limit: fine?,inbox,S,decision: may two themes be this alike,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:466 says so; code not checked
+armory,NX-482,Timeline: a year opened early has the wrong height,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:482 says so; code not checked
+armory,NX-485,Theme change scrolls the timeline to the focused year,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:485 says so; code not checked
+armory,NX-530,Thin dark arc at the corners of a warning,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:530 says so; code not checked
+armory,NX-532,Top bar sticks out for one frame when narrowed,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:532 says so; code not checked
+armory,NX-580,Line chart: no orange line in two themes,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:580 says so; code not checked
+armory,NX-591,Level picker keeps a line with nothing beside it,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:591 says so; code not checked
+armory,NX-603,"Bold in rcl is made by the browser, not the font",inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:603 says so; code not checked
+armory,NX-621,Weekday heads differ between two calendars in portfolio,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:621 says so; code not checked
+armory,NX-652,Arrow touches the left edge in a portfolio table,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:652 says so; code not checked
+armory,NX-669,Forms move 3 px when an error appears,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:669 says so; code not checked
+armory,NX-672,Calendar key stands too high beside two-line names,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:672 says so; code not checked
+armory,NX-715,Machine mark boxes in the style of two themes,inbox,S,,,,after the armory MVP,look,A2,a person meets one fault less,docs/NEXT.md:715 says so; code not checked
+armory,NX-754,Round corners left in the kit builder,inbox,S,,,,after the armory MVP,look,A2,a person meets one fault less,ui/make/maker.css:27; docs/NEXT.md:754
+armory,NX-755,Site search shows a large count for short words,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:755 says so; code not checked
+armory,NX-794,Hanging boxes start 8 px off at the edge,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,ui/lib/hang.js:6 EDGE; docs/NEXT.md:794
+armory,NX-881,"The command still says ""part"" and ""look""",inbox,S,,,,after the armory MVP,text,A2,a person meets one fault less,ui/take.py:6; docs/NEXT.md:881
+armory,NX-989,Some answers are sent after the others,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:989 says so; code not checked
+armory,NX-1109,Hanging box flashes at the window edge,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1109 says so; code not checked
+armory,NX-1172,The starter theme lacks three instruments,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1172 says so; code not checked
+armory,NX-1363,Sphere names have no room in tube,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1363 says so; code not checked
+armory,NX-1512,"Queued switch words: ""On next bar"", ""Off next bar""",inbox,S,,,,after the armory MVP,text: yes to the two words,A2,a person meets one fault less,docs/NEXT.md:1512 says so; code not checked
+armory,NX-1557,At 400 % the glossary head fills the view,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1557 says so; code not checked
+armory,NX-1572,Touch pad contract does not call a name optional,inbox,S,,,,after the armory MVP,,A2,a person meets one fault less,docs/NEXT.md:1572 says so; code not checked
+armory,B-14,"Safari engine reports a loop with many spheres, harmless",inbox,S,,,,after the armory MVP,,A2,a known public fault is gone,"not checked in the code; ui/product/BACKLOG.md, Faults"
+armory,B-15,"Theme change with sphere, radar or timeline takes 0.2 s",inbox,M,,,,after the armory MVP,,A2,a known public fault is gone,"not checked in the code; ui/product/BACKLOG.md, Faults; several measures in docs/NEXT.md"
+armory,B-17,"Code colours have gaps, no colours for jsx and tsx",inbox,M,,,,after the armory MVP,,A2,a known public fault is gone,"no jsx, tsx or #! in ui/lib/code-words.js"
+armory,TK-11,Free margin for the thumb round 13 instruments,inbox,L,,,,after the armory MVP,look,A2,a page scrolls past instruments,not checked in the code
+armory,B-3,Tests in Firefox,inbox,M,,,,after the armory MVP,,A3,Firefox users can trust it,no firefox in ui/playwright.config.ts or .github/workflows
+armory,AR-24.6,Firefox in the nightly tests,inbox,M,,,,after the armory MVP,,A3,Firefox users can trust it,no firefox in ui/playwright.config.ts
+armory,AR-25.4,A stranger tries armory and shadcn with a clock,inbox,S,,,,after the armory MVP,,A3,we know if it is really easy,
+armory,B-2,"Test on real phones: taps, sound delay, sphere speed",inbox,M,phone,,,after the armory MVP,,A3,it works in a real hand,"not checked in the code; ui/product/BACKLOG.md, First"
+armory,B-4,"Test in real Safari, not its Linux engine",inbox,M,laptop or iPhone,,,after the armory MVP,,A3,iPhone users can trust it,"not checked in the code; ui/product/BACKLOG.md, First"
+armory,B-8,High contrast on a real Windows machine,inbox,S,a Windows machine,,,after the armory MVP,,A3,people with weak sight can trust it,"not checked in the code; ui/product/BACKLOG.md, Faults"
+armory,AR-24.7,"Screen readers and a conformance report, a draft",inbox,L,,,,after the armory MVP,text,A3,companies can judge it,
+armory,TK-20,Two fingers take the next tap; screen reader on phone,inbox,S,phone,,,after the armory MVP,,A3,no tap gets lost,"not checked in the code; docs/NEXT.md:1237,1308-1309"
+armory,B-1,A person with a screen reader tests each component,inbox,L,"a person, devices",,,after the armory MVP,,A3,blind people can trust it,"not checked in the code; ui/product/BACKLOG.md, First; nobody did"
+armory,B-31,Right to left: a person who reads so tries it,inbox,M,a person,,,after the armory MVP,,A3,Arabic and Hebrew readers can trust it,"not checked in the code; ui/product/BACKLOG.md, Themes"
+armory,AR-14,Forms for reports and a release job on armory,inbox,S,yes: guarded files,,,after the armory MVP,,A3,strangers can report faults well,
+armory,AR-24.10,"What version 1 promises, as a list and text",inbox,S,,,,after the armory MVP,text,A3,people know what they can rely on,
+armory,AR-4,All public texts are still drafts,inbox,M,,,,after the armory MVP,text,A3,the site sounds like him,"not checked in the code; parts approved since, no list of which"
+armory,TK-21,Theme descriptions for AI have draft sentences,inbox,S,,,,after the armory MVP,text,A3,the descriptions are approved,design/md/make.py:37 NEW
+armory,B-18,Grid with a fixed number of columns,inbox,S,,,,after the armory MVP,,A4,layouts need no own CSS,ui/lib/grid.css:3-5 has auto-fill only
+armory,B-19,An empty child in a stack takes a gap,inbox,S,,,,after the armory MVP,,A4,layouts need no own CSS,"not checked in the code; ui/product/BACKLOG.md, Components"
+armory,B-21,"Draw tables, definitions and captions in plain text",inbox,S,,,,after the armory MVP,,A4,articles look right,"not checked in the code; ui/product/BACKLOG.md, Components"
+armory,AR-26,Library of pages and flows: the list and first two,inbox,M,,,,after the armory MVP,look,A4,whole screens to copy,first two are MV-6 and MV-7; the list is not in them
+armory,NX-70,React: the timeline cannot be told which day is chosen,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:70 says so; code not checked
+armory,NX-119,"Chat: links, bold words, a menu, older messages on demand",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:119 says so; code not checked
+armory,NX-215,Pages with many components are slow in Safari,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:215 says so; code not checked
+armory,NX-247,Search fields with server answers still need hand-written markup,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:247 says so; code not checked
+armory,NX-261,The sphere drawing has no types of its own,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:261 says so; code not checked
+armory,NX-316,Large picture has no own name for its glide,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:316 says so; code not checked
+armory,NX-358,Signature: take back only the last stroke,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no undo in ui/lib/signature.js; docs/NEXT.md:358
+armory,NX-359,Page strip: bring in pages from another document,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:359 says so; code not checked
+armory,NX-367,Undo inside a toolbar,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no undo in ui/lib/toolbar.js; docs/NEXT.md:367
+armory,NX-368,Undo: join many small steps into one,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:368 says so; code not checked
+armory,NX-369,Undo: go back several steps at once from a list,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:369 says so; code not checked
+armory,NX-399,Box with handles: snap to middle and edges,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no snap in ui/lib/handles.js; docs/NEXT.md:399
+armory,NX-400,Box with handles: several boxes and their order,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:400 says so; code not checked
+armory,NX-401,Box with handles: write words in the box,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:401 says so; code not checked
+armory,NX-403,Crop with fixed shapes to pick from,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:403 says so; code not checked
+armory,NX-423,Apps repeat style rules the board already trims,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:423 says so; code not checked
+armory,NX-430,Stage: links to press and words to mark,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:430 says so; code not checked
+armory,NX-431,Stage: several pages under each other,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:431 says so; code not checked
+armory,NX-432,Stage: turn by 90 degrees,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no turn in ui/lib/stage.js; docs/NEXT.md:432
+armory,NX-441,A paste button for phones in the upload,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/upload.js:291 pastes by key event alone; docs/NEXT.md:441
+armory,NX-442,Small pictures in uploads with many files,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:442 says so; code not checked
+armory,NX-491,Compare: a line that goes up and down,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:491 says so; code not checked
+armory,NX-492,Compare: a small map of the piece in view,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:492 says so; code not checked
+armory,NX-493,Browser search finds words in closed doors,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:493 says so; code not checked
+armory,NX-508,"Plan: links between tasks, warning on wrong order",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no link between bars in ui/lib/parts/plan.json; docs/NEXT.md:508
+armory,NX-509,Plan: wider days for long plans on a phone,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:509 says so; code not checked
+armory,NX-510,"Plan: hours, and days without work",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:510 says so; code not checked
+armory,NX-511,Plan: several bars in one row,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:511 says so; code not checked
+armory,NX-539,Point chart: name the point that stands apart,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:539 says so; code not checked
+armory,NX-540,Point chart: mouse tells when two points overlap,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:540 says so; code not checked
+armory,NX-560,"Bar chart: sums over piles, numbers at bar ends",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:560 says so; code not checked
+armory,NX-561,Bar chart: one loud row among quiet ones,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:561 says so; code not checked
+armory,NX-579,"Line chart: hide a line, goal line, good range",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no goal or hide in ui/lib/parts/chart.json; docs/NEXT.md:579
+armory,NX-598,"Text editor: typed dashes and stars make lists, bold",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no such rule in ui/lib/text-editor.js; docs/NEXT.md:598
+armory,NX-599,Text editor: move a list item one level in,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:599 says so; code not checked
+armory,NX-600,Text editor: drag words to another place,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:600 says so; code not checked
+armory,NX-602,"Text editor inside comments, with names",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:602 says so; code not checked
+armory,NX-612,QR code: smaller code for numbers and capitals,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:612 says so; code not checked
+armory,NX-613,QR code: a small picture in the middle,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/parts/qr-code.guide.json:40 says none; docs/NEXT.md:613
+armory,NX-614,QR code: save as a file,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no download in ui/lib/qr-code.js; docs/NEXT.md:614
+armory,NX-622,Picture row: tell the app when more should load,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:622 says so; code not checked
+armory,NX-623,Picture row: drag with a mouse,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/picture-row.js:77 has no drag; docs/NEXT.md:623
+armory,NX-629,At-name: a button for the @ sign,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:629 says so; code not checked
+armory,NX-631,At-name: show the name differently while writing,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:631 says so; code not checked
+armory,NX-632,"Foot bar: a place ""More"", second press to top",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:632 says so; code not checked
+armory,NX-641,"Calendar: week numbers, list of years, events",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:641 says so; code not checked
+armory,NX-668,A field for one large value,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:668 says so; code not checked
+armory,NX-683,"Colour picker: transparency, gradients, pick from screen",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,none of them in ui/lib/any-colour.js; docs/NEXT.md:683
+armory,NX-684,Colour picker: newer ways to write a colour,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no oklch in ui/lib/any-colour.js; docs/NEXT.md:684
+armory,NX-685,"Stars in a table cell, not tried",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:685 says so; code not checked
+armory,NX-692,Two lists: take all found at once by finger,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:692 says so; code not checked
+armory,NX-693,Two lists: drag from one list to the other,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no drag in ui/lib/two-lists.js; docs/NEXT.md:693
+armory,NX-694,Two lists: search on the server,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:694 says so; code not checked
+armory,NX-695,Floating button in a wide window,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:695 says so; code not checked
+armory,NX-702,Comments: say when a new one arrives,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:702 says so; code not checked
+armory,NX-703,Comments: add a file or a picture,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:703 says so; code not checked
+armory,NX-704,Large picture: save it turned,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:704 says so; code not checked
+armory,NX-712,Old notes: groups and a search,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:712 says so; code not checked
+armory,NX-713,Old notes miss notes the app removes itself,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:713 says so; code not checked
+armory,NX-714,Machine mark: back to the machine's value,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:714 says so; code not checked
+armory,NX-716,"Machine mark inside tables, not tried",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:716 says so; code not checked
+armory,NX-737,"Table in levels: sort in branches, part ticks",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no sort in ui/lib/table-in-levels.js; docs/NEXT.md:737
+armory,NX-738,Table in levels: open or close all,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no such element in ui/lib/parts/table-in-levels.json; docs/NEXT.md:738
+armory,NX-739,Filter rules: bring back a removed rule,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:739 says so; code not checked
+armory,NX-740,"Filter rules: ""between 10 and 20"" as one rule",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:740 says so; code not checked
+armory,NX-780,Command box: forgive a wrong letter,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/commands.js:36 finds words by their beginning only; docs/NEXT.md:780
+armory,NX-781,Command box: run the keys shown beside commands,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:781 says so; code not checked
+armory,NX-782,Command box key inside a closed widget,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:782 says so; code not checked
+armory,NX-784,Tour opens a menu first,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:784 says so; code not checked
+armory,NX-790,Level picker: search in all levels,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no search in ui/lib/parts/pick-in-levels.json; docs/NEXT.md:790
+armory,NX-792,"Level picker with thousands of options, not measured",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:792 says so; code not checked
+armory,NX-793,Level picker: a button to try again,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:793 says so; code not checked
+armory,NX-800,A first and last time together,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:800 says so; code not checked
+armory,NX-801,Date and time side by side as one,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:801 says so; code not checked
+armory,NX-802,Busy buttons in dialog feet,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:802 says so; code not checked
+armory,NX-812,An error page a server can send alone,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:812 says so; code not checked
+armory,NX-813,"Used space inside a table, not tried",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:813 says so; code not checked
+armory,NX-825,"The style file to copy is large, 340 kB",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:825 says so; code not checked
+armory,NX-835,Notes can be pressed while a dialog is open,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:835 says so; code not checked
+armory,NX-836,Waiting forms inside tables,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:836 says so; code not checked
+armory,NX-837,Closed notes go into the old-notes list,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:837 says so; code not checked
+armory,NX-844,Strip messages heard while a dialog is open,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:844 says so; code not checked
+armory,NX-845,Say how many more messages wait,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:845 says so; code not checked
+armory,NX-853,"Person in lists and tables, not tried",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:853 says so; code not checked
+armory,NX-854,Cut words in a table cell,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:854 says so; code not checked
+armory,NX-860,Move a row to another list,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:860 says so; code not checked
+armory,NX-861,Own order for table rows,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:861 says so; code not checked
+armory,NX-862,Move many ticked rows together,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:862 says so; code not checked
+armory,NX-863,Counts in side menu and tabs,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:863 says so; code not checked
+armory,NX-870,"Huge table with editable cells, not tried",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:870 says so; code not checked
+armory,NX-872,Huge table with rows of different heights,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:872 says so; code not checked
+armory,NX-873,"Select list with groups, and inside a form",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:873 says so; code not checked
+armory,NX-888,Move a column by dragging its head,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/own-columns.js:2 drags the width alone; docs/NEXT.md:888
+armory,NX-892,A tick or date inside an editable cell,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:892 says so; code not checked
+armory,NX-896,Large number with a small trend drawing,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:896 says so; code not checked
+armory,NX-897,History with the oldest first,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:897 says so; code not checked
+armory,NX-907,Tables inside an opened row,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:907 says so; code not checked
+armory,NX-908,One small question for many ticked rows,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:908 says so; code not checked
+armory,NX-909,A failed answer after the question was closed,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:909 says so; code not checked
+armory,NX-949,Tree: ticks for many things,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no ticks in ui/lib/tree.js; docs/NEXT.md:949
+armory,NX-951,Tree: a button in each line,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:951 says so; code not checked
+armory,NX-952,"Tree with thousands of open lines, not measured",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:952 says so; code not checked
+armory,NX-953,Two panes: fixed sizes by button,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:953 says so; code not checked
+armory,NX-960,Page head that shrinks while scrolling,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:960 says so; code not checked
+armory,NX-961,Form steps down the side,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:961 says so; code not checked
+armory,NX-962,Form steps that depend on answers,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:962 says so; code not checked
+armory,NX-969,Upload: a small picture needs hand-written markup,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:969 says so; code not checked
+armory,NX-970,Upload: a picked-again file takes its old row,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:970 says so; code not checked
+armory,NX-971,Upload: take files of a dropped folder,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,ui/lib/upload.js:73 refuses a folder; docs/NEXT.md:971
+armory,NX-972,Form waits while a file uploads,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no such rule in ui/lib/upload.js; docs/NEXT.md:972
+armory,NX-973,Edit in place with a date or list,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:973 says so; code not checked
+armory,NX-980,Date span: ready spans such as last 30 days,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no such element in ui/lib/parts/date-range.json; docs/NEXT.md:980
+armory,NX-981,Date span: two months side by side,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:981 says so; code not checked
+armory,NX-987,"Tag field: ""+3"" for the rest",inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,no such rule in ui/lib/tag-field.js; docs/NEXT.md:987
+armory,NX-988,A choice that must be answered,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,"no ""required"" in ui/lib/choice.js; docs/NEXT.md:988"
+armory,NX-997,Number field with a unit,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:997 says so; code not checked
+armory,NX-1015,A letter counter in a field,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,none in ui/lib/field.js; docs/NEXT.md:1015
+armory,NX-1038,Filters take many lines on a phone,inbox,M,,,,after the armory MVP,,A4,one more thing people can do; on demand,docs/NEXT.md:1038 says so; code not checked
+armory,B-20,A wide text cannot be a wide grid cell,inbox,S,,,,after the armory MVP,,A4,layouts need no own CSS,"not checked in the code; ui/product/BACKLOG.md, Components"
+armory,B-22,A divider can end a line in a wrapped row,inbox,S,,,,after the armory MVP,,A4,layouts need no own CSS,"not checked in the code; ui/product/BACKLOG.md, Components"
+armory,B-24,"Flat level meter, with a mark for too loud",inbox,S,,,,after the armory MVP,,A4,sound apps get a small meter,"ui/lib/instruments/meter.css:3-5 draws upright only, no mark"
+armory,B-26,Right plurals in all languages,inbox,S,,,,after the armory MVP,,A4,right words in every language,"ui/lib/plural.js, used by act-on-many, count, two-lists"
+armory,B-33,"React components in Preact, not tried",inbox,S,,,,after the armory MVP,,A4,a known public fault is gone,not checked in the code; ui/docs/pages/frameworks.md:83 gives Preact plain markup only
+armory,AR-26.1,"More pages: dashboard, sign up, checkout, landing",inbox,L,,,,after the armory MVP,look,A4,whole screens to copy,
+armory,AR-26.2,"More flows: first run, checkout, filter, file",inbox,L,,,,after the armory MVP,look,A4,finished flows to copy,
+armory,B-32,Letters beyond Latin in the typefaces,inbox,L,,,,after the armory MVP,,A4,more languages look right,"not checked in the code; ui/product/BACKLOG.md, Themes; font files not read"
+armory,AR-23.7,"Find and replace, and a spreadsheet: first a plan",inbox,M,,,,after the armory MVP,look; go,A4,hikite can edit text and sheets,the row waits until the PDF tool of hikite is in use
+armory,AR-23.8,"Layers, sound wave, timeline, player: first a plan",inbox,M,,,,after the armory MVP,look; go,A4,hikite can edit pictures and sound,the row waits until the PDF tool of hikite is in use
