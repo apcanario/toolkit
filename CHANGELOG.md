@@ -1,5 +1,7 @@
 # Changelog
 
+## 2027-01-02 — Work in this repo runs with no leader since January 2027 (no version)
+
 ## 2027-01-02 — The repo has its own backlog (no version)
 - **`backlog/items.csv` holds each open item of toolkit, armory and devops,** best first, with a size for the usage estimate. How to take, close and add one: `backlog/README.md`. They come from `docs/NEXT.md`, `ui/product/BACKLOG.md` and the plan for the MVP of armory.
 - **Not checked:** most items come from notes, and the column `proof` says so.
